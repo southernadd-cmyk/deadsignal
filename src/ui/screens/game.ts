@@ -5,7 +5,7 @@ import { PERKS, TRAITS } from '../../content/crew';
 import { SECTORS } from '../../content/sectors';
 import { allHazards, freePower, maxPowerFor, reactorCapacity, powerUsed, systemWorking } from '../../engine/core';
 import { choicePreview, choiceProblem, encounterDef, visibleChoices } from '../../engine/encounter';
-import { DOCK_RECRUIT, PRICES, shopPrice, stockLeft, TOW } from '../../engine/game';
+import { DOCK_RECRUIT, PRICES, purchaseCost, shopPrice, stockLeft, TOW } from '../../engine/game';
 import { previewJump, strandedState, jumpFuelCost, isDockHere } from '../../engine/travel';
 import { type Difficulty, type GameState, type PerkId, type SkillId, POWERED, SKILLS, STATIONS, STATION_ROLE, SYSTEM_IDS, SYSTEM_NAMES } from '../../engine/types';
 import { CREW_DEFS } from '../../content/crew';
@@ -291,7 +291,7 @@ function navScreen(app: App): ScreenView {
           description: `${p.fuel} fuel, ${p.supplies} supplies, ${hazardText(e.hazard)}. ${e.note}`,
           confirm: {
             title: `Jump to ${t.name}?`,
-            body: `Costs ${p.fuel} fuel (${s.inventory.fuel} → ${s.inventory.fuel - p.fuel}) and ${p.supplies} supplies (${s.inventory.supplies} → ${s.inventory.supplies - p.supplies}). Oxygen ${p.oxygenChange > 0 ? '+' : ''}${p.oxygenChange} on arrival. ${hazardText(e.hazard)}. ${p.warnings.join(' ')}`,
+            body: `Costs ${p.fuel} fuel (${s.inventory.fuel} → ${s.inventory.fuel - p.fuel}) and ${p.supplies} supplies (${s.inventory.supplies} → ${s.inventory.supplies - p.supplies}). Oxygen ${s.ship.oxygen} → ${p.oxygenAfter} on arrival. ${hazardText(e.hazard)}. ${p.warnings.join(' ')}${p.effects.length ? ` During the jump: ${p.effects.join(' ')}` : ''}`,
             confirmLabel: 'Jump',
           },
         }),
@@ -524,12 +524,22 @@ function encounterScreen(app: App): ScreenView {
   };
 }
 
+/**
+ * Hull repair amounts: 1, 5 and all, without repeats. Two options with the same amount
+ * would share an id, and the scanner could not tell them apart.
+ */
+export function hullOptions(missing: number): [number, string][] {
+  const out: [number, string][] = [[1, missing === 1 ? 'Repair the last 1 hull' : 'Repair 1 hull']];
+  if (missing > 5) out.push([5, 'Repair 5 hull']);
+  if (missing > 1) out.push([missing, `Repair all ${missing} hull`]);
+  return out;
+}
+
 function dockScreen(app: App): ScreenView {
   const s = session!.state;
   const buy = (item: 'fuel' | 'supplies' | 'parts' | 'hull' | 'recruit', label: string, qty = 1, desc = '') => {
     const p = session!.problem({ type: 'BUY', item, qty });
-    const price = shopPrice(s, item);
-    const total = item === 'hull' ? price * qty : price + PRICES[item] * (qty - 1);
+    const total = purchaseCost(s, item, qty);
     return action(`buy-${item}-${qty}`, `${label} — ${total} scrap`, () => act(app, { type: 'BUY', item, qty }), {
       enabled: !p,
       disabledReason: p ?? undefined,
@@ -547,11 +557,7 @@ function dockScreen(app: App): ScreenView {
       buy('supplies', 'Buy 3 supplies', 3),
       buy('parts', 'Buy 1 spare part'),
     ], `Fuel ${PRICES.fuel}, supplies ${PRICES.supplies}, spare part ${PRICES.parts} scrap.`),
-    group('dock-hull', `Repair hull (${s.ship.hull}/${s.ship.hullMax})`, [
-      buy('hull', 'Repair 1 hull', 1),
-      buy('hull', 'Repair 5 hull', Math.min(5, Math.max(1, missing))),
-      buy('hull', `Repair all ${missing} hull`, Math.max(1, missing)),
-    ], `${PRICES.hull} scrap per hull point.`),
+    group('dock-hull', `Repair hull (${s.ship.hull}/${s.ship.hullMax})`, hullOptions(missing).map(([qty, label]) => buy('hull', label, qty)), `${PRICES.hull} scrap per hull point.`),
     buy('recruit', `Hire ${recruit.name} (${recruit.role})`, 1, 'Navigator; navigation 2, diplomacy 2.'),
     action('dock-sell', `Sell 1 spare part — +${PRICES.sellParts} scrap`, () => act(app, { type: 'SELL', item: 'parts' }), { enabled: !sellP, disabledReason: sellP ?? undefined }),
   ];
@@ -607,10 +613,7 @@ function pauseScreen(app: App): ScreenView {
         app.announce(t);
       }, { description: 'Reads the last result again.' }),
       action('pa-hints', `Hints: ${app.settings.hints ? 'on' : 'off'}`, () => app.updateSettings({ hints: !app.settings.hints })),
-      action('pa-quit', 'Save and return to title', () => {
-        session = null;
-        app.go(titleScreen);
-      }, { description: `Your ${label} is kept; choose Continue to return.` }),
+      action('pa-quit', 'Save and return to title', () => saveAndQuit(app), { description: `Your ${label} is saved first; choose Continue to return.` }),
       action('pa-abandon', `Abandon this ${label}`, () => {
         store.clear(session!.slot);
         session = null;
@@ -621,6 +624,58 @@ function pauseScreen(app: App): ScreenView {
       }),
     ],
   };
+}
+
+/**
+ * Save, then leave. If the save fails, the session is kept and the player chooses: stay,
+ * retry, export the save as a file, or leave without saving (confirmed) (DSQA03).
+ */
+function saveAndQuit(app: App): void {
+  const s = session;
+  if (!s) return;
+  if (s.persist()) {
+    session = null;
+    app.go(titleScreen);
+    return;
+  }
+  app.play('blocked');
+  app.openModal({
+    id: 'save-failed',
+    title: 'Could not save',
+    body: '<p>The browser refused to save (storage may be full, blocked or in private mode). Your game is still open and nothing has been lost yet.</p><p>You can stay, try again, export the save as a file, or leave without saving.</p>',
+    focus: 'sf-cancel',
+    menu: [
+      action('sf-cancel', 'Cancel: stay in the game', () => undefined),
+      action('sf-retry', 'Try saving again', () => saveAndQuit(app)),
+      action('sf-export', 'Export the save as a file', () => {
+        const ok = downloadText(`dead-signal-${s.slot}-save.json`, s.exportText());
+        app.announce(ok ? 'Save file exported to your downloads.' : 'Export failed in this browser.');
+        saveAndQuit(app);
+      }, { description: 'Downloads a file you can import later.' }),
+      action('sf-leave', 'Return to title without saving', () => {
+        session = null;
+        app.go(titleScreen);
+      }, { danger: true, confirm: { title: 'Leave without saving?', body: 'Progress since the last successful save will be lost.', confirmLabel: 'Leave without saving' } }),
+    ],
+  });
+}
+
+/** Offer text as a downloaded file. Returns false if the browser cannot. */
+function downloadText(filename: string, text: string): boolean {
+  try {
+    const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 // ------------------------------------------------------------------ debrief
@@ -692,9 +747,20 @@ function recoveryScreen(slot: SlotKind, error: string, raw: string): ScreenFn {
           app.openModal({
             id: 'raw',
             title: 'Damaged save data',
-            body: `<p>Copy this text if you want to keep it or report the problem.</p><textarea readonly rows="6" class="rawsave" aria-label="Damaged save data">${esc(raw.slice(0, 20000))}</textarea>`,
+            body: `<p>The complete damaged save (${raw.length} characters). Use Export or Copy on the previous screen to keep it.</p><textarea readonly rows="6" class="rawsave" aria-label="Damaged save data">${esc(raw)}</textarea>`,
             menu: [action('raw-ok', 'Close', () => undefined)],
           });
+        }),
+        action('rec-export', 'Export the damaged save as a file', () => {
+          app.announce(downloadText(`dead-signal-${slot}-damaged-save.json`, raw) ? 'Damaged save exported to your downloads, complete and unchanged.' : 'Export failed in this browser.');
+        }, { description: 'Downloads the complete save text, unchanged.' }),
+        action('rec-copy', 'Copy the damaged save to the clipboard', async () => {
+          try {
+            await navigator.clipboard.writeText(raw);
+            app.announce('Copied the complete damaged save to the clipboard.');
+          } catch {
+            app.announce('This browser would not allow copying. Use Export instead.');
+          }
         }),
         action('rec-delete', 'Delete it and go to the title', () => {
           store.clear(slot);

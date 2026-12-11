@@ -2,7 +2,7 @@
 import { type MenuNode, action, group } from '../../access/menu';
 import { ENEMIES } from '../../content/enemies';
 import { SECTORS } from '../../content/sectors';
-import { CP_PER_ROUND, cpUsed, describeIntent, laserDamage, orderLabel, projectRound, visibleIntents } from '../../engine/combat';
+import { CP_PER_ROUND, cpUsed, describeIntent, laserDamage, orderLabel, projectRound, retreatFuelCost, visibleIntents } from '../../engine/combat';
 import { allHazards, freePower, hazardLabel, maxPowerFor, shieldCap } from '../../engine/core';
 import { type FireTarget, type GameAction, type Order, type PoweredSystem, POWERED, SYSTEM_IDS, SYSTEM_NAMES } from '../../engine/types';
 import type { App, ScreenView } from '../app';
@@ -90,7 +90,7 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
   const tactics = group('c-tactics', 'Tactics', [
     queue({ kind: 'scan' }, 'Tactical scan', 'Reveals the next two enemy intents and marks the enemy: +2 damage on your next shot before the end of next round.'),
     group('c-retreat', 'Retreat (2 CP)', node.edges.map((ed) =>
-      queue({ kind: 'retreat', to: ed.to }, `Escape toward ${SECTORS[s.sectorId].nodes[ed.to].name}`, `Costs ${Math.max(1, ed.fuel)} fuel and the jump's supplies, only if you escape. You escape at the end of the round after the enemy acts. No salvage.`),
+      queue({ kind: 'retreat', to: ed.to }, `Escape toward ${SECTORS[s.sectorId].nodes[ed.to].name}`, `Costs ${retreatFuelCost(s, ed)} fuel and the jump's supplies, only if you escape. You escape at the end of the round after the enemy acts. No salvage.`),
     ), 'Leave the fight along a route.'),
   ]);
 

@@ -27,9 +27,11 @@ test.describe('DS05 complete vertical slice', () => {
     await twoSwitch(page, 'title-new');
     await twoSwitch(page, 'launch-start');
     await expect(h1(page)).toHaveText('Bridge');
-    const expedition = await page.evaluate(() => localStorage.getItem('deadsignal.save.expedition.current'));
     await twoSwitch(page, 'br-pause');
     await twoSwitch(page, 'pa-quit');
+    // Save and return writes the expedition save (DSQA03); from here the tutorial must not touch it.
+    const expedition = await page.evaluate(() => localStorage.getItem('deadsignal.save.expedition.current'));
+    expect(expedition).not.toBeNull();
     await twoSwitch(page, 'title-tutorial');
     await expect(h1(page)).toHaveText('Tutorial: controls');
     await expect(page.locator('#hint')).toContainText('Ready');

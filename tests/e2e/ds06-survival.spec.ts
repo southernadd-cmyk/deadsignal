@@ -98,6 +98,8 @@ test.describe('DS06 survival, switch only', () => {
     await twoSwitch(page, 'ship-repair');
     await twoSwitch(page, 'rp-bridge');
     await expect(page.locator('.sys-table')).toContainText('damaged (1/3)');
+    // The general field patch is still available (DSQA01), so the repair list stays open.
+    await twoSwitch(page, '__back');
     await twoSwitch(page, 'back-main');
     await twoSwitch(page, 'br-nav');
     await twoSwitch(page, 'nav-kestrel');

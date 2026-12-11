@@ -147,13 +147,16 @@ describe('fire and breach', () => {
 });
 
 describe('repairs never soft-lock', () => {
-  it('a destroyed bridge with no parts can be field-patched once per stop, then you can jump', () => {
+  it('a destroyed bridge with no parts gets an emergency patch, then the general field patch, then you can jump', () => {
     let s = fresh();
     s.ship.systems.bridge.integrity = 0;
     s.inventory.parts = 0;
     expect(actionProblem(s, { type: 'JUMP', to: 'kestrel' })).toMatch(/bridge is destroyed/);
     s = run(s, { type: 'REPAIR', system: 'bridge' });
     expect(s.ship.systems.bridge.integrity).toBe(1);
+    // The emergency patch on a destroyed bridge does not use the stop's general field patch.
+    s = run(s, { type: 'REPAIR', system: 'bridge' });
+    expect(s.ship.systems.bridge.integrity).toBe(2);
     expect(actionProblem(s, { type: 'REPAIR', system: 'bridge' })).toMatch(/field patch for this stop is used/);
     expect(actionProblem(s, { type: 'JUMP', to: 'kestrel' })).toBeNull();
     s = run(s, { type: 'JUMP', to: 'kestrel' });

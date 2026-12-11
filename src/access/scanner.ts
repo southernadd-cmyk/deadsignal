@@ -111,7 +111,9 @@ export class ScanController {
   private step(dir: 1 | -1): void {
     const items = this.items();
     if (!items.length) return;
-    const i = items.findIndex((el) => el.dataset.id === this.focusId);
+    // Step from the element actually highlighted, so a repeated id can never trap the scan.
+    let i = items.findIndex((el) => el.classList.contains('is-scan-focus'));
+    if (i < 0) i = items.findIndex((el) => el.dataset.id === this.focusId);
     const n = i < 0 ? 0 : (i + dir + items.length) % items.length;
     this.nextIsFirst = false;
     this.paint(items[n], true);
