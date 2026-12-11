@@ -1,0 +1,89 @@
+{
+  "note": "Starting crew names and roles are from the build plan. Nine recruit names and roles are proposed art labels, not final gameplay data; adapt to engine content without changing paths unnecessarily.",
+  "crew": [
+    {
+      "id": "mara",
+      "name": "Mara Venn",
+      "role": "Pilot",
+      "startingCrew": true,
+      "portraitPath": "portraits/mara.png"
+    },
+    {
+      "id": "ivo",
+      "name": "Ivo Chen",
+      "role": "Engineer",
+      "startingCrew": true,
+      "portraitPath": "portraits/ivo.png"
+    },
+    {
+      "id": "nia",
+      "name": "Nia Okafor",
+      "role": "Gunner",
+      "startingCrew": true,
+      "portraitPath": "portraits/nia.png"
+    },
+    {
+      "id": "elias",
+      "name": "Elias Rook",
+      "role": "Medic",
+      "startingCrew": false,
+      "portraitPath": "portraits/elias.png"
+    },
+    {
+      "id": "sana",
+      "name": "Sana Mori",
+      "role": "Navigator",
+      "startingCrew": false,
+      "portraitPath": "portraits/sana.png"
+    },
+    {
+      "id": "tomas",
+      "name": "Tomas Vale",
+      "role": "Salvage engineer",
+      "startingCrew": false,
+      "portraitPath": "portraits/tomas.png"
+    },
+    {
+      "id": "vesper",
+      "name": "Vesper Sato",
+      "role": "Diplomat",
+      "startingCrew": false,
+      "portraitPath": "portraits/vesper.png"
+    },
+    {
+      "id": "rafi",
+      "name": "Rafi Dalen",
+      "role": "Systems operator",
+      "startingCrew": false,
+      "portraitPath": "portraits/rafi.png"
+    },
+    {
+      "id": "amara",
+      "name": "Amara Sol",
+      "role": "Former captain",
+      "startingCrew": false,
+      "portraitPath": "portraits/amara.png"
+    },
+    {
+      "id": "dax",
+      "name": "Dax Mercer",
+      "role": "Security officer",
+      "startingCrew": false,
+      "portraitPath": "portraits/dax.png"
+    },
+    {
+      "id": "lyra",
+      "name": "Lyra Keene",
+      "role": "Scientist",
+      "startingCrew": false,
+      "portraitPath": "portraits/lyra.png"
+    },
+    {
+      "id": "kit",
+      "name": "Kit Arden",
+      "role": "Communications specialist",
+      "startingCrew": false,
+      "portraitPath": "portraits/kit.png"
+    }
+  ]
+}
