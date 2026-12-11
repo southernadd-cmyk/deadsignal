@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "sectors": 3,
+  "storyEncounters": 11,
+  "authoredChoices": 34,
+  "sectorRoutes": 12,
+  "fullCampaignRouteCombinations": 64,
+  "endingStateCases": 43904,
+  "variantSelectionCounts": {
+    "restore_verified": 3136,
+    "restore_supervised": 25088,
+    "isolate_cooperative": 10752,
+    "isolate_solitary": 33152,
+    "destroy": 16464
+  },
+  "crossPackValidation": true,
+  "fixtureCount": 44,
+  "scope": "Data, graph and eligibility checks only; no runtime integration or combat balance testing."
+}

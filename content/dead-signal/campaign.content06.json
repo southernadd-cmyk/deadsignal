@@ -1,0 +1,1559 @@
+{
+  "schemaVersion": "1.0.0-proposed",
+  "packId": "CONTENT06",
+  "sectors": [
+    {
+      "id": "the_drift",
+      "name": "The Drift",
+      "objective": "Follow the surviving transmission to Kestrel relay and identify who ordered the silence.",
+      "entry": "arrival",
+      "exit": "exit",
+      "nextSector": "the_shattered_relay",
+      "nodes": [
+        {
+          "id": "arrival",
+          "kind": "story",
+          "reference": "c06_s1_arrival",
+          "edges": [
+            {
+              "to": "branch_a",
+              "fuel": 1
+            },
+            {
+              "to": "branch_b",
+              "fuel": 1
+            }
+          ]
+        },
+        {
+          "id": "branch_a",
+          "kind": "pool",
+          "reference": "salvage",
+          "edges": [
+            {
+              "to": "dock",
+              "fuel": 1
+            }
+          ]
+        },
+        {
+          "id": "branch_b",
+          "kind": "pool",
+          "reference": "rescue",
+          "edges": [
+            {
+              "to": "dock",
+              "fuel": 1
+            }
+          ]
+        },
+        {
+          "id": "dock",
+          "kind": "dock",
+          "reference": null,
+          "edges": [
+            {
+              "to": "branch_c",
+              "fuel": 1
+            },
+            {
+              "to": "branch_d",
+              "fuel": 1
+            }
+          ]
+        },
+        {
+          "id": "branch_c",
+          "kind": "pool",
+          "reference": "signal",
+          "edges": [
+            {
+              "to": "archive",
+              "fuel": 1
+            }
+          ]
+        },
+        {
+          "id": "branch_d",
+          "kind": "pool",
+          "reference": "diplomacy",
+          "edges": [
+            {
+              "to": "archive",
+              "fuel": 1
+            }
+          ]
+        },
+        {
+          "id": "archive",
+          "kind": "story",
+          "reference": "c06_s1_archive",
+          "edges": [
+            {
+              "to": "gate",
+              "fuel": 1
+            }
+          ]
+        },
+        {
+          "id": "gate",
+          "kind": "story",
+          "reference": "c06_s1_gate",
+          "edges": [
+            {
+              "to": "exit",
+              "fuel": 1
+            }
+          ]
+        },
+        {
+          "id": "exit",
+          "kind": "story",
+          "reference": "c06_s1_exit",
+          "edges": []
+        }
+      ],
+      "bossId": "drift_warden",
+      "generation": {
+        "poolFallback": [
+          "salvage",
+          "rescue",
+          "signal",
+          "diplomacy"
+        ],
+        "noRepeats": true,
+        "guaranteedDock": "dock",
+        "minimumFuelToDock": 2,
+        "minimumFuelAfterDock": 4,
+        "interSectorFuel": 0
+      }
+    },
+    {
+      "id": "the_shattered_relay",
+      "name": "The Shattered Relay",
+      "objective": "Establish what triggered isolation and recover evidence of the evacuation.",
+      "entry": "arrival",
+      "exit": "exit",
+      "nextSector": "the_quiet_beyond",
+      "nodes": [
+        {
+          "id": "arrival",
+          "kind": "story",
+          "reference": "c06_s2_arrival",
+          "edges": [
+            {
+              "to": "branch_a",
+              "fuel": 1
+            },
+            {
+              "to": "branch_b",
+              "fuel": 1
+            }
+          ]
+        },
+        {
+          "id": "branch_a",
+          "kind": "pool",
+          "reference": "salvage",
+          "edges": [
+            {
+              "to": "dock",
+              "fuel": 1
+            }
+          ]
+        },
+        {
+          "id": "branch_b",
+          "kind": "pool",
+          "reference": "rescue",
+          "edges": [
+            {
+              "to": "dock",
+              "fuel": 1
+            }
+          ]
+        },
+        {
+          "id": "dock",
+          "kind": "dock",
+          "reference": null,
+          "edges": [
+            {
+              "to": "branch_c",
+              "fuel": 1
+            },
+            {
+              "to": "branch_d",
+              "fuel": 1
+            }
+          ]
+        },
+        {
+          "id": "branch_c",
+          "kind": "pool",
+          "reference": "signal",
+          "edges": [
+            {
+              "to": "archive",
+              "fuel": 1
+            }
+          ]
+        },
+        {
+          "id": "branch_d",
+          "kind": "pool",
+          "reference": "diplomacy",
+          "edges": [
+            {
+              "to": "archive",
+              "fuel": 1
+            }
+          ]
+        },
+        {
+          "id": "archive",
+          "kind": "story",
+          "reference": "c06_s2_archive",
+          "edges": [
+            {
+              "to": "gate",
+              "fuel": 1
+            }
+          ]
+        },
+        {
+          "id": "gate",
+          "kind": "story",
+          "reference": "c06_s2_gate",
+          "edges": [
+            {
+              "to": "exit",
+              "fuel": 1
+            }
+          ]
+        },
+        {
+          "id": "exit",
+          "kind": "story",
+          "reference": "c06_s2_exit",
+          "edges": []
+        }
+      ],
+      "bossId": "quarantine_eye",
+      "generation": {
+        "poolFallback": [
+          "salvage",
+          "rescue",
+          "signal",
+          "diplomacy"
+        ],
+        "noRepeats": true,
+        "guaranteedDock": "dock",
+        "minimumFuelToDock": 2,
+        "minimumFuelAfterDock": 4,
+        "interSectorFuel": 0
+      }
+    },
+    {
+      "id": "the_quiet_beyond",
+      "name": "The Quiet Beyond",
+      "objective": "Reach the autonomous source and choose the future of the relay network.",
+      "entry": "arrival",
+      "exit": "exit",
+      "nextSector": null,
+      "nodes": [
+        {
+          "id": "arrival",
+          "kind": "story",
+          "reference": "c06_s3_arrival",
+          "edges": [
+            {
+              "to": "branch_a",
+              "fuel": 1
+            },
+            {
+              "to": "branch_b",
+              "fuel": 1
+            }
+          ]
+        },
+        {
+          "id": "branch_a",
+          "kind": "pool",
+          "reference": "salvage",
+          "edges": [
+            {
+              "to": "dock",
+              "fuel": 1
+            }
+          ]
+        },
+        {
+          "id": "branch_b",
+          "kind": "pool",
+          "reference": "rescue",
+          "edges": [
+            {
+              "to": "dock",
+              "fuel": 1
+            }
+          ]
+        },
+        {
+          "id": "dock",
+          "kind": "dock",
+          "reference": null,
+          "edges": [
+            {
+              "to": "branch_c",
+              "fuel": 1
+            },
+            {
+              "to": "branch_d",
+              "fuel": 1
+            }
+          ]
+        },
+        {
+          "id": "branch_c",
+          "kind": "pool",
+          "reference": "signal",
+          "edges": [
+            {
+              "to": "archive",
+              "fuel": 1
+            }
+          ]
+        },
+        {
+          "id": "branch_d",
+          "kind": "pool",
+          "reference": "diplomacy",
+          "edges": [
+            {
+              "to": "archive",
+              "fuel": 1
+            }
+          ]
+        },
+        {
+          "id": "archive",
+          "kind": "story",
+          "reference": "c06_s3_archive",
+          "edges": [
+            {
+              "to": "gate",
+              "fuel": 1
+            }
+          ]
+        },
+        {
+          "id": "gate",
+          "kind": "story",
+          "reference": "c06_s3_gate",
+          "edges": [
+            {
+              "to": "exit",
+              "fuel": 1
+            }
+          ]
+        },
+        {
+          "id": "exit",
+          "kind": "story",
+          "reference": "c06_final",
+          "edges": []
+        }
+      ],
+      "bossId": "last_gate",
+      "generation": {
+        "poolFallback": [
+          "salvage",
+          "rescue",
+          "signal",
+          "diplomacy"
+        ],
+        "noRepeats": true,
+        "guaranteedDock": "dock",
+        "minimumFuelToDock": 2,
+        "minimumFuelAfterDock": 4,
+        "interSectorFuel": 0
+      }
+    }
+  ],
+  "encounters": [
+    {
+      "id": "c06_s1_arrival",
+      "title": "A Broadcast Without a Sender",
+      "category": "signal",
+      "sectorIds": [
+        "the_drift"
+      ],
+      "oncePerRun": true,
+      "weight": 0,
+      "startSceneId": "start",
+      "scenes": [
+        {
+          "id": "start",
+          "title": "A Broadcast Without a Sender",
+          "text": "The Wayfarer crosses the last marked shipping lane. A maintenance carrier repeats a short packet: isolation active; acknowledgement pending. Civilian traffic is still using local radio. The signal is not a distress voice.",
+          "art": {
+            "path": "assets/events/anomaly.png",
+            "requiredLivingCrewIds": [],
+            "fallbackPath": "assets/events/anomaly.png"
+          },
+          "choices": [
+            {
+              "id": "log",
+              "label": "Record the packet",
+              "preview": "Record a journal note; no cost.",
+              "requirements": [],
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The repeated words establish a direction, not a culprit.",
+                  "effects": [
+                    {
+                      "type": "setStoryFlag",
+                      "id": "heard_first_packet"
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "civilian",
+              "label": "Ask nearby civilian ships",
+              "preview": "Record witness context; no cost.",
+              "requirements": [],
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "Captains report that their local radios still work. Interstellar relays stopped together.",
+                  "effects": [
+                    {
+                      "type": "setStoryFlag",
+                      "id": "civilian_context"
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "continue",
+              "label": "Continue to the plotted route",
+              "preview": "No resources spent.",
+              "requirements": [],
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The bearing remains in the flight plan.",
+                  "effects": [],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c06_s1_archive",
+      "title": "Kestrel: The Shutdown Order",
+      "category": "signal",
+      "sectorIds": [
+        "the_drift"
+      ],
+      "oncePerRun": true,
+      "weight": 0,
+      "startSceneId": "start",
+      "scenes": [
+        {
+          "id": "start",
+          "title": "Kestrel: The Shutdown Order",
+          "text": "A protected terminal at Kestrel preserves the sequence: escalating timing errors, automatic isolation, then a request for operator acknowledgement. The public record omits the initial fault trace. This is evidence of deliberate isolation, not proof of sabotage.",
+          "art": {
+            "path": "assets/events/relay_interior.png",
+            "requiredLivingCrewIds": [],
+            "fallbackPath": "assets/events/relay_interior.png"
+          },
+          "choices": [
+            {
+              "id": "log",
+              "label": "Copy the shutdown record",
+              "preview": "Acquire relay_log; no cost.",
+              "requirements": [],
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The journal records the timestamp and the autonomous isolation command.",
+                  "effects": [
+                    {
+                      "type": "addClue",
+                      "id": "relay_log"
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "map",
+              "label": "Copy the maintenance corridor",
+              "preview": "Acquire echo_map; no cost.",
+              "requirements": [],
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "A service chart shows a surviving route beyond the relay.",
+                  "effects": [
+                    {
+                      "type": "addClue",
+                      "id": "echo_map"
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "both",
+              "label": "Export both records",
+              "preview": "Spend 1 spare part; acquire relay_log and echo_map.",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "parts",
+                  "value": 1
+                }
+              ],
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "A replacement connector permits both exports.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "parts",
+                      "delta": -1
+                    },
+                    {
+                      "type": "addClue",
+                      "id": "relay_log"
+                    },
+                    {
+                      "type": "addClue",
+                      "id": "echo_map"
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c06_s1_gate",
+      "title": "The Warden at the Crossing",
+      "category": "signal",
+      "sectorIds": [
+        "the_drift"
+      ],
+      "oncePerRun": true,
+      "weight": 0,
+      "startSceneId": "start",
+      "scenes": [
+        {
+          "id": "start",
+          "title": "The Warden at the Crossing",
+          "text": "A blockade ship has been instructed to keep unverified vessels away from the next sector. It offers an escorted transit under inspection, or the Wayfarer can use a documented maintenance corridor. Refusing both leads to a fight.",
+          "art": {
+            "path": "assets/events/relay_interior.png",
+            "requiredLivingCrewIds": [],
+            "fallbackPath": "assets/events/relay_interior.png"
+          },
+          "choices": [
+            {
+              "id": "credential",
+              "label": "Present the relevant record",
+              "preview": "Requires echo_map; no fight or salvage.",
+              "requirements": [
+                {
+                  "type": "hasClue",
+                  "id": "echo_map"
+                }
+              ],
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The guardian verifies the record and opens the crossing.",
+                  "effects": [
+                    {
+                      "type": "setStoryFlag",
+                      "id": "c06_s1_credential_pass"
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "escort",
+              "label": "Accept escorted passage",
+              "preview": "No cost or combat salvage; crossing opens.",
+              "requirements": [],
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The guardian escorts the Wayfarer past its restricted installations. No additional obligation is imposed.",
+                  "effects": [
+                    {
+                      "type": "setStoryFlag",
+                      "id": "c06_s1_escort_pass"
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "fight",
+              "label": "Force the crossing",
+              "preview": "Start guardian combat. Victory opens crossing; retreat follows normal route rules.",
+              "requirements": [],
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The guardian switches to defence mode.",
+                  "effects": [],
+                  "next": {
+                    "type": "combat",
+                    "enemyId": "drift_warden"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c06_s1_exit",
+      "title": "Beyond Kestrel",
+      "category": "signal",
+      "sectorIds": [
+        "the_drift"
+      ],
+      "oncePerRun": true,
+      "weight": 0,
+      "startSceneId": "start",
+      "scenes": [
+        {
+          "id": "start",
+          "title": "Beyond Kestrel",
+          "text": "Kestrel confirms that the packet is originating farther beyond the charted network. A surviving route leads to the Shattered Relay.",
+          "art": {
+            "path": "assets/events/relay_interior.png",
+            "requiredLivingCrewIds": [],
+            "fallbackPath": "assets/events/relay_interior.png"
+          },
+          "choices": [
+            {
+              "id": "announce",
+              "label": "Share the route with civilian captains",
+              "preview": "Record an open-route commitment; no cost.",
+              "requirements": [],
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The route notice warns captains that its safety is provisional.",
+                  "effects": [
+                    {
+                      "type": "setStoryFlag",
+                      "id": "shared_route"
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "quiet",
+              "label": "Keep the route private",
+              "preview": "No cost or standing change.",
+              "requirements": [],
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The Wayfarer retains the chart for its own expedition.",
+                  "effects": [],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c06_s2_arrival",
+      "title": "The Empty Shift",
+      "category": "signal",
+      "sectorIds": [
+        "the_shattered_relay"
+      ],
+      "oncePerRun": true,
+      "weight": 0,
+      "startSceneId": "start",
+      "scenes": [
+        {
+          "id": "start",
+          "title": "The Empty Shift",
+          "text": "The relay ring is intact in places. Its crew quarters are empty, with evacuation arrows still lit. An automatic recording says human control was suspended after a fault propagated through the timing network.",
+          "art": {
+            "path": "assets/events/anomaly.png",
+            "requiredLivingCrewIds": [],
+            "fallbackPath": "assets/events/anomaly.png"
+          },
+          "choices": [
+            {
+              "id": "search",
+              "label": "Review the evacuation signs",
+              "preview": "Record evacuation context; no cost.",
+              "requirements": [],
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The signs lead away from the control room; the operators were ordered out.",
+                  "effects": [
+                    {
+                      "type": "setStoryFlag",
+                      "id": "evacuation_context"
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "inspect",
+              "label": "Inspect the timing hardware",
+              "preview": "Record fault context; no cost.",
+              "requirements": [],
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "A diagnostic display shows the same error returning through multiple relays.",
+                  "effects": [
+                    {
+                      "type": "setStoryFlag",
+                      "id": "timing_context"
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "continue",
+              "label": "Continue the investigation",
+              "preview": "No resources spent.",
+              "requirements": [],
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The Wayfarer follows the signal toward the surviving archive.",
+                  "effects": [],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c06_s2_archive",
+      "title": "The Last Human Shift",
+      "category": "signal",
+      "sectorIds": [
+        "the_shattered_relay"
+      ],
+      "oncePerRun": true,
+      "weight": 0,
+      "startSceneId": "start",
+      "scenes": [
+        {
+          "id": "start",
+          "title": "The Last Human Shift",
+          "text": "The archive contains the fault trace and the last shift roster. The network tried to synchronise with a corrupted clock; its correction amplified the error until a safety threshold tripped. An evacuation order preceded the final isolation. No human restart approval followed.",
+          "art": {
+            "path": "assets/events/relay_interior.png",
+            "requiredLivingCrewIds": [],
+            "fallbackPath": "assets/events/relay_interior.png"
+          },
+          "choices": [
+            {
+              "id": "manifest",
+              "label": "Copy the evacuation register",
+              "preview": "Acquire crew_manifest; no cost.",
+              "requirements": [],
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The surviving roster identifies the operators and their reassignment.",
+                  "effects": [
+                    {
+                      "type": "addClue",
+                      "id": "crew_manifest"
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "fault",
+              "label": "Copy the complete fault trace",
+              "preview": "Acquire relay_log; no cost.",
+              "requirements": [],
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The trace establishes that the failsafe reacted to a real cascade.",
+                  "effects": [
+                    {
+                      "type": "addClue",
+                      "id": "relay_log"
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "key",
+              "label": "Recover the service token",
+              "preview": "Spend 1 spare part; acquire source_key.",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "parts",
+                  "value": 1
+                }
+              ],
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The recovered terminal yields a valid maintenance credential.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "parts",
+                      "delta": -1
+                    },
+                    {
+                      "type": "addClue",
+                      "id": "source_key"
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c06_s2_gate",
+      "title": "The Quarantine Eye",
+      "category": "signal",
+      "sectorIds": [
+        "the_shattered_relay"
+      ],
+      "oncePerRun": true,
+      "weight": 0,
+      "startSceneId": "start",
+      "scenes": [
+        {
+          "id": "start",
+          "title": "The Quarantine Eye",
+          "text": "A quarantine guardian warns that outbound links remain locked. The evacuation register can establish civilian transit eligibility. Otherwise an inspected, noncombat departure is offered. Refusing inspection invokes its defence routine.",
+          "art": {
+            "path": "assets/events/relay_interior.png",
+            "requiredLivingCrewIds": [],
+            "fallbackPath": "assets/events/relay_interior.png"
+          },
+          "choices": [
+            {
+              "id": "credential",
+              "label": "Present the relevant record",
+              "preview": "Requires crew_manifest; no fight or salvage.",
+              "requirements": [
+                {
+                  "type": "hasClue",
+                  "id": "crew_manifest"
+                }
+              ],
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The guardian verifies the record and opens the crossing.",
+                  "effects": [
+                    {
+                      "type": "setStoryFlag",
+                      "id": "c06_s2_credential_pass"
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "escort",
+              "label": "Accept escorted passage",
+              "preview": "No cost or combat salvage; crossing opens.",
+              "requirements": [],
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The guardian escorts the Wayfarer past its restricted installations. No additional obligation is imposed.",
+                  "effects": [
+                    {
+                      "type": "setStoryFlag",
+                      "id": "c06_s2_escort_pass"
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "fight",
+              "label": "Force the crossing",
+              "preview": "Start guardian combat. Victory opens crossing; retreat follows normal route rules.",
+              "requirements": [],
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The guardian switches to defence mode.",
+                  "effects": [],
+                  "next": {
+                    "type": "combat",
+                    "enemyId": "quarantine_eye"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c06_s2_exit",
+      "title": "The Waiting Machine",
+      "category": "signal",
+      "sectorIds": [
+        "the_shattered_relay"
+      ],
+      "oncePerRun": true,
+      "weight": 0,
+      "startSceneId": "start",
+      "scenes": [
+        {
+          "id": "start",
+          "title": "The Waiting Machine",
+          "text": "A final queued request reveals the controller has never received human acknowledgement. The Wayfarer can reach it through a local service corridor.",
+          "art": {
+            "path": "assets/events/relay_interior.png",
+            "requiredLivingCrewIds": [],
+            "fallbackPath": "assets/events/relay_interior.png"
+          },
+          "choices": [
+            {
+              "id": "preserve",
+              "label": "Preserve the evidence for review",
+              "preview": "Record evidence preservation; no cost.",
+              "requirements": [],
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The raw records remain intact, with their uncertainties noted.",
+                  "effects": [
+                    {
+                      "type": "setStoryFlag",
+                      "id": "preserved_evidence"
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "continue",
+              "label": "Proceed without a public commitment",
+              "preview": "No cost.",
+              "requirements": [],
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The records remain in the journal.",
+                  "effects": [],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c06_s3_arrival",
+      "title": "The Signal Has a Name",
+      "category": "signal",
+      "sectorIds": [
+        "the_quiet_beyond"
+      ],
+      "oncePerRun": true,
+      "weight": 0,
+      "startSceneId": "start",
+      "scenes": [
+        {
+          "id": "start",
+          "title": "The Signal Has a Name",
+          "text": "A service beacon identifies the source as LANTERN, the autonomous network safety controller. It is transmitting maintenance requests, not calling ships to rescue it. Local systems still operate independently.",
+          "art": {
+            "path": "assets/events/anomaly.png",
+            "requiredLivingCrewIds": [],
+            "fallbackPath": "assets/events/anomaly.png"
+          },
+          "choices": [
+            {
+              "id": "reply",
+              "label": "Acknowledge receipt only",
+              "preview": "Record a read-only acknowledgement; no cost.",
+              "requirements": [],
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "LANTERN confirms receipt without changing the isolation order.",
+                  "effects": [
+                    {
+                      "type": "setStoryFlag",
+                      "id": "acknowledged_lantern"
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "observe",
+              "label": "Observe without transmitting",
+              "preview": "Record a passive observation; no cost.",
+              "requirements": [],
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The controller continues broadcasting on its isolated service channel.",
+                  "effects": [
+                    {
+                      "type": "setStoryFlag",
+                      "id": "observed_lantern"
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "continue",
+              "label": "Follow the local service route",
+              "preview": "No resources spent.",
+              "requirements": [],
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The Wayfarer approaches the final maintenance archive.",
+                  "effects": [],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c06_s3_archive",
+      "title": "The Restart Procedure",
+      "category": "signal",
+      "sectorIds": [
+        "the_quiet_beyond"
+      ],
+      "oncePerRun": true,
+      "weight": 0,
+      "startSceneId": "start",
+      "scenes": [
+        {
+          "id": "start",
+          "title": "The Restart Procedure",
+          "text": "The maintenance archive describes three safe administrative paths: test a restart with authorisation, maintain isolation, or permanently sever the controller. A restart can be verified locally before links reopen. Destroying the controller will not reconnect the network.",
+          "art": {
+            "path": "assets/events/relay_interior.png",
+            "requiredLivingCrewIds": [],
+            "fallbackPath": "assets/events/relay_interior.png"
+          },
+          "choices": [
+            {
+              "id": "key",
+              "label": "Copy the service credential",
+              "preview": "Acquire source_key; no cost.",
+              "requirements": [],
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "An archived token authorises a controlled restart.",
+                  "effects": [
+                    {
+                      "type": "addClue",
+                      "id": "source_key"
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "map",
+              "label": "Copy the physical isolation diagram",
+              "preview": "Acquire echo_map; no cost.",
+              "requirements": [],
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The diagram shows how to sever the controller without reconnecting the relays.",
+                  "effects": [
+                    {
+                      "type": "addClue",
+                      "id": "echo_map"
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "both",
+              "label": "Recover the full service bundle",
+              "preview": "Spend 1 spare part; acquire source_key and relay_log.",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "parts",
+                  "value": 1
+                }
+              ],
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The spare connector enables a complete download.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "parts",
+                      "delta": -1
+                    },
+                    {
+                      "type": "addClue",
+                      "id": "source_key"
+                    },
+                    {
+                      "type": "addClue",
+                      "id": "relay_log"
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c06_s3_gate",
+      "title": "The Last Gate",
+      "category": "signal",
+      "sectorIds": [
+        "the_quiet_beyond"
+      ],
+      "oncePerRun": true,
+      "weight": 0,
+      "startSceneId": "start",
+      "scenes": [
+        {
+          "id": "start",
+          "title": "The Last Gate",
+          "text": "LANTERN’s final guardian protects the local service port. A valid maintenance token permits independent transit. Otherwise the guardian offers an escorted read-only approach to the controller. Forcing the gate triggers its defence sequence.",
+          "art": {
+            "path": "assets/events/relay_interior.png",
+            "requiredLivingCrewIds": [],
+            "fallbackPath": "assets/events/relay_interior.png"
+          },
+          "choices": [
+            {
+              "id": "credential",
+              "label": "Present the relevant record",
+              "preview": "Requires source_key; no fight or salvage.",
+              "requirements": [
+                {
+                  "type": "hasClue",
+                  "id": "source_key"
+                }
+              ],
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The guardian verifies the record and opens the crossing.",
+                  "effects": [
+                    {
+                      "type": "setStoryFlag",
+                      "id": "c06_s3_credential_pass"
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "escort",
+              "label": "Accept escorted passage",
+              "preview": "No cost or combat salvage; crossing opens.",
+              "requirements": [],
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The guardian escorts the Wayfarer past its restricted installations. No additional obligation is imposed.",
+                  "effects": [
+                    {
+                      "type": "setStoryFlag",
+                      "id": "c06_s3_escort_pass"
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "fight",
+              "label": "Force the crossing",
+              "preview": "Start guardian combat. Victory opens crossing; retreat follows normal route rules.",
+              "requirements": [],
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The guardian switches to defence mode.",
+                  "effects": [],
+                  "next": {
+                    "type": "combat",
+                    "enemyId": "last_gate"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "finale": {
+    "id": "c06_final",
+    "scene": {
+      "id": "final",
+      "title": "The Last Decision",
+      "text": "LANTERN opens its read-only record. A corrupted timing reference produced a cascading feedback fault. The autonomous failsafe isolated the network exactly as designed. Human operators evacuated; their restart approval never arrived. The recurring signal was a maintenance request. No outside attacker is established. The controller offers three resolutions. None restores the dead, and none requires immediate action.",
+      "art": {
+        "path": "assets/events/relay_interior.png",
+        "requiredLivingCrewIds": [],
+        "fallbackPath": "assets/events/relay_interior.png"
+      },
+      "choices": [
+        {
+          "id": "restore",
+          "label": "Restore under controlled tests",
+          "requirements": {
+            "any": [
+              {
+                "hasClue": "source_key"
+              },
+              {
+                "standingAtLeast": {
+                  "relay_authority": 2
+                }
+              }
+            ]
+          },
+          "preview": "No hull cost; reconnect only after local safety tests. Ending variant preview reflects evidence and standing.",
+          "confirm": true,
+          "endingId": "restore",
+          "variantOrder": [
+            "restore_verified",
+            "restore_supervised"
+          ]
+        },
+        {
+          "id": "isolate",
+          "label": "Maintain isolation",
+          "requirements": {
+            "always": true
+          },
+          "preview": "No resource cost; retain the controller and keep interstellar relays disconnected.",
+          "confirm": true,
+          "endingId": "isolate",
+          "variantOrder": [
+            "isolate_cooperative",
+            "isolate_solitary"
+          ]
+        },
+        {
+          "id": "destroy",
+          "label": "Destroy the controller",
+          "requirements": {
+            "all": [
+              {
+                "hullAtLeast": 4
+              },
+              {
+                "any": [
+                  {
+                    "hasClue": "echo_map"
+                  },
+                  {
+                    "workingPoweredWeapons": true
+                  }
+                ]
+              }
+            ]
+          },
+          "preview": "Lose 3 hull; sever the controller without reconnecting the network.",
+          "confirm": true,
+          "endingId": "destroy",
+          "variantOrder": [
+            "destroy"
+          ],
+          "effects": [
+            {
+              "type": "hullDelta",
+              "delta": -3
+            }
+          ]
+        }
+      ]
+    },
+    "variants": [
+      {
+        "id": "restore_verified",
+        "endingId": "restore",
+        "title": "A Signal for Everyone",
+        "condition": {
+          "all": [
+            {
+              "hasClue": "source_key"
+            },
+            {
+              "hasClue": "relay_log"
+            },
+            {
+              "standingAtLeast": {
+                "free_haulers": 2
+              }
+            }
+          ]
+        },
+        "text": "LANTERN tests the corrected timing sequence against the preserved fault trace. The first isolated link passes. Civilian captains carry the public test record to nearby systems. Only links that pass the same checks reopen; the old network is not simply switched back on.",
+        "cost": "The restored network is slow and incomplete. Communities must agree on common safety checks.",
+        "future": "A civilian review assembly and independent technicians share oversight of the restart."
+      },
+      {
+        "id": "restore_supervised",
+        "endingId": "restore",
+        "title": "The First Reply",
+        "condition": {
+          "always": true
+        },
+        "text": "The authorised restart begins with a local test and a manual isolation override. One distant relay answers. The Authority offers its surviving maintenance crews to supervise later reconnections; where it has no support, local operators retain control.",
+        "cost": "Recovery is uneven and oversight remains contested. Some stations decline reconnection.",
+        "future": "Interstellar communication resumes gradually under supervised tests."
+      },
+      {
+        "id": "isolate_cooperative",
+        "endingId": "isolate",
+        "title": "Many Small Lights",
+        "condition": {
+          "all": [
+            {
+              "hasClue": "crew_manifest"
+            },
+            {
+              "any": [
+                {
+                  "standingAtLeast": {
+                    "free_haulers": 2
+                  }
+                },
+                {
+                  "standingAtLeast": {
+                    "choir_of_silence": 2
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "text": "LANTERN maintains the isolation order. Using the evacuation register and willing contacts, the Wayfarer carries local communication protocols and missing-person records between communities. No interstellar link is reopened.",
+        "cost": "Messages travel with ships. Isolated communities remain vulnerable to shortages.",
+        "future": "A voluntary exchange of local records and rescue routes grows without a central relay."
+      },
+      {
+        "id": "isolate_solitary",
+        "endingId": "isolate",
+        "title": "The Long Silence",
+        "condition": {
+          "always": true
+        },
+        "text": "The Wayfarer confirms isolation and leaves the controller operational. LANTERN stops requesting restart acknowledgement and retains the fault archive. The crew departs through the service corridor as local beacons continue blinking.",
+        "cost": "No interstellar communications return. Rescue and commerce still depend on individual ships.",
+        "future": "The network remains contained while communities decide their own futures."
+      },
+      {
+        "id": "destroy",
+        "endingId": "destroy",
+        "title": "The Last Transmission",
+        "condition": {
+          "always": true
+        },
+        "text": "The Wayfarer severs the controller from its relays. A final local acknowledgement ends. The quarantined relays remain disconnected; destroying LANTERN does not repair the original timing fault. The crew carries any evidence it saved away from the debris.",
+        "cost": "The discharge costs 3 hull. The controller and its unexported records are lost permanently.",
+        "future": "Future generations must build a different system without the old automatic safeguards."
+      }
+    ],
+    "clues": {
+      "relay_log": "Verified shutdown and fault records; establishes deliberate isolation and the cascade.",
+      "echo_map": "Maintenance corridor and physical isolation diagrams; enables alternative access and destruction.",
+      "crew_manifest": "Evacuation roster and operator identities; supports civilian testimony and safe transit.",
+      "source_key": "Valid maintenance authorisation; permits controlled restart and guardian bypass."
+    }
+  },
+  "debrief": {
+    "crewSource": "crew.content02.json",
+    "neverRecruited": "omit",
+    "statusPriority": [
+      "dead",
+      "down",
+      "ok"
+    ],
+    "downText": "Survived the expedition incapacitated; treatment still needed.",
+    "include": [
+      "ending title",
+      "ending narrative",
+      "cost",
+      "future",
+      "route",
+      "jumps",
+      "fuelUsed",
+      "suppliesUsed",
+      "scrapEarned",
+      "enemiesDefeated",
+      "retreats",
+      "hullLost",
+      "clues",
+      "factionStanding",
+      "crew fate",
+      "personal quest completion"
+    ]
+  },
+  "rules": {
+    "scope": "full campaign only; preserve existing vertical slice",
+    "factionAliases": {
+      "relay_authority": "authority",
+      "free_haulers": "haulers",
+      "choir_of_silence": "choir"
+    },
+    "endingVariantPolicy": "first matching condition in explicitly displayed variant order; no RNG",
+    "storyFlags": "run-scoped idempotent set, never affects core control availability",
+    "guardianBypass": "escorted passage always available before combat; no rewards or XP from combat; resolve gate once",
+    "poolSelection": "seeded eligible encounter ID, stored before display; no repeats, use safe no-reward fallback if pool exhausted",
+    "spoilerGates": {
+      "c01_096": "the_shattered_relay",
+      "c01_097": "the_shattered_relay",
+      "c01_098": "the_quiet_beyond",
+      "c01_099": "the_quiet_beyond",
+      "c01_100": "the_quiet_beyond"
+    },
+    "guardianRetreat": "normal retreat to exit counts as an escaped crossing, no victory rewards; use existing retreat validation and charge fuel once",
+    "transition": "exit resolved before sector transition; no additional jump cost or upkeep on transition; save atomically",
+    "finalTruth": "always reveal core explanation, even without any clue; no ending depends on optional crew presence"
+  }
+}
