@@ -1,0 +1,48 @@
+{
+  "batch": "ART07",
+  "runtime_base": "public/assets/branding/",
+  "assets": [
+    {
+      "path": "public/assets/branding/app_icon.png",
+      "width": 512,
+      "height": 512,
+      "sha256": "75911c685bbe531d4080b2c7336f4ec7e38d4add3668e4538f45afe598ba9a38"
+    },
+    {
+      "path": "public/assets/branding/itch_banner.png",
+      "width": 1920,
+      "height": 620,
+      "sha256": "6b3ccdc26989e4f470ea11232fcd80f197957a10fdafa1614f2c02b4d74b75f2"
+    },
+    {
+      "path": "public/assets/branding/itch_cover.png",
+      "width": 630,
+      "height": 500,
+      "sha256": "cf6a7566e833c69efd0026d1af51942b5f48a8c9af1ae3158b80dfabc40a496b"
+    },
+    {
+      "path": "public/assets/branding/key_art.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "1cec7981c3a426fd3b47e972e7e972f85f581d12e8c3a9657d8259936f9bbf14"
+    },
+    {
+      "path": "public/assets/branding/logo.png",
+      "width": 1000,
+      "height": 420,
+      "sha256": "f1e65e323f7ca186a7c6f328f790da3a3d024aa41448884718860e28e6b39572"
+    },
+    {
+      "path": "public/assets/branding/logo_light_background.png",
+      "width": 1000,
+      "height": 420,
+      "sha256": "b838b4a4a06e1053fb938cd3c01c12339265f92f0a8d44b2814040d27e3a8d67"
+    },
+    {
+      "path": "public/assets/branding/title_background.png",
+      "width": 1600,
+      "height": 900,
+      "sha256": "f246c96a5f7669273875aac18ac1072dfaf41e921227418794e511e1a8d91101"
+    }
+  ]
+}
