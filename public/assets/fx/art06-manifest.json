@@ -1,0 +1,629 @@
+{
+  "pack": "ART06",
+  "version": 1,
+  "frameLayout": "horizontal row, 0-based frames",
+  "coordinateSpace": "pixels; anchor is frame-local",
+  "assets": [
+    {
+      "id": "pulse_laser",
+      "path": "assets/fx/pulse_laser.png",
+      "staticPath": "assets/fx/pulse_laser_static.png",
+      "width": 512,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frameCount": 8,
+      "frameDurationMs": 65,
+      "loop": false,
+      "anchor": {
+        "x": 32,
+        "y": 32
+      },
+      "staticFrame": 3,
+      "transparent": true,
+      "description": "Pulse laser projectile; renderer moves the sprite from source to target.",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 128,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 192,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 256,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 320,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 384,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 448,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        }
+      ]
+    },
+    {
+      "id": "missile",
+      "path": "assets/fx/missile.png",
+      "staticPath": "assets/fx/missile_static.png",
+      "width": 512,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frameCount": 8,
+      "frameDurationMs": 75,
+      "loop": true,
+      "anchor": {
+        "x": 32,
+        "y": 32
+      },
+      "staticFrame": 3,
+      "transparent": true,
+      "description": "Missile projectile, nose right; use only when supported by the combat event.",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 128,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 192,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 256,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 320,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 384,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 448,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        }
+      ]
+    },
+    {
+      "id": "shield_hit",
+      "path": "assets/fx/shield_hit.png",
+      "staticPath": "assets/fx/shield_hit_static.png",
+      "width": 512,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frameCount": 8,
+      "frameDurationMs": 70,
+      "loop": false,
+      "anchor": {
+        "x": 32,
+        "y": 32
+      },
+      "staticFrame": 3,
+      "transparent": true,
+      "description": "Shield impact at target.",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 128,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 192,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 256,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 320,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 384,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 448,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        }
+      ]
+    },
+    {
+      "id": "impact",
+      "path": "assets/fx/impact.png",
+      "staticPath": "assets/fx/impact_static.png",
+      "width": 512,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frameCount": 8,
+      "frameDurationMs": 65,
+      "loop": false,
+      "anchor": {
+        "x": 32,
+        "y": 32
+      },
+      "staticFrame": 2,
+      "transparent": true,
+      "description": "Hull impact at target.",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 128,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 192,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 256,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 320,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 384,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 448,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        }
+      ]
+    },
+    {
+      "id": "explosion",
+      "path": "assets/fx/explosion.png",
+      "staticPath": "assets/fx/explosion_static.png",
+      "width": 512,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frameCount": 8,
+      "frameDurationMs": 90,
+      "loop": false,
+      "anchor": {
+        "x": 32,
+        "y": 32
+      },
+      "staticFrame": 3,
+      "transparent": true,
+      "description": "Ship destruction or major impact.",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 128,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 192,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 256,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 320,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 384,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 448,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        }
+      ]
+    },
+    {
+      "id": "hull_breach",
+      "path": "assets/fx/hull_breach.png",
+      "staticPath": "assets/fx/hull_breach_static.png",
+      "width": 512,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frameCount": 8,
+      "frameDurationMs": 125,
+      "loop": true,
+      "anchor": {
+        "x": 32,
+        "y": 32
+      },
+      "staticFrame": 2,
+      "transparent": true,
+      "description": "Persistent room breach marker.",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 128,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 192,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 256,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 320,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 384,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 448,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        }
+      ]
+    },
+    {
+      "id": "engine_burn",
+      "path": "assets/fx/engine_burn.png",
+      "staticPath": "assets/fx/engine_burn_static.png",
+      "width": 512,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frameCount": 8,
+      "frameDurationMs": 85,
+      "loop": true,
+      "anchor": {
+        "x": 49,
+        "y": 32
+      },
+      "staticFrame": 3,
+      "transparent": true,
+      "description": "Engine exhaust, left-facing trail; anchor at exhaust port.",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 128,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 192,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 256,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 320,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 384,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 448,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        }
+      ]
+    },
+    {
+      "id": "repair",
+      "path": "assets/fx/repair.png",
+      "staticPath": "assets/fx/repair_static.png",
+      "width": 512,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frameCount": 8,
+      "frameDurationMs": 100,
+      "loop": false,
+      "anchor": {
+        "x": 32,
+        "y": 32
+      },
+      "staticFrame": 2,
+      "transparent": true,
+      "description": "Damage control or system repair feedback.",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 128,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 192,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 256,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 320,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 384,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 448,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        }
+      ]
+    },
+    {
+      "id": "fire",
+      "path": "assets/fx/fire.png",
+      "staticPath": "assets/fx/fire_static.png",
+      "width": 512,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frameCount": 8,
+      "frameDurationMs": 110,
+      "loop": true,
+      "anchor": {
+        "x": 32,
+        "y": 32
+      },
+      "staticFrame": 3,
+      "transparent": true,
+      "description": "Persistent fire marker for affected room.",
+      "frames": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 64,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 128,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 192,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 256,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 320,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 384,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 448,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        }
+      ]
+    }
+  ]
+}
