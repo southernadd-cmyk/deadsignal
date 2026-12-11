@@ -1,0 +1,827 @@
+[
+  {
+    "state": {
+      "clues": [],
+      "standing": {
+        "choir_of_silence": -3,
+        "free_haulers": -3,
+        "relay_authority": -3
+      },
+      "hull": 1,
+      "weapons": false
+    },
+    "expected": {
+      "isolate": "isolate_solitary"
+    }
+  },
+  {
+    "state": {
+      "clues": [],
+      "standing": {
+        "choir_of_silence": -1,
+        "free_haulers": 1,
+        "relay_authority": -3
+      },
+      "hull": 1,
+      "weapons": true
+    },
+    "expected": {
+      "isolate": "isolate_solitary"
+    }
+  },
+  {
+    "state": {
+      "clues": [],
+      "standing": {
+        "choir_of_silence": 2,
+        "free_haulers": -2,
+        "relay_authority": -3
+      },
+      "hull": 3,
+      "weapons": false
+    },
+    "expected": {
+      "isolate": "isolate_solitary"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "source_key"
+      ],
+      "standing": {
+        "choir_of_silence": -3,
+        "free_haulers": 2,
+        "relay_authority": -3
+      },
+      "hull": 3,
+      "weapons": true
+    },
+    "expected": {
+      "restore": "restore_supervised",
+      "isolate": "isolate_solitary"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "source_key"
+      ],
+      "standing": {
+        "choir_of_silence": 0,
+        "free_haulers": -1,
+        "relay_authority": -3
+      },
+      "hull": 4,
+      "weapons": false
+    },
+    "expected": {
+      "restore": "restore_supervised",
+      "isolate": "isolate_solitary"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "source_key"
+      ],
+      "standing": {
+        "choir_of_silence": 2,
+        "free_haulers": 3,
+        "relay_authority": -3
+      },
+      "hull": 4,
+      "weapons": true
+    },
+    "expected": {
+      "restore": "restore_supervised",
+      "isolate": "isolate_solitary",
+      "destroy": "destroy"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "relay_log"
+      ],
+      "standing": {
+        "choir_of_silence": -2,
+        "free_haulers": 0,
+        "relay_authority": -3
+      },
+      "hull": 30,
+      "weapons": false
+    },
+    "expected": {
+      "isolate": "isolate_solitary"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "relay_log"
+      ],
+      "standing": {
+        "choir_of_silence": 1,
+        "free_haulers": -3,
+        "relay_authority": -3
+      },
+      "hull": 30,
+      "weapons": true
+    },
+    "expected": {
+      "isolate": "isolate_solitary",
+      "destroy": "destroy"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "relay_log"
+      ],
+      "standing": {
+        "choir_of_silence": 3,
+        "free_haulers": 1,
+        "relay_authority": -2
+      },
+      "hull": 1,
+      "weapons": false
+    },
+    "expected": {
+      "isolate": "isolate_solitary"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "relay_log",
+        "source_key"
+      ],
+      "standing": {
+        "choir_of_silence": -1,
+        "free_haulers": -2,
+        "relay_authority": -2
+      },
+      "hull": 1,
+      "weapons": true
+    },
+    "expected": {
+      "restore": "restore_supervised",
+      "isolate": "isolate_solitary"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "relay_log",
+        "source_key"
+      ],
+      "standing": {
+        "choir_of_silence": 1,
+        "free_haulers": 2,
+        "relay_authority": -2
+      },
+      "hull": 3,
+      "weapons": false
+    },
+    "expected": {
+      "restore": "restore_verified",
+      "isolate": "isolate_solitary"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "echo_map"
+      ],
+      "standing": {
+        "choir_of_silence": -3,
+        "free_haulers": -1,
+        "relay_authority": -2
+      },
+      "hull": 3,
+      "weapons": true
+    },
+    "expected": {
+      "isolate": "isolate_solitary"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "echo_map"
+      ],
+      "standing": {
+        "choir_of_silence": -1,
+        "free_haulers": 3,
+        "relay_authority": -2
+      },
+      "hull": 4,
+      "weapons": false
+    },
+    "expected": {
+      "isolate": "isolate_solitary",
+      "destroy": "destroy"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "echo_map"
+      ],
+      "standing": {
+        "choir_of_silence": 2,
+        "free_haulers": 0,
+        "relay_authority": -2
+      },
+      "hull": 4,
+      "weapons": true
+    },
+    "expected": {
+      "isolate": "isolate_solitary",
+      "destroy": "destroy"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "echo_map",
+        "source_key"
+      ],
+      "standing": {
+        "choir_of_silence": -2,
+        "free_haulers": -3,
+        "relay_authority": -2
+      },
+      "hull": 30,
+      "weapons": false
+    },
+    "expected": {
+      "restore": "restore_supervised",
+      "isolate": "isolate_solitary",
+      "destroy": "destroy"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "echo_map",
+        "source_key"
+      ],
+      "standing": {
+        "choir_of_silence": 0,
+        "free_haulers": 1,
+        "relay_authority": -2
+      },
+      "hull": 30,
+      "weapons": true
+    },
+    "expected": {
+      "restore": "restore_supervised",
+      "isolate": "isolate_solitary",
+      "destroy": "destroy"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "echo_map",
+        "source_key"
+      ],
+      "standing": {
+        "choir_of_silence": 3,
+        "free_haulers": -2,
+        "relay_authority": -1
+      },
+      "hull": 1,
+      "weapons": false
+    },
+    "expected": {
+      "restore": "restore_supervised",
+      "isolate": "isolate_solitary"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "echo_map",
+        "relay_log"
+      ],
+      "standing": {
+        "choir_of_silence": -2,
+        "free_haulers": 2,
+        "relay_authority": -1
+      },
+      "hull": 1,
+      "weapons": true
+    },
+    "expected": {
+      "isolate": "isolate_solitary"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "echo_map",
+        "relay_log"
+      ],
+      "standing": {
+        "choir_of_silence": 1,
+        "free_haulers": -1,
+        "relay_authority": -1
+      },
+      "hull": 3,
+      "weapons": false
+    },
+    "expected": {
+      "isolate": "isolate_solitary"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "echo_map",
+        "relay_log"
+      ],
+      "standing": {
+        "choir_of_silence": 3,
+        "free_haulers": 3,
+        "relay_authority": -1
+      },
+      "hull": 3,
+      "weapons": true
+    },
+    "expected": {
+      "isolate": "isolate_solitary"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "echo_map",
+        "relay_log",
+        "source_key"
+      ],
+      "standing": {
+        "choir_of_silence": -1,
+        "free_haulers": 0,
+        "relay_authority": -1
+      },
+      "hull": 4,
+      "weapons": false
+    },
+    "expected": {
+      "restore": "restore_supervised",
+      "isolate": "isolate_solitary",
+      "destroy": "destroy"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "echo_map",
+        "relay_log",
+        "source_key"
+      ],
+      "standing": {
+        "choir_of_silence": 2,
+        "free_haulers": -3,
+        "relay_authority": -1
+      },
+      "hull": 4,
+      "weapons": true
+    },
+    "expected": {
+      "restore": "restore_supervised",
+      "isolate": "isolate_solitary",
+      "destroy": "destroy"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "crew_manifest"
+      ],
+      "standing": {
+        "choir_of_silence": -3,
+        "free_haulers": 1,
+        "relay_authority": -1
+      },
+      "hull": 30,
+      "weapons": false
+    },
+    "expected": {
+      "isolate": "isolate_solitary"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "crew_manifest"
+      ],
+      "standing": {
+        "choir_of_silence": 0,
+        "free_haulers": -2,
+        "relay_authority": -1
+      },
+      "hull": 30,
+      "weapons": true
+    },
+    "expected": {
+      "isolate": "isolate_solitary",
+      "destroy": "destroy"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "crew_manifest"
+      ],
+      "standing": {
+        "choir_of_silence": 2,
+        "free_haulers": 2,
+        "relay_authority": 0
+      },
+      "hull": 1,
+      "weapons": false
+    },
+    "expected": {
+      "isolate": "isolate_cooperative"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "crew_manifest",
+        "source_key"
+      ],
+      "standing": {
+        "choir_of_silence": -2,
+        "free_haulers": -1,
+        "relay_authority": 0
+      },
+      "hull": 1,
+      "weapons": true
+    },
+    "expected": {
+      "restore": "restore_supervised",
+      "isolate": "isolate_solitary"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "crew_manifest",
+        "source_key"
+      ],
+      "standing": {
+        "choir_of_silence": 0,
+        "free_haulers": 3,
+        "relay_authority": 0
+      },
+      "hull": 3,
+      "weapons": false
+    },
+    "expected": {
+      "restore": "restore_supervised",
+      "isolate": "isolate_cooperative"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "crew_manifest",
+        "source_key"
+      ],
+      "standing": {
+        "choir_of_silence": 3,
+        "free_haulers": 0,
+        "relay_authority": 0
+      },
+      "hull": 3,
+      "weapons": true
+    },
+    "expected": {
+      "restore": "restore_supervised",
+      "isolate": "isolate_cooperative"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "crew_manifest",
+        "relay_log"
+      ],
+      "standing": {
+        "choir_of_silence": -1,
+        "free_haulers": -3,
+        "relay_authority": 0
+      },
+      "hull": 4,
+      "weapons": false
+    },
+    "expected": {
+      "isolate": "isolate_solitary"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "crew_manifest",
+        "relay_log"
+      ],
+      "standing": {
+        "choir_of_silence": 1,
+        "free_haulers": 1,
+        "relay_authority": 0
+      },
+      "hull": 4,
+      "weapons": true
+    },
+    "expected": {
+      "isolate": "isolate_solitary",
+      "destroy": "destroy"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "crew_manifest",
+        "relay_log",
+        "source_key"
+      ],
+      "standing": {
+        "choir_of_silence": -3,
+        "free_haulers": -2,
+        "relay_authority": 0
+      },
+      "hull": 30,
+      "weapons": false
+    },
+    "expected": {
+      "restore": "restore_supervised",
+      "isolate": "isolate_solitary"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "crew_manifest",
+        "relay_log",
+        "source_key"
+      ],
+      "standing": {
+        "choir_of_silence": -1,
+        "free_haulers": 2,
+        "relay_authority": 0
+      },
+      "hull": 30,
+      "weapons": true
+    },
+    "expected": {
+      "restore": "restore_verified",
+      "isolate": "isolate_cooperative",
+      "destroy": "destroy"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "crew_manifest",
+        "relay_log",
+        "source_key"
+      ],
+      "standing": {
+        "choir_of_silence": 2,
+        "free_haulers": -1,
+        "relay_authority": 1
+      },
+      "hull": 1,
+      "weapons": false
+    },
+    "expected": {
+      "restore": "restore_supervised",
+      "isolate": "isolate_cooperative"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "crew_manifest",
+        "echo_map"
+      ],
+      "standing": {
+        "choir_of_silence": -3,
+        "free_haulers": 3,
+        "relay_authority": 1
+      },
+      "hull": 1,
+      "weapons": true
+    },
+    "expected": {
+      "isolate": "isolate_cooperative"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "crew_manifest",
+        "echo_map"
+      ],
+      "standing": {
+        "choir_of_silence": 0,
+        "free_haulers": 0,
+        "relay_authority": 1
+      },
+      "hull": 3,
+      "weapons": false
+    },
+    "expected": {
+      "isolate": "isolate_solitary"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "crew_manifest",
+        "echo_map"
+      ],
+      "standing": {
+        "choir_of_silence": 3,
+        "free_haulers": -3,
+        "relay_authority": 1
+      },
+      "hull": 3,
+      "weapons": true
+    },
+    "expected": {
+      "isolate": "isolate_cooperative"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "crew_manifest",
+        "echo_map",
+        "source_key"
+      ],
+      "standing": {
+        "choir_of_silence": -2,
+        "free_haulers": 1,
+        "relay_authority": 1
+      },
+      "hull": 4,
+      "weapons": false
+    },
+    "expected": {
+      "restore": "restore_supervised",
+      "isolate": "isolate_solitary",
+      "destroy": "destroy"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "crew_manifest",
+        "echo_map",
+        "source_key"
+      ],
+      "standing": {
+        "choir_of_silence": 1,
+        "free_haulers": -2,
+        "relay_authority": 1
+      },
+      "hull": 4,
+      "weapons": true
+    },
+    "expected": {
+      "restore": "restore_supervised",
+      "isolate": "isolate_solitary",
+      "destroy": "destroy"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "crew_manifest",
+        "echo_map",
+        "source_key"
+      ],
+      "standing": {
+        "choir_of_silence": 3,
+        "free_haulers": 2,
+        "relay_authority": 1
+      },
+      "hull": 30,
+      "weapons": false
+    },
+    "expected": {
+      "restore": "restore_supervised",
+      "isolate": "isolate_cooperative",
+      "destroy": "destroy"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "crew_manifest",
+        "echo_map",
+        "relay_log"
+      ],
+      "standing": {
+        "choir_of_silence": -1,
+        "free_haulers": -1,
+        "relay_authority": 1
+      },
+      "hull": 30,
+      "weapons": true
+    },
+    "expected": {
+      "isolate": "isolate_solitary",
+      "destroy": "destroy"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "crew_manifest",
+        "echo_map",
+        "relay_log"
+      ],
+      "standing": {
+        "choir_of_silence": 1,
+        "free_haulers": 3,
+        "relay_authority": 2
+      },
+      "hull": 1,
+      "weapons": false
+    },
+    "expected": {
+      "restore": "restore_supervised",
+      "isolate": "isolate_cooperative"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "crew_manifest",
+        "echo_map",
+        "relay_log",
+        "source_key"
+      ],
+      "standing": {
+        "choir_of_silence": -3,
+        "free_haulers": 0,
+        "relay_authority": 2
+      },
+      "hull": 1,
+      "weapons": true
+    },
+    "expected": {
+      "restore": "restore_supervised",
+      "isolate": "isolate_solitary"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "crew_manifest",
+        "echo_map",
+        "relay_log",
+        "source_key"
+      ],
+      "standing": {
+        "choir_of_silence": 0,
+        "free_haulers": -3,
+        "relay_authority": 2
+      },
+      "hull": 3,
+      "weapons": false
+    },
+    "expected": {
+      "restore": "restore_supervised",
+      "isolate": "isolate_solitary"
+    }
+  },
+  {
+    "state": {
+      "clues": [
+        "crew_manifest",
+        "echo_map",
+        "relay_log",
+        "source_key"
+      ],
+      "standing": {
+        "choir_of_silence": 2,
+        "free_haulers": 1,
+        "relay_authority": 2
+      },
+      "hull": 3,
+      "weapons": true
+    },
+    "expected": {
+      "restore": "restore_supervised",
+      "isolate": "isolate_cooperative"
+    }
+  }
+]
