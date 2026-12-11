@@ -1,0 +1,23 @@
+{
+  "enemies": 20,
+  "newEnemies": 19,
+  "adaptive": 13,
+  "fixed": 7,
+  "bosses": 3,
+  "deterministicPolicyCases": 52704,
+  "midRoundTransitionChecks": 73710,
+  "artPaths": [
+    "ships/drone.png",
+    "ships/interceptor.png",
+    "ships/raider.png",
+    "ships/sentinel.png"
+  ],
+  "crossPackEnemyIds": [
+    "drone",
+    "interceptor",
+    "raider",
+    "sentinel"
+  ],
+  "runtimeIntegrated": false,
+  "simulationScope": "Policy legality and transition reference only; no full-game win-rate or balance claim."
+}

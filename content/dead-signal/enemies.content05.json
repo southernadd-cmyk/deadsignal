@@ -1,0 +1,1619 @@
+{
+  "schemaVersion": "1.0.0-proposed",
+  "packId": "CONTENT05",
+  "enemies": [
+    {
+      "id": "raider",
+      "name": "Raider cutter \"Gnash\"",
+      "archetype": "raider",
+      "sprite": "ships/raider.png",
+      "description": "Aggressive and predictable: fires a light pulse, then a heavy shot, then stops to recharge shields. Repeats.",
+      "counterplay": "Fire at weapons to prevent the heavy shot; recharge round is a chance to scan or repair.",
+      "sectorIds": [
+        "the_drift"
+      ],
+      "hull": 12,
+      "shield": 2,
+      "shieldRegen": 1,
+      "systems": {
+        "weapons": 2,
+        "engines": 2,
+        "shields": 2
+      },
+      "reward": {
+        "scrap": [
+          4,
+          7
+        ],
+        "fuel": [
+          0,
+          2
+        ],
+        "parts": [
+          0,
+          1
+        ]
+      },
+      "canFlee": true,
+      "fleeHullThreshold": 3,
+      "pattern": [
+        {
+          "kind": "attack",
+          "name": "Pulse shot",
+          "damage": 4,
+          "target": "weapons",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        },
+        {
+          "kind": "attack",
+          "name": "Heavy shot",
+          "damage": 6,
+          "target": "engines",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        },
+        {
+          "kind": "recharge",
+          "name": "Recharge shields",
+          "damage": 0,
+          "target": null,
+          "systemDamage": 0,
+          "amount": 2,
+          "interruptible": true,
+          "note": "No attack this round."
+        }
+      ],
+      "ai": {
+        "mode": "pattern"
+      },
+      "boss": false,
+      "randomWeight": 0
+    },
+    {
+      "id": "drone",
+      "name": "Maintenance drone 17",
+      "archetype": "drone",
+      "sprite": "ships/drone.png",
+      "description": "A maintenance unit mistakes your ship for obstructive debris.",
+      "counterplay": "One penetrating weapons hit forces repair; exploit its calibration cycle.",
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay"
+      ],
+      "hull": 9,
+      "shield": 1,
+      "shieldRegen": 0,
+      "systems": {
+        "weapons": 1,
+        "engines": 1,
+        "shields": 1
+      },
+      "reward": {
+        "scrap": [
+          3,
+          5
+        ],
+        "fuel": [
+          0,
+          1
+        ],
+        "parts": [
+          1,
+          2
+        ]
+      },
+      "canFlee": false,
+      "fleeHullThreshold": 0,
+      "pattern": [
+        {
+          "kind": "attack",
+          "name": "Cutting pulse",
+          "damage": 3,
+          "target": "weapons",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        },
+        {
+          "kind": "recharge",
+          "name": "Recharge shields",
+          "damage": 0,
+          "target": null,
+          "systemDamage": 0,
+          "amount": 1,
+          "interruptible": true,
+          "note": "No attack this round."
+        },
+        {
+          "kind": "attack",
+          "name": "Calibration shot",
+          "damage": 4,
+          "target": "bridge",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        }
+      ],
+      "ai": {
+        "mode": "pattern"
+      },
+      "boss": false,
+      "randomWeight": 2
+    },
+    {
+      "id": "interceptor",
+      "name": "Needle-class interceptor",
+      "archetype": "interceptor",
+      "sprite": "ships/interceptor.png",
+      "description": "A fast patrol cutter tries to prevent a jump rather than destroy its quarry.",
+      "counterplay": "Protect engines; its fragile shield emitter is an excellent target.",
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay"
+      ],
+      "hull": 10,
+      "shield": 2,
+      "shieldRegen": 1,
+      "systems": {
+        "weapons": 2,
+        "engines": 3,
+        "shields": 1
+      },
+      "reward": {
+        "scrap": [
+          4,
+          6
+        ],
+        "fuel": [
+          1,
+          2
+        ],
+        "parts": [
+          0,
+          1
+        ]
+      },
+      "canFlee": true,
+      "fleeHullThreshold": 4,
+      "pattern": [
+        {
+          "kind": "attack",
+          "name": "Pursuit pulse",
+          "damage": 4,
+          "target": "engines",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        },
+        {
+          "kind": "attack",
+          "name": "Sensor shot",
+          "damage": 3,
+          "target": "bridge",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        },
+        {
+          "kind": "recharge",
+          "name": "Recharge shields",
+          "damage": 0,
+          "target": null,
+          "systemDamage": 0,
+          "amount": 2,
+          "interruptible": true,
+          "note": "No attack this round."
+        }
+      ],
+      "ai": {
+        "mode": "adaptive",
+        "targetWeights": {
+          "engines": 5,
+          "bridge": 3
+        },
+        "rechargeWeight": 2,
+        "repairWeight": 2,
+        "pressureWeight": 2,
+        "heavyWeight": 0
+      },
+      "boss": false,
+      "randomWeight": 2
+    },
+    {
+      "id": "salvager",
+      "name": "Claim-jumper barge",
+      "archetype": "salvager",
+      "sprite": "ships/raider.png",
+      "description": "A converted hauler hoards power for shields and salvage machinery.",
+      "counterplay": "Target its single weapon integrity or break the shield bank before attrition sets in.",
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay"
+      ],
+      "hull": 15,
+      "shield": 3,
+      "shieldRegen": 1,
+      "systems": {
+        "weapons": 1,
+        "engines": 2,
+        "shields": 2
+      },
+      "reward": {
+        "scrap": [
+          5,
+          8
+        ],
+        "fuel": [
+          0,
+          1
+        ],
+        "parts": [
+          1,
+          2
+        ]
+      },
+      "canFlee": true,
+      "fleeHullThreshold": 5,
+      "pattern": [
+        {
+          "kind": "attack",
+          "name": "Salvage bolt",
+          "damage": 4,
+          "target": "weapons",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        },
+        {
+          "kind": "recharge",
+          "name": "Recharge shields",
+          "damage": 0,
+          "target": null,
+          "systemDamage": 0,
+          "amount": 3,
+          "interruptible": true,
+          "note": "No attack this round."
+        },
+        {
+          "kind": "attack",
+          "name": "Clamp burst",
+          "damage": 5,
+          "target": "cargo",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        }
+      ],
+      "ai": {
+        "mode": "adaptive",
+        "targetWeights": {
+          "weapons": 4,
+          "cargo": 2
+        },
+        "rechargeWeight": 6,
+        "repairWeight": 4,
+        "pressureWeight": 1,
+        "heavyWeight": 0
+      },
+      "boss": false,
+      "randomWeight": 2
+    },
+    {
+      "id": "sentinel",
+      "name": "Relay sentinel",
+      "archetype": "sentinel",
+      "sprite": "ships/sentinel.png",
+      "description": "An automated guardian maintains the quarantine perimeter.",
+      "counterplay": "Weak engines do not matter if it never flees; interrupt attacks and disable shields.",
+      "sectorIds": [
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "hull": 18,
+      "shield": 4,
+      "shieldRegen": 1,
+      "systems": {
+        "weapons": 3,
+        "engines": 1,
+        "shields": 2
+      },
+      "reward": {
+        "scrap": [
+          7,
+          10
+        ],
+        "fuel": [
+          0,
+          2
+        ],
+        "parts": [
+          1,
+          2
+        ]
+      },
+      "canFlee": false,
+      "fleeHullThreshold": 0,
+      "pattern": [
+        {
+          "kind": "attack",
+          "name": "Containment pulse",
+          "damage": 5,
+          "target": "weapons",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        },
+        {
+          "kind": "attack",
+          "name": "Isolation beam",
+          "damage": 6,
+          "target": "reactor",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        },
+        {
+          "kind": "recharge",
+          "name": "Recharge shields",
+          "damage": 0,
+          "target": null,
+          "systemDamage": 0,
+          "amount": 3,
+          "interruptible": true,
+          "note": "No attack this round."
+        }
+      ],
+      "ai": {
+        "mode": "adaptive",
+        "targetWeights": {
+          "reactor": 5,
+          "weapons": 3
+        },
+        "rechargeWeight": 4,
+        "repairWeight": 3,
+        "pressureWeight": 2,
+        "heavyWeight": 0
+      },
+      "boss": false,
+      "randomWeight": 2
+    },
+    {
+      "id": "rust_jackal",
+      "name": "Rust Jackal skiff",
+      "archetype": "raider",
+      "sprite": "ships/raider.png",
+      "description": "Desperate opportunists fly an unshielded, improvised ship.",
+      "counterplay": "One direct hit at weapons suppresses its attack; consider letting it escape to save time.",
+      "sectorIds": [
+        "the_drift"
+      ],
+      "hull": 8,
+      "shield": 0,
+      "shieldRegen": 0,
+      "systems": {
+        "weapons": 1,
+        "engines": 2,
+        "shields": 0
+      },
+      "reward": {
+        "scrap": [
+          3,
+          5
+        ],
+        "fuel": [
+          0,
+          1
+        ],
+        "parts": [
+          0,
+          1
+        ]
+      },
+      "canFlee": true,
+      "fleeHullThreshold": 3,
+      "pattern": [
+        {
+          "kind": "attack",
+          "name": "Scrap shot",
+          "damage": 4,
+          "target": "cargo",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        },
+        {
+          "kind": "attack",
+          "name": "Close pass",
+          "damage": 3,
+          "target": "engines",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        }
+      ],
+      "ai": {
+        "mode": "pattern"
+      },
+      "boss": false,
+      "randomWeight": 2
+    },
+    {
+      "id": "tollkeeper",
+      "name": "Tollkeeper customs cutter",
+      "archetype": "interceptor",
+      "sprite": "ships/interceptor.png",
+      "description": "A corrupt checkpoint cutter tries to immobilise unauthorised ships.",
+      "counterplay": "Brace against the detention burst, keep your bridge and engines functional for retreat.",
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay"
+      ],
+      "hull": 13,
+      "shield": 2,
+      "shieldRegen": 1,
+      "systems": {
+        "weapons": 2,
+        "engines": 2,
+        "shields": 1
+      },
+      "reward": {
+        "scrap": [
+          4,
+          7
+        ],
+        "fuel": [
+          1,
+          2
+        ],
+        "parts": [
+          0,
+          1
+        ]
+      },
+      "canFlee": true,
+      "fleeHullThreshold": 4,
+      "pattern": [
+        {
+          "kind": "attack",
+          "name": "Inspection beam",
+          "damage": 4,
+          "target": "bridge",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        },
+        {
+          "kind": "attack",
+          "name": "Detention burst",
+          "damage": 5,
+          "target": "engines",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        },
+        {
+          "kind": "recharge",
+          "name": "Recharge shields",
+          "damage": 0,
+          "target": null,
+          "systemDamage": 0,
+          "amount": 2,
+          "interruptible": true,
+          "note": "No attack this round."
+        }
+      ],
+      "ai": {
+        "mode": "adaptive",
+        "targetWeights": {
+          "bridge": 4,
+          "engines": 5
+        },
+        "rechargeWeight": 2,
+        "repairWeight": 2,
+        "pressureWeight": 2,
+        "heavyWeight": 0
+      },
+      "boss": false,
+      "randomWeight": 2
+    },
+    {
+      "id": "scrap_mantis",
+      "name": "Scrap Mantis recycler",
+      "archetype": "salvager",
+      "sprite": "ships/raider.png",
+      "description": "Industrial cutting tools have been repurposed as close-range weapons.",
+      "counterplay": "The hull shear is particularly dangerous; disable weapons or spend CP on protection.",
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay"
+      ],
+      "hull": 13,
+      "shield": 1,
+      "shieldRegen": 0,
+      "systems": {
+        "weapons": 2,
+        "engines": 1,
+        "shields": 1
+      },
+      "reward": {
+        "scrap": [
+          5,
+          7
+        ],
+        "fuel": [
+          0,
+          1
+        ],
+        "parts": [
+          2,
+          3
+        ]
+      },
+      "canFlee": true,
+      "fleeHullThreshold": 3,
+      "pattern": [
+        {
+          "kind": "attack",
+          "name": "Cutting torch",
+          "damage": 5,
+          "target": "cargo",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        },
+        {
+          "kind": "attack",
+          "name": "Hull shear",
+          "damage": 5,
+          "target": "weapons",
+          "systemDamage": 2,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        },
+        {
+          "kind": "repair",
+          "name": "Repair weapons",
+          "damage": 0,
+          "target": null,
+          "systemDamage": 0,
+          "amount": 1,
+          "interruptible": true,
+          "note": "Restores one weapons integrity; no attack this round."
+        }
+      ],
+      "ai": {
+        "mode": "pattern"
+      },
+      "boss": false,
+      "randomWeight": 2
+    },
+    {
+      "id": "glass_wasp",
+      "name": "Glass Wasp scout",
+      "archetype": "drone",
+      "sprite": "ships/drone.png",
+      "description": "A lightly built scout depends on an oversized shield emitter.",
+      "counterplay": "Strip shields, then disable weapons or engines before it runs.",
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay"
+      ],
+      "hull": 7,
+      "shield": 3,
+      "shieldRegen": 1,
+      "systems": {
+        "weapons": 1,
+        "engines": 2,
+        "shields": 1
+      },
+      "reward": {
+        "scrap": [
+          3,
+          6
+        ],
+        "fuel": [
+          0,
+          1
+        ],
+        "parts": [
+          0,
+          1
+        ]
+      },
+      "canFlee": true,
+      "fleeHullThreshold": 4,
+      "pattern": [
+        {
+          "kind": "attack",
+          "name": "Sensor sting",
+          "damage": 3,
+          "target": "bridge",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        },
+        {
+          "kind": "recharge",
+          "name": "Recharge shields",
+          "damage": 0,
+          "target": null,
+          "systemDamage": 0,
+          "amount": 3,
+          "interruptible": true,
+          "note": "No attack this round."
+        },
+        {
+          "kind": "attack",
+          "name": "Tracking pulse",
+          "damage": 4,
+          "target": "engines",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        }
+      ],
+      "ai": {
+        "mode": "adaptive",
+        "targetWeights": {
+          "bridge": 4,
+          "engines": 2
+        },
+        "rechargeWeight": 5,
+        "repairWeight": 1,
+        "pressureWeight": 1,
+        "heavyWeight": 0
+      },
+      "boss": false,
+      "randomWeight": 2
+    },
+    {
+      "id": "drift_warden",
+      "name": "Drift Warden blockade ship",
+      "archetype": "sentinel",
+      "sprite": "ships/sentinel.png",
+      "description": "Sector guardian. The breaker salvo is signalled by a fixed four-round cycle.",
+      "counterplay": "Use the second round to scan or recover; keep weapons intact before round three.",
+      "sectorIds": [
+        "the_drift"
+      ],
+      "hull": 17,
+      "shield": 3,
+      "shieldRegen": 1,
+      "systems": {
+        "weapons": 2,
+        "engines": 2,
+        "shields": 2
+      },
+      "reward": {
+        "scrap": [
+          8,
+          10
+        ],
+        "fuel": [
+          1,
+          2
+        ],
+        "parts": [
+          1,
+          2
+        ]
+      },
+      "canFlee": false,
+      "fleeHullThreshold": 0,
+      "pattern": [
+        {
+          "kind": "attack",
+          "name": "Blockade shot",
+          "damage": 5,
+          "target": "engines",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        },
+        {
+          "kind": "recharge",
+          "name": "Recharge shields",
+          "damage": 0,
+          "target": null,
+          "systemDamage": 0,
+          "amount": 2,
+          "interruptible": true,
+          "note": "No attack this round."
+        },
+        {
+          "kind": "attack",
+          "name": "Breaker salvo",
+          "damage": 7,
+          "target": "weapons",
+          "systemDamage": 2,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        },
+        {
+          "kind": "attack",
+          "name": "Patrol pulse",
+          "damage": 4,
+          "target": "bridge",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        }
+      ],
+      "ai": {
+        "mode": "pattern"
+      },
+      "boss": true,
+      "randomWeight": 0
+    },
+    {
+      "id": "red_switch",
+      "name": "Red Switch sabotage cutter",
+      "archetype": "raider",
+      "sprite": "ships/raider.png",
+      "description": "Saboteurs attack working infrastructure rather than the hull alone.",
+      "counterplay": "Protect reactor and life support; brace can prevent system damage entirely.",
+      "sectorIds": [
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "hull": 15,
+      "shield": 3,
+      "shieldRegen": 1,
+      "systems": {
+        "weapons": 2,
+        "engines": 2,
+        "shields": 2
+      },
+      "reward": {
+        "scrap": [
+          6,
+          9
+        ],
+        "fuel": [
+          0,
+          2
+        ],
+        "parts": [
+          1,
+          2
+        ]
+      },
+      "canFlee": true,
+      "fleeHullThreshold": 4,
+      "pattern": [
+        {
+          "kind": "attack",
+          "name": "Bus spike",
+          "damage": 5,
+          "target": "reactor",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        },
+        {
+          "kind": "attack",
+          "name": "Coolant strike",
+          "damage": 5,
+          "target": "life_support",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        },
+        {
+          "kind": "recharge",
+          "name": "Recharge shields",
+          "damage": 0,
+          "target": null,
+          "systemDamage": 0,
+          "amount": 2,
+          "interruptible": true,
+          "note": "No attack this round."
+        }
+      ],
+      "ai": {
+        "mode": "adaptive",
+        "targetWeights": {
+          "reactor": 6,
+          "life_support": 5
+        },
+        "rechargeWeight": 2,
+        "repairWeight": 3,
+        "pressureWeight": 2,
+        "heavyWeight": 0
+      },
+      "boss": false,
+      "randomWeight": 2
+    },
+    {
+      "id": "suture",
+      "name": "Suture repair drone",
+      "archetype": "drone",
+      "sprite": "ships/drone.png",
+      "description": "A self-maintaining drone chooses weapon repairs when damaged.",
+      "counterplay": "Sustained hull hits win faster than endlessly attacking a self-repairing gun.",
+      "sectorIds": [
+        "the_shattered_relay"
+      ],
+      "hull": 14,
+      "shield": 2,
+      "shieldRegen": 1,
+      "systems": {
+        "weapons": 3,
+        "engines": 1,
+        "shields": 1
+      },
+      "reward": {
+        "scrap": [
+          5,
+          8
+        ],
+        "fuel": [
+          0,
+          1
+        ],
+        "parts": [
+          1,
+          3
+        ]
+      },
+      "canFlee": false,
+      "fleeHullThreshold": 0,
+      "pattern": [
+        {
+          "kind": "attack",
+          "name": "Tool pulse",
+          "damage": 4,
+          "target": "weapons",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        },
+        {
+          "kind": "repair",
+          "name": "Repair weapons",
+          "damage": 0,
+          "target": null,
+          "systemDamage": 0,
+          "amount": 1,
+          "interruptible": true,
+          "note": "Restores one weapons integrity; no attack this round."
+        },
+        {
+          "kind": "attack",
+          "name": "Cutting sweep",
+          "damage": 5,
+          "target": "shields",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        }
+      ],
+      "ai": {
+        "mode": "adaptive",
+        "targetWeights": {
+          "weapons": 3,
+          "shields": 4
+        },
+        "rechargeWeight": 2,
+        "repairWeight": 7,
+        "pressureWeight": 1,
+        "heavyWeight": 0
+      },
+      "boss": false,
+      "randomWeight": 2
+    },
+    {
+      "id": "ghost_lancer",
+      "name": "Ghost Lancer pursuit frigate",
+      "archetype": "interceptor",
+      "sprite": "ships/interceptor.png",
+      "description": "A pursuit ship reserves its heavy shot for exposed systems.",
+      "counterplay": "Break shields early, then keep the bridge safe; hull pressure may force withdrawal.",
+      "sectorIds": [
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "hull": 16,
+      "shield": 2,
+      "shieldRegen": 1,
+      "systems": {
+        "weapons": 3,
+        "engines": 3,
+        "shields": 1
+      },
+      "reward": {
+        "scrap": [
+          7,
+          9
+        ],
+        "fuel": [
+          1,
+          2
+        ],
+        "parts": [
+          0,
+          2
+        ]
+      },
+      "canFlee": true,
+      "fleeHullThreshold": 5,
+      "pattern": [
+        {
+          "kind": "attack",
+          "name": "Needle burst",
+          "damage": 5,
+          "target": "engines",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        },
+        {
+          "kind": "attack",
+          "name": "Lance shot",
+          "damage": 7,
+          "target": "bridge",
+          "systemDamage": 2,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        },
+        {
+          "kind": "recharge",
+          "name": "Recharge shields",
+          "damage": 0,
+          "target": null,
+          "systemDamage": 0,
+          "amount": 2,
+          "interruptible": true,
+          "note": "No attack this round."
+        }
+      ],
+      "ai": {
+        "mode": "adaptive",
+        "targetWeights": {
+          "engines": 5,
+          "bridge": 4
+        },
+        "rechargeWeight": 2,
+        "repairWeight": 3,
+        "pressureWeight": 3,
+        "heavyWeight": 2
+      },
+      "boss": false,
+      "randomWeight": 2
+    },
+    {
+      "id": "ledger",
+      "name": "Ledger armoured transport",
+      "archetype": "salvager",
+      "sprite": "ships/raider.png",
+      "description": "An armoured syndicate freighter favours survival over aggression.",
+      "counterplay": "Shield-targeted fire or CONTENT04 shield drain breaks the defensive cycle.",
+      "sectorIds": [
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "hull": 21,
+      "shield": 4,
+      "shieldRegen": 1,
+      "systems": {
+        "weapons": 2,
+        "engines": 1,
+        "shields": 3
+      },
+      "reward": {
+        "scrap": [
+          7,
+          11
+        ],
+        "fuel": [
+          1,
+          3
+        ],
+        "parts": [
+          1,
+          3
+        ]
+      },
+      "canFlee": true,
+      "fleeHullThreshold": 6,
+      "pattern": [
+        {
+          "kind": "attack",
+          "name": "Escort battery",
+          "damage": 4,
+          "target": "weapons",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        },
+        {
+          "kind": "recharge",
+          "name": "Recharge shields",
+          "damage": 0,
+          "target": null,
+          "systemDamage": 0,
+          "amount": 3,
+          "interruptible": true,
+          "note": "No attack this round."
+        },
+        {
+          "kind": "attack",
+          "name": "Cargo defence",
+          "damage": 5,
+          "target": "shields",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        }
+      ],
+      "ai": {
+        "mode": "adaptive",
+        "targetWeights": {
+          "weapons": 3,
+          "shields": 3
+        },
+        "rechargeWeight": 7,
+        "repairWeight": 2,
+        "pressureWeight": 1,
+        "heavyWeight": 0
+      },
+      "boss": false,
+      "randomWeight": 2
+    },
+    {
+      "id": "quarantine_eye",
+      "name": "Quarantine Eye",
+      "archetype": "sentinel",
+      "sprite": "ships/sentinel.png",
+      "description": "Sector guardian. A precharged discharge is not vulnerable to ion interruption, but still depends on working weapons.",
+      "counterplay": "The fixed recharge turn is recovery time. Destroy weapons or use defensive orders against the discharge.",
+      "sectorIds": [
+        "the_shattered_relay"
+      ],
+      "hull": 23,
+      "shield": 5,
+      "shieldRegen": 1,
+      "systems": {
+        "weapons": 3,
+        "engines": 2,
+        "shields": 3
+      },
+      "reward": {
+        "scrap": [
+          9,
+          12
+        ],
+        "fuel": [
+          1,
+          2
+        ],
+        "parts": [
+          1,
+          3
+        ]
+      },
+      "canFlee": false,
+      "fleeHullThreshold": 0,
+      "pattern": [
+        {
+          "kind": "attack",
+          "name": "Quarantine pulse",
+          "damage": 5,
+          "target": "weapons",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        },
+        {
+          "kind": "recharge",
+          "name": "Recharge shields",
+          "damage": 0,
+          "target": null,
+          "systemDamage": 0,
+          "amount": 3,
+          "interruptible": true,
+          "note": "No attack this round."
+        },
+        {
+          "kind": "attack",
+          "name": "Isolation discharge",
+          "damage": 8,
+          "target": "reactor",
+          "systemDamage": 2,
+          "amount": 0,
+          "interruptible": false,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        },
+        {
+          "kind": "attack",
+          "name": "Sensor sweep",
+          "damage": 4,
+          "target": "bridge",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        }
+      ],
+      "ai": {
+        "mode": "pattern"
+      },
+      "boss": true,
+      "randomWeight": 0
+    },
+    {
+      "id": "hollow_voice",
+      "name": "Hollow Voice relay drone",
+      "archetype": "drone",
+      "sprite": "ships/drone.png",
+      "description": "Faulty rescue protocol targets life support and medical equipment.",
+      "counterplay": "Keep oxygen and treatment available. Shields stop the targeted damage.",
+      "sectorIds": [
+        "the_quiet_beyond"
+      ],
+      "hull": 16,
+      "shield": 4,
+      "shieldRegen": 1,
+      "systems": {
+        "weapons": 2,
+        "engines": 1,
+        "shields": 2
+      },
+      "reward": {
+        "scrap": [
+          6,
+          9
+        ],
+        "fuel": [
+          0,
+          2
+        ],
+        "parts": [
+          1,
+          2
+        ]
+      },
+      "canFlee": false,
+      "fleeHullThreshold": 0,
+      "pattern": [
+        {
+          "kind": "attack",
+          "name": "Carrier pulse",
+          "damage": 5,
+          "target": "life_support",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        },
+        {
+          "kind": "attack",
+          "name": "Echo burst",
+          "damage": 6,
+          "target": "medbay",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        },
+        {
+          "kind": "recharge",
+          "name": "Recharge shields",
+          "damage": 0,
+          "target": null,
+          "systemDamage": 0,
+          "amount": 3,
+          "interruptible": true,
+          "note": "No attack this round."
+        }
+      ],
+      "ai": {
+        "mode": "adaptive",
+        "targetWeights": {
+          "life_support": 5,
+          "medbay": 4
+        },
+        "rechargeWeight": 4,
+        "repairWeight": 3,
+        "pressureWeight": 2,
+        "heavyWeight": 0
+      },
+      "boss": false,
+      "randomWeight": 2
+    },
+    {
+      "id": "oathbreaker",
+      "name": "Oathbreaker corsair",
+      "archetype": "raider",
+      "sprite": "ships/raider.png",
+      "description": "An experienced corsair pressures the largest remaining escape risk.",
+      "counterplay": "A damaged engine is a dangerous loss; aim at weapons, then hull or engines to control the outcome.",
+      "sectorIds": [
+        "the_quiet_beyond"
+      ],
+      "hull": 19,
+      "shield": 3,
+      "shieldRegen": 1,
+      "systems": {
+        "weapons": 3,
+        "engines": 2,
+        "shields": 2
+      },
+      "reward": {
+        "scrap": [
+          8,
+          11
+        ],
+        "fuel": [
+          1,
+          2
+        ],
+        "parts": [
+          1,
+          2
+        ]
+      },
+      "canFlee": true,
+      "fleeHullThreshold": 4,
+      "pattern": [
+        {
+          "kind": "attack",
+          "name": "Broadside",
+          "damage": 6,
+          "target": "weapons",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        },
+        {
+          "kind": "attack",
+          "name": "Drive breaker",
+          "damage": 7,
+          "target": "engines",
+          "systemDamage": 2,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        },
+        {
+          "kind": "recharge",
+          "name": "Recharge shields",
+          "damage": 0,
+          "target": null,
+          "systemDamage": 0,
+          "amount": 2,
+          "interruptible": true,
+          "note": "No attack this round."
+        }
+      ],
+      "ai": {
+        "mode": "adaptive",
+        "targetWeights": {
+          "weapons": 4,
+          "engines": 5
+        },
+        "rechargeWeight": 2,
+        "repairWeight": 3,
+        "pressureWeight": 3,
+        "heavyWeight": 1
+      },
+      "boss": false,
+      "randomWeight": 2
+    },
+    {
+      "id": "last_courier",
+      "name": "Last Courier escort",
+      "archetype": "interceptor",
+      "sprite": "ships/interceptor.png",
+      "description": "An escort with orders to survive and deliver a last transmission.",
+      "counterplay": "If salvage matters, disable engines before lowering hull to six. Otherwise allow withdrawal.",
+      "sectorIds": [
+        "the_quiet_beyond"
+      ],
+      "hull": 18,
+      "shield": 4,
+      "shieldRegen": 1,
+      "systems": {
+        "weapons": 2,
+        "engines": 3,
+        "shields": 2
+      },
+      "reward": {
+        "scrap": [
+          7,
+          10
+        ],
+        "fuel": [
+          2,
+          3
+        ],
+        "parts": [
+          0,
+          2
+        ]
+      },
+      "canFlee": true,
+      "fleeHullThreshold": 6,
+      "pattern": [
+        {
+          "kind": "attack",
+          "name": "Escort pulse",
+          "damage": 5,
+          "target": "bridge",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        },
+        {
+          "kind": "recharge",
+          "name": "Recharge shields",
+          "damage": 0,
+          "target": null,
+          "systemDamage": 0,
+          "amount": 3,
+          "interruptible": true,
+          "note": "No attack this round."
+        },
+        {
+          "kind": "attack",
+          "name": "Egress strike",
+          "damage": 6,
+          "target": "engines",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        }
+      ],
+      "ai": {
+        "mode": "adaptive",
+        "targetWeights": {
+          "bridge": 3,
+          "engines": 5
+        },
+        "rechargeWeight": 5,
+        "repairWeight": 3,
+        "pressureWeight": 1,
+        "heavyWeight": 0
+      },
+      "boss": false,
+      "randomWeight": 2
+    },
+    {
+      "id": "quiet_vault",
+      "name": "Quiet Vault recovery ship",
+      "archetype": "salvager",
+      "sprite": "ships/raider.png",
+      "description": "A fortified recovery vessel prioritises keeping its salvage intact.",
+      "counterplay": "Shield control is valuable; avoid spending all your parts on a fight you can leave.",
+      "sectorIds": [
+        "the_quiet_beyond"
+      ],
+      "hull": 24,
+      "shield": 5,
+      "shieldRegen": 1,
+      "systems": {
+        "weapons": 2,
+        "engines": 1,
+        "shields": 3
+      },
+      "reward": {
+        "scrap": [
+          8,
+          12
+        ],
+        "fuel": [
+          1,
+          2
+        ],
+        "parts": [
+          2,
+          3
+        ]
+      },
+      "canFlee": true,
+      "fleeHullThreshold": 5,
+      "pattern": [
+        {
+          "kind": "attack",
+          "name": "Recovery bolt",
+          "damage": 5,
+          "target": "cargo",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        },
+        {
+          "kind": "recharge",
+          "name": "Recharge shields",
+          "damage": 0,
+          "target": null,
+          "systemDamage": 0,
+          "amount": 4,
+          "interruptible": true,
+          "note": "No attack this round."
+        },
+        {
+          "kind": "attack",
+          "name": "Shield saw",
+          "damage": 6,
+          "target": "shields",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        }
+      ],
+      "ai": {
+        "mode": "adaptive",
+        "targetWeights": {
+          "cargo": 2,
+          "shields": 5
+        },
+        "rechargeWeight": 7,
+        "repairWeight": 4,
+        "pressureWeight": 1,
+        "heavyWeight": 0
+      },
+      "boss": false,
+      "randomWeight": 2
+    },
+    {
+      "id": "last_gate",
+      "name": "Last Gate sentinel",
+      "archetype": "sentinel",
+      "sprite": "ships/sentinel.png",
+      "description": "Final guardian. Its purpose is to prevent unsafe relay access, not to choose the ending for you.",
+      "counterplay": "Plan around the two recovery turns and the precharged discharge. Disabling weapons still prevents the discharge.",
+      "sectorIds": [
+        "the_quiet_beyond"
+      ],
+      "hull": 27,
+      "shield": 5,
+      "shieldRegen": 1,
+      "systems": {
+        "weapons": 3,
+        "engines": 2,
+        "shields": 3
+      },
+      "reward": {
+        "scrap": [
+          10,
+          14
+        ],
+        "fuel": [
+          1,
+          3
+        ],
+        "parts": [
+          2,
+          3
+        ]
+      },
+      "canFlee": false,
+      "fleeHullThreshold": 0,
+      "pattern": [
+        {
+          "kind": "attack",
+          "name": "Gate pulse",
+          "damage": 6,
+          "target": "weapons",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        },
+        {
+          "kind": "recharge",
+          "name": "Recharge shields",
+          "damage": 0,
+          "target": null,
+          "systemDamage": 0,
+          "amount": 3,
+          "interruptible": true,
+          "note": "No attack this round."
+        },
+        {
+          "kind": "attack",
+          "name": "Failsafe discharge",
+          "damage": 8,
+          "target": "reactor",
+          "systemDamage": 2,
+          "amount": 0,
+          "interruptible": false,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        },
+        {
+          "kind": "attack",
+          "name": "Containment sweep",
+          "damage": 5,
+          "target": "life_support",
+          "systemDamage": 1,
+          "amount": 0,
+          "interruptible": true,
+          "note": "On a hull hit, damages the named system and its assigned crew under normal combat rules."
+        },
+        {
+          "kind": "recharge",
+          "name": "Recharge shields",
+          "damage": 0,
+          "target": null,
+          "systemDamage": 0,
+          "amount": 2,
+          "interruptible": true,
+          "note": "No attack this round."
+        }
+      ],
+      "ai": {
+        "mode": "pattern"
+      },
+      "boss": true,
+      "randomWeight": 0
+    }
+  ],
+  "sectorBosses": {
+    "the_drift": "drift_warden",
+    "the_shattered_relay": "quarantine_eye",
+    "the_quiet_beyond": "last_gate"
+  },
+  "encounterPolicy": {
+    "canonicalIds": [
+      "raider",
+      "drone",
+      "interceptor",
+      "salvager",
+      "sentinel"
+    ],
+    "preserveExplicitEncounterIds": true,
+    "bossesExcludedFromRandomPool": true,
+    "optionalFightsOnlyUntilRouteBalanceVerified": true,
+    "spriteFallbacks": {
+      "salvager": "ships/raider.png"
+    }
+  },
+  "aiContract": {
+    "policyVersion": 1,
+    "tieBreak": "stable seeded hash at round start, no RNG consumption",
+    "maxAdaptiveRepairPerFight": 3,
+    "minRoundsBetweenRecharge": 2,
+    "minRoundsBetweenRepair": 2,
+    "maxConsecutiveAttacks": 2,
+    "forecast": "fixed patterns exact barring state changes; adaptive future intentions conditional snapshot forecasts"
+  }
+}
