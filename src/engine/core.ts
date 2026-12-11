@@ -1,0 +1,233 @@
+/** Shared rule helpers used by the reducer, combat and encounters. All pure. */
+import { XP_THRESHOLDS } from '../content/crew';
+import {
+  type Crew,
+  type EndingId,
+  type GameEvent,
+  type GameState,
+  type PoweredSystem,
+  type SkillId,
+  type StationId,
+  type SystemId,
+  MAX_POWER,
+  POWERED,
+  SYSTEM_NAMES,
+} from './types';
+
+export const REACTOR_CAPACITY = [0, 2, 4, 6];
+export const SYSTEM_MAX_INTEGRITY = 3;
+
+export function reactorCapacity(s: GameState): number {
+  return REACTOR_CAPACITY[s.ship.systems.reactor.integrity] ?? 0;
+}
+
+export function powerUsed(s: GameState): number {
+  return POWERED.reduce((n, id) => n + s.ship.systems[id].power, 0);
+}
+
+export function freePower(s: GameState): number {
+  return reactorCapacity(s) - powerUsed(s);
+}
+
+export function isPowered(id: SystemId): id is PoweredSystem {
+  return (POWERED as string[]).includes(id);
+}
+
+/** A system works if it has integrity and (for powered systems) at least 1 power. */
+export function systemWorking(s: GameState, id: SystemId): boolean {
+  const sys = s.ship.systems[id];
+  if (sys.integrity <= 0) return false;
+  return isPowered(id) ? sys.power > 0 : true;
+}
+
+export function maxPowerFor(s: GameState, id: PoweredSystem): number {
+  return s.ship.systems[id].integrity > 0 ? MAX_POWER[id] : 0;
+}
+
+export function shieldCap(s: GameState): number {
+  const spec = s.crew.find((c) => c.station === 'shields' && c.status === 'ok' && c.perks.includes('shield_specialist'));
+  return s.ship.shieldMax + (spec ? 1 : 0);
+}
+
+export function living(s: GameState): Crew[] {
+  return s.crew.filter((c) => c.status !== 'dead');
+}
+
+export function conscious(s: GameState): Crew[] {
+  return s.crew.filter((c) => c.status === 'ok');
+}
+
+export function crewById(s: GameState, id: string): Crew | undefined {
+  return s.crew.find((c) => c.id === id);
+}
+
+export function atStation(s: GameState, st: StationId): Crew | undefined {
+  return s.crew.find((c) => c.station === st && c.status === 'ok');
+}
+
+/** Skill bonuses are disabled while fatigue is 4 or more. */
+export function skillBonusActive(c: Crew, skill: SkillId, threshold = 2): boolean {
+  return c.status === 'ok' && c.fatigue < 4 && c.skills[skill] >= threshold;
+}
+
+export function log(s: GameState, events: GameEvent[], text: string, tone: GameEvent['tone'] = 'info'): void {
+  s.log.push({ turn: s.turn, text, tone: tone ?? 'info' });
+  if (s.log.length > 80) s.log.splice(0, s.log.length - 80);
+  events.push({ kind: 'log', text, tone });
+}
+
+/**
+ * Bring allocated power within reactor capacity and system limits.
+ * Sheds power in the ship's shed order and logs exactly what was disabled.
+ */
+export function enforcePower(s: GameState, events: GameEvent[]): void {
+  for (const id of POWERED) {
+    const sys = s.ship.systems[id];
+    const cap = maxPowerFor(s, id);
+    if (sys.power > cap) {
+      log(s, events, `${SYSTEM_NAMES[id]} is broken: its ${sys.power - cap} power released.`, 'warn');
+      sys.power = cap;
+    }
+  }
+  let over = powerUsed(s) - reactorCapacity(s);
+  for (const id of s.ship.shedOrder) {
+    if (over <= 0) break;
+    const sys = s.ship.systems[id];
+    const cut = Math.min(sys.power, over);
+    if (cut > 0) {
+      sys.power -= cut;
+      over -= cut;
+      log(s, events, `Reactor capacity dropped: ${SYSTEM_NAMES[id]} lost ${cut} power${sys.power === 0 ? ' and is offline' : ''}.`, 'warn');
+    }
+  }
+}
+
+/** Change a system's integrity (clamped 0..3) and apply knock-on effects. */
+export function changeIntegrity(s: GameState, events: GameEvent[], id: SystemId, delta: number): void {
+  const sys = s.ship.systems[id];
+  const before = sys.integrity;
+  sys.integrity = Math.max(0, Math.min(SYSTEM_MAX_INTEGRITY, sys.integrity + delta));
+  if (sys.integrity === before) return;
+  if (delta < 0) {
+    log(s, events, `${SYSTEM_NAMES[id]} integrity ${before} → ${sys.integrity}${sys.integrity === 0 ? ' (destroyed)' : ''}.`, 'bad');
+    if (id === 'shields' && sys.integrity === 0 && s.ship.shield > 0) {
+      s.ship.shield = 0;
+      log(s, events, 'Shield generator destroyed: shields collapse to 0.', 'bad');
+    }
+    enforcePower(s, events);
+  } else {
+    log(s, events, `${SYSTEM_NAMES[id]} repaired: integrity ${before} → ${sys.integrity}.`, 'good');
+  }
+}
+
+export function damageCrew(s: GameState, events: GameEvent[], c: Crew, amount: number, why: string): void {
+  if (c.status === 'dead' || amount <= 0) return;
+  c.hp = Math.max(0, c.hp - amount);
+  log(s, events, `${c.name} takes ${amount} damage (${why}). HP ${c.hp}/${c.hpMax}.`, 'bad');
+  if (c.hp === 0 && c.status === 'ok') {
+    c.status = 'down';
+    c.downRounds = 0;
+    c.downJumps = 0;
+    log(s, events, `${c.name} is incapacitated. Treat them within 3 combat rounds or 2 jumps or they will die.`, 'bad');
+  }
+}
+
+export function healCrew(s: GameState, events: GameEvent[], c: Crew, amount: number): void {
+  if (c.status === 'dead') return;
+  const before = c.hp;
+  c.hp = Math.min(c.hpMax, c.hp + amount);
+  if (c.status === 'down' && c.hp > 0) {
+    c.status = 'ok';
+    c.downRounds = 0;
+    c.downJumps = 0;
+    log(s, events, `${c.name} is back on their feet (HP ${c.hp}/${c.hpMax}).`, 'good');
+  } else log(s, events, `${c.name} healed ${c.hp - before} HP (now ${c.hp}/${c.hpMax}).`, 'good');
+}
+
+export function killCrew(s: GameState, events: GameEvent[], c: Crew, why: string): void {
+  c.status = 'dead';
+  c.hp = 0;
+  c.station = null;
+  log(s, events, `${c.name} has died (${why}).`, 'bad');
+}
+
+export function changeMorale(s: GameState, events: GameEvent[], c: Crew, delta: number): void {
+  if (c.status === 'dead' || delta === 0) return;
+  if (delta < 0 && c.trait === 'resolute' && !c.usedThisSector.includes('resolute')) {
+    c.usedThisSector.push('resolute');
+    log(s, events, `${c.name} is Resolute: the first morale loss this sector is ignored.`, 'info');
+    return;
+  }
+  const before = c.morale;
+  c.morale = Math.max(0, Math.min(5, c.morale + delta));
+  if (c.morale !== before) log(s, events, `${c.name} morale ${before} → ${c.morale}.`, delta > 0 ? 'good' : 'bad');
+}
+
+export function grantXp(s: GameState, events: GameEvent[], c: Crew, amount: number, why: string): void {
+  if (c.status === 'dead' || amount <= 0) return;
+  c.xp += amount;
+  let lv = 1;
+  for (const t of XP_THRESHOLDS) if (c.xp >= t) lv++;
+  const gained = lv - c.level - c.pendingLevelUps;
+  if (gained > 0) {
+    c.pendingLevelUps += gained;
+    log(s, events, `${c.name} can level up (${why}). Open Crew to choose a skill or perk.`, 'good');
+  }
+}
+
+/** Defeat checks. Returns true if the run just ended. */
+export function checkDefeat(s: GameState, events: GameEvent[]): boolean {
+  if (s.phase === 'ended') return true;
+  if (s.ship.hull <= 0) {
+    s.ship.hull = 0;
+    endRun(s, events, 'defeat', null, 'hull');
+    return true;
+  }
+  if (!conscious(s).length) {
+    endRun(s, events, 'defeat', null, 'crew');
+    return true;
+  }
+  return false;
+}
+
+export function endRun(
+  s: GameState,
+  events: GameEvent[],
+  outcome: 'victory' | 'defeat',
+  ending: EndingId | null,
+  cause: 'hull' | 'crew' | 'stranded' | null,
+): void {
+  s.phase = 'ended';
+  s.combat = null;
+  const title =
+    outcome === 'victory'
+      ? 'Expedition complete'
+      : cause === 'hull'
+        ? 'The Wayfarer is lost'
+        : cause === 'crew'
+          ? 'No one left at the controls'
+          : 'Stranded in the Drift';
+  const text =
+    outcome === 'victory'
+      ? ''
+      : cause === 'hull'
+        ? 'The hull gave way. The Wayfarer breaks apart in the dark.'
+        : cause === 'crew'
+          ? 'With every crew member dead or incapacitated, the Wayfarer drifts on with no one to fly her.'
+          : 'Out of fuel with no tow left to call, the Wayfarer drifts beyond the reach of help.';
+  s.result = { outcome, ending: ending ?? null, cause, title, text };
+  log(s, events, `${title}.`, outcome === 'victory' ? 'good' : 'bad');
+}
+
+export function clampShip(s: GameState): void {
+  const sh = s.ship;
+  sh.hull = Math.max(0, Math.min(sh.hullMax, sh.hull));
+  sh.shield = Math.max(0, Math.min(shieldCap(s), sh.shield));
+  sh.oxygen = Math.max(0, Math.min(sh.oxygenMax, sh.oxygen));
+  const inv = s.inventory;
+  for (const k of ['fuel', 'supplies', 'scrap', 'parts'] as const) inv[k] = Math.max(0, inv[k]);
+}
+
+export function ceilCrewUpkeep(s: GameState): number {
+  return Math.ceil(living(s).length / 3);
+}

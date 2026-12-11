@@ -25,7 +25,7 @@ export interface ActionItem {
   danger?: boolean;
   /** If set, activation opens a confirmation dialog (Cancel is first and default). */
   confirm?: ConfirmSpec;
-  handler: () => void | Promise<void>;
+  handler: () => unknown;
 }
 
 export interface ActionGroup {
@@ -52,7 +52,7 @@ export const MAX_SCAN_GROUP = 6;
 export function action(
   id: string,
   label: string,
-  handler: () => void | Promise<void>,
+  handler: () => unknown,
   opts: Partial<Omit<ActionItem, 'kind' | 'id' | 'label' | 'handler'>> = {},
 ): ActionItem {
   return { kind: 'action', id, label, handler, enabled: opts.enabled ?? true, ...opts };

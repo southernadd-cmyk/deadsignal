@@ -1,0 +1,244 @@
+/** Serialisable game state and action types. No DOM, no timers. */
+
+export const SCHEMA_VERSION = 1;
+
+export type SystemId = 'bridge' | 'reactor' | 'weapons' | 'shields' | 'engines' | 'life_support' | 'medbay' | 'cargo';
+export const SYSTEM_IDS: SystemId[] = ['bridge', 'reactor', 'weapons', 'shields', 'engines', 'life_support', 'medbay', 'cargo'];
+export type PoweredSystem = 'weapons' | 'shields' | 'engines' | 'life_support' | 'medbay';
+export const POWERED: PoweredSystem[] = ['weapons', 'shields', 'engines', 'life_support', 'medbay'];
+export const MAX_POWER: Record<PoweredSystem, number> = { weapons: 2, shields: 2, engines: 2, life_support: 1, medbay: 1 };
+export const SYSTEM_NAMES: Record<SystemId, string> = {
+  bridge: 'Bridge',
+  reactor: 'Reactor',
+  weapons: 'Weapons',
+  shields: 'Shields',
+  engines: 'Engines',
+  life_support: 'Life support',
+  medbay: 'Medbay',
+  cargo: 'Cargo',
+};
+
+/** Crew stations. A station's crew member supplies skill bonuses for that system. */
+export type StationId = 'bridge' | 'weapons' | 'shields' | 'engines' | 'medbay';
+export const STATIONS: StationId[] = ['bridge', 'weapons', 'engines', 'shields', 'medbay'];
+export const STATION_ROLE: Record<StationId, string> = {
+  bridge: 'Pilot',
+  weapons: 'Gunner',
+  engines: 'Engine room',
+  shields: 'Shield operator',
+  medbay: 'Medic',
+};
+
+export type SkillId = 'navigation' | 'engineering' | 'gunnery' | 'medicine' | 'diplomacy';
+export const SKILLS: SkillId[] = ['navigation', 'engineering', 'gunnery', 'medicine', 'diplomacy'];
+export type TraitId = 'cautious' | 'improviser' | 'resolute' | 'steady_hands' | 'wayfinder';
+export type PerkId = 'efficient_repairs' | 'shield_specialist' | 'field_medic' | 'negotiator' | 'navigator' | 'steady_aim';
+export type FactionId = 'authority' | 'haulers' | 'choir';
+export type ClueId = 'relay_log' | 'echo_map' | 'crew_manifest' | 'source_key';
+export type Difficulty = 'story' | 'standard' | 'hard';
+export type EndingId = 'restore' | 'isolate' | 'destroy';
+
+export interface SystemState {
+  integrity: number; // 0..3
+  power: number; // 0..MAX_POWER (0 for unpowered systems)
+}
+
+export interface Ship {
+  name: string;
+  hull: number;
+  hullMax: number;
+  shield: number;
+  shieldMax: number;
+  oxygen: number;
+  oxygenMax: number;
+  systems: Record<SystemId, SystemState>;
+  /** Order in which systems lose power when reactor capacity drops (first = first to go). */
+  shedOrder: PoweredSystem[];
+}
+
+export type CrewStatus = 'ok' | 'down' | 'dead';
+
+export interface Crew {
+  id: string;
+  name: string;
+  role: string;
+  portrait: string;
+  bio: string;
+  trait: TraitId;
+  hp: number;
+  hpMax: number;
+  morale: number; // 0..5
+  fatigue: number; // 0..5
+  level: number;
+  xp: number;
+  pendingLevelUps: number;
+  skills: Record<SkillId, number>;
+  perks: PerkId[];
+  status: CrewStatus;
+  /** Rounds / jumps survived while incapacitated (death at 3 rounds or 2 jumps). */
+  downRounds: number;
+  downJumps: number;
+  station: StationId | null;
+  /** Per-encounter / per-sector trigger memory, cleared at the stated boundary. */
+  usedThisSector: string[];
+  usedThisEncounter: string[];
+}
+
+export interface Inventory {
+  fuel: number;
+  supplies: number;
+  scrap: number;
+  parts: number;
+}
+
+export type IntentKind = 'attack' | 'recharge' | 'repair' | 'flee';
+
+export interface Intent {
+  kind: IntentKind;
+  name: string;
+  damage: number; // base damage before difficulty, 0 if none
+  target: SystemId | null;
+  systemDamage: number;
+  amount: number; // shield recharge / repair amount
+  interruptible: boolean;
+  note: string;
+}
+
+export type FireTarget = 'hull' | 'weapons' | 'engines' | 'shields';
+
+export type Order =
+  | { kind: 'fire'; target: FireTarget }
+  | { kind: 'brace' }
+  | { kind: 'evade' }
+  | { kind: 'scan' }
+  | { kind: 'divert'; from: PoweredSystem | 'reserve'; to: PoweredSystem | 'reserve'; amount: number }
+  | { kind: 'repair'; system: SystemId; crewId: string }
+  | { kind: 'treat'; patientId: string; byId: string }
+  | { kind: 'retreat'; to: string };
+
+export interface EnemyState {
+  defId: string;
+  name: string;
+  hull: number;
+  hullMax: number;
+  shield: number;
+  shieldMax: number;
+  systems: { weapons: number; engines: number; shields: number };
+}
+
+export interface CombatState {
+  enemy: EnemyState;
+  round: number;
+  patternIndex: number;
+  intent: Intent;
+  /** Scan reveals intents up to and including this round. */
+  revealedThrough: number;
+  queued: Order[];
+  markExpiresRound: number; // 0 = no mark
+  patchUsed: boolean;
+  rewards: { scrap: number; fuel: number; parts: number };
+  /** Report of the last resolved round, for display and replay. */
+  lastReport: string[];
+  contributions: string[]; // crew ids with role contributions this encounter
+}
+
+export interface EncounterState {
+  id: string;
+  sceneId: string;
+  /** Seeded rolls made once when the encounter starts (never re-rolled on reload). */
+  rolls: Record<string, number>;
+  revealed: string[];
+  resultText: string | null;
+  done: boolean;
+  /** Purchases made at a dock in this visit (stock limits). */
+  bought: Record<string, number>;
+}
+
+export interface LogEntry {
+  turn: number;
+  text: string;
+  tone: 'info' | 'good' | 'bad' | 'warn';
+}
+
+export interface RunResult {
+  outcome: 'victory' | 'defeat';
+  ending: EndingId | null;
+  cause: 'hull' | 'crew' | 'stranded' | null;
+  title: string;
+  text: string;
+}
+
+export interface RunStats {
+  jumps: number;
+  fuelUsed: number;
+  suppliesUsed: number;
+  scrapEarned: number;
+  enemiesDefeated: number;
+  retreats: number;
+  hullLost: number;
+  route: string[];
+}
+
+export interface GameState {
+  schemaVersion: number;
+  seed: number;
+  rngState: number;
+  runId: string;
+  difficulty: Difficulty;
+  tutorial: boolean;
+  phase: 'bridge' | 'encounter' | 'combat' | 'ended';
+  turn: number;
+  sectorId: string;
+  nodeId: string;
+  visited: string[];
+  ship: Ship;
+  crew: Crew[];
+  inventory: Inventory;
+  debt: number;
+  towUsed: boolean;
+  factionStanding: Record<FactionId, number>;
+  clues: ClueId[];
+  encounter: EncounterState | null;
+  combat: CombatState | null;
+  log: LogEntry[];
+  result: RunResult | null;
+  stats: RunStats;
+  /** Ids of rewards already granted (guards against duplicate rewards). */
+  claimed: string[];
+  recruitsTaken: string[];
+}
+
+export type GameAction =
+  | { type: 'JUMP'; to: string }
+  | { type: 'CHOOSE'; choiceId: string }
+  | { type: 'LEAVE' }
+  | { type: 'REVISIT_DOCK' }
+  | { type: 'SET_POWER'; system: PoweredSystem; power: number }
+  | { type: 'ASSIGN'; crewId: string; station: StationId | null }
+  | { type: 'REPAIR'; system: SystemId }
+  | { type: 'TREAT'; crewId: string }
+  | { type: 'REST'; crewId: string }
+  | { type: 'LEVEL_UP'; crewId: string; pick: { skill: SkillId } | { perk: PerkId } }
+  | { type: 'BUY'; item: ShopItem; qty?: number }
+  | { type: 'SELL'; item: 'parts' }
+  | { type: 'PAY_DEBT' }
+  | { type: 'TOW' }
+  | { type: 'QUEUE'; order: Order }
+  | { type: 'UNDO' }
+  | { type: 'CLEAR_ORDERS' }
+  | { type: 'COMMIT' };
+
+export type ShopItem = 'fuel' | 'supplies' | 'parts' | 'hull' | 'recruit';
+
+export interface GameEvent {
+  kind: 'log' | 'sfx';
+  text: string;
+  tone?: LogEntry['tone'];
+  sfx?: 'hit' | 'shield' | 'alarm' | 'success';
+}
+
+export interface ResolveResult {
+  state: GameState;
+  events: GameEvent[];
+  error: string | null;
+}
