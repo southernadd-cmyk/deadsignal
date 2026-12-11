@@ -1,0 +1,92 @@
+{
+  "batch": "ART05",
+  "assets": [
+    {
+      "id": "salvage_boarding",
+      "path": "public/assets/events/salvage_boarding.png",
+      "width": 640,
+      "height": 360,
+      "transparent": false,
+      "description": "A salvage team searches a damaged corridor.",
+      "use": "salvage",
+      "required_crew_ids": [
+        "nia"
+      ],
+      "fallback_id": "derelict",
+      "sha256": "653ce7092e6b484957ee84c3268edc17c4d7f52da3de859ad7a9f5363880b0fb"
+    },
+    {
+      "id": "medical_emergency",
+      "path": "public/assets/events/medical_emergency.png",
+      "width": 640,
+      "height": 360,
+      "transparent": false,
+      "description": "A crew member treats an injured survivor.",
+      "use": "crew dilemma",
+      "required_crew_ids": [
+        "mara"
+      ],
+      "fallback_id": "rescue",
+      "sha256": "1eef1972251c80afe8fc76b359c0f4e3547161dc22a8174f97aad215e132d984"
+    },
+    {
+      "id": "faction_negotiation",
+      "path": "public/assets/events/faction_negotiation.png",
+      "width": 640,
+      "height": 360,
+      "transparent": false,
+      "description": "A pilot negotiates with a senior faction representative.",
+      "use": "diplomacy",
+      "required_crew_ids": [
+        "mara"
+      ],
+      "fallback_id": "dock",
+      "sha256": "839d6b6d01715784d36d6c68f197f187f1434e5e2c4d7494c446f5707cc2cefd"
+    },
+    {
+      "id": "reactor_emergency",
+      "path": "public/assets/events/reactor_emergency.png",
+      "width": 640,
+      "height": 360,
+      "transparent": false,
+      "description": "An engineer works beside a damaged glowing reactor.",
+      "use": "crew dilemma",
+      "required_crew_ids": [
+        "ivo"
+      ],
+      "fallback_id": "relay_interior",
+      "sha256": "62eb04516eba41640839f1a12a83aa9110a4f5c2dad265ddbf6501b3af0d6359"
+    },
+    {
+      "id": "signal_evidence",
+      "path": "public/assets/events/signal_evidence.png",
+      "width": 640,
+      "height": 360,
+      "transparent": false,
+      "description": "The original crew studies an unexplained waveform.",
+      "use": "signal clue",
+      "required_crew_ids": [
+        "mara",
+        "ivo",
+        "nia"
+      ],
+      "fallback_id": "anomaly",
+      "sha256": "8924825449e6efc32ca874800c6a07a58c6b4dd9cd68a734f60ff6a4d054685d"
+    },
+    {
+      "id": "survivor_dilemma",
+      "path": "public/assets/events/survivor_dilemma.png",
+      "width": 640,
+      "height": 360,
+      "transparent": false,
+      "description": "Crew confront a stranded family through an observation window.",
+      "use": "distress rescue",
+      "required_crew_ids": [
+        "mara",
+        "ivo"
+      ],
+      "fallback_id": "rescue",
+      "sha256": "57fed6cc35b7f72400a5995a3a01a60eefd2c17d4dcd4971063248f4ec652f28"
+    }
+  ]
+}
