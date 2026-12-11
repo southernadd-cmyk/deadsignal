@@ -8,7 +8,10 @@
   "skill_checks": 7,
   "outcomes": 79,
   "exit_choices": 18,
-  "art": "verified public folder",
-  "cross_pack_checks": [],
+  "art": "verified against ART04 ZIP",
+  "cross_pack_checks": [
+    "CONTENT01",
+    "CONTENT02"
+  ],
   "status": "structural validation passed; runtime, economy balance and physical switch tests outstanding"
 }
