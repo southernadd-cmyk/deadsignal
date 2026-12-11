@@ -1,0 +1,61 @@
+# category|id|name|price|sector|rarity|slot|effect|parameters JSON|description
+weapon|pulse_laser|Pulse Laser|5|1|common|weapon|attack|{"cp":1,"power":1,"damage":[3,5],"pierce":0,"systemDamage":1,"cooldown":0,"parts":0,"shieldDrain":0,"ion":false}|Standard Wayfarer weapon; reliable and inexpensive.
+weapon|needle_laser|Needle Laser|6|1|common|weapon|attack|{"cp":1,"power":1,"damage":[2,3],"pierce":1,"systemDamage":1,"cooldown":0,"parts":0,"shieldDrain":0,"ion":false}|One point bypasses shields; lower raw damage.
+weapon|scatter_laser|Scatter Laser|7|1|common|weapon|attack|{"cp":1,"power":1,"damage":[3,4],"pierce":0,"systemDamage":1,"cooldown":0,"parts":0,"shieldDrain":1,"ion":false}|Strips one shield point before impact but deals less at full power.
+weapon|ion_disruptor|Ion Disruptor|8|1|uncommon|weapon|attack|{"cp":1,"power":1,"damage":[1,2],"pierce":0,"systemDamage":0,"cooldown":1,"parts":0,"shieldDrain":2,"ion":true}|Drains shields and interrupts a surviving enemy attack if a hull hit lands; low hull damage and one cooling round.
+weapon|piercing_rail|Piercing Rail|12|2|uncommon|weapon|attack|{"cp":1,"power":2,"damage":[0,5],"pierce":2,"systemDamage":1,"cooldown":1,"parts":0,"shieldDrain":0,"ion":false}|Pierces two shield points; must cool for a full round.
+weapon|salvage_cannon|Salvage Cannon|6|1|common|weapon|attack|{"cp":1,"power":1,"damage":[5,7],"pierce":0,"systemDamage":1,"cooldown":0,"parts":1,"shieldDrain":0,"ion":false}|Turns spare parts into ammunition; competes with repair needs.
+weapon|heavy_torpedo|Heavy Torpedo|10|2|uncommon|weapon|attack|{"cp":2,"power":2,"damage":[0,9],"pierce":0,"systemDamage":2,"cooldown":1,"parts":1,"shieldDrain":0,"ion":false}|Heavy system damage at the cost of both orders and a spare part.
+weapon|arc_cutter|Arc Cutter|9|2|uncommon|weapon|attack|{"cp":1,"power":2,"damage":[0,4],"pierce":0,"systemDamage":2,"cooldown":1,"parts":0,"shieldDrain":0,"ion":false}|Disables exposed systems quickly; weak against shields.
+weapon|burst_driver|Burst Driver|11|2|uncommon|weapon|attack|{"cp":2,"power":1,"damage":[6,8],"pierce":0,"systemDamage":1,"cooldown":0,"parts":0,"shieldDrain":0,"ion":false}|Strong sustained damage without ammunition, but no second order.
+weapon|phase_lance|Phase Lance|16|3|rare|weapon|attack|{"cp":2,"power":2,"damage":[0,7],"pierce":4,"systemDamage":1,"cooldown":1,"parts":0,"shieldDrain":0,"ion":false}|Cuts through heavy shields; leaves the ship exposed on firing rounds.
+weapon|breaker_beam|Breaker Beam|14|3|rare|weapon|attack|{"cp":1,"power":2,"damage":[0,3],"pierce":0,"systemDamage":1,"cooldown":1,"parts":0,"shieldDrain":4,"ion":false}|Excellent against shields but inefficient against bare hull.
+weapon|cold_spike|Cold Spike|13|3|rare|weapon|attack|{"cp":1,"power":1,"damage":[3,4],"pierce":1,"systemDamage":0,"cooldown":1,"parts":0,"shieldDrain":0,"ion":true}|Disruption through shields at the expense of system damage and sustained fire.
+module|repair_drone|Repair Drone|9|1|uncommon|utility|repair_integrity|{"cp":1,"system":"reactor","minIntegrity":1,"powerSystem":null,"power":0,"parts":1,"amount":2,"cooldown":1,"usesPerCombat":2}|Repairs a chosen damaged room without assigning a crew member; cannot repair a destroyed reactor.
+module|shield_pulse|Shield Pulse|8|1|common|utility|shield_restore|{"cp":1,"system":"shields","powerSystem":"shields","power":1,"amount":3,"cooldown":1,"usesPerCombat":2}|Recharges shields before enemy action; no effect if shields are destroyed.
+module|decoy_projector|Decoy Projector|8|1|common|utility|incoming_reduce|{"cp":1,"system":"engines","powerSystem":"engines","power":1,"amount":4,"cooldown":1,"usesPerCombat":1}|A strong once-per-fight defensive alternative to Brace.
+module|wideband_scanner|Wideband Scanner|7|1|common|utility|scan_extended|{"cp":1,"system":"bridge","powerSystem":null,"power":0,"amount":3,"cooldown":1,"usesPerCombat":2}|Reveals three future intents but does not grant a damage mark.
+module|oxygen_injector|Oxygen Injector|7|1|common|utility|oxygen_restore|{"cp":1,"system":"life_support","powerSystem":"life_support","power":1,"amount":4,"cooldown":1,"usesPerCombat":1}|Restores oxygen now at the cost of an order.
+module|medic_drone|Medic Drone|10|2|uncommon|utility|heal|{"cp":1,"system":"medbay","powerSystem":"medbay","power":1,"amount":3,"cooldown":1,"usesPerCombat":2}|Treats a living or incapacitated crew member without a medic order.
+module|targeting_array|Targeting Array|10|2|uncommon|utility|mark|{"cp":1,"system":"bridge","powerSystem":null,"power":0,"amount":3,"cooldown":1,"usesPerCombat":2}|Stronger one-shot mark than standard scan, but reveals no future intents.
+module|foam_dispenser|Foam Dispenser|8|2|uncommon|utility|clear_fire|{"cp":1,"system":"cargo","powerSystem":null,"power":0,"amount":1,"cooldown":1,"usesPerCombat":2}|Extinguishes a selected room fire without spending parts or dispatching crew.
+module|sealant_launcher|Sealant Launcher|9|2|uncommon|utility|clear_breach|{"cp":1,"system":"cargo","powerSystem":null,"power":0,"amount":1,"cooldown":1,"usesPerCombat":2}|Seals one breach without repairing integrity.
+module|auxiliary_bus|Auxiliary Bus|10|2|uncommon|utility|divert_extended|{"cp":1,"system":"reactor","powerSystem":null,"power":0,"amount":3,"cooldown":1,"usesPerCombat":2}|Moves up to three existing power units; never creates extra capacity.
+module|emergency_plating|Emergency Plating|12|3|rare|utility|incoming_reduce|{"cp":1,"system":"cargo","powerSystem":null,"power":0,"amount":5,"cooldown":0,"usesPerCombat":1}|One powerful defensive response; does not restore hull.
+module|field_fabricator|Field Fabricator|13|3|rare|utility|repair_integrity|{"cp":2,"system":"cargo","powerSystem":null,"power":0,"parts":0,"amount":1,"cooldown":0,"usesPerCombat":1}|One free integrity repair per fight; consumes the whole round and cannot restore a destroyed reactor.
+upgrade|reinforced_hull|Reinforced Hull|9|1|common|hull|hull_cap|{"amount":4,"initialFill":0}|Extra hull capacity must be repaired separately.
+upgrade|ablative_hull|Ablative Hull|11|2|uncommon|hull|first_hull_reduce|{"amount":2}|Reduces first actual incoming combat hull damage by two each fight; no extra capacity.
+upgrade|deep_space_hull|Deep Space Hull|16|3|rare|hull|hull_cap|{"amount":7,"initialFill":0}|Large hull reserve; no direct defensive bonus.
+upgrade|capacitor_bank|Capacitor Bank|8|1|common|shields|shield_cap|{"amount":2,"initialFill":0}|Larger shield pool, same regeneration speed.
+upgrade|fast_recharge|Fast Recharge Coil|11|2|uncommon|shields|shield_regen|{"amount":1,"power":2}|One extra shield point per round only at full shield power.
+upgrade|reserve_cell|Reserve Cell|13|3|rare|shields|first_shield_restore|{"amount":3}|Restores up to three shield points at first end-of-round regen when damaged and powered.
+upgrade|efficient_thrusters|Efficient Thrusters|9|1|common|engines|travel_discount|{"amount":1,"usesPerSector":1,"minFuel":0}|Discount on one selected normal jump per sector; no retreat discount.
+upgrade|vector_nozzles|Vector Nozzles|10|2|uncommon|engines|evade_bonus|{"amount":1,"power":2}|Extra reduction when using Evade at engine power two.
+upgrade|oxygen_reservoir|Oxygen Reservoir|7|1|common|life_support|oxygen_cap|{"amount":4,"initialFill":0}|Larger oxygen reserve; no generation increase.
+upgrade|closed_loop_scrubber|Closed-loop Scrubber|11|2|uncommon|life_support|oxygen_regen|{"amount":1,"power":1}|Extra oxygen at combat upkeep only when life support works and is powered.
+upgrade|reactor_coil|Reactor Coil|14|3|rare|reactor|reactor_cap|{"amount":1,"minIntegrity":3}|Adds one usable reactor power only at full integrity.
+upgrade|sterile_medbay|Sterile Medbay|8|1|common|medbay|treat_bonus|{"amount":1,"power":1}|Adds one HP to normal powered Treat orders; not to drone healing.
+consumable|field_patch|Field Patch|3|1|common|cargo|hull_restore|{"amount":3,"phase":"bridge","cp":0}|Seals minor hull damage outside combat.
+consumable|nanoseal_kit|Nanoseal Kit|5|2|uncommon|cargo|hull_restore|{"amount":5,"phase":"bridge","cp":0}|Larger hull repair; takes cargo space until needed.
+consumable|emergency_oxygen|Emergency Oxygen|2|1|common|cargo|oxygen_restore|{"amount":3,"phase":"either","cp":1}|Restores oxygen even with broken life support.
+consumable|reserve_canister|Reserve Canister|4|2|uncommon|cargo|oxygen_restore|{"amount":6,"phase":"either","cp":1}|Larger emergency oxygen reserve.
+consumable|trauma_pack|Trauma Pack|3|1|common|cargo|heal|{"amount":3,"phase":"either","cp":1}|Treats one living crew member even with medbay offline; requires conscious operator.
+consumable|resuscitation_kit|Resuscitation Kit|5|2|uncommon|cargo|heal|{"amount":5,"phase":"either","cp":1}|Treats or revives one non-dead crew member; requires conscious operator.
+consumable|comfort_ration|Comfort Ration|2|1|common|cargo|morale_restore|{"amount":1,"phase":"bridge","cp":0}|Restores one selected crew member's morale.
+consumable|rest_pack|Rest Pack|2|1|common|cargo|fatigue_reduce|{"amount":3,"phase":"bridge","cp":0}|Reduces fatigue without using normal supplies.
+consumable|integrity_kit|Integrity Kit|4|1|common|cargo|repair_integrity|{"amount":2,"phase":"either","cp":1}|Repairs a chosen room; requires conscious operator and cannot restore a destroyed reactor in combat.
+consumable|fire_capsule|Fire Capsule|2|2|uncommon|cargo|clear_fire|{"amount":1,"phase":"combat","cp":1}|Clears a selected fire with conscious operator, no parts required.
+consumable|breach_capsule|Breach Capsule|2|2|uncommon|cargo|clear_breach|{"amount":1,"phase":"combat","cp":1}|Clears a selected breach without restoring integrity; requires conscious operator.
+consumable|shield_charge|Shield Charge|3|1|common|cargo|shield_restore|{"amount":3,"phase":"combat","cp":1}|One-use shield recharge; shields must be functional and powered.
+gear|pilot_harness|Pilot Harness|5|1|common|crew|evade_bonus|{"amount":1,"station":"bridge","power":1}|Conscious assigned wearer adds one to Evade; competes with other defensive bonuses.
+gear|gunnery_sight|Gunnery Sight|6|1|common|crew|first_attack_bonus|{"amount":1,"station":"weapons"}|First legal non-ion shot per fight gains one raw damage.
+gear|engineer_toolkit|Engineer Toolkit|6|1|common|crew|first_repair_bonus|{"amount":1}|Adds one integrity to the wearer's first paid normal repair per fight.
+gear|medical_satchel|Medical Satchel|6|1|common|crew|treat_bonus|{"amount":1}|Wearer's normal combat Treat restores one additional HP.
+gear|nav_chart|Navigation Slate|6|1|common|crew|hazard_detail|{"amount":1,"station":"bridge"}|Reveals one authored route hazard detail beyond standard information, no reroll.
+gear|diplomat_badge|Envoy Credentials|7|2|uncommon|crew|skill_check_bonus|{"amount":10,"skill":"diplomacy"}|Adds ten percentage points when wearer is the eligible selected skill-check actor.
+gear|lab_analyser|Lab Analyser|8|2|uncommon|crew|skill_check_bonus|{"amount":10,"skill":"engineering"}|Adds ten percentage points on engineering checks, not repairs.
+gear|triage_reader|Triage Reader|8|2|uncommon|crew|skill_check_bonus|{"amount":10,"skill":"medicine"}|Adds ten percentage points on medicine checks, not combat healing.
+gear|armoured_suit|Armoured Suit|9|2|uncommon|crew|first_crew_damage_reduce|{"amount":1}|Prevents first point of targeted-room combat damage to wearer per fight; no oxygen protection.
+gear|fatigue_monitor|Fatigue Monitor|7|2|uncommon|crew|first_fatigue_reduce|{"amount":1,"usesPerSector":1}|Prevents one post-combat fatigue increase per sector.
+gear|morale_recorder|Personal Recorder|6|1|common|crew|first_morale_reduce|{"amount":1,"usesPerSector":1}|Prevents one point of first negative encounter morale change each sector.
+gear|signal_decoder|Signal Decoder|10|3|rare|crew|skill_check_bonus|{"amount":10,"skill":"navigation"}|Adds ten percentage points on navigation checks; does not create clues.
