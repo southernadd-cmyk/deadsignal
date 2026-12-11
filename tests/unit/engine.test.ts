@@ -177,7 +177,7 @@ describe('combat', () => {
     expect(s.ship.shield).toBe(4); // 3 after absorbing, +1 regen
     expect(s.ship.systems.weapons.integrity).toBe(3);
     expect(s.combat!.round).toBe(2);
-    expect(s.combat!.intent).toMatchObject({ kind: 'attack', name: 'Heavy shot', damage: 6, target: 'engines' });
+    expect(s.combat!.intent).toMatchObject({ kind: 'attack', name: 'Incendiary heavy shot', damage: 6, target: 'engines', hazard: 'fire' });
   });
 
   it('nothing advances until Commit; plan can be undone; CP cap is 2', () => {

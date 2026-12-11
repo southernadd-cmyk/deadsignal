@@ -24,6 +24,8 @@ The first launch scans automatically, and both Space and Enter select. Optional 
 
 The vertical slice: one handcrafted sector (The Drift), 6 jumps from Cinder Station to Relay Kappa-7. It has salvage, a rescue-or-strip dilemma, a signal anomaly, a mandatory raider fight (retreat allowed), a repair dock with trading and recruiting, and a final relay with three endings unlocked by clues. Also: crew stations, XP and level-ups, power management, repairs, autosave after every decision, and a debrief.
 
+Survival systems (DS06): telegraphed fire and hull breaches, damage control, morale and fatigue effects, crew incapacitation with a rescue window, an emergency tow, and a field patch so a wrecked bridge never leaves you stuck.
+
 ## Development
 
 ```

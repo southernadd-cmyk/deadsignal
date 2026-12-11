@@ -7,8 +7,14 @@
 import { ENEMIES, type IntentDef, toIntent } from '../content/enemies';
 import { SECTORS } from '../content/sectors';
 import {
+  addHazard,
   atStation,
   changeIntegrity,
+  changeMorale,
+  clearHazard,
+  hasHazard,
+  hazardLabel,
+  tickHazards,
   checkDefeat,
   conscious,
   crewById,
@@ -33,6 +39,7 @@ import {
   type FireTarget,
   type GameEvent,
   type GameState,
+  type HazardKind,
   type Intent,
   type Order,
   type PoweredSystem,
@@ -78,13 +85,15 @@ export function intentFor(s: GameState, c: CombatState, index: number): Intent {
   }
   const it = toIntent(base);
   it.damage = enemyDamage(s, it.damage);
+  // The tutorial teaches the basic fight first; fires are introduced in a real expedition.
+  if (s.tutorial) it.hazard = null;
   return it;
 }
 
 export function describeIntent(it: Intent): string {
   switch (it.kind) {
     case 'attack':
-      return `${it.name}: ${it.damage} damage at your ${SYSTEM_NAMES[it.target ?? 'bridge']}. On a hull hit, ${SYSTEM_NAMES[it.target ?? 'bridge']} loses ${it.systemDamage} integrity and its crew takes 1 damage. Brace, evade or shields reduce it.`;
+      return `${it.name}: ${it.damage} damage at your ${SYSTEM_NAMES[it.target ?? 'bridge']}. On a hull hit, ${SYSTEM_NAMES[it.target ?? 'bridge']} loses ${it.systemDamage} integrity and its crew takes 1 damage${it.hazard ? `, and it starts a ${it.hazard === 'fire' ? 'fire' : 'hull breach'} there` : ''}. Brace, evade or shields reduce it.`;
     case 'recharge':
       return `${it.name}: +${it.amount} enemy shield. No attack this round.`;
     case 'repair':
@@ -301,6 +310,16 @@ function applyOrder(s: GameState, o: Order, ctx: RoundCtx, events: GameEvent[]):
       events.push({ kind: 'sfx', text: '', sfx: 'success' });
       return null;
     }
+    case 'control': {
+      const cr = crewById(s, o.crewId);
+      if (!cr || cr.status !== 'ok') return 'That crew member cannot work right now.';
+      if (ctx.usedCrew.has(cr.id)) return `${cr.name} already has an order this round.`;
+      if (!hasHazard(s, o.system, o.hazard)) return `There is no ${hazardLabel(o.system, o.hazard).toLowerCase()}.`;
+      ctx.usedCrew.add(cr.id);
+      clearHazard(s, events, o.system, o.hazard, cr.name);
+      if (cr.role === 'Engineer' && !c.contributions.includes(cr.id)) c.contributions.push(cr.id);
+      return null;
+    }
     case 'treat': {
       if (!systemWorking(s, 'medbay')) return 'The medbay needs integrity and 1 power to treat crew in combat.';
       const by = crewById(s, o.byId);
@@ -424,6 +443,7 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
           const st = actual.target as StationId;
           const victim = s.crew.find((x) => x.station === st && x.status === 'ok');
           if (victim) damageCrew(s, events, victim, 1, `hit in ${SYSTEM_NAMES[actual.target]}`);
+          if (actual.hazard) addHazard(s, events, actual.target, actual.hazard);
         }
       } else {
         text += ' No hull damage.';
@@ -449,7 +469,8 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
       break;
   }
 
-  // Oxygen and crew effects.
+  // Fire and breach, then oxygen and crew effects.
+  tickHazards(s, events);
   const ls = systemWorking(s, 'life_support');
   const oBefore = s.ship.oxygen;
   s.ship.oxygen = Math.max(0, Math.min(s.ship.oxygenMax, s.ship.oxygen + (ls ? 1 : -2)));
@@ -529,6 +550,7 @@ function endCombat(s: GameState, events: GameEvent[], how: 'victory' | 'fled'): 
     lines.push(`${c.enemy.name} limps away into the dark. No salvage.`);
   }
   for (const l of lines) log(s, events, l, 'good');
+  if (how === 'victory') for (const cr of s.crew) if (cr.status === 'ok') changeMorale(s, events, cr, 1);
   for (const cr of s.crew) {
     if (cr.status === 'ok') {
       grantXp(s, events, cr, 1, 'survived the fight');
@@ -568,6 +590,8 @@ export function orderLabel(s: GameState, o: Order): string {
       return `Divert ${o.amount} power: ${o.from === 'reserve' ? 'reserve' : SYSTEM_NAMES[o.from]} → ${o.to === 'reserve' ? 'reserve' : SYSTEM_NAMES[o.to]}`;
     case 'repair':
       return `Repair ${SYSTEM_NAMES[o.system]} (${crewById(s, o.crewId)?.name ?? '?'})`;
+    case 'control':
+      return `${o.hazard === 'fire' ? 'Put out fire' : 'Seal breach'} in ${SYSTEM_NAMES[o.system]} (${crewById(s, o.crewId)?.name ?? '?'})`;
     case 'treat':
       return `Treat ${crewById(s, o.patientId)?.name ?? '?'} (by ${crewById(s, o.byId)?.name ?? '?'})`;
     case 'retreat':
@@ -576,4 +600,4 @@ export function orderLabel(s: GameState, o: Order): string {
 }
 
 export { enforcePower, isPowered };
-export type { PoweredSystem, SystemId };
+export type { HazardKind, PoweredSystem, SystemId };

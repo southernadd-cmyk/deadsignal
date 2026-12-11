@@ -7,6 +7,7 @@ export interface IntentDef {
   target?: SystemId;
   systemDamage?: number;
   amount?: number;
+  hazard?: Intent['hazard'];
   note?: string;
 }
 
@@ -32,14 +33,14 @@ export const ENEMIES: Record<string, EnemyDef> = {
     name: 'Raider cutter "Gnash"',
     archetype: 'raider',
     sprite: 'ships/raider.png',
-    description: 'Aggressive and predictable: fires a light pulse, then a heavy shot, then stops to recharge shields. Repeats.',
+    description: 'Aggressive and predictable: fires a light pulse, then an incendiary heavy shot that starts a fire if it hits the hull, then stops to recharge shields. Repeats.',
     hull: 12,
     shield: 2,
     shieldRegen: 1,
     systems: { weapons: 2, engines: 2, shields: 2 },
     pattern: [
       { kind: 'attack', name: 'Pulse shot', damage: 4, target: 'weapons', systemDamage: 1 },
-      { kind: 'attack', name: 'Heavy shot', damage: 6, target: 'engines', systemDamage: 1 },
+      { kind: 'attack', name: 'Incendiary heavy shot', damage: 6, target: 'engines', systemDamage: 1, hazard: 'fire' },
       { kind: 'recharge', name: 'Recharge shields', amount: 2, note: 'No attack this round.' },
     ],
     canFlee: true,
@@ -55,7 +56,8 @@ export function toIntent(d: IntentDef): Intent {
     target: d.target ?? null,
     systemDamage: d.systemDamage ?? (d.kind === 'attack' ? 1 : 0),
     amount: d.amount ?? 0,
-    interruptible: d.kind !== 'attack' ? true : true,
+    hazard: d.hazard ?? null,
+    interruptible: true,
     note: d.note ?? '',
   };
 }

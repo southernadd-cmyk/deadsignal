@@ -1,7 +1,7 @@
 /** Authored encounters: requirement checks, previews and structured effects. */
 import { ENCOUNTERS, type Choice, type Effect, type EncounterDef, type Requirement, ENDINGS } from '../content/encounters';
 import { makeCrew } from '../content/crew';
-import { changeIntegrity, changeMorale, checkDefeat, crewById, endRun, grantXp, healCrew, living, log, systemWorking, clampShip } from './core';
+import { addHazard, changeIntegrity, changeMorale, checkDefeat, crewById, endRun, grantXp, healCrew, living, log, systemWorking, clampShip, traitActive } from './core';
 import { startCombat } from './combat';
 import type { Rng } from './rng';
 import { SYSTEM_NAMES, type GameEvent, type GameState } from './types';
@@ -89,7 +89,7 @@ function applyEffect(s: GameState, events: GameEvent[], e: Effect, out: string[]
       const scrap = e.scrap[0] + Math.floor(v * (e.scrap[1] - e.scrap[0] + 1));
       const parts = e.parts[0] + Math.floor(((v * 7) % 1) * (e.parts[1] - e.parts[0] + 1));
       let bonus = 0;
-      const ivo = s.crew.find((c) => c.trait === 'improviser' && c.status === 'ok' && !c.usedThisSector.includes('improviser'));
+      const ivo = s.crew.find((c) => c.trait === 'improviser' && traitActive(c) && !c.usedThisSector.includes('improviser'));
       if (ivo) {
         ivo.usedThisSector.push('improviser');
         bonus = 1;
@@ -115,6 +115,10 @@ function applyEffect(s: GameState, events: GameEvent[], e: Effect, out: string[]
     }
     case 'system':
       changeIntegrity(s, events, e.system, e.delta);
+      break;
+    case 'hazard':
+      addHazard(s, events, e.system, e.hazard);
+      out.push(`${e.hazard === 'fire' ? 'Fire' : 'Hull breach'} in ${SYSTEM_NAMES[e.system]}: deal with it from the Ship screen.`);
       break;
     case 'morale':
       for (const c of living(s)) changeMorale(s, events, c, e.delta);

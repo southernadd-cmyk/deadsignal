@@ -4,7 +4,7 @@
  */
 import { SECTORS } from '../content/sectors';
 import { TRAITS, PERKS } from '../content/crew';
-import { freePower, powerUsed, reactorCapacity, shieldCap, systemWorking } from '../engine/core';
+import { allHazards, freePower, hazardLabel, powerUsed, reactorCapacity, shieldCap, systemWorking } from '../engine/core';
 import { type Crew, type GameState, type SystemId, MAX_POWER, POWERED, SYSTEM_IDS, SYSTEM_NAMES, STATION_ROLE, type PoweredSystem } from '../engine/types';
 import { asset, esc } from './html';
 
@@ -48,6 +48,7 @@ export function statusBar(s: GameState): string {
     item('scrap', 'Scrap', `${inv.scrap}`),
     item('parts', 'Parts', `${inv.parts}`),
     `<span class="st"><span class="st-l">Crew</span> <strong>${crewOk}/${alive}</strong></span>`,
+    ...allHazards(s).map((h) => `<span class="st st-low st-hz">${icon('alert')}<strong>${esc(hazardLabel(h.system, h.hazard))}</strong></span>`),
   ].join('');
 }
 
@@ -70,8 +71,11 @@ export function cutaway(s: GameState, highlight?: SystemId | null): string {
     const max = (MAX_POWER as Record<string, number>)[id] ?? 0;
     const pips = max ? Array.from({ length: max }, (_, i) => `<i class="${i < sys.power ? 'on' : ''}"></i>`).join('') : '';
     const state = sys.integrity === 0 ? 'dead' : sys.integrity < 3 ? 'hurt' : 'ok';
+    const fire = s.ship.fires.includes(id);
+    const breach = s.ship.breaches.includes(id);
+    const fx = `${fire ? `<img class="room-fx fx-fire" src="${asset('fx/fire_static.png')}" alt="">` : ''}${breach ? `<img class="room-fx fx-breach" src="${asset('fx/hull_breach_static.png')}" alt="">` : ''}`;
     return `<div class="room room-${state}${highlight === id ? ' room-hl' : ''}" style="left:${r.x * 100}%;top:${r.y * 100}%;width:${r.w * 100}%;height:${r.h * 100}%">
-      <span class="room-name">${esc(SYSTEM_NAMES[id])}</span>
+      ${fx}<span class="room-name">${esc(SYSTEM_NAMES[id])}${fire ? ' FIRE' : ''}${breach ? ' BREACH' : ''}</span>
       <span class="room-int">${'■'.repeat(sys.integrity)}${'□'.repeat(3 - sys.integrity)}</span>
       ${pips ? `<span class="room-pips">${pips}</span>` : ''}
       ${crew.map((c) => `<span class="room-crew${c.status === 'down' ? ' down' : ''}">${esc(c.name.split(' ')[0])}</span>`).join('')}
@@ -87,7 +91,8 @@ export function systemsTable(s: GameState): string {
     const max = (MAX_POWER as Record<string, number>)[id];
     const crew = s.crew.filter((c) => c.station === id && c.status !== 'dead').map((c) => `${c.name}${c.status === 'down' ? ' (incapacitated)' : ''}`);
     const power = max === undefined ? (id === 'reactor' ? `${powerUsed(s)}/${reactorCapacity(s)} in use` : 'none needed') : `${sys.power}/${max}`;
-    const working = systemWorking(s, id) ? 'working' : sys.integrity === 0 ? 'destroyed' : 'offline (no power)';
+    const hz = [s.ship.fires.includes(id) ? 'ON FIRE' : '', s.ship.breaches.includes(id) ? 'BREACHED' : ''].filter(Boolean).join(', ');
+    const working = (systemWorking(s, id) ? 'working' : sys.integrity === 0 ? 'destroyed' : 'offline (no power)') + (hz ? `; ${hz}` : '');
     return `<tr><th scope="row">${esc(SYSTEM_NAMES[id])}</th><td>${integrityText(sys.integrity)}</td><td>${power}</td><td>${working}</td><td>${esc(crew.join(', ') || '—')}</td></tr>`;
   }).join('');
   return `<table class="sys-table"><caption>Ship systems. Reactor: ${powerUsed(s)} of ${reactorCapacity(s)} power in use, ${freePower(s)} free.</caption>

@@ -1,6 +1,7 @@
 /** Jumps between nodes: fuel, supply upkeep, oxygen upkeep and arrival. */
 import { SECTORS, type Edge } from '../content/sectors';
-import { ceilCrewUpkeep, changeMorale, checkDefeat, damageCrew, killCrew, living, log, atStation, systemWorking, conscious } from './core';
+import { ceilCrewUpkeep, changeMorale, checkDefeat, damageCrew, killCrew, living, log, atStation, systemWorking, conscious, tickHazards, hazardOxygenLoss } from './core';
+import { SYSTEM_NAMES } from './types';
 import { startEncounter } from './encounter';
 import type { Rng } from './rng';
 import type { GameEvent, GameState } from './types';
@@ -30,8 +31,11 @@ export function previewJump(s: GameState, edge: Edge): JumpPreview {
   const { fuel } = jumpFuelCost(s, edge);
   const need = ceilCrewUpkeep(s);
   const short = s.inventory.supplies < need;
-  const oxy = systemWorking(s, 'life_support') ? 2 : -2;
+  const hz = hazardOxygenLoss(s);
+  const oxy = (systemWorking(s, 'life_support') ? 2 : -2) - hz;
   const warnings: string[] = [];
+  for (const id of s.ship.fires) warnings.push(`The fire in ${SYSTEM_NAMES[id]} will burn 1 integrity and 1 oxygen during the jump. Put it out first from the Ship screen (free).`);
+  for (const id of s.ship.breaches) warnings.push(`The breach in ${SYSTEM_NAMES[id]} will vent 2 oxygen during the jump. Seal it first from the Ship screen (free).`);
   if (short) warnings.push(`Not enough supplies (${s.inventory.supplies} of ${need}): every crew member will lose 1 morale and 1 HP.`);
   if (oxy < 0) warnings.push('Life support is off: oxygen will fall by 2 on arrival.');
   if (s.ship.oxygen + oxy <= 0) warnings.push('Oxygen will run out: every conscious crew member will lose 2 HP.');
@@ -79,7 +83,8 @@ export function travelAlong(s: GameState, events: GameEvent[], to: string, rng: 
   s.visited.push(to);
   s.stats.route.push(to);
   s.encounter = null;
-  // Node upkeep happens once on arrival.
+  // Node upkeep happens once on arrival: hazards first, then life support.
+  tickHazards(s, events);
   const ls = systemWorking(s, 'life_support');
   const before = s.ship.oxygen;
   s.ship.oxygen = Math.max(0, Math.min(s.ship.oxygenMax, s.ship.oxygen + (ls ? 2 : -2)));

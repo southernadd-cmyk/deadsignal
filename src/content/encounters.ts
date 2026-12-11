@@ -3,7 +3,7 @@
  * applies them. Any chance is rolled once when the encounter starts and stored in the
  * save, so reloading never re-rolls an outcome.
  */
-import type { ClueId, EndingId, FactionId, SystemId } from '../engine/types';
+import type { ClueId, EndingId, FactionId, HazardKind, SystemId } from '../engine/types';
 
 export type Resource = 'fuel' | 'supplies' | 'scrap' | 'parts';
 
@@ -24,6 +24,7 @@ export type Effect =
   | { kind: 'hull'; delta: number }
   | { kind: 'oxygen'; delta: number }
   | { kind: 'system'; system: SystemId; delta: number }
+  | { kind: 'hazard'; system: SystemId; hazard: HazardKind }
   | { kind: 'morale'; delta: number }
   | { kind: 'heal'; amount: number }
   | { kind: 'standing'; faction: FactionId; delta: number }
@@ -126,15 +127,15 @@ export const ENCOUNTERS: Record<string, EncounterDef> = {
           {
             id: 'pull',
             label: 'Pull the flight recorder',
-            preview: 'Gain a clue. 25% chance: life support loses 1 integrity.',
+            preview: 'Gain a clue. 25% chance: life support loses 1 integrity and catches fire.',
             effects: [{ kind: 'clue', id: 'relay_log' }],
             chance: {
               roll: 'recorder',
               p: 0.75,
               success: [],
-              failure: [{ kind: 'system', system: 'life_support', delta: -1 }],
+              failure: [{ kind: 'system', system: 'life_support', delta: -1 }, { kind: 'hazard', system: 'life_support', hazard: 'fire' }],
               successText: 'The cell stays quiet. The recorder holds the Kestrel\'s last relay log.',
-              failureText: 'The cell arcs through the tether. Life support takes 1 damage, but the recorder holds the Kestrel\'s last relay log.',
+              failureText: 'The cell arcs through the tether. Life support takes 1 damage and catches fire, but the recorder holds the Kestrel\'s last relay log.',
             },
             result: 'Relay log recovered. It shows relay traffic stopping all at once, as if on command.',
           },
@@ -331,15 +332,15 @@ export const ENCOUNTERS: Record<string, EncounterDef> = {
           {
             id: 'cut',
             label: 'Cut into the freighter\'s hold',
-            preview: 'Gain 2–5 salvage. 30% chance: shifting ice deals 3 hull damage.',
+            preview: 'Gain 2–5 salvage. 30% chance: shifting ice deals 3 hull damage and breaches the cargo hold.',
             effects: [{ kind: 'salvage', roll: 'salvage', scrap: [2, 4], parts: [0, 1] }, { kind: 'xp', amount: 1 }],
             chance: {
               roll: 'cut',
               p: 0.7,
               success: [],
-              failure: [{ kind: 'hull', delta: -3 }],
+              failure: [{ kind: 'hull', delta: -3 }, { kind: 'hazard', system: 'cargo', hazard: 'breach' }],
               successText: 'The ice holds while you work.',
-              failureText: 'The ice sheet lurches and grinds the hull: 3 hull damage.',
+              failureText: 'The ice sheet lurches and grinds the hull: 3 hull damage and a breach in the cargo hold.',
             },
             result: 'The hold gives up its cargo.',
           },

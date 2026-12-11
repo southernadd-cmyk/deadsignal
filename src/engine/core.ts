@@ -5,10 +5,12 @@ import {
   type EndingId,
   type GameEvent,
   type GameState,
+  type HazardKind,
   type PoweredSystem,
   type SkillId,
   type StationId,
   type SystemId,
+  HAZARD_NAMES,
   MAX_POWER,
   POWERED,
   SYSTEM_NAMES,
@@ -63,6 +65,11 @@ export function crewById(s: GameState, id: string): Crew | undefined {
 
 export function atStation(s: GameState, st: StationId): Crew | undefined {
   return s.crew.find((c) => c.station === st && c.status === 'ok');
+}
+
+/** Optional trait bonuses need a conscious crew member with morale above 1. */
+export function traitActive(c: Crew): boolean {
+  return c.status === 'ok' && c.morale > 1;
 }
 
 /** Skill bonuses are disabled while fatigue is 4 or more. */
@@ -149,11 +156,83 @@ export function killCrew(s: GameState, events: GameEvent[], c: Crew, why: string
   c.hp = 0;
   c.station = null;
   log(s, events, `${c.name} has died (${why}).`, 'bad');
+  for (const o of s.crew) if (o.id !== c.id && o.status !== 'dead') changeMorale(s, events, o, -1);
+}
+
+// ---------------------------------------------------------------- fire and breach
+
+export function hazardList(s: GameState, kind: HazardKind): SystemId[] {
+  return kind === 'fire' ? s.ship.fires : s.ship.breaches;
+}
+
+export function hasHazard(s: GameState, id: SystemId, kind: HazardKind): boolean {
+  return hazardList(s, kind).includes(id);
+}
+
+export function allHazards(s: GameState): { system: SystemId; hazard: HazardKind }[] {
+  return [
+    ...s.ship.fires.map((system) => ({ system, hazard: 'fire' as const })),
+    ...s.ship.breaches.map((system) => ({ system, hazard: 'breach' as const })),
+  ];
+}
+
+/** Start a fire or breach. At most one of each per room; a destroyed room cannot catch fire. */
+export function addHazard(s: GameState, events: GameEvent[], id: SystemId, kind: HazardKind): void {
+  const list = hazardList(s, kind);
+  if (list.includes(id)) return;
+  if (kind === 'fire' && s.ship.systems[id].integrity <= 0) return;
+  list.push(id);
+  log(
+    s,
+    events,
+    kind === 'fire'
+      ? `Fire in ${SYSTEM_NAMES[id]}! Each round it burns 1 integrity there and 1 oxygen. Damage control can put it out.`
+      : `Hull breach in ${SYSTEM_NAMES[id]}! It vents 2 oxygen each round. Damage control can seal it.`,
+    'bad',
+  );
+  events.push({ kind: 'sfx', text: '', sfx: 'alarm' });
+}
+
+export function clearHazard(s: GameState, events: GameEvent[], id: SystemId, kind: HazardKind, by: string): void {
+  const list = hazardList(s, kind);
+  const i = list.indexOf(id);
+  if (i < 0) return;
+  list.splice(i, 1);
+  log(s, events, `${by} ${kind === 'fire' ? 'puts out the fire' : 'seals the breach'} in ${SYSTEM_NAMES[id]}.`, 'good');
+}
+
+/** Oxygen lost to hazards per tick (used for previews too). */
+export function hazardOxygenLoss(s: GameState): number {
+  return s.ship.fires.length + s.ship.breaches.length * 2;
+}
+
+/**
+ * One hazard tick: once per combat round and once per jump. Fire burns 1 integrity in
+ * its room (and goes out when nothing is left to burn) plus 1 oxygen; a breach vents 2.
+ */
+export function tickHazards(s: GameState, events: GameEvent[]): void {
+  const loss = hazardOxygenLoss(s);
+  for (const id of [...s.ship.fires]) {
+    changeIntegrity(s, events, id, -1);
+    if (s.ship.systems[id].integrity <= 0) {
+      s.ship.fires = s.ship.fires.filter((x) => x !== id);
+      log(s, events, `The fire in ${SYSTEM_NAMES[id]} burns out: nothing left to burn.`, 'warn');
+    }
+  }
+  if (loss > 0) {
+    const b = s.ship.oxygen;
+    s.ship.oxygen = Math.max(0, s.ship.oxygen - loss);
+    if (b !== s.ship.oxygen) log(s, events, `Fires and breaches cost ${b - s.ship.oxygen} oxygen (${b} → ${s.ship.oxygen}).`, 'bad');
+  }
+}
+
+export function hazardLabel(id: SystemId, kind: HazardKind): string {
+  return `${HAZARD_NAMES[kind]} in ${SYSTEM_NAMES[id]}`;
 }
 
 export function changeMorale(s: GameState, events: GameEvent[], c: Crew, delta: number): void {
   if (c.status === 'dead' || delta === 0) return;
-  if (delta < 0 && c.trait === 'resolute' && !c.usedThisSector.includes('resolute')) {
+  if (delta < 0 && c.trait === 'resolute' && traitActive(c) && !c.usedThisSector.includes('resolute')) {
     c.usedThisSector.push('resolute');
     log(s, events, `${c.name} is Resolute: the first morale loss this sector is ignored.`, 'info');
     return;

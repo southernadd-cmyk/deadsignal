@@ -37,8 +37,17 @@ export function validateState(x: unknown): string | null {
   return null;
 }
 
-/** Upgrade older saves to the current schema. Version 1 is the first schema. */
+/**
+ * Upgrade older saves to the current schema.
+ * 1 → 2 (DS06): ships gain fire and breach lists; enemy intents gain a hazard field.
+ */
 export function migrate(s: GameState): GameState {
+  if (s.schemaVersion < 2) {
+    s.ship.fires ??= [];
+    s.ship.breaches ??= [];
+    if (s.combat) s.combat.intent.hazard ??= null;
+    s.schemaVersion = 2;
+  }
   return s;
 }
 

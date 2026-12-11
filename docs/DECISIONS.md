@@ -26,3 +26,16 @@ Places where the implementation interprets or departs from the build plan. Each 
 - **Seeded outcomes.** Every encounter chance is rolled once when the encounter starts and stored in the save, so reloading can't re-roll it. Rewards are keyed in `claimed`, so they can't be granted twice.
 - **ART05 named-crew art.** `salvage_boarding` replaces the generic derelict art only while Nia (whom it depicts) is aboard and conscious. The other ART05 images are not used yet.
 - **Slice ending requirements.** Restore needs the Kestrel relay log (it holds the restart codes). There's no Relay Authority standing source in the slice, and `source_key` arrives with the full campaign. Isolate is always available. Destroy needs working weapons or the echo map, and hull above 3, because the discharge deals 3.
+
+## Survival systems (DS06)
+
+- **Fire and breach are telegraphed.** The raider's second attack is now the "Incendiary heavy shot". Its intent says it will start a fire in Engines if it reaches the hull. Brace, evasion or full shields can stop it. The tutorial fight strips the effect, so the first fight teaches the basics only.
+- **Hazard rules.** Fire: −1 integrity in its room and −1 oxygen per tick. Breach: −2 oxygen per tick. At most one of each per room. A tick is each combat round (after the enemy acts, before life support) and each jump (on arrival, before life support).
+- **Burn-out.** A fire goes out when its room reaches 0 integrity ("nothing left to burn"), so a fire can't drain oxygen forever from a wrecked room. A destroyed room can't catch fire. Breaches stay until sealed.
+- **Clearing.** In combat, damage control on a fire or breach costs 1 CP and one crew member's order for the round, and uses no parts. Outside combat it's free, with no time pressure, matching free power changes. The jump preview warns if you jump with a hazard aboard.
+- **Encounter hazards.** The Kestrel recorder failure also sets life support on fire. The ice-field failure also breaches cargo. Both previews say so.
+- **Field patch (no soft lock).** Outside combat with no spare parts, one +1 field patch per stop is allowed on any system. A destroyed bridge (which blocks jumps) can therefore always be repaired, as long as anyone is conscious.
+- **Morale.** A crew death costs every other living crew member 1 morale. Winning a fight gives conscious crew +1. Resting at a dock also gives +1 morale, once per crew member per stop. Optional trait bonuses (Improviser, Resolute, Steady Hands) need morale above 1. Low morale never makes crew disobey.
+- **Fatigue** is unchanged from DS04: +1 after each fight, and skill bonuses are off at 4+. Rest clears it.
+- **Save schema 2.** It adds `ship.fires`, `ship.breaches` and `intent.hazard`. Schema 1 saves migrate with empty lists.
+- **No-soft-lock check.** `src/engine/sim.ts` lists every legal action using the reducer's own rules. A seeded, progress-biased random player plays 30 runs per difficulty in the unit tests. Every state must have a legal action and every run must reach an ending. This is not a balance measure: the random player loses most runs.

@@ -11,7 +11,11 @@ import {
   REACTOR_CAPACITY,
   SYSTEM_MAX_INTEGRITY,
   changeIntegrity,
+  changeMorale,
   clampShip,
+  clearHazard,
+  hasHazard,
+  hazardLabel,
   conscious,
   crewById,
   endRun,
@@ -96,6 +100,8 @@ export function newGame(opts: NewGameOptions): GameState {
       oxygenMax: 10,
       systems,
       shedOrder: ['medbay', 'weapons', 'engines', 'shields', 'life_support'],
+      fires: [],
+      breaches: [],
     },
     crew,
     inventory: inv,
@@ -218,11 +224,30 @@ function apply(s: GameState, a: GameAction, events: GameEvent[], rng: Rng): stri
       if (nc) return nc;
       const sys = s.ship.systems[a.system];
       if (sys.integrity >= SYSTEM_MAX_INTEGRITY) return `${SYSTEM_NAMES[a.system]} is not damaged.`;
-      if (s.inventory.parts < 1) return 'Needs 1 spare part.';
+      if (!conscious(s).length) return 'No conscious crew to make repairs.';
+      if (s.inventory.parts < 1) {
+        // Field patch: no parts needed, +1 integrity, once per stop. Guarantees a
+        // destroyed bridge or reactor can always be brought back (no soft lock).
+        const key = fieldPatchKey(s);
+        if (s.claimed.includes(key)) return 'No spare parts, and the field patch for this stop is used. Jump on, salvage parts or buy them at a dock.';
+        s.claimed.push(key);
+        changeIntegrity(s, events, a.system, 1);
+        log(s, events, `Field patch on ${SYSTEM_NAMES[a.system]} with no spare parts (+1, once per stop). Power must be restored manually.`, 'good');
+        return null;
+      }
       const eng = bestCrew(s, 'engineering');
       s.inventory.parts -= 1;
       changeIntegrity(s, events, a.system, eng ? 2 : 1);
       log(s, events, `Repair used 1 spare part${eng ? ` (${eng.name}'s engineering restores 2)` : ''}. Power must be restored manually.`, 'good');
+      return null;
+    }
+    case 'CONTROL_HAZARD': {
+      const nc = notInCombat(s);
+      if (nc) return nc;
+      if (!hasHazard(s, a.system, a.hazard)) return `There is no ${hazardLabel(a.system, a.hazard).toLowerCase()}.`;
+      const who = bestCrew(s, 'engineering') ?? conscious(s)[0];
+      if (!who) return 'No conscious crew to do it.';
+      clearHazard(s, events, a.system, a.hazard, who.name);
       return null;
     }
     case 'TREAT': {
@@ -253,6 +278,11 @@ function apply(s: GameState, a: GameAction, events: GameEvent[], rng: Rng): stri
       const before = c.fatigue;
       c.fatigue = docked ? 0 : Math.max(0, c.fatigue - 2);
       log(s, events, `${c.name} rests${docked ? ' at the dock' : ' (−1 supplies)'}: fatigue ${before} → ${c.fatigue}.`, 'good');
+      const shoreKey = `shore:${s.turn}:${c.id}`;
+      if (docked && !s.claimed.includes(shoreKey)) {
+        s.claimed.push(shoreKey);
+        changeMorale(s, events, c, 1);
+      }
       return null;
     }
     case 'LEVEL_UP': {
@@ -324,6 +354,10 @@ function apply(s: GameState, a: GameAction, events: GameEvent[], rng: Rng): stri
     case 'COMMIT':
       return commitRound(s, events, rng);
   }
+}
+
+export function fieldPatchKey(s: GameState): string {
+  return `patch:${s.turn}`;
 }
 
 function shopOpen(s: GameState): string | null {
