@@ -1,0 +1,24 @@
+{
+  "encounters": 100,
+  "categories": {
+    "salvage": 10,
+    "rescue": 10,
+    "merchant": 10,
+    "anomaly": 10,
+    "diplomacy": 10,
+    "combat": 10,
+    "crew": 10,
+    "engineering": 10,
+    "medical": 10,
+    "signal": 10
+  },
+  "choice_entries": 430,
+  "exit_choices": 100,
+  "skill_checks": 45,
+  "outcomes": 475,
+  "scenes": 110,
+  "combat_outcomes": 13,
+  "distinct_art_paths": 11,
+  "art_check": "All referenced images found under public",
+  "status": "Structural validation passed; engine, balance and physical switch testing not performed"
+}
