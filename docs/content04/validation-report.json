@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "items": 60,
+  "categories": {
+    "weapon": 12,
+    "module": 12,
+    "upgrade": 12,
+    "consumable": 12,
+    "gear": 12
+  },
+  "uniqueEffectKinds": 32,
+  "uniqueAssetPaths": 18,
+  "assetSource": "ART01/06/08 ZIPs",
+  "weaponArithmeticCases": 1045,
+  "baselineFixture": "6 damage against 2 shields => 4 hull",
+  "runtimeTests": false,
+  "balanceTests": false,
+  "physicalSwitchTests": false
+}

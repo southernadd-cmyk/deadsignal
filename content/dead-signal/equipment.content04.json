@@ -1,0 +1,1688 @@
+{
+  "schemaVersion": "1.0.0-proposed",
+  "packId": "CONTENT04",
+  "currency": "scrap",
+  "startingLoadout": {
+    "weapon": "pulse_laser",
+    "utility": null,
+    "upgrades": [],
+    "gearByCrew": {},
+    "cargo": {}
+  },
+  "limits": {
+    "weaponSlots": 1,
+    "utilitySlots": 1,
+    "upgradeSlots": 2,
+    "maxUpgradesPerSystem": 1,
+    "gearPerCrew": 1,
+    "unequippedItemUnits": 8,
+    "maxConsumableStack": 3
+  },
+  "shop": {
+    "optionalStockSlots": 5,
+    "guaranteedCategories": [
+      "weapon",
+      "module",
+      "upgrade",
+      "consumable",
+      "gear"
+    ],
+    "currency": "scrap",
+    "baseSellRule": "floor(price/2), minimum 1",
+    "stockSeedScope": "runId/nodeId",
+    "essentialStockUnaffected": true
+  },
+  "items": [
+    {
+      "id": "pulse_laser",
+      "name": "Pulse Laser",
+      "category": "weapon",
+      "slot": "weapon",
+      "description": "Standard Wayfarer weapon; reliable and inexpensive.",
+      "rarity": "common",
+      "priceScrap": 5,
+      "sellScrap": 2,
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/weapons.png",
+      "effect": {
+        "kind": "attack",
+        "params": {
+          "cp": 1,
+          "power": 1,
+          "damage": [
+            3,
+            5
+          ],
+          "pierce": 0,
+          "systemDamage": 1,
+          "cooldown": 0,
+          "parts": 0,
+          "shieldDrain": 0,
+          "ion": false
+        }
+      },
+      "presentation": {
+        "fxPath": "assets/fx/pulse_laser.png",
+        "staticFxPath": "assets/fx/pulse_laser_static.png",
+        "sfxPath": "assets/audio/sfx/pulse_laser.wav"
+      }
+    },
+    {
+      "id": "needle_laser",
+      "name": "Needle Laser",
+      "category": "weapon",
+      "slot": "weapon",
+      "description": "One point bypasses shields; lower raw damage.",
+      "rarity": "common",
+      "priceScrap": 6,
+      "sellScrap": 3,
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/weapons.png",
+      "effect": {
+        "kind": "attack",
+        "params": {
+          "cp": 1,
+          "power": 1,
+          "damage": [
+            2,
+            3
+          ],
+          "pierce": 1,
+          "systemDamage": 1,
+          "cooldown": 0,
+          "parts": 0,
+          "shieldDrain": 0,
+          "ion": false
+        }
+      },
+      "presentation": {
+        "fxPath": "assets/fx/pulse_laser.png",
+        "staticFxPath": "assets/fx/pulse_laser_static.png",
+        "sfxPath": "assets/audio/sfx/pulse_laser.wav"
+      }
+    },
+    {
+      "id": "scatter_laser",
+      "name": "Scatter Laser",
+      "category": "weapon",
+      "slot": "weapon",
+      "description": "Strips one shield point before impact but deals less at full power.",
+      "rarity": "common",
+      "priceScrap": 7,
+      "sellScrap": 3,
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/weapons.png",
+      "effect": {
+        "kind": "attack",
+        "params": {
+          "cp": 1,
+          "power": 1,
+          "damage": [
+            3,
+            4
+          ],
+          "pierce": 0,
+          "systemDamage": 1,
+          "cooldown": 0,
+          "parts": 0,
+          "shieldDrain": 1,
+          "ion": false
+        }
+      },
+      "presentation": {
+        "fxPath": "assets/fx/pulse_laser.png",
+        "staticFxPath": "assets/fx/pulse_laser_static.png",
+        "sfxPath": "assets/audio/sfx/pulse_laser.wav"
+      }
+    },
+    {
+      "id": "ion_disruptor",
+      "name": "Ion Disruptor",
+      "category": "weapon",
+      "slot": "weapon",
+      "description": "Drains shields and interrupts a surviving enemy attack if a hull hit lands; low hull damage and one cooling round.",
+      "rarity": "uncommon",
+      "priceScrap": 8,
+      "sellScrap": 4,
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/weapons.png",
+      "effect": {
+        "kind": "attack",
+        "params": {
+          "cp": 1,
+          "power": 1,
+          "damage": [
+            1,
+            2
+          ],
+          "pierce": 0,
+          "systemDamage": 0,
+          "cooldown": 1,
+          "parts": 0,
+          "shieldDrain": 2,
+          "ion": true
+        }
+      },
+      "presentation": {
+        "fxPath": "assets/fx/pulse_laser.png",
+        "staticFxPath": "assets/fx/pulse_laser_static.png",
+        "sfxPath": "assets/audio/sfx/pulse_laser.wav"
+      }
+    },
+    {
+      "id": "piercing_rail",
+      "name": "Piercing Rail",
+      "category": "weapon",
+      "slot": "weapon",
+      "description": "Pierces two shield points; must cool for a full round.",
+      "rarity": "uncommon",
+      "priceScrap": 12,
+      "sellScrap": 6,
+      "sectorIds": [
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/weapons.png",
+      "effect": {
+        "kind": "attack",
+        "params": {
+          "cp": 1,
+          "power": 2,
+          "damage": [
+            0,
+            5
+          ],
+          "pierce": 2,
+          "systemDamage": 1,
+          "cooldown": 1,
+          "parts": 0,
+          "shieldDrain": 0,
+          "ion": false
+        }
+      },
+      "presentation": {
+        "fxPath": "assets/fx/pulse_laser.png",
+        "staticFxPath": "assets/fx/pulse_laser_static.png",
+        "sfxPath": "assets/audio/sfx/pulse_laser.wav"
+      }
+    },
+    {
+      "id": "salvage_cannon",
+      "name": "Salvage Cannon",
+      "category": "weapon",
+      "slot": "weapon",
+      "description": "Turns spare parts into ammunition; competes with repair needs.",
+      "rarity": "common",
+      "priceScrap": 6,
+      "sellScrap": 3,
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/weapons.png",
+      "effect": {
+        "kind": "attack",
+        "params": {
+          "cp": 1,
+          "power": 1,
+          "damage": [
+            5,
+            7
+          ],
+          "pierce": 0,
+          "systemDamage": 1,
+          "cooldown": 0,
+          "parts": 1,
+          "shieldDrain": 0,
+          "ion": false
+        }
+      },
+      "presentation": {
+        "fxPath": "assets/fx/pulse_laser.png",
+        "staticFxPath": "assets/fx/pulse_laser_static.png",
+        "sfxPath": "assets/audio/sfx/pulse_laser.wav"
+      }
+    },
+    {
+      "id": "heavy_torpedo",
+      "name": "Heavy Torpedo",
+      "category": "weapon",
+      "slot": "weapon",
+      "description": "Heavy system damage at the cost of both orders and a spare part.",
+      "rarity": "uncommon",
+      "priceScrap": 10,
+      "sellScrap": 5,
+      "sectorIds": [
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/weapons.png",
+      "effect": {
+        "kind": "attack",
+        "params": {
+          "cp": 2,
+          "power": 2,
+          "damage": [
+            0,
+            9
+          ],
+          "pierce": 0,
+          "systemDamage": 2,
+          "cooldown": 1,
+          "parts": 1,
+          "shieldDrain": 0,
+          "ion": false
+        }
+      },
+      "presentation": {
+        "fxPath": "assets/fx/missile.png",
+        "staticFxPath": "assets/fx/missile_static.png",
+        "sfxPath": "assets/audio/sfx/missile_launch.wav"
+      }
+    },
+    {
+      "id": "arc_cutter",
+      "name": "Arc Cutter",
+      "category": "weapon",
+      "slot": "weapon",
+      "description": "Disables exposed systems quickly; weak against shields.",
+      "rarity": "uncommon",
+      "priceScrap": 9,
+      "sellScrap": 4,
+      "sectorIds": [
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/weapons.png",
+      "effect": {
+        "kind": "attack",
+        "params": {
+          "cp": 1,
+          "power": 2,
+          "damage": [
+            0,
+            4
+          ],
+          "pierce": 0,
+          "systemDamage": 2,
+          "cooldown": 1,
+          "parts": 0,
+          "shieldDrain": 0,
+          "ion": false
+        }
+      },
+      "presentation": {
+        "fxPath": "assets/fx/pulse_laser.png",
+        "staticFxPath": "assets/fx/pulse_laser_static.png",
+        "sfxPath": "assets/audio/sfx/pulse_laser.wav"
+      }
+    },
+    {
+      "id": "burst_driver",
+      "name": "Burst Driver",
+      "category": "weapon",
+      "slot": "weapon",
+      "description": "Strong sustained damage without ammunition, but no second order.",
+      "rarity": "uncommon",
+      "priceScrap": 11,
+      "sellScrap": 5,
+      "sectorIds": [
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/weapons.png",
+      "effect": {
+        "kind": "attack",
+        "params": {
+          "cp": 2,
+          "power": 1,
+          "damage": [
+            6,
+            8
+          ],
+          "pierce": 0,
+          "systemDamage": 1,
+          "cooldown": 0,
+          "parts": 0,
+          "shieldDrain": 0,
+          "ion": false
+        }
+      },
+      "presentation": {
+        "fxPath": "assets/fx/pulse_laser.png",
+        "staticFxPath": "assets/fx/pulse_laser_static.png",
+        "sfxPath": "assets/audio/sfx/pulse_laser.wav"
+      }
+    },
+    {
+      "id": "phase_lance",
+      "name": "Phase Lance",
+      "category": "weapon",
+      "slot": "weapon",
+      "description": "Cuts through heavy shields; leaves the ship exposed on firing rounds.",
+      "rarity": "rare",
+      "priceScrap": 16,
+      "sellScrap": 8,
+      "sectorIds": [
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/weapons.png",
+      "effect": {
+        "kind": "attack",
+        "params": {
+          "cp": 2,
+          "power": 2,
+          "damage": [
+            0,
+            7
+          ],
+          "pierce": 4,
+          "systemDamage": 1,
+          "cooldown": 1,
+          "parts": 0,
+          "shieldDrain": 0,
+          "ion": false
+        }
+      },
+      "presentation": {
+        "fxPath": "assets/fx/pulse_laser.png",
+        "staticFxPath": "assets/fx/pulse_laser_static.png",
+        "sfxPath": "assets/audio/sfx/pulse_laser.wav"
+      }
+    },
+    {
+      "id": "breaker_beam",
+      "name": "Breaker Beam",
+      "category": "weapon",
+      "slot": "weapon",
+      "description": "Excellent against shields but inefficient against bare hull.",
+      "rarity": "rare",
+      "priceScrap": 14,
+      "sellScrap": 7,
+      "sectorIds": [
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/weapons.png",
+      "effect": {
+        "kind": "attack",
+        "params": {
+          "cp": 1,
+          "power": 2,
+          "damage": [
+            0,
+            3
+          ],
+          "pierce": 0,
+          "systemDamage": 1,
+          "cooldown": 1,
+          "parts": 0,
+          "shieldDrain": 4,
+          "ion": false
+        }
+      },
+      "presentation": {
+        "fxPath": "assets/fx/pulse_laser.png",
+        "staticFxPath": "assets/fx/pulse_laser_static.png",
+        "sfxPath": "assets/audio/sfx/pulse_laser.wav"
+      }
+    },
+    {
+      "id": "cold_spike",
+      "name": "Cold Spike",
+      "category": "weapon",
+      "slot": "weapon",
+      "description": "Disruption through shields at the expense of system damage and sustained fire.",
+      "rarity": "rare",
+      "priceScrap": 13,
+      "sellScrap": 6,
+      "sectorIds": [
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/weapons.png",
+      "effect": {
+        "kind": "attack",
+        "params": {
+          "cp": 1,
+          "power": 1,
+          "damage": [
+            3,
+            4
+          ],
+          "pierce": 1,
+          "systemDamage": 0,
+          "cooldown": 1,
+          "parts": 0,
+          "shieldDrain": 0,
+          "ion": true
+        }
+      },
+      "presentation": {
+        "fxPath": "assets/fx/pulse_laser.png",
+        "staticFxPath": "assets/fx/pulse_laser_static.png",
+        "sfxPath": "assets/audio/sfx/pulse_laser.wav"
+      }
+    },
+    {
+      "id": "repair_drone",
+      "name": "Repair Drone",
+      "category": "module",
+      "slot": "utility",
+      "description": "Repairs a chosen damaged room without assigning a crew member; cannot repair a destroyed reactor.",
+      "rarity": "uncommon",
+      "priceScrap": 9,
+      "sellScrap": 4,
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/reactor.png",
+      "effect": {
+        "kind": "repair_integrity",
+        "params": {
+          "cp": 1,
+          "system": "reactor",
+          "minIntegrity": 1,
+          "powerSystem": null,
+          "power": 0,
+          "parts": 1,
+          "amount": 2,
+          "cooldown": 1,
+          "usesPerCombat": 2
+        }
+      }
+    },
+    {
+      "id": "shield_pulse",
+      "name": "Shield Pulse",
+      "category": "module",
+      "slot": "utility",
+      "description": "Recharges shields before enemy action; no effect if shields are destroyed.",
+      "rarity": "common",
+      "priceScrap": 8,
+      "sellScrap": 4,
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/shields.png",
+      "effect": {
+        "kind": "shield_restore",
+        "params": {
+          "cp": 1,
+          "system": "shields",
+          "powerSystem": "shields",
+          "power": 1,
+          "amount": 3,
+          "cooldown": 1,
+          "usesPerCombat": 2
+        }
+      }
+    },
+    {
+      "id": "decoy_projector",
+      "name": "Decoy Projector",
+      "category": "module",
+      "slot": "utility",
+      "description": "A strong once-per-fight defensive alternative to Brace.",
+      "rarity": "common",
+      "priceScrap": 8,
+      "sellScrap": 4,
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/engines.png",
+      "effect": {
+        "kind": "incoming_reduce",
+        "params": {
+          "cp": 1,
+          "system": "engines",
+          "powerSystem": "engines",
+          "power": 1,
+          "amount": 4,
+          "cooldown": 1,
+          "usesPerCombat": 1
+        }
+      }
+    },
+    {
+      "id": "wideband_scanner",
+      "name": "Wideband Scanner",
+      "category": "module",
+      "slot": "utility",
+      "description": "Reveals three future intents but does not grant a damage mark.",
+      "rarity": "common",
+      "priceScrap": 7,
+      "sellScrap": 3,
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/bridge.png",
+      "effect": {
+        "kind": "scan_extended",
+        "params": {
+          "cp": 1,
+          "system": "bridge",
+          "powerSystem": null,
+          "power": 0,
+          "amount": 3,
+          "cooldown": 1,
+          "usesPerCombat": 2
+        }
+      }
+    },
+    {
+      "id": "oxygen_injector",
+      "name": "Oxygen Injector",
+      "category": "module",
+      "slot": "utility",
+      "description": "Restores oxygen now at the cost of an order.",
+      "rarity": "common",
+      "priceScrap": 7,
+      "sellScrap": 3,
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/life_support.png",
+      "effect": {
+        "kind": "oxygen_restore",
+        "params": {
+          "cp": 1,
+          "system": "life_support",
+          "powerSystem": "life_support",
+          "power": 1,
+          "amount": 4,
+          "cooldown": 1,
+          "usesPerCombat": 1
+        }
+      }
+    },
+    {
+      "id": "medic_drone",
+      "name": "Medic Drone",
+      "category": "module",
+      "slot": "utility",
+      "description": "Treats a living or incapacitated crew member without a medic order.",
+      "rarity": "uncommon",
+      "priceScrap": 10,
+      "sellScrap": 5,
+      "sectorIds": [
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/medbay.png",
+      "effect": {
+        "kind": "heal",
+        "params": {
+          "cp": 1,
+          "system": "medbay",
+          "powerSystem": "medbay",
+          "power": 1,
+          "amount": 3,
+          "cooldown": 1,
+          "usesPerCombat": 2
+        }
+      }
+    },
+    {
+      "id": "targeting_array",
+      "name": "Targeting Array",
+      "category": "module",
+      "slot": "utility",
+      "description": "Stronger one-shot mark than standard scan, but reveals no future intents.",
+      "rarity": "uncommon",
+      "priceScrap": 10,
+      "sellScrap": 5,
+      "sectorIds": [
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/bridge.png",
+      "effect": {
+        "kind": "mark",
+        "params": {
+          "cp": 1,
+          "system": "bridge",
+          "powerSystem": null,
+          "power": 0,
+          "amount": 3,
+          "cooldown": 1,
+          "usesPerCombat": 2
+        }
+      }
+    },
+    {
+      "id": "foam_dispenser",
+      "name": "Foam Dispenser",
+      "category": "module",
+      "slot": "utility",
+      "description": "Extinguishes a selected room fire without spending parts or dispatching crew.",
+      "rarity": "uncommon",
+      "priceScrap": 8,
+      "sellScrap": 4,
+      "sectorIds": [
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/cargo.png",
+      "effect": {
+        "kind": "clear_fire",
+        "params": {
+          "cp": 1,
+          "system": "cargo",
+          "powerSystem": null,
+          "power": 0,
+          "amount": 1,
+          "cooldown": 1,
+          "usesPerCombat": 2
+        }
+      }
+    },
+    {
+      "id": "sealant_launcher",
+      "name": "Sealant Launcher",
+      "category": "module",
+      "slot": "utility",
+      "description": "Seals one breach without repairing integrity.",
+      "rarity": "uncommon",
+      "priceScrap": 9,
+      "sellScrap": 4,
+      "sectorIds": [
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/cargo.png",
+      "effect": {
+        "kind": "clear_breach",
+        "params": {
+          "cp": 1,
+          "system": "cargo",
+          "powerSystem": null,
+          "power": 0,
+          "amount": 1,
+          "cooldown": 1,
+          "usesPerCombat": 2
+        }
+      }
+    },
+    {
+      "id": "auxiliary_bus",
+      "name": "Auxiliary Bus",
+      "category": "module",
+      "slot": "utility",
+      "description": "Moves up to three existing power units; never creates extra capacity.",
+      "rarity": "uncommon",
+      "priceScrap": 10,
+      "sellScrap": 5,
+      "sectorIds": [
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/reactor.png",
+      "effect": {
+        "kind": "divert_extended",
+        "params": {
+          "cp": 1,
+          "system": "reactor",
+          "powerSystem": null,
+          "power": 0,
+          "amount": 3,
+          "cooldown": 1,
+          "usesPerCombat": 2
+        }
+      }
+    },
+    {
+      "id": "emergency_plating",
+      "name": "Emergency Plating",
+      "category": "module",
+      "slot": "utility",
+      "description": "One powerful defensive response; does not restore hull.",
+      "rarity": "rare",
+      "priceScrap": 12,
+      "sellScrap": 6,
+      "sectorIds": [
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/cargo.png",
+      "effect": {
+        "kind": "incoming_reduce",
+        "params": {
+          "cp": 1,
+          "system": "cargo",
+          "powerSystem": null,
+          "power": 0,
+          "amount": 5,
+          "cooldown": 0,
+          "usesPerCombat": 1
+        }
+      }
+    },
+    {
+      "id": "field_fabricator",
+      "name": "Field Fabricator",
+      "category": "module",
+      "slot": "utility",
+      "description": "One free integrity repair per fight; consumes the whole round and cannot restore a destroyed reactor.",
+      "rarity": "rare",
+      "priceScrap": 13,
+      "sellScrap": 6,
+      "sectorIds": [
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/cargo.png",
+      "effect": {
+        "kind": "repair_integrity",
+        "params": {
+          "cp": 2,
+          "system": "cargo",
+          "powerSystem": null,
+          "power": 0,
+          "parts": 0,
+          "amount": 1,
+          "cooldown": 0,
+          "usesPerCombat": 1
+        }
+      }
+    },
+    {
+      "id": "reinforced_hull",
+      "name": "Reinforced Hull",
+      "category": "upgrade",
+      "slot": "hull",
+      "description": "Extra hull capacity must be repaired separately.",
+      "rarity": "common",
+      "priceScrap": 9,
+      "sellScrap": 4,
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/repair.png",
+      "effect": {
+        "kind": "hull_cap",
+        "params": {
+          "amount": 4,
+          "initialFill": 0
+        }
+      }
+    },
+    {
+      "id": "ablative_hull",
+      "name": "Ablative Hull",
+      "category": "upgrade",
+      "slot": "hull",
+      "description": "Reduces first actual incoming combat hull damage by two each fight; no extra capacity.",
+      "rarity": "uncommon",
+      "priceScrap": 11,
+      "sellScrap": 5,
+      "sectorIds": [
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/repair.png",
+      "effect": {
+        "kind": "first_hull_reduce",
+        "params": {
+          "amount": 2
+        }
+      }
+    },
+    {
+      "id": "deep_space_hull",
+      "name": "Deep Space Hull",
+      "category": "upgrade",
+      "slot": "hull",
+      "description": "Large hull reserve; no direct defensive bonus.",
+      "rarity": "rare",
+      "priceScrap": 16,
+      "sellScrap": 8,
+      "sectorIds": [
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/repair.png",
+      "effect": {
+        "kind": "hull_cap",
+        "params": {
+          "amount": 7,
+          "initialFill": 0
+        }
+      }
+    },
+    {
+      "id": "capacitor_bank",
+      "name": "Capacitor Bank",
+      "category": "upgrade",
+      "slot": "shields",
+      "description": "Larger shield pool, same regeneration speed.",
+      "rarity": "common",
+      "priceScrap": 8,
+      "sellScrap": 4,
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/shields.png",
+      "effect": {
+        "kind": "shield_cap",
+        "params": {
+          "amount": 2,
+          "initialFill": 0
+        }
+      }
+    },
+    {
+      "id": "fast_recharge",
+      "name": "Fast Recharge Coil",
+      "category": "upgrade",
+      "slot": "shields",
+      "description": "One extra shield point per round only at full shield power.",
+      "rarity": "uncommon",
+      "priceScrap": 11,
+      "sellScrap": 5,
+      "sectorIds": [
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/shields.png",
+      "effect": {
+        "kind": "shield_regen",
+        "params": {
+          "amount": 1,
+          "power": 2
+        }
+      }
+    },
+    {
+      "id": "reserve_cell",
+      "name": "Reserve Cell",
+      "category": "upgrade",
+      "slot": "shields",
+      "description": "Restores up to three shield points at first end-of-round regen when damaged and powered.",
+      "rarity": "rare",
+      "priceScrap": 13,
+      "sellScrap": 6,
+      "sectorIds": [
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/shields.png",
+      "effect": {
+        "kind": "first_shield_restore",
+        "params": {
+          "amount": 3
+        }
+      }
+    },
+    {
+      "id": "efficient_thrusters",
+      "name": "Efficient Thrusters",
+      "category": "upgrade",
+      "slot": "engines",
+      "description": "Discount on one selected normal jump per sector; no retreat discount.",
+      "rarity": "common",
+      "priceScrap": 9,
+      "sellScrap": 4,
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/engines.png",
+      "effect": {
+        "kind": "travel_discount",
+        "params": {
+          "amount": 1,
+          "usesPerSector": 1,
+          "minFuel": 0
+        }
+      }
+    },
+    {
+      "id": "vector_nozzles",
+      "name": "Vector Nozzles",
+      "category": "upgrade",
+      "slot": "engines",
+      "description": "Extra reduction when using Evade at engine power two.",
+      "rarity": "uncommon",
+      "priceScrap": 10,
+      "sellScrap": 5,
+      "sectorIds": [
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/engines.png",
+      "effect": {
+        "kind": "evade_bonus",
+        "params": {
+          "amount": 1,
+          "power": 2
+        }
+      }
+    },
+    {
+      "id": "oxygen_reservoir",
+      "name": "Oxygen Reservoir",
+      "category": "upgrade",
+      "slot": "life_support",
+      "description": "Larger oxygen reserve; no generation increase.",
+      "rarity": "common",
+      "priceScrap": 7,
+      "sellScrap": 3,
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/life_support.png",
+      "effect": {
+        "kind": "oxygen_cap",
+        "params": {
+          "amount": 4,
+          "initialFill": 0
+        }
+      }
+    },
+    {
+      "id": "closed_loop_scrubber",
+      "name": "Closed-loop Scrubber",
+      "category": "upgrade",
+      "slot": "life_support",
+      "description": "Extra oxygen at combat upkeep only when life support works and is powered.",
+      "rarity": "uncommon",
+      "priceScrap": 11,
+      "sellScrap": 5,
+      "sectorIds": [
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/life_support.png",
+      "effect": {
+        "kind": "oxygen_regen",
+        "params": {
+          "amount": 1,
+          "power": 1
+        }
+      }
+    },
+    {
+      "id": "reactor_coil",
+      "name": "Reactor Coil",
+      "category": "upgrade",
+      "slot": "reactor",
+      "description": "Adds one usable reactor power only at full integrity.",
+      "rarity": "rare",
+      "priceScrap": 14,
+      "sellScrap": 7,
+      "sectorIds": [
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/reactor.png",
+      "effect": {
+        "kind": "reactor_cap",
+        "params": {
+          "amount": 1,
+          "minIntegrity": 3
+        }
+      }
+    },
+    {
+      "id": "sterile_medbay",
+      "name": "Sterile Medbay",
+      "category": "upgrade",
+      "slot": "medbay",
+      "description": "Adds one HP to normal powered Treat orders; not to drone healing.",
+      "rarity": "common",
+      "priceScrap": 8,
+      "sellScrap": 4,
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/medbay.png",
+      "effect": {
+        "kind": "treat_bonus",
+        "params": {
+          "amount": 1,
+          "power": 1
+        }
+      }
+    },
+    {
+      "id": "field_patch",
+      "name": "Field Patch",
+      "category": "consumable",
+      "slot": "cargo",
+      "description": "Seals minor hull damage outside combat.",
+      "rarity": "common",
+      "priceScrap": 3,
+      "sellScrap": 1,
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 2,
+      "iconPath": "assets/icons/repair.png",
+      "effect": {
+        "kind": "hull_restore",
+        "params": {
+          "amount": 3,
+          "phase": "bridge",
+          "cp": 0
+        }
+      }
+    },
+    {
+      "id": "nanoseal_kit",
+      "name": "Nanoseal Kit",
+      "category": "consumable",
+      "slot": "cargo",
+      "description": "Larger hull repair; takes cargo space until needed.",
+      "rarity": "uncommon",
+      "priceScrap": 5,
+      "sellScrap": 2,
+      "sectorIds": [
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 2,
+      "iconPath": "assets/icons/repair.png",
+      "effect": {
+        "kind": "hull_restore",
+        "params": {
+          "amount": 5,
+          "phase": "bridge",
+          "cp": 0
+        }
+      }
+    },
+    {
+      "id": "emergency_oxygen",
+      "name": "Emergency Oxygen",
+      "category": "consumable",
+      "slot": "cargo",
+      "description": "Restores oxygen even with broken life support.",
+      "rarity": "common",
+      "priceScrap": 2,
+      "sellScrap": 1,
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 2,
+      "iconPath": "assets/icons/life_support.png",
+      "effect": {
+        "kind": "oxygen_restore",
+        "params": {
+          "amount": 3,
+          "phase": "either",
+          "cp": 1
+        }
+      }
+    },
+    {
+      "id": "reserve_canister",
+      "name": "Reserve Canister",
+      "category": "consumable",
+      "slot": "cargo",
+      "description": "Larger emergency oxygen reserve.",
+      "rarity": "uncommon",
+      "priceScrap": 4,
+      "sellScrap": 2,
+      "sectorIds": [
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 2,
+      "iconPath": "assets/icons/life_support.png",
+      "effect": {
+        "kind": "oxygen_restore",
+        "params": {
+          "amount": 6,
+          "phase": "either",
+          "cp": 1
+        }
+      }
+    },
+    {
+      "id": "trauma_pack",
+      "name": "Trauma Pack",
+      "category": "consumable",
+      "slot": "cargo",
+      "description": "Treats one living crew member even with medbay offline; requires conscious operator.",
+      "rarity": "common",
+      "priceScrap": 3,
+      "sellScrap": 1,
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 2,
+      "iconPath": "assets/icons/medbay.png",
+      "effect": {
+        "kind": "heal",
+        "params": {
+          "amount": 3,
+          "phase": "either",
+          "cp": 1
+        }
+      }
+    },
+    {
+      "id": "resuscitation_kit",
+      "name": "Resuscitation Kit",
+      "category": "consumable",
+      "slot": "cargo",
+      "description": "Treats or revives one non-dead crew member; requires conscious operator.",
+      "rarity": "uncommon",
+      "priceScrap": 5,
+      "sellScrap": 2,
+      "sectorIds": [
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 2,
+      "iconPath": "assets/icons/medbay.png",
+      "effect": {
+        "kind": "heal",
+        "params": {
+          "amount": 5,
+          "phase": "either",
+          "cp": 1
+        }
+      }
+    },
+    {
+      "id": "comfort_ration",
+      "name": "Comfort Ration",
+      "category": "consumable",
+      "slot": "cargo",
+      "description": "Restores one selected crew member's morale.",
+      "rarity": "common",
+      "priceScrap": 2,
+      "sellScrap": 1,
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 2,
+      "iconPath": "assets/icons/supplies.png",
+      "effect": {
+        "kind": "morale_restore",
+        "params": {
+          "amount": 1,
+          "phase": "bridge",
+          "cp": 0
+        }
+      }
+    },
+    {
+      "id": "rest_pack",
+      "name": "Rest Pack",
+      "category": "consumable",
+      "slot": "cargo",
+      "description": "Reduces fatigue without using normal supplies.",
+      "rarity": "common",
+      "priceScrap": 2,
+      "sellScrap": 1,
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 2,
+      "iconPath": "assets/icons/supplies.png",
+      "effect": {
+        "kind": "fatigue_reduce",
+        "params": {
+          "amount": 3,
+          "phase": "bridge",
+          "cp": 0
+        }
+      }
+    },
+    {
+      "id": "integrity_kit",
+      "name": "Integrity Kit",
+      "category": "consumable",
+      "slot": "cargo",
+      "description": "Repairs a chosen room; requires conscious operator and cannot restore a destroyed reactor in combat.",
+      "rarity": "common",
+      "priceScrap": 4,
+      "sellScrap": 2,
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 2,
+      "iconPath": "assets/icons/repair.png",
+      "effect": {
+        "kind": "repair_integrity",
+        "params": {
+          "amount": 2,
+          "phase": "either",
+          "cp": 1
+        }
+      }
+    },
+    {
+      "id": "fire_capsule",
+      "name": "Fire Capsule",
+      "category": "consumable",
+      "slot": "cargo",
+      "description": "Clears a selected fire with conscious operator, no parts required.",
+      "rarity": "uncommon",
+      "priceScrap": 2,
+      "sellScrap": 1,
+      "sectorIds": [
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 2,
+      "iconPath": "assets/icons/alert.png",
+      "effect": {
+        "kind": "clear_fire",
+        "params": {
+          "amount": 1,
+          "phase": "combat",
+          "cp": 1
+        }
+      }
+    },
+    {
+      "id": "breach_capsule",
+      "name": "Breach Capsule",
+      "category": "consumable",
+      "slot": "cargo",
+      "description": "Clears a selected breach without restoring integrity; requires conscious operator.",
+      "rarity": "uncommon",
+      "priceScrap": 2,
+      "sellScrap": 1,
+      "sectorIds": [
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 2,
+      "iconPath": "assets/icons/repair.png",
+      "effect": {
+        "kind": "clear_breach",
+        "params": {
+          "amount": 1,
+          "phase": "combat",
+          "cp": 1
+        }
+      }
+    },
+    {
+      "id": "shield_charge",
+      "name": "Shield Charge",
+      "category": "consumable",
+      "slot": "cargo",
+      "description": "One-use shield recharge; shields must be functional and powered.",
+      "rarity": "common",
+      "priceScrap": 3,
+      "sellScrap": 1,
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 2,
+      "iconPath": "assets/icons/shields.png",
+      "effect": {
+        "kind": "shield_restore",
+        "params": {
+          "amount": 3,
+          "phase": "combat",
+          "cp": 1
+        }
+      }
+    },
+    {
+      "id": "pilot_harness",
+      "name": "Pilot Harness",
+      "category": "gear",
+      "slot": "crew",
+      "description": "Conscious assigned wearer adds one to Evade; competes with other defensive bonuses.",
+      "rarity": "common",
+      "priceScrap": 5,
+      "sellScrap": 2,
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/bridge.png",
+      "effect": {
+        "kind": "evade_bonus",
+        "params": {
+          "amount": 1,
+          "station": "bridge",
+          "power": 1
+        }
+      }
+    },
+    {
+      "id": "gunnery_sight",
+      "name": "Gunnery Sight",
+      "category": "gear",
+      "slot": "crew",
+      "description": "First legal non-ion shot per fight gains one raw damage.",
+      "rarity": "common",
+      "priceScrap": 6,
+      "sellScrap": 3,
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/weapons.png",
+      "effect": {
+        "kind": "first_attack_bonus",
+        "params": {
+          "amount": 1,
+          "station": "weapons"
+        }
+      }
+    },
+    {
+      "id": "engineer_toolkit",
+      "name": "Engineer Toolkit",
+      "category": "gear",
+      "slot": "crew",
+      "description": "Adds one integrity to the wearer's first paid normal repair per fight.",
+      "rarity": "common",
+      "priceScrap": 6,
+      "sellScrap": 3,
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/repair.png",
+      "effect": {
+        "kind": "first_repair_bonus",
+        "params": {
+          "amount": 1
+        }
+      }
+    },
+    {
+      "id": "medical_satchel",
+      "name": "Medical Satchel",
+      "category": "gear",
+      "slot": "crew",
+      "description": "Wearer's normal combat Treat restores one additional HP.",
+      "rarity": "common",
+      "priceScrap": 6,
+      "sellScrap": 3,
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/medbay.png",
+      "effect": {
+        "kind": "treat_bonus",
+        "params": {
+          "amount": 1
+        }
+      }
+    },
+    {
+      "id": "nav_chart",
+      "name": "Navigation Slate",
+      "category": "gear",
+      "slot": "crew",
+      "description": "Reveals one authored route hazard detail beyond standard information, no reroll.",
+      "rarity": "common",
+      "priceScrap": 6,
+      "sellScrap": 3,
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/bridge.png",
+      "effect": {
+        "kind": "hazard_detail",
+        "params": {
+          "amount": 1,
+          "station": "bridge"
+        }
+      }
+    },
+    {
+      "id": "diplomat_badge",
+      "name": "Envoy Credentials",
+      "category": "gear",
+      "slot": "crew",
+      "description": "Adds ten percentage points when wearer is the eligible selected skill-check actor.",
+      "rarity": "uncommon",
+      "priceScrap": 7,
+      "sellScrap": 3,
+      "sectorIds": [
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/signal.png",
+      "effect": {
+        "kind": "skill_check_bonus",
+        "params": {
+          "amount": 10,
+          "skill": "diplomacy"
+        }
+      }
+    },
+    {
+      "id": "lab_analyser",
+      "name": "Lab Analyser",
+      "category": "gear",
+      "slot": "crew",
+      "description": "Adds ten percentage points on engineering checks, not repairs.",
+      "rarity": "uncommon",
+      "priceScrap": 8,
+      "sellScrap": 4,
+      "sectorIds": [
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/signal.png",
+      "effect": {
+        "kind": "skill_check_bonus",
+        "params": {
+          "amount": 10,
+          "skill": "engineering"
+        }
+      }
+    },
+    {
+      "id": "triage_reader",
+      "name": "Triage Reader",
+      "category": "gear",
+      "slot": "crew",
+      "description": "Adds ten percentage points on medicine checks, not combat healing.",
+      "rarity": "uncommon",
+      "priceScrap": 8,
+      "sellScrap": 4,
+      "sectorIds": [
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/signal.png",
+      "effect": {
+        "kind": "skill_check_bonus",
+        "params": {
+          "amount": 10,
+          "skill": "medicine"
+        }
+      }
+    },
+    {
+      "id": "armoured_suit",
+      "name": "Armoured Suit",
+      "category": "gear",
+      "slot": "crew",
+      "description": "Prevents first point of targeted-room combat damage to wearer per fight; no oxygen protection.",
+      "rarity": "uncommon",
+      "priceScrap": 9,
+      "sellScrap": 4,
+      "sectorIds": [
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/cargo.png",
+      "effect": {
+        "kind": "first_crew_damage_reduce",
+        "params": {
+          "amount": 1
+        }
+      }
+    },
+    {
+      "id": "fatigue_monitor",
+      "name": "Fatigue Monitor",
+      "category": "gear",
+      "slot": "crew",
+      "description": "Prevents one post-combat fatigue increase per sector.",
+      "rarity": "uncommon",
+      "priceScrap": 7,
+      "sellScrap": 3,
+      "sectorIds": [
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/cargo.png",
+      "effect": {
+        "kind": "first_fatigue_reduce",
+        "params": {
+          "amount": 1,
+          "usesPerSector": 1
+        }
+      }
+    },
+    {
+      "id": "morale_recorder",
+      "name": "Personal Recorder",
+      "category": "gear",
+      "slot": "crew",
+      "description": "Prevents one point of first negative encounter morale change each sector.",
+      "rarity": "common",
+      "priceScrap": 6,
+      "sellScrap": 3,
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/cargo.png",
+      "effect": {
+        "kind": "first_morale_reduce",
+        "params": {
+          "amount": 1,
+          "usesPerSector": 1
+        }
+      }
+    },
+    {
+      "id": "signal_decoder",
+      "name": "Signal Decoder",
+      "category": "gear",
+      "slot": "crew",
+      "description": "Adds ten percentage points on navigation checks; does not create clues.",
+      "rarity": "rare",
+      "priceScrap": 10,
+      "sellScrap": 5,
+      "sectorIds": [
+        "the_quiet_beyond"
+      ],
+      "stockPerVisit": 1,
+      "iconPath": "assets/icons/signal.png",
+      "effect": {
+        "kind": "skill_check_bonus",
+        "params": {
+          "amount": 10,
+          "skill": "navigation"
+        }
+      }
+    }
+  ]
+}
