@@ -1,0 +1,65 @@
+{
+  "batch": "ART04",
+  "assets": [
+    {
+      "id": "derelict",
+      "path": "public/assets/events/derelict.png",
+      "width": 640,
+      "height": 360,
+      "transparent": false,
+      "description": "Abandoned freighter",
+      "use": "Salvage and derelict inspection",
+      "sha256": "1140bd1a7e55844956ec0831e467156938f2f5be4ac379273af8e3378b512299"
+    },
+    {
+      "id": "rescue",
+      "path": "public/assets/events/rescue.png",
+      "width": 640,
+      "height": 360,
+      "transparent": false,
+      "description": "Distress capsule",
+      "use": "Distress calls and rescue decisions",
+      "sha256": "279a3a5a2b5f733891a708582a38c83af87d25f0bb7be4c734a34cb505c9e179"
+    },
+    {
+      "id": "dock",
+      "path": "public/assets/events/dock.png",
+      "width": 640,
+      "height": 360,
+      "transparent": false,
+      "description": "Trading station",
+      "use": "Merchant, refuelling and repair dock",
+      "sha256": "3d9bdcdbf1cfe9650cf58e67b390b90c37d04224b47a5cceb0009c3c6c7fcd10"
+    },
+    {
+      "id": "relay_interior",
+      "path": "public/assets/events/relay_interior.png",
+      "width": 640,
+      "height": 360,
+      "transparent": false,
+      "description": "Relay control chamber",
+      "use": "Relay investigation and sector finale",
+      "sha256": "0d1f92f40d4d81cdf5603728170ce2b9b3ff8aa30c9884f562181e1c693a640f"
+    },
+    {
+      "id": "anomaly",
+      "path": "public/assets/events/anomaly.png",
+      "width": 640,
+      "height": 360,
+      "transparent": false,
+      "description": "Uncharted anomaly",
+      "use": "Unknown signal and anomaly investigation",
+      "sha256": "2c12577de12f6da337f8b03a5a769a2d100b5988afd0540a7c5c9164732b7284"
+    },
+    {
+      "id": "mining_outpost",
+      "path": "public/assets/events/mining_outpost.png",
+      "width": 640,
+      "height": 360,
+      "transparent": false,
+      "description": "Lunar mining outpost",
+      "use": "Optional industrial settlement and resource events",
+      "sha256": "6225237d7a73d9c4887af1a1e849615669c1a302cddc8d16c695f0319addb206"
+    }
+  ]
+}
