@@ -1,0 +1,412 @@
+/** Non-game screens: first-launch setup, title, settings, input test, credits. */
+import { type MenuNode, action, group } from '../../access/menu';
+import type { PressResult } from '../../access/input';
+import {
+  DEBOUNCE_MAX,
+  DEBOUNCE_MIN,
+  DEBOUNCE_STEP,
+  DEFAULT_NEXT_KEYS,
+  DEFAULT_ONE_KEYS,
+  DEFAULT_SELECT_KEYS,
+  SCAN_MAX,
+  SCAN_MIN,
+  SCAN_STEP,
+  type Settings,
+  describeKeys,
+  keyName,
+} from '../../storage/settings';
+import type { App, ScreenFn, ScreenView } from '../app';
+import { esc } from '../html';
+
+/** Hooks the game layer registers so system screens can start/continue runs. */
+export interface GameHooks {
+  continueRun?: { enabled: boolean; reason?: string; label?: string; run: () => void };
+  newRun?: (app: App) => void;
+  tutorial?: (app: App) => void;
+  /** Called by Settings "Back" when settings were opened from inside a game. */
+}
+export const hooks: GameHooks = {};
+
+const secs = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
+
+// ------------------------------------------------------------------ mode change
+
+const REVERT_SECONDS = 30;
+
+/**
+ * Switch input mode. Moving to two-switch mode asks for confirmation *in the new mode*
+ * and reverts after 30 s if nothing is selected, so a one-switch player can never be
+ * stranded in a mode they cannot operate. This safety timer is the only timer in the
+ * game and never affects game progress.
+ */
+export function setInputMode(app: App, mode: Settings['inputMode'], after?: () => void): void {
+  const prev = app.settings.inputMode;
+  if (prev === mode) {
+    after?.();
+    return;
+  }
+  app.updateSettings({ inputMode: mode });
+  if (mode === 'one') {
+    app.announce('One-switch mode on. Items are highlighted automatically; press your switch to choose.');
+    after?.();
+    return;
+  }
+  let left = REVERT_SECONDS;
+  let decided = false;
+  const body = () =>
+    `<p>Two-switch mode is now on. ${esc(describeKeys(app.settings.nextKeys))} moves to the next item. ${esc(
+      describeKeys(app.settings.selectKeys),
+    )} selects.</p><p>Select <strong>Keep two-switch mode</strong> to keep it. If nothing is selected, the game returns to one-switch mode in <strong>${left}</strong> seconds.</p>`;
+  const timer = setInterval(() => {
+    left -= 1;
+    if (left <= 0) {
+      clearInterval(timer);
+      if (!decided && app.modalOpen === 'modecheck') {
+        decided = true;
+        app.closeModal(false);
+        app.updateSettings({ inputMode: prev });
+        app.announce('No selection made. Returned to one-switch mode.');
+        app.render();
+      }
+    } else app.updateModalBody('modecheck', body());
+  }, 1000);
+  app.openModal({
+    id: 'modecheck',
+    title: 'Check two-switch mode',
+    body: body(),
+    focus: 'mode-keep',
+    onClose: () => {
+      clearInterval(timer);
+      if (!decided) {
+        decided = true;
+        app.updateSettings({ inputMode: prev });
+      }
+    },
+    menu: [
+      action('mode-keep', 'Keep two-switch mode', () => {
+        decided = true;
+        clearInterval(timer);
+        app.announce('Two-switch mode kept.');
+        after?.();
+      }),
+      action('mode-revert', 'Return to one-switch mode', () => {
+        decided = true;
+        clearInterval(timer);
+        app.updateSettings({ inputMode: prev });
+        app.announce('Returned to one-switch mode.');
+      }),
+    ],
+  });
+}
+
+// ------------------------------------------------------------------ first launch
+
+export const setupScreen: ScreenFn = (app) => {
+  const s = app.settings;
+  const finish = () => {
+    app.updateSettings({ firstLaunchDone: true });
+    app.go(titleScreen);
+  };
+  return {
+    id: 'setup',
+    title: 'Welcome aboard',
+    backdrop: 'title',
+    body: `
+      <p class="lede">DEAD SIGNAL is played by choosing one highlighted item at a time. No timing, no holding, no pointing.</p>
+      <p>Right now items are highlighted automatically, one after another. When the one you want is highlighted, press <strong>Space</strong>, <strong>Enter</strong>, your switch, or click/tap it.</p>
+      <ul class="facts">
+        <li><strong>One switch:</strong> the game highlights each choice in turn; press to choose.</li>
+        <li><strong>Two switches:</strong> one switch moves to the next choice, the other chooses it.</li>
+      </ul>
+      <p>You can change this, the speed, and speech at any time in Settings.</p>`,
+    intro: 'Welcome to Dead Signal. Choose how you play.',
+    menu: [
+      action('setup-one', 'Play with one switch', () => setInputMode(app, 'one', finish), {
+        description: 'Automatic scanning. Space or Enter selects.',
+      }),
+      action('setup-two', 'Play with two switches', () => setInputMode(app, 'two', finish), {
+        description: 'Space moves to the next item, Enter selects.',
+      }),
+      action('setup-speech', `Speech: ${s.speechEnabled ? 'on' : 'off'}`, () => {
+        app.updateSettings({ speechEnabled: !s.speechEnabled });
+        app.announce(app.speech.statusText());
+      }, {
+        enabled: app.speech.available,
+        disabledReason: 'Speech is not available in this browser. All information is shown as text.',
+        description: 'Reads the highlighted item aloud.',
+      }),
+      action('setup-slower', `Slower scanning (now ${secs(s.scanIntervalMs)})`, () => adjustScan(app, +SCAN_STEP), {
+        enabled: s.scanIntervalMs < SCAN_MAX,
+        disabledReason: 'Already at the slowest speed.',
+      }),
+      action('setup-faster', `Faster scanning (now ${secs(s.scanIntervalMs)})`, () => adjustScan(app, -SCAN_STEP), {
+        enabled: s.scanIntervalMs > SCAN_MIN,
+        disabledReason: 'Already at the fastest speed.',
+      }),
+    ],
+  };
+};
+
+function adjustScan(app: App, delta: number): void {
+  const v = app.settings.scanIntervalMs + delta;
+  app.updateSettings({ scanIntervalMs: v, firstDwellMs: Math.max(app.settings.firstDwellMs, Math.min(v, SCAN_MAX)) });
+  app.announce(`Scan speed ${secs(app.settings.scanIntervalMs)} per item.`);
+}
+
+// ------------------------------------------------------------------ title
+
+export const titleScreen: ScreenFn = (app) => {
+  const c = hooks.continueRun;
+  const notYet = 'Not available in this build yet.';
+  return {
+    id: 'title',
+    title: 'DEAD SIGNAL',
+    backdrop: 'title',
+    body: `
+      <div class="title-art" aria-hidden="true"><div class="title-ship"></div></div>
+      <p class="tagline">The universe went quiet. Your ship didn't.</p>
+      <p>2187. The interstellar relay network has collapsed. Captain the salvage ship <strong>Wayfarer</strong>, follow an impossible transmission, and decide what to do with its source.</p>`,
+    menu: [
+      action('title-continue', c?.label ?? 'Continue', () => c?.run(), {
+        enabled: !!c?.enabled,
+        disabledReason: c?.reason ?? 'No saved expedition.',
+      }),
+      action('title-new', 'New expedition', () => hooks.newRun?.(app), {
+        enabled: !!hooks.newRun,
+        disabledReason: notYet,
+        description: 'Choose difficulty and launch.',
+      }),
+      action('title-tutorial', 'Tutorial', () => hooks.tutorial?.(app), {
+        enabled: !!hooks.tutorial,
+        disabledReason: notYet,
+        description: 'A guided first voyage. Does not touch your expedition save.',
+      }),
+      action('title-settings', 'Accessibility and settings', () => app.go(settingsScreen(titleScreen))),
+      action('title-credits', 'Credits', () => app.go(creditsScreen)),
+    ],
+  };
+};
+
+// ------------------------------------------------------------------ settings
+
+export function settingsScreen(back: ScreenFn, backLabel = 'Back'): ScreenFn {
+  const screen: ScreenFn = (app) => {
+    const s = app.settings;
+    const set = (patch: Partial<Settings>, msg: string) => {
+      app.updateSettings(patch);
+      app.announce(msg);
+    };
+    const toggle = (k: keyof Settings, label: string, extra: Partial<Parameters<typeof action>[3]> = {}) =>
+      action(`set-${k}`, `${label}: ${s[k] ? 'on' : 'off'}`, () => set({ [k]: !s[k] } as Partial<Settings>, `${label} ${!s[k] ? 'on' : 'off'}.`), extra);
+    const stepper = (
+      key: 'scanIntervalMs' | 'firstDwellMs' | 'debounceMs',
+      name: string,
+      lo: number,
+      hi: number,
+      step: number,
+      fmt: (v: number) => string,
+      upWord: string,
+      downWord: string,
+    ): MenuNode[] => [
+      action(`set-${key}-up`, `${upWord} (${name} ${fmt(s[key])})`, () => set({ [key]: s[key] + step }, `${name} ${fmt(Math.min(hi, s[key] + step))}.`), {
+        enabled: s[key] < hi,
+        disabledReason: `Already at the maximum (${fmt(hi)}).`,
+      }),
+      action(`set-${key}-down`, `${downWord} (${name} ${fmt(s[key])})`, () => set({ [key]: s[key] - step }, `${name} ${fmt(Math.max(lo, s[key] - step))}.`), {
+        enabled: s[key] > lo,
+        disabledReason: `Already at the minimum (${fmt(lo)}).`,
+      }),
+    ];
+    const capture = (which: 'one' | 'next' | 'select') => () => {
+      const name = which === 'one' ? 'select (one-switch)' : which;
+      app.scanner.hold('capture');
+      app.openModal({
+        id: 'capture',
+        title: `Add a key for ${name}`,
+        body: `<p>Press the key or switch you want to add now. Existing keys keep working, so you cannot lock yourself out. A key already used for the other switch is refused.</p>`,
+        menu: [],
+        onClose: () => {
+          app.input.setCapture(null);
+          app.scanner.release('capture');
+        },
+      });
+      app.input.setCapture((code) => {
+        app.closeModal(false);
+        const cur = app.settings;
+        let msg: string;
+        if (which === 'one') {
+          app.updateSettings({ oneSwitchKeys: [...cur.oneSwitchKeys, code] });
+          msg = `${keyName(code)} added as a one-switch key.`;
+        } else {
+          const own = which === 'next' ? cur.nextKeys : cur.selectKeys;
+          const other = which === 'next' ? cur.selectKeys : cur.nextKeys;
+          if (other.includes(code)) msg = `${keyName(code)} is already used for ${which === 'next' ? 'Select' : 'Next'}. Nothing changed.`;
+          else {
+            app.updateSettings(which === 'next' ? { nextKeys: [...own, code] } : { selectKeys: [...own, code] });
+            msg = `${keyName(code)} added for ${which === 'next' ? 'Next' : 'Select'}.`;
+          }
+        }
+        app.announce(msg);
+        app.render();
+      });
+    };
+    const view: ScreenView = {
+      id: 'settings',
+      title: 'Accessibility and settings',
+      backdrop: 'plain',
+      body: `
+        <dl class="kv">
+          <dt>Input mode</dt><dd>${s.inputMode === 'one' ? 'One switch (automatic scanning)' : 'Two switches (Next and Select)'}</dd>
+          <dt>One-switch keys</dt><dd>${esc(describeKeys(s.oneSwitchKeys))}</dd>
+          <dt>Two-switch keys</dt><dd>Next: ${esc(describeKeys(s.nextKeys))}. Select: ${esc(describeKeys(s.selectKeys))}</dd>
+          <dt>Scan speed</dt><dd>${secs(s.scanIntervalMs)} per item, first item ${secs(s.firstDwellMs)}</dd>
+          <dt>Ignore repeat presses within</dt><dd>${s.debounceMs} ms</dd>
+          <dt>Two-switch auto-advance</dt><dd>${s.twoSwitchAutoAdvance ? 'On' : 'Off'}</dd>
+          <dt>Speech</dt><dd>${esc(app.speech.statusText())}</dd>
+          <dt>Text size</dt><dd>${s.textSize}px</dd>
+          <dt>High contrast</dt><dd>${s.highContrast ? 'On' : 'Off'}</dd>
+          <dt>Reduced motion</dt><dd>${s.reducedMotion ? 'On' : 'Off'}</dd>
+          <dt>Sound effects</dt><dd>${s.muted ? 'Muted' : Math.round(s.sfxVolume * 100) + '%'}</dd>
+          <dt>Hints</dt><dd>${s.hints ? 'On' : 'Off'}</dd>
+        </dl>
+        <p class="note">Settings are saved on this device and kept when you start a new expedition. Pressing Escape or the arrow keys is optional and never required.</p>`,
+      menu: [
+        action(
+          'set-mode',
+          s.inputMode === 'one' ? 'Input mode: ONE switch — change to two' : 'Input mode: TWO switches — change to one',
+          () => setInputMode(app, s.inputMode === 'one' ? 'two' : 'one'),
+          { description: s.inputMode === 'one' ? 'Use one switch to move and another to select.' : 'Automatic scanning with a single switch.' },
+        ),
+        group('set-g-controls', 'Switches and keys', [
+          action('set-test', 'Test my switches', () => app.go(inputTestScreen(screen))),
+          action('set-add-one', 'Add a one-switch key', capture('one')),
+          action('set-add-next', 'Add a key for Next (two-switch)', capture('next')),
+          action('set-add-select', 'Add a key for Select (two-switch)', capture('select')),
+          action('set-reset-keys', 'Reset keys to defaults', () => {
+            app.updateSettings({ oneSwitchKeys: [...DEFAULT_ONE_KEYS], nextKeys: [...DEFAULT_NEXT_KEYS], selectKeys: [...DEFAULT_SELECT_KEYS] });
+            app.announce('Keys reset: Space or Enter for one switch; Space for Next and Enter for Select.');
+          }, { confirm: { title: 'Reset keys?', body: 'All added keys will be removed. One switch: Space or Enter. Two switches: Space = Next, Enter = Select.', confirmLabel: 'Reset keys' } }),
+        ], 'Test, add or reset switch keys.'),
+        group('set-g-timing', 'Scanning and timing', [
+          ...stepper('scanIntervalMs', 'scan', SCAN_MIN, SCAN_MAX, SCAN_STEP, secs, 'Slower scanning', 'Faster scanning'),
+          ...stepper('firstDwellMs', 'first item', SCAN_MIN, SCAN_MAX, SCAN_STEP, secs, 'Longer first-item pause', 'Shorter first-item pause'),
+          ...stepper('debounceMs', 'ignore window', DEBOUNCE_MIN, DEBOUNCE_MAX, DEBOUNCE_STEP, (v) => `${v} ms`, 'Ignore repeats for longer', 'Ignore repeats for less time'),
+          toggle('twoSwitchAutoAdvance', 'Two-switch auto-advance'),
+        ], 'Scan speed, first-item pause, repeat filtering.'),
+        group('set-g-speech', 'Speech and sound', [
+          toggle('speechEnabled', 'Speech', {
+            enabled: app.speech.available,
+            disabledReason: 'Speech is not available in this browser.',
+          }),
+          toggle('speakDescriptions', 'Read costs and details aloud'),
+          toggle('holdScanForSpeech', 'Wait for speech before moving on'),
+          action('set-rate', `Speech rate: ${s.speechRate.toFixed(1)}× (change)`, () => {
+            const order = [0.7, 1, 1.3, 1.6];
+            const next = order[(order.indexOf(s.speechRate) + 1) % order.length] ?? 1;
+            set({ speechRate: next }, `Speech rate ${next}.`);
+          }),
+          action('set-sfx', `Sound effects volume: ${Math.round(s.sfxVolume * 100)}% (change)`, () => {
+            const order = [0, 0.2, 0.4, 0.7, 1];
+            const i = order.findIndex((v) => Math.abs(v - s.sfxVolume) < 0.01);
+            const next = order[(i + 1) % order.length];
+            set({ sfxVolume: next }, `Sound effects ${Math.round(next * 100)} percent.`);
+          }),
+          toggle('muted', 'Mute all audio'),
+          action('set-speech-vol', `Speech volume: ${Math.round(s.speechVolume * 100)}% (change)`, () => {
+            const order = [0.4, 0.7, 1];
+            const i = order.findIndex((v) => Math.abs(v - s.speechVolume) < 0.01);
+            const next = order[(i + 1) % order.length];
+            set({ speechVolume: next }, `Speech volume ${Math.round(next * 100)} percent.`);
+          }),
+        ], 'Speech, speech rate and volumes.'),
+        group('set-g-display', 'Display', [
+          action('set-text', `Text size: ${s.textSize}px (change)`, () => {
+            const next = s.textSize === 18 ? 22 : s.textSize === 22 ? 26 : 18;
+            set({ textSize: next }, `Text size ${next} pixels.`);
+          }),
+          toggle('highContrast', 'High contrast'),
+          toggle('reducedMotion', 'Reduced motion'),
+          toggle('hints', 'Hints'),
+        ], 'Text size, contrast, motion, hints.'),
+        action('set-back', backLabel, () => app.go(back)),
+      ],
+    };
+    return view;
+  };
+  return screen;
+}
+
+// ------------------------------------------------------------------ input test
+
+export function inputTestScreen(back: ScreenFn): ScreenFn {
+  type Log = { accepted: number; ignored: number; last: string; lines: string[] };
+  return (app) => {
+    const log = (app.ui.inputTest ??= { accepted: 0, ignored: 0, last: 'None yet', lines: [] }) as Log;
+    if (!app.ui.inputTestBound) {
+      const fn = (code: string, r: PressResult) => {
+        if (r.reason === 'unbound') return;
+        if (r.accepted) log.accepted++;
+        else log.ignored++;
+        const what = r.command === 'next' ? 'Next' : 'Select';
+        const why = r.accepted ? 'accepted' : r.reason === 'debounce' ? 'ignored (too soon after the last press)' : 'ignored (key held or repeating)';
+        log.last = `${keyName(code)} → ${what}, ${why}`;
+        log.lines.unshift(log.last);
+        log.lines.length = Math.min(log.lines.length, 5);
+        app.render();
+      };
+      app.rawListeners.add(fn);
+      app.ui.inputTestBound = fn;
+    }
+    const leave = () => {
+      const fn = app.ui.inputTestBound as ((c: string, r: PressResult) => void) | undefined;
+      if (fn) app.rawListeners.delete(fn);
+      delete app.ui.inputTestBound;
+      delete app.ui.inputTest;
+      app.go(back);
+    };
+    const s = app.settings;
+    return {
+      id: 'inputtest',
+      title: 'Test your switches',
+      backdrop: 'plain',
+      body: `
+        <p>Press your switches here. Nothing in the game changes. Each press is listed below so you can check it registers once, and adjust the repeat filter if a single press counts twice.</p>
+        <p>${s.inputMode === 'one'
+          ? `One-switch mode: ${esc(describeKeys(s.oneSwitchKeys))} selects the highlighted target.`
+          : `Two-switch mode: ${esc(describeKeys(s.nextKeys))} = Next, ${esc(describeKeys(s.selectKeys))} = Select.`}</p>
+        <dl class="kv">
+          <dt>Accepted presses</dt><dd data-test="accepted">${log.accepted}</dd>
+          <dt>Ignored presses</dt><dd data-test="ignored">${log.ignored}</dd>
+          <dt>Last press</dt><dd data-test="last">${esc(log.last)}</dd>
+          <dt>Target A selected</dt><dd>${(app.ui.hitA as number) ?? 0} times</dd>
+          <dt>Target B selected</dt><dd>${(app.ui.hitB as number) ?? 0} times</dd>
+        </dl>
+        <ol class="press-log" aria-label="Recent presses">${log.lines.map((l) => `<li>${esc(l)}</li>`).join('')}</ol>`,
+      menu: [
+        action('test-a', 'Target A', () => {
+          app.ui.hitA = ((app.ui.hitA as number) ?? 0) + 1;
+          app.announce('Target A selected.');
+        }),
+        action('test-b', 'Target B', () => {
+          app.ui.hitB = ((app.ui.hitB as number) ?? 0) + 1;
+          app.announce('Target B selected.');
+        }),
+        action('test-back', 'Done testing', leave),
+      ],
+    };
+  };
+}
+
+// ------------------------------------------------------------------ credits
+
+export const creditsScreen: ScreenFn = (app) => ({
+  id: 'credits',
+  title: 'Credits',
+  backdrop: 'plain',
+  body: `
+    <p><strong>DEAD SIGNAL</strong> — an accessible turn-based space survival game.</p>
+    <p>Design specification: the DEAD SIGNAL build plan. Implementation: Claude (Anthropic), working from that plan. Starter art, portraits and ship interiors: original project art packs ART01–ART03.</p>
+    <p>No third-party game art, no tracking, no accounts. Everything runs in your browser and saves on this device.</p>
+    <p class="note">Built to be played with one or two switches. Physical switch testing by real players is still a required release step.</p>`,
+  menu: [action('credits-back', 'Back to title', () => app.go(titleScreen))],
+});
