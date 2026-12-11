@@ -1,0 +1,175 @@
+{
+  "shipId": "wayfarer",
+  "viewBox": [
+    0,
+    0,
+    768,
+    384
+  ],
+  "bow": "right",
+  "baseAsset": "ships/wayfarer_cutaway_base.png",
+  "compositeAsset": "ships/wayfarer_cutaway.png",
+  "rooms": [
+    {
+      "id": "engines",
+      "asset": "rooms/engines.png",
+      "rectPx": {
+        "x": 80,
+        "y": 36,
+        "width": 128,
+        "height": 128
+      },
+      "rectNormalized": {
+        "x": 0.10416666666666667,
+        "y": 0.09375,
+        "width": 0.16666666666666666,
+        "height": 0.3333333333333333
+      },
+      "statusAnchorNormalized": {
+        "x": 0.1875,
+        "y": 0.2604166666666667
+      }
+    },
+    {
+      "id": "reactor",
+      "asset": "rooms/reactor.png",
+      "rectPx": {
+        "x": 220,
+        "y": 36,
+        "width": 128,
+        "height": 128
+      },
+      "rectNormalized": {
+        "x": 0.2864583333333333,
+        "y": 0.09375,
+        "width": 0.16666666666666666,
+        "height": 0.3333333333333333
+      },
+      "statusAnchorNormalized": {
+        "x": 0.3697916666666667,
+        "y": 0.2604166666666667
+      }
+    },
+    {
+      "id": "weapons",
+      "asset": "rooms/weapons.png",
+      "rectPx": {
+        "x": 360,
+        "y": 36,
+        "width": 128,
+        "height": 128
+      },
+      "rectNormalized": {
+        "x": 0.46875,
+        "y": 0.09375,
+        "width": 0.16666666666666666,
+        "height": 0.3333333333333333
+      },
+      "statusAnchorNormalized": {
+        "x": 0.5520833333333334,
+        "y": 0.2604166666666667
+      }
+    },
+    {
+      "id": "bridge",
+      "asset": "rooms/bridge.png",
+      "rectPx": {
+        "x": 500,
+        "y": 36,
+        "width": 128,
+        "height": 128
+      },
+      "rectNormalized": {
+        "x": 0.6510416666666666,
+        "y": 0.09375,
+        "width": 0.16666666666666666,
+        "height": 0.3333333333333333
+      },
+      "statusAnchorNormalized": {
+        "x": 0.734375,
+        "y": 0.2604166666666667
+      }
+    },
+    {
+      "id": "cargo",
+      "asset": "rooms/cargo.png",
+      "rectPx": {
+        "x": 80,
+        "y": 220,
+        "width": 128,
+        "height": 128
+      },
+      "rectNormalized": {
+        "x": 0.10416666666666667,
+        "y": 0.5729166666666666,
+        "width": 0.16666666666666666,
+        "height": 0.3333333333333333
+      },
+      "statusAnchorNormalized": {
+        "x": 0.1875,
+        "y": 0.7395833333333334
+      }
+    },
+    {
+      "id": "life_support",
+      "asset": "rooms/life_support.png",
+      "rectPx": {
+        "x": 220,
+        "y": 220,
+        "width": 128,
+        "height": 128
+      },
+      "rectNormalized": {
+        "x": 0.2864583333333333,
+        "y": 0.5729166666666666,
+        "width": 0.16666666666666666,
+        "height": 0.3333333333333333
+      },
+      "statusAnchorNormalized": {
+        "x": 0.3697916666666667,
+        "y": 0.7395833333333334
+      }
+    },
+    {
+      "id": "shields",
+      "asset": "rooms/shields.png",
+      "rectPx": {
+        "x": 360,
+        "y": 220,
+        "width": 128,
+        "height": 128
+      },
+      "rectNormalized": {
+        "x": 0.46875,
+        "y": 0.5729166666666666,
+        "width": 0.16666666666666666,
+        "height": 0.3333333333333333
+      },
+      "statusAnchorNormalized": {
+        "x": 0.5520833333333334,
+        "y": 0.7395833333333334
+      }
+    },
+    {
+      "id": "medbay",
+      "asset": "rooms/medbay.png",
+      "rectPx": {
+        "x": 500,
+        "y": 220,
+        "width": 128,
+        "height": 128
+      },
+      "rectNormalized": {
+        "x": 0.6510416666666666,
+        "y": 0.5729166666666666,
+        "width": 0.16666666666666666,
+        "height": 0.3333333333333333
+      },
+      "statusAnchorNormalized": {
+        "x": 0.734375,
+        "y": 0.7395833333333334
+      }
+    }
+  ],
+  "note": "Visual coordinates only. No movement graph or gameplay changes implied."
+}

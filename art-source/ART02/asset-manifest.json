@@ -1,0 +1,115 @@
+{
+  "version": "0.2",
+  "pack": "ART02",
+  "basePath": "public/assets/",
+  "assets": [
+    {
+      "id": "portraits.mara",
+      "path": "portraits/mara.png",
+      "width": 128,
+      "height": 128,
+      "transparent": false,
+      "tiling": false,
+      "description": "Mara Venn, Pilot; standard crew portrait"
+    },
+    {
+      "id": "portraits.ivo",
+      "path": "portraits/ivo.png",
+      "width": 128,
+      "height": 128,
+      "transparent": false,
+      "tiling": false,
+      "description": "Ivo Chen, Engineer; standard crew portrait"
+    },
+    {
+      "id": "portraits.nia",
+      "path": "portraits/nia.png",
+      "width": 128,
+      "height": 128,
+      "transparent": false,
+      "tiling": false,
+      "description": "Nia Okafor, Gunner; standard crew portrait"
+    },
+    {
+      "id": "portraits.elias",
+      "path": "portraits/elias.png",
+      "width": 128,
+      "height": 128,
+      "transparent": false,
+      "tiling": false,
+      "description": "Elias Rook, Medic; standard crew portrait"
+    },
+    {
+      "id": "portraits.sana",
+      "path": "portraits/sana.png",
+      "width": 128,
+      "height": 128,
+      "transparent": false,
+      "tiling": false,
+      "description": "Sana Mori, Navigator; standard crew portrait"
+    },
+    {
+      "id": "portraits.tomas",
+      "path": "portraits/tomas.png",
+      "width": 128,
+      "height": 128,
+      "transparent": false,
+      "tiling": false,
+      "description": "Tomas Vale, Salvage engineer; standard crew portrait"
+    },
+    {
+      "id": "portraits.vesper",
+      "path": "portraits/vesper.png",
+      "width": 128,
+      "height": 128,
+      "transparent": false,
+      "tiling": false,
+      "description": "Vesper Sato, Diplomat; standard crew portrait"
+    },
+    {
+      "id": "portraits.rafi",
+      "path": "portraits/rafi.png",
+      "width": 128,
+      "height": 128,
+      "transparent": false,
+      "tiling": false,
+      "description": "Rafi Dalen, Systems operator; standard crew portrait"
+    },
+    {
+      "id": "portraits.amara",
+      "path": "portraits/amara.png",
+      "width": 128,
+      "height": 128,
+      "transparent": false,
+      "tiling": false,
+      "description": "Amara Sol, Former captain; standard crew portrait"
+    },
+    {
+      "id": "portraits.dax",
+      "path": "portraits/dax.png",
+      "width": 128,
+      "height": 128,
+      "transparent": false,
+      "tiling": false,
+      "description": "Dax Mercer, Security officer; standard crew portrait"
+    },
+    {
+      "id": "portraits.lyra",
+      "path": "portraits/lyra.png",
+      "width": 128,
+      "height": 128,
+      "transparent": false,
+      "tiling": false,
+      "description": "Lyra Keene, Scientist; standard crew portrait"
+    },
+    {
+      "id": "portraits.kit",
+      "path": "portraits/kit.png",
+      "width": 128,
+      "height": 128,
+      "transparent": false,
+      "tiling": false,
+      "description": "Kit Arden, Communications specialist; standard crew portrait"
+    }
+  ]
+}

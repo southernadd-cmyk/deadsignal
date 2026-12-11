@@ -1,0 +1,88 @@
+{
+  "pack": "ART03",
+  "assets": [
+    {
+      "id": "room_bridge",
+      "path": "rooms/bridge.png",
+      "width": 128,
+      "height": 128,
+      "transparent": false,
+      "use": "Room tile; state and labels drawn by engine"
+    },
+    {
+      "id": "room_reactor",
+      "path": "rooms/reactor.png",
+      "width": 128,
+      "height": 128,
+      "transparent": false,
+      "use": "Room tile; state and labels drawn by engine"
+    },
+    {
+      "id": "room_weapons",
+      "path": "rooms/weapons.png",
+      "width": 128,
+      "height": 128,
+      "transparent": false,
+      "use": "Room tile; state and labels drawn by engine"
+    },
+    {
+      "id": "room_shields",
+      "path": "rooms/shields.png",
+      "width": 128,
+      "height": 128,
+      "transparent": false,
+      "use": "Room tile; state and labels drawn by engine"
+    },
+    {
+      "id": "room_engines",
+      "path": "rooms/engines.png",
+      "width": 128,
+      "height": 128,
+      "transparent": false,
+      "use": "Room tile; state and labels drawn by engine"
+    },
+    {
+      "id": "room_life_support",
+      "path": "rooms/life_support.png",
+      "width": 128,
+      "height": 128,
+      "transparent": false,
+      "use": "Room tile; state and labels drawn by engine"
+    },
+    {
+      "id": "room_medbay",
+      "path": "rooms/medbay.png",
+      "width": 128,
+      "height": 128,
+      "transparent": false,
+      "use": "Room tile; state and labels drawn by engine"
+    },
+    {
+      "id": "room_cargo",
+      "path": "rooms/cargo.png",
+      "width": 128,
+      "height": 128,
+      "transparent": false,
+      "use": "Room tile; state and labels drawn by engine"
+    },
+    {
+      "id": "wayfarer_cutaway_base",
+      "path": "ships/wayfarer_cutaway_base.png",
+      "width": 768,
+      "height": 384,
+      "transparent": true,
+      "use": "Hull without tiles, for runtime composition"
+    },
+    {
+      "id": "wayfarer_cutaway",
+      "path": "ships/wayfarer_cutaway.png",
+      "width": 768,
+      "height": 384,
+      "transparent": true,
+      "use": "Static composition; engine draws status overlays on top"
+    }
+  ],
+  "metadata": [
+    "ships/wayfarer_cutaway_layout.json"
+  ]
+}
