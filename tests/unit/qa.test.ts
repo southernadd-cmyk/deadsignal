@@ -109,6 +109,9 @@ describe('DSQA02 deep save validation', () => {
       (s: GameState) => (s.combat!.queued = [{ kind: 'brace' }, { kind: 'brace' }, { kind: 'brace' }]),
       (s: GameState) => ((s.combat!.queued as unknown[]).push({ kind: 'teleport' })),
       (s: GameState) => (s.combat!.enemy.hull = -2),
+      (s: GameState) => ((s.combat!.ai as unknown as Record<string, unknown>).voluntaryRepairs = -1),
+      (s: GameState) => delete (s.combat as Partial<NonNullable<GameState['combat']>>).encounterKey,
+      (s: GameState) => ((s.combat!.intent as unknown as Record<string, unknown>).heavy = 'yes'),
     ]) {
       const s = narrows();
       breakIt(s);

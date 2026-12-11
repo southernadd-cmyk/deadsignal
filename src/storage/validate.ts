@@ -166,6 +166,12 @@ function combat(v: unknown): void {
   if (it.hazard !== null && it.hazard !== undefined) oneOf(it.hazard, ['fire', 'breach'] as const, 'combat.intent.hazard');
   bool(it.interruptible, 'combat.intent.interruptible');
   str(it.note, 'combat.intent.note');
+  for (const k of ['heavy', 'voluntary'] as const) if (it[k] !== undefined) bool(it[k], `combat.intent.${k}`);
+  if (it.reason !== undefined) str(it.reason, 'combat.intent.reason');
+  str(c.encounterKey, 'combat.encounterKey');
+  const ai = obj(c.ai, 'combat.ai');
+  for (const k of ['lastHeavyRound', 'lastRechargeRound', 'lastRepairRound']) int(ai[k], `combat.ai.${k}`, -999);
+  for (const k of ['voluntaryRepairs', 'consecutiveAttacks']) int(ai[k], `combat.ai.${k}`, 0);
   int(c.revealedThrough, 'combat.revealedThrough', 0);
   const q = arr(c.queued, 'combat.queued');
   if (q.length > 2) fail('combat.queued', 'more orders than command points');

@@ -1,3 +1,4 @@
+import { SCHEMA_VERSION } from '../../src/engine/types';
 /** DS06 survival systems: fire/breach, morale/fatigue, incapacitation, tow, no soft locks. */
 import { describe, expect, it } from 'vitest';
 import { actionProblem, newGame, resolve } from '../../src/engine/game';
@@ -263,17 +264,21 @@ describe('emergency tow', () => {
 });
 
 describe('saves', () => {
-  it('a schema 1 save migrates to schema 2 with empty hazard lists', () => {
+  it('a schema 1 save migrates to the current schema with empty hazard lists', () => {
     const s = toCombat();
     const old = structuredClone(s) as GameState & { schemaVersion: number };
     old.schemaVersion = 1;
     delete (old.ship as Partial<GameState['ship']>).fires;
     delete (old.ship as Partial<GameState['ship']>).breaches;
     delete (old.combat!.intent as { hazard?: unknown }).hazard;
+    // Schema 3 fields did not exist in schema 1 either.
+    delete (old.combat as Partial<NonNullable<GameState['combat']>>).ai;
+    delete (old.combat as Partial<NonNullable<GameState['combat']>>).encounterKey;
     const raw = JSON.stringify({ format: 'deadsignal-save', schemaVersion: 1, savedAt: '', state: old });
     const { state, error } = unwrap(raw);
     expect(error).toBeNull();
-    expect(state!.schemaVersion).toBe(2);
+    expect(state!.schemaVersion).toBe(SCHEMA_VERSION);
+    expect(state!.combat!.ai.voluntaryRepairs).toBe(0);
     expect(state!.ship.fires).toEqual([]);
     expect(state!.ship.breaches).toEqual([]);
     expect(legalActions(state!).length).toBeGreaterThan(0);
