@@ -40,6 +40,15 @@ Places where the implementation interprets or departs from the build plan. Each 
 - **Save schema 2.** It adds `ship.fires`, `ship.breaches` and `intent.hazard`. Schema 1 saves migrate with empty lists.
 - **Random-play check (not a proof).** `src/engine/sim.ts` enumerates every legal action using the reducer's own rules, and a seeded, progress-biased random player plays 30 runs per difficulty. That only shows those runs never got stuck. It does not prove that soft locks can't happen; the targeted DSQA regression tests cover the specific cases found so far. It is also not a balance measure.
 
+## Enemies and tactical AI (DS07a)
+
+- **Content unchanged.** `content/dead-signal/enemies.content05.json` is imported as supplied (`with { type: 'json' }`, so Vite, tsc and Node all load it) and validated at load; an invalid pack throws rather than silently degrading. The only override is the raider's DS06 incendiary heavy shot, kept so DS06 fire behaviour is unchanged.
+- **AI.** `src/engine/ai.ts` is a direct port of the pack's `reference_ai.py` (FNV-1a tie-breaking, cooldowns, flee thresholds) and passes all 80 supplied policy fixtures. Choices depend only on the save's state and memory, so reloading never changes an announced intent.
+- **Telegraphing.** The current-round intent is always exact. For adaptive enemies, scan-revealed future rounds are labelled "(forecast, may change)". Pattern enemies stay exact.
+- **Readable without hover or disclosure.** Doctrine, moves, counterplay and the flee threshold are visible text. A `<details>` element was rejected because the switch scanner cannot open it. "Inspect enemy" (Plan group) speaks the same information.
+- **Saves.** Schema 3 adds the enemy's AI memory and encounter key to combat. Migration 2→3 gives fresh memory and keeps a mid-fight intent. Deep validation (DSQA02) covers the new fields, and a test checks that every pack enemy, bosses included, produces valid saves across several rounds.
+- **Scope.** DS07a adds the Glass Wasp as an optional fight at the ice field. Bosses, sector pools and random enemy selection come with the three-sector campaign (DS07c). Weapons and equipment are DS07b.
+
 ## QA fixes (DSQA01–DSQA09)
 
 - **DSQA01: emergency patch.** A destroyed bridge or reactor (integrity 0) with no spare parts always gets its own +1 emergency patch each stop. It doesn't use the stop's general field patch, so spending that patch elsewhere can never strand the ship.

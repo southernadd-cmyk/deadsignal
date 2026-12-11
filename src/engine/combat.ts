@@ -4,7 +4,8 @@
  * player orders in sequence, then the enemy intent (if it survives and was not
  * interrupted), then oxygen/crew effects, then shield regeneration.
  */
-import { ENEMIES, type IntentDef, toIntent } from '../content/enemies';
+import { ENEMIES, toIntent } from '../content/enemies';
+import { type AiSnapshot, FRESH_MEMORY, chooseIntent } from './ai';
 import { SECTORS } from '../content/sectors';
 import {
   addHazard,
@@ -68,27 +69,37 @@ export function enemyDamage(s: GameState, base: number): number {
   return base;
 }
 
-function patternAt(defId: string, index: number): IntentDef {
-  const def = ENEMIES[defId];
-  return def.pattern[index % def.pattern.length];
+/** Round-start snapshot for the tactical AI: committed state only, never queued orders. */
+export function aiSnapshot(s: GameState, c: CombatState, round: number, patternIndex: number): AiSnapshot {
+  return {
+    enemy: { hull: c.enemy.hull, shield: c.enemy.shield, systems: { ...c.enemy.systems } },
+    player: { shield: s.ship.shield, systems: Object.fromEntries(Object.entries(s.ship.systems).map(([k, v]) => [k, v.integrity])) as AiSnapshot['player']['systems'] },
+    round,
+    patternIndex,
+    seed: s.seed,
+    encounterKey: c.encounterKey,
+    memory: { ...c.ai },
+  };
 }
 
-/** The intent an enemy will show for a given pattern step, given its current state. */
-export function intentFor(s: GameState, c: CombatState, index: number): Intent {
+/**
+ * The intent an enemy shows for a round, chosen by the CONTENT05 tactical AI from the
+ * committed state. Difficulty is applied once, after selection.
+ */
+export function intentFor(s: GameState, c: CombatState, round = c.round, patternIndex = c.patternIndex): Intent {
   const def = ENEMIES[c.enemy.defId];
-  const e = c.enemy;
-  if (def.canFlee && e.hull <= 3 && e.systems.engines > 0) {
-    return { ...toIntent({ kind: 'flee', name: 'Attempting to flee' }), note: 'Hull critical. It will escape at the end of this round unless destroyed or its engines are knocked out.' };
-  }
-  const base = patternAt(e.defId, index);
-  if (base.kind === 'attack' && e.systems.weapons <= 0) {
-    return { ...toIntent({ kind: 'repair', name: 'Repair weapons', amount: 1 }), note: 'Its weapons are destroyed, so it is repairing them (+1 integrity) instead of attacking.' };
-  }
-  const it = toIntent(base);
+  const choice = chooseIntent(def, aiSnapshot(s, c, round, patternIndex));
+  const it: Intent = { ...toIntent(choice.intent), heavy: choice.heavy, voluntary: choice.voluntary, reason: choice.reason };
   it.damage = enemyDamage(s, it.damage);
+  if (it.kind === 'flee') it.note = `Hull at or below ${def.fleeHullThreshold}. It escapes at the end of this round unless destroyed or its engines are knocked out.`;
+  if (it.kind === 'repair' && c.enemy.systems.weapons <= 0) it.note = 'Its weapons are destroyed, so it is repairing them (+1 integrity) instead of attacking.';
   // The tutorial teaches the basic fight first; fires are introduced in a real expedition.
   if (s.tutorial) it.hazard = null;
   return it;
+}
+
+export function isAdaptive(defId: string): boolean {
+  return ENEMIES[defId].ai.mode === 'adaptive';
 }
 
 export function describeIntent(it: Intent): string {
@@ -98,7 +109,7 @@ export function describeIntent(it: Intent): string {
     case 'recharge':
       return `${it.name}: +${it.amount} enemy shield. No attack this round.`;
     case 'repair':
-      return `${it.name}. ${it.note}`;
+      return `${it.name}: +${it.amount || 1} enemy weapons integrity. No attack this round. ${it.note}`;
     case 'flee':
       return `${it.name}. ${it.note}`;
   }
@@ -123,6 +134,8 @@ export function startCombat(s: GameState, events: GameEvent[], enemyId: string, 
     queued: [],
     markExpiresRound: 0,
     patchUsed: false,
+    encounterKey: `${s.runId}:${s.sectorId}:${s.nodeId}:${s.encounter?.id ?? 'combat'}`,
+    ai: { ...FRESH_MEMORY },
     rewards: {
       scrap: rng.int(def.reward.scrap[0], def.reward.scrap[1]),
       fuel: rng.int(def.reward.fuel[0], def.reward.fuel[1]),
@@ -132,7 +145,7 @@ export function startCombat(s: GameState, events: GameEvent[], enemyId: string, 
     contributions: [],
   };
   s.combat = c;
-  c.intent = intentFor(s, c, 0);
+  c.intent = intentFor(s, c, 1, 0);
   s.phase = 'combat';
   for (const cr of s.crew) cr.usedThisEncounter = [];
   log(s, events, `Combat with ${def.name}. Enemy intent: ${describeIntent(c.intent)}`, 'warn');
@@ -145,7 +158,7 @@ export function visibleIntents(s: GameState): { round: number; intent: Intent }[
   if (!c) return [];
   const out = [{ round: c.round, intent: c.intent }];
   for (let r = c.round + 1; r <= c.revealedThrough; r++) {
-    out.push({ round: r, intent: intentFor(s, c, c.patternIndex + (r - c.round)) });
+    out.push({ round: r, intent: intentFor(s, c, r, c.patternIndex + (r - c.round)) });
   }
   return out;
 }
@@ -411,7 +424,7 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
   const planned = c.intent;
   const actual: Intent =
     planned.kind === 'attack' && c.enemy.systems.weapons <= 0
-      ? { ...toIntent({ kind: 'repair', name: 'Repair weapons', amount: 1 }), note: 'Its weapons were destroyed this round, so it repairs them instead of attacking.' }
+      ? { ...toIntent({ kind: 'repair', name: 'Repair weapons', amount: 1 }), note: 'Its weapons were destroyed this round, so it repairs them instead of attacking.', voluntary: false }
       : planned;
   if (actual.kind !== planned.kind) {
     log(s, events, `Enemy intent changed: ${planned.name} → ${actual.name}. ${actual.note}`, 'good');
@@ -463,14 +476,26 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
       break;
     }
     case 'repair': {
-      c.enemy.systems.weapons = Math.min(3, c.enemy.systems.weapons + actual.amount);
-      log(s, events, `Enemy repairs its weapons (integrity ${c.enemy.systems.weapons}).`);
+      const before = c.enemy.systems.weapons;
+      c.enemy.systems.weapons = Math.min(3, c.enemy.systems.weapons + Math.max(1, actual.amount));
+      log(s, events, `Enemy repairs its weapons (integrity ${before} → ${c.enemy.systems.weapons}).`);
+      if (actual.voluntary && c.enemy.systems.weapons > before) c.ai.voluntaryRepairs += 1;
       break;
     }
     case 'flee':
       if (c.enemy.systems.engines > 0) enemyFled = true;
       else log(s, events, 'The enemy tries to flee but its engines are dead.', 'good');
       break;
+  }
+
+  // AI memory: updated exactly once per committed enemy action.
+  if (actual.kind === 'attack') {
+    c.ai.consecutiveAttacks += 1;
+    if (actual.heavy) c.ai.lastHeavyRound = c.round;
+  } else {
+    c.ai.consecutiveAttacks = 0;
+    if (actual.kind === 'recharge') c.ai.lastRechargeRound = c.round;
+    if (actual.kind === 'repair') c.ai.lastRepairRound = c.round;
   }
 
   // Fire and breach, then oxygen and crew effects.
@@ -523,7 +548,7 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
   c.round += 1;
   c.patternIndex += 1;
   if (c.markExpiresRound && c.markExpiresRound < c.round) c.markExpiresRound = 0;
-  c.intent = intentFor(s, c, c.patternIndex);
+  c.intent = intentFor(s, c, c.round, c.patternIndex);
   c.revealedThrough = Math.max(c.revealedThrough, c.round);
   log(s, events, `Enemy intent for round ${c.round}: ${describeIntent(c.intent)}`, 'warn');
   return null;

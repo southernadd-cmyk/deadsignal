@@ -37,6 +37,7 @@ export function validateState(x: unknown): string | null {
 /**
  * Upgrade older saves to the current schema.
  * 1 → 2 (DS06): ships gain fire and breach lists; enemy intents gain a hazard field.
+ * 2 → 3 (DS07a): combat gains enemy AI memory and an encounter key.
  */
 export function migrate(s: GameState): GameState {
   if (s.schemaVersion < 2) {
@@ -44,6 +45,14 @@ export function migrate(s: GameState): GameState {
     s.ship.breaches ??= [];
     if (s.combat) s.combat.intent.hazard ??= null;
     s.schemaVersion = 2;
+  }
+  if (s.schemaVersion < 3) {
+    // 2 → 3 (DS07a): enemy AI memory and encounter key. A mid-fight save keeps its announced intent.
+    if (s.combat) {
+      s.combat.ai ??= { lastHeavyRound: -999, lastRechargeRound: -999, lastRepairRound: -999, voluntaryRepairs: 0, consecutiveAttacks: 0 };
+      s.combat.encounterKey ??= `${s.runId}:${s.sectorId}:${s.nodeId}:${s.encounter?.id ?? 'combat'}`;
+    }
+    s.schemaVersion = 3;
   }
   return s;
 }

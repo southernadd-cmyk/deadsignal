@@ -2,7 +2,7 @@
 import { type MenuNode, action, group } from '../../access/menu';
 import { ENEMIES } from '../../content/enemies';
 import { SECTORS } from '../../content/sectors';
-import { CP_PER_ROUND, cpUsed, describeIntent, laserDamage, orderLabel, projectRound, retreatFuelCost, visibleIntents } from '../../engine/combat';
+import { CP_PER_ROUND, cpUsed, describeIntent, isAdaptive, laserDamage, orderLabel, projectRound, retreatFuelCost, visibleIntents } from '../../engine/combat';
 import { allHazards, freePower, hazardLabel, maxPowerFor, shieldCap } from '../../engine/core';
 import { type FireTarget, type GameAction, type Order, type PoweredSystem, POWERED, SYSTEM_IDS, SYSTEM_NAMES } from '../../engine/types';
 import type { App, ScreenView } from '../app';
@@ -115,13 +115,20 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
     }, { enabled: !undoP, disabledReason: undoP ?? undefined }),
     action('c-clear', 'Clear all orders', () => act({ type: 'CLEAR_ORDERS' }), { enabled: !undoP, disabledReason: undoP ?? undefined }),
     action('c-replay', 'Repeat last round report', () => app.announce(c.lastReport.join(' ') || 'No round resolved yet.')),
+    action('c-inspect', 'Inspect enemy', () => app.announce(`${e.name}. Hull ${e.hull} of ${e.hullMax}, shield ${e.shield}. ${doctrine} Moves: ${moves}. Counterplay: ${def.counterplay}`), { description: 'Hear its doctrine, moves and counterplay. Free.' }),
     action('c-pause', 'Pause menu', () => setView(app, 'pause')),
-  ], 'Undo, clear, repeat report, pause.');
+  ], 'Undo, clear, report, inspect, pause.');
 
   const intents = visibleIntents(s);
+  const adaptive = isAdaptive(e.defId);
   const intentHtml = intents
-    .map((x, i) => `<li${i === 0 ? ' class="now"' : ''}><strong>${i === 0 ? 'This round' : `Round ${x.round}`}:</strong> ${esc(describeIntent(x.intent))}</li>`)
+    .map((x, i) => `<li${i === 0 ? ' class="now"' : ''}><strong>${i === 0 ? 'This round' : `Round ${x.round}${adaptive ? ' (forecast, may change)' : ''}`}:</strong> ${esc(describeIntent(x.intent))}</li>`)
     .join('');
+  const sysMax = (k: 'weapons' | 'engines' | 'shields') => Math.max(def.systems[k], e.systems[k]);
+  const doctrine = adaptive
+    ? 'Adaptive: at the start of each round it picks the move that suits the situation best, from the moves listed below. The current intent is fixed once shown; later rounds are forecasts.'
+    : 'Fixed pattern: it repeats the same sequence of moves, so its future moves can be read exactly.';
+  const moves = def.pattern.map((p) => `${p.name}${p.kind === 'attack' ? ` (${p.damage} at ${SYSTEM_NAMES[p.target!]}${(p.systemDamage ?? 1) > 1 ? `, −${p.systemDamage} integrity` : ''}${p.interruptible === false ? ', cannot be interrupted' : ''})` : ''}`).join('; ');
   const sh = s.ship;
   const queued = c.queued.length
     ? `<ol>${c.queued.map((o) => `<li>${esc(orderLabel(s, o))}</li>`).join('')}</ol>`
@@ -141,8 +148,9 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
         <section class="cbox intent" aria-label="Enemy intent"><h2 class="h-small">Enemy intent</h2><ul>${intentHtml}</ul></section>
         <section class="cbox"><h2 class="h-small">${esc(e.name)}</h2>
           <p>Hull ${e.hull}/${e.hullMax} ${meter(e.hull, e.hullMax)} Shield ${e.shield}/${e.shieldMax}</p>
-          <p>Weapons ${e.systems.weapons}/2, engines ${e.systems.engines}/2, shields ${e.systems.shields}/2.</p>
-          <p class="note">${esc(def.description)}</p></section>
+          <p>Weapons ${e.systems.weapons}/${sysMax('weapons')}, engines ${e.systems.engines}/${sysMax('engines')}, shields ${e.systems.shields}/${sysMax('shields')}.${def.canFlee ? ` Flees at hull ${def.fleeHullThreshold} or less if its engines work.` : ' Never flees.'}</p>
+          <p class="note">${esc(def.description)}</p>
+          <div class="doctrine"><p><strong>Doctrine.</strong> ${esc(doctrine)}</p><p><strong>Moves:</strong> ${esc(moves)}.</p><p><strong>Counterplay:</strong> ${esc(def.counterplay)}</p>${c.intent.reason ? `<p class="note">Why this move: ${esc(c.intent.reason)}</p>` : ''}</div></section>
         <section class="cbox"><h2 class="h-small">Wayfarer</h2>
           <p>Hull ${sh.hull}/${sh.hullMax} ${meter(sh.hull, sh.hullMax)} Shield ${sh.shield}/${shieldCap(s)} Oxygen ${sh.oxygen}/${sh.oxygenMax}</p>
           ${hazards.length ? `<p class="warn">${hazards.map((h) => esc(hazardLabel(h.system, h.hazard))).join('. ')}.</p>` : ''}

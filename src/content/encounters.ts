@@ -320,7 +320,7 @@ export const ENCOUNTERS: Record<string, EncounterDef> = {
       arrive: {
         id: 'arrive',
         speaker: 'Ivo Chen, engineer',
-        text: 'A freighter frozen into a drifting ice sheet. The ice is mostly water. "We could top up oxygen from the ice," Ivo says, "or cut into her hold, if you don\'t mind the ice shifting."',
+        text: 'A freighter frozen into a drifting ice sheet. The ice is mostly water. "We could top up oxygen from the ice," Ivo says, "or cut into her hold, if you don\'t mind the ice shifting." A small scavenger drone circles the wreck, keeping its distance.',
         choices: [
           {
             id: 'ice',
@@ -343,6 +343,13 @@ export const ENCOUNTERS: Record<string, EncounterDef> = {
               failureText: 'The ice sheet lurches and grinds the hull: 3 hull damage and a breach in the cargo hold.',
             },
             result: 'The hold gives up its cargo.',
+          },
+          {
+            id: 'wasp',
+            label: 'Attack the scavenger drone',
+            preview: 'Optional fight: Glass wasp, an adaptive drone (hull 7, shield 3) that picks its move each round. A win pays its salvage instead of the ice or the hold. Retreat is allowed.',
+            effects: [{ kind: 'combat', enemy: 'glass_wasp' }],
+            result: 'The drone turns toward you.',
           },
           {
             id: 'leave',

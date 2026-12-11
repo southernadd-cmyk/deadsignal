@@ -26,6 +26,8 @@ The vertical slice: one handcrafted sector (The Drift), 6 jumps from Cinder Stat
 
 Survival systems (DS06): telegraphed fire and hull breaches, damage control, morale and fatigue effects, crew incapacitation with a rescue window, an emergency tow, and a field patch so a wrecked bridge never leaves you stuck.
 
+Enemies (DS07a): the full CONTENT05 roster with tactical AI. Pattern enemies telegraph exactly. Adaptive enemies choose each round by a deterministic policy, and their future intents are labelled as forecasts. Every enemy's doctrine, moves and counterplay can be read on screen and through an Inspect action.
+
 ## Development
 
 ```

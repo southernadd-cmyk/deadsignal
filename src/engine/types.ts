@@ -1,6 +1,7 @@
 /** Serialisable game state and action types. No DOM, no timers. */
+import type { AiMemory } from './ai';
 
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
 export type SystemId = 'bridge' | 'reactor' | 'weapons' | 'shields' | 'engines' | 'life_support' | 'medbay' | 'cargo';
 export const SYSTEM_IDS: SystemId[] = ['bridge', 'reactor', 'weapons', 'shields', 'engines', 'life_support', 'medbay', 'cargo'];
@@ -111,6 +112,10 @@ export interface Intent {
   hazard: HazardKind | null;
   interruptible: boolean;
   note: string;
+  /** Tactical AI bookkeeping (schema 3): nominal heavy attack, voluntary repair, why it was chosen. */
+  heavy?: boolean;
+  voluntary?: boolean;
+  reason?: string;
 }
 
 export type FireTarget = 'hull' | 'weapons' | 'engines' | 'shields';
@@ -138,6 +143,10 @@ export interface EnemyState {
 
 export interface CombatState {
   enemy: EnemyState;
+  /** Stable key for AI tie-breaks: runId:sectorId:nodeId:encounterId (schema 3). */
+  encounterKey: string;
+  /** Enemy AI memory, updated once per committed enemy action (schema 3). */
+  ai: AiMemory;
   round: number;
   patternIndex: number;
   intent: Intent;
