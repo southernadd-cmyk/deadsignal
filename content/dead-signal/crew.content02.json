@@ -1,0 +1,4312 @@
+{
+  "schemaVersion": "1.0.0-proposed",
+  "packId": "CONTENT02",
+  "crew": [
+    {
+      "id": "mara",
+      "name": "Mara Venn",
+      "role": "Pilot",
+      "startingCrew": true,
+      "portraitPath": "assets/portraits/mara.png",
+      "recruitEncounterId": null,
+      "initial": {
+        "hp": 8,
+        "maxHp": 8,
+        "morale": 3,
+        "fatigue": 0,
+        "level": 1,
+        "xp": 0,
+        "skills": {
+          "navigation": 2,
+          "engineering": 1,
+          "gunnery": 1,
+          "medicine": 1,
+          "diplomacy": 1
+        },
+        "perks": []
+      },
+      "preferredStation": "bridge",
+      "primarySkill": "navigation",
+      "biography": "Former convoy pilot. On the night the network failed, she obeyed a reroute order and lost contact with the civilian convoy behind her.",
+      "motivation": "Bring people home without repeating that decision.",
+      "flaw": "Overchecks routes and struggles to abandon a search.",
+      "voiceDirection": "Measured, concrete, uses bearings and distances.",
+      "trait": {
+        "id": "hazard_detail",
+        "name": "Cautious",
+        "event": "beforeRouteChoice",
+        "rule": "Mara reveals one additional true hazard detail when route data contains one. No new random roll.",
+        "limitScope": "none",
+        "stackGroup": "none",
+        "requiresConscious": true,
+        "minMorale": 2,
+        "maxFatigue": 3
+      },
+      "recommendedPerks": [
+        "navigator",
+        "shield_specialist"
+      ],
+      "dialogue": [
+        {
+          "trigger": "joined",
+          "text": "Check the manifest. Then we can go."
+        },
+        {
+          "trigger": "lowHull",
+          "text": "We can still steer. Keep the next move small."
+        },
+        {
+          "trigger": "lowOxygen",
+          "text": "Life support first. No route matters without air."
+        },
+        {
+          "trigger": "combatVictory",
+          "text": "Plot a quiet exit before we celebrate."
+        },
+        {
+          "trigger": "allyIncapacitated",
+          "text": "Give me their location. I will keep us steady."
+        },
+        {
+          "trigger": "highFatigue",
+          "text": "My readings are getting sloppy. I need a rest."
+        },
+        {
+          "trigger": "levelUp",
+          "text": "I have learned to leave myself a way out."
+        },
+        {
+          "trigger": "clueDiscovered",
+          "text": "Mark that bearing. It fits the gap in our chart."
+        }
+      ],
+      "questId": "quest_mara",
+      "debrief": {
+        "survivedQuestCompleted": "Mara charts the return route, leaving space for every name still missing.",
+        "survivedQuestIncomplete": "Mara keeps the convoy recorder beside the helm, its last bearing unresolved.",
+        "died": "Her last chart remains on the bridge."
+      }
+    },
+    {
+      "id": "ivo",
+      "name": "Ivo Chen",
+      "role": "Engineer",
+      "startingCrew": true,
+      "portraitPath": "assets/portraits/ivo.png",
+      "recruitEncounterId": null,
+      "initial": {
+        "hp": 8,
+        "maxHp": 8,
+        "morale": 3,
+        "fatigue": 0,
+        "level": 1,
+        "xp": 0,
+        "skills": {
+          "navigation": 1,
+          "engineering": 2,
+          "gunnery": 1,
+          "medicine": 1,
+          "diplomacy": 1
+        },
+        "perks": []
+      },
+      "preferredStation": "reactor",
+      "primarySkill": "engineering",
+      "biography": "Maintained relay cooling systems on a contract that paid in overdue wages. He kept a pocket notebook of faults the contractor refused to fix.",
+      "motivation": "Make machines dependable and prove practical knowledge matters.",
+      "flaw": "Treats his own exhaustion as an acceptable spare part.",
+      "voiceDirection": "Dry, technical, short jokes about machinery.",
+      "trait": {
+        "id": "salvage_scrap",
+        "name": "Improviser",
+        "event": "resolvedSalvageWithReward",
+        "rule": "Gain 1 extra scrap on the first successful salvage per sector.",
+        "limitScope": "sector",
+        "stackGroup": "none",
+        "requiresConscious": true,
+        "minMorale": 2,
+        "maxFatigue": 3
+      },
+      "recommendedPerks": [
+        "efficient_repairs",
+        "shield_specialist"
+      ],
+      "dialogue": [
+        {
+          "trigger": "joined",
+          "text": "Show me the reactor. I will introduce myself to the rest later."
+        },
+        {
+          "trigger": "lowHull",
+          "text": "That noise is not a new feature."
+        },
+        {
+          "trigger": "lowOxygen",
+          "text": "Oxygen is a system, not a wish. Give it power."
+        },
+        {
+          "trigger": "combatVictory",
+          "text": "Nothing rattling that was not rattling before. Probably."
+        },
+        {
+          "trigger": "allyIncapacitated",
+          "text": "I need a clear path to them."
+        },
+        {
+          "trigger": "highFatigue",
+          "text": "I just tried to tighten a bolt with a pencil. Time off."
+        },
+        {
+          "trigger": "levelUp",
+          "text": "Next time I will bring the right tool first."
+        },
+        {
+          "trigger": "clueDiscovered",
+          "text": "That fault signature looks horribly familiar."
+        }
+      ],
+      "questId": "quest_ivo",
+      "debrief": {
+        "survivedQuestCompleted": "Ivo leaves the next crew a maintenance ledger with nothing concealed.",
+        "survivedQuestIncomplete": "Ivo carries his unfinished fault notebook into the next job.",
+        "died": "His tools remain labelled in the engineering locker."
+      }
+    },
+    {
+      "id": "nia",
+      "name": "Nia Okafor",
+      "role": "Gunner",
+      "startingCrew": true,
+      "portraitPath": "assets/portraits/nia.png",
+      "recruitEncounterId": null,
+      "initial": {
+        "hp": 8,
+        "maxHp": 8,
+        "morale": 3,
+        "fatigue": 0,
+        "level": 1,
+        "xp": 0,
+        "skills": {
+          "navigation": 1,
+          "engineering": 1,
+          "gunnery": 2,
+          "medicine": 1,
+          "diplomacy": 1
+        },
+        "perks": []
+      },
+      "preferredStation": "weapons",
+      "primarySkill": "gunnery",
+      "biography": "Escorted independent freighters through contested lanes. She left a security company after refusing to fire on a surrendering transport.",
+      "motivation": "Keep the crew safe without becoming what she fought.",
+      "flaw": "Assumes a threat will escalate and dislikes vague orders.",
+      "voiceDirection": "Direct, economical, never boasts about casualties.",
+      "trait": {
+        "id": "prevent_morale_loss",
+        "name": "Resolute",
+        "event": "beforeNegativeMoraleDelta",
+        "rule": "Reduce Nia’s first actual morale loss per sector by 1 (minimum loss 0).",
+        "limitScope": "sector",
+        "stackGroup": "none",
+        "requiresConscious": true,
+        "minMorale": 2,
+        "maxFatigue": 3
+      },
+      "recommendedPerks": [
+        "steady_aim",
+        "field_medic"
+      ],
+      "dialogue": [
+        {
+          "trigger": "joined",
+          "text": "I will cover the ship. You decide where we point it."
+        },
+        {
+          "trigger": "lowHull",
+          "text": "We are exposed. Do not give them another clean shot."
+        },
+        {
+          "trigger": "lowOxygen",
+          "text": "Weapons can wait. Air cannot."
+        },
+        {
+          "trigger": "combatVictory",
+          "text": "Threat down. Check for survivors."
+        },
+        {
+          "trigger": "allyIncapacitated",
+          "text": "I have their back. Get the medbay ready."
+        },
+        {
+          "trigger": "highFatigue",
+          "text": "My hands are steady. My judgement is not."
+        },
+        {
+          "trigger": "levelUp",
+          "text": "A better shot is sometimes the one you do not take."
+        },
+        {
+          "trigger": "clueDiscovered",
+          "text": "If that warning is real, we need to change the plan."
+        }
+      ],
+      "questId": "quest_nia",
+      "debrief": {
+        "survivedQuestCompleted": "Nia records the engagement rules that helped the crew come home.",
+        "survivedQuestIncomplete": "Nia keeps her old company recording, waiting for a chance to be heard.",
+        "died": "The crew keeps her empty weapons station in the final roll call."
+      }
+    },
+    {
+      "id": "elias",
+      "name": "Elias Rook",
+      "role": "Medic",
+      "startingCrew": false,
+      "portraitPath": "assets/portraits/elias.png",
+      "recruitEncounterId": "c01_019",
+      "initial": {
+        "hp": 8,
+        "maxHp": 8,
+        "morale": 3,
+        "fatigue": 0,
+        "level": 1,
+        "xp": 0,
+        "skills": {
+          "navigation": 1,
+          "engineering": 1,
+          "gunnery": 1,
+          "medicine": 2,
+          "diplomacy": 2
+        },
+        "perks": []
+      },
+      "preferredStation": "medbay",
+      "primarySkill": "medicine",
+      "biography": "Ran a clinic in a cargo habitat. When supply deliveries stopped, he learned to ration treatment without reducing people to numbers.",
+      "motivation": "Build a clinic that will outlast this expedition.",
+      "flaw": "Takes personal responsibility for patients he cannot save.",
+      "voiceDirection": "Gentle but firm; speaks in observations, not diagnoses of strangers.",
+      "trait": {
+        "id": "treatment_bonus",
+        "name": "Triage",
+        "event": "committedTreatCrew",
+        "rule": "Restore 1 extra HP when Elias is the conscious treating crew member.",
+        "limitScope": "none",
+        "stackGroup": "healing_bonus",
+        "requiresConscious": true,
+        "minMorale": 2,
+        "maxFatigue": 3
+      },
+      "recommendedPerks": [
+        "field_medic",
+        "negotiator"
+      ],
+      "dialogue": [
+        {
+          "trigger": "joined",
+          "text": "Tell me where you keep clean water and bandages."
+        },
+        {
+          "trigger": "lowHull",
+          "text": "Secure loose equipment before anyone gets hurt."
+        },
+        {
+          "trigger": "lowOxygen",
+          "text": "Short sentences, slow breathing. Restore the supply."
+        },
+        {
+          "trigger": "combatVictory",
+          "text": "I will check the crew before the cargo."
+        },
+        {
+          "trigger": "allyIncapacitated",
+          "text": "Do not move them until I know what is injured."
+        },
+        {
+          "trigger": "highFatigue",
+          "text": "I need someone else to take the next watch."
+        },
+        {
+          "trigger": "levelUp",
+          "text": "Experience is useful if you remember the mistakes."
+        },
+        {
+          "trigger": "clueDiscovered",
+          "text": "A record of a death is not the same as an explanation."
+        }
+      ],
+      "questId": "quest_elias",
+      "debrief": {
+        "survivedQuestCompleted": "Elias starts planning a portable clinic with the surviving supplies.",
+        "survivedQuestIncomplete": "Elias keeps the list of clinics still waiting for help.",
+        "died": "His medical bag is returned to the people he treated."
+      }
+    },
+    {
+      "id": "sana",
+      "name": "Sana Mori",
+      "role": "Navigator",
+      "startingCrew": false,
+      "portraitPath": "assets/portraits/sana.png",
+      "recruitEncounterId": "c01_014",
+      "initial": {
+        "hp": 8,
+        "maxHp": 8,
+        "morale": 3,
+        "fatigue": 0,
+        "level": 1,
+        "xp": 0,
+        "skills": {
+          "navigation": 2,
+          "engineering": 2,
+          "gunnery": 1,
+          "medicine": 1,
+          "diplomacy": 1
+        },
+        "perks": []
+      },
+      "preferredStation": "engines",
+      "primarySkill": "navigation",
+      "biography": "Mapped unstable freight corridors for the Free Haulers. Her employer sold a route she had explicitly marked unsafe.",
+      "motivation": "Publish routes that anyone can use safely.",
+      "flaw": "Distrusts official navigation data even when it is useful.",
+      "voiceDirection": "Quick, curious, compares routes to knots and currents.",
+      "trait": {
+        "id": "route_fuel_discount",
+        "name": "Pathfinder",
+        "event": "confirmedJump",
+        "rule": "Reduce fuel cost by 1 (min 0) on the first eligible positive-cost jump per sector with Sana assigned to navigation. Show before confirmation.",
+        "limitScope": "sector",
+        "stackGroup": "fuel_discount",
+        "requiresConscious": true,
+        "minMorale": 2,
+        "maxFatigue": 3
+      },
+      "recommendedPerks": [
+        "navigator",
+        "efficient_repairs"
+      ],
+      "dialogue": [
+        {
+          "trigger": "joined",
+          "text": "Your charts have holes. Good. I like making maps."
+        },
+        {
+          "trigger": "lowHull",
+          "text": "Pick a route with shelter at the other end."
+        },
+        {
+          "trigger": "lowOxygen",
+          "text": "There is no shortcut through a vacuum."
+        },
+        {
+          "trigger": "combatVictory",
+          "text": "I know a quieter lane out of here."
+        },
+        {
+          "trigger": "allyIncapacitated",
+          "text": "I can take the helm while you tend to them."
+        },
+        {
+          "trigger": "highFatigue",
+          "text": "The route lines are starting to blur."
+        },
+        {
+          "trigger": "levelUp",
+          "text": "I see a way around the old assumptions now."
+        },
+        {
+          "trigger": "clueDiscovered",
+          "text": "That is a route marker, not a destination. Interesting."
+        }
+      ],
+      "questId": "quest_sana",
+      "debrief": {
+        "survivedQuestCompleted": "Sana prepares a corrected chart for the next generation of pilots.",
+        "survivedQuestIncomplete": "Sana’s map still contains routes marked provisional.",
+        "died": "Her unfinished chart stays in the navigation archive."
+      }
+    },
+    {
+      "id": "tomas",
+      "name": "Tomas Vale",
+      "role": "Salvage engineer",
+      "startingCrew": false,
+      "portraitPath": "assets/portraits/tomas.png",
+      "recruitEncounterId": "c01_017",
+      "initial": {
+        "hp": 8,
+        "maxHp": 8,
+        "morale": 3,
+        "fatigue": 0,
+        "level": 1,
+        "xp": 0,
+        "skills": {
+          "navigation": 1,
+          "engineering": 2,
+          "gunnery": 2,
+          "medicine": 1,
+          "diplomacy": 1
+        },
+        "perks": []
+      },
+      "preferredStation": "cargo",
+      "primarySkill": "engineering",
+      "biography": "Worked the reclamation decks of a lunar mine. He can identify the origin of a component from its scratches and serial plate.",
+      "motivation": "Buy freedom from the debts of his old work gang.",
+      "flaw": "Holds on to valuable junk long after it becomes a burden.",
+      "voiceDirection": "Earthy, practical, talks about tools as old friends.",
+      "trait": {
+        "id": "repair_part_refund",
+        "name": "Reclaimer",
+        "event": "committedDamageControl",
+        "rule": "Refund 1 part on the first positive-cost successful integrity repair per encounter performed by Tomas. Never grant a part for a free repair.",
+        "limitScope": "encounter",
+        "stackGroup": "repair_discount",
+        "requiresConscious": true,
+        "minMorale": 2,
+        "maxFatigue": 3
+      },
+      "recommendedPerks": [
+        "efficient_repairs",
+        "steady_aim"
+      ],
+      "dialogue": [
+        {
+          "trigger": "joined",
+          "text": "If you are throwing something away, ask me first."
+        },
+        {
+          "trigger": "lowHull",
+          "text": "I have patched worse. That is not permission to hit us again."
+        },
+        {
+          "trigger": "lowOxygen",
+          "text": "Give me the filter housing and a minute to think."
+        },
+        {
+          "trigger": "combatVictory",
+          "text": "Lets see what can be salvaged without taking stupid risks."
+        },
+        {
+          "trigger": "allyIncapacitated",
+          "text": "Fetch the stretcher. I can clear the passage."
+        },
+        {
+          "trigger": "highFatigue",
+          "text": "Even a good wrench needs to be put down."
+        },
+        {
+          "trigger": "levelUp",
+          "text": "I know which bits are worth keeping now."
+        },
+        {
+          "trigger": "clueDiscovered",
+          "text": "Someone spent good metal building that thing. Why?"
+        }
+      ],
+      "questId": "quest_tomas",
+      "debrief": {
+        "survivedQuestCompleted": "Tomas sends the work gang a copy of the disputed debt record.",
+        "survivedQuestIncomplete": "Tomas keeps the last debt slip folded inside his tool case.",
+        "died": "His reclaimed tools go to the next salvage crew."
+      }
+    },
+    {
+      "id": "vesper",
+      "name": "Vesper Sato",
+      "role": "Diplomat",
+      "startingCrew": false,
+      "portraitPath": "assets/portraits/vesper.png",
+      "recruitEncounterId": "c01_027",
+      "initial": {
+        "hp": 8,
+        "maxHp": 8,
+        "morale": 3,
+        "fatigue": 0,
+        "level": 1,
+        "xp": 0,
+        "skills": {
+          "navigation": 2,
+          "engineering": 1,
+          "gunnery": 1,
+          "medicine": 1,
+          "diplomacy": 2
+        },
+        "perks": []
+      },
+      "preferredStation": "bridge",
+      "primarySkill": "diplomacy",
+      "biography": "Negotiated station access for small shipping cooperatives. She kept private copies of agreements because official records kept disappearing.",
+      "motivation": "Make agreements enforceable for people without fleets.",
+      "flaw": "Can mistake a workable compromise for a just outcome.",
+      "voiceDirection": "Precise, courteous, notices wording and omissions.",
+      "trait": {
+        "id": "purchase_discount",
+        "name": "Broker",
+        "event": "confirmedDockPurchase",
+        "rule": "Reduce the first eligible purchase at a dock by 1 scrap, minimum 0. Show before confirmation.",
+        "limitScope": "dock",
+        "stackGroup": "purchase_discount",
+        "requiresConscious": true,
+        "minMorale": 2,
+        "maxFatigue": 3
+      },
+      "recommendedPerks": [
+        "negotiator",
+        "navigator"
+      ],
+      "dialogue": [
+        {
+          "trigger": "joined",
+          "text": "I prefer agreements both sides can remember."
+        },
+        {
+          "trigger": "lowHull",
+          "text": "Our negotiating position is getting rather thin."
+        },
+        {
+          "trigger": "lowOxygen",
+          "text": "We cannot bargain with an empty oxygen tank."
+        },
+        {
+          "trigger": "combatVictory",
+          "text": "We should decide what terms to offer the survivors."
+        },
+        {
+          "trigger": "allyIncapacitated",
+          "text": "We can settle our differences after they are safe."
+        },
+        {
+          "trigger": "highFatigue",
+          "text": "I am beginning to miss the fine print."
+        },
+        {
+          "trigger": "levelUp",
+          "text": "A promise is stronger with an exit clause."
+        },
+        {
+          "trigger": "clueDiscovered",
+          "text": "Keep a copy. Records have a habit of vanishing."
+        }
+      ],
+      "questId": "quest_vesper",
+      "debrief": {
+        "survivedQuestCompleted": "Vesper preserves the new agreement alongside its earlier versions.",
+        "survivedQuestIncomplete": "Vesper retains the missing clause, hoping negotiations can resume.",
+        "died": "Her copies of the agreements remain in the journal."
+      }
+    },
+    {
+      "id": "rafi",
+      "name": "Rafi Dalen",
+      "role": "Systems operator",
+      "startingCrew": false,
+      "portraitPath": "assets/portraits/rafi.png",
+      "recruitEncounterId": "c02_recruit_rafi",
+      "initial": {
+        "hp": 8,
+        "maxHp": 8,
+        "morale": 3,
+        "fatigue": 0,
+        "level": 1,
+        "xp": 0,
+        "skills": {
+          "navigation": 1,
+          "engineering": 2,
+          "gunnery": 1,
+          "medicine": 2,
+          "diplomacy": 1
+        },
+        "perks": []
+      },
+      "preferredStation": "shields",
+      "primarySkill": "engineering",
+      "biography": "A junior systems operator on a relay maintenance tender. He kept the emergency power bus alive after the senior officers evacuated.",
+      "motivation": "Earn responsibility without having to pretend he knows everything.",
+      "flaw": "Hides uncertainty until a second opinion becomes urgent.",
+      "voiceDirection": "Thoughtful, asks clear questions, grows more assured.",
+      "trait": {
+        "id": "shield_cap",
+        "name": "Load Balancer",
+        "event": "deriveShieldCapacity",
+        "rule": "Add 1 shield capacity while Rafi is assigned to shields and shields are operational; no free current shield gain, clamp on removal.",
+        "limitScope": "none",
+        "stackGroup": "shield_capacity",
+        "requiresConscious": true,
+        "minMorale": 2,
+        "maxFatigue": 3
+      },
+      "recommendedPerks": [
+        "shield_specialist",
+        "efficient_repairs"
+      ],
+      "dialogue": [
+        {
+          "trigger": "joined",
+          "text": "I can handle the distribution panel. Please check my work the first time."
+        },
+        {
+          "trigger": "lowHull",
+          "text": "The load is unstable. I can isolate the damaged bus."
+        },
+        {
+          "trigger": "lowOxygen",
+          "text": "I can reroute power. Tell me what we can switch off."
+        },
+        {
+          "trigger": "combatVictory",
+          "text": "The breakers held. I think we did that right."
+        },
+        {
+          "trigger": "allyIncapacitated",
+          "text": "I will keep the lights on in the passage."
+        },
+        {
+          "trigger": "highFatigue",
+          "text": "I am making the same calculation twice and getting different answers."
+        },
+        {
+          "trigger": "levelUp",
+          "text": "I understand why that worked, not just that it worked."
+        },
+        {
+          "trigger": "clueDiscovered",
+          "text": "This looks like a protective shutdown, not ordinary signal loss."
+        }
+      ],
+      "questId": "quest_rafi",
+      "debrief": {
+        "survivedQuestCompleted": "Rafi signs the revised procedure and leaves room for a second reviewer.",
+        "survivedQuestIncomplete": "Rafi keeps working through the unfinished calculation.",
+        "died": "The crew keeps his calculations with the emergency procedures."
+      }
+    },
+    {
+      "id": "amara",
+      "name": "Amara Sol",
+      "role": "Former captain",
+      "startingCrew": false,
+      "portraitPath": "assets/portraits/amara.png",
+      "recruitEncounterId": "c01_043",
+      "initial": {
+        "hp": 8,
+        "maxHp": 8,
+        "morale": 3,
+        "fatigue": 0,
+        "level": 1,
+        "xp": 0,
+        "skills": {
+          "navigation": 1,
+          "engineering": 1,
+          "gunnery": 2,
+          "medicine": 1,
+          "diplomacy": 2
+        },
+        "perks": []
+      },
+      "preferredStation": "bridge",
+      "primarySkill": "diplomacy",
+      "biography": "Once commanded a deep-range research ship. She surrendered it to save the passengers and has carried the official reprimand ever since.",
+      "motivation": "Help another captain avoid confusing command with ownership.",
+      "flaw": "Offers orders when she means to offer advice.",
+      "voiceDirection": "Calm, formal, uses names rather than ranks.",
+      "trait": {
+        "id": "shared_morale",
+        "name": "Steady Command",
+        "event": "resolvedSuccessfulEncounter",
+        "rule": "Amara gains 1 morale after first successful shared contribution with another conscious crew member per sector, only if below cap.",
+        "limitScope": "sector",
+        "stackGroup": "shared_morale_bonus",
+        "requiresConscious": true,
+        "minMorale": 2,
+        "maxFatigue": 3
+      },
+      "recommendedPerks": [
+        "negotiator",
+        "steady_aim"
+      ],
+      "dialogue": [
+        {
+          "trigger": "joined",
+          "text": "This is your ship, Captain. I am here to help."
+        },
+        {
+          "trigger": "lowHull",
+          "text": "A ship is replaceable. Its crew is not."
+        },
+        {
+          "trigger": "lowOxygen",
+          "text": "Set priorities out loud. Everyone needs to hear them."
+        },
+        {
+          "trigger": "combatVictory",
+          "text": "Account for everyone, then consider our next objective."
+        },
+        {
+          "trigger": "allyIncapacitated",
+          "text": "Assign someone to stay with them. No one gets left alone."
+        },
+        {
+          "trigger": "highFatigue",
+          "text": "I should know better than to skip a watch rotation."
+        },
+        {
+          "trigger": "levelUp",
+          "text": "I am learning to advise without taking over."
+        },
+        {
+          "trigger": "clueDiscovered",
+          "text": "We need to hear every witness, not just the senior ones."
+        }
+      ],
+      "questId": "quest_amara",
+      "debrief": {
+        "survivedQuestCompleted": "Amara adds her account to the history of ships that surrendered to save lives.",
+        "survivedQuestIncomplete": "Amara keeps her former passengers’ message unanswered in the archive.",
+        "died": "Her account of the evacuation is preserved in the ship’s record."
+      }
+    },
+    {
+      "id": "dax",
+      "name": "Dax Mercer",
+      "role": "Security officer",
+      "startingCrew": false,
+      "portraitPath": "assets/portraits/dax.png",
+      "recruitEncounterId": "c01_067",
+      "initial": {
+        "hp": 8,
+        "maxHp": 8,
+        "morale": 3,
+        "fatigue": 0,
+        "level": 1,
+        "xp": 0,
+        "skills": {
+          "navigation": 1,
+          "engineering": 1,
+          "gunnery": 2,
+          "medicine": 2,
+          "diplomacy": 1
+        },
+        "perks": []
+      },
+      "preferredStation": "weapons",
+      "primarySkill": "gunnery",
+      "biography": "Protected evacuation teams on remote industrial settlements. He learned to measure a successful mission by who returned, not what was destroyed.",
+      "motivation": "Find a place where protection does not mean permanent combat.",
+      "flaw": "Finds it difficult to accept help or stand down.",
+      "voiceDirection": "Blunt, observant, understated warmth.",
+      "trait": {
+        "id": "laser_bonus",
+        "name": "Covering Fire",
+        "event": "committedPulseLaser",
+        "rule": "Add 1 damage to first pulse laser fired by assigned Dax per combat. Preview bonus.",
+        "limitScope": "combat",
+        "stackGroup": "laser_bonus",
+        "requiresConscious": true,
+        "minMorale": 2,
+        "maxFatigue": 3
+      },
+      "recommendedPerks": [
+        "steady_aim",
+        "field_medic"
+      ],
+      "dialogue": [
+        {
+          "trigger": "joined",
+          "text": "Point me towards the people who need protecting."
+        },
+        {
+          "trigger": "lowHull",
+          "text": "Keep the exits clear. Assume the next hit will be worse."
+        },
+        {
+          "trigger": "lowOxygen",
+          "text": "Stop unnecessary movement. Fix the air."
+        },
+        {
+          "trigger": "combatVictory",
+          "text": "Everyone who came with us is accounted for? Good."
+        },
+        {
+          "trigger": "allyIncapacitated",
+          "text": "I will get them out. Tell me where to go."
+        },
+        {
+          "trigger": "highFatigue",
+          "text": "I need to stop acting like I am made of armour."
+        },
+        {
+          "trigger": "levelUp",
+          "text": "I can teach that drill without scaring the recruits now."
+        },
+        {
+          "trigger": "clueDiscovered",
+          "text": "Someone expected trouble. Look at the evacuation marks."
+        }
+      ],
+      "questId": "quest_dax",
+      "debrief": {
+        "survivedQuestCompleted": "Dax leaves the crew a rescue drill rather than a battle manual.",
+        "survivedQuestIncomplete": "Dax’s old watch roster remains folded in his pocket.",
+        "died": "The last watch is recorded in his name."
+      }
+    },
+    {
+      "id": "lyra",
+      "name": "Lyra Keene",
+      "role": "Scientist",
+      "startingCrew": false,
+      "portraitPath": "assets/portraits/lyra.png",
+      "recruitEncounterId": "c01_069",
+      "initial": {
+        "hp": 8,
+        "maxHp": 8,
+        "morale": 3,
+        "fatigue": 0,
+        "level": 1,
+        "xp": 0,
+        "skills": {
+          "navigation": 2,
+          "engineering": 2,
+          "gunnery": 1,
+          "medicine": 1,
+          "diplomacy": 1
+        },
+        "perks": []
+      },
+      "preferredStation": "reactor",
+      "primarySkill": "engineering",
+      "biography": "Studied unusual signal propagation before her research laboratory lost its funding. She recognises patterns in the relay collapse that others dismiss as noise.",
+      "motivation": "Make the evidence public without overstating what it proves.",
+      "flaw": "Chases an interesting result after the practical question is answered.",
+      "voiceDirection": "Analytical, distinguishes observation from inference.",
+      "trait": {
+        "id": "anomaly_detail",
+        "name": "Analyst",
+        "event": "beforeAnomalyChoice",
+        "rule": "Reveal an additional truthful clue about an anomaly risk if authored; never invent facts or consume RNG.",
+        "limitScope": "none",
+        "stackGroup": "none",
+        "requiresConscious": true,
+        "minMorale": 2,
+        "maxFatigue": 3
+      },
+      "recommendedPerks": [
+        "efficient_repairs",
+        "navigator"
+      ],
+      "dialogue": [
+        {
+          "trigger": "joined",
+          "text": "I brought a notebook and a very unreasonable number of questions."
+        },
+        {
+          "trigger": "lowHull",
+          "text": "Our hull is a useful instrument, but I would rather not test it further."
+        },
+        {
+          "trigger": "lowOxygen",
+          "text": "The oxygen trend is the problem. Stabilise it before collecting data."
+        },
+        {
+          "trigger": "combatVictory",
+          "text": "Record the result. We may learn something from the pattern."
+        },
+        {
+          "trigger": "allyIncapacitated",
+          "text": "The experiment can wait. Help them."
+        },
+        {
+          "trigger": "highFatigue",
+          "text": "I am confusing the evidence with what I expected to see."
+        },
+        {
+          "trigger": "levelUp",
+          "text": "I have a better question than the one I started with."
+        },
+        {
+          "trigger": "clueDiscovered",
+          "text": "It supports the model. It does not prove it."
+        }
+      ],
+      "questId": "quest_lyra",
+      "debrief": {
+        "survivedQuestCompleted": "Lyra publishes her corrections with the evidence and its limits clearly marked.",
+        "survivedQuestIncomplete": "Lyra leaves her paper explicitly unfinished.",
+        "died": "Her raw data is preserved without inventing her conclusions."
+      }
+    },
+    {
+      "id": "kit",
+      "name": "Kit Arden",
+      "role": "Communications specialist",
+      "startingCrew": false,
+      "portraitPath": "assets/portraits/kit.png",
+      "recruitEncounterId": "c01_064",
+      "initial": {
+        "hp": 8,
+        "maxHp": 8,
+        "morale": 3,
+        "fatigue": 0,
+        "level": 1,
+        "xp": 0,
+        "skills": {
+          "navigation": 1,
+          "engineering": 2,
+          "gunnery": 1,
+          "medicine": 1,
+          "diplomacy": 2
+        },
+        "perks": []
+      },
+      "preferredStation": "bridge",
+      "primarySkill": "diplomacy",
+      "biography": "Maintained public emergency frequencies aboard a station where private channels took priority. Their last broadcast was a list of missing families.",
+      "motivation": "Ensure ordinary voices survive the blackout.",
+      "flaw": "Feels responsible for every unanswered call.",
+      "voiceDirection": "Warm, vivid, translates jargon into ordinary language.",
+      "trait": {
+        "id": "rescue_morale",
+        "name": "Listener",
+        "event": "resolvedSuccessfulRescue",
+        "rule": "Kit gains 1 morale on first successful rescue per sector, only if below cap.",
+        "limitScope": "sector",
+        "stackGroup": "shared_morale_bonus",
+        "requiresConscious": true,
+        "minMorale": 2,
+        "maxFatigue": 3
+      },
+      "recommendedPerks": [
+        "negotiator",
+        "field_medic"
+      ],
+      "dialogue": [
+        {
+          "trigger": "joined",
+          "text": "I will listen to the open channels. You never know who is out there."
+        },
+        {
+          "trigger": "lowHull",
+          "text": "I can hear the stress in the metal through my headset."
+        },
+        {
+          "trigger": "lowOxygen",
+          "text": "I will keep the announcements clear. No panic broadcasts."
+        },
+        {
+          "trigger": "combatVictory",
+          "text": "Let the crew know it is over. Not everyone saw the fight."
+        },
+        {
+          "trigger": "allyIncapacitated",
+          "text": "Tell them we are coming. Even if they cannot answer."
+        },
+        {
+          "trigger": "highFatigue",
+          "text": "I keep hearing a call sign that is not there. I need sleep."
+        },
+        {
+          "trigger": "levelUp",
+          "text": "I have learned when silence means listen, not stop."
+        },
+        {
+          "trigger": "clueDiscovered",
+          "text": "Save the raw recording. Someone will want to hear that voice."
+        }
+      ],
+      "questId": "quest_kit",
+      "debrief": {
+        "survivedQuestCompleted": "Kit preserves the missing-person register and its consent restrictions.",
+        "survivedQuestIncomplete": "Kit’s collection of call signs remains a work in progress.",
+        "died": "The archive preserves their final broadcast."
+      }
+    }
+  ],
+  "progression": {
+    "maxCrew": 6,
+    "skillMin": 0,
+    "skillMax": 5,
+    "levelThresholds": [
+      0,
+      3,
+      7,
+      12,
+      18
+    ],
+    "xpPerSurvivedEncounter": 1,
+    "xpPerRoleContribution": 1,
+    "choicesPerLevel": 1,
+    "perks": [
+      {
+        "id": "efficient_repairs",
+        "name": "Efficient Repairs",
+        "requiredSkill": "engineering",
+        "minimumSkill": 2,
+        "stackGroup": "repair_discount",
+        "rule": "First eligible positive-cost part repair each encounter costs zero."
+      },
+      {
+        "id": "shield_specialist",
+        "name": "Shield Specialist",
+        "requiredSkill": "engineering",
+        "minimumSkill": 2,
+        "stackGroup": "shield_capacity",
+        "rule": "+1 maximum shield while assigned to operational shields; no automatic refill."
+      },
+      {
+        "id": "field_medic",
+        "name": "Field Medic",
+        "requiredSkill": "medicine",
+        "minimumSkill": 2,
+        "stackGroup": "healing_bonus",
+        "rule": "+1 HP to successful Treat Crew performed by this crew member."
+      },
+      {
+        "id": "negotiator",
+        "name": "Negotiator",
+        "requiredSkill": "diplomacy",
+        "minimumSkill": 2,
+        "stackGroup": "purchase_discount",
+        "rule": "First eligible purchase at each dock costs one less scrap."
+      },
+      {
+        "id": "navigator",
+        "name": "Navigator",
+        "requiredSkill": "navigation",
+        "minimumSkill": 2,
+        "stackGroup": "fuel_discount",
+        "rule": "First eligible positive-cost jump per sector costs one less fuel when assigned to navigation."
+      },
+      {
+        "id": "steady_aim",
+        "name": "Steady Aim",
+        "requiredSkill": "gunnery",
+        "minimumSkill": 2,
+        "stackGroup": "laser_bonus",
+        "rule": "Selectable +1 pulse laser damage once per combat when assigned to weapons."
+      }
+    ]
+  },
+  "relationshipRules": {
+    "minTrust": -2,
+    "maxTrust": 2,
+    "initialTrust": 0,
+    "sharedSuccessThreshold": 2,
+    "sharedSuccessMoraleBonus": 1,
+    "sharedSuccessLimit": "once per crew member per sector"
+  },
+  "personalQuests": [
+    {
+      "id": "quest_mara",
+      "title": "The Unanswered Bearing",
+      "crewId": "mara",
+      "eligibility": {
+        "minLevel": 2,
+        "minMorale": 1,
+        "requiresConscious": true,
+        "earliestSector": "the_shattered_relay",
+        "minCompletedNodesSinceRecruit": 2,
+        "safeNodeOnly": true
+      },
+      "oncePerRun": true,
+      "startSceneId": "stage1",
+      "scenes": [
+        {
+          "id": "stage1",
+          "text": "Mara recognises the convoy call sign in a damaged recorder. Its final position is uncertain.",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Spend fuel to check the bearing",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "fuel",
+                  "value": 1
+                }
+              ],
+              "preview": "-1 fuel; +1 Mara Venn morale; advances personal quest",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The search finds an empty lifeboat and a corrected bearing.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "fuel",
+                      "delta": -1
+                    },
+                    {
+                      "type": "crewDelta",
+                      "id": "morale",
+                      "target": "crewId",
+                      "crewId": "mara",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "scene",
+                    "sceneId": "stage2"
+                  }
+                }
+              }
+            },
+            {
+              "id": "b",
+              "label": "Reconstruct the route from the logs",
+              "requirements": [],
+              "preview": "No immediate stat or resource change; advances personal quest",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "The logs identify the likely diversion, but not the passengers.",
+                  "effects": [],
+                  "next": {
+                    "type": "scene",
+                    "sceneId": "stage2"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "stage2",
+          "text": "The record proves that Mara followed a valid reroute order. She asks what should happen to the names of the missing.",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Broadcast the names",
+              "requirements": [],
+              "preview": "+1 free haulers standing; completes personal quest",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "The names join the public emergency register.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "free_haulers",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve",
+                    "questStatus": "completed"
+                  }
+                }
+              }
+            },
+            {
+              "id": "b",
+              "label": "Keep a protected memorial",
+              "requirements": [],
+              "preview": "+1 Mara Venn morale; completes personal quest",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "Mara stores the names and a private account of the decision.",
+                  "effects": [
+                    {
+                      "type": "crewDelta",
+                      "id": "morale",
+                      "target": "crewId",
+                      "crewId": "mara",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve",
+                    "questStatus": "completed"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "journal": true,
+        "additionalXp": 0
+      }
+    },
+    {
+      "id": "quest_ivo",
+      "title": "The Fault Ledger",
+      "crewId": "ivo",
+      "eligibility": {
+        "minLevel": 2,
+        "minMorale": 1,
+        "requiresConscious": true,
+        "earliestSector": "the_shattered_relay",
+        "minCompletedNodesSinceRecruit": 2,
+        "safeNodeOnly": true
+      },
+      "oncePerRun": true,
+      "startSceneId": "stage1",
+      "scenes": [
+        {
+          "id": "stage1",
+          "text": "Ivo finds a familiar maintenance code stamped on a coolant valve. He has the original complaint in his notebook.",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Replace the faulty valve",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "parts",
+                  "value": 1
+                }
+              ],
+              "preview": "-1 parts; +1 reactor integrity; advances personal quest",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The old valve goes into a sealed evidence bag.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "parts",
+                      "delta": -1
+                    },
+                    {
+                      "type": "integrityDelta",
+                      "id": "reactor",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "scene",
+                    "sceneId": "stage2"
+                  }
+                }
+              }
+            },
+            {
+              "id": "b",
+              "label": "Document it without replacing it",
+              "requirements": [],
+              "preview": "No immediate stat or resource change; advances personal quest",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "Ivo photographs the valve and its service record.",
+                  "effects": [],
+                  "next": {
+                    "type": "scene",
+                    "sceneId": "stage2"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "stage2",
+          "text": "The evidence identifies a contractor, but not the cause of the entire blackout. Ivo wants the lesson preserved.",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Publish the maintenance record",
+              "requirements": [],
+              "preview": "+1 free haulers standing; completes personal quest",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "The independent maintenance crews circulate his notes.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "free_haulers",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve",
+                    "questStatus": "completed"
+                  }
+                }
+              }
+            },
+            {
+              "id": "b",
+              "label": "Build a training rig",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "parts",
+                  "value": 1
+                }
+              ],
+              "preview": "-1 parts; +2 Ivo Chen morale; completes personal quest",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "Ivo uses a spare component to demonstrate the failure.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "parts",
+                      "delta": -1
+                    },
+                    {
+                      "type": "crewDelta",
+                      "id": "morale",
+                      "target": "crewId",
+                      "crewId": "ivo",
+                      "delta": 2
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve",
+                    "questStatus": "completed"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "journal": true,
+        "additionalXp": 0
+      }
+    },
+    {
+      "id": "quest_nia",
+      "title": "Terms of Surrender",
+      "crewId": "nia",
+      "eligibility": {
+        "minLevel": 2,
+        "minMorale": 1,
+        "requiresConscious": true,
+        "earliestSector": "the_shattered_relay",
+        "minCompletedNodesSinceRecruit": 2,
+        "safeNodeOnly": true
+      },
+      "oncePerRun": true,
+      "startSceneId": "stage1",
+      "scenes": [
+        {
+          "id": "stage1",
+          "text": "An old company transmission describes a transport as hostile after it offered to surrender. Nia saved her own version.",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Send both recordings to a neutral archive",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "scrap",
+                  "value": 1
+                }
+              ],
+              "preview": "-1 scrap; +1 Nia Okafor morale; advances personal quest",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The archive accepts the conflicting records.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "scrap",
+                      "delta": -1
+                    },
+                    {
+                      "type": "crewDelta",
+                      "id": "morale",
+                      "target": "crewId",
+                      "crewId": "nia",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "scene",
+                    "sceneId": "stage2"
+                  }
+                }
+              }
+            },
+            {
+              "id": "b",
+              "label": "Keep both recordings aboard",
+              "requirements": [],
+              "preview": "No immediate stat or resource change; advances personal quest",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "Nia marks the evidence as preserved but unpublished.",
+                  "effects": [],
+                  "next": {
+                    "type": "scene",
+                    "sceneId": "stage2"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "stage2",
+          "text": "Nia proposes a ship rule for future encounters: no attack on a vessel that has genuinely surrendered.",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Adopt the rule publicly",
+              "requirements": [],
+              "preview": "+1 Nia Okafor morale; completes personal quest",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "The crew records the rule as a voluntary operating principle. It never removes a combat control.",
+                  "effects": [
+                    {
+                      "type": "crewDelta",
+                      "id": "morale",
+                      "target": "crewId",
+                      "crewId": "nia",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve",
+                    "questStatus": "completed"
+                  }
+                }
+              }
+            },
+            {
+              "id": "b",
+              "label": "Keep the rule as personal guidance",
+              "requirements": [],
+              "preview": "+1 relay authority standing; completes personal quest",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "Nia accepts the captain must judge each situation.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "relay_authority",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve",
+                    "questStatus": "completed"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "journal": true,
+        "additionalXp": 0
+      }
+    },
+    {
+      "id": "quest_elias",
+      "title": "A Clinic in a Crate",
+      "crewId": "elias",
+      "eligibility": {
+        "minLevel": 2,
+        "minMorale": 1,
+        "requiresConscious": true,
+        "earliestSector": "the_shattered_relay",
+        "minCompletedNodesSinceRecruit": 2,
+        "safeNodeOnly": true
+      },
+      "oncePerRun": true,
+      "startSceneId": "stage1",
+      "scenes": [
+        {
+          "id": "stage1",
+          "text": "Elias has found a list of clinics without medical supplies. He proposes making a portable first-aid station.",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Donate a supply crate",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "supplies",
+                  "value": 1
+                }
+              ],
+              "preview": "-1 supplies; +1 Elias Rook morale; advances personal quest",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "A field clinic receives basic dressings and disinfectant.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "supplies",
+                      "delta": -1
+                    },
+                    {
+                      "type": "crewDelta",
+                      "id": "morale",
+                      "target": "crewId",
+                      "crewId": "elias",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "scene",
+                    "sceneId": "stage2"
+                  }
+                }
+              }
+            },
+            {
+              "id": "b",
+              "label": "Send treatment instructions",
+              "requirements": [],
+              "preview": "No immediate stat or resource change; advances personal quest",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "The clinics receive a practical guide without physical supplies.",
+                  "effects": [],
+                  "next": {
+                    "type": "scene",
+                    "sceneId": "stage2"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "stage2",
+          "text": "A station medic replies with an inventory of reusable instruments and asks how to distribute them.",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Fund a second kit",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "scrap",
+                  "value": 2
+                }
+              ],
+              "preview": "-2 scrap; +1 free haulers standing; completes personal quest",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The station sets aside instruments for remote settlements.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "scrap",
+                      "delta": -2
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "free_haulers",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve",
+                    "questStatus": "completed"
+                  }
+                }
+              }
+            },
+            {
+              "id": "b",
+              "label": "Request a shared inventory",
+              "requirements": [],
+              "preview": "+1 Elias Rook morale; completes personal quest",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "The clinics agree to exchange stock information.",
+                  "effects": [
+                    {
+                      "type": "crewDelta",
+                      "id": "morale",
+                      "target": "crewId",
+                      "crewId": "elias",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve",
+                    "questStatus": "completed"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "journal": true,
+        "additionalXp": 0
+      }
+    },
+    {
+      "id": "quest_sana",
+      "title": "The Map Nobody Owned",
+      "crewId": "sana",
+      "eligibility": {
+        "minLevel": 2,
+        "minMorale": 1,
+        "requiresConscious": true,
+        "earliestSector": "the_shattered_relay",
+        "minCompletedNodesSinceRecruit": 2,
+        "safeNodeOnly": true
+      },
+      "oncePerRun": true,
+      "startSceneId": "stage1",
+      "scenes": [
+        {
+          "id": "stage1",
+          "text": "Sana discovers the route data she was ordered to keep private. It includes a hazardous lane and safer detours.",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Pay to verify the coordinates",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "scrap",
+                  "value": 1
+                }
+              ],
+              "preview": "-1 scrap; +1 Sana Mori morale; advances personal quest",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "A local beacon operator verifies the route markers.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "scrap",
+                      "delta": -1
+                    },
+                    {
+                      "type": "crewDelta",
+                      "id": "morale",
+                      "target": "crewId",
+                      "crewId": "sana",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "scene",
+                    "sceneId": "stage2"
+                  }
+                }
+              }
+            },
+            {
+              "id": "b",
+              "label": "Compare existing flight logs",
+              "requirements": [],
+              "preview": "No immediate stat or resource change; advances personal quest",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "The chart is marked provisional, with its uncertainty visible.",
+                  "effects": [],
+                  "next": {
+                    "type": "scene",
+                    "sceneId": "stage2"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "stage2",
+          "text": "The map is ready for distribution, with the hazardous lane explicitly marked.",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Release it without charge",
+              "requirements": [],
+              "preview": "+1 free haulers standing; completes personal quest",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "Independent pilots gain a chart with clear safety notes.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "free_haulers",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve",
+                    "questStatus": "completed"
+                  }
+                }
+              }
+            },
+            {
+              "id": "b",
+              "label": "Give it to the relay survey team",
+              "requirements": [],
+              "preview": "+1 relay authority standing; completes personal quest",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "The survey team agrees to maintain the map and publish corrections.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "relay_authority",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve",
+                    "questStatus": "completed"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "journal": true,
+        "additionalXp": 0
+      }
+    },
+    {
+      "id": "quest_tomas",
+      "title": "The Last Debt Slip",
+      "crewId": "tomas",
+      "eligibility": {
+        "minLevel": 2,
+        "minMorale": 1,
+        "requiresConscious": true,
+        "earliestSector": "the_shattered_relay",
+        "minCompletedNodesSinceRecruit": 2,
+        "safeNodeOnly": true
+      },
+      "oncePerRun": true,
+      "startSceneId": "stage1",
+      "scenes": [
+        {
+          "id": "stage1",
+          "text": "Tomas receives a debt notice for tools destroyed when his old mine lost pressure. The former work gang is still being charged.",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Pay for a copy of the original contract",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "scrap",
+                  "value": 1
+                }
+              ],
+              "preview": "-1 scrap; +1 Tomas Vale morale; advances personal quest",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The copy confirms the disputed tool charges.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "scrap",
+                      "delta": -1
+                    },
+                    {
+                      "type": "crewDelta",
+                      "id": "morale",
+                      "target": "crewId",
+                      "crewId": "tomas",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "scene",
+                    "sceneId": "stage2"
+                  }
+                }
+              }
+            },
+            {
+              "id": "b",
+              "label": "Ask for witness statements",
+              "requirements": [],
+              "preview": "No immediate stat or resource change; advances personal quest",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "Two former workers describe the same billing practice.",
+                  "effects": [],
+                  "next": {
+                    "type": "scene",
+                    "sceneId": "stage2"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "stage2",
+          "text": "A cooperative offers to help contest the claim, but asks for practical support.",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Send a spare part to their workshop",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "parts",
+                  "value": 1
+                }
+              ],
+              "preview": "-1 parts; +1 free haulers standing; completes personal quest",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The workshop can repair shared tools while the claim is reviewed.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "parts",
+                      "delta": -1
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "free_haulers",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve",
+                    "questStatus": "completed"
+                  }
+                }
+              }
+            },
+            {
+              "id": "b",
+              "label": "Send the evidence only",
+              "requirements": [],
+              "preview": "+1 Tomas Vale morale; completes personal quest",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "Tomas signs the statement and keeps a copy.",
+                  "effects": [
+                    {
+                      "type": "crewDelta",
+                      "id": "morale",
+                      "target": "crewId",
+                      "crewId": "tomas",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve",
+                    "questStatus": "completed"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "journal": true,
+        "additionalXp": 0
+      }
+    },
+    {
+      "id": "quest_vesper",
+      "title": "The Missing Clause",
+      "crewId": "vesper",
+      "eligibility": {
+        "minLevel": 2,
+        "minMorale": 1,
+        "requiresConscious": true,
+        "earliestSector": "the_shattered_relay",
+        "minCompletedNodesSinceRecruit": 2,
+        "safeNodeOnly": true
+      },
+      "oncePerRun": true,
+      "startSceneId": "stage1",
+      "scenes": [
+        {
+          "id": "stage1",
+          "text": "Vesper finds a station agreement from which the emergency refuge clause has been removed.",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Pay for an authenticated copy",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "scrap",
+                  "value": 1
+                }
+              ],
+              "preview": "-1 scrap; +1 Vesper Sato morale; advances personal quest",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The station archive verifies the earlier wording.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "scrap",
+                      "delta": -1
+                    },
+                    {
+                      "type": "crewDelta",
+                      "id": "morale",
+                      "target": "crewId",
+                      "crewId": "vesper",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "scene",
+                    "sceneId": "stage2"
+                  }
+                }
+              }
+            },
+            {
+              "id": "b",
+              "label": "Ask both parties for their copies",
+              "requirements": [],
+              "preview": "No immediate stat or resource change; advances personal quest",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "The discrepancy is recorded without declaring either copy definitive.",
+                  "effects": [],
+                  "next": {
+                    "type": "scene",
+                    "sceneId": "stage2"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "stage2",
+          "text": "A replacement agreement is possible, but the station wants the captain to choose its priority.",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Support guaranteed emergency refuge",
+              "requirements": [],
+              "preview": "+1 free haulers standing; completes personal quest",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "The negotiators restore a minimum refuge obligation.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "free_haulers",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve",
+                    "questStatus": "completed"
+                  }
+                }
+              }
+            },
+            {
+              "id": "b",
+              "label": "Support an independent review panel",
+              "requirements": [],
+              "preview": "+1 relay authority standing; completes personal quest",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "The parties agree to a documented appeal route.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "relay_authority",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve",
+                    "questStatus": "completed"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "journal": true,
+        "additionalXp": 0
+      }
+    },
+    {
+      "id": "quest_rafi",
+      "title": "The Second Pair of Eyes",
+      "crewId": "rafi",
+      "eligibility": {
+        "minLevel": 2,
+        "minMorale": 1,
+        "requiresConscious": true,
+        "earliestSector": "the_shattered_relay",
+        "minCompletedNodesSinceRecruit": 2,
+        "safeNodeOnly": true
+      },
+      "oncePerRun": true,
+      "startSceneId": "stage1",
+      "scenes": [
+        {
+          "id": "stage1",
+          "text": "Rafi notices an uneven load on an auxiliary bus and admits he does not know whether his calculation is correct.",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Provide a spare component for testing",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "parts",
+                  "value": 1
+                }
+              ],
+              "preview": "-1 parts; +1 shields integrity; advances personal quest",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The component lets Rafi confirm the reading safely.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "parts",
+                      "delta": -1
+                    },
+                    {
+                      "type": "integrityDelta",
+                      "id": "shields",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "scene",
+                    "sceneId": "stage2"
+                  }
+                }
+              }
+            },
+            {
+              "id": "b",
+              "label": "Review the calculation together",
+              "requirements": [],
+              "preview": "+1 Rafi Dalen morale; advances personal quest",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "The crew finds a mistaken assumption before touching the bus.",
+                  "effects": [
+                    {
+                      "type": "crewDelta",
+                      "id": "morale",
+                      "target": "crewId",
+                      "crewId": "rafi",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "scene",
+                    "sceneId": "stage2"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "stage2",
+          "text": "Rafi asks whether the revised procedure should become a training exercise or a signed checklist.",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Run a practical training session",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "supplies",
+                  "value": 1
+                }
+              ],
+              "preview": "-1 supplies; +2 Rafi Dalen morale; completes personal quest",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "Rafi presents the calculation and invites questions.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "supplies",
+                      "delta": -1
+                    },
+                    {
+                      "type": "crewDelta",
+                      "id": "morale",
+                      "target": "crewId",
+                      "crewId": "rafi",
+                      "delta": 2
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve",
+                    "questStatus": "completed"
+                  }
+                }
+              }
+            },
+            {
+              "id": "b",
+              "label": "Write the signed checklist",
+              "requirements": [],
+              "preview": "+1 Rafi Dalen morale; completes personal quest",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "The checklist makes a second review routine rather than embarrassing.",
+                  "effects": [
+                    {
+                      "type": "crewDelta",
+                      "id": "morale",
+                      "target": "crewId",
+                      "crewId": "rafi",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve",
+                    "questStatus": "completed"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "journal": true,
+        "additionalXp": 0
+      }
+    },
+    {
+      "id": "quest_amara",
+      "title": "The Captain Without a Ship",
+      "crewId": "amara",
+      "eligibility": {
+        "minLevel": 2,
+        "minMorale": 1,
+        "requiresConscious": true,
+        "earliestSector": "the_shattered_relay",
+        "minCompletedNodesSinceRecruit": 2,
+        "safeNodeOnly": true
+      },
+      "oncePerRun": true,
+      "startSceneId": "stage1",
+      "scenes": [
+        {
+          "id": "stage1",
+          "text": "A message from Amara’s former passengers offers to challenge the reprimand she received for surrendering the research vessel.",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Pay to forward their statements",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "scrap",
+                  "value": 1
+                }
+              ],
+              "preview": "-1 scrap; +1 Amara Sol morale; advances personal quest",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The statements reach an independent review office.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "scrap",
+                      "delta": -1
+                    },
+                    {
+                      "type": "crewDelta",
+                      "id": "morale",
+                      "target": "crewId",
+                      "crewId": "amara",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "scene",
+                    "sceneId": "stage2"
+                  }
+                }
+              }
+            },
+            {
+              "id": "b",
+              "label": "Record a reply without filing a claim",
+              "requirements": [],
+              "preview": "No immediate stat or resource change; advances personal quest",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "Amara thanks them and preserves their account.",
+                  "effects": [],
+                  "next": {
+                    "type": "scene",
+                    "sceneId": "stage2"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "stage2",
+          "text": "Amara is asked to record her account for future captains.",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Publish the lesson anonymously",
+              "requirements": [],
+              "preview": "+1 free haulers standing; completes personal quest",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "The account focuses on responsibility for passengers rather than her rank.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "free_haulers",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve",
+                    "questStatus": "completed"
+                  }
+                }
+              }
+            },
+            {
+              "id": "b",
+              "label": "Keep a signed account in the ship journal",
+              "requirements": [],
+              "preview": "+1 Amara Sol morale; completes personal quest",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "Amara accepts that saving the passengers was a defensible decision.",
+                  "effects": [
+                    {
+                      "type": "crewDelta",
+                      "id": "morale",
+                      "target": "crewId",
+                      "crewId": "amara",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve",
+                    "questStatus": "completed"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "journal": true,
+        "additionalXp": 0
+      }
+    },
+    {
+      "id": "quest_dax",
+      "title": "The Empty Watch",
+      "crewId": "dax",
+      "eligibility": {
+        "minLevel": 2,
+        "minMorale": 1,
+        "requiresConscious": true,
+        "earliestSector": "the_shattered_relay",
+        "minCompletedNodesSinceRecruit": 2,
+        "safeNodeOnly": true
+      },
+      "oncePerRun": true,
+      "startSceneId": "stage1",
+      "scenes": [
+        {
+          "id": "stage1",
+          "text": "Dax has kept the old evacuation team’s watch roster. He is still volunteering for every difficult assignment.",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Arrange a proper rest period",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "supplies",
+                  "value": 1
+                }
+              ],
+              "preview": "-1 supplies; -2 Dax Mercer fatigue; advances personal quest",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "Dax hands over the watch and sleeps.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "supplies",
+                      "delta": -1
+                    },
+                    {
+                      "type": "crewDelta",
+                      "id": "fatigue",
+                      "target": "crewId",
+                      "crewId": "dax",
+                      "delta": -2
+                    }
+                  ],
+                  "next": {
+                    "type": "scene",
+                    "sceneId": "stage2"
+                  }
+                }
+              }
+            },
+            {
+              "id": "b",
+              "label": "Review the watch roster together",
+              "requirements": [],
+              "preview": "+1 Dax Mercer morale; advances personal quest",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "Dax agrees to a more realistic rotation.",
+                  "effects": [
+                    {
+                      "type": "crewDelta",
+                      "id": "morale",
+                      "target": "crewId",
+                      "crewId": "dax",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "scene",
+                    "sceneId": "stage2"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "stage2",
+          "text": "He wants to teach the crew what he learned during evacuations without turning the ship into a barracks.",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Run a rescue equipment drill",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "supplies",
+                  "value": 1
+                }
+              ],
+              "preview": "-1 supplies; +2 Dax Mercer morale; completes personal quest",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The crew practises moving a stretcher through a blocked passage.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "supplies",
+                      "delta": -1
+                    },
+                    {
+                      "type": "crewDelta",
+                      "id": "morale",
+                      "target": "crewId",
+                      "crewId": "dax",
+                      "delta": 2
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve",
+                    "questStatus": "completed"
+                  }
+                }
+              }
+            },
+            {
+              "id": "b",
+              "label": "Record a short voluntary briefing",
+              "requirements": [],
+              "preview": "+1 Dax Mercer morale; completes personal quest",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "Dax explains exits, accountability and asking for help.",
+                  "effects": [
+                    {
+                      "type": "crewDelta",
+                      "id": "morale",
+                      "target": "crewId",
+                      "crewId": "dax",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve",
+                    "questStatus": "completed"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "journal": true,
+        "additionalXp": 0
+      }
+    },
+    {
+      "id": "quest_lyra",
+      "title": "The Unfinished Paper",
+      "crewId": "lyra",
+      "eligibility": {
+        "minLevel": 2,
+        "minMorale": 1,
+        "requiresConscious": true,
+        "earliestSector": "the_shattered_relay",
+        "minCompletedNodesSinceRecruit": 2,
+        "safeNodeOnly": true
+      },
+      "oncePerRun": true,
+      "startSceneId": "stage1",
+      "scenes": [
+        {
+          "id": "stage1",
+          "text": "Lyra discovers a reference to her old propagation study. Some of her results were correct, but a key prediction was wrong.",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Fund an independent data check",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "scrap",
+                  "value": 2
+                }
+              ],
+              "preview": "-2 scrap; +1 Lyra Keene morale; advances personal quest",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "A second analyst identifies the limits of the original model.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "scrap",
+                      "delta": -2
+                    },
+                    {
+                      "type": "crewDelta",
+                      "id": "morale",
+                      "target": "crewId",
+                      "crewId": "lyra",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "scene",
+                    "sceneId": "stage2"
+                  }
+                }
+              }
+            },
+            {
+              "id": "b",
+              "label": "Reanalyse the original dataset",
+              "requirements": [],
+              "preview": "No immediate stat or resource change; advances personal quest",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "Lyra separates reliable results from unsupported claims.",
+                  "effects": [],
+                  "next": {
+                    "type": "scene",
+                    "sceneId": "stage2"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "stage2",
+          "text": "Lyra can now circulate a corrected report without claiming to have solved the whole blackout.",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Release the corrected data publicly",
+              "requirements": [],
+              "preview": "+1 free haulers standing; completes personal quest",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "Independent researchers gain a reproducible starting point.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "free_haulers",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve",
+                    "questStatus": "completed"
+                  }
+                }
+              }
+            },
+            {
+              "id": "b",
+              "label": "Send the report to the relay engineers",
+              "requirements": [],
+              "preview": "+1 relay authority standing; completes personal quest",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "The engineers receive a technical note with explicit caveats.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "relay_authority",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve",
+                    "questStatus": "completed"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "journal": true,
+        "additionalXp": 0
+      }
+    },
+    {
+      "id": "quest_kit",
+      "title": "The Names Between the Static",
+      "crewId": "kit",
+      "eligibility": {
+        "minLevel": 2,
+        "minMorale": 1,
+        "requiresConscious": true,
+        "earliestSector": "the_shattered_relay",
+        "minCompletedNodesSinceRecruit": 2,
+        "safeNodeOnly": true
+      },
+      "oncePerRun": true,
+      "startSceneId": "stage1",
+      "scenes": [
+        {
+          "id": "stage1",
+          "text": "Kit recognises fragments of a missing-person broadcast. They want to rebuild the register without exposing private details.",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Pay for storage at a neutral station",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "scrap",
+                  "value": 1
+                }
+              ],
+              "preview": "-1 scrap; +1 Kit Arden morale; advances personal quest",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The station preserves the original recordings with restricted access.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "scrap",
+                      "delta": -1
+                    },
+                    {
+                      "type": "crewDelta",
+                      "id": "morale",
+                      "target": "crewId",
+                      "crewId": "kit",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "scene",
+                    "sceneId": "stage2"
+                  }
+                }
+              }
+            },
+            {
+              "id": "b",
+              "label": "Index the recordings locally",
+              "requirements": [],
+              "preview": "No immediate stat or resource change; advances personal quest",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "Kit creates a list of call signs without publishing private messages.",
+                  "effects": [],
+                  "next": {
+                    "type": "scene",
+                    "sceneId": "stage2"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "stage2",
+          "text": "A volunteer radio network offers to distribute a short public appeal.",
+          "choices": [
+            {
+              "id": "a",
+              "label": "Share the consented public list",
+              "requirements": [],
+              "preview": "+1 free haulers standing; completes personal quest",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "The volunteers distribute call signs and contact instructions.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "free_haulers",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve",
+                    "questStatus": "completed"
+                  }
+                }
+              }
+            },
+            {
+              "id": "b",
+              "label": "Keep the register private for now",
+              "requirements": [],
+              "preview": "+1 Kit Arden morale; completes personal quest",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "Kit keeps the record available for verified requests.",
+                  "effects": [
+                    {
+                      "type": "crewDelta",
+                      "id": "morale",
+                      "target": "crewId",
+                      "crewId": "kit",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve",
+                    "questStatus": "completed"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "completion": {
+        "journal": true,
+        "additionalXp": 0
+      }
+    }
+  ],
+  "relationshipEvents": [
+    {
+      "id": "pair_ivo__mara",
+      "crewIds": [
+        "ivo",
+        "mara"
+      ],
+      "title": "The Departure Window",
+      "text": "Mara wants to depart before the next debris pass. Ivo wants a second reactor inspection.",
+      "oncePerRun": true,
+      "eligibility": {
+        "bothConscious": true,
+        "minCompletedNodesTogether": 2,
+        "safeNodeOnly": true
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Agree a minimum safety check",
+          "preview": "+1 mutual trust",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "They identify three checks that must finish before launch.",
+              "effects": [
+                {
+                  "type": "trustDelta",
+                  "crewIds": [
+                    "ivo",
+                    "mara"
+                  ],
+                  "delta": 1
+                }
+              ],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "label": "Ask them to document separate recommendations",
+          "preview": "No trust change",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "Both concerns are recorded; neither feels heard by the other.",
+              "effects": [],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pair_mara__nia",
+      "crewIds": [
+        "mara",
+        "nia"
+      ],
+      "title": "The Last Warning",
+      "text": "Nia wants a clear rule for hostile contacts. Mara prefers to leave room for a retreat.",
+      "oncePerRun": true,
+      "eligibility": {
+        "bothConscious": true,
+        "minCompletedNodesTogether": 2,
+        "safeNodeOnly": true
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Agree a warning and withdrawal protocol",
+          "preview": "+1 mutual trust",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "They separate warning, retreat and engagement in their shared plan.",
+              "effects": [
+                {
+                  "type": "trustDelta",
+                  "crewIds": [
+                    "mara",
+                    "nia"
+                  ],
+                  "delta": 1
+                }
+              ],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "label": "Leave the doctrine undecided",
+          "preview": "No trust change",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "The disagreement remains open and neither is assigned blame.",
+              "effects": [],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pair_ivo__rafi",
+      "crewIds": [
+        "ivo",
+        "rafi"
+      ],
+      "title": "Not a Stupid Question",
+      "text": "Rafi has been checking a power calculation in secret. Ivo notices and offers a second review.",
+      "oncePerRun": true,
+      "eligibility": {
+        "bothConscious": true,
+        "minCompletedNodesTogether": 2,
+        "safeNodeOnly": true
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Make the review a normal engineering practice",
+          "preview": "+1 mutual trust",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "They work through the calculation together.",
+              "effects": [
+                {
+                  "type": "trustDelta",
+                  "crewIds": [
+                    "ivo",
+                    "rafi"
+                  ],
+                  "delta": 1
+                }
+              ],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "label": "Give Rafi time to finish alone",
+          "preview": "No trust change",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "Ivo accepts the request but cannot verify the work yet.",
+              "effects": [],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pair_ivo__tomas",
+      "crewIds": [
+        "ivo",
+        "tomas"
+      ],
+      "title": "The Spare Assembly",
+      "text": "Tomas wants to keep a salvaged assembly. Ivo says it does not fit the reactor.",
+      "oncePerRun": true,
+      "eligibility": {
+        "bothConscious": true,
+        "minCompletedNodesTogether": 2,
+        "safeNodeOnly": true
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Label it for a future compatible repair",
+          "preview": "+1 mutual trust",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "They agree what the component can and cannot do.",
+              "effects": [
+                {
+                  "type": "trustDelta",
+                  "crewIds": [
+                    "ivo",
+                    "tomas"
+                  ],
+                  "delta": 1
+                }
+              ],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "label": "Keep it unclassified until later",
+          "preview": "No trust change",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "The assembly remains a point of friction.",
+              "effects": [],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pair_dax__nia",
+      "crewIds": [
+        "dax",
+        "nia"
+      ],
+      "title": "What Counts as a Win",
+      "text": "Dax counts evacuated people; Nia counts threats neutralised. Their debrief uses different measures.",
+      "oncePerRun": true,
+      "eligibility": {
+        "bothConscious": true,
+        "minCompletedNodesTogether": 2,
+        "safeNodeOnly": true
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Combine both measures in the debrief",
+          "preview": "+1 mutual trust",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "They recognise that protection and tactical success can reinforce each other.",
+              "effects": [
+                {
+                  "type": "trustDelta",
+                  "crewIds": [
+                    "dax",
+                    "nia"
+                  ],
+                  "delta": 1
+                }
+              ],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "label": "Keep separate reports",
+          "preview": "No trust change",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "They accept different professional priorities.",
+              "effects": [],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pair_nia__vesper",
+      "crewIds": [
+        "nia",
+        "vesper"
+      ],
+      "title": "The Open Channel",
+      "text": "Vesper wants to keep a hostile channel open. Nia worries the delay could be exploited.",
+      "oncePerRun": true,
+      "eligibility": {
+        "bothConscious": true,
+        "minCompletedNodesTogether": 2,
+        "safeNodeOnly": true
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Agree on a clear end condition for talks",
+          "preview": "+1 mutual trust",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "Both know when negotiations should end.",
+              "effects": [
+                {
+                  "type": "trustDelta",
+                  "crewIds": [
+                    "nia",
+                    "vesper"
+                  ],
+                  "delta": 1
+                }
+              ],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "label": "Tell them to stop discussing it",
+          "preview": "-1 mutual trust",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "The underlying disagreement remains and both feel dismissed.",
+              "effects": [
+                {
+                  "type": "trustDelta",
+                  "crewIds": [
+                    "nia",
+                    "vesper"
+                  ],
+                  "delta": -1
+                }
+              ],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pair_dax__elias",
+      "crewIds": [
+        "dax",
+        "elias"
+      ],
+      "title": "The Quiet Watch",
+      "text": "Elias has noticed Dax repeatedly skips rest. Dax says there is always another job.",
+      "oncePerRun": true,
+      "eligibility": {
+        "bothConscious": true,
+        "minCompletedNodesTogether": 2,
+        "safeNodeOnly": true
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Arrange a voluntary watch handover",
+          "preview": "+1 mutual trust",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "Dax accepts practical help rather than a lecture.",
+              "effects": [
+                {
+                  "type": "trustDelta",
+                  "crewIds": [
+                    "dax",
+                    "elias"
+                  ],
+                  "delta": 1
+                }
+              ],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "label": "Leave the decision to Dax",
+          "preview": "No trust change",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "Elias remains concerned but respects the choice.",
+              "effects": [],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pair_elias__lyra",
+      "crewIds": [
+        "elias",
+        "lyra"
+      ],
+      "title": "Data and Patients",
+      "text": "Lyra wants to retain medical observations. Elias wants patient permission first.",
+      "oncePerRun": true,
+      "eligibility": {
+        "bothConscious": true,
+        "minCompletedNodesTogether": 2,
+        "safeNodeOnly": true
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Agree on anonymised voluntary records",
+          "preview": "+1 mutual trust",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "They preserve useful evidence without exposing individual patients.",
+              "effects": [
+                {
+                  "type": "trustDelta",
+                  "crewIds": [
+                    "elias",
+                    "lyra"
+                  ],
+                  "delta": 1
+                }
+              ],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "label": "Suspend the research discussion",
+          "preview": "No trust change",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "Both accept the work will have to wait.",
+              "effects": [],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pair_mara__sana",
+      "crewIds": [
+        "mara",
+        "sana"
+      ],
+      "title": "A Chart With Two Captains",
+      "text": "Sana distrusts a published route that Mara has flown before.",
+      "oncePerRun": true,
+      "eligibility": {
+        "bothConscious": true,
+        "minCompletedNodesTogether": 2,
+        "safeNodeOnly": true
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Compare dates and hazard observations",
+          "preview": "+1 mutual trust",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "They identify what changed since Mara last flew the route.",
+              "effects": [
+                {
+                  "type": "trustDelta",
+                  "crewIds": [
+                    "mara",
+                    "sana"
+                  ],
+                  "delta": 1
+                }
+              ],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "label": "Insist one chart is right without review",
+          "preview": "-1 mutual trust",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "The other pilot feels their experience was dismissed.",
+              "effects": [
+                {
+                  "type": "trustDelta",
+                  "crewIds": [
+                    "mara",
+                    "sana"
+                  ],
+                  "delta": -1
+                }
+              ],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pair_amara__mara",
+      "crewIds": [
+        "amara",
+        "mara"
+      ],
+      "title": "Whose Bridge Is It",
+      "text": "Amara corrects a bridge procedure without being asked. Mara objects to the implied command.",
+      "oncePerRun": true,
+      "eligibility": {
+        "bothConscious": true,
+        "minCompletedNodesTogether": 2,
+        "safeNodeOnly": true
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Ask Amara to advise before issuing instructions",
+          "preview": "+1 mutual trust",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "They clarify roles without dismissing experience.",
+              "effects": [
+                {
+                  "type": "trustDelta",
+                  "crewIds": [
+                    "amara",
+                    "mara"
+                  ],
+                  "delta": 1
+                }
+              ],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "label": "Ignore the exchange",
+          "preview": "No trust change",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "Neither is certain where the boundary lies.",
+              "effects": [],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pair_kit__vesper",
+      "crewIds": [
+        "kit",
+        "vesper"
+      ],
+      "title": "A Voice on the Record",
+      "text": "Kit wants to broadcast a distress appeal. Vesper worries private negotiation details might be included.",
+      "oncePerRun": true,
+      "eligibility": {
+        "bothConscious": true,
+        "minCompletedNodesTogether": 2,
+        "safeNodeOnly": true
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Prepare a consented public summary",
+          "preview": "+1 mutual trust",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "The appeal keeps sensitive details out while preserving the request for help.",
+              "effects": [
+                {
+                  "type": "trustDelta",
+                  "crewIds": [
+                    "kit",
+                    "vesper"
+                  ],
+                  "delta": 1
+                }
+              ],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "label": "Keep the channel private for now",
+          "preview": "No trust change",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "Kit disagrees but the message remains protected.",
+              "effects": [],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pair_kit__lyra",
+      "crewIds": [
+        "kit",
+        "lyra"
+      ],
+      "title": "Noise or Message",
+      "text": "Lyra sees a repeating pattern in a recording. Kit hears a human call sign in the same static.",
+      "oncePerRun": true,
+      "eligibility": {
+        "bothConscious": true,
+        "minCompletedNodesTogether": 2,
+        "safeNodeOnly": true
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Keep both interpretations with the raw recording",
+          "preview": "+1 mutual trust",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "They agree the evidence supports more than one reading.",
+              "effects": [
+                {
+                  "type": "trustDelta",
+                  "crewIds": [
+                    "kit",
+                    "lyra"
+                  ],
+                  "delta": 1
+                }
+              ],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "label": "Declare one interpretation conclusive",
+          "preview": "-1 mutual trust",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "The other feels their expertise was disregarded.",
+              "effects": [
+                {
+                  "type": "trustDelta",
+                  "crewIds": [
+                    "kit",
+                    "lyra"
+                  ],
+                  "delta": -1
+                }
+              ],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pair_ivo__mara_followup",
+      "crewIds": [
+        "ivo",
+        "mara"
+      ],
+      "title": "A Departure Worth Signing",
+      "text": "The ship is ready, but a minor coolant reading is still outside its normal range.",
+      "oncePerRun": true,
+      "eligibility": {
+        "bothConscious": true,
+        "minCompletedNodesTogether": 4,
+        "safeNodeOnly": true,
+        "requiresCompletedEvent": "pair_ivo__mara",
+        "minCompletedNodesSincePrerequisite": 2
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Sign a joint go/no-go checklist",
+          "preview": "+1 mutual trust",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "Both agree to record uncertainty instead of guessing what the other thinks.",
+              "effects": [
+                {
+                  "type": "trustDelta",
+                  "crewIds": [
+                    "ivo",
+                    "mara"
+                  ],
+                  "delta": 1
+                }
+              ],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "label": "Let the department reports stand alone",
+          "preview": "No trust change",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "They keep separate logs and agree to revisit the issue.",
+              "effects": [],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pair_mara__nia_followup",
+      "crewIds": [
+        "mara",
+        "nia"
+      ],
+      "title": "After the Warning",
+      "text": "A recording of a recent hostile encounter is available for review. The crew can discuss how to signal withdrawal without exposing themselves.",
+      "oncePerRun": true,
+      "eligibility": {
+        "bothConscious": true,
+        "minCompletedNodesTogether": 4,
+        "safeNodeOnly": true,
+        "requiresCompletedEvent": "pair_mara__nia",
+        "minCompletedNodesSincePrerequisite": 2
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Rehearse their shared procedure",
+          "preview": "+1 mutual trust",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "They agree on the exact words for a withdrawal order.",
+              "effects": [
+                {
+                  "type": "trustDelta",
+                  "crewIds": [
+                    "mara",
+                    "nia"
+                  ],
+                  "delta": 1
+                }
+              ],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "label": "Keep individual procedures",
+          "preview": "No trust change",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "They note their different approaches in the log.",
+              "effects": [],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pair_ivo__rafi_followup",
+      "crewIds": [
+        "ivo",
+        "rafi"
+      ],
+      "title": "The Apprentice’s Correction",
+      "text": "Rafi finds a small error in Ivo’s annotated maintenance notes and hesitates to point it out.",
+      "oncePerRun": true,
+      "eligibility": {
+        "bothConscious": true,
+        "minCompletedNodesTogether": 4,
+        "safeNodeOnly": true,
+        "requiresCompletedEvent": "pair_ivo__rafi",
+        "minCompletedNodesSincePrerequisite": 2
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Invite Rafi to correct the record",
+          "preview": "+1 mutual trust",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "Ivo signs the correction and thanks him for spotting it.",
+              "effects": [
+                {
+                  "type": "trustDelta",
+                  "crewIds": [
+                    "ivo",
+                    "rafi"
+                  ],
+                  "delta": 1
+                }
+              ],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "label": "Send the note for later review",
+          "preview": "No trust change",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "The correction is filed but the conversation is postponed.",
+              "effects": [],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pair_ivo__tomas_followup",
+      "crewIds": [
+        "ivo",
+        "tomas"
+      ],
+      "title": "The Right Part",
+      "text": "The two engineers find a compatibility record for an unusual salvaged component.",
+      "oncePerRun": true,
+      "eligibility": {
+        "bothConscious": true,
+        "minCompletedNodesTogether": 4,
+        "safeNodeOnly": true,
+        "requiresCompletedEvent": "pair_ivo__tomas",
+        "minCompletedNodesSincePrerequisite": 2
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Make a shared salvage inventory",
+          "preview": "+1 mutual trust",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "They catalogue compatible uses and reject unsafe substitutions.",
+              "effects": [
+                {
+                  "type": "trustDelta",
+                  "crewIds": [
+                    "ivo",
+                    "tomas"
+                  ],
+                  "delta": 1
+                }
+              ],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "label": "Record it in separate notebooks",
+          "preview": "No trust change",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "The information survives, but their procedures remain separate.",
+              "effects": [],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pair_dax__nia_followup",
+      "crewIds": [
+        "dax",
+        "nia"
+      ],
+      "title": "The Rescue Route",
+      "text": "Nia and Dax are reviewing the placement of rescue equipment near a defensive station.",
+      "oncePerRun": true,
+      "eligibility": {
+        "bothConscious": true,
+        "minCompletedNodesTogether": 4,
+        "safeNodeOnly": true,
+        "requiresCompletedEvent": "pair_dax__nia",
+        "minCompletedNodesSincePrerequisite": 2
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Agree a clear evacuation lane",
+          "preview": "+1 mutual trust",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "They find a placement that supports both rescue and defence.",
+              "effects": [
+                {
+                  "type": "trustDelta",
+                  "crewIds": [
+                    "dax",
+                    "nia"
+                  ],
+                  "delta": 1
+                }
+              ],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "label": "Retain the current placement",
+          "preview": "No trust change",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "They record the alternative without changing their plans.",
+              "effects": [],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pair_nia__vesper_followup",
+      "crewIds": [
+        "nia",
+        "vesper"
+      ],
+      "title": "A Promise With Limits",
+      "text": "Vesper proposes a short public notice explaining when a truce can be ended.",
+      "oncePerRun": true,
+      "eligibility": {
+        "bothConscious": true,
+        "minCompletedNodesTogether": 4,
+        "safeNodeOnly": true,
+        "requiresCompletedEvent": "pair_nia__vesper",
+        "minCompletedNodesSincePrerequisite": 2
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Draft the notice together",
+          "preview": "+1 mutual trust",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "They agree on a clear, conditional statement that protects the crew.",
+              "effects": [
+                {
+                  "type": "trustDelta",
+                  "crewIds": [
+                    "nia",
+                    "vesper"
+                  ],
+                  "delta": 1
+                }
+              ],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "label": "Dismiss the disagreement without a review",
+          "preview": "-1 mutual trust",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "Neither feels their concern was addressed.",
+              "effects": [
+                {
+                  "type": "trustDelta",
+                  "crewIds": [
+                    "nia",
+                    "vesper"
+                  ],
+                  "delta": -1
+                }
+              ],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pair_dax__elias_followup",
+      "crewIds": [
+        "dax",
+        "elias"
+      ],
+      "title": "Off Duty",
+      "text": "Dax catches Elias working after his own watch has ended and offers to fetch another crew member.",
+      "oncePerRun": true,
+      "eligibility": {
+        "bothConscious": true,
+        "minCompletedNodesTogether": 4,
+        "safeNodeOnly": true,
+        "requiresCompletedEvent": "pair_dax__elias",
+        "minCompletedNodesSincePrerequisite": 2
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Encourage the handover",
+          "preview": "+1 mutual trust",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "Elias accepts the same rest principle he recommended to Dax.",
+              "effects": [
+                {
+                  "type": "trustDelta",
+                  "crewIds": [
+                    "dax",
+                    "elias"
+                  ],
+                  "delta": 1
+                }
+              ],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "label": "Let Elias finish his notes",
+          "preview": "No trust change",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "Dax leaves the decision with him.",
+              "effects": [],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pair_elias__lyra_followup",
+      "crewIds": [
+        "elias",
+        "lyra"
+      ],
+      "title": "A Useful Result",
+      "text": "A patient has consented to share an anonymised observation. Lyra wants to publish the finding with its limitations.",
+      "oncePerRun": true,
+      "eligibility": {
+        "bothConscious": true,
+        "minCompletedNodesTogether": 4,
+        "safeNodeOnly": true,
+        "requiresCompletedEvent": "pair_elias__lyra",
+        "minCompletedNodesSincePrerequisite": 2
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Review the wording together",
+          "preview": "+1 mutual trust",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "They remove identifying details and preserve the evidence.",
+              "effects": [
+                {
+                  "type": "trustDelta",
+                  "crewIds": [
+                    "elias",
+                    "lyra"
+                  ],
+                  "delta": 1
+                }
+              ],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "label": "Archive the observation privately",
+          "preview": "No trust change",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "They preserve the record without publication.",
+              "effects": [],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pair_mara__sana_followup",
+      "crewIds": [
+        "mara",
+        "sana"
+      ],
+      "title": "Two Sets of Coordinates",
+      "text": "The pilots identify a discrepancy in two sets of flight coordinates.",
+      "oncePerRun": true,
+      "eligibility": {
+        "bothConscious": true,
+        "minCompletedNodesTogether": 4,
+        "safeNodeOnly": true,
+        "requiresCompletedEvent": "pair_mara__sana",
+        "minCompletedNodesSincePrerequisite": 2
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Mark a joint revision",
+          "preview": "+1 mutual trust",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "They label the discrepancy and keep both original sources.",
+              "effects": [
+                {
+                  "type": "trustDelta",
+                  "crewIds": [
+                    "mara",
+                    "sana"
+                  ],
+                  "delta": 1
+                }
+              ],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "label": "Discard the conflicting chart without checking",
+          "preview": "-1 mutual trust",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "The other pilot feels their observations were ignored.",
+              "effects": [
+                {
+                  "type": "trustDelta",
+                  "crewIds": [
+                    "mara",
+                    "sana"
+                  ],
+                  "delta": -1
+                }
+              ],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pair_amara__mara_followup",
+      "crewIds": [
+        "amara",
+        "mara"
+      ],
+      "title": "Advice Requested",
+      "text": "Mara asks Amara for a second opinion on a difficult bridge decision.",
+      "oncePerRun": true,
+      "eligibility": {
+        "bothConscious": true,
+        "minCompletedNodesTogether": 4,
+        "safeNodeOnly": true,
+        "requiresCompletedEvent": "pair_amara__mara",
+        "minCompletedNodesSincePrerequisite": 2
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Discuss alternatives before deciding",
+          "preview": "+1 mutual trust",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "Amara offers her experience and leaves the final decision with Mara.",
+              "effects": [
+                {
+                  "type": "trustDelta",
+                  "crewIds": [
+                    "amara",
+                    "mara"
+                  ],
+                  "delta": 1
+                }
+              ],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "label": "Ask for a written report",
+          "preview": "No trust change",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "Amara provides a record for later review.",
+              "effects": [],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pair_kit__vesper_followup",
+      "crewIds": [
+        "kit",
+        "vesper"
+      ],
+      "title": "Permission to Speak",
+      "text": "A station volunteer asks whether their distress appeal can be rebroadcast.",
+      "oncePerRun": true,
+      "eligibility": {
+        "bothConscious": true,
+        "minCompletedNodesTogether": 4,
+        "safeNodeOnly": true,
+        "requiresCompletedEvent": "pair_kit__vesper",
+        "minCompletedNodesSincePrerequisite": 2
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Confirm scope and consent together",
+          "preview": "+1 mutual trust",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "They record precisely what may be shared and with whom.",
+              "effects": [
+                {
+                  "type": "trustDelta",
+                  "crewIds": [
+                    "kit",
+                    "vesper"
+                  ],
+                  "delta": 1
+                }
+              ],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "label": "Hold the recording for later review",
+          "preview": "No trust change",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "They preserve it without rebroadcasting.",
+              "effects": [],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pair_kit__lyra_followup",
+      "crewIds": [
+        "kit",
+        "lyra"
+      ],
+      "title": "Listen Again",
+      "text": "A second receiver records the same static. The pattern and the voice may both be present.",
+      "oncePerRun": true,
+      "eligibility": {
+        "bothConscious": true,
+        "minCompletedNodesTogether": 4,
+        "safeNodeOnly": true,
+        "requiresCompletedEvent": "pair_kit__lyra",
+        "minCompletedNodesSincePrerequisite": 2
+      },
+      "choices": [
+        {
+          "id": "c1",
+          "label": "Annotate both channels together",
+          "preview": "+1 mutual trust",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "They retain both readings and note what remains uncertain.",
+              "effects": [
+                {
+                  "type": "trustDelta",
+                  "crewIds": [
+                    "kit",
+                    "lyra"
+                  ],
+                  "delta": 1
+                }
+              ],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "label": "Reject the other interpretation without listening",
+          "preview": "-1 mutual trust",
+          "requirements": [],
+          "outcomes": {
+            "fixed": {
+              "text": "The rejected interpretation is archived but trust suffers.",
+              "effects": [
+                {
+                  "type": "trustDelta",
+                  "crewIds": [
+                    "kit",
+                    "lyra"
+                  ],
+                  "delta": -1
+                }
+              ],
+              "next": {
+                "type": "resolve"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "recruitEncounters": [
+    {
+      "id": "c02_recruit_rafi",
+      "title": "The Auxiliary Bus",
+      "category": "crew",
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "oncePerRun": true,
+      "weight": 1,
+      "startSceneId": "start",
+      "scenes": [
+        {
+          "id": "start",
+          "title": "The Auxiliary Bus",
+          "text": "A maintenance tender is accepting passengers at a supply dock. Rafi Dalen has kept its emergency bus running with improvised equipment. He asks whether the Wayfarer needs a systems operator.",
+          "art": {
+            "path": "assets/events/dock.png",
+            "requiredLivingCrewIds": [],
+            "fallbackPath": "assets/events/dock.png"
+          },
+          "choices": [
+            {
+              "id": "c1",
+              "label": "Hire Rafi",
+              "requirements": [
+                {
+                  "type": "canRecruit",
+                  "id": "rafi"
+                },
+                {
+                  "type": "minResource",
+                  "id": "scrap",
+                  "value": 8
+                }
+              ],
+              "preview": "-8 scrap; recruit Rafi if a berth is available",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "Rafi brings his maintenance notes aboard and asks for a second review of his first assignment.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "scrap",
+                      "delta": -8
+                    },
+                    {
+                      "type": "recruit",
+                      "id": "rafi"
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c2",
+              "label": "Offer a spare component",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "parts",
+                  "value": 1
+                }
+              ],
+              "preview": "-1 spare part; +1 Free Haulers standing; Rafi remains aboard the tender",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The tender crew uses the component to stabilise the bus. Rafi thanks you for the help.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "parts",
+                      "delta": -1
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "free_haulers",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "leave",
+              "label": "Wish him well and depart",
+              "requirements": [],
+              "preview": "No resource change; finish encounter",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "Rafi returns to his work. The Wayfarer prepares to depart.",
+                  "effects": [],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
