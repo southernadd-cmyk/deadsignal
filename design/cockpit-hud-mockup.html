@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEAD SIGNAL — cockpit HUD mock-up</title>
+<!--
+  Static design mock-up for the UI overhaul (cockpit HUD direction). Not part of the game build.
+  Uses the game's real art from /assets (serve with the Vite dev server). Markup here is
+  illustrative only: the real screens keep the access layer (scanner, menu tree, live regions).
+-->
+<style>
+:root {
+  --void: #05070a;
+  --metal-1: #1b232b;
+  --metal-2: #26313b;
+  --metal-3: #33414d;
+  --metal-hi: #5a6b78;
+  --metal-lo: #0c1115;
+  --glass: #071216;
+  --glass-2: #0b1c21;
+  --text: #ece6d6;
+  --muted: #a9b3ad;
+  --amber: #f2b84b;
+  --amber-hot: #ffd166;
+  --amber-dim: #6b4f1c;
+  --teal: #62d6c5;
+  --teal-dim: #1d4a45;
+  --red: #ff7a66;
+  --red-dim: #5a211a;
+  --green: #8fdc7a;
+  --font: Bahnschrift, 'DIN Alternate', 'Segoe UI', Roboto, Arial, sans-serif;
+  --mono: 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html { font-size: 16px; background: var(--void); color: var(--text); }
+body { margin: 0; font-family: var(--font); line-height: 1.35; }
+img { image-rendering: pixelated; }
+
+.mock-label { font: 700 0.8rem var(--mono); color: var(--muted); letter-spacing: 0.2em; text-align: center; padding: 1.2rem 0 0.6rem; }
+
+/* ------------------------------------------------------------ the stage: one fixed game screen */
+.stage {
+  position: relative; margin: 0 auto 2rem;
+  width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9;
+  display: grid; grid-template-columns: 1fr 22rem; grid-template-rows: auto 1fr auto; gap: 0.5rem;
+  padding: 0.5rem;
+  background:
+    linear-gradient(rgba(12, 17, 21, 0.82), rgba(12, 17, 21, 0.9)),
+    url('/assets/textures/bulkhead.png') repeat;
+  background-size: auto, 64px 64px;
+  border: 3px solid var(--metal-lo); overflow: hidden;
+}
+
+/* Bevelled metal frame used for every console part. */
+.bezel {
+  position: relative;
+  background: linear-gradient(180deg, var(--metal-2), var(--metal-1));
+  border: 2px solid var(--metal-lo);
+  box-shadow: inset 2px 2px 0 var(--metal-hi), inset -2px -2px 0 #0a0e12, 0 3px 0 #030507;
+  padding: 0.5rem;
+}
+/* Rivets in the corners. */
+.bezel::before, .bezel::after {
+  content: ''; position: absolute; width: 6px; height: 6px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #8b9aa5, #2b363f 70%); top: 5px;
+}
+.bezel::before { left: 5px; }
+.bezel::after { right: 5px; }
+
+/* Recessed glass screen inside a bezel. */
+.glass {
+  position: relative; background: radial-gradient(ellipse at 50% 40%, var(--glass-2), var(--glass) 75%);
+  border: 2px solid #020405; box-shadow: inset 0 0 0 1px var(--teal-dim), inset 0 0 18px rgba(98, 214, 197, 0.12);
+  overflow: hidden;
+}
+/* Static scanlines (no animation; dropped in high contrast). */
+.glass::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px);
+}
+.screen-tag {
+  display: inline-block; font: 700 0.72rem var(--mono); letter-spacing: 0.18em; color: var(--void);
+  background: var(--teal); padding: 0.1rem 0.45rem; text-transform: uppercase;
+}
+.screen-tag.amber { background: var(--amber); }
+.screen-tag.red { background: var(--red); }
+
+/* ------------------------------------------------------------ top HUD */
+.hud { grid-column: 1 / -1; display: flex; align-items: stretch; gap: 0.5rem; padding: 0.35rem 0.6rem 0.35rem 1.1rem; }
+.callsign { display: flex; flex-direction: column; justify-content: center; padding-right: 0.8rem; border-right: 2px solid var(--metal-lo); }
+.callsign b { font: 700 0.95rem var(--mono); letter-spacing: 0.3em; color: var(--amber); }
+.callsign span { font: 0.7rem var(--mono); color: var(--muted); letter-spacing: 0.12em; }
+
+.gauge { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 0.45rem; align-items: center; min-width: 10.5rem; }
+.gauge img { grid-row: 1 / 3; width: 24px; height: 24px; }
+.gauge .g-label { font: 700 0.72rem var(--mono); letter-spacing: 0.15em; color: var(--muted); display: flex; justify-content: space-between; }
+.gauge .g-label b { color: var(--text); font-size: 0.85rem; letter-spacing: 0.05em; }
+.segs { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; height: 0.8rem; padding: 2px; background: #020405; border: 1px solid var(--metal-lo); }
+.segs i { background: var(--teal); box-shadow: 0 0 4px rgba(98, 214, 197, 0.5); }
+.segs i.off { background: #13201f; box-shadow: none; }
+.gauge.hull .segs i:not(.off) { background: var(--amber); box-shadow: 0 0 4px rgba(242, 184, 75, 0.5); }
+.gauge.low .segs i:not(.off) { background: var(--red); }
+.gauge.low .g-label b { color: var(--red); }
+
+.counters { margin-left: auto; display: flex; gap: 0.35rem; align-items: center; }
+.counter { display: flex; align-items: center; gap: 0.3rem; background: #020405; border: 1px solid var(--metal-lo); padding: 0.15rem 0.45rem 0.15rem 0.3rem; }
+.counter img { width: 20px; height: 20px; }
+.counter b { font: 700 1rem var(--mono); color: var(--amber); min-width: 1.4em; text-align: right; }
+.counter span { font: 0.62rem var(--mono); color: var(--muted); letter-spacing: 0.1em; }
+
+/* ------------------------------------------------------------ main viewscreen column */
+.view { display: grid; grid-template-rows: 1fr auto; gap: 0.5rem; min-height: 0; }
+.viewscreen { display: flex; flex-direction: column; min-height: 0; padding: 0.6rem 0.6rem 0.5rem; }
+.viewscreen .glass { flex: 1; min-height: 0; }
+.vs-head { display: flex; align-items: baseline; gap: 0.6rem; padding: 0 0.6rem 0.35rem; }
+.vs-head h1 { margin: 0; font: 700 1.35rem var(--font); letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); }
+.vs-head .loc { font: 0.8rem var(--mono); color: var(--muted); letter-spacing: 0.08em; }
+.vs-head .loc b { color: var(--teal); }
+
+/* Bridge: the ship schematic on the viewscreen */
+.schematic { position: absolute; inset: 6% 5% 12%; }
+.schematic > img { width: 100%; height: 100%; object-fit: contain; }
+.room { position: absolute; border: 2px solid transparent; }
+.room .tag { position: absolute; left: 4px; top: 3px; font: 700 0.66rem var(--mono); letter-spacing: 0.08em; background: rgba(2, 4, 5, 0.85); color: var(--text); padding: 0 0.25rem; text-transform: uppercase; }
+.room .lamps { position: absolute; right: 4px; top: 3px; display: flex; gap: 2px; }
+.room .lamps i { width: 7px; height: 7px; background: var(--green); box-shadow: 0 0 4px var(--green); }
+.room .lamps i.off { background: #1d2a1b; box-shadow: none; }
+.room.dmg { border-color: var(--amber); }
+.room.dmg .lamps i:not(.off) { background: var(--amber); box-shadow: 0 0 4px var(--amber); }
+.room .crew { position: absolute; left: 4px; bottom: 3px; font: 700 0.62rem var(--mono); background: var(--teal); color: var(--void); padding: 0 0.25rem; }
+.compass { position: absolute; left: 0.8rem; bottom: 0.6rem; font: 0.7rem var(--mono); color: var(--teal); letter-spacing: 0.12em; }
+
+/* MFD strip under the viewscreen */
+.mfds { display: grid; grid-template-columns: 1fr 1.4fr; gap: 0.5rem; }
+.mfd { padding: 0.55rem 0.7rem 0.6rem; }
+.mfd .glass { padding: 0.55rem 0.7rem; min-height: 6.2rem; }
+.mfd p { margin: 0.35rem 0 0; font-size: 0.92rem; }
+.mfd .k { font: 700 0.7rem var(--mono); color: var(--teal); letter-spacing: 0.14em; margin-right: 0.4rem; }
+.log { margin: 0.35rem 0 0; padding: 0; list-style: none; font: 0.82rem var(--mono); color: var(--muted); }
+.log li { padding-left: 1.1rem; position: relative; }
+.log li::before { content: '›'; position: absolute; left: 0.2rem; color: var(--teal); }
+.log li.new { color: var(--text); }
+.log li.bad::before { content: '!'; color: var(--red); font-weight: 700; }
+
+/* ------------------------------------------------------------ the command console (right) */
+.console { display: grid; grid-template-rows: auto auto 1fr auto; gap: 0.5rem; min-height: 0; padding: 0.7rem 0.7rem 0.6rem; grid-row: 2 / 4; grid-column: 2; }
+.console-head { display: flex; align-items: center; gap: 0.5rem; padding: 0 0.3rem; }
+.console-head h2 { margin: 0; font: 700 0.95rem var(--mono); letter-spacing: 0.25em; color: var(--text); }
+.lamp { width: 10px; height: 10px; border-radius: 50%; background: var(--green); box-shadow: 0 0 6px var(--green); }
+.crumb { margin-left: auto; font: 0.7rem var(--mono); color: var(--muted); letter-spacing: 0.08em; }
+
+.comms { padding: 0.5rem 0.6rem; font-size: 0.86rem; }
+.comms .screen-tag { margin-right: 0.4rem; }
+
+.keys { display: flex; flex-direction: column; gap: 0.45rem; min-height: 0; }
+/* A physical console key. */
+.key {
+  display: grid; grid-template-columns: 0.75rem 1fr auto; align-items: center; column-gap: 0.6rem;
+  width: 100%; text-align: left; font: inherit; color: var(--text); cursor: pointer;
+  padding: 0.55rem 0.7rem 0.6rem 0.55rem; min-height: 3.6rem;
+  background: linear-gradient(180deg, #2c3843, #1e2830);
+  border: 2px solid #070a0d; border-radius: 3px;
+  box-shadow: inset 0 2px 0 #4a5966, inset 0 -3px 0 #11171c, 0 2px 0 #030507;
+}
+.key .led { width: 0.75rem; height: 0.75rem; border-radius: 2px; background: #233; border: 1px solid #000; }
+.key .k-label { font-weight: 700; font-size: 1.02rem; letter-spacing: 0.02em; }
+.key .k-desc { grid-column: 2; font-size: 0.8rem; color: var(--muted); }
+.key .k-arrow { grid-row: 1 / 3; grid-column: 3; font: 700 1.1rem var(--mono); color: var(--teal); }
+.key .k-cost { grid-row: 1 / 3; grid-column: 3; font: 700 0.75rem var(--mono); color: var(--amber); border: 1px solid var(--amber-dim); padding: 0.05rem 0.35rem; }
+/* Scanner focus: the key lights up (shape + colour + marker, never colour alone). */
+.key.is-scan-focus {
+  background: linear-gradient(180deg, #ffd56e, #f2b84b); color: #120d02;
+  border-color: #fff4cf; outline: 4px solid var(--amber-hot); outline-offset: 3px;
+  box-shadow: inset 0 2px 0 #fff0bd, inset 0 -3px 0 #b07c1d, 0 0 18px rgba(255, 209, 102, 0.55);
+}
+.key.is-scan-focus .k-desc { color: #3a2a08; }
+.key.is-scan-focus .k-arrow, .key.is-scan-focus .k-cost { color: #120d02; border-color: #120d02; }
+.key.is-scan-focus .led { background: #120d02; clip-path: polygon(0 0, 100% 50%, 0 100%); border: 0; width: 0.75rem; }
+.key.sys { min-height: 2.6rem; background: linear-gradient(180deg, #1f262c, #171d22); }
+.key.sys .k-label { font-size: 0.88rem; color: var(--muted); font-weight: 600; }
+.key.off { opacity: 1; background: repeating-linear-gradient(135deg, #1a2026 0 8px, #161b20 8px 16px); }
+.key.off .k-label { color: var(--muted); }
+.key.off .k-desc { color: var(--red); }
+
+.switchbar { display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.4rem 0; border-top: 2px solid var(--metal-lo); font: 0.72rem var(--mono); color: var(--muted); }
+.scanmeter { flex: 1; height: 6px; background: #020405; border: 1px solid var(--metal-lo); }
+.scanmeter i { display: block; width: 40%; height: 100%; background: var(--amber); }
+
+/* ------------------------------------------------------------ combat */
+.battlefield { position: absolute; inset: 0; background: url('/assets/backgrounds/nebula.png') center / cover; }
+.battlefield::before { content: ''; position: absolute; inset: 0; background: rgba(4, 8, 10, 0.35); }
+.ship { position: absolute; bottom: 18%; width: 34%; }
+.ship img { width: 100%; display: block; }
+.ship.you { left: 6%; }
+.ship.foe { right: 6%; }
+.ship.foe img { transform: scaleX(-1); }
+.ship .plate { position: absolute; left: 6%; right: 6%; top: -2.7rem; background: rgba(2, 4, 5, 0.88); border: 1px solid var(--metal-hi); padding: 0.2rem 0.4rem 0.3rem; }
+.plate .nm { display: flex; justify-content: space-between; font: 700 0.72rem var(--mono); letter-spacing: 0.1em; }
+.plate .nm span { color: var(--muted); font-weight: 400; }
+.bar { height: 0.5rem; background: #020405; border: 1px solid var(--metal-lo); margin-top: 0.2rem; display: flex; }
+.bar i { height: 100%; }
+.bar .hp { background: var(--amber); }
+.bar .sh { background: var(--teal); }
+.vs { position: absolute; left: 50%; bottom: 30%; transform: translateX(-50%); font: 700 1.4rem var(--mono); color: var(--amber); text-shadow: 0 0 8px rgba(242, 184, 75, 0.6); }
+
+/* The telegraph: what the enemy will do this round. */
+.telegraph {
+  position: absolute; right: 4%; top: 6%; width: 44%;
+  background: rgba(30, 8, 6, 0.92); border: 2px solid var(--red); box-shadow: 0 0 14px rgba(255, 122, 102, 0.35);
+  padding: 0.45rem 0.6rem 0.5rem;
+}
+.telegraph .t-head { display: flex; align-items: center; gap: 0.4rem; font: 700 0.72rem var(--mono); letter-spacing: 0.16em; color: var(--red); }
+.telegraph .t-head img { width: 20px; height: 20px; }
+.telegraph .t-move { font-weight: 700; font-size: 1.1rem; margin-top: 0.15rem; }
+.telegraph .t-move b { color: var(--amber); }
+.telegraph .t-detail { font-size: 0.8rem; color: #f3d6cf; }
+.telegraph .t-next { margin-top: 0.3rem; padding-top: 0.3rem; border-top: 1px dashed #7a3a30; font: 0.72rem var(--mono); color: var(--muted); }
+
+/* Orders queued this round: command point slots. */
+.cp { position: absolute; left: 4%; top: 6%; width: 38%; display: grid; gap: 0.3rem; }
+.cp .cp-head { font: 700 0.72rem var(--mono); letter-spacing: 0.16em; color: var(--teal); }
+.slot { display: flex; align-items: center; gap: 0.5rem; background: rgba(2, 4, 5, 0.85); border: 2px solid var(--teal); padding: 0.3rem 0.5rem; font-size: 0.86rem; }
+.slot b { font: 700 0.8rem var(--mono); background: var(--teal); color: var(--void); padding: 0 0.3rem; }
+.slot.empty { border-style: dashed; border-color: var(--teal-dim); color: var(--muted); }
+.slot.empty b { background: var(--teal-dim); color: var(--text); }
+.projection { position: absolute; left: 50%; bottom: 3%; transform: translateX(-50%); font: 0.78rem var(--mono); background: rgba(2, 4, 5, 0.88); border: 1px solid var(--metal-hi); padding: 0.2rem 0.6rem; white-space: nowrap; }
+.projection b { color: var(--amber); }
+
+/* ------------------------------------------------------------ large text: never clip, reflow
+   A container query (em = the player's chosen text size) rather than a media query (whose
+   rem ignores it). Below ~72 em of width the fixed 16:9 console becomes a scrolling stack:
+   viewscreen, then command console, then the MFDs. */
+body { container-type: inline-size; }
+@container (max-width: 72em) {
+  .stage { width: 100%; aspect-ratio: auto; grid-template-columns: 1fr; grid-template-rows: auto; }
+  .hud { flex-wrap: wrap; }
+  .counters { margin-left: 0; flex-wrap: wrap; }
+  .view { display: contents; }
+  .viewscreen { order: 1; }
+  .console { order: 2; grid-column: 1; grid-row: auto; }
+  .mfds { order: 3; grid-template-columns: 1fr; }
+  .viewscreen .glass { min-height: 28em; }
+  .battlefield .telegraph, .battlefield .cp { position: relative; inset: auto; width: auto; margin: 0.5rem; }
+  .battlefield { position: relative; display: flex; flex-direction: column; min-height: 28em; }
+  .ship { bottom: 6%; width: 40%; }
+  .ship .plate { top: -3.6em; }
+  .projection { white-space: normal; width: 90%; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<p class="mock-label">MOCK-UP 1 / 2 · BRIDGE · one switch, scanner on “Navigate”</p>
+
+<!-- =================================================================== BRIDGE -->
+<div class="stage">
+  <header class="hud bezel">
+    <div class="callsign"><b>WAYFARER</b><span>SALVAGE · REG 2187</span></div>
+    <div class="gauge hull"><img src="/assets/icons/alert.png" alt=""><div class="g-label">HULL <b>24/30</b></div>
+      <div class="segs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i></div></div>
+    <div class="gauge"><img src="/assets/icons/shields.png" alt=""><div class="g-label">SHIELD <b>4/4</b></div>
+      <div class="segs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="gauge"><img src="/assets/icons/life_support.png" alt=""><div class="g-label">OXYGEN <b>10/10</b></div>
+      <div class="segs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="counters">
+      <div class="counter"><img src="/assets/icons/fuel.png" alt=""><b>7</b><span>FUEL</span></div>
+      <div class="counter"><img src="/assets/icons/supplies.png" alt=""><b>7</b><span>SUPP</span></div>
+      <div class="counter"><img src="/assets/icons/scrap.png" alt=""><b>12</b><span>SCRAP</span></div>
+      <div class="counter"><img src="/assets/icons/parts.png" alt=""><b>3</b><span>PARTS</span></div>
+    </div>
+  </header>
+
+  <div class="view">
+    <section class="viewscreen bezel">
+      <div class="vs-head"><h1>Bridge</h1><span class="loc">CINDER STATION · <b>THE DRIFT</b> · JUMP 2</span></div>
+      <div class="glass">
+        <div class="schematic">
+          <img src="/assets/ships/wayfarer_cutaway.png" alt="">
+          <div class="room" style="left:10.4%;top:9.4%;width:16.7%;height:33.3%"><span class="tag">Engines</span><span class="lamps"><i></i><i></i><i></i></span><span class="crew">IVO</span></div>
+          <div class="room" style="left:28.6%;top:9.4%;width:16.7%;height:33.3%"><span class="tag">Reactor</span><span class="lamps"><i></i><i></i><i></i></span></div>
+          <div class="room dmg" style="left:46.9%;top:9.4%;width:16.7%;height:33.3%"><span class="tag">Weapons</span><span class="lamps"><i></i><i class="off"></i><i class="off"></i></span><span class="crew">NIA</span></div>
+          <div class="room" style="left:65.1%;top:9.4%;width:16.7%;height:33.3%"><span class="tag">Bridge</span><span class="lamps"><i></i><i></i><i></i></span><span class="crew">MARA</span></div>
+          <div class="room" style="left:10.4%;top:56%;width:16.7%;height:33.3%"><span class="tag">Cargo</span><span class="lamps"><i></i><i></i><i></i></span></div>
+          <div class="room" style="left:28.6%;top:56%;width:16.7%;height:33.3%"><span class="tag">Life sup.</span><span class="lamps"><i></i><i></i><i></i></span></div>
+          <div class="room" style="left:46.9%;top:56%;width:16.7%;height:33.3%"><span class="tag">Shields</span><span class="lamps"><i></i><i></i><i></i></span></div>
+          <div class="room" style="left:65.1%;top:56%;width:16.7%;height:33.3%"><span class="tag">Medbay</span><span class="lamps"><i></i><i></i><i></i></span></div>
+        </div>
+        <span class="compass">REACTOR 5/6 · CREW 3/3 · NO HAZARDS</span>
+      </div>
+    </section>
+    <div class="mfds">
+      <section class="mfd bezel"><div class="glass">
+        <span class="screen-tag amber">Objective</span>
+        <p>Reach Relay Kappa-7, the source of the transmission, and decide its fate.</p>
+      </div></section>
+      <section class="mfd bezel"><div class="glass">
+        <span class="screen-tag">Ship's log</span>
+        <ol class="log">
+          <li>Jumped to the wreck of the Kestrel. −1 fuel, −1 supplies.</li>
+          <li class="bad">Weapons damaged (1/3) by a falling bulkhead.</li>
+          <li class="new">Salvage: +4 scrap. Relay log recovered.</li>
+        </ol>
+      </div></section>
+    </div>
+  </div>
+
+  <aside class="console bezel">
+    <div class="console-head"><span class="lamp"></span><h2>COMMAND</h2><span class="crumb">BRIDGE</span></div>
+    <div class="comms glass"><span class="screen-tag">Hint</span>Choose Navigate to see where you can jump and what it costs.</div>
+    <div class="keys">
+      <button class="key is-scan-focus"><span class="led"></span><span class="k-label">Navigate</span><span class="k-arrow">›</span><span class="k-desc">2 routes from here</span></button>
+      <button class="key"><span class="led"></span><span class="k-label">Ship</span><span class="k-arrow">›</span><span class="k-desc">Power, repairs, systems</span></button>
+      <button class="key"><span class="led"></span><span class="k-label">Crew</span><span class="k-arrow">›</span><span class="k-desc">Stations, treatment, level-ups</span></button>
+      <button class="key"><span class="led"></span><span class="k-label">Journal</span><span class="k-arrow">›</span><span class="k-desc">Clues, factions, full log</span></button>
+      <button class="key"><span class="led"></span><span class="k-label">Pause menu</span><span class="k-arrow">›</span><span class="k-desc">Settings, save and quit</span></button>
+    </div>
+    <div>
+      <button class="key sys"><span class="led"></span><span class="k-label">Pause scanning</span></button>
+      <div class="switchbar">ONE SWITCH · SPACE <span class="scanmeter"><i></i></span> 2.0 s</div>
+    </div>
+  </aside>
+</div>
+
+<p class="mock-label">MOCK-UP 2 / 2 · COMBAT · round 2, one order queued, scanner on “Defend”</p>
+
+<!-- =================================================================== COMBAT -->
+<div class="stage">
+  <header class="hud bezel">
+    <div class="callsign"><b>WAYFARER</b><span>RED ALERT · ROUND 2</span></div>
+    <div class="gauge hull"><img src="/assets/icons/alert.png" alt=""><div class="g-label">HULL <b>22/30</b></div>
+      <div class="segs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div>
+    <div class="gauge"><img src="/assets/icons/shields.png" alt=""><div class="g-label">SHIELD <b>1/4</b></div>
+      <div class="segs"><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div>
+    <div class="gauge low"><img src="/assets/icons/life_support.png" alt=""><div class="g-label">OXYGEN <b>3/10</b></div>
+      <div class="segs"><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div>
+    <div class="counters">
+      <div class="counter"><img src="/assets/icons/fuel.png" alt=""><b>5</b><span>FUEL</span></div>
+      <div class="counter"><img src="/assets/icons/scrap.png" alt=""><b>6</b><span>SCRAP</span></div>
+      <div class="counter"><img src="/assets/icons/parts.png" alt=""><b>3</b><span>PARTS</span></div>
+    </div>
+  </header>
+
+  <div class="view">
+    <section class="viewscreen bezel">
+      <div class="vs-head"><h1>Combat</h1><span class="loc">THE NARROWS · <b>RAIDER CUTTER “GNASH”</b></span></div>
+      <div class="glass">
+        <div class="battlefield">
+          <div class="cp">
+            <span class="cp-head">YOUR ORDERS · 1 OF 2 CP LEFT</span>
+            <div class="slot"><b>1</b> Fire pulse laser → enemy hull (6)</div>
+            <div class="slot empty"><b>2</b> Empty: choose an order</div>
+          </div>
+          <div class="telegraph">
+            <div class="t-head"><img src="/assets/icons/alert.png" alt="">INCOMING THIS ROUND</div>
+            <div class="t-move">Incendiary heavy shot · <b>6 dmg</b> → Weapons</div>
+            <div class="t-detail">Starts a fire if it hits the hull. Brace, evade or shields reduce it.</div>
+            <div class="t-next">NEXT: Recharge shields (exact pattern)</div>
+          </div>
+          <div class="ship you">
+            <div class="plate"><div class="nm">WAYFARER <span>22/30 · SH 1</span></div><div class="bar"><i class="hp" style="width:73%"></i></div><div class="bar"><i class="sh" style="width:25%"></i></div></div>
+            <img src="/assets/ships/wayfarer.png" alt="">
+          </div>
+          <div class="vs">VS</div>
+          <div class="ship foe">
+            <div class="plate"><div class="nm">GNASH <span>8/12 · SH 1</span></div><div class="bar"><i class="hp" style="width:66%"></i></div><div class="bar"><i class="sh" style="width:50%"></i></div></div>
+            <img src="/assets/ships/raider.png" alt="">
+          </div>
+          <div class="projection">IF YOU COMMIT: enemy hull <b>8 → 3</b> · your hull <b>22 → 17</b> · fire risk in Weapons</div>
+        </div>
+      </div>
+    </section>
+    <div class="mfds">
+      <section class="mfd bezel"><div class="glass">
+        <span class="screen-tag red">Tactical</span>
+        <p><span class="k">DOCTRINE</span>Fixed pattern: future moves are exact.</p>
+        <p><span class="k">COUNTER</span>Brace the heavy shot; hit it while shields recharge. Flees at hull 3.</p>
+      </div></section>
+      <section class="mfd bezel"><div class="glass">
+        <span class="screen-tag">Round 1 report</span>
+        <ol class="log">
+          <li>Pulse laser hits for 6: shield absorbs 2, hull 12 → 8.</li>
+          <li>Enemy pulse shot hits for 4: shields absorb 3.</li>
+          <li class="bad">Hull 23 → 22. Weapons crew takes 1 damage.</li>
+        </ol>
+      </div></section>
+    </div>
+  </div>
+
+  <aside class="console bezel">
+    <div class="console-head"><span class="lamp" style="background:var(--red);box-shadow:0 0 6px var(--red)"></span><h2>ORDERS</h2><span class="crumb">ROUND 2</span></div>
+    <div class="comms glass"><span class="screen-tag amber">Advice</span>A heavy shot is coming: Defend → Brace cuts it by 3.</div>
+    <div class="keys">
+      <button class="key"><span class="led"></span><span class="k-label">Attack</span><span class="k-arrow">›</span><span class="k-desc">Laser 6 · missiles 0</span></button>
+      <button class="key is-scan-focus"><span class="led"></span><span class="k-label">Defend</span><span class="k-arrow">›</span><span class="k-desc">Brace, evade</span></button>
+      <button class="key"><span class="led"></span><span class="k-label">Ship operations</span><span class="k-arrow">›</span><span class="k-desc">Power, repairs, fires</span></button>
+      <button class="key"><span class="led"></span><span class="k-label">Tactics</span><span class="k-arrow">›</span><span class="k-desc">Scan, retreat</span></button>
+      <button class="key"><span class="led"></span><span class="k-label">Commit round 2</span><span class="k-cost">1/2 CP</span><span class="k-desc">Fire pulse laser → hull</span></button>
+    </div>
+    <div>
+      <button class="key sys"><span class="led"></span><span class="k-label">Plan, inspect, pause</span></button>
+      <div class="switchbar">ONE SWITCH · SPACE <span class="scanmeter"><i></i></span> 2.0 s</div>
+    </div>
+  </aside>
+</div>
+
+</body>
+</html>

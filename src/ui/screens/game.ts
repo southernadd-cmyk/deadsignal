@@ -238,12 +238,14 @@ function bridgeScreen(app: App): ScreenView {
     title: 'Bridge',
     ...common(s),
     backdrop: 'deep_space',
-    body: `
-      ${goalLine(s)}
+    body: `<div class="bridge-view">
       ${al.length ? `<div class="alerts" role="group" aria-label="Alerts"><h2 class="h-small">Alerts</h2><ul>${al.map((a) => `<li>⚠ ${esc(a)}</li>`).join('')}</ul></div>` : ''}
-      <p class="scan"><span class="tag">Sensors</span> ${esc(node.scan)}</p>
-      ${cutaway(s)}
-      ${recentLog(s, 5)}`,
+      <div class="viewport">${cutaway(s)}
+        <p class="viewport-foot" aria-hidden="true"><span>Reactor ${powerUsed(s)}/${reactorCapacity(s)}</span><span>Crew ${s.crew.filter((c) => c.status === 'ok').length}/${s.crew.filter((c) => c.status !== 'dead').length}</span><span>${allHazards(s).length ? `${allHazards(s).length} hazard${allHazards(s).length > 1 ? 's' : ''}` : 'No hazards'}</span></p></div>
+      <div class="mfd-grid">
+        <section class="mfd" aria-label="Objective and location">${goalLine(s)}<p class="scan"><span class="tag">Sensors</span> ${esc(node.scan)}</p></section>
+        ${recentLog(s, 5)}
+      </div></div>`,
     menu,
     focus: 'br-nav',
   };
@@ -483,6 +485,12 @@ function sceneArt(s: GameState, art: string): string {
   return art;
 }
 
+/** A dialogue box: the speaker's portrait (when they are crew), name plate and words. */
+function dialogue(s: GameState, speaker: string | undefined, text: string): string {
+  const who = speaker ? s.crew.find((c) => speaker.startsWith(c.name)) : undefined;
+  return `<div class="dialogue">${who ? img(who.portrait, who.name, 'portrait') : ''}<div class="dialogue-text">${speaker ? `<p class="speaker">${esc(speaker)}</p>` : ''}${paras(text)}</div></div>`;
+}
+
 function encounterScreen(app: App): ScreenView {
   const s = session!.state;
   const enc = s.encounter!;
@@ -513,12 +521,11 @@ function encounterScreen(app: App): ScreenView {
     title: def.title,
     ...common(s),
     backdrop: def.backdrop,
-    body: `
+    body: `<div class="encounter-view">
       ${img(sceneArt(s, def.art), def.title, 'scene')}
-      ${scene.speaker ? `<p class="speaker">${esc(scene.speaker)}</p>` : ''}
-      ${paras(scene.text)}
+      ${dialogue(s, scene.speaker, scene.text)}
       ${enc.resultText ? `<div class="result" role="status"><h2 class="h-small">Result</h2>${paras(enc.resultText)}</div>` : ''}
-      ${enc.done ? '' : '<p class="note">Costs and risks are shown on each choice. Looking at the ship, crew or journal costs nothing.</p>'}`,
+      ${enc.done ? '' : '<p class="note">Costs and risks are shown on each choice. Looking at the ship, crew or journal costs nothing.</p>'}</div>`,
     intro: `${def.title}. ${scene.text}`,
     menu,
   };
@@ -575,15 +582,14 @@ function dockScreen(app: App): ScreenView {
     title: def.title,
     ...common(s),
     backdrop: def.backdrop,
-    body: `
+    body: `<div class="encounter-view">
       ${img(def.art, def.title, 'scene')}
-      <p class="speaker">${esc(def.scenes.shop.speaker ?? '')}</p>
-      ${paras(def.scenes.shop.text)}
-      <dl class="kv">
+      ${dialogue(s, def.scenes.shop.speaker, def.scenes.shop.text)}
+      <section class="mfd" aria-label="Trade terms"><h2 class="h-small amber">Trade terms</h2><dl class="kv">
         <dt>Your scrap</dt><dd>${s.inventory.scrap}${s.debt ? ` (owing ${s.debt})` : ''}</dd>
         <dt>Prices</dt><dd>Fuel ${shopPrice(s, 'fuel')}, supplies ${shopPrice(s, 'supplies')}, spare part ${shopPrice(s, 'parts')}, hull ${shopPrice(s, 'hull')} per point, hire ${shopPrice(s, 'recruit')}. Sell a part for ${PRICES.sellParts}.</dd>
         <dt>Crew rest</dt><dd>Resting at the dock is free and clears all fatigue (Crew screen).</dd>
-      </dl>`,
+      </dl></section></div>`,
     menu,
   };
 }
