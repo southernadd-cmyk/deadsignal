@@ -3,7 +3,7 @@ import { type MenuNode, action, group } from '../../access/menu';
 import { ENEMIES } from '../../content/enemies';
 import { SECTORS } from '../../content/sectors';
 import { CP_PER_ROUND, cpUsed, describeIntent, laserDamage, orderLabel, projectRound, visibleIntents } from '../../engine/combat';
-import { freePower, maxPowerFor, shieldCap } from '../../engine/core';
+import { allHazards, freePower, hazardLabel, maxPowerFor, shieldCap } from '../../engine/core';
 import { type FireTarget, type GameAction, type Order, type PoweredSystem, POWERED, SYSTEM_IDS, SYSTEM_NAMES } from '../../engine/types';
 import type { App, ScreenView } from '../app';
 import { asset, esc } from '../html';
@@ -77,7 +77,13 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
       queue({ kind: 'treat', patientId: pt.id, byId: by.id }, `Treated by ${by.name}`, 'Needs powered medbay. Restores 3 HP (+1 medic).'),
     )),
   ), 'Needs medbay power.');
-  const ops = group('c-ops', 'Ship operations', [divert, repair, treat], 'Power, repairs, treatment.');
+  const hazards = allHazards(s);
+  const hazardGroup = group('c-hazard', `Fires and breaches (${hazards.length})`, hazards.map((h) =>
+    group(`c-hz-${h.hazard}-${h.system}`, hazardLabel(h.system, h.hazard), crewOk.map((cr) =>
+      queue({ kind: 'control', system: h.system, hazard: h.hazard, crewId: cr.id }, `${h.hazard === 'fire' ? 'Put out' : 'Seal'}: ${cr.name}`, `No parts needed. ${h.hazard === 'fire' ? 'Stops the 1 integrity and 1 oxygen lost each round.' : 'Stops the 2 oxygen vented each round.'}`),
+    )),
+  ), 'Damage control: put out fires, seal breaches.');
+  const ops = group('c-ops', hazards.length ? `Ship operations (${hazards.length} hazard${hazards.length > 1 ? 's' : ''}!)` : 'Ship operations', [...(hazards.length ? [hazardGroup] : []), divert, repair, treat], 'Power, repairs, fires, treatment.');
 
   // ---- Tactics
   const node = SECTORS[s.sectorId].nodes[s.nodeId];
@@ -139,10 +145,11 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
           <p class="note">${esc(def.description)}</p></section>
         <section class="cbox"><h2 class="h-small">Wayfarer</h2>
           <p>Hull ${sh.hull}/${sh.hullMax} ${meter(sh.hull, sh.hullMax)} Shield ${sh.shield}/${shieldCap(s)} Oxygen ${sh.oxygen}/${sh.oxygenMax}</p>
+          ${hazards.length ? `<p class="warn">${hazards.map((h) => esc(hazardLabel(h.system, h.hazard))).join('. ')}.</p>` : ''}
           <p>Power: weapons ${sh.systems.weapons.power}, shields ${sh.systems.shields.power}, engines ${sh.systems.engines.power}, life support ${sh.systems.life_support.power}, medbay ${sh.systems.medbay.power}. ${freePower(s)} free.</p>
           <p>Crew: ${s.crew.filter((x) => x.status !== 'dead').map((x) => `${esc(x.name.split(' ')[0])} ${x.status === 'down' ? 'DOWN' : `${x.hp}hp`}${x.station ? ` @${esc(SYSTEM_NAMES[x.station])}` : ''}`).join(', ')}.</p></section>
         <section class="cbox plan" aria-label="Your plan"><h2 class="h-small">Your plan: ${cpUsed(c)}/${CP_PER_ROUND} command points</h2>${queued}
-          <h3 class="h-small">If you commit now</h3><ul class="proj">${proj.lines.slice(1, 9).map((l) => `<li>${esc(l)}</li>`).join('')}</ul></section>
+          <h3 class="h-small">If you commit now</h3>${proj.state.ship.oxygen === 0 && proj.state.phase === 'combat' ? '<p class="warn"><strong>Warning:</strong> oxygen will be 0 after this round. Every conscious crew member loses 2 HP each round at 0 oxygen.</p>' : ''}<ul class="proj">${proj.lines.slice(1, 12).map((l) => `<li>${esc(l)}</li>`).join('')}</ul></section>
       </div>
       ${cutaway(s, c.intent.target)}
       ${c.lastReport.length ? `<section class="logbox" aria-label="Last round"><h2 class="h-small">Last round</h2><ol>${c.lastReport.map((l) => `<li>${esc(l)}</li>`).join('')}</ol></section>` : ''}`,

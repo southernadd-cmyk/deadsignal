@@ -1,6 +1,6 @@
 /** Serialisable game state and action types. No DOM, no timers. */
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 export type SystemId = 'bridge' | 'reactor' | 'weapons' | 'shields' | 'engines' | 'life_support' | 'medbay' | 'cargo';
 export const SYSTEM_IDS: SystemId[] = ['bridge', 'reactor', 'weapons', 'shields', 'engines', 'life_support', 'medbay', 'cargo'];
@@ -43,6 +43,10 @@ export interface SystemState {
   power: number; // 0..MAX_POWER (0 for unpowered systems)
 }
 
+/** Fire burns a room's integrity and oxygen; a breach vents oxygen. At most one of each per room. */
+export type HazardKind = 'fire' | 'breach';
+export const HAZARD_NAMES: Record<HazardKind, string> = { fire: 'Fire', breach: 'Hull breach' };
+
 export interface Ship {
   name: string;
   hull: number;
@@ -54,6 +58,9 @@ export interface Ship {
   systems: Record<SystemId, SystemState>;
   /** Order in which systems lose power when reactor capacity drops (first = first to go). */
   shedOrder: PoweredSystem[];
+  /** Rooms currently on fire / breached (schema 2). */
+  fires: SystemId[];
+  breaches: SystemId[];
 }
 
 export type CrewStatus = 'ok' | 'down' | 'dead';
@@ -100,6 +107,8 @@ export interface Intent {
   target: SystemId | null;
   systemDamage: number;
   amount: number; // shield recharge / repair amount
+  /** Special effect on a hull hit, always telegraphed. */
+  hazard: HazardKind | null;
   interruptible: boolean;
   note: string;
 }
@@ -113,6 +122,7 @@ export type Order =
   | { kind: 'scan' }
   | { kind: 'divert'; from: PoweredSystem | 'reserve'; to: PoweredSystem | 'reserve'; amount: number }
   | { kind: 'repair'; system: SystemId; crewId: string }
+  | { kind: 'control'; system: SystemId; hazard: HazardKind; crewId: string }
   | { kind: 'treat'; patientId: string; byId: string }
   | { kind: 'retreat'; to: string };
 
@@ -216,6 +226,7 @@ export type GameAction =
   | { type: 'SET_POWER'; system: PoweredSystem; power: number }
   | { type: 'ASSIGN'; crewId: string; station: StationId | null }
   | { type: 'REPAIR'; system: SystemId }
+  | { type: 'CONTROL_HAZARD'; system: SystemId; hazard: HazardKind }
   | { type: 'TREAT'; crewId: string }
   | { type: 'REST'; crewId: string }
   | { type: 'LEVEL_UP'; crewId: string; pick: { skill: SkillId } | { perk: PerkId } }

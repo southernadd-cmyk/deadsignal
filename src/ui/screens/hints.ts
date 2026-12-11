@@ -9,6 +9,10 @@ export function hintFor(s: GameState, screen: string): string | undefined {
   if (s.phase === 'combat' && s.combat) {
     const c = s.combat;
     const used = cpUsed(c);
+    if (s.ship.fires.length || s.ship.breaches.length)
+      return 'Fire or a breach is aboard. Each round fire burns 1 integrity and 1 oxygen; a breach vents 2 oxygen. Ship operations → Fires and breaches puts it out (1 CP, no parts).';
+    if (c.intent.hazard && used === 0)
+      return 'This shot starts a fire if it reaches your hull. Brace, Evade or full shields can stop it reaching the hull.';
     if (c.round === 1 && used === 0)
       return 'The enemy shows its next move under "Enemy intent". You get 2 command points (CP) per round. Try Attack → Fire pulse laser → its weapons, then Defend → Brace.';
     if (used === 1) return 'One command point left. Brace or Evade can soften the incoming hit. "If you commit now" shows exactly what will happen.';
@@ -24,6 +28,8 @@ export function hintFor(s: GameState, screen: string): string | undefined {
     if (s.encounter.id === 'relay_kappa') return 'This is the final decision. Clues you collected unlock extra options. Listening first costs nothing.';
     return 'Choices show their costs. Leaving is always an option.';
   }
+  if (s.ship.fires.length || s.ship.breaches.length)
+    return 'Fire or a breach is aboard. Ship → Fires and breaches deals with it for free outside combat. Jumping without doing so costs oxygen and integrity.';
   if (screen === 'game-nav') return 'Every route shows its fuel and supply cost and its danger. You cannot see what waits until you arrive.';
   if (screen === 'game-ship')
     return 'Power is the reactor\'s 6 units shared between systems. Life support keeps oxygen up — oxygen is what the crew breathe; at 0 they take damage.';

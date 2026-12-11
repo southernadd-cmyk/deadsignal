@@ -3,7 +3,7 @@ import { type MenuNode, action, group } from '../../access/menu';
 import { ENCOUNTERS, ENDINGS } from '../../content/encounters';
 import { PERKS, TRAITS } from '../../content/crew';
 import { SECTORS } from '../../content/sectors';
-import { freePower, maxPowerFor, reactorCapacity, powerUsed, systemWorking } from '../../engine/core';
+import { allHazards, freePower, maxPowerFor, reactorCapacity, powerUsed, systemWorking } from '../../engine/core';
 import { choicePreview, choiceProblem, encounterDef, visibleChoices } from '../../engine/encounter';
 import { DOCK_RECRUIT, PRICES, shopPrice, stockLeft, TOW } from '../../engine/game';
 import { previewJump, strandedState, jumpFuelCost, isDockHere } from '../../engine/travel';
@@ -324,7 +324,18 @@ function shipScreen(app: App): ScreenView {
     return action(`rp-${id}`, `Repair ${SYSTEM_NAMES[id]} (${s.ship.systems[id].integrity}/3)`, () => act(app, { type: 'REPAIR', system: id }), {
       enabled: !problem,
       disabledReason: problem ?? undefined,
-      description: 'Costs 1 spare part. Restores 1 integrity, or 2 with a conscious engineer (engineering 2+).',
+      description: s.inventory.parts > 0
+        ? 'Costs 1 spare part. Restores 1 integrity, or 2 with a conscious engineer (engineering 2+).'
+        : 'No spare parts: a field patch restores 1 integrity, once per stop.',
+    });
+  });
+  const hazards = allHazards(s);
+  const hazardItems: MenuNode[] = hazards.map((h) => {
+    const problem = session!.problem({ type: 'CONTROL_HAZARD', system: h.system, hazard: h.hazard });
+    return action(`hz-${h.hazard}-${h.system}`, `${h.hazard === 'fire' ? 'Put out the fire' : 'Seal the breach'} in ${SYSTEM_NAMES[h.system]}`, () => act(app, { type: 'CONTROL_HAZARD', system: h.system, hazard: h.hazard }), {
+      enabled: !problem,
+      disabledReason: problem ?? undefined,
+      description: 'Free outside combat. Uses no parts.',
     });
   });
   const inEnc = s.phase === 'encounter';
@@ -339,8 +350,9 @@ function shipScreen(app: App): ScreenView {
       ${systemsTable(s)}
       <p>Spare parts: ${s.inventory.parts}. Free reactor power: ${freePower(s)}.</p>`,
     menu: [
+      ...(hazards.length ? [group('ship-hazard', `Fires and breaches (${hazards.length})`, hazardItems, 'Deal with them before jumping.')] : []),
       group('ship-power', `Power (${powerUsed(s)}/${reactorCapacity(s)} used)`, power, 'Move reactor power between systems.'),
-      group('ship-repair', `Repair (${s.inventory.parts} parts)`, repairs.length ? repairs : [action('rp-none', 'Nothing is damaged', () => undefined, { enabled: false, disabledReason: 'All systems are intact.' })], 'Spend spare parts to restore integrity.'),
+      group('ship-repair', `Repair (${s.inventory.parts} parts${s.inventory.parts ? '' : ', field patch'})`, repairs.length ? repairs : [action('rp-none', 'Nothing is damaged', () => undefined, { enabled: false, disabledReason: 'All systems are intact.' })], 'Spend spare parts to restore integrity.'),
       action('back-main', inEnc ? 'Back to the encounter' : 'Back to bridge', () => setView(app, 'main')),
     ],
   };
@@ -355,7 +367,7 @@ export function powerEffect(id: string, n: number): string {
     case 'engines':
       return n === 0 ? 'No evasion or retreat.' : n === 1 ? 'Retreat possible; evasion −2 damage.' : 'Retreat possible; evasion −3 damage.';
     case 'life_support':
-      return n === 0 ? 'Oxygen falls (−2 per stop, −2 per combat round).' : 'Oxygen recovers (+2 per stop, +1 per combat round).';
+      return n === 0 ? 'Oxygen falls (−2 per stop, −2 per combat round). Fires and breaches cost more.' : 'Oxygen recovers (+2 per stop, +1 per combat round), minus any fire or breach losses.';
     case 'medbay':
       return n === 0 ? 'Treatment costs 1 supplies; no combat healing.' : 'Free treatment once per crew per stop; combat healing possible.';
   }

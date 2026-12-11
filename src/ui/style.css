@@ -267,6 +267,9 @@ html.hc .result { background: #000; }
 .room-pips i.on { background: var(--teal); }
 .room-crew { background: rgba(0, 0, 0, 0.8); color: var(--amber); align-self: flex-start; padding: 0 2px; }
 .room-crew.down { color: var(--red); text-decoration: line-through; }
+.room-fx { position: absolute; right: 4%; bottom: 6%; width: 42%; max-width: 64px; image-rendering: pixelated; pointer-events: none; }
+.room-fx.fx-breach { left: 4%; right: auto; }
+.st-hz { border: 1px solid var(--red); padding: 0 4px; }
 @media (max-width: 40rem) { .room { font-size: 0.55rem; } .room-pips i { width: 6px; height: 6px; } }
 
 .sys-table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; font-size: 0.9rem; }
