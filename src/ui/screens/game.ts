@@ -1,0 +1,697 @@
+/** Game screens: launch, bridge, navigation, ship, crew, journal, encounter, pause, debrief. */
+import { type MenuNode, action, group } from '../../access/menu';
+import { ENCOUNTERS, ENDINGS } from '../../content/encounters';
+import { PERKS, TRAITS } from '../../content/crew';
+import { SECTORS } from '../../content/sectors';
+import { freePower, maxPowerFor, reactorCapacity, powerUsed, systemWorking } from '../../engine/core';
+import { choicePreview, choiceProblem, encounterDef, visibleChoices } from '../../engine/encounter';
+import { DOCK_RECRUIT, PRICES, shopPrice, stockLeft, TOW } from '../../engine/game';
+import { previewJump, strandedState, jumpFuelCost, isDockHere } from '../../engine/travel';
+import { type Difficulty, type GameState, type PerkId, type SkillId, POWERED, SKILLS, STATIONS, STATION_ROLE, SYSTEM_IDS, SYSTEM_NAMES } from '../../engine/types';
+import { CREW_DEFS } from '../../content/crew';
+import { SaveStore, type SlotKind } from '../../storage/save';
+import type { App, ScreenFn, ScreenView } from '../app';
+import { esc, paras } from '../html';
+import { Session } from '../session';
+import { crewCard, cutaway, goalLine, img, recentLog, routeMap, statusBar, systemsTable } from '../views';
+import { combatScreen } from './combat';
+import { hintFor } from './hints';
+import { hooks, settingsScreen, titleScreen } from './system';
+
+let store: SaveStore;
+let session: Session | null = null;
+
+export function getSession(): Session | null {
+  return session;
+}
+
+type View = 'main' | 'nav' | 'ship' | 'crew' | 'journal' | 'pause';
+
+function view(app: App): View {
+  return (app.ui.view as View) ?? 'main';
+}
+
+export function setView(app: App, v: View, focus?: string): void {
+  app.ui.view = v;
+  app.go(playScreen, { focus });
+}
+
+/** Run an engine action and re-render; returns success. */
+export function act(app: App, a: Parameters<Session['dispatch']>[0]): boolean {
+  if (!session) return false;
+  const before = session.state.phase;
+  const ok = session.dispatch(a);
+  if (ok && session.state.phase !== before) app.ui.view = 'main';
+  return ok;
+}
+
+// ------------------------------------------------------------------ registration
+
+export function registerGame(app: App): void {
+  store = new SaveStore(app.storage);
+  hooks.continueRun = () => {
+    if (!store.has('expedition')) return { enabled: false, reason: 'No saved expedition on this device.', run: () => undefined };
+    return { enabled: true, label: 'Continue expedition', run: () => continueRun(app, 'expedition') };
+  };
+  hooks.newRun = () => app.go(launchScreen);
+  hooks.tutorial = () => startTutorial(app);
+}
+
+function continueRun(app: App, slot: SlotKind): void {
+  const res = store.load(slot);
+  if (res.state) {
+    session = new Session(res.state, slot, store, app);
+    app.ui.view = 'main';
+    app.announce('Expedition loaded.');
+    app.go(playScreen);
+    return;
+  }
+  if (res.corrupt) app.go(recoveryScreen(slot, res.corrupt.error, res.corrupt.raw));
+}
+
+function startRun(app: App, slot: SlotKind, difficulty: Difficulty, tutorial: boolean): void {
+  const seed = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0;
+  session = Session.start(app, store, slot, { seed, difficulty, tutorial });
+  app.ui.view = 'main';
+  app.go(tutorial ? controlsPracticeScreen : playScreen);
+}
+
+function startTutorial(app: App): void {
+  if (store.has('tutorial')) {
+    app.openModal({
+      id: 'tut',
+      title: 'Tutorial',
+      body: '<p>You have a tutorial voyage in progress. Your expedition save is separate and is never touched by the tutorial.</p>',
+      focus: 'tut-resume',
+      menu: [
+        action('tut-cancel', 'Cancel', () => undefined),
+        action('tut-resume', 'Resume the tutorial', () => continueRun(app, 'tutorial')),
+        action('tut-restart', 'Start the tutorial again', () => startRun(app, 'tutorial', 'story', true)),
+      ],
+    });
+    return;
+  }
+  startRun(app, 'tutorial', 'story', true);
+}
+
+// ------------------------------------------------------------------ launch
+
+const DIFFS: { id: Difficulty; label: string; text: string }[] = [
+  { id: 'story', label: 'Story', text: '+4 fuel, +4 supplies, +4 scrap. Enemy attacks deal 1 less (minimum 1). Choices still matter.' },
+  { id: 'standard', label: 'Standard', text: 'The intended balance: 8 fuel, 8 supplies, 6 scrap.' },
+  { id: 'hard', label: 'Hard', text: '2 fewer supplies. Enemy attacks deal 1 more.' },
+];
+
+export const launchScreen: ScreenFn = (app) => {
+  const diff = (app.ui.difficulty as Difficulty) ?? 'standard';
+  const exists = store.has('expedition');
+  const d = DIFFS.find((x) => x.id === diff)!;
+  return {
+    id: 'launch',
+    title: 'New expedition',
+    backdrop: 'deep_space',
+    body: `
+      ${img('ships/wayfarer.png', 'Wayfarer', 'ship-hero')}
+      <dl class="kv">
+        <dt>Ship</dt><dd>Wayfarer, salvage hauler (the only hull in this build). Hull 30, shields 4, oxygen 10, reactor 6.</dd>
+        <dt>Crew</dt><dd>Mara Venn (pilot), Ivo Chen (engineer), Nia Okafor (gunner).</dd>
+        <dt>Difficulty</dt><dd>${esc(d.label)} — ${esc(d.text)}</dd>
+        <dt>Goal</dt><dd>${esc(SECTORS.drift.goal)}</dd>
+      </dl>
+      <p class="note">Difficulty and input mode are independent. You can save and leave at any time from the Pause menu.${exists ? ' Starting will replace your current expedition save.' : ''}</p>`,
+    focus: 'launch-start',
+    menu: [
+      action('launch-start', `Launch (${d.label})`, () => startRun(app, 'expedition', diff, false), {
+        description: 'Begin the expedition.',
+        confirm: exists ? { title: 'Replace your saved expedition?', body: 'Your current expedition will be lost. Settings are kept.', confirmLabel: 'Replace and launch' } : undefined,
+        danger: exists,
+      }),
+      group('launch-diff', `Difficulty: ${d.label}`, DIFFS.map((x) =>
+        action(`launch-d-${x.id}`, `${x.label}${x.id === diff ? ' (selected)' : ''}`, () => {
+          app.ui.difficulty = x.id;
+          app.announce(`${x.label} selected.`);
+          app.go(launchScreen, { focus: 'launch-start' });
+        }, { description: x.text }),
+      ), 'Story, Standard or Hard.'),
+      action('launch-back', 'Back to title', () => app.go(titleScreen)),
+    ],
+  };
+};
+
+// ------------------------------------------------------------------ controls practice (tutorial step 0)
+
+export const controlsPracticeScreen: ScreenFn = (app) => {
+  const one = app.settings.inputMode === 'one';
+  const tries = (app.ui.practice as number) ?? 0;
+  return {
+    id: 'practice',
+    title: 'Tutorial: controls',
+    backdrop: 'deep_space',
+    hint: one
+      ? 'Wait until "Ready" is highlighted, then press your switch once.'
+      : 'Press Next until "Ready" is highlighted, then press Select.',
+    body: `
+      <p class="lede">Every decision in DEAD SIGNAL is one highlighted choice. Nothing is timed. Nothing happens until you choose.</p>
+      <p>${one ? 'You are using <strong>one switch</strong>: choices light up one after another, and your switch picks the lit one.' : 'You are using <strong>two switches</strong>: Next moves the highlight, Select picks it.'}</p>
+      <p>Practise below. Picking a practice item is harmless.${tries ? ` You have practised ${tries} time${tries > 1 ? 's' : ''}.` : ''}</p>`,
+    menu: [
+      action('prac-a', 'Practice: pick me', () => {
+        app.ui.practice = tries + 1;
+        app.announce('Nicely done. That is all there is to it.');
+      }, { description: 'Harmless. Try it.' }),
+      action('prac-b', 'Practice: or pick me', () => {
+        app.ui.practice = tries + 1;
+        app.announce('Good. Any time you change your mind, Back and Cancel are always there.');
+      }),
+      action('prac-ready', 'Ready — go to the bridge', () => setView(app, 'main')),
+    ],
+  };
+};
+
+// ------------------------------------------------------------------ dispatcher
+
+export const playScreen: ScreenFn = (app) => {
+  if (!session) return titleScreen(app);
+  const s = session.state;
+  if (s.phase === 'ended') return debriefScreen(app);
+  const v = view(app);
+  if (v === 'pause') return pauseScreen(app);
+  if (s.phase === 'combat') return withHint(app, combatScreen(app, session, (a) => act(app, a)));
+  if (v === 'ship') return withHint(app, shipScreen(app));
+  if (v === 'crew') return withHint(app, crewScreen(app));
+  if (v === 'journal') return journalScreen(app);
+  if (s.phase === 'encounter') return withHint(app, encounterScreen(app));
+  if (v === 'nav') return withHint(app, navScreen(app));
+  return withHint(app, bridgeScreen(app));
+};
+
+function withHint(app: App, v: ScreenView): ScreenView {
+  if (!session) return v;
+  const show = session.state.tutorial || app.settings.hints;
+  if (show && app.settings.hints) v.hint = hintFor(session.state, v.id);
+  return v;
+}
+
+function common(s: GameState): Pick<ScreenView, 'status'> {
+  return { status: statusBar(s) };
+}
+
+const backToBridge = (app: App) => action('back-main', 'Back', () => setView(app, 'main'));
+
+// ------------------------------------------------------------------ bridge
+
+function alerts(s: GameState): string[] {
+  const out: string[] = [];
+  const st = strandedState(s);
+  if (st === 'tow') out.push(`Not enough fuel for any jump. Emergency tow available once: +${TOW.fuel} fuel for ${TOW.scrap} scrap.`);
+  if (s.ship.hull <= 10) out.push(`Hull critical: ${s.ship.hull}/${s.ship.hullMax}.`);
+  if (s.ship.oxygen <= 3) out.push(`Oxygen low: ${s.ship.oxygen}/${s.ship.oxygenMax}.`);
+  if (!systemWorking(s, 'life_support')) out.push('Life support is off: oxygen falls by 2 on each arrival.');
+  if (s.ship.systems.bridge.integrity === 0) out.push('Bridge destroyed: you cannot jump until it is repaired.');
+  for (const c of s.crew) if (c.status === 'down') out.push(`${c.name} is incapacitated: treat them (Crew) before ${2 - c.downJumps} more jump(s).`);
+  for (const c of s.crew) if (c.pendingLevelUps) out.push(`${c.name} can level up (Crew).`);
+  if (s.inventory.supplies < Math.ceil(s.crew.filter((c) => c.status !== 'dead').length / 3)) out.push('Out of supplies: the next jump will hurt the crew.');
+  if (s.debt) out.push(`Tow debt: ${s.debt} scrap owed at the next dock.`);
+  return out;
+}
+
+function bridgeScreen(app: App): ScreenView {
+  const s = session!.state;
+  const node = SECTORS[s.sectorId].nodes[s.nodeId];
+  const al = alerts(s);
+  const menu: MenuNode[] = [
+    action('br-nav', 'Navigate', () => setView(app, 'nav'), { description: `Choose the next jump. ${node.edges.length} route${node.edges.length === 1 ? '' : 's'} from here.` }),
+    action('br-ship', 'Ship', () => setView(app, 'ship'), { description: 'Power, repairs, systems.' }),
+    action('br-crew', 'Crew', () => setView(app, 'crew'), { description: 'Stations, treatment, rest, level-ups.' }),
+    action('br-journal', 'Journal', () => setView(app, 'journal'), { description: 'Objective, clues, factions, full log.' }),
+  ];
+  if (isDockHere(s)) menu.push(action('br-dock', 'Visit the dock again', () => act(app, { type: 'REVISIT_DOCK' }), { description: 'Trade and repair at Lantern Yard.' }));
+  if (strandedState(s) === 'tow') {
+    menu.push(action('br-tow', 'Call the emergency tow', () => act(app, { type: 'TOW' }), {
+      description: `Once per run: +${TOW.fuel} fuel, costs ${TOW.scrap} scrap (owed at the next dock if you are short).`,
+      confirm: { title: 'Call the emergency tow?', body: `This can be done only once per run. You gain ${TOW.fuel} fuel and pay ${TOW.scrap} scrap (any shortfall becomes debt at the next dock).`, confirmLabel: 'Call the tow' },
+    }));
+  }
+  menu.push(action('br-pause', 'Pause menu', () => setView(app, 'pause'), { description: 'Settings, save and quit.' }));
+  return {
+    id: 'game-bridge',
+    title: 'Bridge',
+    ...common(s),
+    backdrop: 'deep_space',
+    body: `
+      ${goalLine(s)}
+      ${al.length ? `<div class="alerts" role="group" aria-label="Alerts"><h2 class="h-small">Alerts</h2><ul>${al.map((a) => `<li>⚠ ${esc(a)}</li>`).join('')}</ul></div>` : ''}
+      <p class="scan"><span class="tag">Sensors</span> ${esc(node.scan)}</p>
+      ${cutaway(s)}
+      ${recentLog(s, 5)}`,
+    menu,
+    focus: 'br-nav',
+  };
+}
+
+// ------------------------------------------------------------------ navigation
+
+function hazardText(h: string): string {
+  return h === 'low' ? 'low danger' : h === 'medium' ? 'medium danger' : 'high danger';
+}
+
+function navScreen(app: App): ScreenView {
+  const s = session!.state;
+  const sec = SECTORS[s.sectorId];
+  const node = sec.nodes[s.nodeId];
+  const routes = node.edges.map((e) => {
+    const t = sec.nodes[e.to];
+    const p = previewJump(s, e);
+    const next = t.edges.map((n) => sec.nodes[n.to].name);
+    const problem = session!.problem({ type: 'JUMP', to: e.to });
+    return { e, t, p, next, problem };
+  });
+  const rows = routes
+    .map(({ e, t, p, next }) => `<tr><th scope="row">${esc(t.name)}</th><td>${p.fuel} fuel${p.fuel !== e.fuel ? ` (Navigator −1)` : ''}, ${p.supplies} supplies</td><td>${hazardText(e.hazard)}</td><td>${e.reward === 'none' ? 'no salvage expected' : `${e.reward} reward`}</td><td>${esc(e.note)}</td><td>${next.length ? esc(next.join(', ')) : 'Final destination'}</td></tr>`)
+    .join('');
+  return {
+    id: 'game-nav',
+    title: 'Navigation',
+    ...common(s),
+    backdrop: 'deep_space',
+    body: `
+      ${goalLine(s)}
+      ${routeMap(s)}
+      ${routes.length ? `<table class="sys-table"><caption>Routes from ${esc(node.name)}. You have ${s.inventory.fuel} fuel and ${s.inventory.supplies} supplies. Each jump uses 1 supply per 3 living crew (rounded up). What waits at each place is unknown until you arrive.</caption>
+      <thead><tr><th scope="col">Destination</th><th scope="col">Cost</th><th scope="col">Danger</th><th scope="col">Estimated reward</th><th scope="col">Sensor note</th><th scope="col">Next hop</th></tr></thead><tbody>${rows}</tbody></table>` : '<p>No routes onward from here.</p>'}`,
+    focus: routes[0] ? `nav-${routes[0].e.to}` : 'back-main',
+    menu: [
+      ...routes.map(({ e, t, p, problem }) =>
+        action(`nav-${e.to}`, `Jump to ${t.name}`, () => {
+          app.play('select');
+          act(app, { type: 'JUMP', to: e.to });
+        }, {
+          enabled: !problem,
+          disabledReason: problem ?? undefined,
+          description: `${p.fuel} fuel, ${p.supplies} supplies, ${hazardText(e.hazard)}. ${e.note}`,
+          confirm: {
+            title: `Jump to ${t.name}?`,
+            body: `Costs ${p.fuel} fuel (${s.inventory.fuel} → ${s.inventory.fuel - p.fuel}) and ${p.supplies} supplies (${s.inventory.supplies} → ${s.inventory.supplies - p.supplies}). Oxygen ${p.oxygenChange > 0 ? '+' : ''}${p.oxygenChange} on arrival. ${hazardText(e.hazard)}. ${p.warnings.join(' ')}`,
+            confirmLabel: 'Jump',
+          },
+        }),
+      ),
+      backToBridge(app),
+    ],
+  };
+}
+
+// ------------------------------------------------------------------ ship
+
+function shipScreen(app: App): ScreenView {
+  const s = session!.state;
+  const power: MenuNode[] = POWERED.map((id) => {
+    const sys = s.ship.systems[id];
+    const max = maxPowerFor(s, id);
+    const opts = Array.from({ length: (sys.integrity > 0 ? max : 0) + 1 }, (_, n) => n).filter((n) => n !== sys.power);
+    return group(`pw-${id}`, `${SYSTEM_NAMES[id]}: power ${sys.power}/${max}`, opts.map((n) => {
+      const problem = session!.problem({ type: 'SET_POWER', system: id, power: n });
+      return action(`pw-${id}-${n}`, `Set ${SYSTEM_NAMES[id]} to ${n}`, () => act(app, { type: 'SET_POWER', system: id, power: n }), {
+        enabled: !problem,
+        disabledReason: problem ?? undefined,
+        description: powerEffect(id, n),
+      });
+    }), sys.integrity <= 0 ? 'Destroyed: repair it first.' : powerEffect(id, sys.power));
+  });
+  const damaged = SYSTEM_IDS.filter((id) => s.ship.systems[id].integrity < 3);
+  const repairs: MenuNode[] = damaged.map((id) => {
+    const problem = session!.problem({ type: 'REPAIR', system: id });
+    return action(`rp-${id}`, `Repair ${SYSTEM_NAMES[id]} (${s.ship.systems[id].integrity}/3)`, () => act(app, { type: 'REPAIR', system: id }), {
+      enabled: !problem,
+      disabledReason: problem ?? undefined,
+      description: 'Costs 1 spare part. Restores 1 integrity, or 2 with a conscious engineer (engineering 2+).',
+    });
+  });
+  const inEnc = s.phase === 'encounter';
+  return {
+    id: 'game-ship',
+    title: 'Ship: Wayfarer',
+    ...common(s),
+    backdrop: 'deep_space',
+    body: `
+      <p>Power comes from the reactor (capacity ${reactorCapacity(s)}: 6 when intact, 4/2/0 when damaged). Systems only work with power. Changing power outside combat is free. Repairs restore system integrity; hull is repaired at docks.</p>
+      ${cutaway(s)}
+      ${systemsTable(s)}
+      <p>Spare parts: ${s.inventory.parts}. Free reactor power: ${freePower(s)}.</p>`,
+    menu: [
+      group('ship-power', `Power (${powerUsed(s)}/${reactorCapacity(s)} used)`, power, 'Move reactor power between systems.'),
+      group('ship-repair', `Repair (${s.inventory.parts} parts)`, repairs.length ? repairs : [action('rp-none', 'Nothing is damaged', () => undefined, { enabled: false, disabledReason: 'All systems are intact.' })], 'Spend spare parts to restore integrity.'),
+      action('back-main', inEnc ? 'Back to the encounter' : 'Back to bridge', () => setView(app, 'main')),
+    ],
+  };
+}
+
+export function powerEffect(id: string, n: number): string {
+  switch (id) {
+    case 'weapons':
+      return n === 0 ? 'Laser offline.' : n === 1 ? 'Laser fires for 3.' : 'Laser fires for 5.';
+    case 'shields':
+      return n === 0 ? 'Shields do not regenerate.' : `Shields regenerate ${n} per combat round (max 4).`;
+    case 'engines':
+      return n === 0 ? 'No evasion or retreat.' : n === 1 ? 'Retreat possible; evasion −2 damage.' : 'Retreat possible; evasion −3 damage.';
+    case 'life_support':
+      return n === 0 ? 'Oxygen falls (−2 per stop, −2 per combat round).' : 'Oxygen recovers (+2 per stop, +1 per combat round).';
+    case 'medbay':
+      return n === 0 ? 'Treatment costs 1 supplies; no combat healing.' : 'Free treatment once per crew per stop; combat healing possible.';
+  }
+  return '';
+}
+
+// ------------------------------------------------------------------ crew
+
+function crewScreen(app: App): ScreenView {
+  const s = session!.state;
+  const members = s.crew.filter((c) => c.status !== 'dead');
+  const open = app.openGroups[0]?.startsWith('cr-') ? app.openGroups[0].slice(3) : null;
+  const sel = open ?? (app.ui.crewSel as string) ?? members[0]?.id;
+  const cur = s.crew.find((c) => c.id === sel) ?? members[0];
+  const menu: MenuNode[] = members.map((c) => {
+    const assign = STATIONS.map((st) => {
+      const p = session!.problem({ type: 'ASSIGN', crewId: c.id, station: st });
+      const occ = s.crew.find((x) => x.station === st && x.id !== c.id);
+      return action(`as-${c.id}-${st}`, `${SYSTEM_NAMES[st]} (${STATION_ROLE[st]})`, () => act(app, { type: 'ASSIGN', crewId: c.id, station: st }), {
+        enabled: !p,
+        disabledReason: p ?? undefined,
+        description: occ ? `Swaps with ${occ.name}.` : 'Station is empty.',
+      });
+    });
+    const pStandby = session!.problem({ type: 'ASSIGN', crewId: c.id, station: null });
+    assign.push(action(`as-${c.id}-none`, 'Standby (no station)', () => act(app, { type: 'ASSIGN', crewId: c.id, station: null }), { enabled: !pStandby, disabledReason: pStandby ?? undefined }));
+    const treatP = session!.problem({ type: 'TREAT', crewId: c.id });
+    const restP = session!.problem({ type: 'REST', crewId: c.id });
+    const items: MenuNode[] = [
+      action(`cr-view-${c.id}`, `Show ${c.name.split(' ')[0]}'s details`, () => {
+        app.ui.crewSel = c.id;
+        app.announce(`${c.name}. HP ${c.hp} of ${c.hpMax}. Morale ${c.morale}. Fatigue ${c.fatigue}. ${c.station ? 'Station ' + SYSTEM_NAMES[c.station] : 'Standby'}.`);
+      }),
+      group(`cr-assign-${c.id}`, `Assign station (now ${c.station ? SYSTEM_NAMES[c.station] : 'standby'})`, assign, 'One crew member per station.'),
+      action(`cr-treat-${c.id}`, `Treat (HP ${c.hp}/${c.hpMax})`, () => act(app, { type: 'TREAT', crewId: c.id }), {
+        enabled: !treatP,
+        disabledReason: treatP ?? undefined,
+        description: systemWorking(s, 'medbay') ? 'Medbay is powered: free once per crew member per stop, then 1 supplies. Restores 3 HP (+1 with a medic).' : 'Medbay unpowered: costs 1 supplies. Restores 3 HP (+1 with a medic).',
+      }),
+      action(`cr-rest-${c.id}`, `Rest (fatigue ${c.fatigue}/5)`, () => act(app, { type: 'REST', crewId: c.id }), {
+        enabled: !restP,
+        disabledReason: restP ?? undefined,
+        description: isDockHere(s) ? 'Free at the dock: fatigue to 0.' : 'Costs 1 supplies: fatigue −2.',
+      }),
+    ];
+    if (c.pendingLevelUps) items.push(levelUpGroup(app, c.id));
+    return group(`cr-${c.id}`, `${c.name} — ${c.status === 'down' ? 'INCAPACITATED' : `HP ${c.hp}/${c.hpMax}`}${c.pendingLevelUps ? ', level-up ready' : ''}`, items, `${c.role}. ${c.station ? SYSTEM_NAMES[c.station] : 'Standby'}.`);
+  });
+  menu.push(action('back-main', s.phase === 'encounter' ? 'Back to the encounter' : 'Back to bridge', () => setView(app, 'main')));
+  return {
+    id: 'game-crew',
+    title: 'Crew',
+    ...common(s),
+    backdrop: 'deep_space',
+    body: `
+      <p>Each station gives its crew member's skill bonus to that system: Bridge (pilot: evasion), Weapons (gunner: +1 laser damage at gunnery 2), Engines, Shields, Medbay (medic). Fatigue 4+ turns skill bonuses off. Incapacitated crew must be treated within 3 combat rounds or 2 jumps.</p>
+      ${cur ? crewCard(cur, true) : ''}
+      <h2 class="h-small">Whole crew</h2>
+      ${s.crew.map((c) => crewCard(c)).join('')}`,
+    menu,
+  };
+}
+
+function levelUpGroup(app: App, crewId: string): MenuNode {
+  const c = session!.state.crew.find((x) => x.id === crewId)!;
+  const skills = SKILLS.filter((k) => c.skills[k] < 5).map((k: SkillId) =>
+    action(`lv-${crewId}-${k}`, `+1 ${k} (now ${c.skills[k]})`, () => act(app, { type: 'LEVEL_UP', crewId, pick: { skill: k } })),
+  );
+  const perks = (Object.keys(PERKS) as PerkId[]).filter((p) => !c.perks.includes(p)).map((p) =>
+    action(`lv-${crewId}-${p}`, PERKS[p].name, () => act(app, { type: 'LEVEL_UP', crewId, pick: { perk: p } }), { description: PERKS[p].text }),
+  );
+  return group(`cr-lv-${crewId}`, 'Level up (choose one)', [group(`lv-sk-${crewId}`, 'Improve a skill', skills), group(`lv-pk-${crewId}`, 'Learn a perk', perks)], 'You can also leave this for later.');
+}
+
+// ------------------------------------------------------------------ journal
+
+function journalScreen(app: App): ScreenView {
+  const s = session!.state;
+  const clueText: Record<string, string> = {
+    relay_log: 'Relay log (from the Kestrel): relay traffic stopped all at once, as if on command. It holds restart codes.',
+    echo_map: 'Echo map (from the signal echo): the transmission is being re-broadcast by Relay Kappa-7.',
+    crew_manifest: 'Crew manifest (from the Tamsin): a relay technician headed for Kappa-7 and never came back.',
+    source_key: 'Source key.',
+  };
+  const fac = { authority: 'Relay Authority', haulers: 'Free Haulers', choir: 'Choir of Silence' };
+  return {
+    id: 'game-journal',
+    title: 'Journal',
+    ...common(s),
+    backdrop: 'plain',
+    body: `
+      ${goalLine(s)}
+      <h2 class="h-small">Clues (${s.clues.length})</h2>
+      ${s.clues.length ? `<ul>${s.clues.map((c) => `<li>${esc(clueText[c])}</li>`).join('')}</ul>` : '<p>No clues yet. Clues unlock options at the end of the voyage.</p>'}
+      <h2 class="h-small">Factions</h2>
+      <ul>${(Object.keys(fac) as (keyof typeof fac)[]).map((k) => `<li>${fac[k]}: ${s.factionStanding[k] > 0 ? '+' : ''}${s.factionStanding[k]} (range −3 to +3; at +2 or more, prices drop)</li>`).join('')}</ul>
+      <h2 class="h-small">Run</h2>
+      <p>Difficulty ${esc(s.difficulty)}. Seed ${s.seed}. Jumps ${s.turn}. Enemies defeated ${s.stats.enemiesDefeated}.</p>
+      <section class="logbox"><h2 class="h-small">Full log</h2><ol>${s.log.slice().reverse().map((l) => `<li class="tone-${l.tone}">${esc(l.text)}</li>`).join('')}</ol></section>`,
+    menu: [action('back-main', 'Back', () => setView(app, 'main'))],
+  };
+}
+
+// ------------------------------------------------------------------ encounter
+
+/** ART05 named-crew scenes only show if the depicted crew are aboard and conscious. */
+function sceneArt(s: GameState, art: string): string {
+  const alt: Record<string, { art: string; crew: string[] }> = {
+    'events/derelict.png': { art: 'events/salvage_boarding.png', crew: ['nia'] },
+  };
+  const a = alt[art];
+  if (a && a.crew.every((id) => s.crew.some((c) => c.id === id && c.status === 'ok'))) return a.art;
+  return art;
+}
+
+function encounterScreen(app: App): ScreenView {
+  const s = session!.state;
+  const enc = s.encounter!;
+  const def = encounterDef(s)!;
+  const scene = def.scenes[enc.sceneId];
+  if (scene.shop) return dockScreen(app);
+  const menu: MenuNode[] = [];
+  if (enc.done) {
+    menu.push(action('enc-continue', 'Continue to the bridge', () => act(app, { type: 'LEAVE' }), { description: 'Back to the bridge to plan your next jump.' }));
+  } else {
+    for (const ch of visibleChoices(s)) {
+      const p = choiceProblem(s, ch);
+      menu.push(action(`ch-${ch.id}`, ch.label, () => act(app, { type: 'CHOOSE', choiceId: ch.id }), {
+        enabled: !p,
+        disabledReason: p ?? undefined,
+        description: choicePreview(s, ch),
+      }));
+    }
+  }
+  menu.push(group('enc-more', 'Ship, crew and pause', [
+    action('enc-ship', 'Ship', () => setView(app, 'ship')),
+    action('enc-crew', 'Crew', () => setView(app, 'crew')),
+    action('enc-journal', 'Journal', () => setView(app, 'journal')),
+    action('enc-pause', 'Pause menu', () => setView(app, 'pause')),
+  ], 'Check the ship or crew before deciding. Looking is free.'));
+  return {
+    id: `game-enc-${enc.id}-${enc.sceneId}-${enc.done ? 'done' : 'open'}`,
+    title: def.title,
+    ...common(s),
+    backdrop: def.backdrop,
+    body: `
+      ${img(sceneArt(s, def.art), def.title, 'scene')}
+      ${scene.speaker ? `<p class="speaker">${esc(scene.speaker)}</p>` : ''}
+      ${paras(scene.text)}
+      ${enc.resultText ? `<div class="result" role="status"><h2 class="h-small">Result</h2>${paras(enc.resultText)}</div>` : ''}
+      ${enc.done ? '' : '<p class="note">Costs and risks are shown on each choice. Looking at the ship, crew or journal costs nothing.</p>'}`,
+    intro: `${def.title}. ${scene.text}`,
+    menu,
+  };
+}
+
+function dockScreen(app: App): ScreenView {
+  const s = session!.state;
+  const buy = (item: 'fuel' | 'supplies' | 'parts' | 'hull' | 'recruit', label: string, qty = 1, desc = '') => {
+    const p = session!.problem({ type: 'BUY', item, qty });
+    const price = shopPrice(s, item);
+    const total = item === 'hull' ? price * qty : price + PRICES[item] * (qty - 1);
+    return action(`buy-${item}-${qty}`, `${label} — ${total} scrap`, () => act(app, { type: 'BUY', item, qty }), {
+      enabled: !p,
+      disabledReason: p ?? undefined,
+      description: `${desc}${desc ? ' ' : ''}Stock ${stockLeft(s, item) > 50 ? 'unlimited' : stockLeft(s, item)}. You have ${s.inventory.scrap} scrap.`,
+    });
+  };
+  const missing = s.ship.hullMax - s.ship.hull;
+  const sellP = session!.problem({ type: 'SELL', item: 'parts' });
+  const debtP = session!.problem({ type: 'PAY_DEBT' });
+  const recruit = CREW_DEFS[DOCK_RECRUIT];
+  const menu: MenuNode[] = [
+    group('dock-buy', 'Buy fuel, supplies, parts', [
+      buy('fuel', 'Buy 1 fuel'),
+      buy('supplies', 'Buy 1 supplies'),
+      buy('supplies', 'Buy 3 supplies', 3),
+      buy('parts', 'Buy 1 spare part'),
+    ], `Fuel ${PRICES.fuel}, supplies ${PRICES.supplies}, spare part ${PRICES.parts} scrap.`),
+    group('dock-hull', `Repair hull (${s.ship.hull}/${s.ship.hullMax})`, [
+      buy('hull', 'Repair 1 hull', 1),
+      buy('hull', 'Repair 5 hull', Math.min(5, Math.max(1, missing))),
+      buy('hull', `Repair all ${missing} hull`, Math.max(1, missing)),
+    ], `${PRICES.hull} scrap per hull point.`),
+    buy('recruit', `Hire ${recruit.name} (${recruit.role})`, 1, 'Navigator; navigation 2, diplomacy 2.'),
+    action('dock-sell', `Sell 1 spare part — +${PRICES.sellParts} scrap`, () => act(app, { type: 'SELL', item: 'parts' }), { enabled: !sellP, disabledReason: sellP ?? undefined }),
+  ];
+  if (s.debt) menu.unshift(action('dock-debt', `Pay tow debt (${s.debt} scrap)`, () => act(app, { type: 'PAY_DEBT' }), { enabled: !debtP, disabledReason: debtP ?? undefined }));
+  menu.push(group('dock-more', 'Ship, crew, pause', [
+    action('enc-ship', 'Ship (repair systems, power)', () => setView(app, 'ship')),
+    action('enc-crew', 'Crew (rest free here, treat)', () => setView(app, 'crew')),
+    action('enc-journal', 'Journal', () => setView(app, 'journal')),
+    action('enc-pause', 'Pause menu', () => setView(app, 'pause')),
+  ]));
+  menu.push(action('dock-leave', 'Undock', () => act(app, { type: 'LEAVE' }), { description: 'Return to the bridge. You can dock again before jumping.' }));
+  const def = encounterDef(s)!;
+  return {
+    id: 'game-dock',
+    title: def.title,
+    ...common(s),
+    backdrop: def.backdrop,
+    body: `
+      ${img(def.art, def.title, 'scene')}
+      <p class="speaker">${esc(def.scenes.shop.speaker ?? '')}</p>
+      ${paras(def.scenes.shop.text)}
+      <dl class="kv">
+        <dt>Your scrap</dt><dd>${s.inventory.scrap}${s.debt ? ` (owing ${s.debt})` : ''}</dd>
+        <dt>Prices</dt><dd>Fuel ${shopPrice(s, 'fuel')}, supplies ${shopPrice(s, 'supplies')}, spare part ${shopPrice(s, 'parts')}, hull ${shopPrice(s, 'hull')} per point, hire ${shopPrice(s, 'recruit')}. Sell a part for ${PRICES.sellParts}.</dd>
+        <dt>Crew rest</dt><dd>Resting at the dock is free and clears all fatigue (Crew screen).</dd>
+      </dl>`,
+    menu,
+  };
+}
+
+// ------------------------------------------------------------------ pause
+
+function pauseScreen(app: App): ScreenView {
+  const s = session!.state;
+  const label = session!.slot === 'tutorial' ? 'tutorial' : 'expedition';
+  const back: ScreenFn = (a) => {
+    a.ui.view = 'pause';
+    return playScreen(a);
+  };
+  return {
+    id: 'game-pause',
+    title: 'Paused',
+    ...common(s),
+    backdrop: 'plain',
+    body: `<p>The game is saved automatically after every decision. Nothing happens while you are here.</p>
+      <p>${esc(session!.saveFailed ? 'Warning: the last save failed (browser storage unavailable or full). Your progress may not survive closing the page.' : 'Last decision saved.')}</p>`,
+    focus: 'pa-resume',
+    menu: [
+      action('pa-resume', 'Resume', () => setView(app, 'main')),
+      action('pa-settings', 'Settings', () => app.go(settingsScreen(back, 'Back to pause menu'))),
+      action('pa-replay', 'Repeat last message', () => {
+        const t = session!.lastReport.join(' ') || 'Nothing to repeat yet.';
+        app.announce(t);
+      }, { description: 'Reads the last result again.' }),
+      action('pa-hints', `Hints: ${app.settings.hints ? 'on' : 'off'}`, () => app.updateSettings({ hints: !app.settings.hints })),
+      action('pa-quit', 'Save and return to title', () => {
+        session = null;
+        app.go(titleScreen);
+      }, { description: `Your ${label} is kept; choose Continue to return.` }),
+      action('pa-abandon', `Abandon this ${label}`, () => {
+        store.clear(session!.slot);
+        session = null;
+        app.go(titleScreen);
+      }, {
+        danger: true,
+        confirm: { title: `Abandon this ${label}?`, body: 'The save will be deleted and cannot be recovered. Settings are kept.', confirmLabel: 'Abandon' },
+      }),
+    ],
+  };
+}
+
+// ------------------------------------------------------------------ debrief
+
+function debriefScreen(app: App): ScreenView {
+  const s = session!.state;
+  const r = s.result!;
+  const sec = SECTORS[s.sectorId];
+  const route = s.stats.route.map((id) => sec.nodes[id]?.name ?? id).join(' → ');
+  const fate = s.crew.map((c) => `<li>${esc(c.name)} (${esc(c.role)}): ${c.status === 'dead' ? '<strong>lost</strong>. Remembered.' : c.status === 'down' ? 'incapacitated, carried home' : `alive, level ${c.level}`}</li>`).join('');
+  const tut = s.tutorial;
+  return {
+    id: 'game-debrief',
+    title: r.outcome === 'victory' ? 'Debrief: expedition complete' : 'Debrief: expedition lost',
+    status: statusBar(s),
+    backdrop: r.ending ? 'relay_field' : 'deep_space',
+    body: `
+      <h2 class="ending-title">${esc(r.title)}</h2>
+      ${paras(r.text)}
+      ${r.ending ? `<p class="note">Ending: ${esc(r.ending)}. Other endings exist: ${Object.keys(ENDINGS).filter((k) => k !== r.ending).join(', ')}. Clues you find unlock them.</p>` : ''}
+      <h2 class="h-small">Crew</h2><ul>${fate}</ul>
+      <h2 class="h-small">Route</h2><p>${esc(route)}</p>
+      <h2 class="h-small">Run statistics</h2>
+      <dl class="kv">
+        <dt>Difficulty</dt><dd>${esc(s.difficulty)}</dd>
+        <dt>Jumps</dt><dd>${s.stats.jumps}</dd>
+        <dt>Fuel used</dt><dd>${s.stats.fuelUsed}</dd>
+        <dt>Supplies used</dt><dd>${s.stats.suppliesUsed}</dd>
+        <dt>Scrap earned</dt><dd>${s.stats.scrapEarned}</dd>
+        <dt>Enemies defeated</dt><dd>${s.stats.enemiesDefeated}</dd>
+        <dt>Retreats</dt><dd>${s.stats.retreats}</dd>
+        <dt>Hull damage taken</dt><dd>${s.stats.hullLost}</dd>
+        <dt>Clues found</dt><dd>${s.clues.length} of 3</dd>
+      </dl>`,
+    intro: `${r.title}. ${r.text}`,
+    focus: 'db-new',
+    menu: [
+      action('db-new', tut ? 'Start a real expedition' : 'New expedition', () => {
+        store.clear(session!.slot);
+        session = null;
+        app.go(launchScreen);
+      }),
+      action('db-title', 'Return to title', () => {
+        store.clear(session!.slot);
+        session = null;
+        app.go(titleScreen);
+      }),
+    ],
+  };
+}
+
+// ------------------------------------------------------------------ save recovery
+
+function recoveryScreen(slot: SlotKind, error: string, raw: string): ScreenFn {
+  return (app) => {
+    const backup = store.loadBackup(slot);
+    return {
+      id: 'recovery',
+      title: 'Save problem',
+      backdrop: 'plain',
+      body: `<p>Your saved ${slot} could not be loaded: <strong>${esc(error)}</strong></p>
+        <p>Nothing has been deleted. ${backup ? 'A last-known-good copy from one decision earlier is available.' : 'No backup copy is available.'}</p>`,
+      menu: [
+        action('rec-backup', 'Load the last good copy', () => {
+          const st = store.restoreBackup(slot);
+          if (st) continueRun(app, slot);
+        }, { enabled: !!backup, disabledReason: 'No backup copy exists.' }),
+        action('rec-show', 'Show the damaged save data', () => {
+          app.openModal({
+            id: 'raw',
+            title: 'Damaged save data',
+            body: `<p>Copy this text if you want to keep it or report the problem.</p><textarea readonly rows="6" class="rawsave" aria-label="Damaged save data">${esc(raw.slice(0, 20000))}</textarea>`,
+            menu: [action('raw-ok', 'Close', () => undefined)],
+          });
+        }),
+        action('rec-delete', 'Delete it and go to the title', () => {
+          store.clear(slot);
+          app.go(titleScreen);
+        }, { danger: true, confirm: { title: 'Delete the damaged save?', body: 'This cannot be undone.', confirmLabel: 'Delete' } }),
+        action('rec-back', 'Back to title (keep everything)', () => app.go(titleScreen)),
+      ],
+    };
+  };
+}
+
+export { ENCOUNTERS, TRAITS, jumpFuelCost };

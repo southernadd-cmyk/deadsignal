@@ -1,0 +1,579 @@
+/**
+ * Order-based tactical combat (plan section 6). Each round: the enemy's intent is
+ * telegraphed; the player queues up to 2 command points of orders; Commit resolves
+ * player orders in sequence, then the enemy intent (if it survives and was not
+ * interrupted), then oxygen/crew effects, then shield regeneration.
+ */
+import { ENEMIES, type IntentDef, toIntent } from '../content/enemies';
+import { SECTORS } from '../content/sectors';
+import {
+  atStation,
+  changeIntegrity,
+  checkDefeat,
+  conscious,
+  crewById,
+  damageCrew,
+  enforcePower,
+  freePower,
+  grantXp,
+  healCrew,
+  isPowered,
+  killCrew,
+  log,
+  maxPowerFor,
+  shieldCap,
+  skillBonusActive,
+  SYSTEM_MAX_INTEGRITY,
+  systemWorking,
+} from './core';
+import { Rng } from './rng';
+import { travelAlong } from './travel';
+import {
+  type CombatState,
+  type FireTarget,
+  type GameEvent,
+  type GameState,
+  type Intent,
+  type Order,
+  type PoweredSystem,
+  type StationId,
+  type SystemId,
+  SYSTEM_NAMES,
+} from './types';
+
+export const CP_PER_ROUND = 2;
+const BRACE = 3;
+const MARK_BONUS = 2;
+
+export function orderCost(o: Order): number {
+  return o.kind === 'retreat' ? 2 : 1;
+}
+
+export function cpUsed(c: CombatState): number {
+  return c.queued.reduce((n, o) => n + orderCost(o), 0);
+}
+
+export function enemyDamage(s: GameState, base: number): number {
+  if (base <= 0) return 0;
+  if (s.difficulty === 'story') return Math.max(1, base - 1);
+  if (s.difficulty === 'hard') return base + 1;
+  return base;
+}
+
+function patternAt(defId: string, index: number): IntentDef {
+  const def = ENEMIES[defId];
+  return def.pattern[index % def.pattern.length];
+}
+
+/** The intent an enemy will show for a given pattern step, given its current state. */
+export function intentFor(s: GameState, c: CombatState, index: number): Intent {
+  const def = ENEMIES[c.enemy.defId];
+  const e = c.enemy;
+  if (def.canFlee && e.hull <= 3 && e.systems.engines > 0) {
+    return { ...toIntent({ kind: 'flee', name: 'Attempting to flee' }), note: 'Hull critical. It will escape at the end of this round unless destroyed or its engines are knocked out.' };
+  }
+  const base = patternAt(e.defId, index);
+  if (base.kind === 'attack' && e.systems.weapons <= 0) {
+    return { ...toIntent({ kind: 'repair', name: 'Repair weapons', amount: 1 }), note: 'Its weapons are destroyed, so it is repairing them (+1 integrity) instead of attacking.' };
+  }
+  const it = toIntent(base);
+  it.damage = enemyDamage(s, it.damage);
+  return it;
+}
+
+export function describeIntent(it: Intent): string {
+  switch (it.kind) {
+    case 'attack':
+      return `${it.name}: ${it.damage} damage at your ${SYSTEM_NAMES[it.target ?? 'bridge']}. On a hull hit, ${SYSTEM_NAMES[it.target ?? 'bridge']} loses ${it.systemDamage} integrity and its crew takes 1 damage. Brace, evade or shields reduce it.`;
+    case 'recharge':
+      return `${it.name}: +${it.amount} enemy shield. No attack this round.`;
+    case 'repair':
+      return `${it.name}. ${it.note}`;
+    case 'flee':
+      return `${it.name}. ${it.note}`;
+  }
+}
+
+export function startCombat(s: GameState, events: GameEvent[], enemyId: string, rng: Rng): void {
+  const def = ENEMIES[enemyId];
+  const c: CombatState = {
+    enemy: {
+      defId: def.id,
+      name: def.name,
+      hull: def.hull,
+      hullMax: def.hull,
+      shield: def.shield,
+      shieldMax: def.shield,
+      systems: { ...def.systems },
+    },
+    round: 1,
+    patternIndex: 0,
+    intent: null as unknown as Intent,
+    revealedThrough: 1,
+    queued: [],
+    markExpiresRound: 0,
+    patchUsed: false,
+    rewards: {
+      scrap: rng.int(def.reward.scrap[0], def.reward.scrap[1]),
+      fuel: rng.int(def.reward.fuel[0], def.reward.fuel[1]),
+      parts: rng.int(def.reward.parts[0], def.reward.parts[1]),
+    },
+    lastReport: [],
+    contributions: [],
+  };
+  s.combat = c;
+  c.intent = intentFor(s, c, 0);
+  s.phase = 'combat';
+  for (const cr of s.crew) cr.usedThisEncounter = [];
+  log(s, events, `Combat with ${def.name}. Enemy intent: ${describeIntent(c.intent)}`, 'warn');
+  events.push({ kind: 'sfx', text: '', sfx: 'alarm' });
+}
+
+/** Future intents the player can see (current round plus any revealed by Tactical scan). */
+export function visibleIntents(s: GameState): { round: number; intent: Intent }[] {
+  const c = s.combat;
+  if (!c) return [];
+  const out = [{ round: c.round, intent: c.intent }];
+  for (let r = c.round + 1; r <= c.revealedThrough; r++) {
+    out.push({ round: r, intent: intentFor(s, c, c.patternIndex + (r - c.round)) });
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- orders
+
+interface RoundCtx {
+  fired: boolean;
+  braced: boolean;
+  evading: boolean;
+  scanned: boolean;
+  usedCrew: Set<string>;
+  retreatTo: string | null;
+}
+
+function newCtx(): RoundCtx {
+  return { fired: false, braced: false, evading: false, scanned: false, usedCrew: new Set(), retreatTo: null };
+}
+
+export function laserDamage(s: GameState, consume = false): { dmg: number; parts: string[] } {
+  const w = s.ship.systems.weapons;
+  const parts: string[] = [];
+  let dmg = w.power >= 2 ? 5 : w.power === 1 ? 3 : 0;
+  parts.push(`${dmg} at weapons power ${w.power}`);
+  const gunner = atStation(s, 'weapons');
+  if (gunner && skillBonusActive(gunner, 'gunnery')) {
+    dmg += 1;
+    parts.push(`+1 gunner ${gunner.name}`);
+  }
+  if (gunner && gunner.perks.includes('steady_aim') && !gunner.usedThisEncounter.includes('steady_aim')) {
+    dmg += 1;
+    parts.push('+1 Steady Aim');
+    if (consume) gunner.usedThisEncounter.push('steady_aim');
+  }
+  const c = s.combat;
+  if (c && c.markExpiresRound >= c.round) {
+    dmg += MARK_BONUS;
+    parts.push(`+${MARK_BONUS} scan mark`);
+    if (consume) c.markExpiresRound = 0;
+  }
+  return { dmg, parts };
+}
+
+function repairAmount(s: GameState, crewId: string): number {
+  const cr = crewById(s, crewId);
+  return 1 + (cr && skillBonusActive(cr, 'engineering') ? 1 : 0);
+}
+
+function treatAmount(s: GameState, byId: string): number {
+  const by = crewById(s, byId);
+  if (!by) return 0;
+  let n = 3;
+  if (skillBonusActive(by, 'medicine')) n += 1;
+  if (by.perks.includes('field_medic')) n += 1;
+  if (by.trait === 'steady_hands' && by.morale > 1) n += 1;
+  return n;
+}
+
+/** Apply one order to a (draft) state. Returns an error string if it cannot be done. */
+function applyOrder(s: GameState, o: Order, ctx: RoundCtx, events: GameEvent[]): string | null {
+  const c = s.combat!;
+  const sys = s.ship.systems;
+  switch (o.kind) {
+    case 'fire': {
+      if (ctx.fired) return 'The pulse laser can fire only once per round.';
+      if (sys.weapons.integrity <= 0) return 'Weapons are destroyed. Repair them first.';
+      if (sys.weapons.power <= 0) return 'Weapons have no power. Divert power to Weapons first.';
+      if (o.target !== 'hull' && !(o.target in c.enemy.systems)) return 'Unknown target.';
+      ctx.fired = true;
+      const { dmg, parts } = laserDamage(s, true);
+      const e = c.enemy;
+      const absorbed = Math.min(e.shield, dmg);
+      e.shield -= absorbed;
+      const hullDmg = dmg - absorbed;
+      let text = `Pulse laser fires for ${dmg} (${parts.join(', ')}) at the enemy ${o.target === 'hull' ? 'hull' : o.target}. `;
+      text += absorbed ? `Enemy shield absorbs ${absorbed}. ` : '';
+      if (hullDmg > 0) {
+        e.hull = Math.max(0, e.hull - hullDmg);
+        text += `Hull takes ${hullDmg} (hull ${e.hull}/${e.hullMax}).`;
+        if (o.target !== 'hull') {
+          const t = o.target as Exclude<FireTarget, 'hull'>;
+          const before = e.systems[t];
+          e.systems[t] = Math.max(0, before - 1);
+          text += ` Enemy ${t} integrity ${before} → ${e.systems[t]}${e.systems[t] === 0 ? ' (destroyed)' : ''}.`;
+          if (t === 'shields' && e.systems.shields === 0) e.shield = 0;
+        }
+      } else text += 'No hull damage.';
+      log(s, events, text, hullDmg > 0 ? 'good' : 'info');
+      events.push({ kind: 'sfx', text: '', sfx: 'hit' });
+      const g = atStation(s, 'weapons');
+      if (g && !c.contributions.includes(g.id)) c.contributions.push(g.id);
+      return null;
+    }
+    case 'brace':
+      if (ctx.braced) return 'Brace is already ordered this round.';
+      ctx.braced = true;
+      log(s, events, `All hands brace: the next incoming attack is reduced by ${BRACE}.`);
+      return null;
+    case 'evade': {
+      if (ctx.evading) return 'Evasive manoeuvre is already ordered this round.';
+      if (!systemWorking(s, 'engines')) return 'Engines must be working and powered to evade.';
+      const pilot = atStation(s, 'bridge');
+      if (!pilot) return 'A conscious pilot must be assigned to the Bridge to evade.';
+      if (sys.bridge.integrity <= 0) return 'The bridge is destroyed.';
+      ctx.evading = true;
+      log(s, events, `${pilot.name} throws the Wayfarer into an evasive roll (incoming damage −${sys.engines.power >= 2 ? 3 : 2}).`);
+      if (!c.contributions.includes(pilot.id)) c.contributions.push(pilot.id);
+      return null;
+    }
+    case 'scan':
+      if (ctx.scanned) return 'Tactical scan is already ordered this round.';
+      if (sys.bridge.integrity <= 0) return 'The bridge is destroyed: no sensors.';
+      ctx.scanned = true;
+      c.revealedThrough = Math.max(c.revealedThrough, c.round + 2);
+      c.markExpiresRound = c.round + 1;
+      log(s, events, `Tactical scan: the next two enemy intents are revealed, and the enemy is marked (+${MARK_BONUS} damage on your next shot before the end of next round).`);
+      return null;
+    case 'divert': {
+      if (o.amount < 1 || o.amount > 2) return 'You can move 1 or 2 power at a time.';
+      if (o.from === o.to) return 'Choose two different systems.';
+      const avail = o.from === 'reserve' ? freePower(s) : sys[o.from].power;
+      if (avail < o.amount) return o.from === 'reserve' ? 'Not enough free reactor power.' : `${SYSTEM_NAMES[o.from]} has only ${avail} power.`;
+      if (o.to !== 'reserve') {
+        const room = maxPowerFor(s, o.to) - sys[o.to].power;
+        if (sys[o.to].integrity <= 0) return `${SYSTEM_NAMES[o.to]} is destroyed and cannot take power.`;
+        if (room < o.amount) return `${SYSTEM_NAMES[o.to]} can take only ${room} more power.`;
+      }
+      if (o.from !== 'reserve') sys[o.from].power -= o.amount;
+      if (o.to !== 'reserve') sys[o.to].power += o.amount;
+      const fromN = o.from === 'reserve' ? 'reactor reserve' : SYSTEM_NAMES[o.from];
+      const toN = o.to === 'reserve' ? 'reactor reserve' : SYSTEM_NAMES[o.to];
+      log(s, events, `Diverted ${o.amount} power from ${fromN} to ${toN}.`);
+      return null;
+    }
+    case 'repair': {
+      const cr = crewById(s, o.crewId);
+      if (!cr || cr.status !== 'ok') return 'That crew member cannot work right now.';
+      if (ctx.usedCrew.has(cr.id)) return `${cr.name} already has an order this round.`;
+      const target = sys[o.system];
+      if (target.integrity >= SYSTEM_MAX_INTEGRITY) return `${SYSTEM_NAMES[o.system]} is not damaged.`;
+      const free = cr.perks.includes('efficient_repairs') && !cr.usedThisEncounter.includes('efficient_repairs');
+      const emergency = o.system === 'reactor' && target.integrity === 0;
+      let amount: number;
+      if (free) {
+        cr.usedThisEncounter.push('efficient_repairs');
+        amount = repairAmount(s, cr.id);
+        log(s, events, `${cr.name} repairs ${SYSTEM_NAMES[o.system]} with no part used (Efficient Repairs).`);
+      } else if (s.inventory.parts > 0) {
+        s.inventory.parts -= 1;
+        amount = repairAmount(s, cr.id);
+        log(s, events, `${cr.name} spends 1 spare part repairing ${SYSTEM_NAMES[o.system]}.`);
+      } else if (!c.patchUsed) {
+        c.patchUsed = true;
+        amount = 1;
+        log(s, events, `${cr.name} patches ${SYSTEM_NAMES[o.system]} without parts (once per encounter).`);
+      } else if (emergency) {
+        amount = 1;
+        log(s, events, `${cr.name} makes an emergency reactor repair.`);
+      } else return 'No spare parts left and the one patch this encounter is used.';
+      ctx.usedCrew.add(cr.id);
+      changeIntegrity(s, events, o.system, amount);
+      if (cr.role === 'Engineer' && !c.contributions.includes(cr.id)) c.contributions.push(cr.id);
+      events.push({ kind: 'sfx', text: '', sfx: 'success' });
+      return null;
+    }
+    case 'treat': {
+      if (!systemWorking(s, 'medbay')) return 'The medbay needs integrity and 1 power to treat crew in combat.';
+      const by = crewById(s, o.byId);
+      const pt = crewById(s, o.patientId);
+      if (!by || by.status !== 'ok') return 'The medic must be conscious.';
+      if (!pt || pt.status === 'dead') return 'That crew member cannot be treated.';
+      if (pt.hp >= pt.hpMax) return `${pt.name} is not hurt.`;
+      if (ctx.usedCrew.has(by.id)) return `${by.name} already has an order this round.`;
+      ctx.usedCrew.add(by.id);
+      log(s, events, `${by.name} treats ${pt.name}.`);
+      healCrew(s, events, pt, treatAmount(s, by.id));
+      if (!c.contributions.includes(by.id)) c.contributions.push(by.id);
+      return null;
+    }
+    case 'retreat': {
+      const err = retreatProblem(s, o.to);
+      if (err) return err;
+      if (ctx.retreatTo) return 'Retreat is already ordered.';
+      ctx.retreatTo = o.to;
+      log(s, events, `Retreat plotted toward ${SECTORS[s.sectorId].nodes[o.to].name}. You escape at the end of the round if the ship survives the enemy's action.`);
+      return null;
+    }
+  }
+}
+
+export function retreatProblem(s: GameState, to: string): string | null {
+  const node = SECTORS[s.sectorId].nodes[s.nodeId];
+  const edge = node.edges.find((e) => e.to === to);
+  if (!edge) return 'No escape route that way.';
+  if (s.ship.systems.bridge.integrity <= 0) return 'The bridge is destroyed: you cannot plot a jump.';
+  if (!systemWorking(s, 'engines')) return 'Engines must be working and powered to retreat.';
+  if (s.inventory.fuel < Math.max(1, edge.fuel)) return `Retreating that way needs ${Math.max(1, edge.fuel)} fuel.`;
+  return null;
+}
+
+/** Validate that `order` can be appended to the current queue (simulated on a copy). */
+export function canQueue(s: GameState, order: Order): string | null {
+  const c = s.combat;
+  if (!c || s.phase !== 'combat') return 'Not in combat.';
+  if (cpUsed(c) + orderCost(order) > CP_PER_ROUND) return `Not enough command points (${CP_PER_ROUND - cpUsed(c)} left, needs ${orderCost(order)}).`;
+  return validateSequence(s, [...c.queued, order]);
+}
+
+export function validateSequence(s: GameState, orders: Order[]): string | null {
+  const draft: GameState = structuredClone(s);
+  const ctx = newCtx();
+  for (const o of orders) {
+    const err = applyOrder(draft, o, ctx, []);
+    if (err) return err;
+  }
+  return null;
+}
+
+// ---------------------------------------------------------------- round resolution
+
+/**
+ * Resolve the round. Deterministic given the state (no random draws in combat rounds),
+ * so the same function is used for the "projected result" preview on a copy.
+ */
+export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string | null {
+  const c = s.combat;
+  if (!c || s.phase !== 'combat') return 'Not in combat.';
+  const err = validateSequence(s, c.queued);
+  if (err) return `Your plan is no longer valid: ${err} Undo or change orders.`;
+  const startLog = s.log.length;
+  log(s, events, `— Round ${c.round} —`);
+  const downAtStart = new Set(s.crew.filter((x) => x.status === 'down').map((x) => x.id));
+  const ctx = newCtx();
+  for (const o of c.queued) {
+    const e = applyOrder(s, o, ctx, events);
+    if (e) log(s, events, `Order could not be carried out: ${e}`, 'warn');
+  }
+  if (!c.queued.length) log(s, events, 'No orders this round.');
+
+  // Enemy destroyed by player orders: it never acts.
+  if (c.enemy.hull <= 0) {
+    finishRound(s, c, startLog);
+    endCombat(s, events, 'victory');
+    return null;
+  }
+
+  // Enemy action. Re-derive the intent in case the player's orders changed it.
+  // Only one mid-round change is possible: an attack whose weapons were just destroyed
+  // becomes a repair. Fleeing is always telegraphed a round ahead, never sprung.
+  const planned = c.intent;
+  const actual: Intent =
+    planned.kind === 'attack' && c.enemy.systems.weapons <= 0
+      ? { ...toIntent({ kind: 'repair', name: 'Repair weapons', amount: 1 }), note: 'Its weapons were destroyed this round, so it repairs them instead of attacking.' }
+      : planned;
+  if (actual.kind !== planned.kind) {
+    log(s, events, `Enemy intent changed: ${planned.name} → ${actual.name}. ${actual.note}`, 'good');
+  }
+  let enemyFled = false;
+  switch (actual.kind) {
+    case 'attack': {
+      let dmg = actual.damage;
+      const notes: string[] = [];
+      if (ctx.braced) {
+        const r = Math.min(dmg, BRACE);
+        dmg -= r;
+        notes.push(`brace −${r}`);
+      }
+      if (ctx.evading && systemWorking(s, 'engines')) {
+        const r = Math.min(dmg, s.ship.systems.engines.power >= 2 ? 3 : 2);
+        dmg -= r;
+        notes.push(`evasion −${r}`);
+      }
+      const absorbed = Math.min(s.ship.shield, dmg);
+      s.ship.shield -= absorbed;
+      const hullDmg = dmg - absorbed;
+      let text = `Enemy ${actual.name} hits for ${actual.damage}${notes.length ? ` (${notes.join(', ')} → ${dmg})` : ''}.`;
+      if (absorbed) text += ` Shields absorb ${absorbed} (shield ${s.ship.shield}).`;
+      if (hullDmg > 0) {
+        s.ship.hull = Math.max(0, s.ship.hull - hullDmg);
+        s.stats.hullLost += hullDmg;
+        text += ` Hull takes ${hullDmg} (hull ${s.ship.hull}/${s.ship.hullMax}).`;
+        log(s, events, text, 'bad');
+        events.push({ kind: 'sfx', text: '', sfx: 'hit' });
+        if (actual.target) {
+          changeIntegrity(s, events, actual.target, -actual.systemDamage);
+          const st = actual.target as StationId;
+          const victim = s.crew.find((x) => x.station === st && x.status === 'ok');
+          if (victim) damageCrew(s, events, victim, 1, `hit in ${SYSTEM_NAMES[actual.target]}`);
+        }
+      } else {
+        text += ' No hull damage.';
+        log(s, events, text, 'good');
+        events.push({ kind: 'sfx', text: '', sfx: 'shield' });
+      }
+      break;
+    }
+    case 'recharge': {
+      const before = c.enemy.shield;
+      if (c.enemy.systems.shields > 0) c.enemy.shield = Math.min(c.enemy.shieldMax, c.enemy.shield + actual.amount);
+      log(s, events, `Enemy recharges shields (${before} → ${c.enemy.shield}).`);
+      break;
+    }
+    case 'repair': {
+      c.enemy.systems.weapons = Math.min(3, c.enemy.systems.weapons + actual.amount);
+      log(s, events, `Enemy repairs its weapons (integrity ${c.enemy.systems.weapons}).`);
+      break;
+    }
+    case 'flee':
+      if (c.enemy.systems.engines > 0) enemyFled = true;
+      else log(s, events, 'The enemy tries to flee but its engines are dead.', 'good');
+      break;
+  }
+
+  // Oxygen and crew effects.
+  const ls = systemWorking(s, 'life_support');
+  const oBefore = s.ship.oxygen;
+  s.ship.oxygen = Math.max(0, Math.min(s.ship.oxygenMax, s.ship.oxygen + (ls ? 1 : -2)));
+  if (s.ship.oxygen !== oBefore) log(s, events, `Oxygen ${oBefore} → ${s.ship.oxygen} (life support ${ls ? 'on' : 'off'}).`, ls ? 'info' : 'warn');
+  if (s.ship.oxygen === 0) for (const cr of conscious(s)) damageCrew(s, events, cr, 2, 'no oxygen');
+  for (const cr of s.crew) {
+    if (cr.status === 'down' && downAtStart.has(cr.id)) {
+      cr.downRounds += 1;
+      if (cr.downRounds >= 3) killCrew(s, events, cr, 'untreated for 3 rounds');
+    }
+  }
+
+  // Shield regeneration.
+  if (s.ship.systems.shields.integrity > 0) {
+    const regen = s.ship.systems.shields.power;
+    const b = s.ship.shield;
+    s.ship.shield = Math.min(shieldCap(s), s.ship.shield + regen);
+    if (s.ship.shield !== b) log(s, events, `Your shields regenerate ${b} → ${s.ship.shield}.`);
+  }
+  const def = ENEMIES[c.enemy.defId];
+  if (c.enemy.systems.shields > 0 && !enemyFled) c.enemy.shield = Math.min(c.enemy.shieldMax, c.enemy.shield + def.shieldRegen);
+
+  if (checkDefeat(s, events)) return null;
+
+  if (enemyFled) {
+    finishRound(s, c, startLog);
+    endCombat(s, events, 'fled');
+    return null;
+  }
+  if (ctx.retreatTo) {
+    const problem = retreatProblem(s, ctx.retreatTo);
+    if (problem) log(s, events, `Retreat failed: ${problem}`, 'bad');
+    else {
+      finishRound(s, c, startLog);
+      const to = ctx.retreatTo;
+      s.stats.retreats += 1;
+      s.combat = null;
+      log(s, events, 'The Wayfarer breaks away and jumps. No salvage from this fight.', 'warn');
+      travelAlong(s, events, to, rng, { retreat: true });
+      return null;
+    }
+  }
+
+  // Next round.
+  finishRound(s, c, startLog);
+  c.round += 1;
+  c.patternIndex += 1;
+  if (c.markExpiresRound && c.markExpiresRound < c.round) c.markExpiresRound = 0;
+  c.intent = intentFor(s, c, c.patternIndex);
+  c.revealedThrough = Math.max(c.revealedThrough, c.round);
+  log(s, events, `Enemy intent for round ${c.round}: ${describeIntent(c.intent)}`, 'warn');
+  return null;
+}
+
+function finishRound(s: GameState, c: CombatState, startLog: number): void {
+  c.lastReport = s.log.slice(startLog).map((l) => l.text);
+  c.queued = [];
+}
+
+function endCombat(s: GameState, events: GameEvent[], how: 'victory' | 'fled'): void {
+  const c = s.combat!;
+  const claim = `combat:${s.nodeId}`;
+  const lines: string[] = [];
+  if (how === 'victory') {
+    lines.push(`${c.enemy.name} breaks apart.`);
+    s.stats.enemiesDefeated += 1;
+    if (!s.claimed.includes(claim)) {
+      s.claimed.push(claim);
+      s.inventory.scrap += c.rewards.scrap;
+      s.inventory.fuel += c.rewards.fuel;
+      s.inventory.parts += c.rewards.parts;
+      s.stats.scrapEarned += c.rewards.scrap;
+      lines.push(`Salvage: +${c.rewards.scrap} scrap, +${c.rewards.fuel} fuel, +${c.rewards.parts} spare parts.`);
+    }
+    events.push({ kind: 'sfx', text: '', sfx: 'success' });
+  } else {
+    lines.push(`${c.enemy.name} limps away into the dark. No salvage.`);
+  }
+  for (const l of lines) log(s, events, l, 'good');
+  for (const cr of s.crew) {
+    if (cr.status === 'ok') {
+      grantXp(s, events, cr, 1, 'survived the fight');
+      if (c.contributions.includes(cr.id)) grantXp(s, events, cr, 1, 'role contribution');
+    }
+    if (cr.status !== 'dead') cr.fatigue = Math.min(5, cr.fatigue + 1);
+  }
+  log(s, events, 'All crew fatigue +1 after combat.');
+  s.combat = null;
+  s.phase = 'encounter';
+  if (s.encounter) {
+    s.encounter.done = true;
+    s.encounter.resultText = lines.join(' ');
+  }
+}
+
+/** Projected outcome of committing the current plan, computed on a copy. */
+export function projectRound(s: GameState): { lines: string[]; state: GameState } {
+  const draft: GameState = structuredClone(s);
+  const ev: GameEvent[] = [];
+  const err = commitRound(draft, ev, new Rng(draft.rngState));
+  if (err) return { lines: [err], state: s };
+  return { lines: ev.filter((e) => e.kind === 'log').map((e) => e.text), state: draft };
+}
+
+export function orderLabel(s: GameState, o: Order): string {
+  switch (o.kind) {
+    case 'fire':
+      return `Fire pulse laser at enemy ${o.target}`;
+    case 'brace':
+      return 'Brace for impact';
+    case 'evade':
+      return 'Evasive manoeuvre';
+    case 'scan':
+      return 'Tactical scan';
+    case 'divert':
+      return `Divert ${o.amount} power: ${o.from === 'reserve' ? 'reserve' : SYSTEM_NAMES[o.from]} → ${o.to === 'reserve' ? 'reserve' : SYSTEM_NAMES[o.to]}`;
+    case 'repair':
+      return `Repair ${SYSTEM_NAMES[o.system]} (${crewById(s, o.crewId)?.name ?? '?'})`;
+    case 'treat':
+      return `Treat ${crewById(s, o.patientId)?.name ?? '?'} (by ${crewById(s, o.byId)?.name ?? '?'})`;
+    case 'retreat':
+      return `Retreat toward ${SECTORS[s.sectorId].nodes[o.to]?.name ?? o.to}`;
+  }
+}
+
+export { enforcePower, isPowered };
+export type { PoweredSystem, SystemId };

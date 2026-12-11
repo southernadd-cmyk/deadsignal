@@ -20,7 +20,7 @@ import { esc } from '../html';
 
 /** Hooks the game layer registers so system screens can start/continue runs. */
 export interface GameHooks {
-  continueRun?: { enabled: boolean; reason?: string; label?: string; run: () => void };
+  continueRun?: () => { enabled: boolean; reason?: string; label?: string; run: () => void };
   newRun?: (app: App) => void;
   tutorial?: (app: App) => void;
   /** Called by Settings "Back" when settings were opened from inside a game. */
@@ -156,12 +156,13 @@ function adjustScan(app: App, delta: number): void {
 // ------------------------------------------------------------------ title
 
 export const titleScreen: ScreenFn = (app) => {
-  const c = hooks.continueRun;
+  const c = hooks.continueRun?.();
   const notYet = 'Not available in this build yet.';
   return {
     id: 'title',
     title: 'DEAD SIGNAL',
     backdrop: 'title',
+    focus: c?.enabled ? 'title-continue' : 'title-new',
     body: `
       <div class="title-art" aria-hidden="true"><div class="title-ship"></div></div>
       <p class="tagline">The universe went quiet. Your ship didn't.</p>

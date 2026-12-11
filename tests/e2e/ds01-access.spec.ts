@@ -35,7 +35,8 @@ test.describe('DS01 cold launch and switch access', () => {
     const before = await focusedId(page);
     await page.waitForTimeout(3000);
     expect(await focusedId(page)).toBe(before);
-    await twoSwitch(page, 'title-settings');
+    // Default 250 ms debounce is active: press at a human pace.
+    await twoSwitch(page, 'title-settings', { gap: 300 });
     await expect(page.locator('h1')).toHaveText('Accessibility and settings');
   });
 

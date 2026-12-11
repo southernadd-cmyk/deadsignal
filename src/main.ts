@@ -1,9 +1,11 @@
 import './ui/style.css';
 import { App } from './ui/app';
 import { setupScreen, titleScreen } from './ui/screens/system';
+import { registerGame } from './ui/screens/game';
 
 const root = document.getElementById('app')!;
 const app = new App(root, titleScreen);
+registerGame(app);
 app.go(app.settings.firstLaunchDone ? titleScreen : setupScreen);
 
 // Exposed for automated tests and debugging only; the game never reads it.

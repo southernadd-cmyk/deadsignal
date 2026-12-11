@@ -1,0 +1,152 @@
+/** Combat screen: telegraphed intent, 2-CP planning with undo, projected result, commit. */
+import { type MenuNode, action, group } from '../../access/menu';
+import { ENEMIES } from '../../content/enemies';
+import { SECTORS } from '../../content/sectors';
+import { CP_PER_ROUND, cpUsed, describeIntent, laserDamage, orderLabel, projectRound, visibleIntents } from '../../engine/combat';
+import { freePower, maxPowerFor, shieldCap } from '../../engine/core';
+import { type FireTarget, type GameAction, type Order, type PoweredSystem, POWERED, SYSTEM_IDS, SYSTEM_NAMES } from '../../engine/types';
+import type { App, ScreenView } from '../app';
+import { asset, esc } from '../html';
+import type { Session } from '../session';
+import { cutaway, meter, statusBar } from '../views';
+import { powerEffect, setView } from './game';
+
+export function combatScreen(app: App, session: Session, act: (a: GameAction) => boolean): ScreenView {
+  const s = session.state;
+  const c = s.combat!;
+  const e = c.enemy;
+  const def = ENEMIES[e.defId];
+  const left = CP_PER_ROUND - cpUsed(c);
+
+  const queue = (o: Order, label: string, description: string): MenuNode => {
+    const p = session.problem({ type: 'QUEUE', order: o });
+    return action(`o-${JSON.stringify(o).replace(/[^a-z0-9]+/gi, '-')}`, label, () => {
+      if (act({ type: 'QUEUE', order: o })) {
+        app.announce(`Queued: ${orderLabel(s, o)}. ${CP_PER_ROUND - cpUsed(session.state.combat!)} command points left.`);
+        app.resetMenu(CP_PER_ROUND - cpUsed(session.state.combat!) <= 0 ? 'c-commit' : null);
+      }
+    }, { enabled: !p, disabledReason: p ?? undefined, description: `${o.kind === 'retreat' ? '2 CP' : '1 CP'}. ${description}` });
+  };
+
+  // ---- Attack
+  const { dmg, parts } = laserDamage(s);
+  const targets: { t: FireTarget; text: string }[] = [
+    { t: 'hull', text: 'Hull only: no system damage.' },
+    { t: 'weapons', text: `Weapons (integrity ${e.systems.weapons}): on a hull hit, −1. At 0 it cannot attack.` },
+    { t: 'engines', text: `Engines (integrity ${e.systems.engines}): on a hull hit, −1. At 0 it cannot flee.` },
+    { t: 'shields', text: `Shields (integrity ${e.systems.shields}): on a hull hit, −1. At 0 its shield collapses.` },
+  ];
+  const absorbed = Math.min(e.shield, dmg);
+  const attack = group('c-attack', `Attack (laser ${dmg} damage)`, [
+    group('c-fire', 'Fire pulse laser', targets.map(({ t, text }) =>
+      queue({ kind: 'fire', target: t }, `Target ${t === 'hull' ? 'the hull' : `enemy ${t}`}`, `${dmg} damage (${parts.join(', ')}): shield absorbs ${absorbed}, hull takes ${dmg - absorbed}. ${text}`),
+    ), 'Choose a target.'),
+  ], `${dmg} damage. Enemy shield ${e.shield}.`);
+
+  // ---- Defend
+  const defend = group('c-defend', 'Defend', [
+    queue({ kind: 'brace' }, 'Brace for impact', 'Reduces the next incoming attack by 3 this round.'),
+    queue({ kind: 'evade' }, 'Evasive manoeuvre', `Needs powered engines and a conscious pilot. Reduces incoming damage by ${s.ship.systems.engines.power >= 2 ? 3 : 2}.`),
+  ]);
+
+  // ---- Ship operations
+  const sources: (PoweredSystem | 'reserve')[] = [...(freePower(s) > 0 ? ['reserve' as const] : []), ...POWERED.filter((id) => s.ship.systems[id].power > 0)];
+  const nm = (x: PoweredSystem | 'reserve') => (x === 'reserve' ? 'Reactor reserve' : SYSTEM_NAMES[x]);
+  const divert = group('c-divert', 'Divert power', sources.map((from) => {
+    const avail = from === 'reserve' ? freePower(s) : s.ship.systems[from].power;
+    const dests: (PoweredSystem | 'reserve')[] = [...POWERED.filter((id) => id !== from && maxPowerFor(s, id) > s.ship.systems[id].power), ...(from !== 'reserve' ? ['reserve' as const] : [])];
+    return group(`c-dv-${from}`, `From ${nm(from)} (${avail})`, dests.map((to) => {
+      const room = to === 'reserve' ? 99 : maxPowerFor(s, to) - s.ship.systems[to].power;
+      const amounts = [1, 2].filter((n) => n <= avail && n <= room);
+      return group(`c-dv-${from}-${to}`, `To ${nm(to)}${to !== 'reserve' ? ` (${s.ship.systems[to].power}/${maxPowerFor(s, to)})` : ''}`, amounts.map((n) =>
+        queue({ kind: 'divert', from, to, amount: n }, `Move ${n} power`, to === 'reserve' ? 'Frees power for later.' : `${SYSTEM_NAMES[to]} will be at ${s.ship.systems[to].power + n}: ${powerEffect(to, s.ship.systems[to].power + n)}`),
+      ));
+    }));
+  }), `Move up to 2 power. ${freePower(s)} free in the reactor.`);
+
+  const crewOk = s.crew.filter((x) => x.status === 'ok');
+  const damaged = SYSTEM_IDS.filter((id) => s.ship.systems[id].integrity < 3);
+  const repair = group('c-repair', 'Damage control (repair)', damaged.map((id) =>
+    group(`c-rp-${id}`, `${SYSTEM_NAMES[id]} (${s.ship.systems[id].integrity}/3)`, crewOk.map((cr) =>
+      queue({ kind: 'repair', system: id, crewId: cr.id }, `${cr.name}${cr.skills.engineering >= 2 ? ' (engineer, +1)' : ''}`, s.inventory.parts > 0 ? `Uses 1 spare part (${s.inventory.parts} left).` : c.patchUsed ? 'No parts left and the patch is used.' : 'No parts: a one-time patch (+1) this encounter.'),
+    )),
+  ), `${s.inventory.parts} spare parts.`);
+  const hurt = s.crew.filter((x) => x.status !== 'dead' && x.hp < x.hpMax);
+  const treat = group('c-treat', 'Treat crew', hurt.map((pt) =>
+    group(`c-tr-${pt.id}`, `${pt.name} (${pt.status === 'down' ? 'INCAPACITATED' : `HP ${pt.hp}/${pt.hpMax}`})`, crewOk.filter((b) => b.id !== pt.id || pt.status === 'ok').map((by) =>
+      queue({ kind: 'treat', patientId: pt.id, byId: by.id }, `Treated by ${by.name}`, 'Needs powered medbay. Restores 3 HP (+1 medic).'),
+    )),
+  ), 'Needs medbay power.');
+  const ops = group('c-ops', 'Ship operations', [divert, repair, treat], 'Power, repairs, treatment.');
+
+  // ---- Tactics
+  const node = SECTORS[s.sectorId].nodes[s.nodeId];
+  const tactics = group('c-tactics', 'Tactics', [
+    queue({ kind: 'scan' }, 'Tactical scan', 'Reveals the next two enemy intents and marks the enemy: +2 damage on your next shot before the end of next round.'),
+    group('c-retreat', 'Retreat (2 CP)', node.edges.map((ed) =>
+      queue({ kind: 'retreat', to: ed.to }, `Escape toward ${SECTORS[s.sectorId].nodes[ed.to].name}`, `Costs ${Math.max(1, ed.fuel)} fuel and the jump's supplies, only if you escape. You escape at the end of the round after the enemy acts. No salvage.`),
+    ), 'Leave the fight along a route.'),
+  ]);
+
+  // ---- Commit and plan
+  const proj = projectRound(s);
+  const commit = action('c-commit', `Commit round ${c.round} (${cpUsed(c)}/${CP_PER_ROUND} CP planned)`, () => {
+    app.setBusy(true);
+    try {
+      if (act({ type: 'COMMIT' })) app.resetMenu(null);
+    } finally {
+      app.setBusy(false);
+    }
+  }, {
+    description: c.queued.length ? `Orders: ${c.queued.map((o) => orderLabel(s, o)).join('; ')}.` : 'No orders queued.',
+    confirm: left > 0 ? { title: `Commit with ${left} unused command point${left > 1 ? 's' : ''}?`, body: `Unused command points are lost. Enemy will: ${c.intent.name}.`, confirmLabel: 'Commit anyway' } : undefined,
+  });
+  const undoP = session.problem({ type: 'UNDO' });
+  const plan = group('c-plan', 'Plan, pause', [
+    action('c-undo', 'Undo last order', () => {
+      act({ type: 'UNDO' });
+      app.announce('Last order removed.');
+    }, { enabled: !undoP, disabledReason: undoP ?? undefined }),
+    action('c-clear', 'Clear all orders', () => act({ type: 'CLEAR_ORDERS' }), { enabled: !undoP, disabledReason: undoP ?? undefined }),
+    action('c-replay', 'Repeat last round report', () => app.announce(c.lastReport.join(' ') || 'No round resolved yet.')),
+    action('c-pause', 'Pause menu', () => setView(app, 'pause')),
+  ], 'Undo, clear, repeat report, pause.');
+
+  const intents = visibleIntents(s);
+  const intentHtml = intents
+    .map((x, i) => `<li${i === 0 ? ' class="now"' : ''}><strong>${i === 0 ? 'This round' : `Round ${x.round}`}:</strong> ${esc(describeIntent(x.intent))}</li>`)
+    .join('');
+  const sh = s.ship;
+  const queued = c.queued.length
+    ? `<ol>${c.queued.map((o) => `<li>${esc(orderLabel(s, o))}</li>`).join('')}</ol>`
+    : '<p>No orders yet. Pick from Attack, Defend, Ship operations or Tactics.</p>';
+  return {
+    id: 'game-combat',
+    title: `Combat — round ${c.round}`,
+    status: statusBar(s),
+    backdrop: 'nebula',
+    body: `
+      <div class="battle" aria-hidden="true">
+        <div class="bship you"><img src="${asset('ships/wayfarer.png')}" alt=""><span class="shield-ring" style="opacity:${sh.shield / Math.max(1, shieldCap(s))}"></span></div>
+        <div class="bvs">VS</div>
+        <div class="bship them"><img src="${asset(def.sprite)}" alt=""><span class="shield-ring" style="opacity:${e.shield / Math.max(1, e.shieldMax)}"></span></div>
+      </div>
+      <div class="combat-grid">
+        <section class="cbox intent" aria-label="Enemy intent"><h2 class="h-small">Enemy intent</h2><ul>${intentHtml}</ul></section>
+        <section class="cbox"><h2 class="h-small">${esc(e.name)}</h2>
+          <p>Hull ${e.hull}/${e.hullMax} ${meter(e.hull, e.hullMax)} Shield ${e.shield}/${e.shieldMax}</p>
+          <p>Weapons ${e.systems.weapons}/2, engines ${e.systems.engines}/2, shields ${e.systems.shields}/2.</p>
+          <p class="note">${esc(def.description)}</p></section>
+        <section class="cbox"><h2 class="h-small">Wayfarer</h2>
+          <p>Hull ${sh.hull}/${sh.hullMax} ${meter(sh.hull, sh.hullMax)} Shield ${sh.shield}/${shieldCap(s)} Oxygen ${sh.oxygen}/${sh.oxygenMax}</p>
+          <p>Power: weapons ${sh.systems.weapons.power}, shields ${sh.systems.shields.power}, engines ${sh.systems.engines.power}, life support ${sh.systems.life_support.power}, medbay ${sh.systems.medbay.power}. ${freePower(s)} free.</p>
+          <p>Crew: ${s.crew.filter((x) => x.status !== 'dead').map((x) => `${esc(x.name.split(' ')[0])} ${x.status === 'down' ? 'DOWN' : `${x.hp}hp`}${x.station ? ` @${esc(SYSTEM_NAMES[x.station])}` : ''}`).join(', ')}.</p></section>
+        <section class="cbox plan" aria-label="Your plan"><h2 class="h-small">Your plan: ${cpUsed(c)}/${CP_PER_ROUND} command points</h2>${queued}
+          <h3 class="h-small">If you commit now</h3><ul class="proj">${proj.lines.slice(1, 9).map((l) => `<li>${esc(l)}</li>`).join('')}</ul></section>
+      </div>
+      ${cutaway(s, c.intent.target)}
+      ${c.lastReport.length ? `<section class="logbox" aria-label="Last round"><h2 class="h-small">Last round</h2><ol>${c.lastReport.map((l) => `<li>${esc(l)}</li>`).join('')}</ol></section>` : ''}`,
+    focus: left <= 0 ? 'c-commit' : 'c-attack',
+    menu: [attack, defend, ops, tactics, commit, plan],
+  };
+}

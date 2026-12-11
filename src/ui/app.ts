@@ -214,6 +214,18 @@ export class App {
     this.render();
   }
 
+  /** Group ids currently open in the action menu (presentation state only). */
+  get openGroups(): readonly string[] {
+    return this.menuPath;
+  }
+
+  /** Return to the top level of the current menu (e.g. after queueing a combat order). */
+  resetMenu(focus: string | null): void {
+    this.menuPath = [];
+    this.menuPage = 0;
+    this.preferFocus = focus;
+  }
+
   get currentScreen(): ScreenFn {
     return this.screen;
   }
@@ -230,7 +242,7 @@ export class App {
       this.els.main.scrollTop = 0;
     }
     this.els.title.textContent = view.title;
-    document.title = `${view.title} — DEAD SIGNAL`;
+    document.title = view.title === 'DEAD SIGNAL' ? 'DEAD SIGNAL' : `${view.title} — DEAD SIGNAL`;
     this.els.status.innerHTML = view.status ?? '';
     this.els.status.hidden = !view.status;
     if (view.body !== this.lastBody) {

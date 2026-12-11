@@ -20,6 +20,10 @@ The game is designed to be fully playable with **one or two physical switches**:
 
 The first launch scans automatically, and both Space and Enter select. Optional extras: arrow keys move, Escape goes back. Neither is ever required. Settings cover scan speed, first-item pause, repeat-press filter (0–1000 ms), speech, text size (18/22/26 px), high contrast and reduced motion. Settings are stored on this device.
 
+## What's playable
+
+The vertical slice: one handcrafted sector (The Drift), 6 jumps from Cinder Station to Relay Kappa-7. It has salvage, a rescue-or-strip dilemma, a signal anomaly, a mandatory raider fight (retreat allowed), a repair dock with trading and recruiting, and a final relay with three endings unlocked by clues. Also: crew stations, XP and level-ups, power management, repairs, autosave after every decision, and a debrief.
+
 ## Development
 
 ```
