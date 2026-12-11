@@ -1,0 +1,2720 @@
+{
+  "schemaVersion": "1.0.0-proposed",
+  "packId": "CONTENT03",
+  "organisations": [
+    {
+      "id": "relay_authority",
+      "name": "Relay Authority",
+      "standingId": "relay_authority",
+      "parentId": null,
+      "leader": {
+        "name": "Director Selene Arkwright",
+        "office": "Emergency director",
+        "portraitPath": null
+      },
+      "history": "The pre-blackout network regulator inherited the surviving relay maintenance crews. Its emergency charter became a government when civilian coordination collapsed.",
+      "agenda": "Restore interstellar communications under auditable central control.",
+      "internalTension": "It saves lives through coordination, but its emergency powers can suppress inconvenient testimony.",
+      "sourcePolicy": "Restore only after independent tests; retain a manual isolation override.",
+      "artPath": "assets/events/relay_interior.png",
+      "dialogueByTier": {
+        "hostile": "Your record requires scrutiny. Basic emergency services remain open.",
+        "wary": "We will hear your request, but we need independent confirmation.",
+        "neutral": "State your destination and the purpose of your visit.",
+        "receptive": "Your reports have been useful. We can work with that.",
+        "trusted": "You have earned our confidence. Let us discuss a verified restart."
+      }
+    },
+    {
+      "id": "free_haulers",
+      "name": "Free Haulers",
+      "standingId": "free_haulers",
+      "parentId": null,
+      "leader": {
+        "name": "Speaker Jalen Saye",
+        "office": "Elected convoy speaker",
+        "portraitPath": null
+      },
+      "history": "Independent captains formed a mutual-aid network when insurer and freight databases vanished. Its voting assemblies follow the surviving trade lanes.",
+      "agenda": "Keep supplies moving, protect independent navigation and prevent monopoly tolls.",
+      "internalTension": "Open markets can keep remote settlements alive, but some members profit from scarcity.",
+      "sourcePolicy": "Prefer interoperable local relays with open route data; will accept any final resolution that preserves civilian access.",
+      "artPath": "assets/events/dock.png",
+      "dialogueByTier": {
+        "hostile": "Your dealings have cost our captains. Essential supplies remain on sale.",
+        "wary": "We will trade, but our members remember the disagreement.",
+        "neutral": "A fair price and a clear manifest. That is all we ask.",
+        "receptive": "Your name has come up favourably at the assembly.",
+        "trusted": "We trust your word. Keep the lanes open for everyone."
+      }
+    },
+    {
+      "id": "choir_of_silence",
+      "name": "Choir of Silence",
+      "standingId": "choir_of_silence",
+      "parentId": null,
+      "leader": {
+        "name": "Custodian Edda Voss",
+        "office": "Custodian of the quiet stations",
+        "portraitPath": null
+      },
+      "history": "Communities cut off from relay traffic discovered that local communications still worked. A voluntary isolation movement grew around their survival.",
+      "agenda": "Prevent an uncontrolled return of the network and protect local autonomy.",
+      "internalTension": "Isolation reduces systemic risk, but can leave vulnerable colonies beyond help.",
+      "sourcePolicy": "Prefer permanent isolation of the interstellar network; preserve local communications.",
+      "artPath": "assets/events/anomaly.png",
+      "dialogueByTier": {
+        "hostile": "We dispute your actions, not your right to emergency aid.",
+        "wary": "We will listen. Do not mistake that for consent.",
+        "neutral": "Local channels are open. Long-range relays remain quiet.",
+        "receptive": "You have respected the right to remain disconnected.",
+        "trusted": "We trust you to hear our warning before touching the source."
+      }
+    },
+    {
+      "id": "survey_corps",
+      "name": "Independent Survey Corps",
+      "standingId": "relay_authority",
+      "parentId": "relay_authority",
+      "leader": {
+        "name": "Chief Surveyor Arun Bell",
+        "office": "Field survey coordinator",
+        "portraitPath": null
+      },
+      "history": "Former beacon technicians negotiated a separate field charter within the Authority after the first rescue routes failed.",
+      "agenda": "Publish reliable safety surveys and preserve independent engineering evidence.",
+      "internalTension": "Their funding comes from the same administration whose decisions they audit.",
+      "sourcePolicy": "Restore only after a reproducible safety review; publish dissenting findings.",
+      "artPath": "assets/events/relay_interior.png",
+      "dialogueByTier": {
+        "hostile": "We will not certify an unsupported claim.",
+        "wary": "We need your evidence independently verified.",
+        "neutral": "Give us the bearing, the uncertainty and the original record.",
+        "receptive": "Your observations have held up under review.",
+        "trusted": "We can work from your records. The test results still decide."
+      }
+    },
+    {
+      "id": "dockworkers_union",
+      "name": "Dockworkers Mutual",
+      "standingId": "free_haulers",
+      "parentId": "free_haulers",
+      "leader": {
+        "name": "Forewoman Leena Pike",
+        "office": "Mutual-aid convenor",
+        "portraitPath": null
+      },
+      "history": "Cargo handlers, machinists and medics pooled equipment after contractors abandoned isolated ports. The Mutual joined the Haulers for distribution.",
+      "agenda": "Protect repair workers and ensure civilian access to fuel and supplies.",
+      "internalTension": "Emergency rationing can conflict with the Haulers’ commercial freedom.",
+      "sourcePolicy": "Keep any restored or local network available for public distress calls.",
+      "artPath": "assets/events/mining_outpost.png",
+      "dialogueByTier": {
+        "hostile": "Our crews remember the last dispute. Emergency stock is still available.",
+        "wary": "We will discuss work on the posted terms.",
+        "neutral": "Ask the shift foreman. Nothing gets fixed without people.",
+        "receptive": "The crews appreciate what you have done for the port.",
+        "trusted": "You have stood by the people who keep these ships moving."
+      }
+    },
+    {
+      "id": "quiet_archive",
+      "name": "Quiet Archive",
+      "standingId": "choir_of_silence",
+      "parentId": "choir_of_silence",
+      "leader": {
+        "name": "Archivist Soren Pell",
+        "office": "Keeper of the records",
+        "portraitPath": null
+      },
+      "history": "A group of teachers and signal technicians began preserving testimony on physically isolated storage. The Choir provides refuge and transport.",
+      "agenda": "Preserve evidence without reconnecting unverified systems.",
+      "internalTension": "Its confidentiality safeguards can conflict with public accountability.",
+      "sourcePolicy": "Keep the source isolated while retaining offline copies of the evidence.",
+      "artPath": "assets/events/derelict.png",
+      "dialogueByTier": {
+        "hostile": "We will safeguard testimony, but we cannot grant you special access.",
+        "wary": "We will need consent before sharing any private record.",
+        "neutral": "We preserve records offline. What can you authenticate?",
+        "receptive": "You have handled our records with care.",
+        "trusted": "We trust you with the custody rules, never with someone else’s consent."
+      }
+    }
+  ],
+  "history": [
+    {
+      "period": "Before the blackout",
+      "text": "The Authority regulates the interstellar relay network. Freight carriers, local stations and contractors operate under a common communications infrastructure.",
+      "visibility": "public"
+    },
+    {
+      "period": "The blackout, 2187",
+      "text": "A cascading fault activates an autonomous relay failsafe that isolates the interstellar network. Local communication still functions where intact. Early witnesses have incomplete evidence.",
+      "visibility": "developer_only"
+    },
+    {
+      "period": "Immediate aftermath",
+      "text": "Emergency maintenance crews coordinate rescue attempts; independent captains pool fuel and charts. Isolated stations develop local emergency procedures.",
+      "visibility": "public"
+    },
+    {
+      "period": "Formation of blocs",
+      "text": "The Authority asserts an emergency charter, the Haulers form assemblies, and isolation advocates consolidate as the Choir. The Survey Corps, Dockworkers Mutual and Quiet Archive establish their affiliated charters.",
+      "visibility": "public"
+    },
+    {
+      "period": "Campaign present",
+      "text": "The Wayfarer follows a surviving transmission toward the source. Factions disagree over what should happen next, but none has complete evidence at the start.",
+      "visibility": "public"
+    }
+  ],
+  "relations": [
+    {
+      "groupA": "relay_authority",
+      "groupB": "free_haulers",
+      "type": "strained",
+      "description": "Patrols want common safety rules; captains oppose emergency tolls and exclusive freight licences."
+    },
+    {
+      "groupA": "relay_authority",
+      "groupB": "choir_of_silence",
+      "type": "opposed",
+      "description": "The director seeks a verified restart; the Choir disputes the legitimacy of a compulsory network."
+    },
+    {
+      "groupA": "relay_authority",
+      "groupB": "survey_corps",
+      "type": "affiliated",
+      "description": "The Corps receives funding and a field charter, but can publish contrary findings."
+    },
+    {
+      "groupA": "relay_authority",
+      "groupB": "dockworkers_union",
+      "type": "conditional",
+      "description": "The Mutual requests enforcement of safety and wage agreements without military control of docks."
+    },
+    {
+      "groupA": "relay_authority",
+      "groupB": "quiet_archive",
+      "type": "strained",
+      "description": "Investigators want evidence access; archivists insist on witness consent and offline custody."
+    },
+    {
+      "groupA": "free_haulers",
+      "groupB": "choir_of_silence",
+      "type": "conditional",
+      "description": "Hauler convoys sustain isolated communities; both disagree on the utility of restarting relays."
+    },
+    {
+      "groupA": "free_haulers",
+      "groupB": "survey_corps",
+      "type": "cooperative",
+      "description": "Captains share route observations when survey results remain public."
+    },
+    {
+      "groupA": "free_haulers",
+      "groupB": "dockworkers_union",
+      "type": "affiliated",
+      "description": "The Mutual handles shared repairs and supplies but resists price gouging by member captains."
+    },
+    {
+      "groupA": "free_haulers",
+      "groupB": "quiet_archive",
+      "type": "cooperative",
+      "description": "Haulers transport redundant offline records without requiring public disclosure."
+    },
+    {
+      "groupA": "choir_of_silence",
+      "groupB": "survey_corps",
+      "type": "conditional",
+      "description": "Both oppose untested restarts; the Corps is willing to certify a safe restart."
+    },
+    {
+      "groupA": "choir_of_silence",
+      "groupB": "dockworkers_union",
+      "type": "cooperative",
+      "description": "The Mutual helps isolated settlements sustain local machinery and clinics."
+    },
+    {
+      "groupA": "choir_of_silence",
+      "groupB": "quiet_archive",
+      "type": "affiliated",
+      "description": "The Choir supplies refuge and transport; the Archive independently determines custody policy."
+    },
+    {
+      "groupA": "survey_corps",
+      "groupB": "dockworkers_union",
+      "type": "cooperative",
+      "description": "Field engineers and repair workers share fault reports and safety procedures."
+    },
+    {
+      "groupA": "survey_corps",
+      "groupB": "quiet_archive",
+      "type": "cooperative",
+      "description": "Both want evidence preserved; they disagree over public release of sensitive records."
+    },
+    {
+      "groupA": "dockworkers_union",
+      "groupB": "quiet_archive",
+      "type": "cooperative",
+      "description": "The Archive preserves worker testimony; the Mutual provides spare storage equipment."
+    }
+  ],
+  "standingRules": {
+    "ids": [
+      "relay_authority",
+      "free_haulers",
+      "choir_of_silence"
+    ],
+    "initial": 0,
+    "min": -3,
+    "max": 3,
+    "tiers": [
+      {
+        "id": "hostile",
+        "min": -3,
+        "max": -2
+      },
+      {
+        "id": "wary",
+        "min": -1,
+        "max": -1
+      },
+      {
+        "id": "neutral",
+        "min": 0,
+        "max": 0
+      },
+      {
+        "id": "receptive",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "id": "trusted",
+        "min": 2,
+        "max": 3
+      }
+    ],
+    "trade": {
+      "trusted": {
+        "threshold": 2,
+        "firstEligiblePurchaseDiscount": 1,
+        "minimumPrice": 1,
+        "eligibleItems": [
+          "fuel",
+          "supplies",
+          "parts",
+          "hull_repair",
+          "recruit"
+        ],
+        "scope": "dock_visit",
+        "stackGroup": "dock_discount"
+      },
+      "hostile": {
+        "threshold": -2,
+        "firstOptionalPurchaseSurcharge": 1,
+        "eligibleItems": [
+          "recruit"
+        ],
+        "scope": "dock_visit"
+      },
+      "neutral": {
+        "modifier": 0
+      },
+      "essentialAccessAlwaysAvailable": true,
+      "dockVisitDefinition": "Unique persisted node visit; do not reset on closing or reopening merchant UI.",
+      "discountStackRule": "Use the largest single eligible discount (faction, Negotiator, Vesper); mark all currently eligible first-purchase discounts consumed on that purchase. Never discount a price below 1.",
+      "merchantAffiliation": "Explicit organisationId on merchant; unaligned merchants use neutral pricing."
+    },
+    "authoritySupportThreshold": 2,
+    "automaticRivalStandingChanges": false
+  },
+  "encounters": [
+    {
+      "id": "c03_001",
+      "title": "The Emergency Charter",
+      "category": "diplomacy",
+      "organisationId": "relay_authority",
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "oncePerRun": true,
+      "weight": 1,
+      "startSceneId": "start",
+      "scenes": [
+        {
+          "id": "start",
+          "title": "The Emergency Charter",
+          "text": "Director Arkwright requests civilian feedback before renewing a decree that gives patrols access to ship manifests. A convoy is waiting for clearance.",
+          "art": {
+            "path": "assets/events/dock.png",
+            "requiredLivingCrewIds": [],
+            "fallbackPath": "assets/events/dock.png"
+          },
+          "choices": [
+            {
+              "id": "c1",
+              "label": "Endorse limited inspection",
+              "requirements": [],
+              "preview": "+1 relay authority standing",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "The director adds an expiration date to the inspection order.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "relay_authority",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c2",
+              "label": "Demand a civilian observer",
+              "requirements": [],
+              "preview": "+1 free haulers standing; -1 relay authority standing",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The convoy accepts the review panel, but the director resents the delay.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "free_haulers",
+                      "delta": 1
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "relay_authority",
+                      "delta": -1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c3",
+              "label": "Provide a copy of your manifest",
+              "requirements": [],
+              "preview": "No additional resource or stat changes",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "The clerk records a voluntary submission without extending the decree.",
+                  "effects": [],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "leave",
+              "label": "Leave encounter",
+              "requirements": [],
+              "preview": "No additional changes; normal travel upkeep still applies.",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "You leave without taking a position on the dispute.",
+                  "effects": [],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c03_002",
+      "title": "The Unpaid Beacon",
+      "category": "diplomacy",
+      "organisationId": "relay_authority",
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "oncePerRun": true,
+      "weight": 1,
+      "startSceneId": "start",
+      "scenes": [
+        {
+          "id": "start",
+          "title": "The Unpaid Beacon",
+          "text": "A relay keeper has run out of spare components. The Authority can requisition a replacement but offers you a small payment to deliver one.",
+          "art": {
+            "path": "assets/events/relay_interior.png",
+            "requiredLivingCrewIds": [],
+            "fallbackPath": "assets/events/relay_interior.png"
+          },
+          "choices": [
+            {
+              "id": "c1",
+              "label": "Deliver a spare part",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "parts",
+                  "value": 1
+                }
+              ],
+              "preview": "-1 spare parts; +2 scrap; +1 relay authority standing",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The keeper restores the beacon and pays the agreed fee.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "parts",
+                      "delta": -1
+                    },
+                    {
+                      "type": "resourceDelta",
+                      "id": "scrap",
+                      "delta": 2
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "relay_authority",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c2",
+              "label": "Ask for a public inventory",
+              "requirements": [],
+              "preview": "+1 relay authority standing",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "The keeper publishes the fault and its outstanding repair request.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "relay_authority",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c3",
+              "label": "Offer a private freight contact",
+              "requirements": [],
+              "preview": "+1 free haulers standing",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "The Haulers arrange a later delivery through their network.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "free_haulers",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "leave",
+              "label": "Leave encounter",
+              "requirements": [],
+              "preview": "No additional changes; normal travel upkeep still applies.",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "You leave without taking a position on the dispute.",
+                  "effects": [],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c03_003",
+      "title": "A Hearing Without Walls",
+      "category": "diplomacy",
+      "organisationId": "relay_authority",
+      "sectorIds": [
+        "the_quiet_beyond"
+      ],
+      "oncePerRun": true,
+      "weight": 1,
+      "startSceneId": "start",
+      "scenes": [
+        {
+          "id": "start",
+          "title": "A Hearing Without Walls",
+          "text": "Surviving operators want an open hearing about a relay’s automatic shutdown. Arkwright asks you to help preserve the proceedings.",
+          "art": {
+            "path": "assets/events/relay_interior.png",
+            "requiredLivingCrewIds": [],
+            "fallbackPath": "assets/events/relay_interior.png"
+          },
+          "choices": [
+            {
+              "id": "c1",
+              "label": "Submit the shutdown log",
+              "requirements": [
+                {
+                  "type": "hasClue",
+                  "id": "relay_log"
+                }
+              ],
+              "preview": "+2 relay authority standing; requires relay log",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "The hearing admits your authenticated record.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "relay_authority",
+                      "delta": 2
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c2",
+              "label": "Fund a civilian transcript",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "scrap",
+                  "value": 2
+                }
+              ],
+              "preview": "-2 scrap; +1 relay authority standing; +1 free haulers standing",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "Independent clerks distribute the testimony to nearby settlements.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "scrap",
+                      "delta": -2
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "relay_authority",
+                      "delta": 1
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "free_haulers",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c3",
+              "label": "Negotiate a protected session",
+              "requirements": [],
+              "preview": "Diplomacy check: 75% with eligible skill 2+, otherwise 40%. Success: +1 relay authority standing; +1 choir of silence standing. Failure: -1 relay authority standing.",
+              "confirm": true,
+              "outcomes": {
+                "success": {
+                  "text": "The hearing protects witness names while preserving its findings.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "relay_authority",
+                      "delta": 1
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "choir_of_silence",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                },
+                "failure": {
+                  "text": "The director rejects the proposed rules.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "relay_authority",
+                      "delta": -1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              },
+              "check": {
+                "skill": "diplomacy",
+                "threshold": 2,
+                "crewSelection": "bestEligible",
+                "requiresConsciousCrew": true,
+                "qualifiedSuccessPercent": 75,
+                "unqualifiedSuccessPercent": 40
+              }
+            },
+            {
+              "id": "leave",
+              "label": "Leave encounter",
+              "requirements": [],
+              "preview": "No additional changes; normal travel upkeep still applies.",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "You leave without taking a position on the dispute.",
+                  "effects": [],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c03_004",
+      "title": "The Empty Berth",
+      "category": "diplomacy",
+      "organisationId": "free_haulers",
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "oncePerRun": true,
+      "weight": 1,
+      "startSceneId": "start",
+      "scenes": [
+        {
+          "id": "start",
+          "title": "The Empty Berth",
+          "text": "Speaker Saye has one cargo berth and two applicants: a distant clinic and a workshop that can pay immediately. The assembly asks for your vote.",
+          "art": {
+            "path": "assets/events/dock.png",
+            "requiredLivingCrewIds": [],
+            "fallbackPath": "assets/events/dock.png"
+          },
+          "choices": [
+            {
+              "id": "c1",
+              "label": "Vote for the clinic",
+              "requirements": [],
+              "preview": "+1 free haulers standing",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "The clinic receives the cargo slot. The assembly records your vote.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "free_haulers",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c2",
+              "label": "Vote for the workshop",
+              "requirements": [],
+              "preview": "+1 scrap; -1 free haulers standing",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The workshop wins the berth and pays a broker’s fee for your assistance.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "scrap",
+                      "delta": 1
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "free_haulers",
+                      "delta": -1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c3",
+              "label": "Offer one supply crate to the clinic",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "supplies",
+                  "value": 1
+                }
+              ],
+              "preview": "-1 supplies; +2 free haulers standing",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The clinic receives immediate provisions while the assembly assigns the berth.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "supplies",
+                      "delta": -1
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "free_haulers",
+                      "delta": 2
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "leave",
+              "label": "Leave encounter",
+              "requirements": [],
+              "preview": "No additional changes; normal travel upkeep still applies.",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "You leave without taking a position on the dispute.",
+                  "effects": [],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c03_005",
+      "title": "The Price Board",
+      "category": "diplomacy",
+      "organisationId": "free_haulers",
+      "sectorIds": [
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "oncePerRun": true,
+      "weight": 1,
+      "startSceneId": "start",
+      "scenes": [
+        {
+          "id": "start",
+          "title": "The Price Board",
+          "text": "A port has removed its public price board. Captains suspect merchants are quoting different emergency prices to each arrival.",
+          "art": {
+            "path": "assets/events/dock.png",
+            "requiredLivingCrewIds": [],
+            "fallbackPath": "assets/events/dock.png"
+          },
+          "choices": [
+            {
+              "id": "c1",
+              "label": "Pay for a shared price notice",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "scrap",
+                  "value": 1
+                }
+              ],
+              "preview": "-1 scrap; +2 free haulers standing",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The notice is displayed at the approach beacon.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "scrap",
+                      "delta": -1
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "free_haulers",
+                      "delta": 2
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c2",
+              "label": "Invite the Authority to audit",
+              "requirements": [],
+              "preview": "+1 relay authority standing; -1 free haulers standing",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The regulator accepts the records; some captains object to oversight.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "relay_authority",
+                      "delta": 1
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "free_haulers",
+                      "delta": -1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c3",
+              "label": "Broker a voluntary standard",
+              "requirements": [],
+              "preview": "Diplomacy check: 75% with eligible skill 2+, otherwise 40%. Success: +1 free haulers standing. Failure: No additional resource or stat changes.",
+              "confirm": true,
+              "outcomes": {
+                "success": {
+                  "text": "Merchants agree to publish their prices before arrival.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "free_haulers",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                },
+                "failure": {
+                  "text": "Two merchants withdraw from the talks.",
+                  "effects": [],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              },
+              "check": {
+                "skill": "diplomacy",
+                "threshold": 2,
+                "crewSelection": "bestEligible",
+                "requiresConsciousCrew": true,
+                "qualifiedSuccessPercent": 75,
+                "unqualifiedSuccessPercent": 40
+              }
+            },
+            {
+              "id": "leave",
+              "label": "Leave encounter",
+              "requirements": [],
+              "preview": "No additional changes; normal travel upkeep still applies.",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "You leave without taking a position on the dispute.",
+                  "effects": [],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c03_006",
+      "title": "The Route Commons",
+      "category": "diplomacy",
+      "organisationId": "free_haulers",
+      "sectorIds": [
+        "the_quiet_beyond"
+      ],
+      "oncePerRun": true,
+      "weight": 1,
+      "startSceneId": "start",
+      "scenes": [
+        {
+          "id": "start",
+          "title": "The Route Commons",
+          "text": "A captain offers to sell a chart of safe detours. Saye wants it placed in a public route archive. The chart’s origin is verified.",
+          "art": {
+            "path": "assets/events/dock.png",
+            "requiredLivingCrewIds": [],
+            "fallbackPath": "assets/events/dock.png"
+          },
+          "choices": [
+            {
+              "id": "c1",
+              "label": "Donate the verification fee",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "scrap",
+                  "value": 2
+                }
+              ],
+              "preview": "-2 scrap; +2 free haulers standing",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The chart is released without charge.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "scrap",
+                      "delta": -2
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "free_haulers",
+                      "delta": 2
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c2",
+              "label": "Share your verified echo map",
+              "requirements": [
+                {
+                  "type": "hasClue",
+                  "id": "echo_map"
+                }
+              ],
+              "preview": "+2 free haulers standing; requires echo map",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "The assembly adds your map to its public records.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "free_haulers",
+                      "delta": 2
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c3",
+              "label": "Accept a private commission",
+              "requirements": [],
+              "preview": "+2 scrap; -1 free haulers standing",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The chart remains restricted; you receive a brokerage payment.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "scrap",
+                      "delta": 2
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "free_haulers",
+                      "delta": -1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "leave",
+              "label": "Leave encounter",
+              "requirements": [],
+              "preview": "No additional changes; normal travel upkeep still applies.",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "You leave without taking a position on the dispute.",
+                  "effects": [],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c03_007",
+      "title": "The Quiet Bell",
+      "category": "diplomacy",
+      "organisationId": "choir_of_silence",
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "oncePerRun": true,
+      "weight": 1,
+      "startSceneId": "start",
+      "scenes": [
+        {
+          "id": "start",
+          "title": "The Quiet Bell",
+          "text": "Custodian Voss asks arriving captains to switch off long-range relay equipment while local distress receivers remain active. An impatient convoy protests.",
+          "art": {
+            "path": "assets/events/anomaly.png",
+            "requiredLivingCrewIds": [],
+            "fallbackPath": "assets/events/anomaly.png"
+          },
+          "choices": [
+            {
+              "id": "c1",
+              "label": "Respect the quiet approach",
+              "requirements": [],
+              "preview": "+1 choir of silence standing",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "Local beacons guide you through without relay traffic.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "choir_of_silence",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c2",
+              "label": "Challenge the restriction",
+              "requirements": [],
+              "preview": "-1 choir of silence standing; +1 relay authority standing",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The custodian records your objection; the Authority welcomes it.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "choir_of_silence",
+                      "delta": -1
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "relay_authority",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c3",
+              "label": "Provide a local beacon component",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "parts",
+                  "value": 1
+                }
+              ],
+              "preview": "-1 spare parts; +2 choir of silence standing",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The settlement improves its independent emergency receiver.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "parts",
+                      "delta": -1
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "choir_of_silence",
+                      "delta": 2
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "leave",
+              "label": "Leave encounter",
+              "requirements": [],
+              "preview": "No additional changes; normal travel upkeep still applies.",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "You leave without taking a position on the dispute.",
+                  "effects": [],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c03_008",
+      "title": "The Clinic Beyond Reach",
+      "category": "diplomacy",
+      "organisationId": "choir_of_silence",
+      "sectorIds": [
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "oncePerRun": true,
+      "weight": 1,
+      "startSceneId": "start",
+      "scenes": [
+        {
+          "id": "start",
+          "title": "The Clinic Beyond Reach",
+          "text": "An isolated settlement has no interstellar link and a clinic needs provisions. Voss asks for help without reconnecting the relay.",
+          "art": {
+            "path": "assets/events/mining_outpost.png",
+            "requiredLivingCrewIds": [],
+            "fallbackPath": "assets/events/mining_outpost.png"
+          },
+          "choices": [
+            {
+              "id": "c1",
+              "label": "Deliver a supply crate",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "supplies",
+                  "value": 1
+                }
+              ],
+              "preview": "-1 supplies; +2 choir of silence standing",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The clinic receives provisions over a local dock transfer.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "supplies",
+                      "delta": -1
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "choir_of_silence",
+                      "delta": 2
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c2",
+              "label": "Arrange a Hauler delivery",
+              "requirements": [],
+              "preview": "+1 free haulers standing; +1 choir of silence standing",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "The Haulers agree to include the clinic in a future convoy.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "free_haulers",
+                      "delta": 1
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "choir_of_silence",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c3",
+              "label": "Request a temporary network trial",
+              "requirements": [],
+              "preview": "-1 choir of silence standing; +1 relay authority standing",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The custodian declines; the Authority notes your proposal.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "choir_of_silence",
+                      "delta": -1
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "relay_authority",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "leave",
+              "label": "Leave encounter",
+              "requirements": [],
+              "preview": "No additional changes; normal travel upkeep still applies.",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "You leave without taking a position on the dispute.",
+                  "effects": [],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c03_009",
+      "title": "A Local Voice",
+      "category": "diplomacy",
+      "organisationId": "choir_of_silence",
+      "sectorIds": [
+        "the_quiet_beyond"
+      ],
+      "oncePerRun": true,
+      "weight": 1,
+      "startSceneId": "start",
+      "scenes": [
+        {
+          "id": "start",
+          "title": "A Local Voice",
+          "text": "A settlement’s local network is failing. Its residents fear repair will reconnect them to the dangerous interstellar system.",
+          "art": {
+            "path": "assets/events/relay_interior.png",
+            "requiredLivingCrewIds": [],
+            "fallbackPath": "assets/events/relay_interior.png"
+          },
+          "choices": [
+            {
+              "id": "c1",
+              "label": "Repair the isolated controller",
+              "requirements": [],
+              "preview": "Engineering check: 75% with eligible skill 2+, otherwise 40%. Success: +2 choir of silence standing. Failure: No additional resource or stat changes.",
+              "confirm": true,
+              "outcomes": {
+                "success": {
+                  "text": "You restore local service without connecting to a relay.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "choir_of_silence",
+                      "delta": 2
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                },
+                "failure": {
+                  "text": "The controller remains faulty; you withdraw safely.",
+                  "effects": [],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              },
+              "check": {
+                "skill": "engineering",
+                "threshold": 2,
+                "crewSelection": "bestEligible",
+                "requiresConsciousCrew": true,
+                "qualifiedSuccessPercent": 75,
+                "unqualifiedSuccessPercent": 40
+              }
+            },
+            {
+              "id": "c2",
+              "label": "Donate a spare component",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "parts",
+                  "value": 1
+                }
+              ],
+              "preview": "-1 spare parts; +1 choir of silence standing",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "A resident technician accepts the component for a manual repair.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "parts",
+                      "delta": -1
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "choir_of_silence",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c3",
+              "label": "Offer independent test records",
+              "requirements": [],
+              "preview": "+1 choir of silence standing; +1 relay authority standing",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "The settlement agrees to review the records before commissioning any work.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "choir_of_silence",
+                      "delta": 1
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "relay_authority",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "leave",
+              "label": "Leave encounter",
+              "requirements": [],
+              "preview": "No additional changes; normal travel upkeep still applies.",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "You leave without taking a position on the dispute.",
+                  "effects": [],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c03_010",
+      "title": "A Beacon Out of Place",
+      "category": "diplomacy",
+      "organisationId": "survey_corps",
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "oncePerRun": true,
+      "weight": 1,
+      "startSceneId": "start",
+      "scenes": [
+        {
+          "id": "start",
+          "title": "A Beacon Out of Place",
+          "text": "Surveyor Bell suspects a displaced navigation beacon is giving ships an incorrect bearing. The Corps needs an independent observation.",
+          "art": {
+            "path": "assets/events/derelict.png",
+            "requiredLivingCrewIds": [],
+            "fallbackPath": "assets/events/derelict.png"
+          },
+          "choices": [
+            {
+              "id": "c1",
+              "label": "Spend fuel checking the bearing",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "fuel",
+                  "value": 1
+                }
+              ],
+              "preview": "-1 fuel; +2 relay authority standing",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The survey corrects the beacon position and records your contribution.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "fuel",
+                      "delta": -1
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "relay_authority",
+                      "delta": 2
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c2",
+              "label": "Compare your flight record",
+              "requirements": [],
+              "preview": "Navigation check: 75% with eligible skill 2+, otherwise 40%. Success: +1 relay authority standing. Failure: No additional resource or stat changes.",
+              "confirm": true,
+              "outcomes": {
+                "success": {
+                  "text": "The records confirm the offset and Bell publishes the correction.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "relay_authority",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                },
+                "failure": {
+                  "text": "The records lack sufficient precision.",
+                  "effects": [],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              },
+              "check": {
+                "skill": "navigation",
+                "threshold": 2,
+                "crewSelection": "bestEligible",
+                "requiresConsciousCrew": true,
+                "qualifiedSuccessPercent": 75,
+                "unqualifiedSuccessPercent": 40
+              }
+            },
+            {
+              "id": "c3",
+              "label": "Report an unverified hazard",
+              "requirements": [],
+              "preview": "+1 relay authority standing",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "The Corps marks the location provisional rather than declaring it safe.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "relay_authority",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "leave",
+              "label": "Leave encounter",
+              "requirements": [],
+              "preview": "No additional changes; normal travel upkeep still applies.",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "You leave without taking a position on the dispute.",
+                  "effects": [],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c03_011",
+      "title": "The Second Signature",
+      "category": "diplomacy",
+      "organisationId": "survey_corps",
+      "sectorIds": [
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "oncePerRun": true,
+      "weight": 1,
+      "startSceneId": "start",
+      "scenes": [
+        {
+          "id": "start",
+          "title": "The Second Signature",
+          "text": "A senior relay official signed off a test without the second engineer’s approval. Bell asks you to carry the discrepancy to a review board.",
+          "art": {
+            "path": "assets/events/relay_interior.png",
+            "requiredLivingCrewIds": [],
+            "fallbackPath": "assets/events/relay_interior.png"
+          },
+          "choices": [
+            {
+              "id": "c1",
+              "label": "Deliver both documents",
+              "requirements": [],
+              "preview": "+1 relay authority standing",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "The board opens a review without prejudging the cause.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "relay_authority",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c2",
+              "label": "Publish copies independently",
+              "requirements": [],
+              "preview": "+1 free haulers standing; -1 relay authority standing",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "Haulers circulate the discrepancy; the official objects.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "free_haulers",
+                      "delta": 1
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "relay_authority",
+                      "delta": -1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c3",
+              "label": "Fund a duplicate safety test",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "parts",
+                  "value": 1
+                }
+              ],
+              "preview": "-1 spare parts; +2 relay authority standing",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The Corps records an independent test result.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "parts",
+                      "delta": -1
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "relay_authority",
+                      "delta": 2
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "leave",
+              "label": "Leave encounter",
+              "requirements": [],
+              "preview": "No additional changes; normal travel upkeep still applies.",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "You leave without taking a position on the dispute.",
+                  "effects": [],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c03_012",
+      "title": "The Test Nobody Passed",
+      "category": "diplomacy",
+      "organisationId": "survey_corps",
+      "sectorIds": [
+        "the_quiet_beyond"
+      ],
+      "oncePerRun": true,
+      "weight": 1,
+      "startSceneId": "start",
+      "scenes": [
+        {
+          "id": "start",
+          "title": "The Test Nobody Passed",
+          "text": "The Corps has a proposed restart procedure but one documented stress test failed. Bell requests a recommendation, not a restart order.",
+          "art": {
+            "path": "assets/events/relay_interior.png",
+            "requiredLivingCrewIds": [],
+            "fallbackPath": "assets/events/relay_interior.png"
+          },
+          "choices": [
+            {
+              "id": "c1",
+              "label": "Recommend a further test",
+              "requirements": [],
+              "preview": "+1 relay authority standing; +1 choir of silence standing",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "The board records the failed test and delays certification.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "relay_authority",
+                      "delta": 1
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "choir_of_silence",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c2",
+              "label": "Supply test equipment",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "parts",
+                  "value": 1
+                }
+              ],
+              "preview": "-1 spare parts; +2 relay authority standing",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "A replacement sensor permits further measurements.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "parts",
+                      "delta": -1
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "relay_authority",
+                      "delta": 2
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c3",
+              "label": "Submit the relay log for comparison",
+              "requirements": [
+                {
+                  "type": "hasClue",
+                  "id": "relay_log"
+                }
+              ],
+              "preview": "+2 relay authority standing; requires relay log",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "Bell associates the test with your shutdown evidence.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "relay_authority",
+                      "delta": 2
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "leave",
+              "label": "Leave encounter",
+              "requirements": [],
+              "preview": "No additional changes; normal travel upkeep still applies.",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "You leave without taking a position on the dispute.",
+                  "effects": [],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c03_013",
+      "title": "Tools on Credit",
+      "category": "diplomacy",
+      "organisationId": "dockworkers_union",
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "oncePerRun": true,
+      "weight": 1,
+      "startSceneId": "start",
+      "scenes": [
+        {
+          "id": "start",
+          "title": "Tools on Credit",
+          "text": "Forewoman Pike reports that a contractor is charging workers for equipment lost during the emergency. A workshop is short of parts.",
+          "art": {
+            "path": "assets/events/mining_outpost.png",
+            "requiredLivingCrewIds": [],
+            "fallbackPath": "assets/events/mining_outpost.png"
+          },
+          "choices": [
+            {
+              "id": "c1",
+              "label": "Donate a workshop part",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "parts",
+                  "value": 1
+                }
+              ],
+              "preview": "-1 spare parts; +2 free haulers standing",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The Mutual repairs its shared tool kit.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "parts",
+                      "delta": -1
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "free_haulers",
+                      "delta": 2
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c2",
+              "label": "Ask for an Authority review",
+              "requirements": [],
+              "preview": "+1 relay authority standing",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "A regulator accepts the disputed invoices.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "relay_authority",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c3",
+              "label": "Buy the damaged tools",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "scrap",
+                  "value": 1
+                }
+              ],
+              "preview": "-1 scrap; +1 spare parts; +1 free haulers standing",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The Mutual sells a damaged assembly for recovery.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "scrap",
+                      "delta": -1
+                    },
+                    {
+                      "type": "resourceDelta",
+                      "id": "parts",
+                      "delta": 1
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "free_haulers",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "leave",
+              "label": "Leave encounter",
+              "requirements": [],
+              "preview": "No additional changes; normal travel upkeep still applies.",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "You leave without taking a position on the dispute.",
+                  "effects": [],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c03_014",
+      "title": "A Shift Too Long",
+      "category": "diplomacy",
+      "organisationId": "dockworkers_union",
+      "sectorIds": [
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "oncePerRun": true,
+      "weight": 1,
+      "startSceneId": "start",
+      "scenes": [
+        {
+          "id": "start",
+          "title": "A Shift Too Long",
+          "text": "Pike refuses to send an exhausted crew into an unsafe repair bay. Merchants want the bay reopened before the next convoy.",
+          "art": {
+            "path": "assets/events/dock.png",
+            "requiredLivingCrewIds": [],
+            "fallbackPath": "assets/events/dock.png"
+          },
+          "choices": [
+            {
+              "id": "c1",
+              "label": "Support the safety stoppage",
+              "requirements": [],
+              "preview": "+1 free haulers standing",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "The Mutual records your support for the rest period.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "free_haulers",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c2",
+              "label": "Send a supply crate",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "supplies",
+                  "value": 1
+                }
+              ],
+              "preview": "-1 supplies; +2 free haulers standing",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "Workers receive food while a replacement shift is organised.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "supplies",
+                      "delta": -1
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "free_haulers",
+                      "delta": 2
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c3",
+              "label": "Mediate the shift schedule",
+              "requirements": [],
+              "preview": "Diplomacy check: 75% with eligible skill 2+, otherwise 40%. Success: +2 free haulers standing. Failure: No additional resource or stat changes.",
+              "confirm": true,
+              "outcomes": {
+                "success": {
+                  "text": "Merchants accept a staggered reopening after a safety check.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "free_haulers",
+                      "delta": 2
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                },
+                "failure": {
+                  "text": "The merchants refuse the proposed schedule.",
+                  "effects": [],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              },
+              "check": {
+                "skill": "diplomacy",
+                "threshold": 2,
+                "crewSelection": "bestEligible",
+                "requiresConsciousCrew": true,
+                "qualifiedSuccessPercent": 75,
+                "unqualifiedSuccessPercent": 40
+              }
+            },
+            {
+              "id": "leave",
+              "label": "Leave encounter",
+              "requirements": [],
+              "preview": "No additional changes; normal travel upkeep still applies.",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "You leave without taking a position on the dispute.",
+                  "effects": [],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c03_015",
+      "title": "The Ration Ledger",
+      "category": "diplomacy",
+      "organisationId": "dockworkers_union",
+      "sectorIds": [
+        "the_quiet_beyond"
+      ],
+      "oncePerRun": true,
+      "weight": 1,
+      "startSceneId": "start",
+      "scenes": [
+        {
+          "id": "start",
+          "title": "The Ration Ledger",
+          "text": "A remote port has enough fuel for essential services but not every commercial departure. Pike has drawn up an allocation ledger.",
+          "art": {
+            "path": "assets/events/mining_outpost.png",
+            "requiredLivingCrewIds": [],
+            "fallbackPath": "assets/events/mining_outpost.png"
+          },
+          "choices": [
+            {
+              "id": "c1",
+              "label": "Contribute fuel to the reserve",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "fuel",
+                  "value": 1
+                }
+              ],
+              "preview": "-1 fuel; +2 free haulers standing",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The Mutual adds the fuel to its emergency stock.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "fuel",
+                      "delta": -1
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "free_haulers",
+                      "delta": 2
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c2",
+              "label": "Request an independent audit",
+              "requirements": [],
+              "preview": "+1 relay authority standing; +1 free haulers standing",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "The Authority agrees to inspect the ledger with civilian witnesses.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "relay_authority",
+                      "delta": 1
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "free_haulers",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c3",
+              "label": "Protect the civilian reserve",
+              "requirements": [],
+              "preview": "+1 free haulers standing",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "The allocation stays in force; the Mutual records your support.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "free_haulers",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "leave",
+              "label": "Leave encounter",
+              "requirements": [],
+              "preview": "No additional changes; normal travel upkeep still applies.",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "You leave without taking a position on the dispute.",
+                  "effects": [],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c03_016",
+      "title": "Names on Cold Storage",
+      "category": "diplomacy",
+      "organisationId": "quiet_archive",
+      "sectorIds": [
+        "the_drift",
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "oncePerRun": true,
+      "weight": 1,
+      "startSceneId": "start",
+      "scenes": [
+        {
+          "id": "start",
+          "title": "Names on Cold Storage",
+          "text": "Archivist Pell has a damaged offline archive containing passenger names. Its records may duplicate data you have already recovered.",
+          "art": {
+            "path": "assets/events/derelict.png",
+            "requiredLivingCrewIds": [],
+            "fallbackPath": "assets/events/derelict.png"
+          },
+          "choices": [
+            {
+              "id": "c1",
+              "label": "Recover the damaged register",
+              "requirements": [],
+              "preview": "Engineering check: 75% with eligible skill 2+, otherwise 40%. Success: Record clue: crew manifest (if new); +1 choir of silence standing. Failure: No additional resource or stat changes.",
+              "confirm": true,
+              "outcomes": {
+                "success": {
+                  "text": "The recovered register includes a verified crew manifest.",
+                  "effects": [
+                    {
+                      "type": "addClue",
+                      "id": "crew_manifest"
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "choir_of_silence",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                },
+                "failure": {
+                  "text": "The damaged storage cannot be read; no record is invented.",
+                  "effects": [],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              },
+              "check": {
+                "skill": "engineering",
+                "threshold": 2,
+                "crewSelection": "bestEligible",
+                "requiresConsciousCrew": true,
+                "qualifiedSuccessPercent": 75,
+                "unqualifiedSuccessPercent": 40
+              }
+            },
+            {
+              "id": "c2",
+              "label": "Donate a spare storage component",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "parts",
+                  "value": 1
+                }
+              ],
+              "preview": "-1 spare parts; +2 choir of silence standing",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The Archive gains equipment for a later recovery attempt.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "parts",
+                      "delta": -1
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "choir_of_silence",
+                      "delta": 2
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c3",
+              "label": "Share your existing manifest",
+              "requirements": [
+                {
+                  "type": "hasClue",
+                  "id": "crew_manifest"
+                }
+              ],
+              "preview": "+2 choir of silence standing; requires crew manifest",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "The Archive preserves a protected copy.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "choir_of_silence",
+                      "delta": 2
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "leave",
+              "label": "Leave encounter",
+              "requirements": [],
+              "preview": "No additional changes; normal travel upkeep still applies.",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "You leave without taking a position on the dispute.",
+                  "effects": [],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c03_017",
+      "title": "The Unnamed Witness",
+      "category": "diplomacy",
+      "organisationId": "quiet_archive",
+      "sectorIds": [
+        "the_shattered_relay",
+        "the_quiet_beyond"
+      ],
+      "oncePerRun": true,
+      "weight": 1,
+      "startSceneId": "start",
+      "scenes": [
+        {
+          "id": "start",
+          "title": "The Unnamed Witness",
+          "text": "A former relay operator offers testimony about the shutdown but fears retaliation. Pell will preserve the testimony only with consent.",
+          "art": {
+            "path": "assets/events/relay_interior.png",
+            "requiredLivingCrewIds": [],
+            "fallbackPath": "assets/events/relay_interior.png"
+          },
+          "choices": [
+            {
+              "id": "c1",
+              "label": "Fund anonymous transcription",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "scrap",
+                  "value": 1
+                }
+              ],
+              "preview": "-1 scrap; +2 choir of silence standing",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The witness approves a redacted transcript.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "scrap",
+                      "delta": -1
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "choir_of_silence",
+                      "delta": 2
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c2",
+              "label": "Request a protected Authority hearing",
+              "requirements": [],
+              "preview": "+1 relay authority standing; +1 choir of silence standing",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "The witness agrees to speak under a confidentiality arrangement.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "relay_authority",
+                      "delta": 1
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "choir_of_silence",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c3",
+              "label": "Respect the refusal to publish",
+              "requirements": [],
+              "preview": "+1 choir of silence standing",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "Pell seals the testimony for possible later consent.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "choir_of_silence",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "leave",
+              "label": "Leave encounter",
+              "requirements": [],
+              "preview": "No additional changes; normal travel upkeep still applies.",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "You leave without taking a position on the dispute.",
+                  "effects": [],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c03_018",
+      "title": "Two Copies of the Truth",
+      "category": "diplomacy",
+      "organisationId": "quiet_archive",
+      "sectorIds": [
+        "the_quiet_beyond"
+      ],
+      "oncePerRun": true,
+      "weight": 1,
+      "startSceneId": "start",
+      "scenes": [
+        {
+          "id": "start",
+          "title": "Two Copies of the Truth",
+          "text": "Pell wants to preserve evidence beyond the lifespan of any one station. A civilian archive and the Authority both offer storage.",
+          "art": {
+            "path": "assets/events/relay_interior.png",
+            "requiredLivingCrewIds": [],
+            "fallbackPath": "assets/events/relay_interior.png"
+          },
+          "choices": [
+            {
+              "id": "c1",
+              "label": "Deliver an offline duplicate",
+              "requirements": [
+                {
+                  "type": "minResource",
+                  "id": "parts",
+                  "value": 1
+                }
+              ],
+              "preview": "-1 spare parts; +2 choir of silence standing",
+              "confirm": true,
+              "outcomes": {
+                "fixed": {
+                  "text": "The Archive creates a second isolated copy.",
+                  "effects": [
+                    {
+                      "type": "resourceDelta",
+                      "id": "parts",
+                      "delta": -1
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "choir_of_silence",
+                      "delta": 2
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c2",
+              "label": "Share the authenticated source key",
+              "requirements": [
+                {
+                  "type": "hasClue",
+                  "id": "source_key"
+                }
+              ],
+              "preview": "+2 choir of silence standing; requires source key",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "Pell preserves the key offline without operating the source.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "choir_of_silence",
+                      "delta": 2
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c3",
+              "label": "Arrange a shared custody agreement",
+              "requirements": [],
+              "preview": "Diplomacy check: 75% with eligible skill 2+, otherwise 40%. Success: +1 relay authority standing; +1 free haulers standing; +1 choir of silence standing. Failure: No additional resource or stat changes.",
+              "confirm": true,
+              "outcomes": {
+                "success": {
+                  "text": "All three parties agree to keep independent copies.",
+                  "effects": [
+                    {
+                      "type": "standingDelta",
+                      "id": "relay_authority",
+                      "delta": 1
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "free_haulers",
+                      "delta": 1
+                    },
+                    {
+                      "type": "standingDelta",
+                      "id": "choir_of_silence",
+                      "delta": 1
+                    }
+                  ],
+                  "next": {
+                    "type": "resolve"
+                  }
+                },
+                "failure": {
+                  "text": "The parties cannot agree on custody; the original stays protected.",
+                  "effects": [],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              },
+              "check": {
+                "skill": "diplomacy",
+                "threshold": 2,
+                "crewSelection": "bestEligible",
+                "requiresConsciousCrew": true,
+                "qualifiedSuccessPercent": 75,
+                "unqualifiedSuccessPercent": 40
+              }
+            },
+            {
+              "id": "leave",
+              "label": "Leave encounter",
+              "requirements": [],
+              "preview": "No additional changes; normal travel upkeep still applies.",
+              "confirm": false,
+              "outcomes": {
+                "fixed": {
+                  "text": "You leave without taking a position on the dispute.",
+                  "effects": [],
+                  "next": {
+                    "type": "resolve"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
