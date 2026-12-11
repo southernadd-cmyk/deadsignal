@@ -33,7 +33,8 @@ import {
   systemWorking,
 } from './core';
 import { Rng } from './rng';
-import { travelAlong } from './travel';
+import { retreatFuelCost, travelAlong } from './travel';
+export { retreatFuelCost };
 import {
   type CombatState,
   type FireTarget,
@@ -351,9 +352,11 @@ export function retreatProblem(s: GameState, to: string): string | null {
   if (!edge) return 'No escape route that way.';
   if (s.ship.systems.bridge.integrity <= 0) return 'The bridge is destroyed: you cannot plot a jump.';
   if (!systemWorking(s, 'engines')) return 'Engines must be working and powered to retreat.';
-  if (s.inventory.fuel < Math.max(1, edge.fuel)) return `Retreating that way needs ${Math.max(1, edge.fuel)} fuel.`;
+  const fuel = retreatFuelCost(s, edge);
+  if (s.inventory.fuel < fuel) return `Retreating that way needs ${fuel} fuel.`;
   return null;
 }
+
 
 /** Validate that `order` can be appended to the current queue (simulated on a copy). */
 export function canQueue(s: GameState, order: Order): string | null {
@@ -384,7 +387,8 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
   if (!c || s.phase !== 'combat') return 'Not in combat.';
   const err = validateSequence(s, c.queued);
   if (err) return `Your plan is no longer valid: ${err} Undo or change orders.`;
-  const startLog = s.log.length;
+  // The round report is taken from this round's events, not from the capped log (DSQA05).
+  const startLog = events.length;
   log(s, events, `— Round ${c.round} —`);
   const downAtStart = new Set(s.crew.filter((x) => x.status === 'down').map((x) => x.id));
   const ctx = newCtx();
@@ -396,7 +400,7 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
 
   // Enemy destroyed by player orders: it never acts.
   if (c.enemy.hull <= 0) {
-    finishRound(s, c, startLog);
+    finishRound(events, c, startLog);
     endCombat(s, events, 'victory');
     return null;
   }
@@ -496,7 +500,7 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
   if (checkDefeat(s, events)) return null;
 
   if (enemyFled) {
-    finishRound(s, c, startLog);
+    finishRound(events, c, startLog);
     endCombat(s, events, 'fled');
     return null;
   }
@@ -504,7 +508,7 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
     const problem = retreatProblem(s, ctx.retreatTo);
     if (problem) log(s, events, `Retreat failed: ${problem}`, 'bad');
     else {
-      finishRound(s, c, startLog);
+      finishRound(events, c, startLog);
       const to = ctx.retreatTo;
       s.stats.retreats += 1;
       s.combat = null;
@@ -515,7 +519,7 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
   }
 
   // Next round.
-  finishRound(s, c, startLog);
+  finishRound(events, c, startLog);
   c.round += 1;
   c.patternIndex += 1;
   if (c.markExpiresRound && c.markExpiresRound < c.round) c.markExpiresRound = 0;
@@ -525,8 +529,8 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
   return null;
 }
 
-function finishRound(s: GameState, c: CombatState, startLog: number): void {
-  c.lastReport = s.log.slice(startLog).map((l) => l.text);
+function finishRound(events: GameEvent[], c: CombatState, startEvent: number): void {
+  c.lastReport = events.slice(startEvent).filter((e) => e.kind === 'log').map((e) => e.text);
   c.queued = [];
 }
 

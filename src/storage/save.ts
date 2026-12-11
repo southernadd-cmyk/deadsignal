@@ -4,7 +4,7 @@
  * wiped silently — the player is offered the last good copy or an export.
  */
 import { SCHEMA_VERSION, type GameState } from '../engine/types';
-import { SECTORS } from '../content/sectors';
+import { deepValidate } from './validate';
 
 export type SlotKind = 'expedition' | 'tutorial';
 
@@ -17,24 +17,21 @@ interface Envelope {
   state: GameState;
 }
 
-/** Structural validation: enough to trust a save before loading it. */
+/**
+ * Validation before trusting a save: a quick envelope check, then the save is migrated to
+ * the current schema (on a copy) and every nested object is checked deeply (DSQA02).
+ */
 export function validateState(x: unknown): string | null {
   if (!x || typeof x !== 'object') return 'Not an object.';
   const s = x as GameState;
   if (typeof s.schemaVersion !== 'number') return 'Missing schema version.';
   if (s.schemaVersion > SCHEMA_VERSION) return 'Save is from a newer version of the game.';
-  if (typeof s.seed !== 'number' || typeof s.rngState !== 'number') return 'Missing random seed.';
-  if (!['bridge', 'encounter', 'combat', 'ended'].includes(s.phase)) return 'Unknown phase.';
-  const sector = SECTORS[s.sectorId];
-  if (!sector) return 'Unknown sector.';
-  if (!sector.nodes[s.nodeId]) return 'Unknown location.';
-  if (!s.ship || typeof s.ship.hull !== 'number' || !s.ship.systems) return 'Ship data missing.';
-  if (!Array.isArray(s.crew) || !s.crew.length) return 'Crew data missing.';
-  if (!s.inventory || ['fuel', 'supplies', 'scrap', 'parts'].some((k) => typeof (s.inventory as unknown as Record<string, unknown>)[k] !== 'number')) return 'Inventory missing.';
-  if (s.phase === 'combat' && !s.combat) return 'Combat data missing.';
-  if (s.phase === 'encounter' && !s.encounter) return 'Encounter data missing.';
-  if (!Array.isArray(s.log) || !Array.isArray(s.claimed)) return 'Log data missing.';
-  return null;
+  if (!s.ship || typeof s.ship !== 'object') return 'ship: missing or not an object.';
+  try {
+    return deepValidate(migrate(structuredClone(s)));
+  } catch {
+    return 'The save data has an unexpected shape.';
+  }
 }
 
 /**

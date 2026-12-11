@@ -1,10 +1,11 @@
 /** Jumps between nodes: fuel, supply upkeep, oxygen upkeep and arrival. */
 import { SECTORS, type Edge } from '../content/sectors';
-import { ceilCrewUpkeep, changeMorale, checkDefeat, damageCrew, killCrew, living, log, atStation, systemWorking, conscious, tickHazards, hazardOxygenLoss } from './core';
+import { ceilCrewUpkeep, changeMorale, checkDefeat, damageCrew, killCrew, living, log, atStation, systemWorking, conscious, tickHazards } from './core';
 import { SYSTEM_NAMES } from './types';
 import { startEncounter } from './encounter';
-import type { Rng } from './rng';
+import { Rng } from './rng';
 import type { GameEvent, GameState } from './types';
+import { dockCanSupplyFuel } from './shop';
 
 export function edgeTo(s: GameState, to: string): Edge | undefined {
   return SECTORS[s.sectorId].nodes[s.nodeId]?.edges.find((e) => e.to === to);
@@ -19,28 +20,48 @@ export function jumpFuelCost(s: GameState, edge: Edge): { fuel: number; navigato
   return { fuel: edge.fuel, navigator: null };
 }
 
+/** Fuel a retreat along `edge` costs: the jump cost after Navigator, minimum 1 (DSQA07). */
+export function retreatFuelCost(s: GameState, edge: Edge): number {
+  return Math.max(1, jumpFuelCost(s, edge).fuel);
+}
+
 export interface JumpPreview {
   fuel: number;
   supplies: number;
   suppliesShort: boolean;
+  /** Actual oxygen change, from simulating the jump on a copy (clamped, after hazards). */
   oxygenChange: number;
+  oxygenAfter: number;
   warnings: string[];
+  /** Losses the simulated jump produced: hazard damage, power shed, crew harm, deaths. */
+  effects: string[];
+  /** The simulated jump ends the expedition. */
+  endsRun: boolean;
 }
 
+/**
+ * Preview a jump by running the real travel rules on a copy (DSQA06), so hazard damage,
+ * power shedding, oxygen clamping and crew harm are exactly what the jump will do.
+ */
 export function previewJump(s: GameState, edge: Edge): JumpPreview {
   const { fuel } = jumpFuelCost(s, edge);
   const need = ceilCrewUpkeep(s);
   const short = s.inventory.supplies < need;
-  const hz = hazardOxygenLoss(s);
-  const oxy = (systemWorking(s, 'life_support') ? 2 : -2) - hz;
+  const sim: GameState = structuredClone(s);
+  const ev: GameEvent[] = [];
+  travelAlong(sim, ev, edge.to, new Rng(sim.rngState));
+  const oxy = sim.ship.oxygen - s.ship.oxygen;
+  const effects = [...new Set(ev.filter((e) => e.kind === 'log' && (e.tone === 'bad' || e.tone === 'warn')).map((e) => e.text))];
+  const endsRun = sim.phase === 'ended';
   const warnings: string[] = [];
+  if (endsRun) warnings.push(`This jump would end the expedition: ${sim.result?.title ?? 'defeat'}.`);
   for (const id of s.ship.fires) warnings.push(`The fire in ${SYSTEM_NAMES[id]} will burn 1 integrity and 1 oxygen during the jump. Put it out first from the Ship screen (free).`);
   for (const id of s.ship.breaches) warnings.push(`The breach in ${SYSTEM_NAMES[id]} will vent 2 oxygen during the jump. Seal it first from the Ship screen (free).`);
   if (short) warnings.push(`Not enough supplies (${s.inventory.supplies} of ${need}): every crew member will lose 1 morale and 1 HP.`);
-  if (oxy < 0) warnings.push('Life support is off: oxygen will fall by 2 on arrival.');
-  if (s.ship.oxygen + oxy <= 0) warnings.push('Oxygen will run out: every conscious crew member will lose 2 HP.');
+  if (!systemWorking(s, 'life_support')) warnings.push('Life support is off: oxygen will not recover on arrival.');
+  if (sim.ship.oxygen === 0) warnings.push('Oxygen will run out: every conscious crew member will lose 2 HP.');
   for (const c of s.crew) if (c.status === 'down') warnings.push(`${c.name} is incapacitated: ${c.downJumps + 1 >= 2 ? 'they will die on this jump unless treated first' : 'treat them within 2 jumps'}.`);
-  return { fuel, supplies: Math.min(need, s.inventory.supplies), suppliesShort: short, oxygenChange: oxy, warnings };
+  return { fuel, supplies: Math.min(need, s.inventory.supplies), suppliesShort: short, oxygenChange: oxy, oxygenAfter: sim.ship.oxygen, warnings, effects, endsRun };
 }
 
 /**
@@ -50,7 +71,8 @@ export function previewJump(s: GameState, edge: Edge): JumpPreview {
 export function travelAlong(s: GameState, events: GameEvent[], to: string, rng: Rng, opts: { retreat?: boolean } = {}): void {
   const edge = edgeTo(s, to)!;
   const { fuel, navigator } = jumpFuelCost(s, edge);
-  const fuelCost = opts.retreat ? Math.max(1, fuel) : fuel;
+  // Retreats pay exactly what retreatProblem() validated (DSQA07).
+  const fuelCost = opts.retreat ? retreatFuelCost(s, edge) : fuel;
   s.inventory.fuel -= fuelCost;
   s.stats.fuelUsed += fuelCost;
   if (navigator) {
@@ -116,7 +138,9 @@ export function strandedState(s: GameState): 'ok' | 'tow' | 'stranded' {
   if (s.phase !== 'bridge') return 'ok';
   const cheapest = cheapestJump(s);
   if (cheapest === null || s.inventory.fuel >= cheapest) return 'ok';
-  if (isDockHere(s) && s.inventory.scrap >= 2 && !s.debt) return 'ok';
+  // Every legitimate recovery at a dock counts: pay debt, sell parts, buy fuel within stock
+  // at the real (possibly discounted) prices (DSQA04).
+  if (isDockHere(s) && dockCanSupplyFuel(s, cheapest - s.inventory.fuel)) return 'ok';
   return s.towUsed ? 'stranded' : 'tow';
 }
 

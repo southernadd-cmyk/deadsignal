@@ -1,7 +1,7 @@
 /** Connects the pure engine to the app: dispatch, save after every action, announce. */
 import { actionProblem, newGame, resolve, type NewGameOptions } from '../engine/game';
 import type { GameAction, GameState } from '../engine/types';
-import { SaveStore, type SlotKind } from '../storage/save';
+import { SaveStore, type SlotKind, wrap } from '../storage/save';
 import type { App } from './app';
 
 export class Session {
@@ -44,7 +44,14 @@ export class Session {
     return true;
   }
 
-  persist(): void {
+  /** Save now. Returns true if the save was written. */
+  persist(): boolean {
     this.saveFailed = !this.store.save(this.slot, this.state);
+    return !this.saveFailed;
+  }
+
+  /** The current state as save-file text (for export when storage fails). */
+  exportText(): string {
+    return wrap(this.state);
   }
 }

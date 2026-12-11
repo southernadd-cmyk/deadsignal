@@ -279,6 +279,8 @@ export class App {
   private menuHtml(entries: MenuEntry[], prefix: string, map: Map<string, MenuEntry>): string {
     return entries
       .map((e) => {
+        // Ids must be unique on a screen: the scanner and activation both key on them.
+        if (map.has(e.id)) console.error(`Duplicate menu id "${e.id}" on one screen.`);
         map.set(e.id, e);
         const enabled = e.kind === 'system' ? true : isEnabled(e);
         const reason = e.kind === 'system' ? undefined : disabledReasonOf(e);

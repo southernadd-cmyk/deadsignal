@@ -31,6 +31,7 @@ import {
   systemWorking,
 } from './core';
 import { choose, encounterDef } from './encounter';
+import { PRICES, STOCK, purchaseCost, shopPrice, stockLeft } from './shop';
 import { MAX_CREW } from './encounter';
 import { Rng, hashSeed } from './rng';
 import { edgeTo, isDockHere, strandedState, travelAlong, jumpFuelCost } from './travel';
@@ -54,8 +55,7 @@ export interface NewGameOptions {
   tutorial?: boolean;
 }
 
-export const PRICES = { fuel: 2, supplies: 1, parts: 3, hull: 1, recruit: 8, sellParts: 1 };
-export const STOCK: Record<ShopItem, number> = { fuel: 6, supplies: 6, parts: 3, hull: 99, recruit: 1 };
+export { PRICES, STOCK, shopPrice, stockLeft, purchaseCost };
 export const DOCK_RECRUIT = 'sana';
 export const TOW = { fuel: 2, scrap: 4 };
 
@@ -226,13 +226,17 @@ function apply(s: GameState, a: GameAction, events: GameEvent[], rng: Rng): stri
       if (sys.integrity >= SYSTEM_MAX_INTEGRITY) return `${SYSTEM_NAMES[a.system]} is not damaged.`;
       if (!conscious(s).length) return 'No conscious crew to make repairs.';
       if (s.inventory.parts < 1) {
-        // Field patch: no parts needed, +1 integrity, once per stop. Guarantees a
-        // destroyed bridge or reactor can always be brought back (no soft lock).
-        const key = fieldPatchKey(s);
+        // A destroyed bridge (blocks jumps) or reactor (no power) always has its own
+        // emergency patch each stop, so spending the general field patch elsewhere can
+        // never leave the ship stuck (DSQA01).
+        const critical = (a.system === 'bridge' || a.system === 'reactor') && sys.integrity === 0;
+        const key = critical ? emergencyPatchKey(s, a.system as 'bridge' | 'reactor') : fieldPatchKey(s);
         if (s.claimed.includes(key)) return 'No spare parts, and the field patch for this stop is used. Jump on, salvage parts or buy them at a dock.';
         s.claimed.push(key);
         changeIntegrity(s, events, a.system, 1);
-        log(s, events, `Field patch on ${SYSTEM_NAMES[a.system]} with no spare parts (+1, once per stop). Power must be restored manually.`, 'good');
+        log(s, events, critical
+          ? `Emergency patch on the destroyed ${SYSTEM_NAMES[a.system]} with no spare parts (+1). Power must be restored manually.`
+          : `Field patch on ${SYSTEM_NAMES[a.system]} with no spare parts (+1, once per stop). Power must be restored manually.`, 'good');
         return null;
       }
       const eng = bestCrew(s, 'engineering');
@@ -360,23 +364,15 @@ export function fieldPatchKey(s: GameState): string {
   return `patch:${s.turn}`;
 }
 
+export function emergencyPatchKey(s: GameState, system: 'bridge' | 'reactor'): string {
+  return `patch:${s.turn}:${system}`;
+}
+
 function shopOpen(s: GameState): string | null {
   if (s.phase !== 'encounter' || !s.encounter) return 'Not docked.';
   const def = encounterDef(s)!;
   if (!def.scenes[s.encounter.sceneId].shop) return 'Not docked.';
   return null;
-}
-
-export function shopPrice(s: GameState, item: ShopItem): number {
-  let p = PRICES[item];
-  const neg = conscious(s).find((c) => c.perks.includes('negotiator'));
-  if (neg && s.encounter && !Object.keys(s.encounter.bought).length) p = Math.max(0, p - 1);
-  if (s.factionStanding.haulers >= 2 && item !== 'hull') p = Math.max(1, p - 1);
-  return p;
-}
-
-export function stockLeft(s: GameState, item: ShopItem): number {
-  return STOCK[item] - (s.encounter?.bought[item] ?? 0);
 }
 
 function buy(s: GameState, events: GameEvent[], item: ShopItem, qty: number): string | null {
@@ -390,8 +386,7 @@ function buy(s: GameState, events: GameEvent[], item: ShopItem, qty: number): st
     if (s.recruitsTaken.includes(DOCK_RECRUIT)) return 'Already recruited.';
     if (living(s).length >= MAX_CREW) return `The crew is full (${MAX_CREW}).`;
   }
-  const price = shopPrice(s, item);
-  const total = item === 'hull' ? price * qty : price + PRICES[item] * (qty - 1);
+  const total = purchaseCost(s, item, qty);
   if (s.inventory.scrap < total) return `Costs ${total} scrap (you have ${s.inventory.scrap}).`;
   s.inventory.scrap -= total;
   s.encounter!.bought[item] = (s.encounter!.bought[item] ?? 0) + qty;
