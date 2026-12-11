@@ -1,0 +1,258 @@
+{
+  "version": "0.1",
+  "basePath": "public/assets/",
+  "assets": [
+    {
+      "id": "ships.wayfarer",
+      "path": "ships/wayfarer.png",
+      "width": 256,
+      "height": 144,
+      "transparent": true,
+      "tiling": false,
+      "description": "Wayfarer exterior; bow right; transparent pixel art"
+    },
+    {
+      "id": "ships.raider",
+      "path": "ships/raider.png",
+      "width": 256,
+      "height": 144,
+      "transparent": true,
+      "tiling": false,
+      "description": "Raider exterior; bow right; transparent pixel art"
+    },
+    {
+      "id": "ships.drone",
+      "path": "ships/drone.png",
+      "width": 256,
+      "height": 144,
+      "transparent": true,
+      "tiling": false,
+      "description": "Drone exterior; bow right; transparent pixel art"
+    },
+    {
+      "id": "ships.interceptor",
+      "path": "ships/interceptor.png",
+      "width": 256,
+      "height": 144,
+      "transparent": true,
+      "tiling": false,
+      "description": "Interceptor exterior; bow right; transparent pixel art"
+    },
+    {
+      "id": "ships.sentinel",
+      "path": "ships/sentinel.png",
+      "width": 256,
+      "height": 144,
+      "transparent": true,
+      "tiling": false,
+      "description": "Sentinel exterior; bow right; transparent pixel art"
+    },
+    {
+      "id": "textures.hull_plate",
+      "path": "textures/hull_plate.png",
+      "width": 64,
+      "height": 64,
+      "transparent": false,
+      "tiling": true,
+      "description": "Industrial hull plate repeat-safe tile"
+    },
+    {
+      "id": "textures.deck_grate",
+      "path": "textures/deck_grate.png",
+      "width": 64,
+      "height": 64,
+      "transparent": false,
+      "tiling": true,
+      "description": "Industrial deck grate repeat-safe tile"
+    },
+    {
+      "id": "textures.bulkhead",
+      "path": "textures/bulkhead.png",
+      "width": 64,
+      "height": 64,
+      "transparent": false,
+      "tiling": true,
+      "description": "Industrial bulkhead repeat-safe tile"
+    },
+    {
+      "id": "textures.panel",
+      "path": "textures/panel.png",
+      "width": 64,
+      "height": 64,
+      "transparent": false,
+      "tiling": true,
+      "description": "Industrial panel repeat-safe tile"
+    },
+    {
+      "id": "textures.hazard",
+      "path": "textures/hazard.png",
+      "width": 64,
+      "height": 64,
+      "transparent": false,
+      "tiling": true,
+      "description": "Industrial hazard repeat-safe tile"
+    },
+    {
+      "id": "backgrounds.deep_space",
+      "path": "backgrounds/deep_space.png",
+      "width": 960,
+      "height": 540,
+      "transparent": false,
+      "tiling": false,
+      "description": "Original procedural space backdrop; no text"
+    },
+    {
+      "id": "backgrounds.nebula",
+      "path": "backgrounds/nebula.png",
+      "width": 960,
+      "height": 540,
+      "transparent": false,
+      "tiling": false,
+      "description": "Original procedural space backdrop; no text"
+    },
+    {
+      "id": "backgrounds.relay_field",
+      "path": "backgrounds/relay_field.png",
+      "width": 960,
+      "height": 540,
+      "transparent": false,
+      "tiling": false,
+      "description": "Original procedural space backdrop; no text"
+    },
+    {
+      "id": "icons.bridge",
+      "path": "icons/bridge.png",
+      "width": 32,
+      "height": 32,
+      "transparent": true,
+      "tiling": false,
+      "description": "Bridge symbol; use alongside a text label"
+    },
+    {
+      "id": "icons.reactor",
+      "path": "icons/reactor.png",
+      "width": 32,
+      "height": 32,
+      "transparent": true,
+      "tiling": false,
+      "description": "Reactor symbol; use alongside a text label"
+    },
+    {
+      "id": "icons.weapons",
+      "path": "icons/weapons.png",
+      "width": 32,
+      "height": 32,
+      "transparent": true,
+      "tiling": false,
+      "description": "Weapons symbol; use alongside a text label"
+    },
+    {
+      "id": "icons.shields",
+      "path": "icons/shields.png",
+      "width": 32,
+      "height": 32,
+      "transparent": true,
+      "tiling": false,
+      "description": "Shields symbol; use alongside a text label"
+    },
+    {
+      "id": "icons.engines",
+      "path": "icons/engines.png",
+      "width": 32,
+      "height": 32,
+      "transparent": true,
+      "tiling": false,
+      "description": "Engines symbol; use alongside a text label"
+    },
+    {
+      "id": "icons.life_support",
+      "path": "icons/life_support.png",
+      "width": 32,
+      "height": 32,
+      "transparent": true,
+      "tiling": false,
+      "description": "Life Support symbol; use alongside a text label"
+    },
+    {
+      "id": "icons.medbay",
+      "path": "icons/medbay.png",
+      "width": 32,
+      "height": 32,
+      "transparent": true,
+      "tiling": false,
+      "description": "Medbay symbol; use alongside a text label"
+    },
+    {
+      "id": "icons.cargo",
+      "path": "icons/cargo.png",
+      "width": 32,
+      "height": 32,
+      "transparent": true,
+      "tiling": false,
+      "description": "Cargo symbol; use alongside a text label"
+    },
+    {
+      "id": "icons.fuel",
+      "path": "icons/fuel.png",
+      "width": 32,
+      "height": 32,
+      "transparent": true,
+      "tiling": false,
+      "description": "Fuel symbol; use alongside a text label"
+    },
+    {
+      "id": "icons.supplies",
+      "path": "icons/supplies.png",
+      "width": 32,
+      "height": 32,
+      "transparent": true,
+      "tiling": false,
+      "description": "Supplies symbol; use alongside a text label"
+    },
+    {
+      "id": "icons.scrap",
+      "path": "icons/scrap.png",
+      "width": 32,
+      "height": 32,
+      "transparent": true,
+      "tiling": false,
+      "description": "Scrap symbol; use alongside a text label"
+    },
+    {
+      "id": "icons.parts",
+      "path": "icons/parts.png",
+      "width": 32,
+      "height": 32,
+      "transparent": true,
+      "tiling": false,
+      "description": "Parts symbol; use alongside a text label"
+    },
+    {
+      "id": "icons.signal",
+      "path": "icons/signal.png",
+      "width": 32,
+      "height": 32,
+      "transparent": true,
+      "tiling": false,
+      "description": "Signal symbol; use alongside a text label"
+    },
+    {
+      "id": "icons.repair",
+      "path": "icons/repair.png",
+      "width": 32,
+      "height": 32,
+      "transparent": true,
+      "tiling": false,
+      "description": "Repair symbol; use alongside a text label"
+    },
+    {
+      "id": "icons.alert",
+      "path": "icons/alert.png",
+      "width": 32,
+      "height": 32,
+      "transparent": true,
+      "tiling": false,
+      "description": "Alert symbol; use alongside a text label"
+    }
+  ]
+}
