@@ -16,7 +16,7 @@ import {
   keyName,
 } from '../../storage/settings';
 import type { App, ScreenFn, ScreenView } from '../app';
-import { esc } from '../html';
+import { asset, esc } from '../html';
 
 /** Hooks the game layer registers so system screens can start/continue runs. */
 export interface GameHooks {
@@ -164,7 +164,7 @@ export const titleScreen: ScreenFn = (app) => {
     backdrop: 'title',
     focus: c?.enabled ? 'title-continue' : 'title-new',
     body: `
-      <div class="title-art" aria-hidden="true"><div class="title-ship"></div></div>
+      <div class="title-art" aria-hidden="true"><img class="title-logo" src="${asset('branding/logo.png')}" alt="" onerror="this.remove()"></div>
       <p class="tagline">The universe went quiet. Your ship didn't.</p>
       <p>2187. The interstellar relay network has collapsed. Captain the salvage ship <strong>Wayfarer</strong>, follow an impossible transmission, and decide what to do with its source.</p>`,
     menu: [

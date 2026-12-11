@@ -51,7 +51,8 @@ body { margin: 0; font-family: var(--font); line-height: 1.5; min-height: 100vh;
   background: var(--bg) center / cover no-repeat;
 }
 .backdrop::after { content: ''; position: absolute; inset: 0; background: rgba(5, 8, 11, 0.55); }
-.backdrop[data-backdrop='deep_space'], .backdrop[data-backdrop='title'] { background-image: url('/assets/backgrounds/deep_space.png'); }
+.backdrop[data-backdrop='deep_space'] { background-image: url('/assets/backgrounds/deep_space.png'); }
+.backdrop[data-backdrop='title'] { background-image: url('/assets/branding/title_background.png'); }
 .backdrop[data-backdrop='nebula'] { background-image: url('/assets/backgrounds/nebula.png'); }
 .backdrop[data-backdrop='relay_field'] { background-image: url('/assets/backgrounds/relay_field.png'); }
 .backdrop[data-backdrop='plain'] { background-image: none; }
@@ -185,13 +186,8 @@ html.hc .hint { background: #000; }
 @media (max-width: 30rem) { .kv { grid-template-columns: 1fr; } .kv dd { margin-bottom: 0.35rem; } }
 .press-log { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); }
 
-.title-art { height: 9rem; display: flex; align-items: center; justify-content: center; }
-.title-ship {
-  width: 256px; height: 144px; max-width: 100%;
-  background: url('/assets/ships/wayfarer.png') center / contain no-repeat;
-  image-rendering: pixelated;
-  animation: drift 8s ease-in-out infinite alternate;
-}
+.title-art { display: flex; align-items: center; justify-content: center; margin: 0.25rem 0 0.75rem; }
+.title-logo { width: min(100%, 30rem); height: auto; }
 @keyframes drift { from { transform: translate(-6px, 2px); } to { transform: translate(6px, -2px); } }
 
 /* ---------------------------------------------------------------- dialogs */
@@ -323,3 +319,8 @@ html.hc .result { background: #000; }
 .plan { border: 2px solid var(--teal); }
 .proj { font-size: 0.85rem; color: var(--muted); padding-left: 1rem; }
 .rawsave { width: 100%; font-family: var(--mono); background: #000; color: var(--text); }
+
+/* The title logo already shows the name; keep the h1 for assistive tech only. */
+[data-screen='title'] .main h1 {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}

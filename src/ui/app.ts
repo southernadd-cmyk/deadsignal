@@ -242,6 +242,7 @@ export class App {
       this.els.main.scrollTop = 0;
     }
     this.els.title.textContent = view.title;
+    this.root.dataset.screen = view.id;
     document.title = view.title === 'DEAD SIGNAL' ? 'DEAD SIGNAL' : `${view.title} — DEAD SIGNAL`;
     this.els.status.innerHTML = view.status ?? '';
     this.els.status.hidden = !view.status;
