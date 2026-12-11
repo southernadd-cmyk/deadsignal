@@ -130,23 +130,35 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
     : 'Fixed pattern: it repeats the same sequence of moves, so its future moves can be read exactly.';
   const moves = def.pattern.map((p) => `${p.name}${p.kind === 'attack' ? ` (${p.damage} at ${SYSTEM_NAMES[p.target!]}${(p.systemDamage ?? 1) > 1 ? `, −${p.systemDamage} integrity` : ''}${p.interruptible === false ? ', cannot be interrupted' : ''})` : ''}`).join('; ');
   const sh = s.ship;
-  const queued = c.queued.length
-    ? `<ol>${c.queued.map((o) => `<li>${esc(orderLabel(s, o))}</li>`).join('')}</ol>`
-    : '<p>No orders yet. Pick from Attack, Defend, Ship operations or Tactics.</p>';
+  const pe = proj.state.combat?.enemy;
+  const pct = (v: number, m: number) => `${m > 0 ? Math.round((Math.max(0, v) / m) * 100) : 0}%`;
+  const plate = (name: string, hull: number, hullMax: number, shield: number, shieldMax: number) =>
+    `<div class="bplate"><div class="nm"><b>${esc(name)}</b> <span>${hull}/${hullMax} · SH ${shield}</span></div><div class="bar"><i class="hp" style="width:${pct(hull, hullMax)}"></i></div><div class="bar"><i class="sh" style="width:${pct(shield, shieldMax)}"></i></div></div>`;
+  // Order slots: one per command point; a 2-CP order fills both.
+  const slots: string[] = c.queued.map((o, i) => `<li><b>${i + 1}</b> ${esc(orderLabel(s, o))}</li>`);
+  for (let i = cpUsed(c); i < CP_PER_ROUND; i++) slots.push(`<li class="empty"><b>${slots.length + 1}</b> Empty: choose an order</li>`);
+  const projLine = proj.state.phase === 'combat' && pe
+    ? `If you commit: enemy hull <b>${e.hull} → ${pe.hull}</b> · your hull <b>${sh.hull} → ${proj.state.ship.hull}</b>`
+    : 'If you commit: this round ends the fight';
   return {
     id: 'game-combat',
     title: `Combat — round ${c.round}`,
     status: statusBar(s),
     backdrop: 'nebula',
     body: `
-      <div class="battle" aria-hidden="true">
-        <div class="bship you"><img src="${asset('ships/wayfarer.png')}" alt=""><span class="shield-ring" style="opacity:${sh.shield / Math.max(1, shieldCap(s))}"></span></div>
-        <div class="bvs">VS</div>
-        <div class="bship them"><img src="${asset(def.sprite)}" alt=""><span class="shield-ring" style="opacity:${e.shield / Math.max(1, e.shieldMax)}"></span></div>
+      <div class="battlefield">
+        <section class="plan" aria-label="Your plan"><h2 class="h-small">Your plan: ${cpUsed(c)}/${CP_PER_ROUND} command points</h2><ol class="slots">${slots.join('')}</ol></section>
+        <section class="telegraph intent" aria-label="Enemy intent"><h2 class="h-small">Enemy intent</h2><ul>${intentHtml}</ul></section>
+        <div class="bf-ships" aria-hidden="true">
+          <div class="bship you">${plate('Wayfarer', sh.hull, sh.hullMax, sh.shield, shieldCap(s))}<img src="${asset('ships/wayfarer.png')}" alt=""><span class="shield-ring" style="opacity:${sh.shield / Math.max(1, shieldCap(s))}"></span></div>
+          <div class="bvs">VS</div>
+          <div class="bship them">${plate(e.name, e.hull, e.hullMax, e.shield, e.shieldMax)}<img src="${asset(def.sprite)}" alt=""><span class="shield-ring" style="opacity:${e.shield / Math.max(1, e.shieldMax)}"></span></div>
+        </div>
+        <p class="projection" aria-hidden="true">${projLine}</p>
       </div>
       <div class="combat-grid">
-        <section class="cbox intent" aria-label="Enemy intent"><h2 class="h-small">Enemy intent</h2><ul>${intentHtml}</ul></section>
-        <section class="cbox"><h2 class="h-small">${esc(e.name)}</h2>
+        <section class="cbox" aria-label="If you commit now"><h2 class="h-small amber">If you commit now</h2>${proj.state.ship.oxygen === 0 && proj.state.phase === 'combat' ? '<p class="warn"><strong>Warning:</strong> oxygen will be 0 after this round. Every conscious crew member loses 2 HP each round at 0 oxygen.</p>' : ''}<ul class="proj">${proj.lines.slice(1, 12).map((l) => `<li>${esc(l)}</li>`).join('')}</ul></section>
+        <section class="cbox"><h2 class="h-small red">${esc(e.name)}</h2>
           <p>Hull ${e.hull}/${e.hullMax} ${meter(e.hull, e.hullMax)} Shield ${e.shield}/${e.shieldMax}</p>
           <p>Weapons ${e.systems.weapons}/${sysMax('weapons')}, engines ${e.systems.engines}/${sysMax('engines')}, shields ${e.systems.shields}/${sysMax('shields')}.${def.canFlee ? ` Flees at hull ${def.fleeHullThreshold} or less if its engines work.` : ' Never flees.'}</p>
           <p class="note">${esc(def.description)}</p>
@@ -156,11 +168,9 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
           ${hazards.length ? `<p class="warn">${hazards.map((h) => esc(hazardLabel(h.system, h.hazard))).join('. ')}.</p>` : ''}
           <p>Power: weapons ${sh.systems.weapons.power}, shields ${sh.systems.shields.power}, engines ${sh.systems.engines.power}, life support ${sh.systems.life_support.power}, medbay ${sh.systems.medbay.power}. ${freePower(s)} free.</p>
           <p>Crew: ${s.crew.filter((x) => x.status !== 'dead').map((x) => `${esc(x.name.split(' ')[0])} ${x.status === 'down' ? 'DOWN' : `${x.hp}hp`}${x.station ? ` @${esc(SYSTEM_NAMES[x.station])}` : ''}`).join(', ')}.</p></section>
-        <section class="cbox plan" aria-label="Your plan"><h2 class="h-small">Your plan: ${cpUsed(c)}/${CP_PER_ROUND} command points</h2>${queued}
-          <h3 class="h-small">If you commit now</h3>${proj.state.ship.oxygen === 0 && proj.state.phase === 'combat' ? '<p class="warn"><strong>Warning:</strong> oxygen will be 0 after this round. Every conscious crew member loses 2 HP each round at 0 oxygen.</p>' : ''}<ul class="proj">${proj.lines.slice(1, 12).map((l) => `<li>${esc(l)}</li>`).join('')}</ul></section>
+        ${c.lastReport.length ? `<section class="logbox" aria-label="Last round"><h2 class="h-small">Last round</h2><ol>${c.lastReport.map((l) => `<li>${esc(l)}</li>`).join('')}</ol></section>` : ''}
       </div>
-      ${cutaway(s, c.intent.target)}
-      ${c.lastReport.length ? `<section class="logbox" aria-label="Last round"><h2 class="h-small">Last round</h2><ol>${c.lastReport.map((l) => `<li>${esc(l)}</li>`).join('')}</ol></section>` : ''}`,
+      <div class="viewport" style="margin-top:0.6rem">${cutaway(s, c.intent.target)}</div>`,
     focus: left <= 0 ? 'c-commit' : 'c-attack',
     menu: [attack, defend, ops, tactics, commit, plan],
   };

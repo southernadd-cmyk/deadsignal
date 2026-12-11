@@ -49,6 +49,19 @@ Places where the implementation interprets or departs from the build plan. Each 
 - **Saves.** Schema 3 adds the enemy's AI memory and encounter key to combat. Migration 2→3 gives fresh memory and keeps a mid-fight intent. Deep validation (DSQA02) covers the new fields, and a test checks that every pack enemy, bosses included, produces valid saves across several rounds.
 - **Scope.** DS07a adds the Glass Wasp as an optional fight at the ice field. Bosses, sector pools and random enemy selection come with the three-sector campaign (DS07c). Weapons and equipment are DS07b.
 
+## Cockpit HUD (UI overhaul)
+
+The first UI read as a web page, so the owner asked for an overhaul and chose the cockpit HUD direction (mock-up: `design/cockpit-hud-mockup.html`).
+
+- **One fixed game screen.** No page scrolling. The layout has three parts: a HUD bar (segmented hull, shield and oxygen gauges, LCD store counters, hazard alarms), the main viewscreen (a glass screen in a metal bezel that scrolls inside itself), and the command console (physical-looking keys). Screens without a ship, such as the title and settings, drop the HUD bar.
+- **Screen layouts.** The bridge shows the ship schematic on the viewscreen, with goal and log side screens. Encounters show the scene art and a dialogue box with the speaker's portrait when they are crew. Combat is a battlefield: both ships with health and shield plates, a red enemy-intent card, numbered order slots per command point, and a one-line projection. The full details sit in side screens below.
+- **The scanned key lights up amber.** It gets a thick outline, a ▶ marker and an underlined label, so focus is never shown by colour alone. Disabled keys are hatched and dashed, with their reason shown.
+- **The access layer is unchanged.** The scanner, menu tree, live regions, ids and text values stay the same. The HUD keeps its readable text (for example "Fuel 7") for screen readers and tests; gauges and plates are decorative duplicates.
+- **Large text.** The switch from the fixed console to a scrolling stack uses a container query in em, because a media query's rem ignores the player's text-size setting. On a 1280 px screen the console holds at 18 and 22 px text and stacks at 26 px. Everything fits 360 px with no horizontal scroll.
+- **High contrast.** Drops textures, gradients, glows and the title art. Panels become black with white borders, and the lit key is yellow.
+- **Motion.** The UI adds no animation; the scanlines are static.
+- **Fonts.** System fonts only: Bahnschrift and Cascadia Mono, with fallbacks. Bundling a display font would need an open-licence font file, so it is left for the owner to decide.
+
 ## QA fixes (DSQA01–DSQA09)
 
 - **DSQA01: emergency patch.** A destroyed bridge or reactor (integrity 0) with no spare parts always gets its own +1 emergency patch each stop. It doesn't use the stop's general field patch, so spending that patch elsewhere can never strand the ship.

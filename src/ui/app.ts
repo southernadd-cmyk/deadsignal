@@ -144,18 +144,18 @@ export class App {
   private buildShell(): void {
     this.root.innerHTML = `
       <div class="backdrop" aria-hidden="true"></div>
-      <div class="layout" id="layout">
-        <header class="topbar">
-          <div class="brand" aria-hidden="true">DEAD SIGNAL</div>
+      <div class="layout cockpit" id="layout">
+        <header class="topbar bezel">
+          <div class="brand" aria-hidden="true"><b>DEAD SIGNAL</b><span>WAYFARER · SALVAGE</span></div>
           <div class="status" id="status" role="status" aria-live="off"></div>
         </header>
-        <main class="main" id="main" tabindex="-1">
-          <h1 id="screen-title"></h1>
-          <div id="screen-body"></div>
+        <main class="main bezel" id="main" tabindex="-1">
+          <div class="vs-head"><h1 id="screen-title"></h1></div>
+          <div id="screen-body" class="screen-body"></div>
         </main>
-        <section class="panel" id="panel" aria-labelledby="menu-title">
+        <section class="panel bezel" id="panel" aria-labelledby="menu-title">
+          <div class="console-head"><span class="lamp" aria-hidden="true"></span><h2 id="menu-title" class="menu-title"></h2></div>
           <div class="hint" id="hint" hidden></div>
-          <h2 id="menu-title" class="menu-title"></h2>
           <div id="menu" class="menu" role="group" aria-labelledby="menu-title"></div>
           <div id="scanbar" class="scanbar"></div>
         </section>
@@ -240,12 +240,15 @@ export class App {
       this.menuPage = 0;
       this.lastBody = '';
       this.els.main.scrollTop = 0;
+      this.els.body.scrollTop = 0;
     }
     this.els.title.textContent = view.title;
     this.root.dataset.screen = view.id;
     document.title = view.title === 'DEAD SIGNAL' ? 'DEAD SIGNAL' : `${view.title} — DEAD SIGNAL`;
     this.els.status.innerHTML = view.status ?? '';
     this.els.status.hidden = !view.status;
+    // Screens without a ship (title, settings) drop the HUD bar entirely.
+    this.els.layout.classList.toggle('no-hud', !view.status);
     if (view.body !== this.lastBody) {
       this.els.body.innerHTML = view.body;
       this.lastBody = view.body;
