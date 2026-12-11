@@ -1,0 +1,563 @@
+/**
+ * App shell: owns settings, input, scanning, speech and the screen/dialog stack.
+ * Screens are pure functions of app state that return text + a MenuNode tree; the
+ * shell renders them into semantic HTML and hands the buttons to the ScanController.
+ * No game rules live here.
+ */
+import {
+  type ActionItem,
+  type ConfirmSpec,
+  type MenuEntry,
+  type MenuNode,
+  MAX_SCAN_GROUP,
+  action,
+  disabledReasonOf,
+  isEnabled,
+  resolveLevel,
+} from '../access/menu';
+import { InputController, type PressResult, type SwitchCommand } from '../access/input';
+import { ScanController } from '../access/scanner';
+import { SpeechController } from '../access/speech';
+import { type Settings, loadSettings, saveSettings, sanitizeSettings, describeKeys } from '../storage/settings';
+import { esc } from './html';
+import { SfxPlayer, type Sfx } from './sfx';
+
+export interface ScreenView {
+  /** Stable screen id; changing it resets menu navigation. */
+  id: string;
+  title: string;
+  /** Short status HTML shown in the top bar (resources, alerts). */
+  status?: string;
+  /** Main content HTML (already escaped). */
+  body: string;
+  menu: MenuNode[];
+  menuTitle?: string;
+  /** Preferred focus id when the screen (or a level) is entered. */
+  focus?: string;
+  /** Tutorial / guidance hint shown above the actions. */
+  hint?: string;
+  /** Visual theme for the backdrop. */
+  backdrop?: 'title' | 'deep_space' | 'nebula' | 'relay_field' | 'plain';
+  /** Text spoken when the screen is entered (speech only). */
+  intro?: string;
+}
+
+export type ScreenFn = (app: App) => ScreenView;
+
+interface Modal {
+  id: string;
+  title: string;
+  body: string;
+  menu: MenuNode[];
+  /** Runs when the modal closes for any reason. */
+  onClose?: () => void;
+  focus?: string;
+}
+
+export class App {
+  settings: Settings;
+  readonly speech: SpeechController;
+  readonly scanner: ScanController;
+  readonly input: InputController;
+  readonly sfx: SfxPlayer;
+  readonly storage: Storage | undefined;
+
+  private screen: ScreenFn;
+  private screenId = '';
+  private menuPath: string[] = [];
+  private menuPage = 0;
+  private preferFocus: string | null = null;
+  private entryMap = new Map<string, MenuEntry>();
+  private modals: Modal[] = [];
+  private busy = false;
+  private lastBody = '';
+  private lastMenuHtml = '';
+  private announceQueue: string[] = [];
+  /** Subscribers for raw key events (input test screen). */
+  rawListeners = new Set<(code: string, r: PressResult) => void>();
+  /** Arbitrary per-screen UI memory (never authoritative game state). */
+  ui: Record<string, unknown> = {};
+
+  readonly root: HTMLElement;
+  private els!: {
+    status: HTMLElement;
+    title: HTMLElement;
+    body: HTMLElement;
+    hint: HTMLElement;
+    menuTitle: HTMLElement;
+    menu: HTMLElement;
+    scanbar: HTMLElement;
+    live: HTMLElement;
+    modalRoot: HTMLElement;
+    layout: HTMLElement;
+    backdrop: HTMLElement;
+    main: HTMLElement;
+  };
+
+  constructor(root: HTMLElement, initial: ScreenFn, storage: Storage | undefined = safeStorage()) {
+    this.root = root;
+    this.storage = storage;
+    const prm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.settings = loadSettings(storage, prm);
+    this.speech = new SpeechController(() => ({
+      enabled: this.settings.speechEnabled && !this.settings.muted,
+      rate: this.settings.speechRate,
+      volume: this.settings.speechVolume,
+    }));
+    this.sfx = new SfxPlayer(() => (this.settings.muted ? 0 : this.settings.sfxVolume));
+    this.scanner = new ScanController(
+      {
+        scope: () => this.scopeEl(),
+        activate: (el) => this.activateEl(el),
+        speakText: (el) => this.speakTextFor(el),
+        onStateChange: () => this.paintScanbar(),
+        tick: (k) => this.sfx.play(k),
+      },
+      () => this.settings,
+      this.speech,
+    );
+    this.input = new InputController(() => this.settings, {
+      onCommand: (cmd, code) => this.onCommand(cmd, code),
+      onRaw: (code, r) => this.rawListeners.forEach((fn) => fn(code, r)),
+      onOptional: (k) => this.onOptional(k),
+    });
+    this.screen = initial;
+    this.buildShell();
+    this.applyDisplay();
+    window.addEventListener('blur', () => {
+      this.speech.cancel();
+      this.scanner.hold('blur');
+    });
+    window.addEventListener('focus', () => {
+      this.scanner.release('blur');
+      this.scanner.refresh();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) this.scanner.hold('blur');
+      else if (document.hasFocus()) this.scanner.release('blur');
+    });
+    if (!document.hasFocus()) this.scanner.hold('blur');
+  }
+
+  // ---------------------------------------------------------------- shell
+
+  private buildShell(): void {
+    this.root.innerHTML = `
+      <div class="backdrop" aria-hidden="true"></div>
+      <div class="layout" id="layout">
+        <header class="topbar">
+          <div class="brand" aria-hidden="true">DEAD SIGNAL</div>
+          <div class="status" id="status" role="status" aria-live="off"></div>
+        </header>
+        <main class="main" id="main" tabindex="-1">
+          <h1 id="screen-title"></h1>
+          <div id="screen-body"></div>
+        </main>
+        <section class="panel" id="panel" aria-labelledby="menu-title">
+          <div class="hint" id="hint" hidden></div>
+          <h2 id="menu-title" class="menu-title"></h2>
+          <div id="menu" class="menu" role="group" aria-labelledby="menu-title"></div>
+          <div id="scanbar" class="scanbar"></div>
+        </section>
+      </div>
+      <div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+      <div id="modal-root"></div>`;
+    const $ = (id: string) => this.root.querySelector<HTMLElement>('#' + id)!;
+    this.els = {
+      status: $('status'),
+      title: $('screen-title'),
+      body: $('screen-body'),
+      hint: $('hint'),
+      menuTitle: $('menu-title'),
+      menu: $('menu'),
+      scanbar: $('scanbar'),
+      live: $('live'),
+      modalRoot: $('modal-root'),
+      layout: $('layout'),
+      backdrop: this.root.querySelector<HTMLElement>('.backdrop')!,
+      main: $('main'),
+    };
+    // Pointer / touch / Tab users: any visible enabled button works directly.
+    this.root.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLElement>('button[data-id]');
+      if (!btn || !this.scopeEl()?.contains(btn)) return;
+      e.preventDefault();
+      if (this.scanner.paused) this.scanner.setPaused(false);
+      this.scanner.follow(btn);
+      this.activateEl(btn);
+    });
+    this.root.addEventListener('focusin', (e) => {
+      const el = (e.target as HTMLElement).closest<HTMLElement>('[data-scan]');
+      if (el) this.scanner.follow(el);
+    });
+  }
+
+  applyDisplay(): void {
+    const html = document.documentElement;
+    html.style.fontSize = `${this.settings.textSize}px`;
+    html.classList.toggle('hc', this.settings.highContrast);
+    html.classList.toggle('reduce-motion', this.settings.reducedMotion);
+    html.dataset.mode = this.settings.inputMode;
+  }
+
+  private scopeEl(): HTMLElement | null {
+    const top = this.els.modalRoot.lastElementChild as HTMLElement | null;
+    return top ?? this.els.layout;
+  }
+
+  // ---------------------------------------------------------------- navigation
+
+  go(screen: ScreenFn, opts: { focus?: string } = {}): void {
+    this.screen = screen;
+    this.screenId = '';
+    this.preferFocus = opts.focus ?? null;
+    this.render();
+  }
+
+  get currentScreen(): ScreenFn {
+    return this.screen;
+  }
+
+  /** Re-render the current screen, keeping focus and menu level where possible. */
+  render(): void {
+    const view = this.screen(this);
+    const entering = view.id !== this.screenId;
+    if (entering) {
+      this.screenId = view.id;
+      this.menuPath = [];
+      this.menuPage = 0;
+      this.lastBody = '';
+      this.els.main.scrollTop = 0;
+    }
+    this.els.title.textContent = view.title;
+    document.title = `${view.title} — DEAD SIGNAL`;
+    this.els.status.innerHTML = view.status ?? '';
+    this.els.status.hidden = !view.status;
+    if (view.body !== this.lastBody) {
+      this.els.body.innerHTML = view.body;
+      this.lastBody = view.body;
+    }
+    this.els.backdrop.dataset.backdrop = view.backdrop ?? 'deep_space';
+    const hintOn = !!view.hint;
+    this.els.hint.hidden = !hintOn;
+    if (hintOn) this.els.hint.innerHTML = `<span class="hint-tag">Hint</span> ${esc(view.hint)}`;
+
+    // The global 'Pause scanning' control is not part of any group, so it does not count here.
+    const cap = MAX_SCAN_GROUP;
+    const level = resolveLevel(view.menu, this.menuPath, this.menuPage, cap, view.menuTitle ?? 'Actions');
+    const pathChanged = level.path.length !== this.menuPath.length;
+    this.menuPath = level.path;
+    this.menuPage = level.page;
+    this.els.menuTitle.textContent = level.title ?? 'Actions';
+    this.entryMap = new Map();
+    const html = this.menuHtml(level.entries, 'm', this.entryMap);
+    if (html !== this.lastMenuHtml) {
+      this.els.menu.innerHTML = html;
+      this.lastMenuHtml = html;
+    }
+    this.paintScanbar();
+    if (this.modals.length) return;
+    const prefer = this.preferFocus ?? (entering ? view.focus ?? null : null);
+    this.preferFocus = null;
+    this.scanner.refresh({ prefer, reset: entering || pathChanged });
+    this.flushAnnouncements(entering ? view.intro : undefined);
+  }
+
+  private menuHtml(entries: MenuEntry[], prefix: string, map: Map<string, MenuEntry>): string {
+    return entries
+      .map((e) => {
+        map.set(e.id, e);
+        const enabled = e.kind === 'system' ? true : isEnabled(e);
+        const reason = e.kind === 'system' ? undefined : disabledReasonOf(e);
+        const danger = e.kind === 'action' && e.danger;
+        const desc = e.description ?? '';
+        const descId = `${prefix}-d-${e.id}`;
+        const cls = ['act', e.kind === 'group' ? 'act-group' : '', e.kind === 'system' ? 'act-system' : '', danger ? 'act-danger' : '']
+          .filter(Boolean)
+          .join(' ');
+        const extra = !enabled && reason ? `<span class="act-reason">Unavailable: ${esc(reason)}</span>` : '';
+        const descHtml = desc ? `<span class="act-desc" id="${descId}">${esc(desc)}</span>` : '';
+        const arrow = e.kind === 'group' ? '<span class="act-arrow" aria-hidden="true">›</span>' : '';
+        return `<button type="button" class="${cls}" data-id="${esc(e.id)}" ${enabled ? 'data-scan' : 'aria-disabled="true"'}
+          ${desc ? `aria-describedby="${descId}"` : ''}><span class="act-marker" aria-hidden="true">▶</span><span class="act-text"><span class="act-label">${esc(e.label)}${e.kind === 'group' ? '<span class="sr-only"> (opens list)</span>' : ''}</span>${descHtml}${extra}</span>${arrow}</button>`;
+      })
+      .join('');
+  }
+
+  private paintScanbar(): void {
+    const s = this.settings;
+    const sc = this.scanner;
+    let html = '';
+    if (s.inputMode === 'one') {
+      if (sc.paused) {
+        html = `<p class="scan-paused" role="status">Scanning paused. Press your switch to resume.</p>`;
+      } else {
+        html = `<button type="button" class="act act-system act-small" data-id="__pausescan" data-scan><span class="act-marker" aria-hidden="true">▶</span><span class="act-text"><span class="act-label">Pause scanning</span></span></button>`;
+      }
+      html += `<p class="mode-line">One switch: ${esc(describeKeys(s.oneSwitchKeys))} selects. Scan ${(s.scanIntervalMs / 1000).toFixed(1)} s.</p>`;
+    } else {
+      html = `<p class="mode-line">Two switches: ${esc(describeKeys(s.nextKeys))} = Next, ${esc(describeKeys(s.selectKeys))} = Select.</p>`;
+    }
+    if (this.els.scanbar.innerHTML !== html) {
+      const hadFocus = this.scanner.currentId === '__pausescan';
+      this.els.scanbar.innerHTML = html;
+      if (hadFocus) this.scanner.refresh();
+    }
+  }
+
+  // ---------------------------------------------------------------- activation
+
+  private onCommand(cmd: SwitchCommand, _code: string): void {
+    if (cmd === 'next') this.scanner.next();
+    else this.scanner.select();
+  }
+
+  private onOptional(k: 'prev' | 'next' | 'back'): void {
+    if (k === 'next') this.scanner.next();
+    else if (k === 'prev') this.scanner.prev();
+    else if (k === 'back') {
+      if (this.modals.length) {
+        this.closeModal();
+      } else if (this.menuPath.length) {
+        this.backLevel();
+      }
+    }
+  }
+
+  private backLevel(): void {
+    const from = this.menuPath.pop();
+    this.menuPage = 0;
+    this.preferFocus = from ?? null;
+    this.render();
+  }
+
+  private speakTextFor(el: HTMLElement): string {
+    const label = el.querySelector('.act-label')?.textContent ?? el.textContent ?? '';
+    const desc = el.querySelector('.act-desc')?.textContent ?? '';
+    const prefix = this.announceQueue.length ? this.announceQueue.splice(0).join(' ') + '. ' : '';
+    return prefix + label + (desc && this.settings.speakDescriptions ? '. ' + desc : '');
+  }
+
+  activateEl(el: HTMLElement): void {
+    const id = el.dataset.id;
+    if (!id || this.busy) return;
+    if (id === '__pausescan') {
+      this.scanner.setPaused(true);
+      this.announce('Scanning paused. Press your switch to resume.');
+      return;
+    }
+    const inModal = this.modals.length > 0;
+    const entry = inModal ? this.modalEntries.get(id) : this.entryMap.get(id);
+    if (!entry) return;
+    if (entry.kind === 'system') {
+      if (entry.id === '__back') this.backLevel();
+      else {
+        this.menuPage += 1;
+        this.render();
+        this.scanner.refresh({ reset: true });
+      }
+      return;
+    }
+    if (!isEnabled(entry)) {
+      this.sfx.play('blocked');
+      this.announce(`${entry.label} is unavailable. ${disabledReasonOf(entry) ?? ''}`);
+      return;
+    }
+    if (entry.kind === 'group') {
+      if (inModal) return;
+      this.menuPath.push(entry.id);
+      this.menuPage = 0;
+      this.render();
+      return;
+    }
+    void this.runAction(entry, inModal);
+  }
+
+  private async runAction(a: ActionItem, inModal: boolean): Promise<void> {
+    if (a.confirm) {
+      const ok = await this.confirm(a.confirm, !!a.danger);
+      if (!ok) return;
+    }
+    this.busy = true;
+    try {
+      if (inModal) {
+        // Closing via a choice: the choice's handler decides the outcome, not onClose.
+        const top = this.modals[this.modals.length - 1];
+        if (top) top.onClose = undefined;
+        this.closeModal(false);
+      }
+      await a.handler();
+    } catch (err) {
+      console.error(err);
+      this.announce('Something went wrong with that action. Your game was not changed.');
+    } finally {
+      this.busy = false;
+    }
+    if (!this.modals.length) this.render();
+  }
+
+  // ---------------------------------------------------------------- announcements
+
+  /** Text for screen readers (live region) and, if enabled, speech before the next focus label. */
+  announce(text: string): void {
+    if (!text) return;
+    this.els.live.textContent = '';
+    // Re-set in a microtask so identical consecutive messages are still announced.
+    queueMicrotask(() => (this.els.live.textContent = text));
+    this.announceQueue.push(text);
+    if (!this.busy && !this.modals.length) this.flushAnnouncements();
+  }
+
+  private flushAnnouncements(intro?: string): void {
+    if (intro) this.announceQueue.unshift(intro);
+    if (!this.announceQueue.length) return;
+    if (!this.speech.active) {
+      this.announceQueue = [];
+      return;
+    }
+    this.scanner.replay();
+  }
+
+  // ---------------------------------------------------------------- dialogs
+
+  private modalEntries = new Map<string, MenuEntry>();
+
+  openModal(m: Modal): void {
+    if (!this.modals.length) this.els.layout.inert = true;
+    else (this.els.modalRoot.lastElementChild as HTMLElement).inert = true;
+    this.scanner.hold('modal');
+    this.scanner.pushScope();
+    this.modals.push(m);
+    const el = document.createElement('div');
+    el.className = 'modal-backdrop';
+    el.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt-${esc(m.id)}" aria-describedby="mb-${esc(m.id)}">
+      <h2 id="mt-${esc(m.id)}">${esc(m.title)}</h2>
+      <div class="modal-body" id="mb-${esc(m.id)}">${m.body}</div>
+      <div class="menu modal-menu" role="group" aria-label="${esc(m.title)} choices"></div></div>`;
+    this.els.modalRoot.appendChild(el);
+    this.paintModal();
+    this.scanner.release('modal');
+    this.scanner.refresh({ prefer: m.focus ?? null, reset: true });
+    if (this.speech.active) {
+      const body = el.querySelector('.modal-body')?.textContent ?? '';
+      this.announceQueue.unshift(`${m.title}. ${body}`);
+      this.scanner.replay();
+    }
+  }
+
+  private paintModal(): void {
+    const m = this.modals[this.modals.length - 1];
+    const el = this.els.modalRoot.lastElementChild as HTMLElement;
+    this.modalEntries = new Map();
+    const html = this.menuHtml(
+      m.menu.filter((n): n is ActionItem => n.kind === 'action'),
+      'x',
+      this.modalEntries,
+    );
+    el.querySelector('.modal-menu')!.innerHTML = html;
+  }
+
+  updateModalBody(id: string, html: string): void {
+    const el = this.els.modalRoot.lastElementChild as HTMLElement | null;
+    const m = this.modals[this.modals.length - 1];
+    if (!el || !m || m.id !== id) return;
+    const b = el.querySelector('.modal-body');
+    if (b) b.innerHTML = html;
+  }
+
+  get modalOpen(): string | null {
+    return this.modals[this.modals.length - 1]?.id ?? null;
+  }
+
+  closeModal(rerender = true): void {
+    const m = this.modals.pop();
+    if (!m) return;
+    this.scanner.hold('modal');
+    this.els.modalRoot.lastElementChild?.remove();
+    if (!this.modals.length) this.els.layout.inert = false;
+    else {
+      (this.els.modalRoot.lastElementChild as HTMLElement).inert = false;
+      this.paintModal();
+    }
+    this.scanner.popScope();
+    m.onClose?.();
+    this.scanner.release('modal');
+    if (rerender) {
+      if (this.modals.length) this.scanner.refresh();
+      else this.render();
+    }
+  }
+
+  /** Confirmation dialog. Cancel is listed first and focused by default. */
+  confirm(spec: ConfirmSpec, danger = true): Promise<boolean> {
+    return new Promise((resolve) => {
+      let settled = false;
+      const finish = (v: boolean) => {
+        if (settled) return;
+        settled = true;
+        resolve(v);
+      };
+      this.openModal({
+        id: 'confirm',
+        title: spec.title,
+        body: `<p>${esc(spec.body)}</p>`,
+        focus: 'confirm-cancel',
+        onClose: () => finish(false),
+        menu: [
+          action('confirm-cancel', spec.cancelLabel ?? 'Cancel', () => finish(false), {
+            description: 'Go back without changing anything.',
+          }),
+          action('confirm-ok', spec.confirmLabel, () => finish(true), { danger }),
+        ],
+      });
+    });
+  }
+
+  /** Simple message dialog with one OK button. */
+  message(title: string, bodyHtml: string, okLabel = 'OK'): Promise<void> {
+    return new Promise((resolve) => {
+      this.openModal({
+        id: 'message',
+        title,
+        body: bodyHtml,
+        onClose: () => resolve(),
+        menu: [action('message-ok', okLabel, () => resolve())],
+      });
+    });
+  }
+
+  // ---------------------------------------------------------------- settings
+
+  updateSettings(patch: Partial<Settings>): void {
+    const prevMode = this.settings.inputMode;
+    this.settings = sanitizeSettings({ ...this.settings, ...patch }, this.settings);
+    saveSettings(this.storage, this.settings);
+    this.applyDisplay();
+    if (!this.settings.speechEnabled) this.speech.cancel();
+    if (prevMode !== this.settings.inputMode) this.scanner.setPaused(false);
+    this.scanner.restartTimer();
+    this.paintScanbar();
+  }
+
+  setBusy(b: boolean): void {
+    this.busy = b;
+    if (b) this.scanner.hold('resolving');
+    else this.scanner.release('resolving');
+  }
+
+  play(s: Sfx): void {
+    this.sfx.play(s);
+  }
+}
+
+function safeStorage(): Storage | undefined {
+  try {
+    const s = window.localStorage;
+    const k = '__ds_probe';
+    s.setItem(k, '1');
+    s.removeItem(k);
+    return s;
+  } catch {
+    return undefined;
+  }
+}

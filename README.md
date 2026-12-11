@@ -4,8 +4,38 @@
 
 A single-player, offline-capable, turn-based space survival roguelite for the browser. You captain the salvage ship **Wayfarer** in 2187, after the interstellar relay network collapsed.
 
-The game is designed to be fully playable with **one or two physical switches** — no mouse, no extra keys, no timed reactions.
+The game is designed to be fully playable with **one or two physical switches**: no mouse, no extra keys, no timed reactions.
 
-The authoritative design specification is [docs/DEAD_SIGNAL_BUILD_PLAN.md](docs/DEAD_SIGNAL_BUILD_PLAN.md).
+- Play: https://southernadd-cmyk.github.io/deadsignal/ (GitHub Pages, deployed from `main`)
+- Design specification: [docs/DEAD_SIGNAL_BUILD_PLAN.md](docs/DEAD_SIGNAL_BUILD_PLAN.md)
+- Implementation decisions and deviations: [docs/DECISIONS.md](docs/DECISIONS.md)
 
-Status: in development. See the milestones (DS01–DS10) in the plan.
+## Controls
+
+| Mode | Move | Select |
+|---|---|---|
+| One switch (default) | Automatic scanning (2.0 s per item, adjustable 0.5–8 s) | Space or Enter (or any key you add) |
+| Two switches | Space (Next) | Enter (Select) |
+| Pointer / touch | — | Click or tap any button |
+
+The first launch scans automatically, and both Space and Enter select. Optional extras: arrow keys move, Escape goes back. Neither is ever required. Settings cover scan speed, first-item pause, repeat-press filter (0–1000 ms), speech, text size (18/22/26 px), high contrast and reduced motion. Settings are stored on this device.
+
+## Development
+
+```
+npm install
+npm run dev        # local dev server
+npm test           # unit tests (Vitest)
+npm run build      # typecheck + production build into dist/
+npm run test:e2e   # Playwright end-to-end tests (needs `npx playwright install chromium`)
+```
+
+Node version is pinned in `.nvmrc`. The build uses a relative base path, so it works under `/deadsignal/` on GitHub Pages.
+
+## Testing honesty
+
+The automated end-to-end tests drive the game with **keyboard events that emulate switches** in Chromium. They are not physical switch testing. Playthroughs with real one- and two-switch hardware are a separate human release gate (DS10), and no such testing has been done yet.
+
+## Art
+
+Original art packs ART01–ART06 live under `public/assets/`, with generator sources and previews in `art-source/`. Missing art falls back to labelled placeholders.

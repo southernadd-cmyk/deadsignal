@@ -1,0 +1,150 @@
+/**
+ * Switch input. Physical switches usually emulate a keyboard key, so we listen for
+ * keydown and treat each physical press as exactly one logical press:
+ *  - OS auto-repeat is ignored (event.repeat, or a key already held down);
+ *  - presses within the debounce window after an accepted press are ignored;
+ *  - the native button activation that Space/Enter would cause is suppressed,
+ *    so one press never triggers two actions.
+ */
+import type { Settings } from '../storage/settings';
+
+export type SwitchCommand = 'select' | 'next';
+
+export interface PressResult {
+  accepted: boolean;
+  command: SwitchCommand | null;
+  reason?: 'unbound' | 'repeat' | 'held' | 'debounce';
+}
+
+/** Pure, timer-free press filter so the rules can be unit tested. */
+export class PressFilter {
+  private held = new Set<string>();
+  private lastAccepted = -Infinity;
+
+  constructor(private settings: () => Settings) {}
+
+  commandFor(code: string): SwitchCommand | null {
+    const s = this.settings();
+    if (s.inputMode === 'one') return s.oneSwitchKeys.includes(code) ? 'select' : null;
+    if (s.selectKeys.includes(code)) return 'select';
+    if (s.nextKeys.includes(code)) return 'next';
+    return null;
+  }
+
+  down(code: string, repeat: boolean, now: number): PressResult {
+    const command = this.commandFor(code);
+    if (!command) return { accepted: false, command: null, reason: 'unbound' };
+    if (repeat) return { accepted: false, command, reason: 'repeat' };
+    if (this.held.has(code)) return { accepted: false, command, reason: 'held' };
+    this.held.add(code);
+    if (now - this.lastAccepted < this.settings().debounceMs) {
+      return { accepted: false, command, reason: 'debounce' };
+    }
+    this.lastAccepted = now;
+    return { accepted: true, command };
+  }
+
+  up(code: string): void {
+    this.held.delete(code);
+  }
+
+  /** Forget held keys (window blur can swallow keyup events). */
+  reset(): void {
+    this.held.clear();
+  }
+}
+
+export interface InputHandlers {
+  onCommand(cmd: SwitchCommand, code: string): void;
+  /** Every raw press, accepted or not (used by the input test screen). */
+  onRaw?(code: string, result: PressResult): void;
+  /** Optional keyboard conveniences (never required). */
+  onOptional?(kind: 'prev' | 'next' | 'back'): void;
+  /** If set, the next keydown is captured for rebinding instead of being processed. */
+  capture?: ((code: string) => void) | null;
+}
+
+function isTypingTarget(t: EventTarget | null): boolean {
+  if (!(t instanceof HTMLElement)) return false;
+  if (t.isContentEditable) return true;
+  const tag = t.tagName;
+  if (tag === 'TEXTAREA') return true;
+  if (tag === 'SELECT') return true;
+  if (tag === 'INPUT') {
+    const type = (t as HTMLInputElement).type;
+    return !['button', 'checkbox', 'radio', 'submit', 'reset', 'range'].includes(type);
+  }
+  return false;
+}
+
+export class InputController {
+  readonly filter: PressFilter;
+  private suppressUp = new Set<string>();
+
+  constructor(
+    settings: () => Settings,
+    private handlers: InputHandlers,
+    target: Window = window,
+  ) {
+    this.filter = new PressFilter(settings);
+    target.addEventListener('keydown', this.onKeyDown, true);
+    target.addEventListener('keyup', this.onKeyUp, true);
+    target.addEventListener('blur', () => this.filter.reset());
+  }
+
+  setCapture(fn: ((code: string) => void) | null): void {
+    this.handlers.capture = fn;
+  }
+
+  private onKeyDown = (e: KeyboardEvent): void => {
+    if (isTypingTarget(e.target)) return;
+    const code = e.code || e.key;
+    if (this.handlers.capture) {
+      if (e.repeat) {
+        e.preventDefault();
+        return;
+      }
+      const fn = this.handlers.capture;
+      this.handlers.capture = null;
+      e.preventDefault();
+      e.stopPropagation();
+      this.suppressUp.add(code);
+      this.filter.down(code, false, -Infinity);
+      fn(code);
+      return;
+    }
+    const cmd = this.filter.commandFor(code);
+    if (cmd) {
+      // Consume the key so the focused <button> is not also activated natively.
+      e.preventDefault();
+      e.stopPropagation();
+      this.suppressUp.add(code);
+      const res = this.filter.down(code, e.repeat, performance.now());
+      this.handlers.onRaw?.(code, res);
+      if (res.accepted && res.command) this.handlers.onCommand(res.command, code);
+      return;
+    }
+    this.handlers.onRaw?.(code, { accepted: false, command: null, reason: 'unbound' });
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      this.handlers.onOptional?.('next');
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      this.handlers.onOptional?.('prev');
+    } else if (e.key === 'Escape') {
+      this.handlers.onOptional?.('back');
+    }
+  };
+
+  private onKeyUp = (e: KeyboardEvent): void => {
+    const code = e.code || e.key;
+    this.filter.up(code);
+    if (this.suppressUp.has(code)) {
+      // Space activates buttons on keyup; suppress that native click.
+      this.suppressUp.delete(code);
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  };
+}
