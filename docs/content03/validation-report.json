@@ -1,0 +1,14 @@
+{
+  "organisations": 6,
+  "standing_tracks": 3,
+  "political_relationships": 15,
+  "tier_dialogue_lines": 30,
+  "missions": 18,
+  "authored_choices": 54,
+  "skill_checks": 7,
+  "outcomes": 79,
+  "exit_choices": 18,
+  "art": "verified public folder",
+  "cross_pack_checks": [],
+  "status": "structural validation passed; runtime, economy balance and physical switch tests outstanding"
+}
