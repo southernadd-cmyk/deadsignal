@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "crew": 12,
+  "startingCrew": 3,
+  "recruits": 9,
+  "traits": 12,
+  "perks": 6,
+  "dialogueLines": 96,
+  "debriefLines": 36,
+  "quests": 12,
+  "questStages": 24,
+  "pairArcs": 12,
+  "pairEvents": 24,
+  "possiblePairs": 66,
+  "quest_choices": 48,
+  "relationship_choices": 48,
+  "recruit_choices": 3,
+  "content01RecruitLinksChecked": true,
+  "portraitAndRecruitArtPathsChecked": true,
+  "engineIntegrationTested": false,
+  "physicalSwitchTested": false,
+  "balancePlaytested": false
+}
