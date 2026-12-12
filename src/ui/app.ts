@@ -11,7 +11,6 @@ import {
   type MenuNode,
   MAX_SCAN_GROUP,
   action,
-  group,
   disabledReasonOf,
   isEnabled,
   resolveLevel,
@@ -83,6 +82,9 @@ export class App {
   private displayMode: 'scene' | 'log' | 'status' = 'scene';
   private textPage = 0;
   private textPages = 1;
+  private readerActive = false;
+  private readerReturnFocus: string | null = null;
+  private currentView: ScreenView | null = null;
   private modalPage = 0;
   private modalPages = 1;
   private modalChoicePage = 0;
@@ -287,12 +289,14 @@ export class App {
   render(): void {
     const view = this.screen(this);
     this.sfx.scene(view.id);
+    this.currentView = view;
     const entering = view.id !== this.screenId;
     if (entering) {
       this.screenId = view.id;
       this.menuPath = [];
       this.menuPage = 0;
-      this.displayMode = 'scene';
+      this.readerActive = false;
+      this.displayMode = /class="[^"]*\\bresult\\b/.test(view.body) ? 'log' : 'scene';
       this.textPage = 0;
       this.lastBody = '';
     }
@@ -325,7 +329,8 @@ export class App {
 
     // The global 'Pause scanning' control is not part of any group, so it does not count here.
     const cap = MAX_SCAN_GROUP;
-    const level = resolveLevel(this.withReadingControls(view), this.menuPath, this.menuPage, cap, view.menuTitle ?? 'Actions');
+    const level = resolveLevel(this.readerActive ? this.readerControls(view) : view.menu,
+      this.menuPath, this.menuPage, cap, this.readerActive ? 'READING STATION' : view.menuTitle ?? 'Actions');
     const pathChanged = level.path.length !== this.menuPath.length;
     this.menuPath = level.path;
     this.menuPage = level.page;
@@ -345,45 +350,50 @@ export class App {
   }
 
 
-  /** Add a switch-scannable reading station without displacing the sixth action
-   * on a full top-level menu (notably the Combat Commit key).
+
+  /** Switching to reading mode replaces—not extends—the action list, preserving
+   * existing 6-action menus and their tested positions. The player exits explicitly.
    */
-  private withReadingControls(view: ScreenView): MenuNode[] {
-    const children: MenuNode[] = [
-      action('__display-log', this.displayMode === 'log'
-        ? `Mission text — page ${this.textPage + 1} of ${this.textPages}`
-        : 'Read mission text', () => this.changeDisplay('log')),
-      action('__display-previous', 'Previous text page', () => this.changeTextPage(-1), {
+  private readerControls(view: ScreenView): MenuNode[] {
+    return [
+      action('__reader-previous', 'Previous text page', () => this.changeTextPage(-1), {
         enabled: this.displayMode === 'log' && this.textPage > 0,
-        disabledReason: 'Already on the first page.',
+        disabledReason: 'First page.',
       }),
-      action('__display-next', 'Next text page', () => this.changeTextPage(1), {
-        enabled: this.displayMode === 'log' && this.textPage < this.textPages - 1,
-        disabledReason: 'Already on the last page.',
-      }),
-      ...(view.status ? [action('__display-status', 'Read ship resources and condition', () => this.changeDisplay('status'))] : []),
-      ...(view.presentation3d ? [action('__display-scene', 'Show 3D view', () => this.changeDisplay('scene'))] : []),
+      action('__reader-next', `Next text page (${this.textPage + 1}/${this.textPages})`,
+        () => this.changeTextPage(1), {
+          enabled: this.displayMode === 'log' && this.textPage < this.textPages - 1,
+          disabledReason: 'Last page.',
+        }),
+      action('__reader-log', 'Mission text', () => this.changeDisplay('log')),
+      ...(view.status ? [action('__reader-status', 'Ship resources and condition', () => this.changeDisplay('status'))] : []),
+      ...(view.presentation3d ? [action('__reader-scene', '3D view', () => this.changeDisplay('scene'))] : []),
+      action('__reader-close', 'Return to game actions', () => this.closeReader()),
     ];
-    const reading = group('__display-reading', 'Read text / ship status', children,
-      'See the mission log as pages, or inspect ship resources. No scrolling.');
-    const nodes = [...view.menu];
-    if (nodes.length >= MAX_SCAN_GROUP) {
-      // Prefer a short information/tactics submenu. Do not push existing Pause
-      // or Commit actions onto a new menu page just to reach the reader.
-      let i = nodes.findIndex(n => n.kind === 'group' && n.children.length < 4 &&
-        /tactics|inspect|info|status|display/i.test(n.label));
-      if (i < 0) i = nodes.findIndex(n => n.kind === 'group' && n.children.length < 4);
-      if (i >= 0) {
-        const parent = nodes[i];
-        if (parent.kind === 'group') nodes[i] = {
-          ...parent, label: parent.label + ' / Read',
-          children: [...parent.children, reading],
-        };
-        return nodes;
-      }
-    }
-    nodes.push(reading);
-    return nodes;
+  }
+
+  private openReader(): void {
+    this.readerReturnFocus = this.scanner.currentId;
+    this.readerActive = true;
+    this.displayMode = 'log';
+    this.menuPath = [];
+    this.menuPage = 0;
+    this.textPage = 0;
+    this.lastBody = '';
+    this.render();
+    this.announce(`Reading station. Mission text page 1 of ${this.textPages}. Select Return to game actions when finished.`);
+  }
+
+  private closeReader(): void {
+    this.readerActive = false;
+    this.displayMode = 'scene';
+    this.menuPath = [];
+    this.menuPage = 0;
+    this.preferFocus = this.readerReturnFocus;
+    this.readerReturnFocus = null;
+    this.lastBody = '';
+    this.render();
+    this.announce('Game actions restored.');
   }
 
   private changeDisplay(mode: 'scene' | 'log' | 'status'): void {
@@ -453,6 +463,10 @@ export class App {
     const s = this.settings;
     const sc = this.scanner;
     let html = '';
+    if (!this.readerActive && this.currentView?.body) {
+      html += '<button type="button" class="act act-system act-small" data-id="__reader-open" data-scan>' +
+        '<span class="act-text"><span class="act-label">Read mission / ship status</span></span></button>';
+    }
     if (s.inputMode === 'one') {
       if (sc.paused) {
         html = `<p class="scan-paused" role="status">Scanning paused. Press your switch to resume.</p>`;
@@ -491,7 +505,6 @@ export class App {
 
   private backLevel(): void {
     const from = this.menuPath.pop();
-    if (from === '__display-reading') this.displayMode = 'scene';
     this.menuPage = 0;
     this.preferFocus = from ?? null;
     this.render();
@@ -510,6 +523,10 @@ export class App {
     if (id === '__pausescan') {
       this.scanner.setPaused(true);
       this.announce('Scanning paused. Press your switch to resume.');
+      return;
+    }
+    if (id === '__reader-open' && !this.modals.length) {
+      this.openReader();
       return;
     }
     const inModal = this.modals.length > 0;
@@ -548,10 +565,6 @@ export class App {
       if (inModal) return;
       this.menuPath.push(entry.id);
       this.menuPage = 0;
-      if (entry.id === '__display-reading') {
-        this.displayMode = 'log';
-        this.textPage = 0;
-      }
       this.render();
       return;
     }
