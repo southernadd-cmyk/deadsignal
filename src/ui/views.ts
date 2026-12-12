@@ -45,9 +45,9 @@ export function statusBar(s: GameState): string {
   const alive = s.crew.filter((c) => c.status !== 'dead').length;
   const low = (v: number, t: number) => (v <= t ? ' st-low' : '');
   const gauge = (label: string, v: number, max: number, cls: string) =>
-    `<span class="st gauge ${cls}"><span class="st-l">${label}</span><strong>${v}/${max}</strong>${segments(v, max)}</span>`;
+    `<span class="st gauge ${cls}"><span class="st-l">${label}</span> <strong>${v}/${max}</strong>${segments(v, max)}</span>`;
   const counter = (label: string, val: string, cls = '') =>
-    `<span class="st counter${cls}"><span class="st-l">${label}</span><strong>${val}</strong></span>`;
+    `<span class="st counter${cls}"><span class="st-l">${label}</span> <strong>${val}</strong></span>`;
   return [
     `<span class="vitals">`,
     gauge('Hull', sh.hull, sh.hullMax, `g-hull${low(sh.hull, 10)}`),
