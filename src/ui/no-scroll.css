@@ -248,3 +248,20 @@ html.reduce-motion .panel .act {transition:none}
     grid-template-rows:auto minmax(0,1fr) minmax(14rem,60dvh)!important;
   }
 }
+
+/* Benny's short-label reading station: keep all six choices in two rows,
+   giving text the larger share of the screen at 360px with 26px text. */
+@media (max-width:600px) and (min-height:561px) {
+  .layout.has-3d[data-reader='true'][data-display='log'],
+  .layout.has-3d[data-reader='true'][data-display='status'],
+  .layout:not(.has-3d)[data-reader='true'][data-display='log'],
+  .layout:not(.has-3d)[data-reader='true'][data-display='status'] {
+    grid-template-rows:auto minmax(0,1fr) minmax(16rem,38dvh)!important;
+    grid-template-areas:'top' 'main' 'panel'!important;
+  }
+  .layout[data-reader='true'] .panel .menu {
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    grid-template-rows:repeat(2,minmax(80px,1fr))!important;
+  }
+  .layout[data-reader='true'] .panel .menu .act-label {font-size:1rem;line-height:1.13}
+}
