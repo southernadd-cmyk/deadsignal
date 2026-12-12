@@ -45,6 +45,7 @@ function candidates(s: GameState): GameAction[] {
   for (const h of allHazards(s)) out.push({ type: 'CONTROL_HAZARD', system: h.system, hazard: h.hazard });
   for (const id of POWERED) for (let p = 0; p <= 2; p++) out.push({ type: 'SET_POWER', system: id, power: p });
   for (const c of living) {
+    out.push({ type: 'TALK', crewId: c.id });
     out.push({ type: 'TREAT', crewId: c.id }, { type: 'REST', crewId: c.id }, { type: 'ASSIGN', crewId: c.id, station: null });
     for (const st of STATIONS) out.push({ type: 'ASSIGN', crewId: c.id, station: st });
     for (const k of SKILLS) out.push({ type: 'LEVEL_UP', crewId: c.id, pick: { skill: k } });
