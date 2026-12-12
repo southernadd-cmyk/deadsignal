@@ -92,7 +92,10 @@ for(const size of [
       const scene=(await rect(page,'#scene-zone'))!;
       expect(scene.width).toBeGreaterThan(220);
       expect(scene.height).toBeGreaterThan(205);
-      expect(separated(scene,panel)).toBe(true);
+      // The panel occupies the whole screen in action mode, then moves below
+      // the scene when the reader opens. Measure its actual current rectangle.
+      const viewingPanel=(await rect(page,'#panel'))!;
+      expect(separated(scene,viewingPanel)).toBe(true);
       await twoSwitch(page,'__reader-close');
       await expect(page.locator('#scene-zone')).toBeHidden();
     }else if(compact){
