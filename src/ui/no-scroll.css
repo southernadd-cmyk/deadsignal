@@ -94,7 +94,7 @@ html {scroll-behavior:auto}
   gap:.35rem;padding:.42rem .6rem;
 }
 .panel .menu .act {
-  min-width:0;min-height:64px;height:100%;max-height:none;
+  min-width:0;min-height:64px;height:100%;max-height:none;box-sizing:border-box;
   padding:.4rem .52rem;gap:.37rem;overflow:visible;
   align-items:center;justify-content:flex-start;
 }
@@ -265,3 +265,11 @@ html.reduce-motion .panel .act {transition:none}
   }
   .layout[data-reader='true'] .panel .menu .act-label {font-size:1rem;line-height:1.13}
 }
+
+/* At high zoom, an action-only grid must not retain the desktop's second
+   column; that implicit extra column was causing horizontal overflow. */
+@media (max-height:560px) {
+  .layout:not(.has-3d) {grid-template-columns:minmax(0,1fr)!important}
+  .layout:not(.has-3d)>.panel {min-width:0;width:100%;box-sizing:border-box}
+}
+.panel .menu .act {box-sizing:border-box}
