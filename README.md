@@ -58,6 +58,12 @@ DS09-9 increases the legibility of the top ship-status strip for low-vision play
 
 Automated tests cover authored replay snapshots, terminal outcomes, persistence isolation and keyboard-emulated switch access. Actual GPU performance, hardware switches and spoken quality require hands-on verification.
 
+## DS10-2: redesigned, screen-by-screen navigation
+
+DS10-2 replaces the previous overflow-lock approach with a real layout: a 3D scene alongside accessible command keys on phones, and a dedicated mission-report view that never requires scrolling. Reports and long ship inventories are divided into complete **semantic DOM pages**, not shifted scroll columns. The **Read mission / status** control opens a page with Next/Previous, ship resources and Return to game actions. Modals use the same page system; no narrative lines or game choices should be silently clipped.
+
+A separate test constructs a 44-entry mission report and visits every page at desktop, tablet and enlarged-text phone sizes, verifying the opening and final lines. No save, RNG, switch timing or combat semantics change. See [the redesigned fixed-view acceptance contract](docs/DS10_REDESIGN.md).
+
 ## DS10-1: fixed-screen navigation (no scrolling)
 
 The cockpit uses a **single fixed screen** at all supported viewport sizes. There are no scrollable mission-text, menu, status, dialogue or modal panels. A global **Read mission / ship status** switch-scanned control opens a dedicated reading station: choose **Next text page**, **Previous text page**, **Ship resources and condition**, or **Return to game actions**. This temporarily replaces the action deck without adding entries to the six-choice combat menu, preserving **Commit**, **Plan / pause** and the other original key locations.

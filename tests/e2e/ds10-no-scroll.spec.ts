@@ -91,8 +91,15 @@ for(const v of [
     await assertNoScroll(page);
     await twoSwitch(page,'__reader-status');
     await expect(page.locator('#screen-title')).toHaveText('Ship resources and condition');
-    await expect(page.locator('#screen-body .status-details .st-l')).toContainText(['Hull','Shield','Oxygen','Fuel','Supplies','Scrap','Parts','Crew']);
-    await assertNoScroll(page);
+    const fullStatus:string[]=[];
+    const statusPages=Number(await page.locator('#screen-body').getAttribute('data-total-pages'));
+    expect(statusPages).toBeGreaterThan(0);
+    for(let n=0;n<statusPages;n++){
+      fullStatus.push(...await page.locator('#screen-body .status-details .st-l').allTextContents());
+      await assertNoScroll(page);
+      if(n<statusPages-1) await twoSwitch(page,'__reader-next');
+    }
+    expect(fullStatus).toEqual(['Hull','Shield','Oxygen','Fuel','Supplies','Scrap','Parts','Crew']);
     await twoSwitch(page,'__reader-scene');
     await expect(page.locator('#scene-zone')).toBeVisible();
     await twoSwitch(page,'__reader-close');

@@ -225,20 +225,25 @@ for(const size of [
       await twoSwitch(page,'__reader-status');
     }
     const telemetry=size.width<=600 ? page.locator('#screen-body .status-details') : page.locator('#status');
-    const sizes=await telemetry.locator('.gauge,.counter').evaluateAll(elements=>elements.map(el=>{
-      const label=el.querySelector<HTMLElement>('.st-l')!;
-      const number=el.querySelector<HTMLElement>('strong')!;
-      const outer=el.getBoundingClientRect();
-      const labelBox=label.getBoundingClientRect();
-      const numberBox=number.getBoundingClientRect();
-      return {
-        labelSize:parseFloat(getComputedStyle(label).fontSize),
-        numberSize:parseFloat(getComputedStyle(number).fontSize),
-        labelVisible:labelBox.width>0 && labelBox.height>0,
-        numberVisible:numberBox.width>0 && numberBox.height>0,
-        numberWithin:numberBox.left>=outer.left-1 && numberBox.right<=outer.right+1,
-      };
-    }));
+    const sizes: {labelSize:number;numberSize:number;labelVisible:boolean;numberVisible:boolean;numberWithin:boolean}[]=[];
+    const pages=size.width<=600 ? Number(await page.locator('#screen-body').getAttribute('data-total-pages')) : 1;
+    for(let pageNo=0;pageNo<pages;pageNo++){
+      sizes.push(...await telemetry.locator('.gauge,.counter').evaluateAll(elements=>elements.map(el=>{
+        const label=el.querySelector<HTMLElement>('.st-l')!;
+        const number=el.querySelector<HTMLElement>('strong')!;
+        const outer=el.getBoundingClientRect();
+        const labelBox=label.getBoundingClientRect();
+        const numberBox=number.getBoundingClientRect();
+        return {
+          labelSize:parseFloat(getComputedStyle(label).fontSize),
+          numberSize:parseFloat(getComputedStyle(number).fontSize),
+          labelVisible:labelBox.width>0 && labelBox.height>0,
+          numberVisible:numberBox.width>0 && numberBox.height>0,
+          numberWithin:numberBox.left>=outer.left-1 && numberBox.right<=outer.right+1,
+        };
+      })));
+      if(size.width<=600&&pageNo<pages-1)await twoSwitch(page,'__reader-next');
+    }
     expect(sizes).toHaveLength(8);
     expect(sizes.every(s=>s.labelSize>=size.font*.92)).toBe(true);
     expect(sizes.every(s=>s.numberSize>=size.font*1.3)).toBe(true);
