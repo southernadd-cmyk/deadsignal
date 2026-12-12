@@ -1,7 +1,7 @@
 /** Serialisable game state and action types. No DOM, no timers. */
 import type { AiMemory } from './ai';
 
-export const SCHEMA_VERSION = 10;
+export const SCHEMA_VERSION = 11;
 
 export type SystemId = 'bridge' | 'reactor' | 'weapons' | 'shields' | 'engines' | 'life_support' | 'medbay' | 'cargo';
 export const SYSTEM_IDS: SystemId[] = ['bridge', 'reactor', 'weapons', 'shields', 'engines', 'life_support', 'medbay', 'cargo'];
@@ -266,6 +266,24 @@ export interface GameState {
   storyFlags: string[];
   /** Three-sector campaign state; null for the one-sector Drift expedition (schema 9). */
   campaign: CampaignState | null;
+  /** CONTENT02 side stories by id: progress, picks and status (schema 11). */
+  stories: Record<string, StoryProgress>;
+  /** Mutual trust by sorted pair key `a__b`, −2..+2; missing pairs are 0 (schema 11). */
+  trust: Record<string, number>;
+  /** Stops reached (`visited.length`) when each recruit joined; the starting crew is 0. */
+  joinedAt: Record<string, number>;
+}
+
+export interface StoryProgress {
+  status: 'active' | 'completed' | 'declined' | 'interrupted';
+  /** The scene to show next while active. */
+  sceneId: string;
+  /** Every choice made, in order, for the journal and debrief. */
+  picks: { sceneId: string; choiceId: string; label: string }[];
+  /** The last choice's result text (shown again after a reload). */
+  result: string | null;
+  /** Stops reached when it ended (follow-up timing). */
+  doneAt: number | null;
 }
 
 export interface CampaignState {
@@ -283,6 +301,10 @@ export type GameAction =
   | { type: 'REVISIT_DOCK' }
   /** Campaign: cross from a resolved sector exit into the next sector (no cost). */
   | { type: 'NEXT_SECTOR' }
+  /** CONTENT02 side story: make a choice in its current scene (safe stop only). */
+  | { type: 'STORY_CHOOSE'; storyId: string; choiceId: string }
+  /** Permanently decline a side story (no effects). "Later" needs no action. */
+  | { type: 'STORY_DECLINE'; storyId: string }
   | { type: 'SET_POWER'; system: PoweredSystem; power: number }
   | { type: 'ASSIGN'; crewId: string; station: StationId | null }
   | { type: 'REPAIR'; system: SystemId }

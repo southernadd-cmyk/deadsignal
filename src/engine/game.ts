@@ -9,6 +9,7 @@ import { poweredUpgrade } from './upgrades';
 import { applyConsumable } from './consumables';
 import { CREW_DEFS, PERKS, STARTING_CREW, makeCrew } from '../content/crew';
 import { PACK_CREW } from '../content/crewPack';
+import { chooseStory, declineStory } from './stories';
 import { SECTORS } from '../content/sectors';
 import { canQueue, commitRound, cpUsed } from './combat';
 import {
@@ -135,6 +136,9 @@ export function newGame(opts: NewGameOptions): GameState {
     claimed: [],
     recruitsTaken: [],
     storyFlags: [],
+    stories: {},
+    trust: {},
+    joinedAt: {},
     campaign: campaign ? { assigned: {}, used: [] } : null,
   };
   if (campaign) {
@@ -212,6 +216,10 @@ function apply(s: GameState, a: GameAction, events: GameEvent[], rng: Rng): stri
       log(s, events, shop ? 'You undock from the yard.' : 'Back on the bridge.');
       return null;
     }
+    case 'STORY_CHOOSE':
+      return chooseStory(s, events, a.storyId, a.choiceId, rng);
+    case 'STORY_DECLINE':
+      return declineStory(s, events, a.storyId);
     case 'NEXT_SECTOR': {
       const p = nextSectorProblem(s);
       if (p) return p;
@@ -462,6 +470,7 @@ function buy(s: GameState, events: GameEvent[], item: ShopItem, qty: number): st
     case 'recruit':
       s.crew.push(makeCrew(dockRecruit(s)));
       s.recruitsTaken.push(dockRecruit(s));
+      s.joinedAt[dockRecruit(s)] = s.visited.length;
       joinedLine(s, events, dockRecruit(s));
       break;
   }

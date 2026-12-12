@@ -103,6 +103,14 @@ export function migrate(s: GameState): GameState {
     for (const c of s.crew as { trait: string }[]) if (c.trait === 'wayfinder') c.trait = 'pathfinder';
     s.schemaVersion = 10;
   }
+  if (s.schemaVersion < 11) {
+    // 10 → 11 (DS08-2): no side stories yet, every pair neutral, and everyone aboard counts
+    // as having joined at the start (so nobody's first story is delayed by the upgrade).
+    s.stories ??= {};
+    s.trust ??= {};
+    s.joinedAt ??= {};
+    s.schemaVersion = 11;
+  }
   return s;
 }
 

@@ -2,6 +2,7 @@
 import { derivedCaps, reactorBonus } from './upgrades';
 import { activeGear, sectorFlag, sectorFlagUsed } from './gear';
 import { XP_THRESHOLDS } from '../content/crew';
+import { STORIES } from '../content/stories';
 import {
   type Crew,
   type EndingId,
@@ -176,6 +177,8 @@ export function killCrew(s: GameState, events: GameEvent[], c: Crew, why: string
   c.hp = 0;
   c.station = null;
   log(s, events, `${c.name} has died (${why}).`, 'bad');
+  // CONTENT02: a story in progress for someone who dies closes as interrupted, never replayed.
+  for (const [id, p] of Object.entries(s.stories)) if (p.status === 'active' && STORIES[id]?.crewIds.includes(c.id)) p.status = 'interrupted';
   for (const o of s.crew) if (o.id !== c.id && o.status !== 'dead') changeMorale(s, events, o, -1);
 }
 

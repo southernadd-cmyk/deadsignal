@@ -41,8 +41,13 @@ export type Effect =
   | { kind: 'combat'; enemy: string }
   /** `variants`: CONTENT06 variant order; the first whose conditions hold is the result. */
   | { kind: 'ending'; id: EndingId; variants?: string[] }
-  /** CONTENT01 crewDelta: one stat for every conscious (or living) crew member. */
-  | { kind: 'crew'; stat: 'morale' | 'fatigue' | 'hp'; delta: number; target: 'allConscious' | 'allLiving' }
+  /**
+   * CONTENT01 crewDelta: one stat for every conscious (or living) crew member; CONTENT02 adds
+   * `target: crewId` for one named crew member (skipped, and said so, if they are not alive).
+   */
+  | { kind: 'crew'; stat: 'morale' | 'fatigue' | 'hp'; delta: number; target: 'allConscious' | 'allLiving' | 'one'; crewId?: string }
+  /** CONTENT02 trustDelta: mutual trust between two crew, clamped −2..+2. */
+  | { kind: 'trust'; a: string; b: string; delta: number }
   /** CONTENT06 setStoryFlag: journal and epilogue context only, never a mechanical bonus. */
   | { kind: 'flag'; id: string };
 
