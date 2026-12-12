@@ -1,0 +1,470 @@
+
+/* DEAD SIGNAL · DS09-8
+   A purpose-built bridge interface, not a dashboard: the visual contact stays
+   central, with log + actual switch controls in mechanically distinct consoles.
+   This file deliberately layers after legacy style.css; ids, roles, and scanning
+   DOM are unchanged. Text sizing is inherited from the accessibility settings. */
+:root {
+  --bg: #05090d;
+  --metal-1: #101a21;
+  --metal-2: #18252c;
+  --metal-hi: #66818a;
+  --metal-lo: #02080b;
+  --glass: #07141a;
+  --glass-2: #0c2125;
+  --panel: #0d1920;
+  --panel-2: #11232a;
+  --edge: #486069;
+  --edge-hi: #89a5aa;
+  --text: #f2f1e9;
+  --muted: #c2cfd0;
+  --amber: #f5bd63;
+  --amber-hot: #ffda85;
+  --amber-dim: #775025;
+  --teal: #79dfd0;
+  --teal-dim: #1f5b57;
+  --red: #ff8875;
+  --red-dim: #50251f;
+  --green: #9fe2aa;
+  --font: Bahnschrift, 'Segoe UI Variable', 'DIN Alternate', 'Segoe UI', Arial, sans-serif;
+}
+body { background:#020609; }
+.backdrop { background-color:#020609; }
+.backdrop::after { background:rgba(3,9,13,.72); }
+#app { min-width:0; }
+.layout {
+  isolation:isolate;
+  gap:.55rem;
+  padding: max(.55rem,env(safe-area-inset-top)) max(.55rem,env(safe-area-inset-right))
+           max(.55rem,env(safe-area-inset-bottom)) max(.55rem,env(safe-area-inset-left));
+  grid-template-columns:minmax(0,1fr) minmax(18rem,25rem);
+  overflow:hidden;
+}
+.bezel {
+  min-width:0;
+  background:#0a151c;
+  border:1px solid #405660;
+  border-radius:0;
+  box-shadow:inset 0 1px 0 #6c879050, inset 0 -1px 0 #03080c, 0 5px 18px #0008;
+}
+.bezel::before,.bezel::after { display:none; }
+
+/* Upper hull / equipment telemetry */
+.topbar {
+  gap:.75rem;
+  min-height:3.5rem;
+  padding:.35rem .8rem;
+  border-bottom:2px solid #b98242;
+  background:linear-gradient(180deg,#14232b,#0b171e);
+}
+.brand {
+  display:flex;align-items:center;gap:.6rem;
+  flex:none;
+  padding:0 .9rem 0 .15rem;
+  border-right:1px solid #41535b;
+  line-height:1.1;
+}
+.brand-symbol {
+  display:grid;place-items:center;
+  width:2rem;height:2rem;
+  color:#051418;background:#e8b76a;
+  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
+  font-size:1.1rem;
+}
+.brand-type { display:flex;flex-direction:column;gap:.16rem; }
+.brand b { color:#ffe0a5; font:900 1.03rem var(--font);letter-spacing:.13em;white-space:nowrap; }
+.brand span:not(.brand-symbol) { color:#b7c6cb;font:600 .57rem var(--font);letter-spacing:.12em; }
+.status { flex:1 1 auto; gap:.35rem .55rem; align-items:center; max-height:6.5rem; overflow:auto; }
+.gauge {
+  flex:1 1 7rem;
+  min-width:min(8rem,100%);
+  grid-template-columns:1.1rem minmax(2.8rem,1fr) auto;
+  column-gap:.25rem;
+  align-items:center;
+  padding:.25rem .35rem;
+  border:1px solid #38535a;
+  background:#071218;
+}
+.gauge .ico { width:1.1rem;height:1.1rem; }
+.gauge .st-l { font:700 .66rem var(--font);letter-spacing:.06em; }
+.gauge strong { font:800 .83rem var(--font);font-variant-numeric:tabular-nums; }
+.segs { height:.4rem;padding:1px;gap:2px;background:#02090c; }
+.counter {
+  min-width:3.2rem;
+  padding:.25rem .35rem;
+  border:1px solid #304952;background:#071218;
+}
+.counters { flex-wrap:nowrap;gap:.3rem; }
+.counter .ico { width:1.05rem;height:1.05rem; }
+.counter strong { font:800 .9rem var(--font); color:#ffe0a5; }
+.counter .st-l { font:700 .56rem var(--font); letter-spacing:.02em; }
+.st-hz { border:1px solid var(--red); }
+.console-stamp {
+  flex:none; display:flex; flex-direction:column;gap:.2rem;
+  border-left:1px solid #405660;
+  padding-left:.7rem;
+  font:600 .55rem var(--font);
+  letter-spacing:.1em;
+  color:#a5b7bc;
+}
+.console-stamp b { color:var(--amber);font-weight:800; }
+
+/* Central theatre / mission computer / lower action surface */
+.layout.has-3d {
+  grid-template-columns:minmax(0,2.25fr) minmax(19rem,.95fr);
+  grid-template-rows:auto minmax(0,1fr) clamp(12.4rem,27vh,17.7rem);
+  grid-template-areas:'top top' 'scene main' 'panel panel';
+}
+.scene-zone {
+  position:relative; min-height:0;
+  border:1px solid #59727d;
+  background:#03080f;box-shadow:inset 0 0 0 1px #192c36,0 7px 18px #0008;
+}
+.scene-zone::before {
+  content:'';position:absolute;left:0;top:0;right:0;height:.21rem;
+  background:linear-gradient(90deg,#f4c075 0 12%,#5b7e87 12% 44%,transparent 44% 100%);
+  z-index:4;pointer-events:none;
+}
+.scene-frame {
+  min-height:13rem;
+  background:radial-gradient(ellipse at 48% 54%,#122735,#02060b 74%);
+}
+.scene-frame canvas { width:100%;height:100%;display:block; }
+.scene-frame::before {
+  content:'';position:absolute;inset:1rem;z-index:1;pointer-events:none;
+  border:1px solid rgba(134,184,190,.17);
+}
+.scene-topline {
+  position:absolute;z-index:3;top:.55rem;left:.75rem;right:.75rem;
+  display:flex;align-items:center;gap:.43rem;
+  color:#d0e6e7;
+  font:800 .62rem var(--font);letter-spacing:.11em;pointer-events:none;
+}
+.feed-signal {
+  width:.44rem;height:.44rem;border-radius:50%;background:#a8eac5;
+  box-shadow:0 0 0 2px #23483b;
+}
+.scene-topline-right { margin-left:auto; font-weight:600;color:#a6bbbd; }
+.scene-overlay {
+  left:0;right:auto;top:2rem;
+  padding:.7rem 1rem;
+  width:min(48%,25rem);
+  background:linear-gradient(90deg,#02090cdb,#02090c10);
+}
+.scene-label { display:block!important; margin:0 0 .18rem!important;
+  padding:0!important; width:auto!important; background:none!important;
+  color:var(--teal)!important;letter-spacing:.16em;font:800 .64rem var(--font)!important;
+}
+.scene-overlay strong {
+  font:900 clamp(1.1rem,1.6vw,1.6rem)/1.1 var(--font);
+  letter-spacing:.07em;color:#ffe4ae;
+  text-shadow:0 2px 7px #000;
+  overflow-wrap:anywhere;
+}
+.scene-overlay span#scene-subtitle {
+  display:block;margin-top:.35rem; padding:.3rem .45rem;
+  background:#06151ab8; border-left:2px solid #71b6b1;
+  font:.72rem/1.3 var(--font); color:#e2ebea;
+  max-width:100%;overflow-wrap:anywhere;
+}
+.scene-dialogue {
+  bottom:2.1rem;left:1rem;right:1rem;
+  padding:.65rem .8rem;
+  background:linear-gradient(95deg,#08171fe8,#061118d9);
+  color:#f5f2e8;
+  border:1px solid #6c8288;border-left:4px solid var(--amber);
+  border-radius:0;max-height:27%;
+  font:600 .94rem/1.3 var(--font);
+  overflow:auto;
+  box-shadow:0 3px 12px #0009;
+  pointer-events:none;
+}
+.scene-corner-tr,.scene-corner-bl { position:absolute;z-index:3;pointer-events:none;width:1.25rem;height:1.25rem; }
+.scene-corner-tr { right:.5rem;top:.5rem;border-top:2px solid #d9b473;border-right:2px solid #d9b473; }
+.scene-corner-bl { left:.5rem;bottom:.5rem;border-bottom:2px solid #d9b473;border-left:2px solid #d9b473; }
+.scene-bottomline {
+  position:absolute;bottom:.35rem;left:1.25rem;right:1.25rem;
+  display:flex;gap:.5rem;justify-content:space-between;
+  color:#9fc0c3;font:700 .55rem var(--font);letter-spacing:.1em;
+  pointer-events:none;
+}
+.scene-fallback { background:#07181d;color:var(--amber); }
+
+/* A legible, continuous reading column – not nested web cards. */
+.main {
+  padding:0; overflow:hidden;
+  border:1px solid #43606a;background:#0b1920;
+}
+.vs-head {
+  flex:none;display:flex;flex-direction:column;gap:.2rem;
+  padding:.7rem .85rem .65rem;
+  border-bottom:1px solid #50616a;
+  background:linear-gradient(180deg,#183039,#102029);
+}
+.view-kicker {
+  color:#92d9c9;
+  font:800 .65rem var(--font);letter-spacing:.15em;
+}
+.main h1 {
+  margin:0;
+  font:850 clamp(1rem,1.65vw,1.45rem)/1.15 var(--font);
+  color:#f5d49d;letter-spacing:.045em;
+  text-transform:none;overflow-wrap:anywhere;
+}
+.screen-body {
+  flex:1;min-height:0;overflow:auto;
+  padding:.8rem .9rem 1.1rem;
+  color:#e9eeea;font:400 .96rem/1.48 var(--font);
+  background:#071318;
+  background-image:linear-gradient(180deg,#071318,#091b22);
+}
+.screen-body h2,.screen-body h3 {line-height:1.25;}
+.screen-body p {margin:.45rem 0 .7rem;}
+.screen-body .alerts,.screen-body .result,.screen-body .cbox,
+.screen-body .logbox,.screen-body .mfd {
+  margin:.55rem 0;
+  border:1px solid #355058;
+  border-left:3px solid #6caca7;
+  border-radius:0;
+  background:#0e2228;
+  box-shadow:none;
+}
+.screen-body .alerts {border-left-color:var(--amber);}
+.screen-body .dialogue {
+  border:1px solid #385860;border-left:3px solid #d3a467;
+  background:#0c1e25;box-shadow:none;
+}
+.screen-body .tag,.screen-body .h-small {
+  border-radius:0;letter-spacing:.06em;font:800 .69rem var(--font);
+}
+.layout.has-3d > .main {grid-area:main;}
+.layout.has-3d .main .screen-body {padding:.8rem .85rem 1.1rem;}
+.layout.has-3d.graphics-online .screen-body .viewport {
+  border:none;background:transparent;padding:0;
+}
+.layout.has-3d.graphics-online .screen-body .viewport-foot {
+  font:700 .68rem var(--font);letter-spacing:.03em;
+}
+
+/* The tactile command deck is one full-width machine panel. */
+.panel {
+  gap:0;padding:0;min-width:0;
+  background:#0d1920;
+  border-top:2px solid #9b763f;
+  box-shadow:inset 0 1px 0 #7b785e55,0 5px 17px #0009;
+}
+.console-head {
+  flex:none;gap:.7rem;align-items:center;
+  padding:.45rem .85rem .4rem;
+  background:linear-gradient(180deg,#15272d,#101e24);
+  border-bottom:1px solid #38535b;
+}
+.lamp {width:.46rem;height:.46rem;box-shadow:none;border-radius:50%;}
+.console-titles { min-width:0;display:flex;flex-direction:column;gap:.12rem; }
+.console-kicker {
+  color:#79cbbe;font:800 .62rem var(--font);
+  letter-spacing:.13em;
+}
+.menu-title {
+  font:800 .95rem var(--font);
+  letter-spacing:.04em;line-height:1.15;
+  overflow-wrap:anywhere;color:#ffe0a5;
+}
+.console-head-end {
+  margin-left:auto;
+  color:#afc6c7;font:700 .63rem var(--font);
+  letter-spacing:.09em;white-space:nowrap;
+}
+.hint {
+  flex:none; margin:.3rem .7rem .05rem;
+  padding:.35rem .6rem;
+  border:1px solid #5b5235;background:#221e16;
+  color:#f1e1ba;font:.85rem/1.35 var(--font);
+}
+.hint[hidden] {display:none!important;}
+.hint-tag {font:800 .63rem var(--font);letter-spacing:.04em;}
+.panel .menu,.layout.has-3d .panel .menu {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-auto-rows:minmax(3.2rem,auto);
+  align-content:start;
+  gap:.42rem;
+  padding:.5rem .7rem .65rem;
+  flex:1;
+  min-height:0;
+  overflow:auto;
+}
+.panel .act {
+  position:relative;min-width:0;min-height:3.1rem;
+  width:100%;padding:.52rem .65rem;
+  gap:.55rem;
+  color:#f4f5eb;
+  background:linear-gradient(115deg,#20343b 0%,#15272f 64%,#112229 100%);
+  border:1px solid #53717b;border-bottom:3px solid #09161a;border-radius:0;
+  box-shadow:inset 0 1px 0 #78909866;
+  font:inherit;transition:background-color .1s ease,border-color .1s ease;
+}
+.panel .act:hover:not([aria-disabled='true']) {
+  background:#25414a;
+  border-color:#98b6b5;
+}
+.panel .act-group {border-left:3px solid #68c2b6;}
+.panel .act-danger {border-left:3px solid var(--red);}
+.panel .act-system {background:#152126;}
+.panel .act-label {
+  font:750 1rem/1.25 var(--font);
+  color:inherit;
+  overflow-wrap:anywhere;
+}
+.panel .act-desc {
+  font:.75rem/1.25 var(--font);
+  color:#b3c9cb;
+  overflow-wrap:anywhere;
+}
+.panel .act-arrow {color:#86e0d2;font-size:1.35rem;}
+.panel .act-marker {
+  width:.38rem;height:1.2rem;
+  flex:none;border:none;border-radius:0;
+  background:#4a7275;
+}
+.panel .act-group .act-marker {background:#6acebd;}
+.panel .act[aria-disabled='true'] {
+  color:#9caeb2;opacity:.82;
+  background:#121c21;border-color:#394951;border-style:solid;
+  box-shadow:none;
+}
+.panel .act.is-scan-focus,.panel .act:focus-visible {
+  outline:4px solid #ffdc74;outline-offset:1px;
+  color:#11160e;
+  background:#ffd371;border:2px solid #fff7d9;
+  box-shadow:inset 0 1px 0 #fff5c6,0 0 0 2px #352a0a;
+}
+.panel .act.is-scan-focus .act-marker,.panel .act:focus-visible .act-marker {
+  width:.75rem;height:.9rem; background:#162015;
+  clip-path:polygon(0 0,100% 50%,0 100%);
+}
+.panel .act.is-scan-focus .act-desc,.panel .act:focus-visible .act-desc {color:#302d1c;}
+.panel .act.is-scan-focus .act-label,.panel .act:focus-visible .act-label {color:#12180d;}
+.scanbar {
+  flex:none; margin:0 .6rem .3rem;
+  border-top:1px solid #3b5259;
+  padding:.3rem .12rem 0;
+}
+.scanbar .act {min-height:2.6rem;background:#17262d;}
+.mode-line {font:700 .72rem var(--font);color:#bdcece;}
+
+/* Minimal cockpit chrome on title, setup, pause and settings – same visual family. */
+.layout:not(.has-3d) > .main {
+  border-top:2px solid #c39856;
+}
+.layout:not(.has-3d) > .panel {
+  border-top:2px solid #75ada3;
+}
+.layout:not(.has-3d) .panel .menu {grid-template-columns:1fr;}
+.layout.no-hud:not(.has-3d) {
+  grid-template-columns:minmax(0,1.8fr) minmax(18rem,.9fr);
+  grid-template-areas:'main panel';
+  grid-template-rows:minmax(0,1fr);
+}
+.layout.no-hud:not(.has-3d) .main {background:#0b1a22;}
+.layout.no-hud:not(.has-3d) .screen-body {background:#09171e;}
+.modal-backdrop {padding:max(1rem,env(safe-area-inset-top));}
+.modal {border:1px solid #c9aa6a;border-top:4px solid var(--amber);
+  background:#101e25;box-shadow:0 12px 50px #000c,inset 0 1px 0 #526770;
+}
+.modal-body {background:#0c2027;border:1px solid #43606a;box-shadow:none;}
+.modal .act {border-radius:0;}
+
+/* Combat readouts are part of the contact feed, not independent dashboard cards. */
+.combat-hud {top:4.55rem;right:.8rem;width:min(18rem,43%);gap:.35rem;pointer-events:none;}
+.combat-readout {
+  border:1px solid #48636d;border-left:3px solid #7bd3c5;
+  background:#06141bdf;padding:.4rem .48rem;
+}
+.combat-readout[data-ship='enemy'] {border-left-color:#e7b26e;}
+.combat-readout-top {gap:.35rem;}
+.combat-readout-top b {font:850 .72rem var(--font);letter-spacing:.06em;}
+.combat-readout-top span {font:700 .68rem var(--font);font-variant-numeric:tabular-nums;}
+.combat-track {height:.32rem;margin-top:.3rem;}
+.combat-track.shield {height:.17rem;margin-top:.12rem;}
+.scene-frame:has(.combat-hud:not([hidden])) .scene-overlay {width:47%;right:auto;}
+.scene-frame:has(.combat-hud:not([hidden])) .scene-overlay span#scene-subtitle {font-size:.7rem;}
+
+/* Large text and small viewports: stack without shrinking controls or hiding text. */
+@container (max-width: 70em) {
+  .layout,.layout.has-3d,.layout.no-hud:not(.has-3d) {
+    height:auto;min-height:100dvh;max-height:none;overflow:visible;
+    grid-template-columns:minmax(0,1fr);
+  }
+  .layout.has-3d {
+    grid-template-rows:auto clamp(17rem,41vh,30rem) minmax(13rem,auto) auto;
+    grid-template-areas:'top' 'scene' 'main' 'panel';
+  }
+  .layout:not(.has-3d) {
+    grid-template-rows:auto minmax(16rem,auto) auto;
+    grid-template-areas:'top' 'main' 'panel';
+  }
+  .layout.no-hud:not(.has-3d) {
+    grid-template-rows:minmax(14rem,auto) auto;
+    grid-template-areas:'main' 'panel';
+  }
+  .topbar {flex-wrap:wrap;}
+  .brand {border-right:0;padding-right:.35rem;}
+  .status {flex-basis:100%;max-height:none;overflow:visible;}
+  .console-stamp {margin-left:auto;}
+  .layout.has-3d .main,.layout .main {max-height:none;}
+  .layout .screen-body {overflow:visible;}
+  .layout .panel {overflow:visible;min-height:12rem;}
+  .layout .panel .menu,.layout.has-3d .panel .menu {overflow:visible;grid-template-columns:repeat(2,minmax(0,1fr));}
+  .scene-dialogue {max-height:36%;}
+}
+@container (max-width: 36em) {
+  .layout,.layout.has-3d {gap:.38rem;padding:max(.38rem,env(safe-area-inset-top)) max(.38rem,env(safe-area-inset-right)) max(.38rem,env(safe-area-inset-bottom)) max(.38rem,env(safe-area-inset-left));}
+  .layout.has-3d {grid-template-rows:auto clamp(15rem,36vh,23rem) auto auto;}
+  .brand b {font-size:1rem;}
+  .brand-type span {font-size:.54rem;}
+  .console-stamp {display:none;}
+  .topbar {padding:.5rem;}
+  .status {gap:.3rem;}
+  .gauge {flex:1 1 8rem;}
+  .counters {flex-wrap:wrap;}
+  .scene-frame {min-height:13rem;}
+  .scene-overlay {width:50%;top:1.9rem;padding:.4rem .6rem;}
+  .scene-overlay strong {font-size:clamp(.9rem,3.7vw,1.1rem);}
+  .scene-overlay span#scene-subtitle {font-size:.64rem;padding:.22rem .3rem;}
+  .scene-topline {font-size:.53rem;left:.5rem;right:.5rem;}
+  .scene-dialogue {left:.55rem;right:.55rem;bottom:1.75rem;padding:.4rem .5rem;font-size:.8rem;max-height:28%;}
+  .scene-bottomline {left:.65rem;right:.65rem;font-size:.48rem;}
+  .scene-bottomline span:last-child {display:none;}
+  .combat-hud {top:3.5rem;right:.5rem;width:48%;}
+  .combat-readout {padding:.2rem .28rem;}
+  .combat-readout-top {flex-wrap:wrap;}
+  .combat-readout-top b {font-size:.64rem;width:100%;}
+  .combat-readout-top span {font-size:.62rem;}
+  .scene-frame:has(.combat-hud:not([hidden])) .scene-overlay {width:49%;}
+  .panel .menu,.layout.has-3d .panel .menu,.layout:not(.has-3d) .panel .menu {
+    grid-template-columns:minmax(0,1fr);
+    gap:.4rem;
+  }
+  .panel .act {min-height:3.25rem;padding:.55rem .65rem;}
+  .panel .act-label {font-size:1rem;}
+  .console-head-end {display:none;}
+  .vs-head {padding:.6rem .65rem;}
+  .screen-body,.layout.has-3d .main .screen-body {padding:.7rem .65rem 1rem;}
+}
+/* Minimum viewing comfort at very large user-selected text. */
+@container (max-width: 25em) {
+  .scene-topline-right,.scene-overlay span#scene-subtitle {display:none;}
+  .combat-hud {top:3.1rem;}
+}
+/* Functional accessibility settings always override visual styling. */
+html.hc .bezel,html.hc .panel,html.hc .main {background:#000;border-color:#fff;}
+html.hc .topbar,html.hc .console-head,html.hc .vs-head {background:#000;border-color:#fff;}
+html.hc .screen-body,html.hc .scene-dialogue,html.hc .scene-overlay span#scene-subtitle,
+html.hc .combat-readout,html.hc .panel .act {background:#000;color:#fff;}
+html.hc .panel .act.is-scan-focus,html.hc .panel .act:focus-visible {background:#ff0;color:#000;}
+html.hc .panel .act.is-scan-focus .act-label,html.hc .panel .act:focus-visible .act-label {color:#000;}
+html.hc .panel .act.is-scan-focus .act-desc,html.hc .panel .act:focus-visible .act-desc {color:#000;}
+html.hc .scene-overlay strong,html.hc .view-kicker,html.hc .console-kicker {color:#fff;}
+html.reduce-motion .panel .act {transition:none;}
+@media (prefers-reduced-motion: reduce) {.panel .act {transition:none;}}
