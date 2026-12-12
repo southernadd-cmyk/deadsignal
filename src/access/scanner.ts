@@ -200,8 +200,11 @@ export class ScanController {
     if (!el) return;
     el.classList.add('is-scan-focus');
     if (el.ownerDocument.activeElement !== el) el.focus({ preventScroll: true });
-    // Instant scroll: never animate, never leave focus off-screen.
-    el.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+    // Fixed-page DS10 interface: every scannable key is visible in its own
+    // menu page. ScrollIntoView would silently shift the whole screen.
+    if (!document.documentElement.classList.contains('no-scroll')) {
+      el.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+    }
     if (announce) this.speakFocus(el);
   }
 

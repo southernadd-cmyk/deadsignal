@@ -1,5 +1,6 @@
 import './ui/style.css';
 import './ui/cockpit-redesign.css';
+import './ui/no-scroll.css';
 import { App } from './ui/app';
 import { setupScreen, titleScreen } from './ui/screens/system';
 import { registerGame } from './ui/screens/game';

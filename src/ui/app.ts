@@ -248,6 +248,7 @@ export class App {
     const html = document.documentElement;
     html.style.fontSize = `${this.settings.textSize}px`;
     html.classList.toggle('hc', this.settings.highContrast);
+    html.classList.add('no-scroll');
     html.classList.toggle('reduce-motion', this.settings.reducedMotion);
     html.dataset.mode = this.settings.inputMode;
   }
@@ -367,13 +368,17 @@ export class App {
       'See the mission log as pages, or inspect ship resources. No scrolling.');
     const nodes = [...view.menu];
     if (nodes.length >= MAX_SCAN_GROUP) {
-      let i = -1;
-      for (let k = nodes.length - 1; k >= 0; k--) {
-        if (nodes[k].kind === 'group') { i = k; break; }
-      }
+      // Prefer a short information/tactics submenu. Do not push existing Pause
+      // or Commit actions onto a new menu page just to reach the reader.
+      let i = nodes.findIndex(n => n.kind === 'group' && n.children.length < 4 &&
+        /tactics|inspect|info|status|display/i.test(n.label));
+      if (i < 0) i = nodes.findIndex(n => n.kind === 'group' && n.children.length < 4);
       if (i >= 0) {
         const parent = nodes[i];
-        if (parent.kind === 'group') nodes[i] = { ...parent, children: [...parent.children, reading] };
+        if (parent.kind === 'group') nodes[i] = {
+          ...parent, label: parent.label + ' / Read',
+          children: [...parent.children, reading],
+        };
         return nodes;
       }
     }
