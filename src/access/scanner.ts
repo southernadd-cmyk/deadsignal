@@ -11,7 +11,7 @@
 import type { Settings } from '../storage/settings';
 import type { SpeechController } from './speech';
 
-export type HoldReason = 'resolving' | 'modal' | 'speech' | 'blur' | 'capture';
+export type HoldReason = 'resolving' | 'modal' | 'speech' | 'blur' | 'capture' | 'input';
 
 export interface ScanHost {
   /** Element whose scannable descendants form the current scan cycle. */
