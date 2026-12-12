@@ -77,46 +77,50 @@ export function buildReadingPages(host: HTMLElement, html: string): string[] {
     filled = 0;
   }
 
-  // Binary search produces the largest fitting prefix, not a truncated excerpt.
-  function textParts(raw: string, ancestors: Element[]): void {
+  // Oversized nested cards are read in ordinary document flow. Their decorative
+  // grids, min-heights and absolute-positioned wrappers cannot be retained
+  // while dividing a paragraph, or one character may consume an entire page.
+  // Preserve every character, but measure split text in a plain reading line.
+  function textParts(raw: string, _ancestors: Element[]): void {
     let rest = raw;
     while (rest.length) {
-      if (fit(document.createTextNode(rest), ancestors)) break;
+      const node = document.createElement('p');
+      node.className = 'reader-text-fragment';
+      node.textContent = rest;
+      if (fit(node, [])) return;
       if (filled) {
         finish();
         continue;
       }
-      let lo = 1;
-      let hi = rest.length - 1;
-      let best = 0;
+      let lo = 1, hi = rest.length, best = 0;
       while (lo <= hi) {
         const mid = (lo + hi) >>> 1;
-        const parent = parentFor(ancestors);
-        const text = document.createTextNode(rest.slice(0, mid));
-        parent.append(text);
-        if (!tooTall()) { best = mid; lo = mid + 1; }
+        node.textContent = rest.slice(0, mid);
+        measure.append(node);
+        const fits = !tooTall();
+        node.remove();
+        if (fits) { best = mid; lo = mid + 1; }
         else hi = mid - 1;
-        text.remove();
-        prune(parent);
-      }
-      if (!best && ancestors.length) {
-        // If a decorated wrapper (e.g. a grid with a forced minimum height)
-        // cannot hold even one character, continue its readable text outside
-        // that wrapper instead of creating one clipped character per page.
-        textParts(rest, ancestors.slice(0, -1));
-        return;
       }
       if (!best) {
-        // Only an impossibly short viewport can fail to fit one bare character.
-        // The geometry test will flag this, but no text is silently discarded.
-        best = 1;
-      } else if (best < rest.length && best > 8) {
-        const boundary = rest.lastIndexOf(' ', best);
-        if (boundary >= best * .55) best = boundary + 1;
+        // Failing to fit even a single character is a geometry failure.
+        // Do not silently clip content or spin, and leave a clear marker.
+        const error = document.createElement('p');
+        error.className = 'reader-geometry-error';
+        error.textContent = 'Text does not fit at this display size.';
+        measure.append(error);
+        filled++;
+        finish();
+        throw new Error('Reader viewport too small for even one character');
       }
-      const fragment = rest.slice(0, best);
-      const parent = parentFor(ancestors);
-      parent.append(document.createTextNode(fragment));
+      if (best < rest.length && best > 8) {
+        const boundary = rest.lastIndexOf(' ', best);
+        if (boundary > best * .55) best = boundary + 1;
+      }
+      const fragment = document.createElement('p');
+      fragment.className = 'reader-text-fragment';
+      fragment.textContent = rest.slice(0, best);
+      measure.append(fragment);
       filled++;
       finish();
       rest = rest.slice(best);
