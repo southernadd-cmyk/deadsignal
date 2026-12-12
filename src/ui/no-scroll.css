@@ -88,13 +88,13 @@ html {scroll-behavior:auto}
 .layout:not(.has-3d) .panel .menu {
   display:grid!important;
   grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  grid-template-rows:repeat(2,minmax(48px,1fr))!important;
+  grid-template-rows:repeat(2,minmax(64px,1fr))!important;
   grid-auto-flow:row;align-content:stretch;
   flex:1;min-height:0;overflow:hidden!important;
   gap:.35rem;padding:.42rem .6rem;
 }
 .panel .menu .act {
-  min-width:0;min-height:48px;height:100%;max-height:none;
+  min-width:0;min-height:64px;height:100%;max-height:none;
   padding:.4rem .52rem;gap:.37rem;overflow:visible;
   align-items:center;justify-content:flex-start;
 }
@@ -104,9 +104,9 @@ html {scroll-behavior:auto}
 .panel .scanbar {
   flex:none;display:flex;align-items:center;gap:.5rem;
   margin:0 .55rem .3rem;padding:.25rem .1rem 0;
-  max-height:none;min-height:3rem;overflow:visible;
+  max-height:none;min-height:4rem;overflow:visible;
 }
-.panel .scanbar .act {flex:0 0 auto;max-width:65%;min-height:48px;padding:.32rem .52rem}
+.panel .scanbar .act {flex:0 0 auto;max-width:65%;min-height:64px;padding:.32rem .52rem}
 .panel .scanbar .act-label {font-size:.87rem;line-height:1.2}
 .panel .mode-line {font-size:.68rem;line-height:1.2;min-width:0;margin:0}
 /* Large status values remain visible. Small screens prioritise vital signs,
@@ -141,7 +141,7 @@ html {scroll-behavior:auto}
   .panel .menu,.layout.has-3d .panel .menu,
   .layout:not(.has-3d) .panel .menu {
     grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    grid-template-rows:repeat(3,minmax(48px,1fr))!important;
+    grid-template-rows:repeat(3,minmax(64px,1fr))!important;
   }
   .topbar {min-height:0;max-height:22dvh;overflow:hidden}
   .topbar .counters {display:none!important}
@@ -178,10 +178,10 @@ html {scroll-behavior:auto}
   .panel .console-head {padding:.27rem .43rem}
   .panel .hint,.panel .console-head-end,.panel .mode-line {display:none!important}
   .panel .menu,.layout.has-3d .panel .menu {gap:.23rem;padding:.3rem}
-  .panel .menu .act {padding:.3rem .35rem;min-height:48px}
-  .panel .menu .act-label {font-size:.88rem;line-height:1.14}
+  .panel .menu .act {padding:.3rem .35rem;min-height:64px}
+  .panel .menu .act-label {font-size:1rem;line-height:1.12}
   .panel .menu .act-desc {font-size:.64rem;line-height:1.14}
-  .panel .scanbar {min-height:3rem;margin:0 .3rem .22rem;padding:.14rem}
+  .panel .scanbar {min-height:4rem;margin:0 .3rem .22rem;padding:.14rem}
   .panel .scanbar .act {flex:1 1 0;max-width:none}
   .panel .scanbar .act-label {font-size:.83rem}
   .scene-frame,.scene-zone {min-height:0!important}
@@ -212,8 +212,26 @@ html {scroll-behavior:auto}
   flex:none;min-height:7.5rem;max-height:44%;overflow:hidden!important;
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.32rem;
 }
-.modal-menu .act {min-height:48px;height:auto;padding:.3rem .48rem}
+.modal-menu .act {min-height:64px;height:auto;padding:.3rem .48rem}
 html.hc .reader-sheet {background:#000;color:#fff}
 html.reduce-motion .panel .act {transition:none}
 /* Selection remains stronger than palette alone. */
 .panel .act.is-scan-focus,.panel .act:focus-visible {outline:4px solid #ffdd7d}
+
+/* Short landscape screens have room for two rows of three large targets,
+   rather than forcing three rows below the available viewport. */
+@media (max-height:560px) {
+  .panel .menu,.layout.has-3d .panel .menu,
+  .layout:not(.has-3d) .panel .menu {
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    grid-template-rows:repeat(2,minmax(64px,1fr))!important;
+  }
+  .layout.no-hud:not(.has-3d),
+  .layout:not(.has-3d):not(.no-hud) {
+    grid-template-rows:minmax(0,1fr)!important;
+    grid-template-areas:'panel'!important;
+  }
+  .layout:not(.has-3d)>.main {display:none!important}
+  .layout:not(.has-3d)>.topbar {display:none!important}
+  .layout:not(.has-3d)>.panel {grid-row:1!important}
+}
