@@ -350,3 +350,55 @@ html {scroll-behavior:auto!important;}
   }
   .layout .topbar .gauge strong {font-size:1.26rem;}
 }
+
+/* Final fixed-layout composition: on small/short screens, action keys deserve
+   an entire screen. The 3D feed, log and resources are selectable other views. */
+@media(max-width:1150px), (max-height:590px) {
+  .layout.has-3d:not([data-display='actions']) {
+    grid-template-rows:auto minmax(0,1fr) minmax(0,41dvh)!important;
+  }
+  .layout .panel .hint {
+    display:none!important;
+  }
+}
+@media(max-width:600px), (max-height:590px) {
+  .layout.has-3d[data-display='actions'] {
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto minmax(0,1fr)!important;
+    grid-template-areas:'top' 'panel'!important;
+  }
+  .layout.has-3d[data-display='actions']>.scene-zone,
+  .layout.has-3d[data-display='actions']>.main {
+    display:none!important;
+  }
+  .layout.has-3d[data-display='actions']>.panel {
+    display:flex!important;
+    grid-area:panel;
+    height:100%;
+    min-height:0!important;
+    max-height:none!important;
+  }
+  .layout.has-3d[data-display='actions'] .panel .menu {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-template-rows:repeat(3,minmax(48px,1fr))!important;
+  }
+  .layout:not(.has-3d):not(.no-hud)[data-display='actions'] {
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto minmax(0,1fr)!important;
+    grid-template-areas:'top' 'panel'!important;
+  }
+  .layout:not(.has-3d):not(.no-hud)[data-display='actions']>.main {
+    display:none!important;
+  }
+  .layout:not(.has-3d):not(.no-hud)[data-display='actions']>.panel {
+    display:flex!important;
+  }
+}
+@media(max-width:600px) {
+  .layout.has-3d:not([data-display='actions']) {
+    grid-template-rows:auto minmax(0,1fr) minmax(0,42dvh)!important;
+  }
+  .layout.no-hud:not(.has-3d) {
+    grid-template-rows:minmax(0,1fr) minmax(0,50dvh)!important;
+  }
+}
