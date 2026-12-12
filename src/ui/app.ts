@@ -156,11 +156,10 @@ export class App {
       <div class="layout cockpit" id="layout">
         <header class="topbar bezel">
           <div class="brand" aria-hidden="true">
-            <span class="brand-symbol">◆</span>
-            <div class="brand-type"><b>DEAD SIGNAL</b><span>THE WAYFARER / SHIPBOARD CONSOLE</span></div>
+            <b>DEAD SIGNAL</b>
+            <span>WAYFARER</span>
           </div>
           <div class="status" id="status" role="status" aria-live="off"></div>
-          <div class="console-stamp" aria-hidden="true"><span>DS / WAYFARER</span><b>SYSTEMS DISPLAY</b></div>
         </header>
         <section class="scene-zone bezel" id="scene-zone" aria-hidden="true" hidden>
           <div class="scene-frame">

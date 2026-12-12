@@ -54,6 +54,8 @@ DS09-7 polishes the event-synchronised combat camera with eased attacker-to-impa
 
 DS09-8 is a **complete cockpit UI redesign**, not a palette swap: a single visual hierarchy (ship telemetry → large exterior feed → mission log → tactile command deck), new frame/labels, more legible survival values, and a consistent treatment of title, settings, pause and dialogue screens. The same semantic menu nodes, action IDs, narration, focus styles and one-/two-switch scan controls remain underneath the new visual structure. All layouts reflow for phones and large text; the graphics-off presentation is still fully playable. See [cockpit redesign acceptance and layout contract](docs/presentation3d/COCKPIT_REDESIGN.md).
 
+DS09-9 increases the legibility of the top ship-status strip for low-vision players. The strip is **entirely text-first** (no stat icons or decorative diamond/stamp), with enlarged value numerals and labels, thicker Hull/Shield/Oxygen bars and Fuel/Supplies/Scrap/Parts/Crew in a separate row. The brand is simplified to **DEAD SIGNAL / WAYFARER**. Larger user-selected text and phone widths reflow the stats into multiple columns without hiding any live values. Source status logic, warnings, saves and switch controls are unchanged. Unit and Chromium checks cover labels, contrast, oversize text and no horizontal overflow.
+
 Automated tests cover authored replay snapshots, terminal outcomes, persistence isolation and keyboard-emulated switch access. Actual GPU performance, hardware switches and spoken quality require hands-on verification.
 
 ## Development
