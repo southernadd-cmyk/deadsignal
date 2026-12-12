@@ -131,6 +131,8 @@ export type Order =
   | { kind: 'control'; system: SystemId; hazard: HazardKind; crewId: string }
   | { kind: 'treat'; patientId: string; byId: string }
   | { kind: 'retreat'; to: string }
+  /** Use a consumable from the hold; `crewId` is the operator (DS07b-4). */
+  | { kind: 'item'; item: string; crewId: string; targetId?: string; system?: SystemId }
   /** Use the installed utility module (schema 5). Targets depend on the module's effect. */
   | {
       kind: 'module';
@@ -268,6 +270,7 @@ export type GameAction =
   | { type: 'BUY_ITEM'; itemId: string }
   | { type: 'SELL_ITEM'; itemId: string }
   | { type: 'INSTALL_ITEM'; itemId: string }
+  | { type: 'USE_ITEM'; itemId: string; targetId?: string; system?: SystemId }
   | { type: 'REMOVE_ITEM'; slot: 'utility' }
   | { type: 'REMOVE_ITEM'; slot: 'upgrade'; itemId: string }
   | { type: 'QUEUE'; order: Order }

@@ -30,7 +30,9 @@ Enemies (DS07a): the full CONTENT05 roster with tactical AI. Pattern enemies tel
 
 Weapons (DS07b-1): the 12 CONTENT04 weapons. Docks sell one seeded weapon, and Hardware lets you buy, install (an atomic swap) and sell. Each weapon's damage, pierce, shield drain, ion interrupt, cooldown and parts cost are shown before you choose. Utility modules (DS07b-2): all 12 CONTENT04 modules, one slot. They cover repair, shields, decoys, scans, oxygen, healing, marks, firefighting and power. Each has uses per fight and a cooldown.
 
-Ship upgrades (DS07b-3): all 12 CONTENT04 upgrades on two mounts. They cover hull, shield and oxygen capacity (starting empty), the reactor coil, ablative plating, faster shields, a reserve cell, evasion nozzles, a scrubber, a sterile medbay, and thrusters for one discounted jump per sector. Consumables and gear are in the data but not yet live.
+Ship upgrades (DS07b-3): all 12 CONTENT04 upgrades on two mounts. They cover hull, shield and oxygen capacity (starting empty), the reactor coil, ablative plating, faster shields, a reserve cell, evasion nozzles, a scrubber, a sterile medbay, and thrusters for one discounted jump per sector.
+
+Consumables (DS07b-4): all 12 CONTENT04 single-use items. They cover hull patches, oxygen, healing and revival, morale, rest, room repair, fire and breach capsules, and shield charges. Use them from the bridge for free, or in combat as a crew order. Gear is in the data but not yet live.
 
 ## Development
 
