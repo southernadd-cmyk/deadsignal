@@ -62,6 +62,17 @@ export function migrate(s: GameState): GameState {
     if (s.combat) s.combat.weaponReadyRound ??= 0;
     s.schemaVersion = 4;
   }
+  if (s.schemaVersion < 5) {
+    // 4 → 5 (DS07b-2): utility module slot (empty), module use counters, mark strength.
+    // A mid-fight mark keeps the tactical scan's +2.
+    s.equipment.utility ??= null;
+    if (s.combat) {
+      s.combat.markBonus ??= 2;
+      s.combat.moduleUses ??= 0;
+      s.combat.moduleReadyRound ??= 0;
+    }
+    s.schemaVersion = 5;
+  }
   return s;
 }
 

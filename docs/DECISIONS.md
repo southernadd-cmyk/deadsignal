@@ -66,6 +66,25 @@ The CONTENT04 pack (`content/dead-signal/equipment.content04.json`) is imported 
 - **Saves.** Schema 4 adds `equipment` (weapon, cargo, stock) and `combat.weaponReadyRound`. Validation rejects unknown weapons or items, a hold over 8, and unknown weapon ids in queued orders.
 - **Not done yet:** balance simulations across builds. The pack says its numbers are proposed starting values; these are structural and rules tests only. Art per weapon is also left out: the pack's fx paths are not used yet, and the existing hit effects are reused.
 
+## Utility modules (DS07b-2, CONTENT04)
+
+Modules are now live alongside weapons. Upgrades, consumables and gear are still data only.
+
+- **Slot.** There is one utility slot, empty at the start. Installing at a dock moves the module out of the hold, or swaps it with the installed one. **Remove** puts it back in the hold, which needs a free space in the hold and a dock. An installed module cannot be sold. The dock stocks one seeded module next to its weapon.
+- **Rules, all checked in the engine.** The host system needs integrity ≥ 1. The named power system needs at least the listed power; this is a threshold, not a new power load. Other limits: CP from the data, one module order per round, uses per fight, and cooldown, saved as `combat.moduleUses` and `combat.moduleReadyRound`, which reset when a fight starts. Spare parts too. Uses and parts are spent only on commit. The preview runs the same code on a copy, so undo, cancel and reload spend nothing.
+- **Effects.**
+  - **Repair:** chosen room, up to 3. A destroyed reactor is refused, though the crew's emergency reactor repair stays legal. The Repair Drone needs reactor integrity 1 anyway. No crew bonuses or XP.
+  - **Shield and oxygen restore:** clamped to the cap, and refused when already full.
+  - **Heal:** a living injured crew member, and it revives someone incapacitated. The dead are refused.
+  - **Mark:** replaces any mark, with no stacking. The mark's strength is saved as `combat.markBonus`: 3 from the Targeting Array, 2 from a tactical scan, and the latest one wins.
+  - **Extended scan:** reveals intents without a mark.
+  - **Clear fire / clear breach:** only a hazard that exists, and integrity is not repaired.
+  - **Extended divert:** 1 up to the module's amount, using the same capacity checks as Divert.
+  - **Incoming reduce:** cuts this round's enemy attack, never below 0. It replaces Brace (both ways round), can combine with Evade, and is applied after Brace in the order.
+- **Where the keys are.** Defensive modules (Decoy Projector, Emergency Plating) sit in **Defend** next to Brace, which they replace. All others are in **Tactics**, and the group name shows the module, for example "Tactics, Repair Drone". Modules that need a target open a list of valid targets, split into pages by the menu as usual. The others are a single key. Every key shows CP, uses left, the host and power check, and the reason when unavailable.
+- **Saves.** Schema 5 adds `equipment.utility` and the three combat fields. A schema 4 mid-fight save gets an empty slot and keeps the scan mark at +2. Validation rejects unknown modules, installed or queued.
+- **Not done yet:** balance simulations, as for weapons.
+
 ## Cockpit HUD (UI overhaul)
 
 The first UI read as a web page, so the owner asked for an overhaul and chose the cockpit HUD direction (mock-up: `design/cockpit-hud-mockup.html`).

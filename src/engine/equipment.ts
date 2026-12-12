@@ -2,18 +2,54 @@
  * Equipment rules (CONTENT04, DS07b-1: weapons). Pure functions over GameState; the
  * reducer calls these, and the UI reads the same functions for previews and reasons.
  */
-import { ITEMS, LIMITS, RARITY_WEIGHT, STARTING_WEAPON, WEAPONS, isEnabled, type ItemCategory, type WeaponDef } from '../content/equipment';
+import { ITEMS, LIMITS, MODULES, RARITY_WEIGHT, STARTING_WEAPON, WEAPONS, isEnabled, type ItemCategory, type ModuleDef, type WeaponDef } from '../content/equipment';
 import { SECTOR_KEY } from '../content/enemies';
 import { fnv1a } from './ai';
 import { log } from './core';
-import type { EquipmentState, GameEvent, GameState } from './types';
+import { SYSTEM_NAMES, type EquipmentState, type GameEvent, type GameState, type PoweredSystem, type SystemId } from './types';
 
 export function freshEquipment(): EquipmentState {
-  return { weapon: STARTING_WEAPON, cargo: {}, stock: {} };
+  return { weapon: STARTING_WEAPON, utility: null, cargo: {}, stock: {} };
 }
 
 export function installedWeapon(s: GameState): WeaponDef {
   return WEAPONS[s.equipment.weapon] ?? WEAPONS[STARTING_WEAPON];
+}
+
+export function installedModule(s: GameState): ModuleDef | null {
+  return s.equipment.utility ? (MODULES[s.equipment.utility] ?? null) : null;
+}
+
+/**
+ * Why the installed module cannot be used now, before any target is chosen: host system,
+ * power threshold, uses left, cooldown and parts. Target checks happen in the order itself.
+ */
+export function moduleProblem(s: GameState): string | null {
+  const m = installedModule(s);
+  if (!m) return 'No utility module installed.';
+  const p = m.effect.params;
+  const host = s.ship.systems[p.system as SystemId];
+  const min = p.minIntegrity ?? 1;
+  if (host.integrity < min) return `${m.name} needs ${SYSTEM_NAMES[p.system as SystemId]} integrity ${min} or more (now ${host.integrity}).`;
+  if (p.powerSystem) {
+    const ps = s.ship.systems[p.powerSystem as PoweredSystem];
+    if (ps.power < p.power) return `${m.name} needs ${SYSTEM_NAMES[p.powerSystem as PoweredSystem]} power ${p.power} (now ${ps.power}).`;
+  }
+  const c = s.combat;
+  if (c) {
+    if (c.moduleUses >= p.usesPerCombat) return `${m.name} is used up for this fight (${p.usesPerCombat} use${p.usesPerCombat > 1 ? 's' : ''}).`;
+    if (c.moduleReadyRound > c.round) return `${m.name} is cooling down: ready in round ${c.moduleReadyRound}.`;
+  }
+  const parts = p.parts ?? 0;
+  if (s.inventory.parts < parts) return `${m.name} needs ${parts} spare part (you have ${s.inventory.parts}).`;
+  return null;
+}
+
+/** Uses left this fight, for labels. */
+export function moduleUsesLeft(s: GameState): number {
+  const m = installedModule(s);
+  if (!m) return 0;
+  return Math.max(0, m.effect.params.usesPerCombat - (s.combat?.moduleUses ?? 0));
 }
 
 /** The weapon a fire order refers to (orders from before schema 4 mean the Pulse Laser). */
@@ -122,7 +158,11 @@ export function sellItemProblem(s: GameState, itemId: string, shopOpen: ShopChec
   const err = shopOpen(s);
   if (err) return err;
   if (!ITEMS[itemId]) return 'Unknown item.';
-  if ((s.equipment.cargo[itemId] ?? 0) < 1) return s.equipment.weapon === itemId ? 'Installed: install another weapon first, then sell this one from the hold.' : 'Not in the hold.';
+  if ((s.equipment.cargo[itemId] ?? 0) < 1) {
+    if (s.equipment.weapon === itemId) return 'Installed: install another weapon first, then sell this one from the hold.';
+    if (s.equipment.utility === itemId) return 'Installed: remove the module to the hold first.';
+    return 'Not in the hold.';
+  }
   return null;
 }
 
@@ -141,9 +181,10 @@ export function installProblem(s: GameState, itemId: string, shopOpen: ShopCheck
   const err = shopOpen(s);
   if (err) return 'Hardware can only be changed at a dock.';
   const item = ITEMS[itemId];
-  if (!item || item.category !== 'weapon' || !isEnabled(item)) return 'That cannot be installed as a weapon.';
+  if (!item || !isEnabled(item) || (item.category !== 'weapon' && item.category !== 'module')) return 'That cannot be installed.';
   if ((s.equipment.cargo[itemId] ?? 0) < 1) return 'Not in the hold.';
-  if (s.equipment.weapon === itemId) return 'That weapon is already installed.';
+  if (item.category === 'weapon' && s.equipment.weapon === itemId) return 'That weapon is already installed.';
+  if (item.category === 'module' && s.equipment.utility === itemId) return 'That module is already installed.';
   return null;
 }
 
@@ -151,12 +192,32 @@ export function installProblem(s: GameState, itemId: string, shopOpen: ShopCheck
 export function installItem(s: GameState, events: GameEvent[], itemId: string, shopOpen: ShopCheck): string | null {
   const err = installProblem(s, itemId, shopOpen);
   if (err) return err;
-  const old = s.equipment.weapon;
+  const isModule = ITEMS[itemId].category === 'module';
+  const old = isModule ? s.equipment.utility : s.equipment.weapon;
   s.equipment.cargo[itemId] -= 1;
   if (!s.equipment.cargo[itemId]) delete s.equipment.cargo[itemId];
-  s.equipment.cargo[old] = (s.equipment.cargo[old] ?? 0) + 1;
-  s.equipment.weapon = itemId;
-  log(s, events, `Installed ${ITEMS[itemId].name}. ${ITEMS[old].name} goes to the hold.`, 'good');
+  if (old) s.equipment.cargo[old] = (s.equipment.cargo[old] ?? 0) + 1;
+  if (isModule) s.equipment.utility = itemId;
+  else s.equipment.weapon = itemId;
+  log(s, events, `Installed ${ITEMS[itemId].name}.${old ? ` ${ITEMS[old].name} goes to the hold.` : ''}`, 'good');
+  return null;
+}
+
+export function removeProblem(s: GameState, shopOpen: ShopCheck): string | null {
+  if (shopOpen(s)) return 'Hardware can only be changed at a dock.';
+  if (!s.equipment.utility) return 'No utility module installed.';
+  if (cargoUnits(s) >= LIMITS.unequippedItemUnits) return `The hold is full (${LIMITS.unequippedItemUnits} items).`;
+  return null;
+}
+
+/** Take the utility module out to the hold. (A weapon can only be swapped, never removed.) */
+export function removeModule(s: GameState, events: GameEvent[], shopOpen: ShopCheck): string | null {
+  const err = removeProblem(s, shopOpen);
+  if (err) return err;
+  const id = s.equipment.utility!;
+  s.equipment.utility = null;
+  s.equipment.cargo[id] = (s.equipment.cargo[id] ?? 0) + 1;
+  log(s, events, `Removed ${ITEMS[id].name} to the hold.`);
   return null;
 }
 
@@ -174,4 +235,37 @@ export function weaponSummary(w: WeaponDef): string {
     p.parts ? `uses ${p.parts} spare part per shot` : '',
   ].filter(Boolean);
   return `${bits.join('; ')}.`;
+}
+
+const HOST_TEXT = (m: ModuleDef): string => {
+  const p = m.effect.params;
+  const host = `needs ${SYSTEM_NAMES[p.system as SystemId]} integrity ${p.minIntegrity ?? 1}+`;
+  return p.powerSystem ? `${host} and ${SYSTEM_NAMES[p.powerSystem as PoweredSystem]} power ${p.power}` : host;
+};
+
+const EFFECT_TEXT: Record<string, (a: number) => string> = {
+  repair_integrity: (a) => `repairs ${a} integrity in a chosen room (not a destroyed reactor)`,
+  shield_restore: (a) => `restores ${a} shield before the enemy acts`,
+  incoming_reduce: (a) => `reduces the enemy's attack this round by ${a}; replaces Brace`,
+  scan_extended: (a) => `reveals the next ${a} enemy intents (no damage mark)`,
+  oxygen_restore: (a) => `restores ${a} oxygen`,
+  heal: (a) => `heals ${a} HP on one injured crew member, and can revive someone incapacitated`,
+  mark: (a) => `marks the enemy: +${a} damage on your next shot before the end of next round (no intents revealed)`,
+  clear_fire: () => 'puts out one fire, with no crew or parts',
+  clear_breach: () => 'seals one breach, with no crew or parts (does not repair integrity)',
+  divert_extended: (a) => `moves up to ${a} power at once between systems`,
+};
+
+export function moduleSummary(m: ModuleDef): string {
+  const p = m.effect.params;
+  const bits = [
+    EFFECT_TEXT[m.effect.kind](p.amount),
+    `${p.cp} CP`,
+    `${p.usesPerCombat} use${p.usesPerCombat > 1 ? 's' : ''} per fight`,
+    p.cooldown ? `then skips ${p.cooldown} round` : '',
+    p.parts ? `uses ${p.parts} spare part` : '',
+    HOST_TEXT(m),
+  ].filter(Boolean);
+  const s = bits.join('; ');
+  return `${s.charAt(0).toUpperCase()}${s.slice(1)}.`;
 }

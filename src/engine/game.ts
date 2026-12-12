@@ -4,7 +4,7 @@
  * touches the DOM. actionProblem() runs the same rules, so the UI can never offer an
  * action the engine would reject.
  */
-import { buyItem, freshEquipment, installItem, sellItem } from './equipment';
+import { buyItem, freshEquipment, installItem, removeModule, sellItem } from './equipment';
 import { CREW_DEFS, PERKS, STARTING_CREW, makeCrew } from '../content/crew';
 import { SECTORS } from '../content/sectors';
 import { canQueue, commitRound, cpUsed } from './combat';
@@ -325,6 +325,8 @@ function apply(s: GameState, a: GameAction, events: GameEvent[], rng: Rng): stri
       return sellItem(s, events, a.itemId, shopOpen);
     case 'INSTALL_ITEM':
       return installItem(s, events, a.itemId, shopOpen);
+    case 'REMOVE_ITEM':
+      return removeModule(s, events, shopOpen);
     case 'PAY_DEBT': {
       const err = shopOpen(s);
       if (err) return err;

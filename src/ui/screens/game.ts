@@ -6,8 +6,8 @@ import { SECTORS } from '../../content/sectors';
 import { allHazards, freePower, maxPowerFor, reactorCapacity, powerUsed, systemWorking } from '../../engine/core';
 import { choicePreview, choiceProblem, encounterDef, visibleChoices } from '../../engine/encounter';
 import { DOCK_RECRUIT, PRICES, purchaseCost, shopPrice, stockLeft, TOW } from '../../engine/game';
-import { baseWeaponDamage, cargoUnits, dockStock, installedWeapon, weaponSummary } from '../../engine/equipment';
-import { ITEMS, LIMITS, isEnabled, type WeaponDef } from '../../content/equipment';
+import { baseWeaponDamage, cargoUnits, dockStock, installedModule, installedWeapon, moduleSummary, weaponSummary } from '../../engine/equipment';
+import { ITEMS, LIMITS, isEnabled, type ItemDef, type ModuleDef, type WeaponDef } from '../../content/equipment';
 import { previewJump, strandedState, jumpFuelCost, isDockHere } from '../../engine/travel';
 import { type Difficulty, type GameState, type PerkId, type SkillId, POWERED, SKILLS, STATIONS, STATION_ROLE, SYSTEM_IDS, SYSTEM_NAMES } from '../../engine/types';
 import { CREW_DEFS } from '../../content/crew';
@@ -606,16 +606,29 @@ function dockScreen(app: App): ScreenView {
 
 function loadoutPanel(s: GameState): string {
   const w = installedWeapon(s);
+  const mod = installedModule(s);
   const hold = Object.entries(s.equipment.cargo).map(([id, n]) => `${ITEMS[id].name}${n > 1 ? ` ×${n}` : ''}`);
   return `<section class="mfd" aria-label="Loadout"><h2 class="h-small amber">Loadout</h2><dl class="kv">
     <dt>Weapon</dt><dd>${esc(w.name)}: ${esc(weaponSummary(w))}</dd>
+    <dt>Utility</dt><dd>${mod ? `${esc(mod.name)}: ${esc(moduleSummary(mod))}` : 'Empty'}</dd>
     <dt>Hold</dt><dd>${hold.length ? esc(hold.join(', ')) : 'Empty'} (${cargoUnits(s)}/${LIMITS.unequippedItemUnits}). Hardware is changed at a dock.</dd>
   </dl></section>`;
 }
 
 function hardwareLine(s: GameState): string {
   const stock = Object.entries(dockStock(s)).filter(([, n]) => n > 0).map(([id]) => `${ITEMS[id].name} ${ITEMS[id].priceScrap} scrap`);
-  return `Installed: ${installedWeapon(s).name}. Hold ${cargoUnits(s)}/${LIMITS.unequippedItemUnits}. For sale: ${stock.length ? stock.join(', ') : 'nothing'}.`;
+  const mod = installedModule(s);
+  return `Installed: ${installedWeapon(s).name}${mod ? ` and ${mod.name}` : ', no utility module'}. Hold ${cargoUnits(s)}/${LIMITS.unequippedItemUnits}. For sale: ${stock.length ? stock.join(', ') : 'nothing'}.`;
+}
+
+/** Effect text for an item: weapons are compared with the installed one. */
+function itemDetail(s: GameState, it: ItemDef): string {
+  if (it.category === 'weapon') return `${weaponSummary(it as WeaponDef)} ${compareWeapon(s, it as WeaponDef)}`;
+  if (it.category === 'module') {
+    const cur = installedModule(s);
+    return `${moduleSummary(it as ModuleDef)}${cur && cur.id !== it.id ? ` Replaces your ${cur.name}.` : ''}`;
+  }
+  return '';
 }
 
 /** How a weapon compares with the installed one, in words. */
@@ -636,11 +649,12 @@ function hardwareMenu(app: App): MenuNode {
   for (const [id, n] of Object.entries(dockStock(s))) {
     const it = ITEMS[id];
     if (n < 1 || !isEnabled(it)) continue;
+    const detail = itemDetail(s, it);
     const p = session!.problem({ type: 'BUY_ITEM', itemId: id });
     items.push(action(`hw-buy-${id}`, `Buy ${it.name} — ${it.priceScrap} scrap`, () => act(app, { type: 'BUY_ITEM', itemId: id }), {
       enabled: !p,
       disabledReason: p ?? undefined,
-      description: `${it.description} ${it.category === 'weapon' ? weaponSummary(it as WeaponDef) + ' ' + compareWeapon(s, it as WeaponDef) : ''} Goes to the hold (${cargoUnits(s)}/${LIMITS.unequippedItemUnits}). You have ${s.inventory.scrap} scrap.`,
+      description: `${it.description} ${detail} Goes to the hold (${cargoUnits(s)}/${LIMITS.unequippedItemUnits}). You have ${s.inventory.scrap} scrap.`,
       confirm: {
         title: `Buy ${it.name}?`,
         body: `Pay ${it.priceScrap} scrap (${s.inventory.scrap} → ${s.inventory.scrap - it.priceScrap}). It goes to the hold (${cargoUnits(s) + 1}/${LIMITS.unequippedItemUnits} items). Install it afterwards from this menu.`,
@@ -651,15 +665,18 @@ function hardwareMenu(app: App): MenuNode {
   for (const [id, n] of Object.entries(s.equipment.cargo)) {
     const it = ITEMS[id];
     const opts: MenuNode[] = [];
-    if (it.category === 'weapon') {
+    if (it.category === 'weapon' || it.category === 'module') {
+      const old = it.category === 'weapon' ? cur : installedModule(s);
       const ip = session!.problem({ type: 'INSTALL_ITEM', itemId: id });
-      opts.push(action(`hw-install-${id}`, `Install, replacing ${cur.name}`, () => act(app, { type: 'INSTALL_ITEM', itemId: id }), {
+      opts.push(action(`hw-install-${id}`, old ? `Install, replacing ${old.name}` : 'Install in the utility slot', () => act(app, { type: 'INSTALL_ITEM', itemId: id }), {
         enabled: !ip,
         disabledReason: ip ?? undefined,
-        description: `${weaponSummary(it as WeaponDef)} ${compareWeapon(s, it as WeaponDef)}`,
+        description: itemDetail(s, it),
         confirm: {
           title: `Install ${it.name}?`,
-          body: `${cur.name} is removed and goes to the hold. The hold stays at ${cargoUnits(s)}/${LIMITS.unequippedItemUnits}. No scrap is spent.`,
+          body: old
+            ? `${old.name} is removed and goes to the hold. The hold stays at ${cargoUnits(s)}/${LIMITS.unequippedItemUnits}. No scrap is spent.`
+            : `It leaves the hold (${cargoUnits(s) - 1}/${LIMITS.unequippedItemUnits} after). No scrap is spent.`,
           confirmLabel: 'Install',
         },
       }));
@@ -674,12 +691,26 @@ function hardwareMenu(app: App): MenuNode {
         confirmLabel: 'Sell',
       },
     }));
-    items.push(group(`hw-hold-${id}`, `${it.name} (in hold${n > 1 ? `, ${n}` : ''})`, opts, it.category === 'weapon' ? weaponSummary(it as WeaponDef) : it.description));
+    items.push(group(`hw-hold-${id}`, `${it.name} (in hold${n > 1 ? `, ${n}` : ''})`, opts, itemDetail(s, it) || it.description));
   }
-  items.push(action('hw-installed', `Installed: ${cur.name}`, () => app.announce(`${cur.name}: ${weaponSummary(cur)}`), {
-    description: `${weaponSummary(cur)} To remove it, install another weapon: the ship always keeps one.`,
+  const mod = installedModule(s);
+  if (mod) {
+    const rp = session!.problem({ type: 'REMOVE_ITEM', slot: 'utility' });
+    items.push(action('hw-remove-module', `Remove ${mod.name} to the hold`, () => act(app, { type: 'REMOVE_ITEM', slot: 'utility' }), {
+      enabled: !rp,
+      disabledReason: rp ?? undefined,
+      description: `${moduleSummary(mod)} Leaves the utility slot empty; you can sell it from the hold.`,
+      confirm: {
+        title: `Remove ${mod.name}?`,
+        body: `It goes to the hold (${cargoUnits(s) + 1}/${LIMITS.unequippedItemUnits}). The utility slot will be empty until you install a module.`,
+        confirmLabel: 'Remove',
+      },
+    }));
+  }
+  items.push(action('hw-installed', `Installed: ${cur.name}${mod ? ` and ${mod.name}` : ''}`, () => app.announce(`${cur.name}: ${weaponSummary(cur)}${mod ? ` ${mod.name}: ${moduleSummary(mod)}` : ' No utility module.'}`), {
+    description: `${weaponSummary(cur)} To remove it, install another weapon: the ship always keeps one.${mod ? ` ${mod.name}: ${moduleSummary(mod)}` : ' Utility slot empty.'}`,
   }));
-  return group('dock-gear', `Hardware (${cur.name})`, items, hardwareLine(s));
+  return group('dock-gear', `Hardware (${cur.name}${mod ? `, ${mod.name}` : ''})`, items, hardwareLine(s));
 }
 
 // ------------------------------------------------------------------ pause
