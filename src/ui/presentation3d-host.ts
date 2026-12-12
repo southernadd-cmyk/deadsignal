@@ -2,7 +2,7 @@
 import { createManagedRenderer, createWebGLRenderer, createSoftwareRenderer,
   narrativeCameraTrack, sampleCamera, sampleCombat, sampleCombatCamera, type Renderer, type SceneDescriptor, type CombatDescriptor, type CombatFrame } from '../presentation3d/index.mjs';
 import type { Presentation3D } from './presentation3d';
-import { createCombatPlaybackClock, combatFrameIntervalMs } from '../presentation3d/replay-timing.mjs';
+import { createCombatPlaybackClock, combatFrameIntervalMs } from '../presentation3d/index.mjs';
 
 export class PresentationHost {
   private renderer: (Renderer & { canvas: HTMLCanvasElement; backend: string }) | null = null;
