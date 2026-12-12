@@ -52,7 +52,9 @@ export function sampleCombatCamera(scene,frame,{reducedMotion=false}={}){
  const base=scene.camera,beat=scene.combat.compiled.beats[frame.index];
  const wide=()=>camera([...base.eye],[...base.target]);
  if(reducedMotion||frame.finished||!beat)return wide();
- const p=clamp((frame.time-beat.start)/beat.duration),weight=Math.sin(Math.PI*p)**2;
+ const p=clamp((frame.time-beat.start)/beat.duration);
+ if(p===0||p===1)return wide(); // exact continuity, including +0, at every beat boundary
+ const weight=Math.sin(Math.PI*p)**2;
  // Retreating ships leave camera view by design; do not chase them into the void.
  if(beat.kind==='retreat'||beat.kind==='message')return wide();
  const slots=scene.combat.slots;
