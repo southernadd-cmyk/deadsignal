@@ -4,7 +4,7 @@ export type Mode = 'ship' | 'terrestrial' | 'moon' | 'gas' | 'system' | 'station
 export interface ShipDescriptor { id:string; archetype:Archetype; name?:string; }
 export interface Geometry { positions:number[]; normals:number[]; colors:number[]; emission:number[]; parts:number; profile?:{family:string;[key:string]:unknown}; }
 export interface SceneDescriptor { seed:number|string; mode:Mode; objects:{name:string;geometry:Geometry;position:Vec3;rotation:Vec3;scale:number}[]; stars:{positions:number[];colors:number[];sizes:number[]};nebula?:Nebula;camera:{eye:Vec3;target:Vec3;height:number};description:string;profile:{family:string;[key:string]:unknown};composition:string; interior?:InteriorDescriptor; combat?:CombatDescriptor; navigation?:NavigationDescriptor; jump?:JumpDescriptor; narrative?:NarrativeDescriptor; }
-export interface Renderer { backend:string; setScene(scene:SceneDescriptor):void;setAngle(radians:number):void;setCamera(camera:CameraPose|null,redraw?:boolean):void;setTransforms(transforms:Transform[]):void;draw():void;dispose():void; }
+export interface Renderer { backend:string; setScene(scene:SceneDescriptor):void;setAngle(radians:number):void;setCamera(camera:CameraPose|null,redraw?:boolean):void;setTransforms(transforms:Transform[],redraw?:boolean):void;draw():void;dispose():void; }
 export const VERSION:string;
 export const roster:ShipDescriptor[];
 export function buildShip(options?:{seed?:number|string;id?:string;archetype?:Archetype}):Geometry;
@@ -93,3 +93,7 @@ export function sampleCameraDemo(scene:SceneDescriptor & {cameraTrack:CameraTrac
 export function sampleCombatCamera(scene:SceneDescriptor & {combat:CombatDescriptor},frame:CombatFrame,options?:{reducedMotion?:boolean}):CameraPose;
 
 export function createManagedRenderer(canvas:HTMLCanvasElement,factories:{name:string;create:(canvas:HTMLCanvasElement)=>Renderer}[],options?:{onStatus?:(status:{backend:string;canvas:HTMLCanvasElement;errors:string[];generation:number})=>void;replaceCanvas?:(canvas:HTMLCanvasElement)=>HTMLCanvasElement}):Renderer & {readonly canvas:HTMLCanvasElement;readonly errors:string[]};
+
+export const MAX_REPLAY_FRAME_DELTA_MS:number;
+export function combatFrameIntervalMs(backend?:string):number;
+export function createCombatPlaybackClock():{sample(now:number,visible?:boolean):number;reset():void};

@@ -11,5 +11,5 @@ export function createManagedRenderer(initialCanvas, factories, {onStatus=()=>{}
  function lost(e){e.preventDefault();fail('graphics context lost')}
  function invoke(name,...args){if(disposed||!renderer)return;try{renderer[name](...args)}catch(e){fail(e)}}
  choose();
- return {get backend(){return renderer?.backend??'Graphics offline'},get canvas(){return canvas},get errors(){return [...errors]},setScene(s){scene=s;camera=null;transforms=null;invoke('setScene',s)},setAngle(a){angle=a;invoke('setAngle',a)},setCamera(c,redraw=true){camera=c;angle=0;invoke('setCamera',c,redraw)},setTransforms(t){transforms=t;invoke('setTransforms',t)},draw(){invoke('draw')},dispose(){if(disposed)return;disposed=true;release();scene=camera=transforms=null}};
+ return {get backend(){return renderer?.backend??'Graphics offline'},get canvas(){return canvas},get errors(){return [...errors]},setScene(s){scene=s;camera=null;transforms=null;invoke('setScene',s)},setAngle(a){angle=a;invoke('setAngle',a)},setCamera(c,redraw=true){camera=c;angle=0;invoke('setCamera',c,redraw)},setTransforms(t,redraw=true){transforms=t;invoke('setTransforms',t,redraw)},draw(){invoke('draw')},dispose(){if(disposed)return;disposed=true;release();scene=camera=transforms=null}};
 }
