@@ -49,65 +49,142 @@ body { background:#020609; }
 }
 .bezel::before,.bezel::after { display:none; }
 
-/* Upper hull / equipment telemetry */
+/* Accessible ship telemetry: genuine values, no pictograms, no tiny caption panels.
+   Vital survival numbers are largest. Supplies stay in a separate, equally legible row. */
 .topbar {
-  gap:.75rem;
-  min-height:3.5rem;
-  padding:.35rem .8rem;
+  display:grid;
+  grid-template-columns:minmax(10rem, 13rem) minmax(0, 1fr);
+  align-items:center;
+  gap:.85rem;
+  min-height:7.75rem;
+  padding:.55rem .8rem;
   border-bottom:2px solid #b98242;
   background:linear-gradient(180deg,#14232b,#0b171e);
 }
 .brand {
-  display:flex;align-items:center;gap:.6rem;
-  flex:none;
-  padding:0 .9rem 0 .15rem;
-  border-right:1px solid #41535b;
-  line-height:1.1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:.35rem;
+  padding:.2rem .7rem .2rem 0;
+  border-right:1px solid #657c81;
+  line-height:1.12;
 }
-.brand-symbol {
-  display:grid;place-items:center;
-  width:2rem;height:2rem;
-  color:#051418;background:#e8b76a;
-  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
-  font-size:1.1rem;
+.brand b {
+  font:900 1.35rem/1.13 var(--font);
+  letter-spacing:.065em;
+  color:#ffdb99;
+  white-space:normal;
 }
-.brand-type { display:flex;flex-direction:column;gap:.16rem; }
-.brand b { color:#ffe0a5; font:900 1.03rem var(--font);letter-spacing:.13em;white-space:nowrap; }
-.brand span:not(.brand-symbol) { color:#b7c6cb;font:600 .57rem var(--font);letter-spacing:.12em; }
-.status { flex:1 1 auto; gap:.35rem .55rem; align-items:center; max-height:6.5rem; overflow:auto; }
+.brand span {
+  font:800 .92rem/1.2 var(--font);
+  letter-spacing:.04em;
+  color:#e9f2ef;
+}
+.status {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:stretch;
+  gap:.48rem;
+  min-width:0;
+  width:100%;
+  max-height:none;
+  overflow:visible;
+}
+.status[hidden] {display:none!important;}
+.vitals {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:.48rem;
+  min-width:0;
+}
 .gauge {
-  flex:1 1 7rem;
-  min-width:min(8rem,100%);
-  grid-template-columns:1.1rem minmax(2.8rem,1fr) auto;
-  column-gap:.25rem;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:auto auto;
   align-items:center;
-  padding:.25rem .35rem;
-  border:1px solid #38535a;
+  column-gap:.5rem;
+  row-gap:.36rem;
+  min-width:0;
+  white-space:normal;
+  padding:.48rem .65rem .5rem;
+  border:1px solid #58717a;
   background:#071218;
 }
-.gauge .ico { width:1.1rem;height:1.1rem; }
-.gauge .st-l { font:700 .66rem var(--font);letter-spacing:.06em; }
-.gauge strong { font:800 .83rem var(--font);font-variant-numeric:tabular-nums; }
-.segs { height:.4rem;padding:1px;gap:2px;background:#02090c; }
+.gauge .st-l {
+  color:#f2f4f2;
+  font:800 1rem/1.12 var(--font);
+  letter-spacing:.02em;
+  text-transform:uppercase;
+}
+.gauge strong {
+  justify-self:end;
+  color:#fff;
+  font:900 1.48rem/1.05 var(--font);
+  font-variant-numeric:tabular-nums;
+  letter-spacing:0;
+}
+.gauge .segs {
+  grid-column:1 / -1;
+  display:grid;
+  grid-template-columns:repeat(10,minmax(0,1fr));
+  min-width:0;
+  width:100%;
+  height:.65rem;
+  gap:2px;
+  padding:1px;
+  background:#02090c;
+}
+.counters {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  align-items:stretch;
+  gap:.48rem;
+  width:100%;
+  min-width:0;
+  margin:0;
+}
 .counter {
-  min-width:3.2rem;
-  padding:.25rem .35rem;
-  border:1px solid #304952;background:#071218;
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:.3rem .5rem;
+  white-space:normal;
+  min-width:0;
+  padding:.46rem .6rem;
+  border:1px solid #435b64;
+  background:#071218;
 }
-.counters { flex-wrap:nowrap;gap:.3rem; }
-.counter .ico { width:1.05rem;height:1.05rem; }
-.counter strong { font:800 .9rem var(--font); color:#ffe0a5; }
-.counter .st-l { font:700 .56rem var(--font); letter-spacing:.02em; }
-.st-hz { border:1px solid var(--red); }
-.console-stamp {
-  flex:none; display:flex; flex-direction:column;gap:.2rem;
-  border-left:1px solid #405660;
-  padding-left:.7rem;
-  font:600 .55rem var(--font);
-  letter-spacing:.1em;
-  color:#a5b7bc;
+.counter .st-l {
+  color:#eff4f1;
+  font:800 .97rem/1.13 var(--font);
+  letter-spacing:.01em;
+  text-transform:uppercase;
 }
-.console-stamp b { color:var(--amber);font-weight:800; }
+.counter strong {
+  color:#ffdf9f;
+  font:900 1.38rem/1.07 var(--font);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.status .st-low strong,.status .st-low .st-l {color:#ffb5a5;}
+.status .st-hz {
+  grid-column:1 / -1;
+  padding:.45rem .65rem;
+  border:2px solid #ff8875;
+  background:#371712;
+  white-space:normal;
+  font:800 1rem/1.2 var(--font);
+}
+html.hc .brand {border-color:#fff;}
+html.hc .brand b,html.hc .brand span {color:#fff;}
+html.hc .gauge,html.hc .counter {background:#000;border-color:#fff;}
+html.hc .gauge .st-l,html.hc .counter .st-l,
+html.hc .gauge strong,html.hc .counter strong {color:#fff;}
+html.hc .status .st-low strong,html.hc .status .st-low .st-l {color:#ff8a80;}
 
 /* Central theatre / mission computer / lower action surface */
 .layout.has-3d {
@@ -408,10 +485,11 @@ body { background:#020609; }
     grid-template-rows:minmax(14rem,auto) auto;
     grid-template-areas:'main' 'panel';
   }
-  .topbar {flex-wrap:wrap;}
-  .brand {border-right:0;padding-right:.35rem;}
-  .status {flex-basis:100%;max-height:none;overflow:visible;}
-  .console-stamp {margin-left:auto;}
+  .topbar {grid-template-columns:minmax(0,1fr);min-height:0;gap:.55rem;}
+  .brand {flex-direction:row;flex-wrap:wrap;justify-content:flex-start;
+    align-items:baseline;gap:.3rem .75rem;padding:0 0 .4rem;
+    border-right:0;border-bottom:1px solid #657c81;}
+  .status {width:100%;}
   .layout.has-3d .main,.layout .main {max-height:none;}
   .layout .screen-body {overflow:visible;}
   .layout .panel {overflow:visible;min-height:12rem;}
@@ -421,13 +499,22 @@ body { background:#020609; }
 @container (max-width: 36em) {
   .layout,.layout.has-3d {gap:.38rem;padding:max(.38rem,env(safe-area-inset-top)) max(.38rem,env(safe-area-inset-right)) max(.38rem,env(safe-area-inset-bottom)) max(.38rem,env(safe-area-inset-left));}
   .layout.has-3d {grid-template-rows:auto clamp(15rem,36vh,23rem) auto auto;}
-  .brand b {font-size:1rem;}
-  .brand-type span {font-size:.54rem;}
-  .console-stamp {display:none;}
-  .topbar {padding:.5rem;}
-  .status {gap:.3rem;}
-  .gauge {flex:1 1 8rem;}
-  .counters {flex-wrap:wrap;}
+  .topbar {padding:.55rem;gap:.52rem;}
+  .brand {gap:.25rem .6rem;}
+  .brand b {font-size:1.2rem;}
+  .brand span {font-size:.94rem;}
+  .status {gap:.45rem;}
+  .vitals {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .vitals .gauge:last-child {grid-column:1 / -1;}
+  .gauge {grid-template-columns:minmax(0,1fr);row-gap:.28rem;padding:.5rem .6rem;}
+  .gauge .st-l {font-size:1rem;}
+  .gauge strong {justify-self:start;font-size:1.48rem;}
+  .counters {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .counters .counter:last-child {grid-column:1 / -1;}
+  .counter {display:flex;flex-direction:column;align-items:flex-start;gap:.28rem;
+    padding:.47rem .6rem;}
+  .counter .st-l {font-size:1rem;}
+  .counter strong {font-size:1.42rem;}
   .scene-frame {min-height:13rem;}
   .scene-overlay {width:50%;top:1.9rem;padding:.4rem .6rem;}
   .scene-overlay strong {font-size:clamp(.9rem,3.7vw,1.1rem);}
@@ -500,35 +587,10 @@ html.hc .panel button.act:focus-visible {
 html.hc .panel button.act.is-scan-focus .act-label,
 html.hc .panel button.act:focus-visible .act-label {color:#000 !important;}
 
-/* DS09-8 enlarged-text QA: brand identity must wrap, never push the entire
-   cockpit sideways at 26+ px text. No clipping or hidden overflow. */
-@container (max-width: 36em) {
-  .topbar > .brand {
-    flex:1 1 100%;
-    width:100%;
-    min-width:0;
-    max-width:100%;
-    gap:.38rem;
-    padding:0;
-  }
-  .brand .brand-symbol {
-    flex:0 0 1.6rem;
-    width:1.6rem;
-    height:1.6rem;
-  }
-  .brand .brand-type {
-    flex:1 1 auto;
-    min-width:0;
-    max-width:100%;
-    overflow-wrap:anywhere;
-  }
-  .brand .brand-type b {white-space:normal;letter-spacing:.04em;}
-  .brand .brand-type span {
-    white-space:normal;
-    overflow-wrap:anywhere;
-    letter-spacing:.025em;
-    line-height:1.18;
-  }
+/* Brand is now deliberately text-only; narrow layouts wrap without decorative columns. */
+@container (max-width:36em) {
+  .topbar > .brand {width:100%;min-width:0;max-width:100%;}
+  .brand b,.brand span {white-space:normal;overflow-wrap:anywhere;}
 }
 
 /* At truly oversized user text (e.g. 26px on a 360px screen), the decorative
