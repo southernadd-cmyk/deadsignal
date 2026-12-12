@@ -76,17 +76,31 @@ for(const size of [
     const layout=page.locator('#layout');
     await expect(layout).toHaveClass(/has-3d/);
     await expect(page.locator('#scene-zone')).toBeVisible();
-    await expect(page.locator('#screen-body')).toBeVisible();
     await expect(page.locator('#menu')).toBeVisible();
     await expect(page.locator('.console-kicker')).toHaveText('COMMAND DECK / SELECT');
+    const compact=size.width<=1150||size.height<=590;
     const scene=(await rect(page,'#scene-zone'))!;
-    const main=(await rect(page,'#main'))!;
     const panel=(await rect(page,'#panel'))!;
     expect(scene.width).toBeGreaterThan(220);
     expect(scene.height).toBeGreaterThan(205);
-    expect(separated(scene,main)).toBe(true);
     expect(separated(scene,panel)).toBe(true);
-    expect(separated(main,panel)).toBe(true);
+    if(compact){
+      // On a narrow fixed screen the mission computer replaces, rather than
+      // stacks below, the 3D view. It is accessible through the switch reader.
+      await expect(page.locator('#screen-body')).toBeHidden();
+      await twoSwitch(page,'__reader-open');
+      await expect(page.locator('#screen-body')).toBeVisible();
+      await expect(page.locator('#scene-zone')).toBeHidden();
+      const main=(await rect(page,'#main'))!;
+      expect(separated(main,panel)).toBe(true);
+      await twoSwitch(page,'__reader-close');
+      await expect(page.locator('#scene-zone')).toBeVisible();
+    }else{
+      await expect(page.locator('#screen-body')).toBeVisible();
+      const main=(await rect(page,'#main'))!;
+      expect(separated(scene,main)).toBe(true);
+      expect(separated(main,panel)).toBe(true);
+    }
     await assertNoHorizontalOverflow(page);
 
     const command=page.locator('#menu .act').first();
@@ -105,7 +119,9 @@ for(const size of [
       // Oversized phone typography must not block out the ships with duplicate
       // caption text; the same text is in the accessible mission computer.
       await expect(page.locator('#scene-dialogue')).toBeHidden();
+      await twoSwitch(page,'__reader-open');
       await expect(page.locator('#screen-body')).toBeVisible();
+      await twoSwitch(page,'__reader-close');
     }
     const overlay=(await rect(page,'.scene-overlay'))!;
     const combat=(await rect(page,'#combat-hud'))!;
