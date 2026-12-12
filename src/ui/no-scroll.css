@@ -55,6 +55,11 @@ html {scroll-behavior:auto}
   border-collapse:collapse;overflow-wrap:anywhere
 }
 .reader-sheet :where(pre,code,td,th) {white-space:pre-wrap;overflow-wrap:anywhere}
+.reader-sheet .reader-raw-text {font:500 .8rem/1.25 var(--mono);white-space:pre-wrap;word-break:break-all}
+.reader-sheet :where(.bridge-view,.encounter-view,.battlefield,.combat-grid,.mfd-grid) {
+  min-height:0!important;max-height:none!important;
+}
+.reader-sheet :where(.logbox,.mfd,.alerts,.cbox) {break-inside:auto;min-width:0;max-width:100%}
 .reader-sheet :where(.logbox,.logbox ol,.viewport,.combat-grid,.battlefield,.sys-table) {
   max-height:none!important;overflow:visible!important;scrollbar-width:none
 }
