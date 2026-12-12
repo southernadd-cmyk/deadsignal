@@ -28,6 +28,8 @@ _Computed from the runs below each time the report is generated._
 - **Best weapon by win rate (Drift enemies, aggressive policy):** Pulse Laser, Scatter Laser, Salvage Cannon, Burst Driver (100%).
 - **Best weapon by win rate (All CONTENT05 enemies (later sectors included), defensive policy):** Pulse Laser (95%).
 - **Best weapon by win rate (All CONTENT05 enemies (later sectors included), aggressive policy):** Pulse Laser, Burst Driver (80%).
+- **Full campaign, Standard:** 48% over all policies; Aggressive 0%, Defensive 95%, Repair-first 0%, Resource-preserving 100%, Explorer (random choices) 45%. Stuck campaigns: 0 of 1500.
+- **Campaign win rate story → standard → hard:** Aggressive 0→0→0%; Defensive 99→95→98%; Repair-first 100→0→0%; Resource-preserving 100→100→98%; Explorer (random choices) 36→45→41%.
 
 ## Whole runs (the Drift slice)
 
@@ -58,6 +60,49 @@ Mean hull lost by difficulty (story → standard → hard):
 - Repair-first: 0.9 → 1.9 → 0.9
 - Resource-preserving: 0.0 → 0.0 → 0.0
 - Explorer (random choices): 1.5 → 1.5 → 1.5
+
+## Full campaign (three sectors, CONTENT06)
+
+100 seeded campaigns per policy and difficulty (1500 campaigns). The same policies, plus: at each dock they buy fuel up to 6 (enough to leave the sector and reach the next dock) and supplies for six jumps at the crew’s upkeep, as far as stock (6) and scrap allow, selling spare parts for fuel if scrap runs out. At guardians, policies that prefer fighting fight; the others take a credential or the free escort. The Explorer chooses at random.
+
+| Policy | Difficulty | Win rate | Defeats (cause in sector) | Guardians fought / credential / escort | Ending variants | Hull lost median | Stuck |
+|---|---|---|---|---|---|---|---|
+| Aggressive | story | 0% | crew in Relay ×100 | 200 / 0 / 0 | – | 14 | 0 |
+| Aggressive | standard | 0% | crew in Relay ×93, hull in Relay ×7 | 200 / 0 / 0 | – | 25 | 0 |
+| Aggressive | hard | 0% | hull in Relay ×100 | 200 / 0 / 0 | – | 31 | 0 |
+| Defensive | story | 99% | crew in Beyond ×1 | 300 / 0 / 0 | restore_supervised ×99 | 0 | 0 |
+| Defensive | standard | 95% | crew in Beyond ×5 | 295 / 0 / 0 | restore_supervised ×95 | 0 | 0 |
+| Defensive | hard | 98% | crew in Beyond ×2 | 300 / 0 / 0 | restore_supervised ×98 | 0 | 0 |
+| Repair-first | story | 100% | none | 300 / 0 / 0 | restore_supervised ×100 | 0 | 0 |
+| Repair-first | standard | 0% | hull in Relay ×97, crew in Relay ×3 | 200 / 0 / 0 | – | 30 | 0 |
+| Repair-first | hard | 0% | hull in Relay ×100 | 200 / 0 / 0 | – | 35 | 0 |
+| Resource-preserving | story | 100% | none | 300 / 0 / 0 | restore_supervised ×100 | 0 | 0 |
+| Resource-preserving | standard | 100% | none | 300 / 0 / 0 | restore_supervised ×100 | 0 | 0 |
+| Resource-preserving | hard | 98% | crew in Beyond ×2 | 300 / 0 / 0 | restore_supervised ×98 | 0 | 0 |
+| Explorer (random choices) | story | 36% | crew in Beyond ×54, stranded in Beyond ×10 | 100 / 62 / 98 | isolate_solitary ×13, destroy ×12, restore_supervised ×6, isolate_cooperative ×4, restore_verified ×1 | 0 | 0 |
+| Explorer (random choices) | standard | 45% | stranded in Beyond ×30, crew in Beyond ×18, stranded in Relay ×7 | 95 / 58 / 95 | destroy ×18, isolate_solitary ×9, isolate_cooperative ×8, restore_supervised ×8, restore_verified ×2 | 0 | 0 |
+| Explorer (random choices) | hard | 41% | stranded in Beyond ×35, crew in Beyond ×17, stranded in Relay ×7 | 89 / 55 / 95 | destroy ×18, isolate_solitary ×13, restore_supervised ×6, restore_verified ×3, isolate_cooperative ×1 | 0 | 0 |
+
+**Standard campaign win rate across all policies: 48%.**
+
+Resources on arrival at each dock, Standard, all policies (p10 / median / p90; runs that reached it):
+
+| Dock | Runs | Fuel | Supplies | Scrap | Parts |
+|---|---|---|---|---|---|
+| Drift | 500 | 6 / 6 / 6 | 6 / 6 / 6 | 6 / 6 / 6 | 3 / 3 / 3 |
+| Relay | 500 | 1 / 1 / 2 | 0 / 0 / 0 | 7 / 13 / 16 | 3 / 4 / 5 |
+| Beyond | 280 | 0 / 1 / 2 | 0 / 0 / 0 | 0 / 10 / 12 | 2 / 6 / 8 |
+
+Explorer campaign win rate 41% (all difficulties). Choices whose runs differ most from that (at least 20 runs; correlation, not cause):
+
+- `c06_final:isolate`: +59 points over 48 runs
+- `c06_final:destroy`: +59 points over 48 runs
+- `c06_final:restore`: +59 points over 26 runs
+- `c06_s3_gate:escort`: +45 points over 41 runs
+- `c06_s3_gate:fight`: +39 points over 63 runs
+- `c06_s3_gate:credential`: +33 points over 50 runs
+- `c06_s3_archive:both`: +33 points over 30 runs
+- `c06_s2_gate:fight`: +32 points over 112 runs
 
 ## Choices and routes (Explorer, random choices, all difficulties)
 
@@ -303,4 +348,4 @@ A fresh Standard ship, full hull, fights one enemy with one item fitted; everyth
 | Quiet Vault recovery ship | quiet_beyond | 24 / 5 / 1 | 100% | 0% | 0% | 9.3 | 0.0 | 0% |
 | Last Gate sentinel (boss) | quiet_beyond | 27 / 5 / 1 | 100% | 0% | 0% | 12.0 | 0.0 | 0% |
 
-_Generated in 263 s._
+_Generated in 378 s._

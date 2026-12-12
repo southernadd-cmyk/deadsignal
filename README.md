@@ -24,6 +24,8 @@ The first launch scans automatically, and both Space and Enter select. Optional 
 
 The vertical slice: one handcrafted sector (The Drift), 6 jumps from Cinder Station to Relay Kappa-7. It has salvage, a rescue-or-strip dilemma, a signal anomaly, a mandatory raider fight (retreat allowed), a repair dock with trading and recruiting, and a final relay with three endings unlocked by clues. Also: crew stations, XP and level-ups, power management, repairs, autosave after every decision, and a debrief.
 
+Full campaign (DS07c): choose **Length → Full campaign** on the launch screen. It has three CONTENT06 sectors: the Drift, the Shattered Relay and the Quiet Beyond. Each sector has 9 nodes: forks, a guaranteed dock, an archive, a guardian (pass under free escort, show a credential, or fight) and an exit. Pool events are drawn without repeats from 118 CONTENT01/03 encounters. Some make skill checks, and the preview states who rolls and the real odds. The campaign ends at LANTERN with Restore, Isolate or Destroy and five ending variants, each previewed before you confirm. Skill-check gear is sold only in campaigns, where it has checks to help with. The short Drift expedition is still the default.
+
 Survival systems (DS06): telegraphed fire and hull breaches, damage control, morale and fatigue effects, crew incapacitation with a rescue window, an emergency tow, and a field patch so a wrecked bridge never leaves you stuck.
 
 Enemies (DS07a): the full CONTENT05 roster with tactical AI. Pattern enemies telegraph exactly. Adaptive enemies choose each round by a deterministic policy, and their future intents are labelled as forecasts. Every enemy's doctrine, moves and counterplay can be read on screen and through an Inspect action.
@@ -36,7 +38,7 @@ Consumables (DS07b-4): all 12 CONTENT04 single-use items. They cover hull patche
 
 Crew gear (DS07b-5): one item per crew member. The 7 gear items with effects in the current sectors are live: pilot harness, gunnery sight, engineer toolkit, medical satchel, armoured suit, fatigue monitor and morale recorder. The navigation chart and the skill-check gear wait for content that uses them.
 
-Balance simulations: `npm run balance` plays 3000 seeded runs with five scripted policies and an equipment-against-enemy arena, then writes [docs/BALANCE.md](docs/BALANCE.md). It is local only and not part of CI. Findings and recommendations are in docs/DECISIONS.md. Simulations don't replace human playtesting.
+Balance simulations: `npm run balance` plays 3000 seeded slice runs and 1500 full campaigns with five scripted policies, plus an equipment-against-enemy arena, then writes [docs/BALANCE.md](docs/BALANCE.md). It is local only and not part of CI. Findings and recommendations are in docs/DECISIONS.md. Simulations don't replace human playtesting.
 
 ## Development
 

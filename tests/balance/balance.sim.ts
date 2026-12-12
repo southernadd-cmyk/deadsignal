@@ -12,6 +12,7 @@ import { arenaFight, playRun, POLICIES, type ArenaResult, type PolicyId, type Ru
 
 const RUNS = Number(process.env.BALANCE_RUNS ?? 200);
 const ARENA_SEEDS = Number(process.env.BALANCE_ARENA_SEEDS ?? 6);
+const CAMPAIGN_RUNS = Number(process.env.BALANCE_CAMPAIGN_RUNS ?? 100);
 const DIFFS: Difficulty[] = ['story', 'standard', 'hard'];
 
 const pct = (n: number, d: number) => (d ? `${Math.round((100 * n) / d)}%` : '–');
@@ -74,6 +75,55 @@ it('balance report', () => {
   w('Mean hull lost by difficulty (story → standard → hard):');
   w();
   for (const p of POLICIES) w(`- ${p.label}: ${hl(p.id, 'story')} → ${hl(p.id, 'standard')} → ${hl(p.id, 'hard')}`);
+  w();
+
+  // ------------------------------------------------------------ full campaign (DS07c)
+  const camp: RunResult[] = [];
+  for (const p of POLICIES) for (const d of DIFFS) for (let i = 0; i < CAMPAIGN_RUNS; i++) camp.push(playRun(p.id, d, 20_000 + i, 'campaign'));
+  const cof = (p: PolicyId, d: Difficulty) => camp.filter((r) => r.policy === p && r.difficulty === d);
+  const SECTOR_NAMES: Record<string, string> = { the_drift: 'Drift', the_shattered_relay: 'Relay', the_quiet_beyond: 'Beyond' };
+  const sectorOf = (node: string) => SECTOR_NAMES[node.split(':')[0]] ?? node;
+  w('## Full campaign (three sectors, CONTENT06)');
+  w();
+  w(`${CAMPAIGN_RUNS} seeded campaigns per policy and difficulty (${camp.length} campaigns). The same policies, plus: at each dock they buy fuel up to 6 (enough to leave the sector and reach the next dock) and supplies for six jumps at the crew’s upkeep, as far as stock (6) and scrap allow, selling spare parts for fuel if scrap runs out. At guardians, policies that prefer fighting fight; the others take a credential or the free escort. The Explorer chooses at random.`);
+  w();
+  w('| Policy | Difficulty | Win rate | Defeats (cause in sector) | Guardians fought / credential / escort | Ending variants | Hull lost median | Stuck |');
+  w('|---|---|---|---|---|---|---|---|');
+  for (const p of POLICIES) for (const d of DIFFS) {
+    const rs = cof(p.id, d);
+    const wins = rs.filter((r) => r.outcome === 'victory');
+    const defeats = tally(rs.filter((r) => r.outcome === 'defeat').map((r) => `${r.cause} in ${sectorOf(r.node)}`)).map(([k, n]) => `${k} ×${n}`).join(', ') || 'none';
+    const gate = (c: string) => rs.reduce((n, r) => n + r.choices.filter((x) => /^c06_s\d_gate:/.test(x) && x.endsWith(`:${c}`)).length, 0);
+    const vars = tally(wins.map((r) => r.endingVariant ?? '?')).map(([k, n]) => `${k} ×${n}`).join(', ') || '–';
+    w(`| ${p.label} | ${d} | ${pct(wins.length, rs.length)} | ${defeats} | ${gate('fight')} / ${gate('credential')} / ${gate('escort')} | ${vars} | ${quant(rs.map((r) => r.hullLost), 0.5)} | ${rs.filter((r) => r.outcome === 'stuck').length} |`);
+  }
+  w();
+  const cstd = camp.filter((r) => r.difficulty === 'standard');
+  w(`**Standard campaign win rate across all policies: ${pct(cstd.filter((r) => r.outcome === 'victory').length, cstd.length)}.**`);
+  w();
+  w('Resources on arrival at each dock, Standard, all policies (p10 / median / p90; runs that reached it):');
+  w();
+  w('| Dock | Runs | Fuel | Supplies | Scrap | Parts |');
+  w('|---|---|---|---|---|---|');
+  for (const sid of Object.keys(SECTOR_NAMES)) {
+    const ds = cstd.flatMap((r) => r.docks.filter((x) => x.sector === sid));
+    if (!ds.length) continue;
+    w(`| ${SECTOR_NAMES[sid]} | ${ds.length} | ${spread(ds.map((x) => x.fuel))} | ${spread(ds.map((x) => x.supplies))} | ${spread(ds.map((x) => x.scrap))} | ${spread(ds.map((x) => x.parts))} |`);
+  }
+  w();
+  const cex = camp.filter((r) => r.policy === 'explorer');
+  const cexRate = cex.filter((r) => r.outcome === 'victory').length / Math.max(1, cex.length);
+  const swing = tally(cex.flatMap((r) => [...new Set(r.choices)]))
+    .filter(([, n]) => n >= 20)
+    .map(([k]) => {
+      const with_ = cex.filter((r) => r.choices.includes(k));
+      return { k, n: with_.length, d: with_.filter((r) => r.outcome === 'victory').length / with_.length - cexRate };
+    })
+    .sort((a, b) => Math.abs(b.d) - Math.abs(a.d))
+    .slice(0, 8);
+  w(`Explorer campaign win rate ${pct(cex.filter((r) => r.outcome === 'victory').length, cex.length)} (all difficulties). Choices whose runs differ most from that (at least 20 runs; correlation, not cause):`);
+  w();
+  for (const x of swing) w(`- \`${x.k}\`: ${x.d >= 0 ? '+' : ''}${Math.round(100 * x.d)} points over ${x.n} runs`);
   w();
 
   // ------------------------------------------------------------ choices
@@ -201,6 +251,10 @@ it('balance report', () => {
     const best = Math.max(...ws.map((x) => x.win));
     h.push(`- **Best weapon by win rate (${key.replace('|', ', ')} policy):** ${ws.filter((x) => x.win === best).map((x) => x.label).join(', ')} (${Math.round(100 * best)}%).`);
   }
+  const cRates = POLICIES.map((p) => ({ p: p.label, r: rate(cof(p.id, 'standard')) }));
+  h.push(`- **Full campaign, Standard:** ${pct(cstd.filter((r) => r.outcome === 'victory').length, cstd.length)} over all policies; ${cRates.map((x) => `${x.p} ${Math.round(100 * x.r)}%`).join(', ')}. Stuck campaigns: ${camp.filter((r) => r.outcome === 'stuck').length} of ${camp.length}.`);
+  const cDiff = POLICIES.map((p) => `${p.label} ${DIFFS.map((d) => Math.round(100 * rate(cof(p.id, d)))).join('→')}%`);
+  h.push(`- **Campaign win rate story → standard → hard:** ${cDiff.join('; ')}.`);
   h.push('');
   out.splice(headlineAt, 0, ...h);
   w(`_Generated in ${Math.round((Date.now() - t0) / 1000)} s._`);

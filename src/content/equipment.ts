@@ -246,8 +246,16 @@ export const GEAR: Record<string, GearDef> = Object.fromEntries(
   Object.values(ITEMS).filter((i): i is GearDef => i.category === 'gear').map((g) => [g.id, g]),
 );
 
-export function isEnabled(item: ItemDef): boolean {
-  if (item.category === 'gear') return LIVE_GEAR_KINDS.includes(item.effect.kind as GearKind);
+/**
+ * Is the item live? `campaign`: the three-sector campaign, whose pack encounters make
+ * skill checks, so skill-check gear does something there (DS07c-3); in the Drift slice it
+ * would not, so it is not sold.
+ */
+export function isEnabled(item: ItemDef, campaign = false): boolean {
+  if (item.category === 'gear') {
+    const kind = item.effect.kind as GearKind;
+    return LIVE_GEAR_KINDS.includes(kind) || (campaign && kind === 'skill_check_bonus');
+  }
   return ENABLED_CATEGORIES.includes(item.category);
 }
 

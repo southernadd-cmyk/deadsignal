@@ -11,6 +11,7 @@ import { PACK_ENCOUNTERS } from '../../src/content/packEncounters';
 import type { GameAction, GameState } from '../../src/engine/types';
 import { migrate, unwrap, validateState, wrap } from '../../src/storage/save';
 import { playRun, POLICIES } from '../balance/agent';
+import { ITEMS, isEnabled } from '../../src/content/equipment';
 
 function run(s: GameState, ...actions: GameAction[]): GameState {
   for (const a of actions) {
@@ -309,6 +310,30 @@ describe('finale and ending variants', () => {
       expect(ENDING_VARIANTS[ids[ids.length - 1]].requires).toEqual([]);
       expect(pickVariant(s, ids).id).toBe(ids[ids.length - 1]);
     }
+  });
+});
+
+describe('skill-check gear (live in campaigns only)', () => {
+  it('is sold and wearable in a campaign, never in the slice', () => {
+    expect(isEnabled(ITEMS.lab_analyser)).toBe(false);
+    expect(isEnabled(ITEMS.lab_analyser, true)).toBe(true);
+    expect(isEnabled(ITEMS.nav_chart, true)).toBe(false); // hazard_detail: still no authored details
+    const c = campaign(3);
+    c.sectorId = 'the_shattered_relay';
+    c.nodeId = 'the_shattered_relay:dock';
+    c.phase = 'encounter';
+    c.encounter = { id: 'campaign_dock', sceneId: 'shop', rolls: {}, revealed: [], resultText: null, done: false, bought: {} };
+    c.inventory.scrap = 30;
+    c.equipment.stock = { [c.nodeId]: { lab_analyser: 1 } };
+    const s = run(c, { type: 'BUY_ITEM', itemId: 'lab_analyser' }, { type: 'EQUIP_GEAR', itemId: 'lab_analyser', crewId: 'ivo' });
+    expect(s.equipment.gear.ivo).toBe('lab_analyser');
+    const slice = newGame({ seed: 3, difficulty: 'standard' });
+    slice.nodeId = 'lantern';
+    slice.phase = 'encounter';
+    slice.encounter = { id: 'dock_lantern', sceneId: 'shop', rolls: {}, revealed: [], resultText: null, done: false, bought: {} };
+    slice.inventory.scrap = 30;
+    slice.equipment.stock = { lantern: { lab_analyser: 1 } };
+    expect(actionProblem(slice, { type: 'BUY_ITEM', itemId: 'lab_analyser' })).toMatch(/not sold/);
   });
 });
 

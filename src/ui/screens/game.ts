@@ -790,7 +790,7 @@ function hardwareMenu(app: App): MenuNode {
   const fitted: MenuNode[] = [];
   for (const [id, n] of Object.entries(dockStock(s))) {
     const it = ITEMS[id];
-    if (n < 1 || !isEnabled(it)) continue;
+    if (n < 1 || !isEnabled(it, !!s.campaign)) continue;
     const detail = itemDetail(s, it);
     const p = session!.problem({ type: 'BUY_ITEM', itemId: id });
     shop.push(action(`hw-buy-${id}`, `Buy ${it.name} — ${it.priceScrap} scrap`, () => act(app, { type: 'BUY_ITEM', itemId: id }), {
