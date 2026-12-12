@@ -3,7 +3,8 @@
  * range and reference integrity before the game trusts it, so a malformed save is shown
  * on the recovery screen instead of crashing or corrupting a run later.
  */
-import { ITEMS, LIMITS, MODULES, WEAPONS } from '../content/equipment';
+import { ITEMS, LIMITS, MODULES, UPGRADES, WEAPONS } from '../content/equipment';
+import { derivedCaps } from '../engine/upgrades';
 import { ENCOUNTERS } from '../content/encounters';
 import { ENEMIES } from '../content/enemies';
 import { PERKS, TRAITS } from '../content/crew';
@@ -187,6 +188,7 @@ function combat(v: unknown): void {
   int(c.markBonus, 'combat.markBonus', 0, 9);
   int(c.moduleUses, 'combat.moduleUses', 0, 9);
   int(c.moduleReadyRound, 'combat.moduleReadyRound', 0);
+  for (const id of strList(c.upgradeUsed, 'combat.upgradeUsed')) if (!(id in UPGRADES)) fail('combat.upgradeUsed', `unknown upgrade ${id}`);
   bool(c.patchUsed, 'combat.patchUsed');
   const rw = obj(c.rewards, 'combat.rewards');
   for (const k of ['scrap', 'fuel', 'parts']) int(rw[k], `combat.rewards.${k}`, 0);
@@ -222,6 +224,14 @@ export function deepValidate(x: unknown): string | null {
     const eq = obj(s.equipment, 'equipment');
     if (!(str(eq.weapon, 'equipment.weapon') in WEAPONS)) fail('equipment.weapon', 'unknown weapon');
     if (eq.utility !== null && !(str(eq.utility, 'equipment.utility') in MODULES)) fail('equipment.utility', 'unknown module');
+    const ups = strList(eq.upgrades, 'equipment.upgrades');
+    if (ups.length > LIMITS.upgradeSlots) fail('equipment.upgrades', `more than ${LIMITS.upgradeSlots} upgrades`);
+    for (const id of ups) if (!(id in UPGRADES)) fail('equipment.upgrades', `unknown upgrade ${id}`);
+    if (new Set(ups.map((id) => UPGRADES[id].slot)).size !== ups.length) fail('equipment.upgrades', 'two upgrades on one mount');
+    strList(eq.discountSectors, 'equipment.discountSectors');
+    const caps = derivedCaps(x as GameState);
+    const shipCaps = (x as GameState).ship;
+    if (shipCaps.hullMax !== caps.hull || shipCaps.shieldMax !== caps.shield || shipCaps.oxygenMax !== caps.oxygen) fail('ship', 'capacities do not match the installed upgrades');
     let units = 0;
     for (const [id, n] of Object.entries(obj(eq.cargo, 'equipment.cargo'))) {
       if (!(id in ITEMS)) fail(`equipment.cargo.${id}`, 'unknown item');

@@ -2,14 +2,14 @@
  * Equipment rules (CONTENT04, DS07b-1: weapons). Pure functions over GameState; the
  * reducer calls these, and the UI reads the same functions for previews and reasons.
  */
-import { ITEMS, LIMITS, MODULES, RARITY_WEIGHT, STARTING_WEAPON, WEAPONS, isEnabled, type ItemCategory, type ModuleDef, type WeaponDef } from '../content/equipment';
+import { ITEMS, LIMITS, MODULES, RARITY_WEIGHT, STARTING_WEAPON, UPGRADES, WEAPONS, isEnabled, type ItemCategory, type ModuleDef, type UpgradeDef, type WeaponDef } from '../content/equipment';
 import { SECTOR_KEY } from '../content/enemies';
 import { fnv1a } from './ai';
-import { log } from './core';
+import { applyCaps, log } from './core';
 import { SYSTEM_NAMES, type EquipmentState, type GameEvent, type GameState, type PoweredSystem, type SystemId } from './types';
 
 export function freshEquipment(): EquipmentState {
-  return { weapon: STARTING_WEAPON, utility: null, cargo: {}, stock: {} };
+  return { weapon: STARTING_WEAPON, utility: null, upgrades: [], discountSectors: [], cargo: {}, stock: {} };
 }
 
 export function installedWeapon(s: GameState): WeaponDef {
@@ -161,6 +161,7 @@ export function sellItemProblem(s: GameState, itemId: string, shopOpen: ShopChec
   if ((s.equipment.cargo[itemId] ?? 0) < 1) {
     if (s.equipment.weapon === itemId) return 'Installed: install another weapon first, then sell this one from the hold.';
     if (s.equipment.utility === itemId) return 'Installed: remove the module to the hold first.';
+    if (s.equipment.upgrades.includes(itemId)) return 'Installed: remove the upgrade to the hold first.';
     return 'Not in the hold.';
   }
   return null;
@@ -181,8 +182,14 @@ export function installProblem(s: GameState, itemId: string, shopOpen: ShopCheck
   const err = shopOpen(s);
   if (err) return 'Hardware can only be changed at a dock.';
   const item = ITEMS[itemId];
-  if (!item || !isEnabled(item) || (item.category !== 'weapon' && item.category !== 'module')) return 'That cannot be installed.';
+  if (!item || !isEnabled(item) || !['weapon', 'module', 'upgrade'].includes(item.category)) return 'That cannot be installed.';
   if ((s.equipment.cargo[itemId] ?? 0) < 1) return 'Not in the hold.';
+  if (item.category === 'upgrade') {
+    if (s.equipment.upgrades.includes(itemId)) return 'That upgrade is already installed.';
+    if (!upgradeSwapTarget(s, itemId) && s.equipment.upgrades.length >= LIMITS.upgradeSlots) {
+      return `Both upgrade mounts are in use (${s.equipment.upgrades.map((id) => ITEMS[id].name).join(', ')}). Remove one first.`;
+    }
+  }
   if (item.category === 'weapon' && s.equipment.weapon === itemId) return 'That weapon is already installed.';
   if (item.category === 'module' && s.equipment.utility === itemId) return 'That module is already installed.';
   return null;
@@ -192,6 +199,7 @@ export function installProblem(s: GameState, itemId: string, shopOpen: ShopCheck
 export function installItem(s: GameState, events: GameEvent[], itemId: string, shopOpen: ShopCheck): string | null {
   const err = installProblem(s, itemId, shopOpen);
   if (err) return err;
+  if (ITEMS[itemId].category === 'upgrade') return installUpgrade(s, events, itemId);
   const isModule = ITEMS[itemId].category === 'module';
   const old = isModule ? s.equipment.utility : s.equipment.weapon;
   s.equipment.cargo[itemId] -= 1;
@@ -200,6 +208,44 @@ export function installItem(s: GameState, events: GameEvent[], itemId: string, s
   if (isModule) s.equipment.utility = itemId;
   else s.equipment.weapon = itemId;
   log(s, events, `Installed ${ITEMS[itemId].name}.${old ? ` ${ITEMS[old].name} goes to the hold.` : ''}`, 'good');
+  return null;
+}
+
+/** An installed upgrade on the same mount, which installing `itemId` would replace. */
+export function upgradeSwapTarget(s: GameState, itemId: string): string | null {
+  const slot = UPGRADES[itemId]?.slot;
+  return s.equipment.upgrades.find((id) => UPGRADES[id]?.slot === slot) ?? null;
+}
+
+function installUpgrade(s: GameState, events: GameEvent[], itemId: string): string | null {
+  const old = upgradeSwapTarget(s, itemId);
+  s.equipment.cargo[itemId] -= 1;
+  if (!s.equipment.cargo[itemId]) delete s.equipment.cargo[itemId];
+  if (old) {
+    s.equipment.upgrades = s.equipment.upgrades.filter((id) => id !== old);
+    s.equipment.cargo[old] = (s.equipment.cargo[old] ?? 0) + 1;
+  }
+  s.equipment.upgrades.push(itemId);
+  applyCaps(s, events);
+  log(s, events, `Installed ${ITEMS[itemId].name}.${old ? ` ${ITEMS[old].name} goes to the hold.` : ''}`, 'good');
+  return null;
+}
+
+export function removeUpgradeProblem(s: GameState, itemId: string, shopOpen: ShopCheck): string | null {
+  if (shopOpen(s)) return 'Hardware can only be changed at a dock.';
+  if (!s.equipment.upgrades.includes(itemId)) return 'That upgrade is not installed.';
+  if (cargoUnits(s) >= LIMITS.unequippedItemUnits) return `The hold is full (${LIMITS.unequippedItemUnits} items).`;
+  return null;
+}
+
+/** Remove an upgrade to the hold. Its capacity goes and current values are clamped. */
+export function removeUpgrade(s: GameState, events: GameEvent[], itemId: string, shopOpen: ShopCheck): string | null {
+  const err = removeUpgradeProblem(s, itemId, shopOpen);
+  if (err) return err;
+  s.equipment.upgrades = s.equipment.upgrades.filter((id) => id !== itemId);
+  s.equipment.cargo[itemId] = (s.equipment.cargo[itemId] ?? 0) + 1;
+  applyCaps(s, events);
+  log(s, events, `Removed ${ITEMS[itemId].name} to the hold.`);
   return null;
 }
 
@@ -268,4 +314,25 @@ export function moduleSummary(m: ModuleDef): string {
   ].filter(Boolean);
   const s = bits.join('; ');
   return `${s.charAt(0).toUpperCase()}${s.slice(1)}.`;
+}
+
+const UPGRADE_TEXT: Record<string, (u: UpgradeDef) => string> = {
+  hull_cap: (u) => `+${u.effect.params.amount} maximum hull. The new hull starts empty: repair it at a dock`,
+  shield_cap: (u) => `+${u.effect.params.amount} maximum shield; regeneration speed unchanged`,
+  oxygen_cap: (u) => `+${u.effect.params.amount} maximum oxygen; no extra generation`,
+  reactor_cap: (u) => `+${u.effect.params.amount} reactor power, only while the reactor is at full integrity (${u.effect.params.minIntegrity ?? 3})`,
+  first_hull_reduce: (u) => `the first hull damage you take in each fight is reduced by ${u.effect.params.amount}, after shields`,
+  shield_regen: (u) => `+${u.effect.params.amount} shield regeneration per combat round, only at shield power ${u.effect.params.power ?? 1}`,
+  first_shield_restore: (u) => `once per fight, after normal regeneration, restores up to ${u.effect.params.amount} shield while shields are powered and below full`,
+  travel_discount: (u) => `once per sector, choose to make a normal jump cost ${u.effect.params.amount} less fuel (not retreats; not with the Navigator discount on the same jump)`,
+  evade_bonus: (u) => `Evade reduces ${u.effect.params.amount} more damage, only at engine power ${u.effect.params.power ?? 1}`,
+  oxygen_regen: (u) => `+${u.effect.params.amount} oxygen per combat round while life support works (not during jumps)`,
+  treat_bonus: (u) => `+${u.effect.params.amount} HP on normal Treat while the medbay is powered (not drone healing)`,
+};
+
+const MOUNT_NAMES: Record<string, string> = { hull: 'Hull', shields: 'Shields', engines: 'Engines', life_support: 'Life support', reactor: 'Reactor', medbay: 'Medbay' };
+
+export function upgradeSummary(u: UpgradeDef): string {
+  const t = UPGRADE_TEXT[u.effect.kind](u);
+  return `${MOUNT_NAMES[u.slot]} mount: ${t}.`;
 }

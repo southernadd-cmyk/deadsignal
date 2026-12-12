@@ -3,12 +3,13 @@ import { type MenuNode, action, group } from '../../access/menu';
 import { ENCOUNTERS, ENDINGS } from '../../content/encounters';
 import { PERKS, TRAITS } from '../../content/crew';
 import { SECTORS } from '../../content/sectors';
-import { allHazards, freePower, maxPowerFor, reactorCapacity, powerUsed, systemWorking } from '../../engine/core';
+import { allHazards, freePower, maxPowerFor, reactorCapacity, powerUsed, shieldCap, systemWorking } from '../../engine/core';
 import { choicePreview, choiceProblem, encounterDef, visibleChoices } from '../../engine/encounter';
 import { DOCK_RECRUIT, PRICES, purchaseCost, shopPrice, stockLeft, TOW } from '../../engine/game';
-import { baseWeaponDamage, cargoUnits, dockStock, installedModule, installedWeapon, moduleSummary, weaponSummary } from '../../engine/equipment';
-import { ITEMS, LIMITS, isEnabled, type ItemDef, type ModuleDef, type WeaponDef } from '../../content/equipment';
-import { previewJump, strandedState, jumpFuelCost, isDockHere } from '../../engine/travel';
+import { baseWeaponDamage, cargoUnits, dockStock, installedModule, installedWeapon, moduleSummary, upgradeSummary, upgradeSwapTarget, weaponSummary } from '../../engine/equipment';
+import { installedUpgrades, reactorBonus, upgradeAmount, upgradeOf } from '../../engine/upgrades';
+import { ITEMS, LIMITS, isEnabled, type ItemDef, type ModuleDef, type UpgradeDef, type WeaponDef } from '../../content/equipment';
+import { previewJump, strandedState, jumpFuelCost, isDockHere, thrustersProblem } from '../../engine/travel';
 import { type Difficulty, type GameState, type PerkId, type SkillId, POWERED, SKILLS, STATIONS, STATION_ROLE, SYSTEM_IDS, SYSTEM_NAMES } from '../../engine/types';
 import { CREW_DEFS } from '../../content/crew';
 import { SaveStore, type SlotKind } from '../../storage/save';
@@ -300,6 +301,24 @@ function navScreen(app: App): ScreenView {
           },
         }),
       ),
+      ...routes.filter(({ e }) => !thrustersProblem(s, e)).map(({ e, t }) => {
+        const p = previewJump(s, e, true);
+        const problem = session!.problem({ type: 'JUMP', to: e.to, thrusters: true });
+        const th = upgradeOf(s, 'travel_discount')!;
+        return action(`nav-${e.to}-thrust`, `Jump to ${t.name} with ${th.name} (${p.fuel} fuel)`, () => {
+          app.play('select');
+          act(app, { type: 'JUMP', to: e.to, thrusters: true });
+        }, {
+          enabled: !problem,
+          disabledReason: problem ?? undefined,
+          description: `Spends the once-per-sector discount: ${p.fuel} fuel instead of ${e.fuel}.`,
+          confirm: {
+            title: `Jump to ${t.name} with ${th.name}?`,
+            body: `Uses the discount for this sector. Costs ${p.fuel} fuel (${s.inventory.fuel} → ${s.inventory.fuel - p.fuel}) and ${p.supplies} supplies (${s.inventory.supplies} → ${s.inventory.supplies - p.supplies}). Oxygen ${s.ship.oxygen} → ${p.oxygenAfter} on arrival. ${hazardText(e.hazard)}. ${p.warnings.join(' ')}${p.effects.length ? ` During the jump: ${p.effects.join(' ')}` : ''}`,
+            confirmLabel: 'Jump',
+          },
+        });
+      }),
       backToBridge(app),
     ],
   };
@@ -349,7 +368,7 @@ function shipScreen(app: App): ScreenView {
     ...common(s),
     backdrop: 'deep_space',
     body: `
-      <p>Power comes from the reactor (capacity ${reactorCapacity(s)}: 6 when intact, 4/2/0 when damaged). Systems only work with power. Changing power outside combat is free. Repairs restore system integrity; hull is repaired at docks.</p>
+      <p>Power comes from the reactor (capacity ${reactorCapacity(s)}: 6 when intact, 4/2/0 when damaged${reactorBonus(s) || upgradeOf(s, 'reactor_cap') ? `, +1 from ${upgradeOf(s, 'reactor_cap')!.name} only at full integrity` : ''}). Systems only work with power. Changing power outside combat is free. Repairs restore system integrity; hull is repaired at docks.</p>
       ${cutaway(s)}
       ${systemsTable(s)}
       <p>Spare parts: ${s.inventory.parts}. Free reactor power: ${freePower(s)}.</p>
@@ -371,7 +390,10 @@ export function powerEffect(s: GameState, id: string, n: number): string {
       return n === 0 ? `${w.name} offline.` : d > 0 ? `${w.name} fires for ${d}.` : `${w.name} needs power ${w.effect.params.power} to fire.`;
     }
     case 'shields':
-      return n === 0 ? 'Shields do not regenerate.' : `Shields regenerate ${n} per combat round (max 4).`;
+    {
+      const extra = n >= (upgradeOf(s, 'shield_regen')?.effect.params.power ?? 99) ? upgradeAmount(s, 'shield_regen') : 0;
+      return n === 0 ? 'Shields do not regenerate.' : `Shields regenerate ${n + extra} per combat round${extra ? ` (including ${upgradeOf(s, 'shield_regen')!.name})` : ''} (max ${shieldCap(s)}).`;
+    }
     case 'engines':
       return n === 0 ? 'No evasion or retreat.' : n === 1 ? 'Retreat possible; evasion −2 damage.' : 'Retreat possible; evasion −3 damage.';
     case 'life_support':
@@ -607,10 +629,12 @@ function dockScreen(app: App): ScreenView {
 function loadoutPanel(s: GameState): string {
   const w = installedWeapon(s);
   const mod = installedModule(s);
+  const ups = installedUpgrades(s);
   const hold = Object.entries(s.equipment.cargo).map(([id, n]) => `${ITEMS[id].name}${n > 1 ? ` ×${n}` : ''}`);
   return `<section class="mfd" aria-label="Loadout"><h2 class="h-small amber">Loadout</h2><dl class="kv">
     <dt>Weapon</dt><dd>${esc(w.name)}: ${esc(weaponSummary(w))}</dd>
     <dt>Utility</dt><dd>${mod ? `${esc(mod.name)}: ${esc(moduleSummary(mod))}` : 'Empty'}</dd>
+    <dt>Upgrades</dt><dd>${ups.length ? ups.map((u) => `${esc(u.name)}: ${esc(upgradeSummary(u))}`).join(' ') : 'None'} (${ups.length}/${LIMITS.upgradeSlots} mounts)</dd>
     <dt>Hold</dt><dd>${hold.length ? esc(hold.join(', ')) : 'Empty'} (${cargoUnits(s)}/${LIMITS.unequippedItemUnits}). Hardware is changed at a dock.</dd>
   </dl></section>`;
 }
@@ -618,7 +642,8 @@ function loadoutPanel(s: GameState): string {
 function hardwareLine(s: GameState): string {
   const stock = Object.entries(dockStock(s)).filter(([, n]) => n > 0).map(([id]) => `${ITEMS[id].name} ${ITEMS[id].priceScrap} scrap`);
   const mod = installedModule(s);
-  return `Installed: ${installedWeapon(s).name}${mod ? ` and ${mod.name}` : ', no utility module'}. Hold ${cargoUnits(s)}/${LIMITS.unequippedItemUnits}. For sale: ${stock.length ? stock.join(', ') : 'nothing'}.`;
+  const ups = installedUpgrades(s).map((u) => u.name);
+  return `Installed: ${installedWeapon(s).name}${mod ? ` and ${mod.name}` : ', no utility module'}; upgrades ${ups.length ? ups.join(', ') : 'none'} (${ups.length}/${LIMITS.upgradeSlots}). Hold ${cargoUnits(s)}/${LIMITS.unequippedItemUnits}. For sale: ${stock.length ? stock.join(', ') : 'nothing'}.`;
 }
 
 /** Effect text for an item: weapons are compared with the installed one. */
@@ -627,6 +652,10 @@ function itemDetail(s: GameState, it: ItemDef): string {
   if (it.category === 'module') {
     const cur = installedModule(s);
     return `${moduleSummary(it as ModuleDef)}${cur && cur.id !== it.id ? ` Replaces your ${cur.name}.` : ''}`;
+  }
+  if (it.category === 'upgrade') {
+    const swap = upgradeSwapTarget(s, it.id);
+    return `${upgradeSummary(it as UpgradeDef)}${swap && swap !== it.id ? ` Replaces your ${ITEMS[swap].name} (same mount).` : ''}`;
   }
   return '';
 }
@@ -665,18 +694,20 @@ function hardwareMenu(app: App): MenuNode {
   for (const [id, n] of Object.entries(s.equipment.cargo)) {
     const it = ITEMS[id];
     const opts: MenuNode[] = [];
-    if (it.category === 'weapon' || it.category === 'module') {
-      const old = it.category === 'weapon' ? cur : installedModule(s);
+    if (it.category === 'weapon' || it.category === 'module' || it.category === 'upgrade') {
+      const swapId = it.category === 'upgrade' ? upgradeSwapTarget(s, id) : null;
+      const old = it.category === 'weapon' ? cur : it.category === 'module' ? installedModule(s) : swapId ? ITEMS[swapId] : null;
       const ip = session!.problem({ type: 'INSTALL_ITEM', itemId: id });
-      opts.push(action(`hw-install-${id}`, old ? `Install, replacing ${old.name}` : 'Install in the utility slot', () => act(app, { type: 'INSTALL_ITEM', itemId: id }), {
+      const emptyLabel = it.category === 'upgrade' ? 'Install on a free mount' : 'Install in the utility slot';
+      opts.push(action(`hw-install-${id}`, old ? `Install, replacing ${old.name}` : emptyLabel, () => act(app, { type: 'INSTALL_ITEM', itemId: id }), {
         enabled: !ip,
         disabledReason: ip ?? undefined,
         description: itemDetail(s, it),
         confirm: {
           title: `Install ${it.name}?`,
-          body: old
-            ? `${old.name} is removed and goes to the hold. The hold stays at ${cargoUnits(s)}/${LIMITS.unequippedItemUnits}. No scrap is spent.`
-            : `It leaves the hold (${cargoUnits(s) - 1}/${LIMITS.unequippedItemUnits} after). No scrap is spent.`,
+          body: `${old
+            ? `${old.name} is removed and goes to the hold. The hold stays at ${cargoUnits(s)}/${LIMITS.unequippedItemUnits}.`
+            : `It leaves the hold (${cargoUnits(s) - 1}/${LIMITS.unequippedItemUnits} after).`} No scrap is spent.${it.category === 'upgrade' ? ' New capacity starts empty: nothing is refilled.' : ''}`,
           confirmLabel: 'Install',
         },
       }));
@@ -691,7 +722,21 @@ function hardwareMenu(app: App): MenuNode {
         confirmLabel: 'Sell',
       },
     }));
-    items.push(group(`hw-hold-${id}`, `${it.name} (in hold${n > 1 ? `, ${n}` : ''})`, opts, itemDetail(s, it) || it.description));
+    const cannot = ['weapon', 'module', 'upgrade'].includes(it.category) ? session!.problem({ type: 'INSTALL_ITEM', itemId: id }) : null;
+    items.push(group(`hw-hold-${id}`, `${it.name} (in hold${n > 1 ? `, ${n}` : ''})`, opts, `${itemDetail(s, it) || it.description}${cannot ? ` Cannot install now: ${cannot}` : ''}`));
+  }
+  for (const u of installedUpgrades(s)) {
+    const rp = session!.problem({ type: 'REMOVE_ITEM', slot: 'upgrade', itemId: u.id });
+    items.push(action(`hw-remove-${u.id}`, `Remove ${u.name} to the hold`, () => act(app, { type: 'REMOVE_ITEM', slot: 'upgrade', itemId: u.id }), {
+      enabled: !rp,
+      disabledReason: rp ?? undefined,
+      description: upgradeSummary(u),
+      confirm: {
+        title: `Remove ${u.name}?`,
+        body: `It goes to the hold (${cargoUnits(s) + 1}/${LIMITS.unequippedItemUnits}). Any capacity it gave is lost, and values above the new maximum are cut down.`,
+        confirmLabel: 'Remove',
+      },
+    }));
   }
   const mod = installedModule(s);
   if (mod) {
@@ -708,7 +753,7 @@ function hardwareMenu(app: App): MenuNode {
     }));
   }
   items.push(action('hw-installed', `Installed: ${cur.name}${mod ? ` and ${mod.name}` : ''}`, () => app.announce(`${cur.name}: ${weaponSummary(cur)}${mod ? ` ${mod.name}: ${moduleSummary(mod)}` : ' No utility module.'}`), {
-    description: `${weaponSummary(cur)} To remove it, install another weapon: the ship always keeps one.${mod ? ` ${mod.name}: ${moduleSummary(mod)}` : ' Utility slot empty.'}`,
+    description: `${weaponSummary(cur)} To remove it, install another weapon: the ship always keeps one.${mod ? ` ${mod.name}: ${moduleSummary(mod)}` : ' Utility slot empty.'} Upgrades: ${installedUpgrades(s).map((u) => u.name).join(', ') || 'none'}.`,
   }));
   return group('dock-gear', `Hardware (${cur.name}${mod ? `, ${mod.name}` : ''})`, items, hardwareLine(s));
 }

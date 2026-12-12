@@ -1,4 +1,5 @@
 /** Shared rule helpers used by the reducer, combat and encounters. All pure. */
+import { derivedCaps, reactorBonus } from './upgrades';
 import { XP_THRESHOLDS } from '../content/crew';
 import {
   type Crew,
@@ -20,7 +21,22 @@ export const REACTOR_CAPACITY = [0, 2, 4, 6];
 export const SYSTEM_MAX_INTEGRITY = 3;
 
 export function reactorCapacity(s: GameState): number {
-  return REACTOR_CAPACITY[s.ship.systems.reactor.integrity] ?? 0;
+  return (REACTOR_CAPACITY[s.ship.systems.reactor.integrity] ?? 0) + reactorBonus(s);
+}
+
+/**
+ * Re-derive hull, shield and oxygen caps from the base ship and installed upgrades, clamp
+ * current values down (never refill), and shed power if reactor capacity fell.
+ */
+export function applyCaps(s: GameState, events: GameEvent[]): void {
+  const caps = derivedCaps(s);
+  s.ship.hullMax = caps.hull;
+  s.ship.shieldMax = caps.shield;
+  s.ship.oxygenMax = caps.oxygen;
+  s.ship.hull = Math.min(s.ship.hull, s.ship.hullMax);
+  s.ship.shield = Math.min(s.ship.shield, shieldCap(s));
+  s.ship.oxygen = Math.min(s.ship.oxygen, s.ship.oxygenMax);
+  enforcePower(s, events);
 }
 
 export function powerUsed(s: GameState): number {

@@ -4,7 +4,8 @@
  * touches the DOM. actionProblem() runs the same rules, so the UI can never offer an
  * action the engine would reject.
  */
-import { buyItem, freshEquipment, installItem, removeModule, sellItem } from './equipment';
+import { buyItem, freshEquipment, installItem, removeModule, removeUpgrade, sellItem } from './equipment';
+import { poweredUpgrade } from './upgrades';
 import { CREW_DEFS, PERKS, STARTING_CREW, makeCrew } from '../content/crew';
 import { SECTORS } from '../content/sectors';
 import { canQueue, commitRound, cpUsed } from './combat';
@@ -35,7 +36,7 @@ import { choose, encounterDef } from './encounter';
 import { PRICES, STOCK, purchaseCost, shopPrice, stockLeft } from './shop';
 import { MAX_CREW } from './encounter';
 import { Rng, hashSeed } from './rng';
-import { edgeTo, isDockHere, strandedState, travelAlong, jumpFuelCost } from './travel';
+import { edgeTo, isDockHere, strandedState, thrustersProblem, travelAlong, jumpFuelCost } from './travel';
 import {
   type Difficulty,
   type GameAction,
@@ -165,9 +166,13 @@ function apply(s: GameState, a: GameAction, events: GameEvent[], rng: Rng): stri
       const edge = edgeTo(s, a.to);
       if (!edge) return 'No route to that location from here.';
       if (s.ship.systems.bridge.integrity <= 0) return 'The bridge is destroyed: repair it before jumping.';
-      const { fuel } = jumpFuelCost(s, edge);
+      if (a.thrusters) {
+        const tp = thrustersProblem(s, edge);
+        if (tp) return tp;
+      }
+      const { fuel } = jumpFuelCost(s, edge, !!a.thrusters);
       if (s.inventory.fuel < fuel) return `Needs ${fuel} fuel (you have ${s.inventory.fuel}).`;
-      travelAlong(s, events, a.to, rng);
+      travelAlong(s, events, a.to, rng, { thrusters: !!a.thrusters });
       return null;
     }
     case 'CHOOSE':
@@ -269,7 +274,8 @@ function apply(s: GameState, a: GameAction, events: GameEvent[], rng: Rng): stri
       else s.inventory.supplies -= 1;
       const medic = bestCrew(s, 'medicine');
       log(s, events, free ? `Medbay treatment for ${c.name} (free once per crew member per stop).` : `Field treatment for ${c.name}: −1 supplies.`);
-      healCrew(s, events, c, 3 + (medic ? 1 : 0));
+      // Sterile Medbay: +1 on normal Treat while the medbay is powered.
+      healCrew(s, events, c, 3 + (medic ? 1 : 0) + (free ? poweredUpgrade(s, 'treat_bonus', 'medbay') : 0));
       return null;
     }
     case 'REST': {
@@ -326,7 +332,7 @@ function apply(s: GameState, a: GameAction, events: GameEvent[], rng: Rng): stri
     case 'INSTALL_ITEM':
       return installItem(s, events, a.itemId, shopOpen);
     case 'REMOVE_ITEM':
-      return removeModule(s, events, shopOpen);
+      return a.slot === 'upgrade' ? removeUpgrade(s, events, a.itemId, shopOpen) : removeModule(s, events, shopOpen);
     case 'PAY_DEBT': {
       const err = shopOpen(s);
       if (err) return err;

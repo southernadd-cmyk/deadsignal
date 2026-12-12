@@ -2,7 +2,7 @@
 import { type MenuNode, action, group } from '../../access/menu';
 import { ENEMIES } from '../../content/enemies';
 import { SECTORS } from '../../content/sectors';
-import { CP_PER_ROUND, cpUsed, describeIntent, isAdaptive, orderCost, orderLabel, projectRound, retreatFuelCost, visibleIntents, weaponDamage, weaponProblem } from '../../engine/combat';
+import { CP_PER_ROUND, cpUsed, evadeReduction, describeIntent, isAdaptive, orderCost, orderLabel, projectRound, retreatFuelCost, visibleIntents, weaponDamage, weaponProblem } from '../../engine/combat';
 import { installedModule, installedWeapon, moduleProblem, moduleSummary, moduleUsesLeft, shotAgainst, weaponSummary } from '../../engine/equipment';
 import type { ModuleDef } from '../../content/equipment';
 import { allHazards, freePower, hazardLabel, maxPowerFor, shieldCap } from '../../engine/core';
@@ -76,7 +76,7 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
   const defend = group('c-defend', defensive ? `Defend, ${mod!.name}` : 'Defend', [
     queue({ kind: 'brace' }, 'Brace for impact', 'Reduces the next incoming attack by 3 this round.'),
     ...(defensive && moduleNode ? [moduleNode] : []),
-    queue({ kind: 'evade' }, 'Evasive manoeuvre', `Needs powered engines and a conscious pilot. Reduces incoming damage by ${s.ship.systems.engines.power >= 2 ? 3 : 2}.`),
+    queue({ kind: 'evade' }, 'Evasive manoeuvre', `Needs powered engines and a conscious pilot. Reduces incoming damage by ${evadeReduction(s)}.`),
   ]);
 
   // ---- Ship operations

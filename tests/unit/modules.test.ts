@@ -17,14 +17,13 @@ function run(s: GameState, ...actions: GameAction[]): GameState {
   return s;
 }
 
-/** In combat against the raider with a module installed. Hull padded so long fights cannot end. */
+/** In combat against the raider with a module installed. */
 function withModule(id: string | null): GameState {
   const s = newGame({ seed: 7, difficulty: 'standard' });
   s.nodeId = 'ice';
   s.phase = 'encounter';
   s.encounter = { id: 'ice_field', sceneId: 'arrive', rolls: {}, revealed: [], resultText: null, done: false, bought: {} };
   s.equipment.utility = id;
-  s.ship.hull = s.ship.hullMax = 99;
   startCombat(s, [], 'raider', new Rng(s.rngState));
   return s;
 }
