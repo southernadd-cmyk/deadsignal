@@ -11,6 +11,7 @@ import {
   type MenuNode,
   MAX_SCAN_GROUP,
   action,
+  group,
   disabledReasonOf,
   isEnabled,
   resolveLevel,
@@ -78,6 +79,10 @@ export class App {
   private busy = false;
   private lastBody = '';
   private lastMenuHtml = '';
+  /** View-only page state: never part of the expedition save or action reducer. */
+  private displayMode: 'scene' | 'log' | 'status' = 'scene';
+  private textPage = 0;
+  private textPages = 1;
   private announceQueue: string[] = [];
   /** Subscribers for raw key events (input test screen). */
   rawListeners = new Set<(code: string, r: PressResult) => void>();
@@ -145,6 +150,7 @@ export class App {
       if (document.hidden) this.scanner.hold('blur');
       else if (document.hasFocus()) this.scanner.release('blur');
     });
+    window.addEventListener('resize', () => this.paginateBody());
     if (!document.hasFocus()) this.scanner.hold('blur');
   }
 
@@ -279,13 +285,14 @@ export class App {
       this.screenId = view.id;
       this.menuPath = [];
       this.menuPage = 0;
+      this.displayMode = 'scene';
+      this.textPage = 0;
       this.lastBody = '';
-      this.els.main.scrollTop = 0;
-      this.els.body.scrollTop = 0;
     }
-    this.els.title.textContent = view.title;
+    this.els.title.textContent = this.displayMode === 'status' ? 'Ship resources and condition' : view.title;
     this.root.dataset.screen = view.id;
     this.els.layout.dataset.screen = view.id;
+    this.els.layout.dataset.display = this.displayMode;
     document.title = view.title === 'DEAD SIGNAL' ? 'DEAD SIGNAL' : `${view.title} — DEAD SIGNAL`;
     this.els.status.innerHTML = view.status ?? '';
     this.els.status.hidden = !view.status;
@@ -293,10 +300,16 @@ export class App {
     const presentation = this.settings.graphicsEnabled ? view.presentation3d : undefined;
     this.els.layout.classList.toggle('no-hud', !view.status && !presentation);
     this.els.layout.classList.toggle('has-3d', !!presentation);
-    if (view.body !== this.lastBody) {
-      this.els.body.innerHTML = view.body;
-      this.lastBody = view.body;
+    const bodyHtml = this.displayMode === 'status' && view.status
+      ? `<section class="status-details" aria-label="Ship status">${view.status}</section>`
+      : view.body;
+    if (bodyHtml !== this.lastBody) {
+      this.els.body.innerHTML = bodyHtml;
+      this.lastBody = bodyHtml;
+      this.textPage = 0;
     }
+    this.els.body.setAttribute('aria-label', this.displayMode === 'status' ? 'Ship resources and condition' : 'Mission text');
+    this.paginateBody();
     this.els.backdrop.dataset.backdrop = view.backdrop ?? 'deep_space';
     this.stage?.show(presentation, this.settings.reducedMotion);
     const hintOn = !!view.hint;
@@ -305,7 +318,7 @@ export class App {
 
     // The global 'Pause scanning' control is not part of any group, so it does not count here.
     const cap = MAX_SCAN_GROUP;
-    const level = resolveLevel(view.menu, this.menuPath, this.menuPage, cap, view.menuTitle ?? 'Actions');
+    const level = resolveLevel(this.withReadingControls(view), this.menuPath, this.menuPage, cap, view.menuTitle ?? 'Actions');
     const pathChanged = level.path.length !== this.menuPath.length;
     this.menuPath = level.path;
     this.menuPage = level.page;
@@ -322,6 +335,76 @@ export class App {
     this.preferFocus = null;
     this.scanner.refresh({ prefer, reset: entering || pathChanged });
     this.flushAnnouncements(entering ? view.intro : undefined);
+  }
+
+
+  /** Add a switch-scannable reading station without displacing the sixth action
+   * on a full top-level menu (notably the Combat Commit key).
+   */
+  private withReadingControls(view: ScreenView): MenuNode[] {
+    const children: MenuNode[] = [
+      action('__display-log', this.displayMode === 'log'
+        ? `Mission text — page ${this.textPage + 1} of ${this.textPages}`
+        : 'Read mission text', () => this.changeDisplay('log')),
+      action('__display-previous', 'Previous text page', () => this.changeTextPage(-1), {
+        enabled: this.displayMode === 'log' && this.textPage > 0,
+        disabledReason: 'Already on the first page.',
+      }),
+      action('__display-next', 'Next text page', () => this.changeTextPage(1), {
+        enabled: this.displayMode === 'log' && this.textPage < this.textPages - 1,
+        disabledReason: 'Already on the last page.',
+      }),
+      ...(view.status ? [action('__display-status', 'Read ship resources and condition', () => this.changeDisplay('status'))] : []),
+      ...(view.presentation3d ? [action('__display-scene', 'Show 3D view', () => this.changeDisplay('scene'))] : []),
+    ];
+    const reading = group('__display-reading', 'Read text / ship status', children,
+      'See the mission log as pages, or inspect ship resources. No scrolling.');
+    const nodes = [...view.menu];
+    if (nodes.length >= MAX_SCAN_GROUP) {
+      let i = -1;
+      for (let k = nodes.length - 1; k >= 0; k--) {
+        if (nodes[k].kind === 'group') { i = k; break; }
+      }
+      if (i >= 0) {
+        const parent = nodes[i];
+        if (parent.kind === 'group') nodes[i] = { ...parent, children: [...parent.children, reading] };
+        return nodes;
+      }
+    }
+    nodes.push(reading);
+    return nodes;
+  }
+
+  private changeDisplay(mode: 'scene' | 'log' | 'status'): void {
+    if (this.displayMode !== mode) {
+      this.displayMode = mode;
+      this.textPage = 0;
+      this.lastBody = ''; // status and mission text are different content
+    }
+    this.render();
+    this.announce(mode === 'scene' ? 'Three dimensional view.' :
+      mode === 'status' ? 'Ship resources and condition.' :
+        `Mission text, page ${this.textPage + 1} of ${this.textPages}.`);
+  }
+
+  private changeTextPage(direction: -1 | 1): void {
+    this.textPage = Math.max(0, Math.min(this.textPages - 1, this.textPage + direction));
+    this.paginateBody();
+    this.render();
+    this.announce(`Mission text, page ${this.textPage + 1} of ${this.textPages}.`);
+  }
+
+  /** Browser CSS columns wrap at line breaks; the only movement is an immediate,
+   * explicitly selected page jump. There is no user-scrollable text panel.
+   */
+  private paginateBody(): void {
+    const body = this.els.body;
+    const width = body.clientWidth;
+    if (!width || !body.clientHeight) return;
+    this.textPages = Math.max(1, Math.ceil((body.scrollWidth - 1) / width));
+    this.textPage = Math.max(0, Math.min(this.textPage, this.textPages - 1));
+    body.scrollLeft = this.textPage * width;
+    body.scrollTop = 0;
   }
 
   private menuHtml(entries: MenuEntry[], prefix: string, map: Map<string, MenuEntry>): string {
@@ -389,6 +472,7 @@ export class App {
 
   private backLevel(): void {
     const from = this.menuPath.pop();
+    if (from === '__display-reading') this.displayMode = 'scene';
     this.menuPage = 0;
     this.preferFocus = from ?? null;
     this.render();
@@ -430,6 +514,10 @@ export class App {
       if (inModal) return;
       this.menuPath.push(entry.id);
       this.menuPage = 0;
+      if (entry.id === '__display-reading') {
+        this.displayMode = 'log';
+        this.textPage = 0;
+      }
       this.render();
       return;
     }
