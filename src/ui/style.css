@@ -533,3 +533,63 @@ html.hc .viewport { background: #000; border-color: #fff; }
   .sys-table tr { border: 1px solid var(--edge); margin-bottom: 0.4rem; }
   .sys-table td, .sys-table th { border: 0; }
 }
+
+/* DS09-4: 3D view + transcript console + bottom command deck.
+   The existing semantic content, scanning buttons and live region remain in the DOM. */
+.layout.has-3d {
+  grid-template-columns: minmax(0, 1.85fr) minmax(16rem, .9fr);
+  /* Never let the action deck consume the 3D viewport on dense screens. */
+  grid-template-rows: auto minmax(0,1fr) clamp(10rem,28vh,17rem);
+  grid-template-areas: 'top top' 'scene main' 'panel panel';
+}
+.scene-zone { grid-area: scene; min-width:0; min-height:0; overflow:hidden;
+  display:flex; flex-direction:column; position:relative; background:#030a13; }
+.scene-zone[hidden] { display:none !important; }
+.scene-frame { position:relative; flex:1; min-height:12rem; overflow:hidden;
+  background:radial-gradient(ellipse at 50% 55%,#133247,#030912 76%); }
+.scene-frame canvas { display:block; width:100%; height:100%; outline:0; }
+.scene-overlay { position:absolute; left:0; right:0; top:0; pointer-events:none;
+  padding:1rem 1.25rem; background:linear-gradient(#030913df,#03091300); }
+.scene-overlay strong { display:block; color:var(--amber); text-transform:uppercase;
+  letter-spacing:.14em; font-size:clamp(1.1rem,2.4vw,1.75rem); }
+.scene-overlay span { display:block; margin-top:.25rem; font:.78rem var(--mono);
+  color:var(--text); background:#061420d9; width:fit-content; padding:.3rem .5rem; }
+.scene-dialogue { position:absolute; left:1rem; right:1rem; bottom:1rem; margin:0;
+  background:rgba(3,13,23,.94); border:2px solid var(--amber); padding:.8rem 1rem;
+  color:var(--text); max-height:42%; overflow:hidden; font-size:.94rem; }
+.scene-dialogue[hidden] { display:none; }
+.scene-fallback { padding:.65rem 1rem; color:var(--amber); background:#06121b; }
+.scene-fallback[hidden] { display:none; }
+.layout.has-3d > .main { grid-area:main; }
+.layout.has-3d .main .screen-body { padding:.6rem .8rem; }
+.layout.has-3d > .panel { grid-area:panel; overflow:hidden; }
+.layout.has-3d > .panel .menu { overflow-y:auto; min-height:0; }
+.layout.has-3d .panel .menu { display:grid; grid-template-columns:repeat(auto-fit,minmax(13rem,1fr)); gap:.4rem;
+  align-content:start; }
+.layout.has-3d .panel .act { min-width:0; }
+.layout.has-3d .panel .act-label { font-size:1rem; }
+.layout.has-3d .panel .act-desc { font-size:.75rem; }
+.layout.has-3d .panel .console-head { padding-bottom:.3rem; }
+/* Retain original transcript in the main region: never make the canvas the only source. */
+@media (max-width: 920px) {
+  .layout.has-3d { height:auto; min-height:100dvh; grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto minmax(16rem,40vh) minmax(15rem,auto) auto;
+    grid-template-areas:'top' 'scene' 'main' 'panel'; }
+  .layout.has-3d .main { max-height:42vh; }
+  .layout.has-3d .panel { max-height:none; }
+  .scene-overlay { padding:.6rem .8rem; }
+  .scene-dialogue { left:.5rem;right:.5rem;bottom:.5rem; font-size:.8rem; padding:.5rem .7rem; }
+}
+@media (max-width: 540px) {
+  .layout.has-3d .panel .menu { grid-template-columns:1fr; }
+  .layout.has-3d .scene-frame { min-height:14rem; }
+  .layout.has-3d .main { max-height:45vh; }
+}
+html.hc .scene-overlay, html.hc .scene-dialogue { background:#000; color:#fff; }
+html.hc .scene-dialogue { border-color:#ff0; }
+@media (prefers-reduced-motion: reduce) { .scene-zone canvas { transition:none !important; animation:none !important; } }
+
+.layout.has-3d.graphics-online .screen-body .cutaway,
+.layout.has-3d.graphics-online .screen-body .routemap,
+.layout.has-3d.graphics-online .screen-body .bf-ships,
+.layout.has-3d.graphics-online .encounter-view > img.scene { display: none; }

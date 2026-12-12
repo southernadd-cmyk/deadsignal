@@ -268,6 +268,7 @@ export function settingsScreen(back: ScreenFn, backLabel = 'Back'): ScreenFn {
           <dt>Speech</dt><dd>${esc(app.speech.statusText())}</dd>
           <dt>Text size</dt><dd>${s.textSize}px</dd>
           <dt>High contrast</dt><dd>${s.highContrast ? 'On' : 'Off'}</dd>
+          <dt>3D presentation</dt><dd>${s.graphicsEnabled ? 'On' : 'Off (static illustrations)'}</dd>
           <dt>Reduced motion</dt><dd>${s.reducedMotion ? 'On' : 'Off'}</dd>
           <dt>Sound effects</dt><dd>${s.muted ? 'Muted' : Math.round(s.sfxVolume * 100) + '%'}</dd>
           <dt>Hints</dt><dd>${s.hints ? 'On' : 'Off'}</dd>
@@ -340,6 +341,7 @@ export function settingsScreen(back: ScreenFn, backLabel = 'Back'): ScreenFn {
             set({ textSize: next }, `Text size ${next} pixels.`);
           }),
           toggle('highContrast', 'High contrast'),
+          toggle('graphicsEnabled', '3D presentation'),
           toggle('reducedMotion', 'Reduced motion'),
           toggle('hints', 'Hints'),
         ], 'Text size, contrast, motion, hints.'),
