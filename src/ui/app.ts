@@ -23,6 +23,7 @@ import { esc } from './html';
 import type { Sfx } from './sfx';
 import { ArtAudio } from './audio';
 import { PresentationHost } from './presentation3d-host';
+import { buildReadingPages, showReadingPage } from './layout-pages';
 import type { Presentation3D } from './presentation3d';
 
 export interface ScreenView {
@@ -82,6 +83,10 @@ export class App {
   private displayMode: 'scene' | 'log' | 'status' | 'actions' = 'scene';
   private textPage = 0;
   private textPages = 1;
+  private bodyPages: string[] = [];
+  private bodyPageKey = '';
+  private modalContentPages: string[] = [];
+  private modalPageKey = '';
   private readerActive = false;
   private readerReturnFocus: string | null = null;
   private currentView: ScreenView | null = null;
@@ -304,6 +309,7 @@ export class App {
       this.displayMode = this.defaultDisplay(view);
       this.textPage = 0;
       this.lastBody = '';
+      this.bodyPageKey = '';
     } else if (!this.readerActive) {
       const preferred = this.defaultDisplay(view);
       if (this.displayMode !== preferred) {
@@ -329,8 +335,8 @@ export class App {
         ? `<p class="reader-hint"><strong>Hint:</strong> ${esc(view.hint)}</p>${view.body}`
         : view.body;
     if (bodyHtml !== this.lastBody) {
-      this.els.body.innerHTML = bodyHtml;
       this.lastBody = bodyHtml;
+      this.bodyPageKey = '';
       this.textPage = 0;
     }
     this.els.body.setAttribute('aria-label', this.displayMode === 'status' ? 'Ship resources and condition' : 'Mission text');
@@ -438,25 +444,29 @@ export class App {
     this.announce(`Mission text, page ${this.textPage + 1} of ${this.textPages}.`);
   }
 
-  /** Browser CSS columns wrap at line breaks; the only movement is an immediate,
-   * explicitly selected page jump. There is no user-scrollable text panel.
+  /** Each view is a real DOM page. No scrollbar position is used to move text.
+   * Cache source-derived pages until the size, content or font actually changes.
    */
   private paginateBody(): void {
     const body = this.els.body;
-    const width = body.clientWidth;
     const indicator = this.root.querySelector<HTMLElement>('#reader-page-count');
-    if (!width || !body.clientHeight) {
+    if (!body.clientWidth || !body.clientHeight) {
       if (indicator) indicator.textContent = '';
-      return; // inactive content panel on narrow display
+      return;
     }
-    body.style.columnWidth = `${width}px`;
-    const pages = Math.max(1, Math.ceil((body.scrollWidth - 1) / width));
-    this.textPages = Math.min(100, pages);
+    const key = [this.lastBody, body.clientWidth, body.clientHeight,
+      this.settings.textSize, this.settings.highContrast].join('\u001f');
+    if (key !== this.bodyPageKey) {
+      this.bodyPages = buildReadingPages(body, this.lastBody);
+      this.bodyPageKey = key;
+    }
+    this.textPages = this.bodyPages.length;
     this.textPage = Math.max(0, Math.min(this.textPage, this.textPages - 1));
-    body.scrollLeft = this.textPage * width;
-    body.scrollTop = 0;
-    if (indicator) indicator.textContent = this.textPages > 1
-      ? `PAGE ${this.textPage + 1} / ${this.textPages}` : '';
+    showReadingPage(body, this.bodyPages[this.textPage], this.textPage, this.textPages);
+    body.setAttribute('data-current-page', String(this.textPage + 1));
+    body.setAttribute('data-total-pages', String(this.textPages));
+    if (indicator) indicator.textContent =
+      this.textPages > 1 ? `PAGE ${this.textPage + 1} / ${this.textPages}` : '';
   }
 
   private menuHtml(entries: MenuEntry[], prefix: string, map: Map<string, MenuEntry>): string {
@@ -651,6 +661,7 @@ export class App {
     this.modals.push(m);
     this.modalPage = 0;
     this.modalChoicePage = 0;
+    this.modalPageKey = '';
     const el = document.createElement('div');
     el.className = 'modal-backdrop';
     el.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt-${esc(m.id)}" aria-describedby="mb-${esc(m.id)}">
@@ -696,14 +707,21 @@ export class App {
   private paginateModal(): void {
     const el = this.els.modalRoot.lastElementChild as HTMLElement | null;
     const body = el?.querySelector<HTMLElement>('.modal-body');
-    if (!body || !body.clientWidth || !body.clientHeight) return;
-    const width=body.clientWidth;
-    body.style.columnWidth=`${width}px`;
-    this.modalPages=Math.max(1,Math.min(100,Math.ceil((body.scrollWidth-1)/width)));
-    this.modalPage=Math.max(0,Math.min(this.modalPage,this.modalPages-1));
-    body.scrollLeft=this.modalPage*width;
-    body.scrollTop=0;
+    const m = this.modals[this.modals.length - 1];
+    if (!body || !m || !body.clientWidth || !body.clientHeight) return;
+    const key = [m.id, m.body, body.clientWidth, body.clientHeight,
+      this.settings.textSize, this.settings.highContrast].join('\u001f');
+    if (this.modalPageKey !== key) {
+      this.modalContentPages = buildReadingPages(body, m.body);
+      this.modalPageKey = key;
+    }
+    this.modalPages = this.modalContentPages.length;
+    this.modalPage = Math.max(0, Math.min(this.modalPage, this.modalPages - 1));
+    showReadingPage(body, this.modalContentPages[this.modalPage],
+      this.modalPage, this.modalPages);
     body.setAttribute('aria-label', `Message page ${this.modalPage+1} of ${this.modalPages}`);
+    body.dataset.currentPage = String(this.modalPage + 1);
+    body.dataset.totalPages = String(this.modalPages);
   }
 
   updateModalBody(id: string, html: string): void {
@@ -712,7 +730,8 @@ export class App {
     if (!el || !m || m.id !== id) return;
     const b = el.querySelector('.modal-body');
     if (b) {
-      b.innerHTML = html;
+      m.body = html;
+      this.modalPageKey = '';
       this.modalPage=0;
       this.paginateModal();
       this.paintModal();
@@ -731,9 +750,11 @@ export class App {
     this.els.modalRoot.lastElementChild?.remove();
     this.modalPage=0;
     this.modalChoicePage=0;
+    this.modalPageKey = '';
     if (!this.modals.length) this.els.layout.inert = false;
     else {
       (this.els.modalRoot.lastElementChild as HTMLElement).inert = false;
+      this.paginateModal();
       this.paintModal();
     }
     this.scanner.popScope();
@@ -791,6 +812,8 @@ export class App {
     saveSettings(this.storage, this.settings);
     this.sfx.refresh();
     this.applyDisplay();
+    this.bodyPageKey = '';
+    this.modalPageKey = '';
     if (!this.settings.speechEnabled) this.speech.cancel();
     if (prevMode !== this.settings.inputMode) this.scanner.setPaused(false);
     this.scanner.restartTimer();
