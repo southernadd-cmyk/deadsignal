@@ -162,6 +162,18 @@ export class App {
           <div class="scene-frame">
             <canvas id="scene-canvas"></canvas>
             <div class="scene-overlay"><strong id="scene-heading"></strong><span id="scene-subtitle"></span></div>
+            <div id="combat-hud" class="combat-hud" hidden>
+              <div class="combat-readout" data-ship="player">
+                <div class="combat-readout-top"><b>WAYFARER</b><span id="combat-player-value"></span></div>
+                <div class="combat-track" aria-hidden="true"><i id="combat-player-hull"></i></div>
+                <div class="combat-track shield" aria-hidden="true"><i id="combat-player-shield"></i></div>
+              </div>
+              <div class="combat-readout" data-ship="enemy">
+                <div class="combat-readout-top"><b>CONTACT</b><span id="combat-enemy-value"></span></div>
+                <div class="combat-track" aria-hidden="true"><i id="combat-enemy-hull"></i></div>
+                <div class="combat-track shield" aria-hidden="true"><i id="combat-enemy-shield"></i></div>
+              </div>
+            </div>
             <p id="scene-dialogue" class="scene-dialogue" hidden></p>
           </div>
           <p id="scene-fallback" class="scene-fallback" hidden></p>

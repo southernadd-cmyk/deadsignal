@@ -369,7 +369,14 @@ export interface CombatVisualCue {
   actor: 'player' | 'enemy';
   text: string;
   after: CombatVisualSnapshot;
+  /** Legacy visual family for demo fixtures and unknown enemy equipment. */
   weapon?: 'laser' | 'pulse' | 'ion' | 'rail' | 'torpedo' | 'energy';
+  /** Exact equipped player weapon; never inferred by parsing commentary. */
+  weaponId?: string;
+  /** Only when a hull hit actually damaged this subsystem. */
+  targetSystem?: SystemId;
+  /** Source-confirmed transition from working to zero integrity, not an invented effect. */
+  systemDisabled?: boolean;
   outcome?: 'hit' | 'miss' | 'absorbed';
 }
 
