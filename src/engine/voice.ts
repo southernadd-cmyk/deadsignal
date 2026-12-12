@@ -14,7 +14,8 @@
  * action, flagged `voice` so the UI can leave it out of speech when crew voice is off.
  */
 import { ENCOUNTERS } from '../content/encounters';
-import { FIRST_PERSON, N08_TRIGGERS, VOICE_LINES, VOICE_PRIORITY, type VoiceTrigger } from '../content/voice';
+import { FIRST_PERSON, ONCE_PER_STOP, VOICE_LINES, VOICE_PRIORITY, type VoiceTrigger } from '../content/voice';
+import { allHazards, ceilCrewUpkeep } from './core';
 import type { GameAction, GameEvent, GameState } from './types';
 
 interface Happened {
@@ -37,12 +38,20 @@ export function voiceEvents(before: GameState, after: GameState, action: GameAct
     if (c.status === 'down' && b.status === 'ok') out.push({ trigger: 'allyIncapacitated', about: c.id });
     if (c.status === 'ok' && c.fatigue >= 4 && b.fatigue < 4) out.push({ trigger: 'highFatigue', about: c.id });
     if (c.status === 'ok' && c.pendingLevelUps > b.pendingLevelUps) out.push({ trigger: 'levelUp', about: c.id });
+    if (c.status === 'ok' && b.status === 'ok' && c.hp < b.hp) out.push({ trigger: 'crew_injured', about: c.id });
   }
   if (after.ship.oxygen <= 3 && before.ship.oxygen > 3) out.push({ trigger: 'lowOxygen' });
   if (after.ship.hull <= 10 && after.ship.hull > 0 && before.ship.hull > 10) out.push({ trigger: 'lowHull' });
   if (after.stats.enemiesDefeated > before.stats.enemiesDefeated) out.push({ trigger: 'combatVictory' });
   if (after.clues.length > before.clues.length) out.push({ trigger: 'clueDiscovered' });
   if (after.stats.retreats > before.stats.retreats) out.push({ trigger: 'retreat' });
+  // narrative01 N03 (DS09-2): crossings, so they speak once per change, not every jump.
+  if (after.inventory.fuel <= 2 && before.inventory.fuel > 2) out.push({ trigger: 'low_fuel' });
+  const twoJumps = 2 * ceilCrewUpkeep(after);
+  if (after.inventory.supplies < twoJumps && before.inventory.supplies >= twoJumps) out.push({ trigger: 'low_supplies' });
+  const breaches = (x: GameState) => allHazards(x).filter((h) => h.hazard === 'breach').length;
+  if (breaches(after) > breaches(before)) out.push({ trigger: 'hull_breach' });
+  if (after.sectorId !== before.sectorId) out.push({ trigger: 'sector_change' });
   if (!before.combat && after.combat) out.push({ trigger: 'combat_start' });
   if (before.combat && after.combat) {
     if (after.combat.enemy.hull < before.combat.enemy.hull) out.push({ trigger: 'hit_confirmed' });
@@ -72,7 +81,7 @@ export function speak(before: GameState, s: GameState, action: GameAction, event
   for (const t of VOICE_PRIORITY) {
     const h = happened.find((x) => x.trigger === t);
     if (!h) continue;
-    const flavour = N08_TRIGGERS.includes(t);
+    const flavour = ONCE_PER_STOP.includes(t);
     if (flavour && s.voice.at[t] === stop) continue;
     const order = new Map(s.crew.map((c, i) => [c.id, i]));
     const lines = VOICE_LINES[t]

@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "packId": "narrative01",
+  "section": "N01",
+  "records": [
+    {
+      "id": "n01_n01_opening_main_01",
+      "triggerId": "opening_cinematic",
+      "optional": false,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "narrator",
+          "visualDirection": "Medium shot: dormant relay console with dead status lamps",
+          "text": "In 2187, the interstellar relay console went dark mid-log. Long-range traffic stopped at once, while short-range ship radios kept humming on local frequencies."
+        },
+        {
+          "speakerId": "narrator",
+          "visualDirection": "Wide shot: distant orbital stations and scattered hulls",
+          "text": "Settlements still stand and crews still fly, but every harbour now works out its own fuel, rations and repairs without help from across the dark."
+        },
+        {
+          "speakerId": "narrator",
+          "visualDirection": "Establishing shot: salvage ship Wayfarer in open space",
+          "text": "Aboard the salvage ship Wayfarer, ordinary workers keep patched machinery running between wrecks, rationing every tank and spare part."
+        },
+        {
+          "speakerId": "narrator",
+          "visualDirection": "Close shot: signal scope showing a recurring pulse",
+          "text": "Then a faint, repeating signal cuts through the quiet, pointing beyond familiar salvage lanes toward an unanswered source."
+        },
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Cut to crew portrait: engineer at a diagnostic bench",
+          "text": "Relay boards are cold across the sector, Captain, yet this carrier keeps knocking on the receiver as if someone left the latch unbolted."
+        },
+        {
+          "speakerId": "mara",
+          "visualDirection": "Cut to crew portrait: pilot checking star charts",
+          "text": "Fuel and supplies set the limit on how far we reach. Chart the first bearing when you are ready, Captain."
+        }
+      ]
+    },
+    {
+      "id": "n01_n01_opening_tutorial_short_01",
+      "triggerId": "opening_tutorial_short",
+      "optional": false,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "narrator",
+          "visualDirection": "Wide shot: Wayfarer holding station near salvage debris",
+          "text": "In 2187, long-range relays failed while local radios survived. Command the salvage ship Wayfarer, manage fuel, supplies, power and crew, and follow a repeating signal past familiar lanes. Check route costs before you jump, and take your time on every order."
+        }
+      ]
+    },
+    {
+      "id": "n01_n01_title_hook_01",
+      "triggerId": "title_screen_hook",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "narrator",
+          "visualDirection": "Title card over quiet starfield",
+          "text": "Chart a salvage hull through quiet space, ration every spark, and answer a signal nobody claimed."
+        }
+      ]
+    },
+    {
+      "id": "n01_n01_launch_conversation_01",
+      "triggerId": "first_departure_bridge",
+      "optional": false,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "mara",
+          "ivo",
+          "nia"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "mara",
+          "visualDirection": "Cut to pilot station",
+          "text": "Helm trimmed and rangefinders clear. Short-range beacons answer fine; long-range relays stay dead ahead."
+        },
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Cut to engineering readout",
+          "text": "Reactor holds steady capacity. Weapons and engines have priority power, life support is fed, and spare parts are racked."
+        },
+        {
+          "speakerId": "nia",
+          "visualDirection": "Cut to weapons console",
+          "text": "Pulse laser is armed on low draw and shields are up. Tell us what to expect before we open fire."
+        },
+        {
+          "speakerId": "mara",
+          "visualDirection": "Cut to navigation plot",
+          "text": "Every jump burns fuel and crew rations add up. Let us check the nearest bearings before committing."
+        },
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Cut to engineer",
+          "text": "Keep an eye on hull and oxygen when salvage gets rough. I can patch rooms if you give me parts."
+        },
+        {
+          "speakerId": "nia",
+          "visualDirection": "Cut to gunner",
+          "text": "If we run into trouble out there, we can fight smart or pull back early."
+        },
+        {
+          "speakerId": "mara",
+          "visualDirection": "Wide shot: bridge view looking outward",
+          "text": "The repeating signal is logged and the berth is clear. Pick our first route when you are ready, Captain."
+        }
+      ]
+    },
+    {
+      "id": "n01_n01_radio_intro_01",
+      "triggerId": "opening_radio_alt",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "dockmaster",
+          "visualDirection": "Bridge comm panel with amber indicator",
+          "text": "Wayfarer, berth line is clear. Local harbour traffic is running on schedule, though nobody has heard from the outer relays."
+        }
+      ]
+    },
+    {
+      "id": "n01_n01_radio_intro_02",
+      "triggerId": "opening_radio_alt",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "civilian_radio",
+          "visualDirection": "Bridge comm panel; light background interference noted in cue",
+          "text": "Any independent hull on local band: keep your ration count honest and log your own bearings. Nobody is dispatching sweepers today."
+        }
+      ]
+    },
+    {
+      "id": "n01_n01_radio_intro_03",
+      "triggerId": "opening_radio_alt",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "automated_beacon",
+          "visualDirection": "Bridge comm panel displaying a timestamped loop",
+          "text": "Automated buoy on local frequency: relay link offline. Carry your own fuel, water and spares before leaving charted approach."
+        }
+      ]
+    }
+  ]
+}
