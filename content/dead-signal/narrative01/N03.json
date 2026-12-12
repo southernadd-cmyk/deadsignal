@@ -1,0 +1,3175 @@
+{
+  "schemaVersion": 1,
+  "packId": "narrative01",
+  "section": "N03",
+  "records": [
+    {
+      "id": "n01_n03_mara_low_fuel_01",
+      "speakerId": "mara",
+      "triggerId": "low_fuel",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "mara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "mara",
+          "visualDirection": "Helm status: fuel reserve amber",
+          "text": "Fuel reserve is thinning out, Captain. We should hold to short hops until we top off."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_mara_low_fuel_02",
+      "speakerId": "mara",
+      "triggerId": "low_fuel",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "mara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "mara",
+          "visualDirection": "Helm plot: burn margin tight",
+          "text": "Our burn margin is tight. Every extra detoured jump cuts our options later."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_mara_low_supplies_01",
+      "speakerId": "mara",
+      "triggerId": "low_supplies",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "mara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "mara",
+          "visualDirection": "Bridge logistics check",
+          "text": "Supplies are running low for a long transit. Let us plot near a friendly berth if we can."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_mara_low_supplies_02",
+      "speakerId": "mara",
+      "triggerId": "low_supplies",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "mara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "mara",
+          "visualDirection": "Bridge route slate",
+          "text": "Hold stores are getting thin. Better not spend extra shifts idling out here."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_mara_hull_breach_01",
+      "speakerId": "mara",
+      "triggerId": "hull_breach",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "mara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "mara",
+          "visualDirection": "Helm attitude compensation",
+          "text": "Trimming thrust to match the hull loss! Keep the crew clear of vented sections."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_mara_hull_breach_02",
+      "speakerId": "mara",
+      "triggerId": "hull_breach",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "mara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "mara",
+          "visualDirection": "Helm drift warning",
+          "text": "We have got a hull breach! Compensating for thrust drag—watch the bulkheads."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_mara_crew_injured_01",
+      "speakerId": "mara",
+      "triggerId": "crew_injured",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "mara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "mara",
+          "visualDirection": "Helm glance toward crew status",
+          "text": "Someone is hurt on deck. I can hold a steady course while you get aid to them."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_mara_crew_injured_02",
+      "speakerId": "mara",
+      "triggerId": "crew_injured",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "mara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "mara",
+          "visualDirection": "Helm smoothing vector",
+          "text": "Crew injury reported. Smoothing the vector so nobody gets thrown around."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_mara_sector_change_01",
+      "speakerId": "mara",
+      "triggerId": "sector_change",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "mara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "mara",
+          "visualDirection": "New sector sensor sweep",
+          "text": "New sector settled. Running a fresh range sweep and logging the local drift lines."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_mara_sector_change_02",
+      "speakerId": "mara",
+      "triggerId": "sector_change",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "mara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "mara",
+          "visualDirection": "Helm updating bearings",
+          "text": "We are across the threshold. Charts are updated for this stretch of space."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_mara_victory_01",
+      "speakerId": "mara",
+      "triggerId": "victory",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "mara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "mara",
+          "visualDirection": "Helm checking drive readiness",
+          "text": "Threat cleared and the helm is whole. Ready to chart our next move when you are."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_mara_victory_02",
+      "speakerId": "mara",
+      "triggerId": "victory",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "mara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "mara",
+          "visualDirection": "Helm standing down from combat trim",
+          "text": "Clean exit and the ship is still steering true. Good work on all stations."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_ivo_low_fuel_01",
+      "speakerId": "ivo",
+      "triggerId": "low_fuel",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "ivo"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Engineering gauge: fuel low",
+          "text": "Fuel tanks are running low, Captain. Keep heavy thrust bursts short until we refuel."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_ivo_low_fuel_02",
+      "speakerId": "ivo",
+      "triggerId": "low_fuel",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "ivo"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Engineering feed line readout",
+          "text": "Feed lines are getting thin on fuel. I can trim idle draw a bit, not miracles."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_ivo_low_supplies_01",
+      "speakerId": "ivo",
+      "triggerId": "low_supplies",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "ivo"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Parts locker check",
+          "text": "Supplies and spares are running low. We should hold back on wasteful patches if we can."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_ivo_low_supplies_02",
+      "speakerId": "ivo",
+      "triggerId": "low_supplies",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "ivo"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Engineering stores tally",
+          "text": "Stores are getting tight. Every spare gasket matters when nobody is shipping extras."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_ivo_hull_breach_01",
+      "speakerId": "ivo",
+      "triggerId": "hull_breach",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "ivo"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Engineering containment alert",
+          "text": "Hull breach on the board! Sealing the compartment and routing patch gear now."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_ivo_hull_breach_02",
+      "speakerId": "ivo",
+      "triggerId": "hull_breach",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "ivo"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Engineering pressure drop",
+          "text": "We have got a hull breach! Give me spare parts and I will get a seal over it fast."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_ivo_crew_injured_01",
+      "speakerId": "ivo",
+      "triggerId": "crew_injured",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "ivo"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Engineering deck check",
+          "text": "Crew member injured! Someone get them to medical while I lock down loose gear here."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_ivo_crew_injured_02",
+      "speakerId": "ivo",
+      "triggerId": "crew_injured",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "ivo"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Engineering safety cutoff",
+          "text": "Hurt crew on deck! Cutting power to hot lines near the injury zone."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_ivo_sector_change_01",
+      "speakerId": "ivo",
+      "triggerId": "sector_change",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "ivo"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Engineering post-jump check",
+          "text": "Post-jump check clean. Reactor and coolant loops settled nicely in the new sector."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_ivo_sector_change_02",
+      "speakerId": "ivo",
+      "triggerId": "sector_change",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "ivo"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Engineering bus verification",
+          "text": "Jump complete. Power buses are balanced and ready for whatever sits out here."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_ivo_victory_01",
+      "speakerId": "ivo",
+      "triggerId": "victory",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "ivo"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Engineering relief valve hiss",
+          "text": "Still running in one piece! Let me check the seals before the next stress test."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_ivo_victory_02",
+      "speakerId": "ivo",
+      "triggerId": "victory",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "ivo"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Engineering log entry",
+          "text": "The old girl held together again. Logging the fault counts and patching what took a knock."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_nia_low_fuel_01",
+      "speakerId": "nia",
+      "triggerId": "low_fuel",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "nia"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "nia",
+          "visualDirection": "Weapons console: fuel low",
+          "text": "Fuel is getting low. No chasing runners into deep space if we cannot get back."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_nia_low_fuel_02",
+      "speakerId": "nia",
+      "triggerId": "low_fuel",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "nia"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "nia",
+          "visualDirection": "Gunnery power draw check",
+          "text": "Low fuel means every burn counts. Tell me if you want me to hold fire and save charge."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_nia_low_supplies_01",
+      "speakerId": "nia",
+      "triggerId": "low_supplies",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "nia"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "nia",
+          "visualDirection": "Weapons deck supply check",
+          "text": "Supplies are running thin. We should make every shot count and avoid drawn-out scrapes."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_nia_low_supplies_02",
+      "speakerId": "nia",
+      "triggerId": "low_supplies",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "nia"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "nia",
+          "visualDirection": "Gunnery targeting posture",
+          "text": "We are short on supplies. Controlled bursts and smart timing beat blasting away blindly."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_nia_hull_breach_01",
+      "speakerId": "nia",
+      "triggerId": "hull_breach",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "nia"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "nia",
+          "visualDirection": "Gunnery firing arc adjustment",
+          "text": "Hull breached! Keeping my firing arc clean so we do not rattle a torn frame."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_nia_hull_breach_02",
+      "speakerId": "nia",
+      "triggerId": "hull_breach",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "nia"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "nia",
+          "visualDirection": "Gunnery shield check",
+          "text": "We took a hull breach! Watch the weak side and call the next move sharp."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_nia_crew_injured_01",
+      "speakerId": "nia",
+      "triggerId": "crew_injured",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "nia"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "nia",
+          "visualDirection": "Gunnery covering fire posture",
+          "text": "Crew member down! I will hold the line here so someone can get to them."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_nia_crew_injured_02",
+      "speakerId": "nia",
+      "triggerId": "crew_injured",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "nia"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "nia",
+          "visualDirection": "Gunnery target focus",
+          "text": "Someone is injured! Pressing the threat so they stop hitting our deck."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_nia_sector_change_01",
+      "speakerId": "nia",
+      "triggerId": "sector_change",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "nia"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "nia",
+          "visualDirection": "Gunnery perimeter scan",
+          "text": "Arrived in the new sector. Sweeping the perimeter and keeping weapons on standby."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_nia_sector_change_02",
+      "speakerId": "nia",
+      "triggerId": "sector_change",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "nia"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "nia",
+          "visualDirection": "Gunnery capacitor check",
+          "text": "New sector clear on initial sweep. Capacitors topped and eyes open."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_nia_victory_01",
+      "speakerId": "nia",
+      "triggerId": "victory",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "nia"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "nia",
+          "visualDirection": "Gunnery standing down",
+          "text": "Target neutralized and crew safe. Standing down to patrol watch."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_nia_victory_02",
+      "speakerId": "nia",
+      "triggerId": "victory",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "nia"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "nia",
+          "visualDirection": "Gunnery venting heat",
+          "text": "That settled it cleanly. No wasted shots and everyone still standing."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_elias_low_fuel_01",
+      "speakerId": "elias",
+      "triggerId": "low_fuel",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "elias"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "elias",
+          "visualDirection": "Medical bay check on fuel margin",
+          "text": "Fuel is running low. A long stranded drift is hard on tired bodies, so let us plan carefully."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_elias_low_fuel_02",
+      "speakerId": "elias",
+      "triggerId": "low_fuel",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "elias"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "elias",
+          "visualDirection": "Medical note on cabin warmth",
+          "text": "We are getting low on fuel. Keep cabin temperatures steady if we have to conserve."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_elias_low_supplies_01",
+      "speakerId": "elias",
+      "triggerId": "low_supplies",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "elias"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "elias",
+          "visualDirection": "Medical kit inventory check",
+          "text": "Supplies are getting low. Stretch rations and dressings carefully until we can restock."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_elias_low_supplies_02",
+      "speakerId": "elias",
+      "triggerId": "low_supplies",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "elias"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "elias",
+          "visualDirection": "Medical bay crew fatigue watch",
+          "text": "Running thin on supplies. I am watching who is skipping meals or losing sleep."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_elias_hull_breach_01",
+      "speakerId": "elias",
+      "triggerId": "hull_breach",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "elias"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "elias",
+          "visualDirection": "Medical bay trauma readiness",
+          "text": "Hull breach! Keep clear of depressurizing bays and brace for impact injuries."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_elias_hull_breach_02",
+      "speakerId": "elias",
+      "triggerId": "hull_breach",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "elias"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "elias",
+          "visualDirection": "Medical kit unlatched",
+          "text": "Breach reported! Trauma packs are ready if flying debris catches anyone."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_elias_crew_injured_01",
+      "speakerId": "elias",
+      "triggerId": "crew_injured",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "elias"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "elias",
+          "visualDirection": "Medical triage call",
+          "text": "Crew injured! Bring them to medical right away—I have got them."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_elias_crew_injured_02",
+      "speakerId": "elias",
+      "triggerId": "crew_injured",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "elias"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "elias",
+          "visualDirection": "Medical bay steady cadence",
+          "text": "Injury on deck. Stay calm, keep pressure on bleeding, and bring them in."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_elias_sector_change_01",
+      "speakerId": "elias",
+      "triggerId": "sector_change",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "elias"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "elias",
+          "visualDirection": "Medical bay post-jump check",
+          "text": "New sector reached. Everyone strapped in cleanly and feeling steady?"
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_elias_sector_change_02",
+      "speakerId": "elias",
+      "triggerId": "sector_change",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "elias"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "elias",
+          "visualDirection": "Medical bay air quality check",
+          "text": "Transition complete. Air scrubbers are holding steady in the new sector."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_elias_victory_01",
+      "speakerId": "elias",
+      "triggerId": "victory",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "elias"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "elias",
+          "visualDirection": "Medical bay exhale",
+          "text": "Still breathing and accounted for. Take a breath where you can, crew."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_elias_victory_02",
+      "speakerId": "elias",
+      "triggerId": "victory",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "elias"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "elias",
+          "visualDirection": "Medical bay restocking tray",
+          "text": "Fight over and nobody lost. Come get checked if a bump hurts more now."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_sana_low_fuel_01",
+      "speakerId": "sana",
+      "triggerId": "low_fuel",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "sana"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "sana",
+          "visualDirection": "Route chart: fuel low",
+          "text": "Fuel is getting thin. Let us pick currents that carry us instead of fighting them."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_sana_low_fuel_02",
+      "speakerId": "sana",
+      "triggerId": "low_fuel",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "sana"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "sana",
+          "visualDirection": "Drift lane fuel note",
+          "text": "Low fuel margin here. Short, clean hops beat gambling on a long shortcut."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_sana_low_supplies_01",
+      "speakerId": "sana",
+      "triggerId": "low_supplies",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "sana"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "sana",
+          "visualDirection": "Chart supply check",
+          "text": "Supplies are running low. We should steer toward stations or salvage with clear payoff."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_sana_low_supplies_02",
+      "speakerId": "sana",
+      "triggerId": "low_supplies",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "sana"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "sana",
+          "visualDirection": "Route planning low stores",
+          "text": "Stores are getting light. No sense wandering blind when rations are tight."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_sana_hull_breach_01",
+      "speakerId": "sana",
+      "triggerId": "hull_breach",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "sana"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "sana",
+          "visualDirection": "Hull breach alert at station",
+          "text": "Hull breach! Keep clear of debris eddies and patch it before we jump."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_sana_hull_breach_02",
+      "speakerId": "sana",
+      "triggerId": "hull_breach",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "sana"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "sana",
+          "visualDirection": "Hull pressure warning",
+          "text": "We have got a breach! Watch the outer skin—we cannot afford a ragged hull out here."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_sana_crew_injured_01",
+      "speakerId": "sana",
+      "triggerId": "crew_injured",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "sana"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "sana",
+          "visualDirection": "Crew injury callout",
+          "text": "Someone is injured! Get them tended fast—nobody gets left behind in the drift."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_sana_crew_injured_02",
+      "speakerId": "sana",
+      "triggerId": "crew_injured",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "sana"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "sana",
+          "visualDirection": "Steady lane holding",
+          "text": "Crew injury on board. I will hold a clean line while they get care."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_sana_sector_change_01",
+      "speakerId": "sana",
+      "triggerId": "sector_change",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "sana"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "sana",
+          "visualDirection": "Reading new drift lines",
+          "text": "New sector under keel. Reading the local drift lines now to see how they run."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_sana_sector_change_02",
+      "speakerId": "sana",
+      "triggerId": "sector_change",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "sana"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "sana",
+          "visualDirection": "Chart annotation on arrival",
+          "text": "Crossed into the next sector. Marking hazards and safe pockets as we go."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_sana_victory_01",
+      "speakerId": "sana",
+      "triggerId": "victory",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "sana"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "sana",
+          "visualDirection": "Charting next leg",
+          "text": "Lane is clear again. Ready to set the next bearing when you give the word."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_sana_victory_02",
+      "speakerId": "sana",
+      "triggerId": "victory",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "sana"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "sana",
+          "visualDirection": "Logging safe passage",
+          "text": "We came through clean. Another stretch logged without a toll paid."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_tomas_low_fuel_01",
+      "speakerId": "tomas",
+      "triggerId": "low_fuel",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "tomas"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "tomas",
+          "visualDirection": "Salvage deck fuel check",
+          "text": "Fuel is getting low. No long joyrides past wrecks until we top up."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_tomas_low_fuel_02",
+      "speakerId": "tomas",
+      "triggerId": "low_fuel",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "tomas"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "tomas",
+          "visualDirection": "Spanner resting on rail",
+          "text": "We are running low on fuel. Keep the hops tight and save the burn."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_tomas_low_supplies_01",
+      "speakerId": "tomas",
+      "triggerId": "low_supplies",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "tomas"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "tomas",
+          "visualDirection": "Salvage bin check",
+          "text": "Supplies are getting low. Time to look sharp for clean parts we can actually use."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_tomas_low_supplies_02",
+      "speakerId": "tomas",
+      "triggerId": "low_supplies",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "tomas"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "tomas",
+          "visualDirection": "Tool rack check",
+          "text": "Low on supplies. I will keep the tools oiled and avoid burning extra stock."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_tomas_hull_breach_01",
+      "speakerId": "tomas",
+      "triggerId": "hull_breach",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "tomas"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "tomas",
+          "visualDirection": "Grabbing patch plate",
+          "text": "Hull breach! Point me at the tear and pass a plate—we can patch it."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_tomas_hull_breach_02",
+      "speakerId": "tomas",
+      "triggerId": "hull_breach",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "tomas"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "tomas",
+          "visualDirection": "Hull warning on deck",
+          "text": "We have got a breach! Watch loose metal in the lane and get a seal on it."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_tomas_crew_injured_01",
+      "speakerId": "tomas",
+      "triggerId": "crew_injured",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "tomas"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "tomas",
+          "visualDirection": "Deck check for injured crew",
+          "text": "Someone is hurt! Clear the deck around them and get them help."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_tomas_crew_injured_02",
+      "speakerId": "tomas",
+          "triggerId": "crew_injured",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "tomas"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "tomas",
+          "visualDirection": "Securing heavy gear",
+          "text": "Crew injured! I am locking down heavy gear so nobody else takes a hit."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_tomas_sector_change_01",
+      "speakerId": "tomas",
+      "triggerId": "sector_change",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "tomas"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "tomas",
+          "visualDirection": "Scanning new sector debris",
+          "text": "New sector. Plenty of old hulls out here—let us see what is worth hauling."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_tomas_sector_change_02",
+      "speakerId": "tomas",
+      "triggerId": "sector_change",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "tomas"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "tomas",
+          "visualDirection": "Testing deck footing post-jump",
+          "text": "Jump settled. Deck plates are solid and tools are racked."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_tomas_victory_01",
+      "speakerId": "tomas",
+      "triggerId": "victory",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "tomas"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "tomas",
+          "visualDirection": "Wiping spanner clean",
+          "text": "We came out ahead! Now let us see what useful parts are left behind."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_tomas_victory_02",
+      "speakerId": "tomas",
+      "triggerId": "victory",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "tomas"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "tomas",
+          "visualDirection": "Checking frame integrity",
+          "text": "Good scrap and no one down. Hard to beat a haul like that."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_vesper_low_fuel_01",
+      "speakerId": "vesper",
+      "triggerId": "low_fuel",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "vesper"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "vesper",
+          "visualDirection": "Note on dock bargaining leverage",
+          "text": "Fuel is running low. Negotiating from an empty tank gives the other side leverage."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_vesper_low_fuel_02",
+      "speakerId": "vesper",
+      "triggerId": "low_fuel",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "vesper"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "vesper",
+          "visualDirection": "Checking fuel margin",
+          "text": "Low fuel reserve. Let us plan our next stop before we lose bargaining room."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_vesper_low_supplies_01",
+      "speakerId": "vesper",
+      "triggerId": "low_supplies",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "vesper"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "vesper",
+          "visualDirection": "Checking cargo manifest",
+          "text": "Supplies are getting low. Watch the terms on any trade—desperation invites bad clauses."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_vesper_low_supplies_02",
+      "speakerId": "vesper",
+      "triggerId": "low_supplies",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "vesper"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "vesper",
+          "visualDirection": "Supply count note",
+          "text": "Running thin on supplies. We should keep our margin clean and steady."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_vesper_hull_breach_01",
+      "speakerId": "vesper",
+      "triggerId": "hull_breach",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "vesper"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "vesper",
+          "visualDirection": "Hull breach warning",
+          "text": "Hull breach! Clear the affected deck and get a seal on it right away."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_vesper_hull_breach_02",
+      "speakerId": "vesper",
+      "triggerId": "hull_breach",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "vesper"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "vesper",
+          "visualDirection": "Securing loose papers and gear",
+          "text": "We have got a breach! Keep clear of the seal line until containment holds."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_vesper_crew_injured_01",
+      "speakerId": "vesper",
+      "triggerId": "crew_injured",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "vesper"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "vesper",
+          "visualDirection": "Crew injury notice",
+          "text": "Someone is injured! Get them to medical and keep the aisle clear."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_vesper_crew_injured_02",
+      "speakerId": "vesper",
+      "triggerId": "crew_injured",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "vesper"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "vesper",
+          "visualDirection": "Deck assistance check",
+          "text": "Crew member hurt. Make sure they get care without crowding the response."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_vesper_sector_change_01",
+      "speakerId": "vesper",
+      "triggerId": "sector_change",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "vesper"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "vesper",
+          "visualDirection": "Checking local station claims",
+          "text": "New sector reached. Let us see who claims jurisdiction here and on what terms."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_vesper_sector_change_02",
+      "speakerId": "vesper",
+      "triggerId": "sector_change",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "vesper"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "vesper",
+          "visualDirection": "Logging sector arrival",
+          "text": "Arrived in the new sector. Good time to review what we have and what we need."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_vesper_victory_01",
+      "speakerId": "vesper",
+      "triggerId": "victory",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "vesper"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "vesper",
+          "visualDirection": "Filing post-incident log",
+          "text": "Resolved cleanly and the crew is whole. That gives us solid footing to move on."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_vesper_victory_02",
+      "speakerId": "vesper",
+      "triggerId": "victory",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "vesper"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "vesper",
+          "visualDirection": "Calm follow-through",
+          "text": "Threat handled without losing our edge. Let us keep our terms just as clear."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_rafi_low_fuel_01",
+      "speakerId": "rafi",
+      "triggerId": "low_fuel",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "rafi"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "rafi",
+          "visualDirection": "Power bus fuel check",
+          "text": "Fuel is getting low. I am trimming non-essential load so we do not waste a drop."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_rafi_low_fuel_02",
+      "speakerId": "rafi",
+      "triggerId": "low_fuel",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "rafi"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "rafi",
+          "visualDirection": "Bus draw readout",
+          "text": "Low fuel on the meter. Tell me which bus to shed if we need to stretch range."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_rafi_low_supplies_01",
+      "speakerId": "rafi",
+      "triggerId": "low_supplies",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "rafi"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "rafi",
+          "visualDirection": "Breaker panel check",
+          "text": "Supplies are running low. Keep circuit cycling gentle so we do not burn extra parts."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_rafi_low_supplies_02",
+      "speakerId": "rafi",
+      "triggerId": "low_supplies",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "rafi"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "rafi",
+          "visualDirection": "Stores check",
+          "text": "We are low on supplies. I will watch thermal draw closely so gear lasts."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_rafi_hull_breach_01",
+      "speakerId": "rafi",
+      "triggerId": "hull_breach",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "rafi"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "rafi",
+          "visualDirection": "Isolating bus near breach",
+          "text": "Hull breach! Isolating live circuits in that section right now."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_rafi_hull_breach_02",
+      "speakerId": "rafi",
+      "triggerId": "hull_breach",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "rafi"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "rafi",
+          "visualDirection": "Rerouting emergency bus",
+          "text": "We have got a breach! Rerouting power around the damaged line."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_rafi_crew_injured_01",
+      "speakerId": "rafi",
+      "triggerId": "crew_injured",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "rafi"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "rafi",
+          "visualDirection": "Checking corridor lighting and power",
+          "text": "Crew injured! Lighting and hatches on that route are clear—get them through."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_rafi_crew_injured_02",
+      "speakerId": "rafi",
+      "triggerId": "crew_injured",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "rafi"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "rafi",
+          "visualDirection": "Power panel check",
+          "text": "Someone is hurt! Let me know if you need medical bay power boosted."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_rafi_sector_change_01",
+      "speakerId": "rafi",
+      "triggerId": "sector_change",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "rafi"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "rafi",
+          "visualDirection": "Bus voltage steady post-jump",
+          "text": "New sector reached. Bus voltage held steady through the jump."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_rafi_sector_change_02",
+      "speakerId": "rafi",
+      "triggerId": "sector_change",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "rafi"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "rafi",
+          "visualDirection": "Checking auxiliary load",
+          "text": "Transition complete. Auxiliary loads are settled and ready."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_rafi_victory_01",
+      "speakerId": "rafi",
+      "triggerId": "victory",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "rafi"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "rafi",
+          "visualDirection": "Logging bus performance",
+          "text": "Breakers stayed in and the ship made it through! Logging the numbers now."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_rafi_victory_02",
+      "speakerId": "rafi",
+      "triggerId": "victory",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "rafi"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "rafi",
+          "visualDirection": "Breathing out at panel",
+          "text": "All clear and power held steady. Good run, everyone."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_amara_low_fuel_01",
+      "speakerId": "amara",
+      "triggerId": "low_fuel",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "amara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "amara",
+          "visualDirection": "Quiet counsel on fuel reserve",
+          "text": "Fuel is running low, Captain. Best to set clear priorities before the margin narrows further."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_amara_low_fuel_02",
+      "speakerId": "amara",
+      "triggerId": "low_fuel",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "amara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "amara",
+          "visualDirection": "Observing fuel gauge",
+          "text": "We have got a light fuel reserve. Keep every burn purposeful."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_amara_low_supplies_01",
+      "speakerId": "amara",
+      "triggerId": "low_supplies",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "amara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "amara",
+          "visualDirection": "Checking crew morale and rations",
+          "text": "Supplies are getting low. Share the count plainly with the crew so nobody guesses."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_amara_low_supplies_02",
+      "speakerId": "amara",
+      "triggerId": "low_supplies",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "amara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "amara",
+          "visualDirection": "Calm assessment of stores",
+          "text": "Low supplies test patience first. Steady pacing keeps tempers even."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_amara_hull_breach_01",
+      "speakerId": "amara",
+      "triggerId": "hull_breach",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "amara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "amara",
+          "visualDirection": "Calm call during breach",
+          "text": "Hull breach! Keep voices even and clear the damaged bay."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_amara_hull_breach_02",
+      "speakerId": "amara",
+      "triggerId": "hull_breach",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "amara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "amara",
+          "visualDirection": "Steady posture during hull loss",
+          "text": "Breach on the hull. Work the containment steps in order."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_amara_crew_injured_01",
+      "speakerId": "amara",
+      "triggerId": "crew_injured",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "amara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "amara",
+          "visualDirection": "Focused concern for injured crew",
+          "text": "Someone is injured. Tend to them first—the ship can wait a beat."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_amara_crew_injured_02",
+      "speakerId": "amara",
+      "triggerId": "crew_injured",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "amara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "amara",
+          "visualDirection": "Supporting crew aid",
+          "text": "Crew injury reported. Make sure they are not rushed back to duty too soon."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_amara_sector_change_01",
+      "speakerId": "amara",
+      "triggerId": "sector_change",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "amara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "amara",
+          "visualDirection": "Observing new sector",
+          "text": "New sector ahead. Take a moment to read the room before moving."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_amara_sector_change_02",
+      "speakerId": "amara",
+      "triggerId": "sector_change",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "amara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "amara",
+          "visualDirection": "Settling into new sector",
+          "text": "We have crossed into fresh space. Keep the crew grounded."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_amara_victory_01",
+      "speakerId": "amara",
+      "triggerId": "victory",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "amara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "amara",
+          "visualDirection": "Quiet nod after combat",
+          "text": "Everyone came through. That is the measure that matters."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_amara_victory_02",
+      "speakerId": "amara",
+      "triggerId": "victory",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "amara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "amara",
+          "visualDirection": "Steady reflection",
+          "text": "Stand down with care, Captain. Good work all around."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_dax_low_fuel_01",
+      "speakerId": "dax",
+      "triggerId": "low_fuel",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "dax"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "dax",
+          "visualDirection": "Checking extraction margin",
+          "text": "Fuel is running low. Do not get pinned down somewhere we cannot burn out of."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_dax_low_fuel_02",
+      "speakerId": "dax",
+      "triggerId": "low_fuel",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "dax"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "dax",
+          "visualDirection": "Low fuel note",
+          "text": "Low fuel means keeping our exit lane open. Pick spots carefully."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_dax_low_supplies_01",
+      "speakerId": "dax",
+      "triggerId": "low_supplies",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "dax"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "dax",
+          "visualDirection": "Pack check on low supplies",
+          "text": "Supplies are getting low. Keep gear light and do not burn extra rounds."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_dax_low_supplies_02",
+      "speakerId": "dax",
+      "triggerId": "low_supplies",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "dax"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "dax",
+          "visualDirection": "Ration check",
+          "text": "Low on supplies. Short shifts and clean exits help us stretch what we have."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_dax_hull_breach_01",
+      "speakerId": "dax",
+      "triggerId": "hull_breach",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "dax"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "dax",
+          "visualDirection": "Perimeter check on breach",
+          "text": "Hull breach! Move people out of the line of fire and seal the gap."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_dax_hull_breach_02",
+      "speakerId": "dax",
+      "triggerId": "hull_breach",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "dax"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "dax",
+          "visualDirection": "Deck brace during breach",
+          "text": "We have got a breach! Keep hands clear of venting edges and hold steady."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_dax_crew_injured_01",
+      "speakerId": "dax",
+      "triggerId": "crew_injured",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "dax"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "dax",
+          "visualDirection": "Covering injured crew",
+          "text": "Crew injured! Covering the lane while they get pulled back."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_dax_crew_injured_02",
+      "speakerId": "dax",
+      "triggerId": "crew_injured",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "dax"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "dax",
+          "visualDirection": "Clearing way to medical",
+          "text": "Someone is hit! Keep the passage open and get them to medical."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_dax_sector_change_01",
+      "speakerId": "dax",
+      "triggerId": "sector_change",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "dax"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "dax",
+          "visualDirection": "Scanning new approach",
+          "text": "New sector. Watching the approaches for anyone waiting in the dark."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_dax_sector_change_02",
+      "speakerId": "dax",
+      "triggerId": "sector_change",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "dax"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "dax",
+          "visualDirection": "Post-jump perimeter check",
+          "text": "Arrived clean. Perimeter looks quiet for now, stay sharp."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_dax_victory_01",
+      "speakerId": "dax",
+      "triggerId": "victory",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "dax"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "dax",
+          "visualDirection": "Lowered guard after clear",
+          "text": "Lane is clear and everyone is walking. Good extraction."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_dax_victory_02",
+      "speakerId": "dax",
+      "triggerId": "victory",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "dax"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "dax",
+          "visualDirection": "Standing down watch",
+          "text": "No needless fight and the crew made it through. Ready for the next leg."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_lyra_low_fuel_01",
+      "speakerId": "lyra",
+      "triggerId": "low_fuel",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "lyra"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "lyra",
+          "visualDirection": "Scope check on fuel reserve",
+          "text": "Fuel is getting low. We have got limited range left if we want to chase a weak trace."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_lyra_low_fuel_02",
+      "speakerId": "lyra",
+      "triggerId": "low_fuel",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "lyra"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "lyra",
+          "visualDirection": "Log note on fuel margin",
+          "text": "Low fuel on the board. Let us pick bearings that do not leave us stranded mid-scan."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_lyra_low_supplies_01",
+      "speakerId": "lyra",
+      "triggerId": "low_supplies",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "lyra"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "lyra",
+          "visualDirection": "Sensor station low supplies",
+          "text": "Supplies are running low. Keep sensor runs focused so we do not burn extra hours."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_lyra_low_supplies_02",
+      "speakerId": "lyra",
+      "triggerId": "low_supplies",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "lyra"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "lyra",
+          "visualDirection": "Supply check",
+          "text": "Stores are getting thin. Better log what we have and plan the next stop."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_lyra_hull_breach_01",
+      "speakerId": "lyra",
+      "triggerId": "hull_breach",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "lyra"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "lyra",
+          "visualDirection": "Securing scope during breach",
+          "text": "Hull breach! Clear that bay and get it sealed before pressure drops further."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_lyra_hull_breach_02",
+      "speakerId": "lyra",
+      "triggerId": "hull_breach",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "lyra"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "lyra",
+          "visualDirection": "Breach alert on monitor",
+          "text": "We have got a breach! Watch the venting section—data can wait a moment."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_lyra_crew_injured_01",
+      "speakerId": "lyra",
+      "triggerId": "crew_injured",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "lyra"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "lyra",
+          "visualDirection": "Looking up from console",
+          "text": "Someone is injured! Get them tended right away—we can run the trace after."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_lyra_crew_injured_02",
+      "speakerId": "lyra",
+      "triggerId": "crew_injured",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "lyra"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "lyra",
+          "visualDirection": "Crew injury check",
+          "text": "Crew injury reported. Make sure they get help first."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_lyra_sector_change_01",
+      "speakerId": "lyra",
+      "triggerId": "sector_change",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "lyra"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "lyra",
+          "visualDirection": "Listening for signal shifts",
+          "text": "New sector. Listening across the bands to see if the signal pattern shifts here."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_lyra_sector_change_02",
+      "speakerId": "lyra",
+      "triggerId": "sector_change",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "lyra"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "lyra",
+          "visualDirection": "Logging new sector baseline",
+          "text": "Jump complete. Capturing a clean background baseline in the new sector."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_lyra_victory_01",
+      "speakerId": "lyra",
+      "triggerId": "victory",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "lyra"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "lyra",
+          "visualDirection": "Saving clean trace",
+          "text": "Threat cleared and the instruments are still live. Saving this trace now."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_lyra_victory_02",
+      "speakerId": "lyra",
+      "triggerId": "victory",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "lyra"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "lyra",
+          "visualDirection": "Noting outcome in log",
+          "text": "We came through intact. Adding a clean line to the observation log."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_kit_low_fuel_01",
+      "speakerId": "kit",
+      "triggerId": "low_fuel",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "kit"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "kit",
+          "visualDirection": "Comms check on low fuel",
+          "text": "Fuel is getting low. Let us keep our range honest so we can answer hails in person."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_kit_low_fuel_02",
+      "speakerId": "kit",
+      "triggerId": "low_fuel",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "kit"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "kit",
+          "visualDirection": "Low fuel note",
+          "text": "Low fuel reserve. Better not drift too far off reachable channels."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_kit_low_supplies_01",
+      "speakerId": "kit",
+      "triggerId": "low_supplies",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "kit"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "kit",
+          "visualDirection": "Supply check on comms deck",
+          "text": "Supplies are getting low. Let us pass the word straight and watch what we spend."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_kit_low_supplies_02",
+      "speakerId": "kit",
+      "triggerId": "low_supplies",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "kit"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "kit",
+          "visualDirection": "Stores check",
+          "text": "Running thin on supplies. Worth checking nearby traffic for trade or aid."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_kit_hull_breach_01",
+      "speakerId": "kit",
+      "triggerId": "hull_breach",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "kit"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "kit",
+          "visualDirection": "Comms alert on breach",
+          "text": "Hull breach! Clear the venting section and get it sealed quick."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_kit_hull_breach_02",
+      "speakerId": "kit",
+      "triggerId": "hull_breach",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "kit"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "kit",
+          "visualDirection": "Breach warning",
+          "text": "We have got a breach! Watch the bulkheads and keep the line open."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_kit_crew_injured_01",
+      "speakerId": "kit",
+      "triggerId": "crew_injured",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "kit"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "kit",
+          "visualDirection": "Calling for medical aid",
+          "text": "Someone is injured! Get them to medical and keep the channel clear."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_kit_crew_injured_02",
+      "speakerId": "kit",
+      "triggerId": "crew_injured",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "kit"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "kit",
+          "visualDirection": "Crew injury check",
+          "text": "Crew injury on deck. Let us make sure they get looked after right away."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_kit_sector_change_01",
+      "speakerId": "kit",
+      "triggerId": "sector_change",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "kit"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "kit",
+          "visualDirection": "Scanning local bands",
+          "text": "New sector. Scanning local radio bands to hear who is talking out here."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_kit_sector_change_02",
+      "speakerId": "kit",
+      "triggerId": "sector_change",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "kit"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "kit",
+          "visualDirection": "Logging local frequencies",
+          "text": "Crossed into fresh space. Open bands are quiet for the moment."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_kit_victory_01",
+      "speakerId": "kit",
+      "triggerId": "victory",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "kit"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "kit",
+          "visualDirection": "Checking comm line clear",
+          "text": "All clear and everyone is safe. Good to have steady air again."
+        }
+      ]
+    },
+    {
+      "id": "n01_n03_kit_victory_02",
+      "speakerId": "kit",
+      "triggerId": "victory",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [
+          "kit"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "kit",
+          "visualDirection": "Logging safe finish",
+          "text": "That passed cleanly. Ready to pick up the next signal when you are."
+        }
+      ]
+    }
+  ]
+}

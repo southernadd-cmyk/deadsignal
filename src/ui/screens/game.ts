@@ -5,7 +5,9 @@ import { PERKS, TRAITS } from '../../content/crew';
 import { SECTORS, nodeName } from '../../content/sectors';
 import { CAMPAIGN, CAMPAIGN_CLUES, ENDING_VARIANTS, FINALE_ID } from '../../content/campaign';
 import { RADIO_GLOSSARY } from '../../content/narrative';
-import { defeatLines, encounterLines, epilogue, finaleComment } from '../narrativeView';
+import { TUTORIAL_OPENER, DEPARTURE } from '../../content/narrativeCrew';
+import { openingLines, lineText, nextTalk } from '../../engine/narrative';
+import { boxes, defeatLines, encounterLines, epilogue, finaleComment } from '../narrativeView';
 import { allHazards, freePower, maxPowerFor, living, reactorCapacity, powerUsed, shieldCap, systemWorking } from '../../engine/core';
 import { choicePreview, choiceProblem, encounterDef, visibleChoices } from '../../engine/encounter';
 import { dockRecruit, PRICES, purchaseCost, shopPrice, stockLeft, TOW } from '../../engine/game';
@@ -73,7 +75,8 @@ function continueRun(app: App, slot: SlotKind): void {
     session = new Session(res.state, slot, store, app);
     app.ui.view = 'main';
     app.announce('Expedition loaded.');
-    app.go(playScreen);
+    app.ui.openingIndex = 0;
+    app.go(!res.state.tutorial && res.state.stats.jumps === 0 && res.state.visited.length <= 1 && !res.state.narrative.includes('opening') ? openingScreen : playScreen);
     return;
   }
   if (res.corrupt) app.go(recoveryScreen(slot, res.corrupt.error, res.corrupt.raw));
@@ -83,8 +86,36 @@ function startRun(app: App, slot: SlotKind, difficulty: Difficulty, tutorial: bo
   const seed = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0;
   session = Session.start(app, store, slot, { seed, difficulty, tutorial, mode });
   app.ui.view = 'main';
-  app.go(tutorial ? controlsPracticeScreen : playScreen);
+  app.ui.openingIndex = 0;
+  app.go(tutorial ? controlsPracticeScreen : openingScreen);
 }
+
+const openingScreen: ScreenFn = (app) => {
+  const s = session!.state;
+  const lines = openingLines(s);
+  const i = Math.min((app.ui.openingIndex as number) ?? 0, lines.length - 1);
+  const finish = () => {
+    if (session!.dispatch({ type: 'OPENING_DONE' }, { quiet: true })) {
+      delete app.ui.openingIndex;
+      app.go(playScreen);
+    }
+  };
+  return {
+    id: 'opening',
+    title: 'Opening transmission',
+    backdrop: 'deep_space',
+    body: `<p>Transmission ${i + 1} of ${lines.length}</p>${boxes(s, [lines[i]])}`,
+    intro: lineText(s, lines[i]),
+    focus: 'opening-next',
+    menu: [
+      action('opening-next', 'Continue', () => {
+        if (i + 1 >= lines.length) finish();
+        else { app.ui.openingIndex = i + 1; app.go(openingScreen); }
+      }),
+      action('opening-skip', 'Skip opening', finish),
+    ],
+  };
+};
 
 function startTutorial(app: App): void {
   if (store.has('tutorial')) {
@@ -176,6 +207,7 @@ export const controlsPracticeScreen: ScreenFn = (app) => {
       ? 'Wait until "Ready" is highlighted, then press your switch once.'
       : 'Press Next until "Ready" is highlighted, then press Select.',
     body: `
+      ${boxes(session!.state, TUTORIAL_OPENER)}
       <p class="lede">Every decision in DEAD SIGNAL is one highlighted choice. Nothing is timed. Nothing happens until you choose.</p>
       <p>${one ? 'You are using <strong>one switch</strong>: choices light up one after another, and your switch picks the lit one.' : 'You are using <strong>two switches</strong>: Next moves the highlight, Select picks it.'}</p>
       <p>Practise below. Picking a practice item is harmless.${tries ? ` You have practised ${tries} time${tries > 1 ? 's' : ''}.` : ''}</p>`,
@@ -280,6 +312,7 @@ function bridgeScreen(app: App): ScreenView {
     ...common(s),
     backdrop: 'deep_space',
     body: `<div class="bridge-view">
+      ${s.narrative.includes('departure') && s.visited.length <= 1 ? boxes(s, DEPARTURE) : ''}
       ${al.length ? `<div class="alerts" role="group" aria-label="Alerts"><h2 class="h-small">Alerts</h2><ul>${al.map((a) => `<li>⚠ ${esc(a)}</li>`).join('')}</ul></div>` : ''}
       <div class="viewport">${cutaway(s)}
         <p class="viewport-foot" aria-hidden="true"><span>Reactor ${powerUsed(s)}/${reactorCapacity(s)}</span><span>Crew ${s.crew.filter((c) => c.status === 'ok').length}/${s.crew.filter((c) => c.status !== 'dead').length}</span><span>${allHazards(s).length ? `${allHazards(s).length} hazard${allHazards(s).length > 1 ? 's' : ''}` : 'No hazards'}</span></p></div>
@@ -481,6 +514,17 @@ function crewScreen(app: App): ScreenView {
         description: isDockHere(s) ? 'Free at the dock: fatigue to 0.' : 'Costs 1 supplies: fatigue −2.',
       }),
     ];
+    const talk = nextTalk(s, c.id);
+    const talkP = session!.problem({ type: 'TALK', crewId: c.id });
+    if (talk) items.push(action(`cr-talk-${c.id}`, `Talk to ${c.name}`, () => {
+      if (session!.dispatch({ type: 'TALK', crewId: c.id })) {
+        app.go(() => ({
+          id: 'crew-talk', title: c.name, backdrop: 'deep_space',
+          body: boxes(session!.state, talk.lines),
+          menu: [action('talk-continue', 'Continue', () => setView(app, 'crew'))],
+        }));
+      }
+    }, { enabled: !talkP, disabledReason: talkP ?? undefined }));
     if (c.pendingLevelUps) items.push(levelUpGroup(app, c.id));
     return group(`cr-${c.id}`, `${c.name} — ${c.status === 'down' ? 'INCAPACITATED' : `HP ${c.hp}/${c.hpMax}`}${c.pendingLevelUps ? ', level-up ready' : ''}`, items, `${c.role}. ${c.station ? SYSTEM_NAMES[c.station] : 'Standby'}. ${gearLine(s, c)}`);
   });

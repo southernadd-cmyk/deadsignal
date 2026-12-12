@@ -38,6 +38,7 @@ test.describe('DS02–DS04 vertical slice, switch only', () => {
     await twoSwitch(page, 'launch-mode');
     await twoSwitch(page, 'launch-m-slice');
     await twoSwitch(page, 'launch-start');
+    await twoSwitch(page, 'opening-skip');
     await expect(h1(page)).toHaveText('Bridge');
     await expect(page.locator('.goal')).toContainText('Relay Kappa-7');
 
@@ -92,6 +93,7 @@ test.describe('DS02–DS04 vertical slice, switch only', () => {
     await oneSwitch(page, 'launch-mode');
     await oneSwitch(page, 'launch-m-slice');
     await oneSwitch(page, 'launch-start');
+    await oneSwitch(page, 'opening-skip');
     await expect(h1(page)).toHaveText('Bridge');
     await oneSwitch(page, 'br-nav');
     await oneSwitch(page, 'nav-kestrel');
@@ -108,6 +110,7 @@ test.describe('DS02–DS04 vertical slice, switch only', () => {
     await twoSwitch(page, 'launch-mode');
     await twoSwitch(page, 'launch-m-slice');
     await twoSwitch(page, 'launch-start');
+    await twoSwitch(page, 'opening-skip');
     await jump(page, 'kestrel');
     await twoSwitch(page, 'ch-leave');
     await twoSwitch(page, 'enc-continue');
@@ -138,6 +141,7 @@ test.describe('DS02–DS04 vertical slice, switch only', () => {
     await twoSwitch(page, 'launch-mode');
     await twoSwitch(page, 'launch-m-slice');
     await twoSwitch(page, 'launch-start');
+    await twoSwitch(page, 'opening-skip');
     await jump(page, 'kestrel');
     await twoSwitch(page, 'ch-leave');
     await twoSwitch(page, 'enc-continue');
@@ -173,6 +177,7 @@ test.describe('DS02–DS04 vertical slice, switch only', () => {
     await twoSwitch(page, 'launch-mode');
     await twoSwitch(page, 'launch-m-slice');
     await twoSwitch(page, 'launch-start');
+    await twoSwitch(page, 'opening-skip');
     await jump(page, 'kestrel');
     await twoSwitch(page, 'ch-leave');
     await twoSwitch(page, 'enc-continue');
@@ -227,6 +232,7 @@ test.describe('DS02–DS04 vertical slice, switch only', () => {
     await twoSwitch(page, 'launch-mode');
     await twoSwitch(page, 'launch-m-slice');
     await twoSwitch(page, 'launch-start');
+    await twoSwitch(page, 'opening-skip');
     await noScroll();
     for (const v of ['br-ship', 'br-crew', 'br-journal']) {
       await twoSwitch(page, v);

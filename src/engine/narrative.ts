@@ -7,6 +7,9 @@
  */
 import { CAMPAIGN, CAMPAIGN_DOCK, CAMPAIGN_QUIET } from '../content/campaign';
 import { AMBIENT, DOCK_FACTION, GUARDIANS, HAILS, SCENE_BEATS, TRUTH_CLUE, type HailKind, type NarrativeLine } from '../content/narrative';
+import { OPENING, OPENING_RADIO, INTRODUCTION, DEPARTURE, RECRUIT_ENCOUNTER, RECRUIT_MEETING, TALKS, CONVERSATIONS } from '../content/narrativeCrew';
+import { safeStopProblem, availableStories } from './stories';
+import { STORIES } from '../content/stories';
 import type { GameEvent, GameState } from './types';
 
 export function canSay(s: GameState, l: NarrativeLine): boolean {
@@ -20,7 +23,7 @@ export function lineText(s: GameState, l: NarrativeLine): string {
   return l.text;
 }
 
-function say(s: GameState, events: GameEvent[], key: string, ls: NarrativeLine[]): void {
+export function say(s: GameState, events: GameEvent[], key: string, ls: NarrativeLine[]): void {
   if (s.narrative.includes(key)) return;
   s.narrative.push(key);
   for (const l of ls) {
@@ -39,8 +42,25 @@ export function hailKind(s: GameState, standing: number): { truth: HailKind; tie
   };
 }
 
+export function openingLines(s: GameState): NarrativeLine[] {
+  const radio = OPENING_RADIO[(s.seed >>> 0) % OPENING_RADIO.length];
+  return [...OPENING, radio, ...['mara', 'ivo', 'nia'].flatMap(id => INTRODUCTION[id] ?? [])].filter(l => canSay(s, l));
+}
+
+export function nextTalk(s: GameState, id: string) {
+  const index = (TALKS[id] ?? []).findIndex((ls, i) => ls.length && !s.narrative.includes(`talk:${id}:${i}`));
+  return index < 0 ? null : { index, lines: TALKS[id][index] };
+}
+export function talkProblem(s: GameState, id: string): string | null {
+  return safeStopProblem(s) ?? (!s.crew.some(c => c.id === id && c.status === 'ok') ? 'Crew member unavailable.' :
+    s.narrative.includes(`talktalk:${id}:${s.sectorId}`) ? 'Already talked this sector.' :
+    !nextTalk(s, id) ? 'No new conversation.' : null);
+}
+
 /** Called by startEncounter after "Arrived: …". */
 export function arrivalNarration(s: GameState, events: GameEvent[], encounterId: string): void {
+  const recruit = RECRUIT_ENCOUNTER[encounterId];
+  if (recruit) say(s, events, `meeting:${recruit}`, RECRUIT_MEETING[recruit]);
   if (!s.campaign) return;
   if (SCENE_BEATS[encounterId]) say(s, events, `beat:${encounterId}`, SCENE_BEATS[encounterId]);
   if (encounterId === CAMPAIGN_DOCK) {
@@ -56,6 +76,20 @@ export function arrivalNarration(s: GameState, events: GameEvent[], encounterId:
 
 /** Called by resolve after each successful action: guardian threat and defeat lines. */
 export function narrate(before: GameState, s: GameState, events: GameEvent[]): void {
+  if (!s.tutorial && s.phase === 'bridge' && s.narrative.includes('opening')) say(s, events, 'departure', DEPARTURE);
+  if (before.encounter && !before.encounter.done && s.encounter?.done && s.campaign &&
+      (before.encounter.id === CAMPAIGN_QUIET || Object.values(s.campaign.assigned).includes(before.encounter.id)) &&
+      !s.narrative.includes(`convsector:${s.sectorId}`)) {
+    const available = availableStories({...s, phase: 'bridge', combat: null});
+    const c = CONVERSATIONS.find(c => !s.narrative.includes(`conv:${c.id}`) &&
+      c.pair.every(id => s.crew.some(m => m.id === id && m.status === 'ok')) &&
+      !available.some(id => STORIES[id].kind === 'pair' && c.pair.every(m => STORIES[id].crewIds.includes(m))));
+    if (c) {
+      say(s, events, `conv:${c.id}`, c.lines);
+      s.narrative.push(`convsector:${s.sectorId}`);
+      s.encounter.resultText = [s.encounter.resultText, ...c.lines.map(l => lineText(s,l))].filter(Boolean).join('\n\n');
+    }
+  }
   const g = s.encounter ? GUARDIANS[s.encounter.id] : undefined;
   if (!g) return;
   if (!before.combat && s.combat) say(s, events, `threaten:${s.encounter!.id}`, g.threaten);

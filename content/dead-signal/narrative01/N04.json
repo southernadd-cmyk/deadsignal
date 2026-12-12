@@ -1,0 +1,499 @@
+{
+  "schemaVersion": 1,
+  "packId": "narrative01",
+  "section": "N04",
+  "records": [
+    {
+      "id": "n01_n04_conv_mara_ivo_01",
+      "participants": [
+        "mara",
+        "ivo"
+      ],
+      "triggerId": "crew_conversation",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "mara",
+          "ivo"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "mara",
+          "visualDirection": "Pilot at helm glancing toward engineering",
+          "text": "Ivo, how is the drive cooling holding if I stretch this next burn by five minutes?"
+        },
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Engineer checking manifold gauge",
+          "text": "Warm, not boiling. Give me a clean cooldown window after and I will sign off on it."
+        },
+        {
+          "speakerId": "mara",
+          "visualDirection": "Pilot nodding at gauge",
+          "text": "Fair trade. I will cut thrust right on schedule and keep the loop easy on you."
+        },
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Engineer tapping a wrench",
+          "text": "That is all I ask—clear limits instead of surprises at the last second."
+        }
+      ]
+    },
+    {
+      "id": "n01_n04_conv_nia_dax_01",
+      "participants": [
+        "nia",
+        "dax"
+      ],
+      "triggerId": "crew_conversation",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "nia",
+          "dax"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "nia",
+          "visualDirection": "Gunner watching sensor range",
+          "text": "You keep the outer hatch clear, Dax, and I will keep our firing window tight so nobody panics."
+        },
+        {
+          "speakerId": "dax",
+          "visualDirection": "Security operator checking sightline",
+          "text": "Works for me. People move faster when they do not have to duck our own stray fire."
+        },
+        {
+          "speakerId": "nia",
+          "visualDirection": "Gunner adjusting target lock",
+          "text": "Agreed. Warning shots first when a haul is just trying to clear the lane."
+        },
+        {
+          "speakerId": "dax",
+          "visualDirection": "Security operator nodding",
+          "text": "Good discipline. Nobody needs a hero turn when everyone gets out whole."
+        }
+      ]
+    },
+    {
+      "id": "n01_n04_conv_elias_kit_01",
+      "participants": [
+        "elias",
+        "kit"
+      ],
+      "triggerId": "crew_conversation",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "elias",
+          "kit"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "elias",
+          "visualDirection": "Medic passing a rest log to comms",
+          "text": "Kit, if you hear any isolated outposts asking for basic medical notes, keep the wording plain."
+        },
+        {
+          "speakerId": "kit",
+          "visualDirection": "Comms operator jotting notes",
+          "text": "Plain words carry farther over noisy air than big clinic jargon. I will read it straight."
+        },
+        {
+          "speakerId": "elias",
+          "visualDirection": "Medic half-smiling",
+          "text": "Good. Half the battle out here is letting people know someone actually answered."
+        },
+        {
+          "speakerId": "kit",
+          "visualDirection": "Comms operator adjusting gain",
+          "text": "Even a short reply keeps a watch from feeling forgotten."
+        }
+      ]
+    },
+    {
+      "id": "n01_n04_conv_sana_tomas_01",
+      "participants": [
+        "sana",
+        "tomas"
+      ],
+      "triggerId": "crew_conversation",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "sana",
+          "tomas"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "sana",
+          "visualDirection": "Navigator marking a drift eddy",
+          "text": "Tomas, that debris eddy ahead looks messy, though the heavier chunks are drifting clear of the middle."
+        },
+        {
+          "speakerId": "tomas",
+          "visualDirection": "Salvager squinting at the plot",
+          "text": "Means the good housings might sit right in the calm pocket if we do not rush the approach."
+        },
+        {
+          "speakerId": "sana",
+          "visualDirection": "Navigator pencilling a line",
+          "text": "I can thread us into the pocket and give you a clean window—just do not linger past your mark."
+        },
+        {
+          "speakerId": "tomas",
+          "visualDirection": "Salvager lifting his spanner",
+          "text": "You map the safe line, I will cut the clean metal and get out before the drift shifts."
+        }
+      ]
+    },
+    {
+      "id": "n01_n04_conv_lyra_rafi_01",
+      "participants": [
+        "lyra",
+        "rafi"
+      ],
+      "triggerId": "crew_conversation",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "lyra",
+          "rafi"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "lyra",
+          "visualDirection": "Analyst showing a pulse trace",
+          "text": "Rafi, this interval dip lines up with a tiny bus ripple—could be sensor draw or something real in the carrier."
+        },
+        {
+          "speakerId": "rafi",
+          "visualDirection": "Systems operator checking breaker load",
+          "text": "Let me check the bus load first so we do not blame a real signal on a noisy relay."
+        },
+        {
+          "speakerId": "lyra",
+          "visualDirection": "Analyst marking the log",
+          "text": "That is smart. Rule out our own ripple first, then look at what is left."
+        },
+        {
+          "speakerId": "rafi",
+          "visualDirection": "Systems operator reading meter",
+          "text": "Steady on our end just now—so that dip is genuinely coming from outside."
+        }
+      ]
+    },
+    {
+      "id": "n01_n04_conv_amara_vesper_01",
+      "participants": [
+        "amara",
+        "vesper"
+      ],
+      "triggerId": "crew_conversation",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "amara",
+          "vesper"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "amara",
+          "visualDirection": "Former captain speaking quietly with negotiator",
+          "text": "You keep a sharp eye on berth terms, Vesper—just make sure we do not trade away goodwill for a slightly softer fee."
+        },
+        {
+          "speakerId": "vesper",
+          "visualDirection": "Negotiator folding a slate",
+          "text": "A fair deal should still let both sides walk back to the dock with their pride intact."
+        },
+        {
+          "speakerId": "amara",
+          "visualDirection": "Former captain nodding",
+          "text": "People remember how you treated them when the relays were down far longer than the numbers on a slip."
+        },
+        {
+          "speakerId": "vesper",
+          "visualDirection": "Negotiator agreeing",
+          "text": "Agreed. Keep the terms plain, honest and easy to live with."
+        }
+      ]
+    },
+    {
+      "id": "n01_n04_conv_mara_sana_01",
+      "participants": [
+        "mara",
+        "sana"
+      ],
+      "triggerId": "crew_conversation",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "mara",
+          "sana"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "mara",
+          "visualDirection": "Pilot comparing chart notes with navigator",
+          "text": "Your drift markings caught a shift I would have had to feel through the stick, Sana."
+        },
+        {
+          "speakerId": "sana",
+          "visualDirection": "Navigator smiling faintly",
+          "text": "You still fly the hull smoother than anyone I have ridden with, Mara—I just help spot the bumps early."
+        },
+        {
+          "speakerId": "mara",
+          "visualDirection": "Pilot checking bearing",
+          "text": "Good pairing. Two sets of eyes keep a small crew from taking blind turns."
+        },
+        {
+          "speakerId": "sana",
+          "visualDirection": "Navigator nodding",
+          "text": "And honest charts stay honest when we share what we find."
+        }
+      ]
+    },
+    {
+      "id": "n01_n04_conv_ivo_tomas_01",
+      "participants": [
+        "ivo",
+        "tomas"
+      ],
+      "triggerId": "crew_conversation",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "ivo",
+          "tomas"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Engineer inspecting a salvaged valve",
+          "text": "This housing has good threads, Tomas, though the seat is scored. Where did you pull it from?"
+        },
+        {
+          "speakerId": "tomas",
+          "visualDirection": "Salvager leaning on his bench",
+          "text": "Old mining tender out in the drift. Knew you could lap that seat if you had the patience."
+        },
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Engineer setting the part aside",
+          "text": "I do, and it beats buying overpriced scrap from a dock broker."
+        },
+        {
+          "speakerId": "tomas",
+          "visualDirection": "Salvager nodding",
+          "text": "Good metal deserves a second shift when someone knows how to work it."
+        }
+      ]
+    },
+    {
+      "id": "n01_n04_conv_nia_amara_01",
+      "participants": [
+        "nia",
+        "amara"
+      ],
+      "triggerId": "crew_conversation",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "nia",
+          "amara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "nia",
+          "visualDirection": "Gunner speaking to former captain",
+          "text": "You gave up a whole research ship to save people once, Amara—did you ever second-guess that call?"
+        },
+        {
+          "speakerId": "amara",
+          "visualDirection": "Former captain answering quietly",
+          "text": "I missed the ship for a long time, Nia, never the people who walked off it alive."
+        },
+        {
+          "speakerId": "nia",
+          "visualDirection": "Gunner nodding at weapons console",
+          "text": "Same reason I walked off a contract that told us to fire on a yielding hull. Some lines are worth keeping."
+        },
+        {
+          "speakerId": "amara",
+          "visualDirection": "Former captain offering a steady look",
+          "text": "Keep that edge focused on protecting the crew, and you will sleep fine."
+        }
+      ]
+    },
+    {
+      "id": "n01_n04_conv_elias_dax_01",
+      "participants": [
+        "elias",
+        "dax"
+      ],
+      "triggerId": "crew_conversation",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "elias",
+          "dax"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "elias",
+          "visualDirection": "Medic looking over Dax's shoulder",
+          "text": "You patched that scrape yourself again, Dax. Let me put a proper dressing on it before it catches."
+        },
+        {
+          "speakerId": "dax",
+          "visualDirection": "Security operator rolling down his sleeve",
+          "text": "It is minor, Elias—others have had rougher shifts today."
+        },
+        {
+          "speakerId": "elias",
+          "visualDirection": "Medic holding out a dressing",
+          "text": "Small cuts slow down the best watch hands if they go ignored. Sit for two minutes."
+        },
+        {
+          "speakerId": "dax",
+          "visualDirection": "Security operator giving in",
+          "text": "Alright, doc. Two minutes, then back to the perimeter."
+        }
+      ]
+    },
+    {
+      "id": "n01_n04_conv_lyra_kit_01",
+      "participants": [
+        "lyra",
+        "kit"
+      ],
+      "triggerId": "crew_conversation",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "lyra",
+          "kit"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "lyra",
+          "visualDirection": "Analyst turning from waveform screen",
+          "text": "Kit, when we share what the trace actually shows, keep the notes clear of guesswork—people out here need facts they can trust."
+        },
+        {
+          "speakerId": "kit",
+          "visualDirection": "Comms operator checking broadcast log",
+          "text": "Agreed. Plain facts with no drama help stations make sensible choices."
+        },
+        {
+          "speakerId": "lyra",
+          "visualDirection": "Analyst nodding",
+          "text": "And where we do not know yet, we say so plainly."
+        },
+        {
+          "speakerId": "kit",
+          "visualDirection": "Comms operator smiling",
+          "text": "Honest air is rare enough out here—let us keep it that way."
+        }
+      ]
+    },
+    {
+      "id": "n01_n04_conv_rafi_vesper_01",
+      "participants": [
+        "rafi",
+        "vesper"
+      ],
+      "triggerId": "crew_conversation",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "rafi",
+          "vesper"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "rafi",
+          "visualDirection": "Systems operator checking a log sheet",
+          "text": "You keep backup copies of every dock slip, Vesper—does that ever feel like extra work for nothing?"
+        },
+        {
+          "speakerId": "vesper",
+          "visualDirection": "Negotiator filing a copy",
+          "text": "Until a ledger goes missing at gate closure, then that extra slip is the whole reason you get fuel."
+        },
+        {
+          "speakerId": "rafi",
+          "visualDirection": "Systems operator nodding",
+          "text": "Makes sense. Checking twice now saves a mess when pressure is on."
+        },
+        {
+          "speakerId": "vesper",
+          "visualDirection": "Negotiator encouraging",
+          "text": "Same way you check a bus before flipping the breaker, Rafi—good habit."
+        }
+      ]
+    }
+  ]
+}

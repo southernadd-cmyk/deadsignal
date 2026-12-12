@@ -1,4 +1,5 @@
 /** narrative01 N05–N07 on screen (DS08-4): story beats, radio, guardians, finale comments, debrief. */
+import { RECRUIT_ENCOUNTER, RECRUIT_MEETING } from '../content/narrativeCrew';
 import { CAMPAIGN, CAMPAIGN_DOCK, CAMPAIGN_QUIET } from '../content/campaign';
 import { AMBIENT, CREW_DEBRIEF, DEFEAT_LINES, DOCK_FACTION, EPILOGUES, FINALE_COMMENTS, GUARDIANS, HAILS, SCENE_BEATS, type NarrativeLine } from '../content/narrative';
 import { canSay, hailKind, lineText } from '../engine/narrative';
@@ -24,6 +25,8 @@ export function boxes(s: GameState, ls: NarrativeLine[]): string {
 /** Lines shown above an encounter scene: story beats on its first scene, radio, guardian defeat. */
 export function encounterLines(s: GameState, encId: string, sceneId: string, start: string): string {
   let out = '';
+  const recruit = RECRUIT_ENCOUNTER[encId];
+  if (sceneId === start && recruit && s.narrative.includes(`meeting:${recruit}`)) out += boxes(s, RECRUIT_MEETING[recruit]);
   if (sceneId === start && SCENE_BEATS[encId] && s.narrative.includes(`beat:${encId}`)) out += boxes(s, SCENE_BEATS[encId]);
   if (encId === CAMPAIGN_DOCK && s.campaign && s.narrative.includes(`hail:${s.sectorId}`)) {
     const f = DOCK_FACTION[CAMPAIGN[s.sectorId]?.index ?? 0];

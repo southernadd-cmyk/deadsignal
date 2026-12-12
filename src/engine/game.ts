@@ -8,10 +8,11 @@ import { buyItem, equipGear, freshEquipment, removeGear, installItem, removeModu
 import { poweredUpgrade } from './upgrades';
 import { applyConsumable } from './consumables';
 import { CREW_DEFS, PERKS, STARTING_CREW, makeCrew } from '../content/crew';
+import { INTRODUCTION } from '../content/narrativeCrew';
 import { PACK_CREW } from '../content/crewPack';
 import { chooseStory, declineStory } from './stories';
 import { speak } from './voice';
-import { narrate } from './narrative';
+import { narrate, openingLines, say, talkProblem, nextTalk } from './narrative';
 import { SECTORS } from '../content/sectors';
 import { canQueue, commitRound, cpUsed } from './combat';
 import {
@@ -196,6 +197,19 @@ function bestCrew(s: GameState, skill: 'engineering' | 'medicine'): ReturnType<t
 
 function apply(s: GameState, a: GameAction, events: GameEvent[], rng: Rng): string | null {
   switch (a.type) {
+    case 'OPENING_DONE': {
+      if (s.tutorial || s.stats.jumps > 0 || s.narrative.includes('opening') || s.visited.length > 1) return 'Opening is not available.';
+      say(s, events, 'opening', openingLines(s));
+      return null;
+    }
+    case 'TALK': {
+      const p = talkProblem(s, a.crewId);
+      if (p) return p;
+      const t = nextTalk(s, a.crewId)!;
+      say(s, events, `talk:${a.crewId}:${t.index}`, t.lines);
+      s.narrative.push(`talktalk:${a.crewId}:${s.sectorId}`);
+      return null;
+    }
     case 'JUMP': {
       if (s.phase !== 'bridge') return s.phase === 'combat' ? 'You cannot jump away mid-combat; use Retreat.' : 'Finish or leave the current encounter first.';
       const edge = edgeTo(s, a.to);
@@ -487,6 +501,7 @@ function buy(s: GameState, events: GameEvent[], item: ShopItem, qty: number): st
 
 /** CONTENT02 `joined` line, said once when someone actually joins. */
 function joinedLine(s: GameState, events: GameEvent[], id: string): void {
+  say(s, events, `intro:${id}`, INTRODUCTION[id] ?? []);
   const line = PACK_CREW[id]?.dialogue.joined;
   if (line) log(s, events, `${CREW_DEFS[id].name}: "${line}"`, 'info');
 }

@@ -33,6 +33,7 @@ test.describe('DSQA03 save and return to title never silently discards a run', (
     await twoSwitch(page, 'launch-mode');
     await twoSwitch(page, 'launch-m-slice');
     await twoSwitch(page, 'launch-start');
+    await twoSwitch(page, 'opening-skip');
     await twoSwitch(page, 'br-nav');
     await twoSwitch(page, 'nav-kestrel');
     await twoSwitch(page, 'confirm-ok');
@@ -72,6 +73,7 @@ test.describe('DSQA03 save and return to title never silently discards a run', (
     await twoSwitch(page, 'launch-mode');
     await twoSwitch(page, 'launch-m-slice');
     await twoSwitch(page, 'launch-start');
+    await twoSwitch(page, 'opening-skip');
     await page.evaluate(() => ((window as unknown as { __failSaves: boolean }).__failSaves = true));
     await twoSwitch(page, 'br-pause');
     await twoSwitch(page, 'pa-quit');
@@ -197,6 +199,7 @@ test.describe('DSQA09 one switch only: complete campaign victory', () => {
     await one(page, 'launch-mode');
     await one(page, 'launch-m-slice');
     await one(page, 'launch-start');
+    await one(page, 'opening-skip');
     await expect(h1(page)).toHaveText('Bridge');
 
     // Kestrel: salvage, then the relay log (needed for the Restore ending).

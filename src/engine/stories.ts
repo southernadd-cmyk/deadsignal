@@ -9,6 +9,8 @@
  * - "Later" changes nothing (no action). Decline is permanent and has no effects.
  * - A story in progress for someone who dies closes as interrupted (core.killCrew).
  */
+import { MILESTONE, MILESTONE_OF_QUEST } from '../content/narrativeCrew';
+import { say, lineText } from './narrative';
 import { CAMPAIGN } from '../content/campaign';
 import { CREW_DEFS } from '../content/crew';
 import { STORIES, STORY_ORDER, pairKey } from '../content/stories';
@@ -116,6 +118,12 @@ export function chooseStory(s: GameState, events: GameEvent[], id: string, choic
   else {
     pr.status = 'completed';
     pr.doneAt = stopsDone(s);
+    const crew = MILESTONE_OF_QUEST[id];
+    if (crew) {
+      const lines = MILESTONE[crew];
+      say(s, events, `milestone:${id}`, lines);
+      pr.result += '\n\n' + lines.map(l => lineText(s,l)).join('\n\n');
+    }
   }
   log(s, events, `${def.title}: ${pr.result}${pr.status === 'completed' ? ' (story complete)' : ''}`, 'info');
   return null;

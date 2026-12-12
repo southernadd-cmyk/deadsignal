@@ -1,0 +1,1591 @@
+{
+  "schemaVersion": 1,
+  "packId": "narrative01",
+  "section": "N02",
+  "records": [
+    {
+      "id": "n01_n02_mara_intro_01",
+      "speakerId": "mara",
+      "triggerId": "crew_introduction",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "mara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "mara",
+          "visualDirection": "Portrait: Mara Venn at the helm",
+          "text": "Mara Venn, pilot, Captain. Tell me the destination, fuel margin and risk tolerance, and I will plot the cleanest course available."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_mara_personal_01",
+      "speakerId": "mara",
+      "triggerId": "personal_speech",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "mara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "mara",
+          "visualDirection": "Portrait: Mara Venn reviewing course logs",
+          "text": "I flew convoy lines before the relays went down. When the reroute order came through that night, I took the lead and lost contact with the civilian hulls behind me."
+        },
+        {
+          "speakerId": "mara",
+          "visualDirection": "Portrait: Mara Venn looking toward the starfield",
+          "text": "I signed on here to keep people together and make sure a change of course never costs a ship its way home."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_mara_vulnerability_01",
+      "speakerId": "mara",
+      "triggerId": "crew_vulnerability",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "mara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "mara",
+          "visualDirection": "Portrait: Mara Venn rechecking a bearing",
+          "text": "I run the same bearing twice because once is never enough when I picture that empty scope. Letting go of a search still feels like leaving someone behind."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_mara_hope_01",
+      "speakerId": "mara",
+      "triggerId": "crew_hope",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "mara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "mara",
+          "visualDirection": "Portrait: Mara Venn",
+          "text": "Once this voyage ends, I want charts that ordinary captains can trust without second-guessing every turn, and a quiet berth to sleep through."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_mara_milestone_01",
+      "speakerId": "mara",
+      "triggerId": "personal_milestone",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "mara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": [
+          "quest_mara"
+        ]
+      },
+      "beats": [
+        {
+          "speakerId": "mara",
+          "visualDirection": "Portrait: Mara Venn beside her chart slate",
+          "text": "That bearing is settled, Captain. Whatever comes next, I know what I did and what I am flying for now."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_ivo_intro_01",
+      "speakerId": "ivo",
+      "triggerId": "crew_introduction",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "ivo"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Portrait: Ivo Chen wiping grease from his hands",
+          "text": "Ivo Chen, engineering, Captain. Give me spare parts, sensible power limits and five minutes before the coolant boils."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_ivo_personal_01",
+      "speakerId": "ivo",
+      "triggerId": "personal_speech",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "ivo"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Portrait: Ivo Chen holding a worn notebook",
+          "text": "I spent years keeping relay cooling loops alive for a contractor that paid in IOUs. Every fault I logged got waved off until the bill came due."
+        },
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Portrait: Ivo Chen",
+          "text": "Out here, practical wrench work keeps people breathing. I want machines that hold together when nobody is fudging the maintenance sheet."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_ivo_vulnerability_01",
+      "speakerId": "ivo",
+      "triggerId": "crew_vulnerability",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "ivo"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Portrait: Ivo Chen rubbing his eyes",
+          "text": "I keep telling myself sleep is just another load-shedding option, right up until my hands shake on a live terminal."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_ivo_hope_01",
+      "speakerId": "ivo",
+      "triggerId": "crew_hope",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "ivo"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Portrait: Ivo Chen",
+          "text": "After this, I want a workshop with proper gauges, honest wages and a pump that does not rattle every third cycle."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_ivo_milestone_01",
+      "speakerId": "ivo",
+      "triggerId": "personal_milestone",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "ivo"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": [
+          "quest_ivo"
+        ]
+      },
+      "beats": [
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Portrait: Ivo Chen closing his ledger",
+          "text": "The ledger is down on paper, Captain. Nobody can file those faults away under neat excuses anymore."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_nia_intro_01",
+      "speakerId": "nia",
+      "triggerId": "crew_introduction",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "nia"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "nia",
+          "visualDirection": "Portrait: Nia Okafor at weapons control",
+          "text": "Nia Okafor, gunnery, Captain. Keep your orders clear, call targets early, and I will cover the hull."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_nia_personal_01",
+      "speakerId": "nia",
+      "triggerId": "personal_speech",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "nia"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "nia",
+          "visualDirection": "Portrait: Nia Okafor checking capacitor charge",
+          "text": "I ran security on freight lanes until a firm told us to fire on a transport trying to yield. I walked out rather than take that pay."
+        },
+        {
+          "speakerId": "nia",
+          "visualDirection": "Portrait: Nia Okafor",
+          "text": "I stay aboard to protect this crew and keep discipline sharp without turning cruel in the process."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_nia_vulnerability_01",
+      "speakerId": "nia",
+      "triggerId": "crew_vulnerability",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "nia"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "nia",
+          "visualDirection": "Portrait: Nia Okafor watching the sensor screen",
+          "text": "When a hail sounds too calm, my finger goes to the trigger anyway. I still hear trouble coming before it arrives."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_nia_hope_01",
+      "speakerId": "nia",
+      "triggerId": "crew_hope",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "nia"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "nia",
+          "visualDirection": "Portrait: Nia Okafor",
+          "text": "I want a stretch of space where nobody needs an armed escort just to haul food and parts between neighbours."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_nia_milestone_01",
+      "speakerId": "nia",
+      "triggerId": "personal_milestone",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "nia"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": [
+          "quest_nia"
+        ]
+      },
+      "beats": [
+        {
+          "speakerId": "nia",
+          "visualDirection": "Portrait: Nia Okafor standing down from alert",
+          "text": "That score is settled, Captain. My hands are still steady, and they belong to the ship."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_elias_meeting_01",
+      "speakerId": "elias",
+      "triggerId": "recruitment_meeting",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "elias",
+          "visualDirection": "Portrait: Elias Rook beside a medical kit",
+          "text": "I am Elias Rook. My patients have moved on, and my clinic packs light; if you have space and need steady hands, I am listening."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_elias_intro_01",
+      "speakerId": "elias",
+      "triggerId": "crew_introduction",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "elias"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "elias",
+          "visualDirection": "Portrait: Elias Rook",
+          "text": "Elias Rook aboard, Captain. Show me where the bandages and trauma packs are kept, and tell me who looks tired."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_elias_personal_01",
+      "speakerId": "elias",
+      "triggerId": "personal_speech",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "elias"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "elias",
+          "visualDirection": "Portrait: Elias Rook checking supply labels",
+          "text": "I ran a habitat clinic until supply ships stopped coming. Rationing medicine teaches you quickly that every person on the table has a name, not a quota."
+        },
+        {
+          "speakerId": "elias",
+          "visualDirection": "Portrait: Elias Rook",
+          "text": "I came with you to set up something lasting that keeps working after this run is over."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_elias_vulnerability_01",
+      "speakerId": "elias",
+      "triggerId": "crew_vulnerability",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "elias"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "elias",
+          "visualDirection": "Portrait: Elias Rook looking down",
+          "text": "When a treatment falls short, I go over every step like I could have pulled more hours out of the day. That weight never quite sets down."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_elias_hope_01",
+      "speakerId": "elias",
+      "triggerId": "crew_hope",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "elias"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "elias",
+          "visualDirection": "Portrait: Elias Rook",
+          "text": "I want a proper clinic room anchored somewhere real, stocked well enough that nobody has to choose who gets cared for."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_elias_milestone_01",
+      "speakerId": "elias",
+      "triggerId": "personal_milestone",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "elias"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": [
+          "quest_elias"
+        ]
+      },
+      "beats": [
+        {
+          "speakerId": "elias",
+          "visualDirection": "Portrait: Elias Rook",
+          "text": "We have built something real out of crates and care, Captain. Whatever comes next, that work can stand on its own."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_sana_meeting_01",
+      "speakerId": "sana",
+      "triggerId": "recruitment_meeting",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "sana",
+          "visualDirection": "Portrait: Sana Mori holding a route slate",
+          "text": "Sana Mori. My launch is banged up, my charts are sharp, and I am looking for a berth with a captain who reads the weather."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_sana_intro_01",
+      "speakerId": "sana",
+      "triggerId": "crew_introduction",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "sana"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "sana",
+          "visualDirection": "Portrait: Sana Mori",
+          "text": "Sana Mori reporting, Captain. Point me at the drift lanes and I will read the currents before we commit a drop."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_sana_personal_01",
+      "speakerId": "sana",
+      "triggerId": "personal_speech",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "sana"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "sana",
+          "visualDirection": "Portrait: Sana Mori tracing a drift line",
+          "text": "I charted freight corridors for the Free Haulers until a broker sold a lane I had marked unsafe. Pilots paid for that markup."
+        },
+        {
+          "speakerId": "sana",
+          "visualDirection": "Portrait: Sana Mori",
+          "text": "I want open, honest charts that any ship can follow safely without paying a secret toll in hull or fuel."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_sana_vulnerability_01",
+      "speakerId": "sana",
+      "triggerId": "crew_vulnerability",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "sana"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "sana",
+          "visualDirection": "Portrait: Sana Mori frowning at an official beacon",
+          "text": "When an official chart looks clean, my first instinct is to doubt the stamp. Sometimes I waste good time proving a map is straight."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_sana_hope_01",
+      "speakerId": "sana",
+      "triggerId": "crew_hope",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "sana"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "sana",
+          "visualDirection": "Portrait: Sana Mori",
+          "text": "I want a public set of tested lanes out there so small crews can travel in daylight without guessing what is waiting around the bend."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_sana_milestone_01",
+      "speakerId": "sana",
+      "triggerId": "personal_milestone",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "sana"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": [
+          "quest_sana"
+        ]
+      },
+      "beats": [
+        {
+          "speakerId": "sana",
+          "visualDirection": "Portrait: Sana Mori",
+          "text": "Those lines are finally set down on my terms, Captain. No broker owns that water anymore."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_tomas_meeting_01",
+      "speakerId": "tomas",
+      "triggerId": "recruitment_meeting",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "tomas",
+          "visualDirection": "Portrait: Tomas Vale holding a heavy spanner",
+          "text": "Tomas Vale. Pull me out of this bind and I will earn my keep on your salvage deck, one stubborn bolt at a time."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_tomas_intro_01",
+      "speakerId": "tomas",
+      "triggerId": "crew_introduction",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "tomas"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "tomas",
+          "visualDirection": "Portrait: Tomas Vale",
+          "text": "Tomas Vale aboard, Captain. Let me read the serial plates and scratches on whatever we haul in; old iron tells stories."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_tomas_personal_01",
+      "speakerId": "tomas",
+      "triggerId": "personal_speech",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "tomas"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "tomas",
+          "visualDirection": "Portrait: Tomas Vale testing a tool edge",
+          "text": "I worked reclamation decks on a lunar mine, learning every part by its wear marks and stamp. Most of my pay went straight into old gang debts."
+        },
+        {
+          "speakerId": "tomas",
+          "visualDirection": "Portrait: Tomas Vale",
+          "text": "Good salvage is my way out of that hole, so I can work for myself instead of owing tomorrow to a ledger."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_tomas_vulnerability_01",
+      "speakerId": "tomas",
+      "triggerId": "crew_vulnerability",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "tomas"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "tomas",
+          "visualDirection": "Portrait: Tomas Vale eyeing a stack of scrap",
+          "text": "I swear a valve or housing might still come in handy long after it is eating space and patience. Letting good metal go takes practice."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_tomas_hope_01",
+      "speakerId": "tomas",
+      "triggerId": "crew_hope",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "tomas"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "tomas",
+          "visualDirection": "Portrait: Tomas Vale",
+          "text": "I want my debt cleared clean, my own bench of trusted tools, and a job where the metal I cut belongs to the work I did."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_tomas_milestone_01",
+      "speakerId": "tomas",
+      "triggerId": "personal_milestone",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "tomas"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": [
+          "quest_tomas"
+        ]
+      },
+      "beats": [
+        {
+          "speakerId": "tomas",
+          "visualDirection": "Portrait: Tomas Vale",
+          "text": "That old slip is settled, Captain. For the first time in years, the tools in my hand are just tools."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_vesper_meeting_01",
+      "speakerId": "vesper",
+      "triggerId": "recruitment_meeting",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "vesper",
+          "visualDirection": "Portrait: Vesper Sato holding a folded agreement",
+          "text": "Vesper Sato. Small crews need someone who reads the fine print before a dock closes its gates; if you have a berth, we can talk."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_vesper_intro_01",
+      "speakerId": "vesper",
+      "triggerId": "crew_introduction",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "vesper"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "vesper",
+          "visualDirection": "Portrait: Vesper Sato",
+          "text": "Vesper Sato aboard, Captain. Let me hear the exact terms on the table before anyone signs away berth rights or cargo."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_vesper_personal_01",
+      "speakerId": "vesper",
+      "triggerId": "personal_speech",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "vesper"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "vesper",
+          "visualDirection": "Portrait: Vesper Sato checking copy logs",
+          "text": "I negotiated dock access for small shipping cooperatives until official ledgers started going missing. Private copies saved more than one crew."
+        },
+        {
+          "speakerId": "vesper",
+          "visualDirection": "Portrait: Vesper Sato",
+          "text": "I am here to help make agreements stick for people who do not fly a fleet behind them."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_vesper_vulnerability_01",
+      "speakerId": "vesper",
+      "triggerId": "crew_vulnerability",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "vesper"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "vesper",
+          "visualDirection": "Portrait: Vesper Sato pausing over a clause",
+          "text": "I have spent so long building compromises that keep a berth open that I sometimes call a truce fair when it is only expedient."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_vesper_hope_01",
+      "speakerId": "vesper",
+      "triggerId": "crew_hope",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "vesper"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "vesper",
+          "visualDirection": "Portrait: Vesper Sato",
+          "text": "I want working rules that independent captains and dock crews can rely on in plain sight, without needing a private lawyer in every hold."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_vesper_milestone_01",
+      "speakerId": "vesper",
+      "triggerId": "personal_milestone",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "vesper"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": [
+          "quest_vesper"
+        ]
+      },
+      "beats": [
+        {
+          "speakerId": "vesper",
+          "visualDirection": "Portrait: Vesper Sato",
+          "text": "That missing wording is accounted for, Captain. A small crew has a firmer footing now than it did before."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_rafi_meeting_01",
+      "speakerId": "rafi",
+      "triggerId": "recruitment_meeting",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "rafi",
+          "visualDirection": "Portrait: Rafi Dalen beside a power bus panel",
+          "text": "Rafi Dalen. I kept an emergency bus running on a maintenance tender until the relief came; if you need another operator, I can help."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_rafi_intro_01",
+      "speakerId": "rafi",
+      "triggerId": "crew_introduction",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "rafi"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "rafi",
+          "visualDirection": "Portrait: Rafi Dalen",
+          "text": "Rafi Dalen ready, Captain. Tell me what you want on the bus and I will check the draw before I flip a breaker."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_rafi_personal_01",
+      "speakerId": "rafi",
+      "triggerId": "personal_speech",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "rafi"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "rafi",
+          "visualDirection": "Portrait: Rafi Dalen checking circuit loads",
+          "text": "I was junior on a relay tender when senior officers evacuated and left the emergency bus to hold. Keeping power steady taught me how fast small faults compound."
+        },
+        {
+          "speakerId": "rafi",
+          "visualDirection": "Portrait: Rafi Dalen",
+          "text": "I want to earn real responsibility honestly, without bluffing when I need a second set of eyes."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_rafi_vulnerability_01",
+      "speakerId": "rafi",
+      "triggerId": "crew_vulnerability",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "rafi"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "rafi",
+          "visualDirection": "Portrait: Rafi Dalen looking at a schematic",
+          "text": "When I am not sure of a reading, I still catch myself trying to solve it quietly first instead of asking for a check right away."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_rafi_hope_01",
+      "speakerId": "rafi",
+      "triggerId": "crew_hope",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "rafi"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "rafi",
+          "visualDirection": "Portrait: Rafi Dalen",
+          "text": "I want to stand watch on a ship where careful checks are valued over guesswork, and where nobody gets abandoned on an emergency bus."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_rafi_milestone_01",
+      "speakerId": "rafi",
+      "triggerId": "personal_milestone",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "rafi"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": [
+          "quest_rafi"
+        ]
+      },
+      "beats": [
+        {
+          "speakerId": "rafi",
+          "visualDirection": "Portrait: Rafi Dalen",
+          "text": "We checked that through together, Captain. Knowing when to ask is part of holding the line."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_amara_meeting_01",
+      "speakerId": "amara",
+      "triggerId": "recruitment_meeting",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "amara",
+          "visualDirection": "Portrait: Amara Sol holding a log slate",
+          "text": "Amara Sol. I know what a ship and a reprimand cost; if you have a spare berth, I can offer steady counsel."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_amara_intro_01",
+      "speakerId": "amara",
+      "triggerId": "crew_introduction",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "amara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "amara",
+          "visualDirection": "Portrait: Amara Sol",
+          "text": "Amara Sol aboard, Captain. You hold the command; I am here to help keep the people and the hull clear-eyed."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_amara_personal_01",
+      "speakerId": "amara",
+      "triggerId": "personal_speech",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "amara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "amara",
+          "visualDirection": "Portrait: Amara Sol",
+          "text": "I commanded a deep-range research ship until I surrendered it to save the passengers aboard. The reprimand stayed on my file long after the hull was gone."
+        },
+        {
+          "speakerId": "amara",
+          "visualDirection": "Portrait: Amara Sol",
+          "text": "I join you so another captain can remember that command is service to people, never ownership of a vessel."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_amara_vulnerability_01",
+      "speakerId": "amara",
+      "triggerId": "crew_vulnerability",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "amara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "amara",
+          "visualDirection": "Portrait: Amara Sol",
+          "text": "Old habit slips into my voice before I catch it. I mean to offer a thought, and it comes out sounding like a standing order."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_amara_hope_01",
+      "speakerId": "amara",
+      "triggerId": "crew_hope",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "amara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "amara",
+          "visualDirection": "Portrait: Amara Sol",
+          "text": "I want to see the crew come home whole, with the record set straight enough that doing right by passengers is not treated as a crime."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_amara_milestone_01",
+      "speakerId": "amara",
+      "triggerId": "personal_milestone",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "amara"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": [
+          "quest_amara"
+        ]
+      },
+      "beats": [
+        {
+          "speakerId": "amara",
+          "visualDirection": "Portrait: Amara Sol",
+          "text": "I no longer need a ship's title to know why I stood there, Captain. Thank you for the space to set it down."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_dax_meeting_01",
+      "speakerId": "dax",
+      "triggerId": "recruitment_meeting",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "dax",
+          "visualDirection": "Portrait: Dax Mercer watching the approach",
+          "text": "Dax Mercer. I know how to keep an evacuation moving without picking needless fights; if you have got a berth open, count me in."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_dax_intro_01",
+      "speakerId": "dax",
+      "triggerId": "crew_introduction",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "dax"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "dax",
+          "visualDirection": "Portrait: Dax Mercer",
+          "text": "Dax Mercer aboard, Captain. Point me at the perimeter and tell me who needs to get out in one piece."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_dax_personal_01",
+      "speakerId": "dax",
+      "triggerId": "personal_speech",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "dax"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "dax",
+          "visualDirection": "Portrait: Dax Mercer checking a strap",
+          "text": "I covered evacuations at remote industrial sites where gunfire never fixed a broken shuttle. A good run is measured by who walks back through the hatch."
+        },
+        {
+          "speakerId": "dax",
+          "visualDirection": "Portrait: Dax Mercer",
+          "text": "I want to find ground where keeping people safe does not mean staying on a hair trigger forever."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_dax_vulnerability_01",
+      "speakerId": "dax",
+      "triggerId": "crew_vulnerability",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "dax"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "dax",
+          "visualDirection": "Portrait: Dax Mercer",
+          "text": "I am quick to take the watch for everyone else and slow to let anyone patch me up or cover my end when I am running on fumes."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_dax_hope_01",
+      "speakerId": "dax",
+      "triggerId": "crew_hope",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "dax"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "dax",
+          "visualDirection": "Portrait: Dax Mercer",
+          "text": "I want a quiet settlement with no alarms ringing, where the crew can lower their guard because the shift is genuinely over."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_dax_milestone_01",
+      "speakerId": "dax",
+      "triggerId": "personal_milestone",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "dax"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": [
+          "quest_dax"
+        ]
+      },
+      "beats": [
+        {
+          "speakerId": "dax",
+          "visualDirection": "Portrait: Dax Mercer",
+          "text": "That watch is finally clear, Captain. Good to have everyone accounted for."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_lyra_meeting_01",
+      "speakerId": "lyra",
+      "triggerId": "recruitment_meeting",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "lyra",
+          "visualDirection": "Portrait: Lyra Keene holding a signal analyser",
+          "text": "Lyra Keene. I have clean trace data from the collapse and no lab left to fund it; if you need an analyst, I can work."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_lyra_intro_01",
+      "speakerId": "lyra",
+      "triggerId": "crew_introduction",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "lyra"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "lyra",
+          "visualDirection": "Portrait: Lyra Keene",
+          "text": "Lyra Keene aboard, Captain. Bring me raw logs and I will tell you what the trace shows and where the gaps still sit."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_lyra_personal_01",
+      "speakerId": "lyra",
+      "triggerId": "personal_speech",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "lyra"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "lyra",
+          "visualDirection": "Portrait: Lyra Keene examining a waveform",
+          "text": "I studied unusual signal propagation before my lab lost funding. The timing patterns in the relay failure look like real structure, not plain static."
+        },
+        {
+          "speakerId": "lyra",
+          "visualDirection": "Portrait: Lyra Keene",
+          "text": "I want the record made public cleanly, with every claim matched to what the data actually proves."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_lyra_vulnerability_01",
+      "speakerId": "lyra",
+      "triggerId": "crew_vulnerability",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "lyra"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "lyra",
+          "visualDirection": "Portrait: Lyra Keene lingering at a scope",
+          "text": "Once a trace starts answering questions, I get pulled into chasing finer detail long after the ship already has what it needs to act."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_lyra_hope_01",
+      "speakerId": "lyra",
+      "triggerId": "crew_hope",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "lyra"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "lyra",
+          "visualDirection": "Portrait: Lyra Keene",
+          "text": "I want open, verifiable records shared across stations so communities can decide their next steps from facts rather than rumour."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_lyra_milestone_01",
+      "speakerId": "lyra",
+      "triggerId": "personal_milestone",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "lyra"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": [
+          "quest_lyra"
+        ]
+      },
+      "beats": [
+        {
+          "speakerId": "lyra",
+          "visualDirection": "Portrait: Lyra Keene",
+          "text": "The notes are set down straight, Captain. Every observation is marked clearly, with no extra spin added."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_kit_meeting_01",
+      "speakerId": "kit",
+      "triggerId": "recruitment_meeting",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "kit",
+          "visualDirection": "Portrait: Kit Arden beside a comms deck",
+          "text": "Kit Arden. I keep public channels clear so ordinary people can reach one another; if you have got a berth, I can help."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_kit_intro_01",
+      "speakerId": "kit",
+      "triggerId": "crew_introduction",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "kit"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "kit",
+          "visualDirection": "Portrait: Kit Arden",
+          "text": "Kit Arden aboard, Captain. Tell me who we are hailing or listening for, and I will keep the line plain."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_kit_personal_01",
+      "speakerId": "kit",
+      "triggerId": "personal_speech",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "kit"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "kit",
+          "visualDirection": "Portrait: Kit Arden at the radio log",
+          "text": "I worked public emergency bands on a station where private traffic always came first. My last broadcast read out names for families trying to find one another."
+        },
+        {
+          "speakerId": "kit",
+          "visualDirection": "Portrait: Kit Arden",
+          "text": "I am here to make sure everyday voices stay audible through the quiet."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_kit_vulnerability_01",
+      "speakerId": "kit",
+      "triggerId": "crew_vulnerability",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "kit"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "kit",
+          "visualDirection": "Portrait: Kit Arden",
+          "text": "Every unanswered call on an open band feels like a name I missed by a second. I carry more of those quiet lines than I should."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_kit_hope_01",
+      "speakerId": "kit",
+      "triggerId": "crew_hope",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "kit"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "kit",
+          "visualDirection": "Portrait: Kit Arden",
+          "text": "I want working public lines that anyone can reach in plain words, so isolated neighbours can check in on one another."
+        }
+      ]
+    },
+    {
+      "id": "n01_n02_kit_milestone_01",
+      "speakerId": "kit",
+      "triggerId": "personal_milestone",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [
+          "kit"
+        ],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": [
+          "quest_kit"
+        ]
+      },
+      "beats": [
+        {
+          "speakerId": "kit",
+          "visualDirection": "Portrait: Kit Arden",
+          "text": "Those names are out there where people can hear them, Captain. That is a good day's work."
+        }
+      ]
+    }
+  ]
+}
