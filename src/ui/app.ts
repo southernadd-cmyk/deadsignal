@@ -141,6 +141,7 @@ export class App {
     );
     this.input = new InputController(() => this.settings, {
       onCommand: (cmd, code) => this.onCommand(cmd, code),
+      onInputHold: (holding) => holding ? this.scanner.hold('input') : this.scanner.release('input'),
       onRaw: (code, r) => this.rawListeners.forEach((fn) => fn(code, r)),
       onOptional: (k) => this.onOptional(k),
     });
