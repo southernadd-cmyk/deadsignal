@@ -144,6 +144,30 @@ All five equipment categories are now live.
 - **Saves.** Schema 7 adds `equipment.gear` and `equipment.gearUsed`. Validation checks that gear is known and belongs to a crew member.
 - **Not done yet:** balance simulations.
 
+## Balance simulations (DS07b, plan §11)
+
+`npm run balance` plays seeded runs through the real reducer and writes `docs/BALANCE.md`. It covers 200 runs per policy and difficulty (3000 in total), plus a combat arena: one fight per item and enemy, from a fresh ship. It is local and offline, and is not part of `npm test` or CI. A unit test (`tests/unit/balance-agent.test.ts`) keeps the agent working as the game changes.
+
+**Method.** There are four policies from the plan (Aggressive, Defensive, Repair-first, Resource-preserving) and one Explorer policy that picks routes and choices at random to measure which choices matter. Policies act only through `resolve`, so they can't do anything a player couldn't. They defend only against hits that would get past the shields, and if three shots in a row do no hull damage they divert power to weapons and scan, as a player would. Simulations do not show whether the game is fun, readable, or tiring with a switch, and they do not replace human playtests.
+
+**Findings (current Drift slice, numbers in BALANCE.md):**
+1. **Far too easy.** All five policies win 100% of runs on every difficulty: 0 defeats in 3000 runs and no stuck runs. The plan's Standard target is 30–60%.
+2. **Defending is free and complete.** Every enemy attack is telegraphed, shields regenerate every round, and Brace (−3) plus Evade (−2/−3) fit in the 2 CP of one round. A player who defends only against hits that would get past the shields, and fires otherwise, loses no hull. In the arena the starting ship with no equipment beats 19 of 20 CONTENT05 enemies, including all three sector bosses, with 0 hull lost; the 20th flees. Rounds cost nothing, so caution only makes fights a little longer. This is the dominant strategy.
+3. **Difficulty doesn't change outcomes.** It scales enemy damage, which only matters to a player who takes hits: the Aggressive policy loses 7.5, 10.4 and 13.4 hull on Story, Standard and Hard. Careful policies are unaffected.
+4. **Choices don't change survival.** No route or encounter choice moves the Explorer win rate. The Isolate ending has no requirements, so reaching Kappa-7 always wins.
+5. **Equipment bought in the slice is never used.** Lantern Yard is the only dock, and its only route leads to the final relay, so 0 of 934 runs that bought equipment had a fight afterwards. Scrap on arrival (median 15, p10 12) affords any single Drift item.
+6. **Cooldown weapons let enemies escape.** Ion Disruptor, Cold Spike, Breaker Beam, Piercing Rail and Arc Cutter leave enemies at their flee threshold during cooldown rounds. In the Drift arena, 33–78% of their fights end with the enemy fleeing, with no salvage. The Pulse Laser is the best or joint-best weapon in every arena table. Ion lock works, in that the ship loses no hull with it, but it slows kills. The pack's suggested ion restriction (one interruption every two rounds) is already met by its cooldown.
+7. **Turtling can stall a fight.** When a player keeps defending, the Glass Wasp's adaptive AI switches to a 2-damage sting every round, which Brace alone blocks, so a player who answers every attack with Brace and Evade never fires. Weapons at power 1 (3 damage) also can't break the Wasp's shield of 3 plus regeneration without Scan or more power. A player can always retreat or reallocate power, so this is not a soft lock.
+8. **No required fight or ending needs bought equipment.** The policies that never buy any win every run.
+
+**Recommendations. These need a design decision and none are applied:**
+- **Tune after DS07c.** The 30–60% target is for the whole campaign, and DS07c adds two sectors (CONTENT06). Tuning the one-sector slice alone would be undone.
+- **Give defending a cost or a limit.** For example: Brace and Evade not in the same round; Brace −2; shields not regenerating in a round you Brace; or per-round pressure such as enemy escalation after a few rounds, or oxygen or fatigue cost from long fights. Any of these makes risk real for careful players, which no difficulty multiplier on damage can do.
+- **Make Hard change more than damage.** For example enemy hull and shield, fewer command points on Hard, or smaller rewards.
+- **Put a dock before a fight,** or another fight after Lantern Yard, so equipment can matter in the slice.
+- **Revisit flee thresholds for cooldown weapons,** or give fled enemies partial salvage.
+- **Accessibility:** a hint when three shots in a row do no hull damage ("Their shields are absorbing your shots: try Scan or more weapons power") would help switch users who can't afford trial and error.
+
 ## Cockpit HUD (UI overhaul)
 
 The first UI read as a web page, so the owner asked for an overhaul and chose the cockpit HUD direction (mock-up: `design/cockpit-hud-mockup.html`).

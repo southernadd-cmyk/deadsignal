@@ -36,6 +36,8 @@ Consumables (DS07b-4): all 12 CONTENT04 single-use items. They cover hull patche
 
 Crew gear (DS07b-5): one item per crew member. The 7 gear items with effects in the current sectors are live: pilot harness, gunnery sight, engineer toolkit, medical satchel, armoured suit, fatigue monitor and morale recorder. The navigation chart and the skill-check gear wait for content that uses them.
 
+Balance simulations: `npm run balance` plays 3000 seeded runs with five scripted policies and an equipment-against-enemy arena, then writes [docs/BALANCE.md](docs/BALANCE.md). It is local only and not part of CI. Findings and recommendations are in docs/DECISIONS.md. Simulations don't replace human playtesting.
+
 ## Development
 
 ```
