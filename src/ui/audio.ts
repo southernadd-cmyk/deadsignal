@@ -13,13 +13,12 @@ export class ArtAudio {
   private tracks = new Map<Channel, {id:string; audio:HTMLAudioElement}>();
   private retiring = new Set<HTMLAudioElement>();
   private effects = new Set<HTMLAudioElement>();
-  private timer: ReturnType<typeof setInterval> | undefined;
   constructor(private settings: () => Settings, private speaking: () => boolean) {}
   unlock(): void {
     if (this.unlocked) return;
     this.unlocked = true;
     this.scene(this.sceneId);
-    this.timer = setInterval(() => this.refresh(), 100);
+    setInterval(() => this.refresh(), 100);
   }
   scene(id: string): void {
     this.sceneId = id;
