@@ -7,6 +7,7 @@ import { startEncounter } from './encounter';
 import { Rng } from './rng';
 import type { GameEvent, GameState } from './types';
 import { dockCanSupplyFuel } from './shop';
+import { nodeEncounter } from './campaign';
 
 export function edgeTo(s: GameState, to: string): Edge | undefined {
   return SECTORS[s.sectorId].nodes[s.nodeId]?.edges.find((e) => e.to === to);
@@ -138,7 +139,8 @@ export function travelAlong(s: GameState, events: GameEvent[], to: string, rng: 
   if (s.ship.oxygen === 0) for (const c of conscious(s)) damageCrew(s, events, c, 2, 'no oxygen');
   if (checkDefeat(s, events)) return;
   const node = SECTORS[s.sectorId].nodes[to];
-  if (node.encounter) startEncounter(s, events, node.encounter, rng);
+  const encounterId = nodeEncounter(s, node);
+  if (encounterId) startEncounter(s, events, encounterId, rng);
   else s.phase = 'bridge';
   checkStranded(s, events);
 }

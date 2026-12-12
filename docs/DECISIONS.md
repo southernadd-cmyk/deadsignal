@@ -144,6 +144,24 @@ All five equipment categories are now live.
 - **Saves.** Schema 7 adds `equipment.gear` and `equipment.gearUsed`. Validation checks that gear is known and belongs to a crew member.
 - **Not done yet:** balance simulations.
 
+## Three-sector campaign (DS07c-2, CONTENT06)
+
+A **Full campaign** option on the launch screen plays the three CONTENT06 sectors: the Drift, the Shattered Relay and the Quiet Beyond. The **Short expedition** (the original Drift slice) is still the default and is unchanged, as are its saves: a schema 8 save migrates with `campaign: null` and stays a one-sector run. A slice run is never silently turned into a campaign.
+
+- **Graph.** The fixed CONTENT06 templates. Each sector has 9 nodes and 4 possible seven-node routes: arrival, a pool event, the guaranteed dock, a pool event, archive, guardian, exit. Every edge costs 1 fuel, and there is no backtracking. Node ids are scoped (`the_drift:archive`), so visited, claimed, reward and retreat keys never collide.
+- **Pool events.** Chosen and stored (`campaign.assigned`) for the whole sector when you enter it, before anything about them is shown. The choice uses a seeded hash of the run and node, so the same seed always gives the same events and reloading never changes them. Only CONTENT01/03 events of the slot's category and sector are used, and none twice in a run (`campaign.used`). CONTENT06 `spoilerGates` hold back late-story events (c01_096–100) even where their pack lists earlier sectors. An exhausted pool falls back through the sector's declared category order, then to a safe no-reward "Empty coordinates" event. Route notes name the category ("Salvage contact. Contents unknown until you arrive"), with "unknown" reward, and never hint at what an event holds.
+- **Docks.** Each sector's dock uses the normal shop (fuel stock 6, enough for the 4 jumps to the exit plus 2 to the next dock). Its trade terms show a **fuel plan**: the fuel needed to leave the sector and reach the next dock, and how much more to buy. Equipment stock uses the sector's CONTENT04 pool.
+- **Crossing sectors** is a bridge action at a resolved exit ("Continue to the Shattered Relay"). It is not a jump: no fuel, supplies, oxygen or other upkeep. Per-sector uses reset (crew traits and perks; gear and upgrade once-per-sector flags are keyed by sector already). The next sector's events are assigned and its arrival scene starts. This is one reducer action, so the save is atomic.
+- **Guardians** are CONTENT06 gate scenes. Escorted passage is free and needs nothing. A credential needs the named clue. Fighting starts the CONTENT05 boss with normal combat rewards, claimed once per node. A retreat escapes along the forward edge to the exit at normal retreat cost, with no victory or salvage.
+- **Finale.** At the Quiet Beyond's exit, "The Last Decision" always shows LANTERN's read-only explanation, with or without clues. CONTENT06's structured conditions map to engine requirements, checked in the reducer:
+  - Restore needs the source key or Relay Authority standing 2;
+  - Isolate is always available;
+  - Destroy needs hull 4 or more and either the echo map or working, powered weapons (integrity above 0 and power 1 or more), and costs 3 hull.
+
+  Every choice confirms. The preview and the confirmation name the variant you would get now and what a better variant needs. At commit the conditions are rechecked, the first eligible variant in `variantOrder` is applied, and `result.endingVariantId` is stored permanently. No RNG is involved, and the result can't be chosen twice.
+- **Journal** (campaign): CONTENT06 clue descriptions, and **story notes** from story flags, labelled as record-keeping, not bonuses. **Debrief:** variant title, cost and future, the route across all sectors, faction standing, and clues out of 4.
+- **Not yet:** CONTENT02 crew, personal quests and relationships (DS08). The richer CONTENT06 debrief with per-crew epilogues needs CONTENT02 (DS08). The campaign is not yet the default, and its balance is not yet tuned or reported (next stage).
+
 ## Pack encounters (DS07c-1, CONTENT01/03/06)
 
 `src/content/packEncounters.ts` translates the 129 pack encounters (CONTENT01: 100, CONTENT03: 18, CONTENT06: 11) into the engine's encounter shape at load. The JSON files are unchanged. If a pack uses something the engine does not support, loading fails and so do the tests. The encounters are registered and saveable, but **no sector places them yet**: that is DS07c-2 (the three-sector graph). The authored Drift slice is unchanged.

@@ -2,7 +2,8 @@
 import { type MenuNode, action, group } from '../../access/menu';
 import { ENCOUNTERS, ENDINGS, type Scene } from '../../content/encounters';
 import { PERKS, TRAITS } from '../../content/crew';
-import { SECTORS } from '../../content/sectors';
+import { SECTORS, nodeName } from '../../content/sectors';
+import { CAMPAIGN, CAMPAIGN_CLUES, ENDING_VARIANTS } from '../../content/campaign';
 import { allHazards, freePower, maxPowerFor, living, reactorCapacity, powerUsed, shieldCap, systemWorking } from '../../engine/core';
 import { choicePreview, choiceProblem, encounterDef, visibleChoices } from '../../engine/encounter';
 import { DOCK_RECRUIT, PRICES, purchaseCost, shopPrice, stockLeft, TOW } from '../../engine/game';
@@ -74,9 +75,9 @@ function continueRun(app: App, slot: SlotKind): void {
   if (res.corrupt) app.go(recoveryScreen(slot, res.corrupt.error, res.corrupt.raw));
 }
 
-function startRun(app: App, slot: SlotKind, difficulty: Difficulty, tutorial: boolean): void {
+function startRun(app: App, slot: SlotKind, difficulty: Difficulty, tutorial: boolean, mode: 'campaign' | 'slice' = 'slice'): void {
   const seed = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0;
-  session = Session.start(app, store, slot, { seed, difficulty, tutorial });
+  session = Session.start(app, store, slot, { seed, difficulty, tutorial, mode });
   app.ui.view = 'main';
   app.go(tutorial ? controlsPracticeScreen : playScreen);
 }
@@ -107,8 +108,15 @@ const DIFFS: { id: Difficulty; label: string; text: string }[] = [
   { id: 'hard', label: 'Hard', text: '2 fewer supplies. Enemy attacks deal 1 more.' },
 ];
 
+const MODES: { id: 'campaign' | 'slice'; label: string; text: string }[] = [
+  { id: 'campaign', label: 'Full campaign', text: 'Three sectors: the Drift, the Shattered Relay and the Quiet Beyond, with a dock and a guardian in each. Roughly 45 to 75 minutes; save and leave at any time.' },
+  { id: 'slice', label: 'Short expedition', text: 'One sector, the Drift: about 10 to 15 minutes.' },
+];
+
 export const launchScreen: ScreenFn = (app) => {
   const diff = (app.ui.difficulty as Difficulty) ?? 'standard';
+  const mode = (app.ui.mode as 'campaign' | 'slice') ?? 'slice';
+  const m = MODES.find((x) => x.id === mode)!;
   const exists = store.has('expedition');
   const d = DIFFS.find((x) => x.id === diff)!;
   return {
@@ -121,12 +129,13 @@ export const launchScreen: ScreenFn = (app) => {
         <dt>Ship</dt><dd>Wayfarer, salvage hauler (the only hull in this build). Hull 30, shields 4, oxygen 10, reactor 6.</dd>
         <dt>Crew</dt><dd>Mara Venn (pilot), Ivo Chen (engineer), Nia Okafor (gunner).</dd>
         <dt>Difficulty</dt><dd>${esc(d.label)} — ${esc(d.text)}</dd>
-        <dt>Goal</dt><dd>${esc(SECTORS.drift.goal)}</dd>
+        <dt>Length</dt><dd>${esc(m.label)} — ${esc(m.text)}</dd>
+        <dt>Goal</dt><dd>${esc(mode === 'campaign' ? 'Follow the surviving transmission across three sectors to its source, and decide what happens to the relay network.' : SECTORS.drift.goal)}</dd>
       </dl>
       <p class="note">Difficulty and input mode are independent. You can save and leave at any time from the Pause menu.${exists ? ' Starting will replace your current expedition save.' : ''}</p>`,
     focus: 'launch-start',
     menu: [
-      action('launch-start', `Launch (${d.label})`, () => startRun(app, 'expedition', diff, false), {
+      action('launch-start', `Launch: ${m.label}, ${d.label}`, () => startRun(app, 'expedition', diff, false, mode), {
         description: 'Begin the expedition.',
         confirm: exists ? { title: 'Replace your saved expedition?', body: 'Your current expedition will be lost. Settings are kept.', confirmLabel: 'Replace and launch' } : undefined,
         danger: exists,
@@ -138,6 +147,13 @@ export const launchScreen: ScreenFn = (app) => {
           app.go(launchScreen, { focus: 'launch-start' });
         }, { description: x.text }),
       ), 'Story, Standard or Hard.'),
+      group('launch-mode', `Length: ${m.label}`, MODES.map((x) =>
+        action(`launch-m-${x.id}`, `${x.label}${x.id === mode ? ' (selected)' : ''}`, () => {
+          app.ui.mode = x.id;
+          app.announce(`${x.label} selected.`);
+          app.go(launchScreen, { focus: 'launch-start' });
+        }, { description: x.text }),
+      ), 'Full campaign or short expedition.'),
       action('launch-back', 'Back to title', () => app.go(titleScreen)),
     ],
   };
@@ -230,7 +246,17 @@ function bridgeScreen(app: App): ScreenView {
     action('br-crew', 'Crew', () => setView(app, 'crew'), { description: 'Stations, treatment, rest, level-ups.' }),
     action('br-journal', 'Journal', () => setView(app, 'journal'), { description: 'Objective, clues, factions, full log.' }),
   ];
-  if (isDockHere(s)) menu.push(action('br-dock', 'Visit the dock again', () => act(app, { type: 'REVISIT_DOCK' }), { description: 'Trade and repair at Lantern Yard.' }));
+  if (isDockHere(s)) menu.push(action('br-dock', 'Visit the dock again', () => act(app, { type: 'REVISIT_DOCK' }), { description: `Trade and repair at ${node.name}.` }));
+  const nextSector = s.campaign ? CAMPAIGN[s.sectorId].next : null;
+  if (nextSector && s.nodeId === CAMPAIGN[s.sectorId].exit) {
+    const p = session!.problem({ type: 'NEXT_SECTOR' });
+    const to = SECTORS[nextSector];
+    menu.unshift(action('br-next', `Continue to ${to.name}`, () => act(app, { type: 'NEXT_SECTOR' }), {
+      enabled: !p,
+      disabledReason: p ?? undefined,
+      description: `Cross into ${to.name}. No fuel or supplies: this is not a jump. ${to.goal}`,
+    }));
+  }
   if (strandedState(s) === 'tow') {
     menu.push(action('br-tow', 'Call the emergency tow', () => act(app, { type: 'TOW' }), {
       description: `Once per run: +${TOW.fuel} fuel, costs ${TOW.scrap} scrap (owed at the next dock if you are short).`,
@@ -485,7 +511,9 @@ function journalScreen(app: App): ScreenView {
     echo_map: 'Echo map (from the signal echo): the transmission is being re-broadcast by Relay Kappa-7.',
     crew_manifest: 'Crew manifest (from the Tamsin): a relay technician headed for Kappa-7 and never came back.',
     source_key: 'Source key.',
+    ...(s.campaign ? CAMPAIGN_CLUES : {}),
   };
+  const flags = s.storyFlags.filter((f) => !/^c06_s\d_/.test(f)).map((f) => f.replace(/_/g, ' ').replace(/^./, (x) => x.toUpperCase()));
   const fac = { authority: 'Relay Authority', haulers: 'Free Haulers', choir: 'Choir of Silence' };
   return {
     id: 'game-journal',
@@ -496,6 +524,7 @@ function journalScreen(app: App): ScreenView {
       ${goalLine(s)}
       <h2 class="h-small">Clues (${s.clues.length})</h2>
       ${s.clues.length ? `<ul>${s.clues.map((c) => `<li>${esc(clueText[c])}</li>`).join('')}</ul>` : '<p>No clues yet. Clues unlock options at the end of the voyage.</p>'}
+      ${s.campaign ? `<h2 class="h-small">Story notes</h2>${flags.length ? `<ul>${flags.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : '<p>None yet.</p>'}<p class="note">Story notes record what you chose. They change the epilogue context, not any control or bonus.</p>` : ''}
       <h2 class="h-small">Factions</h2>
       <ul>${(Object.keys(fac) as (keyof typeof fac)[]).map((k) => `<li>${fac[k]}: ${s.factionStanding[k] > 0 ? '+' : ''}${s.factionStanding[k]} (range −3 to +3; at +2 or more, prices drop)</li>`).join('')}</ul>
       <h2 class="h-small">Run</h2>
@@ -580,6 +609,35 @@ export function hullOptions(missing: number): [number, string][] {
   return out;
 }
 
+/** Campaign docks: how much fuel the rest of this sector (and the start of the next) needs. */
+function fuelPlan(s: GameState): string {
+  if (!s.campaign) return '';
+  const info = CAMPAIGN[s.sectorId];
+  const toExit = shortestFuel(s.sectorId, s.nodeId, info.exit);
+  const nextDock = info.next ? shortestFuel(info.next, CAMPAIGN[info.next].entry, `${info.next}:dock`) : 0;
+  const need = toExit + nextDock;
+  const short = Math.max(0, need - s.inventory.fuel);
+  return `<dt>Fuel plan</dt><dd>${toExit} fuel to leave ${esc(SECTORS[s.sectorId].name)}${info.next ? `, then ${nextDock} to reach the next dock` : ' at the final decision'}: ${need} in all. You have ${s.inventory.fuel}${short ? `; buy ${short} more here to be safe` : ''}.</dd>`;
+}
+
+/** Fewest fuel from one node to another within a sector (all campaign edges cost fuel). */
+function shortestFuel(sectorId: string, from: string, to: string): number {
+  const nodes = SECTORS[sectorId].nodes;
+  const best: Record<string, number> = { [from]: 0 };
+  const queue = [from];
+  while (queue.length) {
+    const id = queue.shift()!;
+    for (const e of nodes[id].edges) {
+      const d = best[id] + e.fuel;
+      if (best[e.to] === undefined || d < best[e.to]) {
+        best[e.to] = d;
+        queue.push(e.to);
+      }
+    }
+  }
+  return best[to] ?? 0;
+}
+
 function dockScreen(app: App): ScreenView {
   const s = session!.state;
   const buy = (item: 'fuel' | 'supplies' | 'parts' | 'hull' | 'recruit', label: string, qty = 1, desc = '') => {
@@ -629,6 +687,7 @@ function dockScreen(app: App): ScreenView {
         <dt>Prices</dt><dd>Fuel ${shopPrice(s, 'fuel')}, supplies ${shopPrice(s, 'supplies')}, spare part ${shopPrice(s, 'parts')}, hull ${shopPrice(s, 'hull')} per point, hire ${shopPrice(s, 'recruit')}. Sell a part for ${PRICES.sellParts}.</dd>
         <dt>Hardware</dt><dd>${esc(hardwareLine(s))}</dd>
         <dt>Crew rest</dt><dd>Resting at the dock is free and clears all fatigue (Crew screen).</dd>
+        ${fuelPlan(s)}
       </dl></section></div>`,
     menu,
   };
@@ -948,7 +1007,7 @@ function debriefScreen(app: App): ScreenView {
   const s = session!.state;
   const r = s.result!;
   const sec = SECTORS[s.sectorId];
-  const route = s.stats.route.map((id) => sec.nodes[id]?.name ?? id).join(' → ');
+  const route = s.stats.route.map((id) => sec.nodes[id]?.name ?? nodeName(id)).join(' → ');
   const fate = s.crew.map((c) => `<li>${esc(c.name)} (${esc(c.role)}): ${c.status === 'dead' ? '<strong>lost</strong>. Remembered.' : c.status === 'down' ? 'incapacitated, carried home' : `alive, level ${c.level}`}</li>`).join('');
   const tut = s.tutorial;
   return {
@@ -959,7 +1018,7 @@ function debriefScreen(app: App): ScreenView {
     body: `
       <h2 class="ending-title">${esc(r.title)}</h2>
       ${paras(r.text)}
-      ${r.ending ? `<p class="note">Ending: ${esc(r.ending)}. Other endings exist: ${Object.keys(ENDINGS).filter((k) => k !== r.ending).join(', ')}. Clues you find unlock them.</p>` : ''}
+      ${r.ending ? `<p class="note">Ending: ${esc(r.ending)}${r.endingVariantId ? ` (${esc(ENDING_VARIANTS[r.endingVariantId]?.title ?? r.endingVariantId)})` : ''}. Other endings exist: ${Object.keys(ENDINGS).filter((k) => k !== r.ending).join(', ')}. Clues and standing unlock them.</p>` : ''}
       <h2 class="h-small">Crew</h2><ul>${fate}</ul>
       <h2 class="h-small">Route</h2><p>${esc(route)}</p>
       <h2 class="h-small">Run statistics</h2>
@@ -972,7 +1031,8 @@ function debriefScreen(app: App): ScreenView {
         <dt>Enemies defeated</dt><dd>${s.stats.enemiesDefeated}</dd>
         <dt>Retreats</dt><dd>${s.stats.retreats}</dd>
         <dt>Hull damage taken</dt><dd>${s.stats.hullLost}</dd>
-        <dt>Clues found</dt><dd>${s.clues.length} of 3</dd>
+        <dt>Clues found</dt><dd>${s.clues.length} of ${s.campaign ? 4 : 3}</dd>
+        ${s.campaign ? `<dt>Faction standing</dt><dd>Relay Authority ${s.factionStanding.authority}, Free Haulers ${s.factionStanding.haulers}, Choir of Silence ${s.factionStanding.choir}</dd>` : ''}
       </dl>`,
     intro: `${r.title}. ${r.text}`,
     focus: 'db-new',

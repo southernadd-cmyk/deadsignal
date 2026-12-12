@@ -25,6 +25,10 @@ export const POLICIES: { id: PolicyId; label: string; summary: string }[] = [
 ];
 
 export interface RunResult {
+  mode: 'slice' | 'campaign';
+  /** Campaign: sectors entered (1–3). */
+  sectorsReached: number;
+  endingVariant: string | null;
   policy: PolicyId;
   difficulty: Difficulty;
   seed: number;
@@ -284,8 +288,11 @@ function shop(s: GameState, policy: PolicyId, bought: string[]): GameState {
   if (s.debt) buy({ type: 'PAY_DEBT' }, 'debt');
   const hullTarget = policy === 'resource_preserving' ? 0.5 : policy === 'aggressive' ? 0.6 : 0.85;
   while (s.ship.hull < s.ship.hullMax * hullTarget && buy({ type: 'BUY', item: 'hull' }, 'hull'));
-  while (s.inventory.fuel < 2 && buy({ type: 'BUY', item: 'fuel' }, 'fuel'));
-  while (s.inventory.supplies < 3 && buy({ type: 'BUY', item: 'supplies' }, 'supplies'));
+  // Campaign docks: enough to leave the sector (4) and reach the next dock (2); slice: 2.
+  const fuelNeed = s.campaign ? 6 : 2;
+  // Sell spare parts for fuel when scrap runs short, as a player would (DSQA04).
+  while (s.inventory.fuel < fuelNeed && (buy({ type: 'BUY', item: 'fuel' }, 'fuel') || buy({ type: 'SELL', item: 'parts' }, 'sell-part')));
+  while (s.inventory.supplies < (s.campaign ? 6 : 3) && buy({ type: 'BUY', item: 'supplies' }, 'supplies'));
   if (policy === 'repair_first') while (s.inventory.parts < 3 && buy({ type: 'BUY', item: 'parts' }, 'parts'));
   if (policy === 'defensive' || policy === 'explorer') buy({ type: 'BUY', item: 'recruit' }, 'recruit');
   // Equipment builds (CONTENT04): what each policy would want, if it can afford it.
@@ -364,8 +371,8 @@ function pickRoute(s: GameState, policy: PolicyId, rng: Rng): GameAction | null 
 
 // ---------------------------------------------------------------- a whole run
 
-export function playRun(policy: PolicyId, difficulty: Difficulty, seed: number): RunResult {
-  let s = newGame({ seed, difficulty });
+export function playRun(policy: PolicyId, difficulty: Difficulty, seed: number, mode: 'slice' | 'campaign' = 'slice'): RunResult {
+  let s = newGame({ seed, difficulty, mode });
   const rng = new Rng(seed * 7919 + 17);
   const choices: string[] = [];
   const bought: string[] = [];
@@ -418,8 +425,13 @@ export function playRun(policy: PolicyId, difficulty: Difficulty, seed: number):
         continue;
       }
     }
-    // Bridge: housekeeping, then move on.
+    // Bridge: housekeeping, then move on (crossing into the next campaign sector first).
     s = upkeep(s, policy, SECTORS[s.sectorId].nodes[s.nodeId].kind === 'dock');
+    const cross = act(s, { type: 'NEXT_SECTOR' });
+    if (cross) {
+      s = cross;
+      continue;
+    }
     const j = pickRoute(s, policy, rng);
     const next = j ? act(s, j) : null;
     if (next) {
@@ -438,6 +450,9 @@ export function playRun(policy: PolicyId, difficulty: Difficulty, seed: number):
     policy,
     difficulty,
     seed,
+    mode,
+    sectorsReached: s.campaign ? new Set(s.stats.route.map((id) => id.split(':')[0])).size : 1,
+    endingVariant: r?.endingVariantId ?? null,
     outcome: r ? r.outcome : 'stuck',
     ending: r?.ending ?? null,
     cause: r?.cause ?? null,
