@@ -538,7 +538,8 @@ html.hc .viewport { background: #000; border-color: #fff; }
    The existing semantic content, scanning buttons and live region remain in the DOM. */
 .layout.has-3d {
   grid-template-columns: minmax(0, 1.85fr) minmax(16rem, .9fr);
-  grid-template-rows: auto minmax(0,1fr) minmax(11rem, auto);
+  /* Never let the action deck consume the 3D viewport on dense screens. */
+  grid-template-rows: auto minmax(0,1fr) clamp(10rem,28vh,17rem);
   grid-template-areas: 'top top' 'scene main' 'panel panel';
 }
 .scene-zone { grid-area: scene; min-width:0; min-height:0; overflow:hidden;
@@ -561,7 +562,8 @@ html.hc .viewport { background: #000; border-color: #fff; }
 .scene-fallback[hidden] { display:none; }
 .layout.has-3d > .main { grid-area:main; }
 .layout.has-3d .main .screen-body { padding:.6rem .8rem; }
-.layout.has-3d > .panel { grid-area:panel; overflow-y:auto; }
+.layout.has-3d > .panel { grid-area:panel; overflow:hidden; }
+.layout.has-3d > .panel .menu { overflow-y:auto; min-height:0; }
 .layout.has-3d .panel .menu { display:grid; grid-template-columns:repeat(auto-fit,minmax(13rem,1fr)); gap:.4rem;
   align-content:start; }
 .layout.has-3d .panel .act { min-width:0; }
