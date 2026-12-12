@@ -294,3 +294,33 @@ html.reduce-motion .panel .act {transition:none}
 @media (min-width:601px) and (max-width:1100px) {
   .topbar {max-height:none!important}
 }
+
+/* REM-based panel minimums become enormous at 26px text. Fixed, generous
+   pixel minimums keep 64px keys visible without stealing the entire scene or
+   leaving the semantic reader with a zero-height page. */
+@media (max-width:600px) and (min-height:561px) {
+  .layout.has-3d:not([data-reader='true']) {
+    grid-template-rows:auto minmax(0,1fr) minmax(292px,42dvh)!important;
+  }
+  .layout.has-3d[data-reader='true'][data-display='log'],
+  .layout.has-3d[data-reader='true'][data-display='status'],
+  .layout:not(.has-3d)[data-reader='true'][data-display='log'],
+  .layout:not(.has-3d)[data-reader='true'][data-display='status'] {
+    grid-template-rows:auto minmax(0,1fr) minmax(260px,38dvh)!important;
+  }
+  .layout.has-3d>.topbar .brand {display:none!important}
+  .layout.has-3d>.topbar {grid-template-rows:auto!important}
+  .layout.has-3d>.topbar .status {grid-row:1!important}
+}
+@media (max-height:560px) {
+  .layout.has-3d[data-display='log'],
+  .layout.has-3d[data-display='status'],
+  .layout:not(.has-3d)[data-reader='true'][data-display='log'],
+  .layout:not(.has-3d)[data-reader='true'][data-display='status'] {
+    grid-template-rows:minmax(0,1fr) minmax(225px,60dvh)!important;
+  }
+  .layout.has-3d[data-display='log']>.topbar,
+  .layout.has-3d[data-display='status']>.topbar {display:none!important}
+  .layout.has-3d[data-display='log'],
+  .layout.has-3d[data-display='status'] {grid-template-areas:'main' 'panel'!important}
+}
