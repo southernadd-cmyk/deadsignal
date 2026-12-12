@@ -37,7 +37,12 @@ describe('content', () => {
   });
   it('every CONTENT02 crew member has their situational lines', () => {
     for (const t of ['lowHull', 'lowOxygen', 'highFatigue', 'allyIncapacitated', 'combatVictory', 'levelUp', 'clueDiscovered'] as const) {
-      expect(VOICE_LINES[t].length, t).toBe(12);
+      expect(VOICE_LINES[t].filter((l) => l.id.startsWith('c02_')).length, t).toBe(12);
+      expect(VOICE_LINES[t].length, t).toBe(t === 'combatVictory' ? 36 : 12);
+    }
+    for (const t of ['low_fuel', 'low_supplies', 'hull_breach', 'crew_injured', 'sector_change'] as const) {
+      expect(VOICE_LINES[t]).toHaveLength(24);
+      expect(new Set(VOICE_LINES[t].map((l) => l.speaker)).size).toBe(12);
     }
     expect(new Set(VOICE_PRIORITY).size).toBe(VOICE_PRIORITY.length);
   });
