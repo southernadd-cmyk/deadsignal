@@ -1,7 +1,7 @@
 /** Serialisable game state and action types. No DOM, no timers. */
 import type { AiMemory } from './ai';
 
-export const SCHEMA_VERSION = 3;
+export const SCHEMA_VERSION = 4;
 
 export type SystemId = 'bridge' | 'reactor' | 'weapons' | 'shields' | 'engines' | 'life_support' | 'medbay' | 'cargo';
 export const SYSTEM_IDS: SystemId[] = ['bridge', 'reactor', 'weapons', 'shields', 'engines', 'life_support', 'medbay', 'cargo'];
@@ -121,7 +121,8 @@ export interface Intent {
 export type FireTarget = 'hull' | 'weapons' | 'engines' | 'shields';
 
 export type Order =
-  | { kind: 'fire'; target: FireTarget }
+  /** `weapon` is the installed weapon's id; absent means the Pulse Laser (schema ≤3 orders). */
+  | { kind: 'fire'; target: FireTarget; weapon?: string }
   | { kind: 'brace' }
   | { kind: 'evade' }
   | { kind: 'scan' }
@@ -154,6 +155,8 @@ export interface CombatState {
   revealedThrough: number;
   queued: Order[];
   markExpiresRound: number; // 0 = no mark
+  /** The installed weapon cannot fire before this round (cooldown; schema 4). */
+  weaponReadyRound: number;
   patchUsed: boolean;
   rewards: { scrap: number; fuel: number; parts: number };
   /** Report of the last resolved round, for display and replay. */
@@ -214,6 +217,7 @@ export interface GameState {
   crew: Crew[];
   inventory: Inventory;
   debt: number;
+  equipment: EquipmentState;
   towUsed: boolean;
   factionStanding: Record<FactionId, number>;
   clues: ClueId[];
@@ -243,12 +247,25 @@ export type GameAction =
   | { type: 'SELL'; item: 'parts' }
   | { type: 'PAY_DEBT' }
   | { type: 'TOW' }
+  | { type: 'BUY_ITEM'; itemId: string }
+  | { type: 'SELL_ITEM'; itemId: string }
+  | { type: 'INSTALL_ITEM'; itemId: string }
   | { type: 'QUEUE'; order: Order }
   | { type: 'UNDO' }
   | { type: 'CLEAR_ORDERS' }
   | { type: 'COMMIT' };
 
 export type ShopItem = 'fuel' | 'supplies' | 'parts' | 'hull' | 'recruit';
+
+/** Ship equipment (CONTENT04; schema 4). */
+export interface EquipmentState {
+  /** Installed weapon id. Never empty. */
+  weapon: string;
+  /** Loose item units in the hold, by item id (max LIMITS.unequippedItemUnits in total). */
+  cargo: Record<string, number>;
+  /** Optional dock stock by node id, seeded once on the first visit: item id → units left. */
+  stock: Record<string, Record<string, number>>;
+}
 
 export interface GameEvent {
   kind: 'log' | 'sfx';

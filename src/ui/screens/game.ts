@@ -6,6 +6,8 @@ import { SECTORS } from '../../content/sectors';
 import { allHazards, freePower, maxPowerFor, reactorCapacity, powerUsed, systemWorking } from '../../engine/core';
 import { choicePreview, choiceProblem, encounterDef, visibleChoices } from '../../engine/encounter';
 import { DOCK_RECRUIT, PRICES, purchaseCost, shopPrice, stockLeft, TOW } from '../../engine/game';
+import { baseWeaponDamage, cargoUnits, dockStock, installedWeapon, weaponSummary } from '../../engine/equipment';
+import { ITEMS, LIMITS, isEnabled, type WeaponDef } from '../../content/equipment';
 import { previewJump, strandedState, jumpFuelCost, isDockHere } from '../../engine/travel';
 import { type Difficulty, type GameState, type PerkId, type SkillId, POWERED, SKILLS, STATIONS, STATION_ROLE, SYSTEM_IDS, SYSTEM_NAMES } from '../../engine/types';
 import { CREW_DEFS } from '../../content/crew';
@@ -316,9 +318,9 @@ function shipScreen(app: App): ScreenView {
       return action(`pw-${id}-${n}`, `Set ${SYSTEM_NAMES[id]} to ${n}`, () => act(app, { type: 'SET_POWER', system: id, power: n }), {
         enabled: !problem,
         disabledReason: problem ?? undefined,
-        description: powerEffect(id, n),
+        description: powerEffect(s, id, n),
       });
-    }), sys.integrity <= 0 ? 'Destroyed: repair it first.' : powerEffect(id, sys.power));
+    }), sys.integrity <= 0 ? 'Destroyed: repair it first.' : powerEffect(s, id, sys.power));
   });
   const damaged = SYSTEM_IDS.filter((id) => s.ship.systems[id].integrity < 3);
   const repairs: MenuNode[] = damaged.map((id) => {
@@ -350,7 +352,8 @@ function shipScreen(app: App): ScreenView {
       <p>Power comes from the reactor (capacity ${reactorCapacity(s)}: 6 when intact, 4/2/0 when damaged). Systems only work with power. Changing power outside combat is free. Repairs restore system integrity; hull is repaired at docks.</p>
       ${cutaway(s)}
       ${systemsTable(s)}
-      <p>Spare parts: ${s.inventory.parts}. Free reactor power: ${freePower(s)}.</p>`,
+      <p>Spare parts: ${s.inventory.parts}. Free reactor power: ${freePower(s)}.</p>
+      ${loadoutPanel(s)}`,
     menu: [
       ...(hazards.length ? [group('ship-hazard', `Fires and breaches (${hazards.length})`, hazardItems, 'Deal with them before jumping.')] : []),
       group('ship-power', `Power (${powerUsed(s)}/${reactorCapacity(s)} used)`, power, 'Move reactor power between systems.'),
@@ -360,10 +363,13 @@ function shipScreen(app: App): ScreenView {
   };
 }
 
-export function powerEffect(id: string, n: number): string {
+export function powerEffect(s: GameState, id: string, n: number): string {
   switch (id) {
-    case 'weapons':
-      return n === 0 ? 'Laser offline.' : n === 1 ? 'Laser fires for 3.' : 'Laser fires for 5.';
+    case 'weapons': {
+      const w = installedWeapon(s);
+      const d = baseWeaponDamage(w, n);
+      return n === 0 ? `${w.name} offline.` : d > 0 ? `${w.name} fires for ${d}.` : `${w.name} needs power ${w.effect.params.power} to fire.`;
+    }
     case 'shields':
       return n === 0 ? 'Shields do not regenerate.' : `Shields regenerate ${n} per combat round (max 4).`;
     case 'engines':
@@ -425,7 +431,7 @@ function crewScreen(app: App): ScreenView {
     ...common(s),
     backdrop: 'deep_space',
     body: `
-      <p>Each station gives its crew member's skill bonus to that system: Bridge (pilot: evasion), Weapons (gunner: +1 laser damage at gunnery 2), Engines, Shields, Medbay (medic). Fatigue 4+ turns skill bonuses off. Incapacitated crew must be treated within 3 combat rounds or 2 jumps.</p>
+      <p>Each station gives its crew member's skill bonus to that system: Bridge (pilot: evasion), Weapons (gunner: +1 weapon damage at gunnery 2), Engines, Shields, Medbay (medic). Fatigue 4+ turns skill bonuses off. Incapacitated crew must be treated within 3 combat rounds or 2 jumps.</p>
       ${cur ? crewCard(cur, true) : ''}
       <h2 class="h-small">Whole crew</h2>
       ${s.crew.map((c) => crewCard(c)).join('')}`,
@@ -558,15 +564,16 @@ function dockScreen(app: App): ScreenView {
   const debtP = session!.problem({ type: 'PAY_DEBT' });
   const recruit = CREW_DEFS[DOCK_RECRUIT];
   const menu: MenuNode[] = [
-    group('dock-buy', 'Buy fuel, supplies, parts', [
+    group('dock-buy', 'Trade fuel, supplies, parts', [
       buy('fuel', 'Buy 1 fuel'),
       buy('supplies', 'Buy 1 supplies'),
       buy('supplies', 'Buy 3 supplies', 3),
       buy('parts', 'Buy 1 spare part'),
-    ], `Fuel ${PRICES.fuel}, supplies ${PRICES.supplies}, spare part ${PRICES.parts} scrap.`),
+      action('dock-sell', `Sell 1 spare part — +${PRICES.sellParts} scrap`, () => act(app, { type: 'SELL', item: 'parts' }), { enabled: !sellP, disabledReason: sellP ?? undefined }),
+    ], `Fuel ${PRICES.fuel}, supplies ${PRICES.supplies}, spare part ${PRICES.parts} scrap. Sell a part for ${PRICES.sellParts}.`),
     group('dock-hull', `Repair hull (${s.ship.hull}/${s.ship.hullMax})`, hullOptions(missing).map(([qty, label]) => buy('hull', label, qty)), `${PRICES.hull} scrap per hull point.`),
     buy('recruit', `Hire ${recruit.name} (${recruit.role})`, 1, 'Navigator; navigation 2, diplomacy 2.'),
-    action('dock-sell', `Sell 1 spare part — +${PRICES.sellParts} scrap`, () => act(app, { type: 'SELL', item: 'parts' }), { enabled: !sellP, disabledReason: sellP ?? undefined }),
+    hardwareMenu(app),
   ];
   if (s.debt) menu.unshift(action('dock-debt', `Pay tow debt (${s.debt} scrap)`, () => act(app, { type: 'PAY_DEBT' }), { enabled: !debtP, disabledReason: debtP ?? undefined }));
   menu.push(group('dock-more', 'Ship, crew, pause', [
@@ -588,10 +595,91 @@ function dockScreen(app: App): ScreenView {
       <section class="mfd" aria-label="Trade terms"><h2 class="h-small amber">Trade terms</h2><dl class="kv">
         <dt>Your scrap</dt><dd>${s.inventory.scrap}${s.debt ? ` (owing ${s.debt})` : ''}</dd>
         <dt>Prices</dt><dd>Fuel ${shopPrice(s, 'fuel')}, supplies ${shopPrice(s, 'supplies')}, spare part ${shopPrice(s, 'parts')}, hull ${shopPrice(s, 'hull')} per point, hire ${shopPrice(s, 'recruit')}. Sell a part for ${PRICES.sellParts}.</dd>
+        <dt>Hardware</dt><dd>${esc(hardwareLine(s))}</dd>
         <dt>Crew rest</dt><dd>Resting at the dock is free and clears all fatigue (Crew screen).</dd>
       </dl></section></div>`,
     menu,
   };
+}
+
+// ------------------------------------------------------------------ hardware (CONTENT04)
+
+function loadoutPanel(s: GameState): string {
+  const w = installedWeapon(s);
+  const hold = Object.entries(s.equipment.cargo).map(([id, n]) => `${ITEMS[id].name}${n > 1 ? ` ×${n}` : ''}`);
+  return `<section class="mfd" aria-label="Loadout"><h2 class="h-small amber">Loadout</h2><dl class="kv">
+    <dt>Weapon</dt><dd>${esc(w.name)}: ${esc(weaponSummary(w))}</dd>
+    <dt>Hold</dt><dd>${hold.length ? esc(hold.join(', ')) : 'Empty'} (${cargoUnits(s)}/${LIMITS.unequippedItemUnits}). Hardware is changed at a dock.</dd>
+  </dl></section>`;
+}
+
+function hardwareLine(s: GameState): string {
+  const stock = Object.entries(dockStock(s)).filter(([, n]) => n > 0).map(([id]) => `${ITEMS[id].name} ${ITEMS[id].priceScrap} scrap`);
+  return `Installed: ${installedWeapon(s).name}. Hold ${cargoUnits(s)}/${LIMITS.unequippedItemUnits}. For sale: ${stock.length ? stock.join(', ') : 'nothing'}.`;
+}
+
+/** How a weapon compares with the installed one, in words. */
+function compareWeapon(s: GameState, w: WeaponDef): string {
+  const cur = installedWeapon(s);
+  if (cur.id === w.id) return 'Same as your installed weapon.';
+  const a = cur.effect.params;
+  const b = w.effect.params;
+  const best = (p: typeof a) => p.damage[1];
+  const diff = best(b) - best(a);
+  return `Compared with your ${cur.name}: ${diff === 0 ? 'same' : diff > 0 ? `${diff} more` : `${-diff} less`} damage at power 2${b.pierce !== a.pierce ? `, pierce ${b.pierce} instead of ${a.pierce}` : ''}${b.cp !== a.cp ? `, ${b.cp} CP instead of ${a.cp}` : ''}${b.cooldown !== a.cooldown ? `, cooldown ${b.cooldown} instead of ${a.cooldown}` : ''}.`;
+}
+
+function hardwareMenu(app: App): MenuNode {
+  const s = session!.state;
+  const cur = installedWeapon(s);
+  const items: MenuNode[] = [];
+  for (const [id, n] of Object.entries(dockStock(s))) {
+    const it = ITEMS[id];
+    if (n < 1 || !isEnabled(it)) continue;
+    const p = session!.problem({ type: 'BUY_ITEM', itemId: id });
+    items.push(action(`hw-buy-${id}`, `Buy ${it.name} — ${it.priceScrap} scrap`, () => act(app, { type: 'BUY_ITEM', itemId: id }), {
+      enabled: !p,
+      disabledReason: p ?? undefined,
+      description: `${it.description} ${it.category === 'weapon' ? weaponSummary(it as WeaponDef) + ' ' + compareWeapon(s, it as WeaponDef) : ''} Goes to the hold (${cargoUnits(s)}/${LIMITS.unequippedItemUnits}). You have ${s.inventory.scrap} scrap.`,
+      confirm: {
+        title: `Buy ${it.name}?`,
+        body: `Pay ${it.priceScrap} scrap (${s.inventory.scrap} → ${s.inventory.scrap - it.priceScrap}). It goes to the hold (${cargoUnits(s) + 1}/${LIMITS.unequippedItemUnits} items). Install it afterwards from this menu.`,
+        confirmLabel: 'Buy',
+      },
+    }));
+  }
+  for (const [id, n] of Object.entries(s.equipment.cargo)) {
+    const it = ITEMS[id];
+    const opts: MenuNode[] = [];
+    if (it.category === 'weapon') {
+      const ip = session!.problem({ type: 'INSTALL_ITEM', itemId: id });
+      opts.push(action(`hw-install-${id}`, `Install, replacing ${cur.name}`, () => act(app, { type: 'INSTALL_ITEM', itemId: id }), {
+        enabled: !ip,
+        disabledReason: ip ?? undefined,
+        description: `${weaponSummary(it as WeaponDef)} ${compareWeapon(s, it as WeaponDef)}`,
+        confirm: {
+          title: `Install ${it.name}?`,
+          body: `${cur.name} is removed and goes to the hold. The hold stays at ${cargoUnits(s)}/${LIMITS.unequippedItemUnits}. No scrap is spent.`,
+          confirmLabel: 'Install',
+        },
+      }));
+    }
+    const sp = session!.problem({ type: 'SELL_ITEM', itemId: id });
+    opts.push(action(`hw-sell-${id}`, `Sell — +${it.sellScrap} scrap`, () => act(app, { type: 'SELL_ITEM', itemId: id }), {
+      enabled: !sp,
+      disabledReason: sp ?? undefined,
+      confirm: {
+        title: `Sell ${it.name}?`,
+        body: `You get ${it.sellScrap} scrap (${s.inventory.scrap} → ${s.inventory.scrap + it.sellScrap}). The yard will not sell it back.`,
+        confirmLabel: 'Sell',
+      },
+    }));
+    items.push(group(`hw-hold-${id}`, `${it.name} (in hold${n > 1 ? `, ${n}` : ''})`, opts, it.category === 'weapon' ? weaponSummary(it as WeaponDef) : it.description));
+  }
+  items.push(action('hw-installed', `Installed: ${cur.name}`, () => app.announce(`${cur.name}: ${weaponSummary(cur)}`), {
+    description: `${weaponSummary(cur)} To remove it, install another weapon: the ship always keeps one.`,
+  }));
+  return group('dock-gear', `Hardware (${cur.name})`, items, hardwareLine(s));
 }
 
 // ------------------------------------------------------------------ pause

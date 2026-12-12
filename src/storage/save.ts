@@ -3,6 +3,7 @@
  * `last known good`. Every write validates first; a corrupt current save is never
  * wiped silently — the player is offered the last good copy or an export.
  */
+import { freshEquipment } from '../engine/equipment';
 import { SCHEMA_VERSION, type GameState } from '../engine/types';
 import { deepValidate } from './validate';
 
@@ -53,6 +54,13 @@ export function migrate(s: GameState): GameState {
       s.combat.encounterKey ??= `${s.runId}:${s.sectorId}:${s.nodeId}:${s.encounter?.id ?? 'combat'}`;
     }
     s.schemaVersion = 3;
+  }
+  if (s.schemaVersion < 4) {
+    // 3 → 4 (DS07b): equipment. The Pulse Laser is installed; queued fire orders without a
+    // weapon id already mean the Pulse Laser, so a mid-fight save keeps its CP and damage.
+    s.equipment ??= freshEquipment();
+    if (s.combat) s.combat.weaponReadyRound ??= 0;
+    s.schemaVersion = 4;
   }
   return s;
 }

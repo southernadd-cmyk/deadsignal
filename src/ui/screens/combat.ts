@@ -2,7 +2,8 @@
 import { type MenuNode, action, group } from '../../access/menu';
 import { ENEMIES } from '../../content/enemies';
 import { SECTORS } from '../../content/sectors';
-import { CP_PER_ROUND, cpUsed, describeIntent, isAdaptive, laserDamage, orderLabel, projectRound, retreatFuelCost, visibleIntents } from '../../engine/combat';
+import { CP_PER_ROUND, cpUsed, describeIntent, isAdaptive, orderCost, orderLabel, projectRound, retreatFuelCost, visibleIntents, weaponDamage, weaponProblem } from '../../engine/combat';
+import { installedWeapon, shotAgainst, weaponSummary } from '../../engine/equipment';
 import { allHazards, freePower, hazardLabel, maxPowerFor, shieldCap } from '../../engine/core';
 import { type FireTarget, type GameAction, type Order, type PoweredSystem, POWERED, SYSTEM_IDS, SYSTEM_NAMES } from '../../engine/types';
 import type { App, ScreenView } from '../app';
@@ -20,28 +21,50 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
 
   const queue = (o: Order, label: string, description: string): MenuNode => {
     const p = session.problem({ type: 'QUEUE', order: o });
-    return action(`o-${JSON.stringify(o).replace(/[^a-z0-9]+/gi, '-')}`, label, () => {
+    // Ids leave out the weapon: only one is ever installed, so scan paths stay the same.
+    const idPart = o.kind === 'fire' ? { kind: o.kind, target: o.target } : o;
+    return action(`o-${JSON.stringify(idPart).replace(/[^a-z0-9]+/gi, '-')}`, label, () => {
       if (act({ type: 'QUEUE', order: o })) {
         app.announce(`Queued: ${orderLabel(s, o)}. ${CP_PER_ROUND - cpUsed(session.state.combat!)} command points left.`);
         app.resetMenu(CP_PER_ROUND - cpUsed(session.state.combat!) <= 0 ? 'c-commit' : null);
       }
-    }, { enabled: !p, disabledReason: p ?? undefined, description: `${o.kind === 'retreat' ? '2 CP' : '1 CP'}. ${description}` });
+    }, { enabled: !p, disabledReason: p ?? undefined, description: `${orderCost(o)} CP. ${description}` });
   };
 
-  // ---- Attack
-  const { dmg, parts } = laserDamage(s);
+  // ---- Attack (the installed weapon; DS07b)
+  const w = installedWeapon(s);
+  const wp = w.effect.params;
+  const { dmg, parts } = weaponDamage(s);
+  const sd = wp.systemDamage;
   const targets: { t: FireTarget; text: string }[] = [
     { t: 'hull', text: 'Hull only: no system damage.' },
-    { t: 'weapons', text: `Weapons (integrity ${e.systems.weapons}): on a hull hit, −1. At 0 it cannot attack.` },
-    { t: 'engines', text: `Engines (integrity ${e.systems.engines}): on a hull hit, −1. At 0 it cannot flee.` },
-    { t: 'shields', text: `Shields (integrity ${e.systems.shields}): on a hull hit, −1. At 0 its shield collapses.` },
+    ...(sd > 0
+      ? ([
+          { t: 'weapons', text: `Weapons (integrity ${e.systems.weapons}): on a hull hit, −${sd}. At 0 it cannot attack.` },
+          { t: 'engines', text: `Engines (integrity ${e.systems.engines}): on a hull hit, −${sd}. At 0 it cannot flee.` },
+          { t: 'shields', text: `Shields (integrity ${e.systems.shields}): on a hull hit, −${sd}. At 0 its shield collapses.` },
+        ] as const)
+      : []),
   ];
-  const absorbed = Math.min(e.shield, dmg);
-  const attack = group('c-attack', `Attack (laser ${dmg} damage)`, [
-    group('c-fire', 'Fire pulse laser', targets.map(({ t, text }) =>
-      queue({ kind: 'fire', target: t }, `Target ${t === 'hull' ? 'the hull' : `enemy ${t}`}`, `${dmg} damage (${parts.join(', ')}): shield absorbs ${absorbed}, hull takes ${dmg - absorbed}. ${text}`),
-    ), 'Choose a target.'),
-  ], `${dmg} damage. Enemy shield ${e.shield}.`);
+  const shot = shotAgainst(dmg, e.shield, w);
+  const shotText = [
+    shot.drained ? `drains ${shot.drained} shield` : '',
+    shot.bypass ? `${shot.bypass} pierces` : '',
+    `shield absorbs ${shot.absorbed}`,
+    `hull takes ${shot.hullDamage}`,
+  ].filter(Boolean).join(', ');
+  const extras = [
+    wp.ion ? (shot.hullDamage > 0 ? (c.intent.kind === 'attack' ? (c.intent.interruptible ? 'Ion: cancels this round\'s enemy attack.' : 'Ion: this attack cannot be interrupted.') : 'Ion: only cancels attacks, not this action.') : 'Ion: no hull damage, so no cancel.') : '',
+    wp.parts ? `Uses ${wp.parts} spare part (you have ${s.inventory.parts}).` : '',
+    wp.cooldown ? `Then cools down for ${wp.cooldown} round.` : '',
+    wp.cp >= 2 ? 'Cannot be combined with Brace.' : '',
+  ].filter(Boolean).join(' ');
+  const wProblem = weaponProblem(s);
+  const attack = group('c-attack', wProblem ? `Attack (${w.name} unavailable)` : `Attack (${w.name} ${dmg} damage)`, [
+    group('c-fire', `Fire ${w.name}`, targets.map(({ t, text }) =>
+      queue({ kind: 'fire', target: t, weapon: w.id }, `Target ${t === 'hull' ? 'the hull' : `enemy ${t}`}`, `${dmg} damage (${parts.join(', ')}): ${shotText}. ${text} ${extras}`),
+    ), `${weaponSummary(w)} Choose a target.`),
+  ], wProblem ?? `${dmg} damage. Enemy shield ${e.shield}. ${extras}`);
 
   // ---- Defend
   const defend = group('c-defend', 'Defend', [
@@ -59,7 +82,7 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
       const room = to === 'reserve' ? 99 : maxPowerFor(s, to) - s.ship.systems[to].power;
       const amounts = [1, 2].filter((n) => n <= avail && n <= room);
       return group(`c-dv-${from}-${to}`, `To ${nm(to)}${to !== 'reserve' ? ` (${s.ship.systems[to].power}/${maxPowerFor(s, to)})` : ''}`, amounts.map((n) =>
-        queue({ kind: 'divert', from, to, amount: n }, `Move ${n} power`, to === 'reserve' ? 'Frees power for later.' : `${SYSTEM_NAMES[to]} will be at ${s.ship.systems[to].power + n}: ${powerEffect(to, s.ship.systems[to].power + n)}`),
+        queue({ kind: 'divert', from, to, amount: n }, `Move ${n} power`, to === 'reserve' ? 'Frees power for later.' : `${SYSTEM_NAMES[to]} will be at ${s.ship.systems[to].power + n}: ${powerEffect(s, to, s.ship.systems[to].power + n)}`),
       ));
     }));
   }), `Move up to 2 power. ${freePower(s)} free in the reactor.`);

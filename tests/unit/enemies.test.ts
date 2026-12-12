@@ -4,7 +4,7 @@ import { newGame, resolve } from '../../src/engine/game';
 import { projectRound, startCombat } from '../../src/engine/combat';
 import { Rng } from '../../src/engine/rng';
 import { ENEMIES } from '../../src/content/enemies';
-import type { GameAction, GameState } from '../../src/engine/types';
+import { SCHEMA_VERSION, type GameAction, type GameState } from '../../src/engine/types';
 import { unwrap, wrap } from '../../src/storage/save';
 
 function run(s: GameState, ...actions: GameAction[]): GameState {
@@ -148,7 +148,7 @@ describe('saves', () => {
     delete (old.combat as Partial<GameState['combat'] & object>).encounterKey;
     const { state, error } = unwrap(JSON.stringify({ format: 'deadsignal-save', schemaVersion: 2, savedAt: '', state: old }));
     expect(error).toBeNull();
-    expect(state!.schemaVersion).toBe(3);
+    expect(state!.schemaVersion).toBe(SCHEMA_VERSION);
     expect(state!.combat!.ai.voluntaryRepairs).toBe(0);
     expect(state!.combat!.intent).toEqual(s.combat!.intent);
     expect(run(state!, { type: 'COMMIT' }).combat!.round).toBe(2);

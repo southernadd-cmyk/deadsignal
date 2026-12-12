@@ -34,6 +34,8 @@ import {
   systemWorking,
 } from './core';
 import { Rng } from './rng';
+import { WEAPONS } from '../content/equipment';
+import { baseWeaponDamage, installedWeapon, orderWeaponId, shotAgainst } from './equipment';
 import { retreatFuelCost, travelAlong } from './travel';
 export { retreatFuelCost };
 import {
@@ -55,6 +57,7 @@ const BRACE = 3;
 const MARK_BONUS = 2;
 
 export function orderCost(o: Order): number {
+  if (o.kind === 'fire') return WEAPONS[orderWeaponId(o)]?.effect.params.cp ?? 1;
   return o.kind === 'retreat' ? 2 : 1;
 }
 
@@ -133,6 +136,7 @@ export function startCombat(s: GameState, events: GameEvent[], enemyId: string, 
     revealedThrough: 1,
     queued: [],
     markExpiresRound: 0,
+    weaponReadyRound: 0,
     patchUsed: false,
     encounterKey: `${s.runId}:${s.sectorId}:${s.nodeId}:${s.encounter?.id ?? 'combat'}`,
     ai: { ...FRESH_MEMORY },
@@ -167,6 +171,10 @@ export function visibleIntents(s: GameState): { round: number; intent: Intent }[
 
 interface RoundCtx {
   fired: boolean;
+  /** A 2-CP weapon shot was ordered: Brace cannot be added. */
+  heavyShot: boolean;
+  /** An ion weapon hit the hull: the enemy's interruptible attack is cancelled this round. */
+  ionLock: boolean;
   braced: boolean;
   evading: boolean;
   scanned: boolean;
@@ -175,14 +183,20 @@ interface RoundCtx {
 }
 
 function newCtx(): RoundCtx {
-  return { fired: false, braced: false, evading: false, scanned: false, usedCrew: new Set(), retreatTo: null };
+  return { fired: false, heavyShot: false, ionLock: false, braced: false, evading: false, scanned: false, usedCrew: new Set(), retreatTo: null };
 }
 
-export function laserDamage(s: GameState, consume = false): { dmg: number; parts: string[] } {
+/**
+ * Damage of the installed weapon this round: base damage at the current weapons power,
+ * plus the unchanged gunner, Steady Aim and scan-mark bonuses. With the Pulse Laser and
+ * no equipment this is exactly the original laser damage (3 / 5).
+ */
+export function weaponDamage(s: GameState, consume = false): { dmg: number; parts: string[] } {
   const w = s.ship.systems.weapons;
   const parts: string[] = [];
-  let dmg = w.power >= 2 ? 5 : w.power === 1 ? 3 : 0;
+  let dmg = baseWeaponDamage(installedWeapon(s), w.power);
   parts.push(`${dmg} at weapons power ${w.power}`);
+  if (dmg <= 0) return { dmg: 0, parts };
   const gunner = atStation(s, 'weapons');
   if (gunner && skillBonusActive(gunner, 'gunnery')) {
     dmg += 1;
@@ -200,6 +214,23 @@ export function laserDamage(s: GameState, consume = false): { dmg: number; parts
     if (consume) c.markExpiresRound = 0;
   }
   return { dmg, parts };
+}
+
+/** Kept for callers from before DS07b. */
+export const laserDamage = weaponDamage;
+
+/** Why the installed weapon cannot fire now, ignoring the rest of the queue. */
+export function weaponProblem(s: GameState): string | null {
+  const c = s.combat;
+  const w = installedWeapon(s);
+  const p = w.effect.params;
+  const sys = s.ship.systems.weapons;
+  if (sys.integrity <= 0) return 'Weapons are destroyed. Repair them first.';
+  if (sys.power <= 0) return 'Weapons have no power. Divert power to Weapons first.';
+  if (sys.power < p.power) return `${w.name} needs weapons power ${p.power} (now ${sys.power}).`;
+  if (c && c.weaponReadyRound > c.round) return `${w.name} is cooling down: ready in round ${c.weaponReadyRound}.`;
+  if (s.inventory.parts < p.parts) return `${w.name} needs ${p.parts} spare part per shot (you have ${s.inventory.parts}).`;
+  return null;
 }
 
 function repairAmount(s: GameState, crewId: string): number {
@@ -223,29 +254,45 @@ function applyOrder(s: GameState, o: Order, ctx: RoundCtx, events: GameEvent[]):
   const sys = s.ship.systems;
   switch (o.kind) {
     case 'fire': {
-      if (ctx.fired) return 'The pulse laser can fire only once per round.';
-      if (sys.weapons.integrity <= 0) return 'Weapons are destroyed. Repair them first.';
-      if (sys.weapons.power <= 0) return 'Weapons have no power. Divert power to Weapons first.';
+      const w = installedWeapon(s);
+      const p = w.effect.params;
+      if (orderWeaponId(o) !== w.id) return `That order is for ${WEAPONS[orderWeaponId(o)]?.name ?? 'another weapon'}, but ${w.name} is installed.`;
+      if (ctx.fired) return `${w.name} can fire only once per round.`;
+      const wp = weaponProblem(s);
+      if (wp) return wp;
       if (o.target !== 'hull' && !(o.target in c.enemy.systems)) return 'Unknown target.';
+      if (o.target !== 'hull' && p.systemDamage <= 0) return `${w.name} cannot damage systems: target the hull.`;
+      if (p.cp >= 2 && ctx.braced) return `${w.name} takes the whole crew: it cannot be combined with Brace.`;
       ctx.fired = true;
-      const { dmg, parts } = laserDamage(s, true);
+      if (p.cp >= 2) ctx.heavyShot = true;
+      const { dmg, parts } = weaponDamage(s, true);
       const e = c.enemy;
-      const absorbed = Math.min(e.shield, dmg);
-      e.shield -= absorbed;
-      const hullDmg = dmg - absorbed;
-      let text = `Pulse laser fires for ${dmg} (${parts.join(', ')}) at the enemy ${o.target === 'hull' ? 'hull' : o.target}. `;
-      text += absorbed ? `Enemy shield absorbs ${absorbed}. ` : '';
+      const shot = shotAgainst(dmg, e.shield, w);
+      e.shield -= shot.drained + shot.absorbed;
+      const hullDmg = shot.hullDamage;
+      if (p.parts) s.inventory.parts -= p.parts;
+      if (p.cooldown) c.weaponReadyRound = c.round + 1 + p.cooldown;
+      let text = `${w.name} fires for ${dmg} (${parts.join(', ')}) at the enemy ${o.target === 'hull' ? 'hull' : o.target}. `;
+      if (shot.drained) text += `It drains ${shot.drained} shield. `;
+      if (shot.bypass) text += `${shot.bypass} pierces the shield. `;
+      text += shot.absorbed ? `Enemy shield absorbs ${shot.absorbed}. ` : '';
       if (hullDmg > 0) {
         e.hull = Math.max(0, e.hull - hullDmg);
         text += `Hull takes ${hullDmg} (hull ${e.hull}/${e.hullMax}).`;
-        if (o.target !== 'hull') {
+        if (o.target !== 'hull' && p.systemDamage > 0) {
           const t = o.target as Exclude<FireTarget, 'hull'>;
           const before = e.systems[t];
-          e.systems[t] = Math.max(0, before - 1);
+          e.systems[t] = Math.max(0, before - p.systemDamage);
           text += ` Enemy ${t} integrity ${before} → ${e.systems[t]}${e.systems[t] === 0 ? ' (destroyed)' : ''}.`;
           if (t === 'shields' && e.systems.shields === 0) e.shield = 0;
         }
+        if (p.ion) {
+          ctx.ionLock = true;
+          text += ' Ion charge: an interruptible enemy attack this round is cancelled.';
+        }
       } else text += 'No hull damage.';
+      if (p.parts) text += ` Used ${p.parts} spare part.`;
+      if (p.cooldown) text += ` Ready again in round ${c.weaponReadyRound}.`;
       log(s, events, text, hullDmg > 0 ? 'good' : 'info');
       events.push({ kind: 'sfx', text: '', sfx: 'hit' });
       const g = atStation(s, 'weapons');
@@ -254,6 +301,7 @@ function applyOrder(s: GameState, o: Order, ctx: RoundCtx, events: GameEvent[]):
     }
     case 'brace':
       if (ctx.braced) return 'Brace is already ordered this round.';
+      if (ctx.heavyShot) return 'The crew is busy with a 2 CP weapon shot: Brace cannot be added.';
       ctx.braced = true;
       log(s, events, `All hands brace: the next incoming attack is reduced by ${BRACE}.`);
       return null;
@@ -430,7 +478,11 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
     log(s, events, `Enemy intent changed: ${planned.name} → ${actual.name}. ${actual.note}`, 'good');
   }
   let enemyFled = false;
-  switch (actual.kind) {
+  const ionCancel = actual.kind === 'attack' && ctx.ionLock && actual.interruptible;
+  if (ionCancel) log(s, events, `Ion charge scrambles the enemy: ${actual.name} is cancelled this round.`, 'good');
+  switch (ionCancel ? 'cancelled' : actual.kind) {
+    case 'cancelled':
+      break;
     case 'attack': {
       let dmg = actual.damage;
       const notes: string[] = [];
@@ -489,7 +541,7 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
   }
 
   // AI memory: updated exactly once per committed enemy action.
-  if (actual.kind === 'attack') {
+  if (actual.kind === 'attack' && !ionCancel) {
     c.ai.consecutiveAttacks += 1;
     if (actual.heavy) c.ai.lastHeavyRound = c.round;
   } else {
@@ -608,7 +660,7 @@ export function projectRound(s: GameState): { lines: string[]; state: GameState 
 export function orderLabel(s: GameState, o: Order): string {
   switch (o.kind) {
     case 'fire':
-      return `Fire pulse laser at enemy ${o.target}`;
+      return `Fire ${WEAPONS[orderWeaponId(o)]?.name ?? 'weapon'} at enemy ${o.target}`;
     case 'brace':
       return 'Brace for impact';
     case 'evade':
