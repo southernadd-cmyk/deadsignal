@@ -45,10 +45,11 @@ test.describe('DS09-5 combat replay, no change to game controls', () => {
     await expect(page.locator('h1')).toHaveText('Combat — round 2');
     await expect(page.locator('#scene-zone')).toBeVisible();
     await expect(page.locator('#scene-subtitle')).toContainText('resolved actions');
-    await expect(page.locator('[data-id="replay-skip"]')).toBeVisible();
+    await twoSwitch(page, 'c-plan');
+    await expect(page.locator('[data-id="c-replay"]')).toContainText('Skip combat animation');
     const savedBeforeSkip = await page.evaluate(() => localStorage.getItem('deadsignal.save.expedition.current'));
-    await twoSwitch(page, 'replay-skip');
-    await expect(page.locator('[data-id="replay-skip"]')).toHaveCount(0);
+    await twoSwitch(page, 'c-replay');
+    await expect(page.locator('[data-id="c-replay"]')).toContainText('Repeat last round report');
     await expect(page.locator('h1')).toHaveText('Combat — round 2');
     expect(await page.evaluate(() => localStorage.getItem('deadsignal.save.expedition.current'))).toBe(savedBeforeSkip);
     expect(errors).toEqual([]);
@@ -61,8 +62,10 @@ test.describe('DS09-5 combat replay, no change to game controls', () => {
     await oneSwitch(page, 'c-commit');
     await expect(page.locator('h1')).toHaveText('Combat — round 2');
     await expect(page.locator('#scene-dialogue')).toContainText('Replay complete.');
-    await oneSwitch(page, 'replay-skip');
-    await expect(page.locator('[data-id="replay-skip"]')).toHaveCount(0);
+    await oneSwitch(page, 'c-plan');
+    await expect(page.locator('[data-id="c-replay"]')).toContainText('Skip combat animation');
+    await oneSwitch(page, 'c-replay');
+    await expect(page.locator('[data-id="c-replay"]')).toContainText('Repeat last round report');
   });
 
   test('graphics-off keeps the original immediate turn progression', async ({ page }) => {
