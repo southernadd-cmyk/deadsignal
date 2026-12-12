@@ -360,7 +360,8 @@ export class App {
     // At phone width or very short viewports, the gameplay action keys occupy
     // their own screen. The 3D stage stays available through the reader station.
     if (view.body.includes('class="result"')) return 'log';
-    if (view.status && (window.innerWidth <= 600 || window.innerHeight <= 590)) return 'actions';
+    if (window.innerHeight <= 590 ||
+        (window.innerWidth <= 600 && (view.status || this.settings.textSize >= 26))) return 'actions';
     return 'scene';
   }
 
