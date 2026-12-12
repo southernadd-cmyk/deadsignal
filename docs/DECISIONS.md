@@ -331,3 +331,22 @@ The first UI read as a web page, so the owner asked for an overhaul and chose th
 - **DSQA08: damaged saves.** The recovery screen shows the complete damaged save (no truncation). It adds switch-selectable Export (download a file) and Copy (clipboard) actions. The damaged save is never changed.
 - **DSQA09:** an end-to-end test wins a full campaign using only the one-switch control (auto-scan, a single key). It covers combat (including putting out a fire), repairs, trading, save and resume, and the ending.
 - **Bug found by the DSQA09 run: scan trap at the dock.** With 5 or fewer hull points missing, the hull menu showed two options with the same amount, and so the same id (for example "Repair 5" and "Repair all 5"). The scanner located focus by id, so it bounced between those two buttons forever and never reached Back, trapping a one-switch player. Fixes: the hull amounts are deduplicated (`hullOptions`); the scanner steps from the element it actually highlighted; any duplicate menu id now logs a console error; and the E2E tests fail on console errors.
+
+## DS09-1: campaign balance, campaign by default, plan amended for 3D (2026-12-12)
+
+The owner made four decisions: full 3D with the 3D15 demo layout (plan §14 amended), a dock top-up plus a softer sector 2 guardian, the campaign as the default launch, and asking ChatGPT for narrative N01–N04 and the ART08 audio pack.
+
+- **Dock relief.** The first arrival at the Relay and Beyond campaign docks gives 3 free supplies, logged as "Relief stores". There is none at the Drift dock and none on a revisit. Before this, the median supplies on arrival at both docks was 0; it is now 3.
+- **Quarantine Eye.** Hull 23 → 20, Isolation discharge 8 → 7. As with the training raider, this is an engine override in `src/content/enemies.ts`. The CONTENT05 file is unchanged, and `PACK_ENEMIES` keeps the supplied values.
+- **Bug found in the balance agent.** When a discharge wrecked the reactor and no parts were left, the weapons had no power. The agent only diverted power after three wasted *shots*, so it never fired again. After the Eye was softened, one Story fight hit a stalemate and the unit test caught it. Every policy now diverts power and repairs when it cannot fire at all. This bug, not the Eye, caused most of Repair-first's 0% campaign win rate.
+- **Each change measured separately** (Standard, 60 campaigns per policy, after the agent fix):
+
+  | Eye | Dock relief | Overall | Explorer | Repair-first | Aggressive |
+  |---|---|---|---|---|---|
+  | Pack values (23 hull, 8 discharge) | none | 67% | 45% | 90% | 0% |
+  | Pack values | +3 | 71% | 57% | 100% | 0% |
+  | Softer (20 hull, 7 discharge) | none | 68% | 45% | 98% | 0% |
+
+  Most of the gain comes from the relief. The softer Eye barely changes Standard; it matters on Story, where Aggressive goes from 0% to 39%. Aggressive still loses on Standard because it never defends against the telegraphed discharge, which is the counterplay the guardian is built to teach.
+- **Result:** the Standard campaign win rate is 71% over the scripted policies, above the plan's 30–60% target for an experienced player. These bots do not stand in for players (plan §11), so the target should be checked in human playtests before any further tuning.
+- **Campaign by default.** "New expedition" launches the three-sector campaign; the one-sector Drift run is the "Short expedition" option. The end-to-end tests that play the Drift run now select it explicitly.

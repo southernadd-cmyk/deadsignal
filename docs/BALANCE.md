@@ -27,9 +27,9 @@ _Computed from the runs below each time the report is generated._
 - **Best weapon by win rate (Drift enemies, defensive policy):** Pulse Laser, Scatter Laser (100%).
 - **Best weapon by win rate (Drift enemies, aggressive policy):** Pulse Laser, Scatter Laser, Salvage Cannon, Burst Driver (100%).
 - **Best weapon by win rate (All CONTENT05 enemies (later sectors included), defensive policy):** Pulse Laser (95%).
-- **Best weapon by win rate (All CONTENT05 enemies (later sectors included), aggressive policy):** Pulse Laser, Burst Driver (80%).
-- **Full campaign, Standard:** 48% over all policies; Aggressive 0%, Defensive 95%, Repair-first 0%, Resource-preserving 100%, Explorer (random choices) 45%. Stuck campaigns: 0 of 1500.
-- **Campaign win rate story → standard → hard:** Aggressive 0→0→0%; Defensive 99→95→98%; Repair-first 100→0→0%; Resource-preserving 100→100→98%; Explorer (random choices) 36→45→41%.
+- **Best weapon by win rate (All CONTENT05 enemies (later sectors included), aggressive policy):** Pulse Laser (99%).
+- **Full campaign, Standard:** 71% over all policies; Aggressive 0%, Defensive 100%, Repair-first 100%, Resource-preserving 100%, Explorer (random choices) 57%. Stuck campaigns: 0 of 1500.
+- **Campaign win rate story → standard → hard:** Aggressive 39→0→0%; Defensive 100→100→100%; Repair-first 100→100→100%; Resource-preserving 100→100→100%; Explorer (random choices) 80→57→55%.
 
 ## Whole runs (the Drift slice)
 
@@ -67,42 +67,42 @@ Mean hull lost by difficulty (story → standard → hard):
 
 | Policy | Difficulty | Win rate | Defeats (cause in sector) | Guardians fought / credential / escort | Ending variants | Hull lost median | Stuck |
 |---|---|---|---|---|---|---|---|
-| Aggressive | story | 0% | crew in Relay ×100 | 200 / 0 / 0 | – | 14 | 0 |
-| Aggressive | standard | 0% | crew in Relay ×93, hull in Relay ×7 | 200 / 0 / 0 | – | 25 | 0 |
-| Aggressive | hard | 0% | hull in Relay ×100 | 200 / 0 / 0 | – | 31 | 0 |
-| Defensive | story | 99% | crew in Beyond ×1 | 300 / 0 / 0 | restore_supervised ×99 | 0 | 0 |
-| Defensive | standard | 95% | crew in Beyond ×5 | 295 / 0 / 0 | restore_supervised ×95 | 0 | 0 |
-| Defensive | hard | 98% | crew in Beyond ×2 | 300 / 0 / 0 | restore_supervised ×98 | 0 | 0 |
+| Aggressive | story | 39% | crew in Relay ×24, hull in Relay ×20, hull in Beyond ×17 | 256 / 0 / 0 | destroy ×35, restore_supervised ×4 | 29 | 0 |
+| Aggressive | standard | 0% | hull in Beyond ×53, hull in Relay ×47 | 253 / 0 / 0 | – | 34 | 0 |
+| Aggressive | hard | 0% | hull in Beyond ×100 | 300 / 0 / 0 | – | 45 | 0 |
+| Defensive | story | 100% | none | 300 / 0 / 0 | restore_supervised ×100 | 0 | 0 |
+| Defensive | standard | 100% | none | 300 / 0 / 0 | restore_supervised ×100 | 0 | 0 |
+| Defensive | hard | 100% | none | 300 / 0 / 0 | restore_supervised ×100 | 0 | 0 |
 | Repair-first | story | 100% | none | 300 / 0 / 0 | restore_supervised ×100 | 0 | 0 |
-| Repair-first | standard | 0% | hull in Relay ×97, crew in Relay ×3 | 200 / 0 / 0 | – | 30 | 0 |
-| Repair-first | hard | 0% | hull in Relay ×100 | 200 / 0 / 0 | – | 35 | 0 |
+| Repair-first | standard | 100% | none | 300 / 0 / 0 | restore_supervised ×100 | 16 | 0 |
+| Repair-first | hard | 100% | none | 300 / 0 / 0 | restore_supervised ×100 | 28 | 0 |
 | Resource-preserving | story | 100% | none | 300 / 0 / 0 | restore_supervised ×100 | 0 | 0 |
 | Resource-preserving | standard | 100% | none | 300 / 0 / 0 | restore_supervised ×100 | 0 | 0 |
-| Resource-preserving | hard | 98% | crew in Beyond ×2 | 300 / 0 / 0 | restore_supervised ×98 | 0 | 0 |
-| Explorer (random choices) | story | 36% | crew in Beyond ×54, stranded in Beyond ×10 | 100 / 62 / 98 | isolate_solitary ×13, destroy ×12, restore_supervised ×6, isolate_cooperative ×4, restore_verified ×1 | 0 | 0 |
-| Explorer (random choices) | standard | 45% | stranded in Beyond ×30, crew in Beyond ×18, stranded in Relay ×7 | 95 / 58 / 95 | destroy ×18, isolate_solitary ×9, isolate_cooperative ×8, restore_supervised ×8, restore_verified ×2 | 0 | 0 |
-| Explorer (random choices) | hard | 41% | stranded in Beyond ×35, crew in Beyond ×17, stranded in Relay ×7 | 89 / 55 / 95 | destroy ×18, isolate_solitary ×13, restore_supervised ×6, restore_verified ×3, isolate_cooperative ×1 | 0 | 0 |
+| Resource-preserving | hard | 100% | none | 300 / 0 / 0 | restore_supervised ×100 | 0 | 0 |
+| Explorer (random choices) | story | 80% | stranded in Beyond ×20 | 110 / 68 / 106 | destroy ×36, isolate_solitary ×24, restore_supervised ×9, isolate_cooperative ×7, restore_verified ×4 | 0 | 0 |
+| Explorer (random choices) | standard | 57% | stranded in Beyond ×36, stranded in Relay ×7 | 98 / 64 / 97 | destroy ×24, isolate_solitary ×14, restore_supervised ×8, isolate_cooperative ×8, restore_verified ×3 | 0 | 0 |
+| Explorer (random choices) | hard | 55% | stranded in Beyond ×38, stranded in Relay ×7 | 95 / 62 / 96 | destroy ×25, isolate_solitary ×14, restore_supervised ×7, isolate_cooperative ×5, restore_verified ×4 | 0 | 0 |
 
-**Standard campaign win rate across all policies: 48%.**
+**Standard campaign win rate across all policies: 71%.**
 
 Resources on arrival at each dock, Standard, all policies (p10 / median / p90; runs that reached it):
 
 | Dock | Runs | Fuel | Supplies | Scrap | Parts |
 |---|---|---|---|---|---|
 | Drift | 500 | 6 / 6 / 6 | 6 / 6 / 6 | 6 / 6 / 6 | 3 / 3 / 3 |
-| Relay | 500 | 1 / 1 / 2 | 0 / 0 / 0 | 7 / 13 / 16 | 3 / 4 / 5 |
-| Beyond | 280 | 0 / 1 / 2 | 0 / 0 / 0 | 0 / 10 / 12 | 2 / 6 / 8 |
+| Relay | 500 | 1 / 1 / 2 | 3 / 3 / 3 | 7 / 13 / 16 | 3 / 4 / 5 |
+| Beyond | 434 | 1 / 1 / 2 | 3 / 3 / 3 | 5 / 12 / 15 | 2 / 6 / 8 |
 
-Explorer campaign win rate 41% (all difficulties). Choices whose runs differ most from that (at least 20 runs; correlation, not cause):
+Explorer campaign win rate 64% (all difficulties). Choices whose runs differ most from that (at least 20 runs; correlation, not cause):
 
-- `c06_final:isolate`: +59 points over 48 runs
-- `c06_final:destroy`: +59 points over 48 runs
-- `c06_final:restore`: +59 points over 26 runs
-- `c06_s3_gate:escort`: +45 points over 41 runs
-- `c06_s3_gate:fight`: +39 points over 63 runs
-- `c06_s3_gate:credential`: +33 points over 50 runs
-- `c06_s3_archive:both`: +33 points over 30 runs
-- `c06_s2_gate:fight`: +32 points over 112 runs
+- `c06_final:destroy`: +36 points over 85 runs
+- `c06_s3_gate:fight`: +36 points over 81 runs
+- `c06_final:isolate`: +36 points over 72 runs
+- `c06_final:restore`: +36 points over 35 runs
+- `c06_s3_archive:both`: +36 points over 32 runs
+- `c06_s3_gate:escort`: +32 points over 54 runs
+- `c06_s2_gate:fight`: +30 points over 113 runs
+- `c06_s3_archive:key`: +28 points over 87 runs
 
 ## Choices and routes (Explorer, random choices, all difficulties)
 
@@ -188,15 +188,15 @@ A fresh Standard ship, full hull, fights one enemy with one item fitted; everyth
 | Baseline: Pulse Laser, nothing else | 100% | 0% | 0% | 0% | 3.4 | 0.0 | 0.0 | 0% |
 | Needle Laser (1 CP, power 1) | 89% (-11) | 0% | 11% | 0% | 4.3 | 0.0 (+0.0) | 0.0 | 0% |
 | Scatter Laser (1 CP, power 1) | 100% (+0) | 0% | 0% | 0% | 3.3 | 0.0 (+0.0) | 0.0 | 0% |
-| Ion Disruptor (1 CP, power 1, cooldown 1) | 22% (-78) | 0% | 78% | 0% | 7.4 | 0.0 (+0.0) | 0.0 | 0% |
-| Piercing Rail (1 CP, power 2, cooldown 1) | 46% (-54) | 0% | 54% | 0% | 4.1 | 0.0 (+0.0) | 0.0 | 0% |
+| Ion Disruptor (1 CP, power 1, cooldown 1) | 22% (-78) | 0% | 78% | 0% | 6.2 | 0.0 (+0.0) | 0.0 | 0% |
+| Piercing Rail (1 CP, power 2, cooldown 1) | 56% (-44) | 0% | 44% | 0% | 3.7 | 0.1 (+0.1) | 0.0 | 0% |
 | Salvage Cannon (1 CP, power 1, 1 part) | 89% (-11) | 0% | 0% | 11% | 5.7 | 0.0 (+0.0) | 1.8 | 0% |
-| Heavy Torpedo (2 CP, power 2, 1 part, cooldown 1) | 78% (-22) | 0% | 11% | 11% | 5.9 | 0.0 (+0.0) | 0.6 | 0% |
-| Arc Cutter (1 CP, power 2, cooldown 1) | 67% (-33) | 0% | 33% | 0% | 4.6 | 0.0 (+0.0) | 0.0 | 0% |
+| Heavy Torpedo (2 CP, power 2, 1 part, cooldown 1) | 78% (-22) | 0% | 11% | 11% | 6.2 | 0.1 (+0.1) | 0.6 | 0% |
+| Arc Cutter (1 CP, power 2, cooldown 1) | 56% (-44) | 0% | 44% | 0% | 3.9 | 0.1 (+0.1) | 0.0 | 0% |
 | Burst Driver (2 CP, power 1) | 89% (-11) | 0% | 0% | 11% | 6.8 | 0.0 (+0.0) | 0.0 | 0% |
-| Phase Lance (2 CP, power 2, cooldown 1) | 56% (-44) | 0% | 33% | 11% | 6.4 | 0.0 (+0.0) | 0.0 | 0% |
-| Breaker Beam (1 CP, power 2, cooldown 1) | 44% (-56) | 0% | 56% | 0% | 4.6 | 0.0 (+0.0) | 0.0 | 0% |
-| Cold Spike (1 CP, power 1, cooldown 1) | 33% (-67) | 0% | 67% | 0% | 7.1 | 0.0 (+0.0) | 0.0 | 0% |
+| Phase Lance (2 CP, power 2, cooldown 1) | 56% (-44) | 0% | 33% | 11% | 6.9 | 0.1 (+0.1) | 0.0 | 0% |
+| Breaker Beam (1 CP, power 2, cooldown 1) | 44% (-56) | 0% | 56% | 0% | 3.8 | 0.1 (+0.1) | 0.0 | 0% |
+| Cold Spike (1 CP, power 1, cooldown 1) | 44% (-56) | 0% | 56% | 0% | 5.8 | 0.0 (+0.0) | 0.0 | 0% |
 
 ### Weapons vs Drift enemies (9 enemies), aggressive policy
 
@@ -206,13 +206,13 @@ A fresh Standard ship, full hull, fights one enemy with one item fitted; everyth
 | Needle Laser (1 CP, power 1) | 91% (-9) | 0% | 9% | 0% | 2.9 | 5.1 (+1.6) | 0.2 | 0% |
 | Scatter Laser (1 CP, power 1) | 100% (+0) | 0% | 0% | 0% | 2.6 | 3.9 (+0.4) | 0.0 | 0% |
 | Ion Disruptor (1 CP, power 1, cooldown 1) | 67% (-33) | 0% | 33% | 0% | 5.1 | 0.0 (-3.4) | 0.0 | 0% |
-| Piercing Rail (1 CP, power 2, cooldown 1) | 56% (-44) | 0% | 44% | 0% | 3.7 | 4.0 (+0.6) | 0.0 | 0% |
+| Piercing Rail (1 CP, power 2, cooldown 1) | 56% (-44) | 0% | 44% | 0% | 3.7 | 5.2 (+1.8) | 0.3 | 0% |
 | Salvage Cannon (1 CP, power 1, 1 part) | 100% (+0) | 0% | 0% | 0% | 2.1 | 2.2 (-1.2) | 1.3 | 0% |
-| Heavy Torpedo (2 CP, power 2, 1 part, cooldown 1) | 89% (-11) | 0% | 11% | 0% | 2.2 | 2.1 (-1.3) | 0.8 | 0% |
-| Arc Cutter (1 CP, power 2, cooldown 1) | 56% (-44) | 0% | 44% | 0% | 3.9 | 4.0 (+0.6) | 0.0 | 0% |
+| Heavy Torpedo (2 CP, power 2, 1 part, cooldown 1) | 89% (-11) | 0% | 11% | 0% | 2.2 | 2.8 (-0.7) | 1.0 | 0% |
+| Arc Cutter (1 CP, power 2, cooldown 1) | 56% (-44) | 0% | 44% | 0% | 3.9 | 5.2 (+1.8) | 0.5 | 0% |
 | Burst Driver (2 CP, power 1) | 100% (+0) | 0% | 0% | 0% | 2.1 | 2.2 (-1.2) | 0.0 | 0% |
-| Phase Lance (2 CP, power 2, cooldown 1) | 67% (-33) | 0% | 33% | 0% | 2.9 | 2.9 (-0.6) | 0.0 | 0% |
-| Breaker Beam (1 CP, power 2, cooldown 1) | 44% (-56) | 0% | 56% | 0% | 3.8 | 4.0 (+0.6) | 0.0 | 0% |
+| Phase Lance (2 CP, power 2, cooldown 1) | 67% (-33) | 0% | 33% | 0% | 2.9 | 3.9 (+0.4) | 0.4 | 0% |
+| Breaker Beam (1 CP, power 2, cooldown 1) | 44% (-56) | 0% | 56% | 0% | 3.8 | 5.0 (+1.6) | 0.6 | 0% |
 | Cold Spike (1 CP, power 1, cooldown 1) | 44% (-56) | 0% | 56% | 0% | 4.7 | 0.0 (-3.4) | 0.0 | 0% |
 
 ### Modules, upgrades and gear vs Drift enemies
@@ -229,7 +229,7 @@ A fresh Standard ship, full hull, fights one enemy with one item fitted; everyth
 | Module: Targeting Array | 91% (-9) | 0% | 9% | 0% | 3.6 | 0.0 (+0.0) | 0.0 | 0% |
 | Module: Foam Dispenser | 100% (+0) | 0% | 0% | 0% | 3.4 | 0.0 (+0.0) | 0.0 | 0% |
 | Module: Sealant Launcher | 100% (+0) | 0% | 0% | 0% | 3.4 | 0.0 (+0.0) | 0.0 | 0% |
-| Module: Auxiliary Bus | 100% (+0) | 0% | 0% | 0% | 6.3 | 0.0 (+0.0) | 0.0 | 0% |
+| Module: Auxiliary Bus | 78% (-22) | 0% | 22% | 0% | 5.4 | 2.2 (+2.2) | 0.0 | 0% |
 | Module: Emergency Plating | 98% (-2) | 0% | 2% | 0% | 3.6 | 0.0 (+0.0) | 0.0 | 0% |
 | Module: Field Fabricator | 100% (+0) | 0% | 0% | 0% | 3.4 | 0.0 (+0.0) | 0.0 | 0% |
 | Upgrade: Reinforced Hull | 100% (+0) | 0% | 0% | 0% | 3.4 | 0.0 (+0.0) | 0.0 | 0% |
@@ -256,72 +256,72 @@ A fresh Standard ship, full hull, fights one enemy with one item fitted; everyth
 
 | Fit | Win (vs baseline, points) | Lost | Enemy fled | Timed out (30 rounds) | Rounds | Hull lost (vs baseline) | Parts used | Stalled |
 |---|---|---|---|---|---|---|---|---|
-| Baseline: Pulse Laser, nothing else | 95% | 0% | 5% | 0% | 5.6 | 0.0 | 0.0 | 0% |
-| Needle Laser (1 CP, power 1) | 75% (-20) | 0% | 25% | 0% | 7.2 | 0.0 (+0.0) | 0.0 | 0% |
-| Scatter Laser (1 CP, power 1) | 85% (-10) | 0% | 15% | 0% | 5.3 | 0.0 (+0.0) | 0.0 | 0% |
-| Ion Disruptor (1 CP, power 1, cooldown 1) | 25% (-70) | 0% | 60% | 15% | 14.2 | 0.0 (+0.0) | 0.0 | 0% |
-| Piercing Rail (1 CP, power 2, cooldown 1) | 51% (-44) | 0% | 49% | 0% | 6.5 | 0.0 (+0.0) | 0.0 | 0% |
-| Salvage Cannon (1 CP, power 1, 1 part) | 50% (-45) | 0% | 10% | 40% | 13.8 | 0.0 (+0.0) | 2.3 | 0% |
-| Heavy Torpedo (2 CP, power 2, 1 part, cooldown 1) | 35% (-60) | 0% | 5% | 60% | 19.2 | 0.0 (+0.0) | 0.6 | 0% |
-| Arc Cutter (1 CP, power 2, cooldown 1) | 55% (-40) | 0% | 45% | 0% | 7.9 | 0.0 (+0.0) | 0.0 | 0% |
+| Baseline: Pulse Laser, nothing else | 95% | 0% | 5% | 0% | 5.5 | 0.0 | 0.0 | 0% |
+| Needle Laser (1 CP, power 1) | 75% (-20) | 0% | 25% | 0% | 7.0 | 0.0 (+0.0) | 0.0 | 0% |
+| Scatter Laser (1 CP, power 1) | 85% (-10) | 0% | 15% | 0% | 5.2 | 0.0 (+0.0) | 0.0 | 0% |
+| Ion Disruptor (1 CP, power 1, cooldown 1) | 30% (-65) | 0% | 65% | 5% | 10.8 | 0.0 (+0.0) | 0.0 | 0% |
+| Piercing Rail (1 CP, power 2, cooldown 1) | 64% (-31) | 1% | 35% | 0% | 6.3 | 1.2 (+1.2) | 0.1 | 0% |
+| Salvage Cannon (1 CP, power 1, 1 part) | 50% (-45) | 20% | 10% | 20% | 11.8 | 5.5 (+5.5) | 2.3 | 0% |
+| Heavy Torpedo (2 CP, power 2, 1 part, cooldown 1) | 40% (-55) | 5% | 5% | 50% | 17.7 | 1.6 (+1.6) | 0.5 | 0% |
+| Arc Cutter (1 CP, power 2, cooldown 1) | 55% (-40) | 5% | 40% | 0% | 7.5 | 2.3 (+2.3) | 0.1 | 0% |
 | Burst Driver (2 CP, power 1) | 50% (-45) | 0% | 0% | 50% | 17.8 | 0.0 (+0.0) | 0.0 | 0% |
-| Phase Lance (2 CP, power 2, cooldown 1) | 35% (-60) | 0% | 15% | 50% | 17.9 | 0.0 (+0.0) | 0.0 | 0% |
-| Breaker Beam (1 CP, power 2, cooldown 1) | 45% (-50) | 0% | 55% | 0% | 7.1 | 0.0 (+0.0) | 0.0 | 0% |
-| Cold Spike (1 CP, power 1, cooldown 1) | 30% (-65) | 0% | 55% | 15% | 13.7 | 0.0 (+0.0) | 0.0 | 0% |
+| Phase Lance (2 CP, power 2, cooldown 1) | 30% (-65) | 5% | 15% | 50% | 18.2 | 1.6 (+1.6) | 0.1 | 0% |
+| Breaker Beam (1 CP, power 2, cooldown 1) | 49% (-46) | 1% | 50% | 0% | 6.3 | 1.3 (+1.3) | 0.1 | 0% |
+| Cold Spike (1 CP, power 1, cooldown 1) | 40% (-55) | 0% | 55% | 5% | 10.4 | 0.0 (+0.0) | 0.0 | 0% |
 
 ### Weapons vs All CONTENT05 enemies (later sectors included) (20 enemies), aggressive policy
 
 | Fit | Win (vs baseline, points) | Lost | Enemy fled | Timed out (30 rounds) | Rounds | Hull lost (vs baseline) | Parts used | Stalled |
 |---|---|---|---|---|---|---|---|---|
-| Baseline: Pulse Laser, nothing else | 80% | 20% | 0% | 0% | 4.8 | 9.8 | 0.3 | 0% |
-| Needle Laser (1 CP, power 1) | 75% (-5) | 21% | 4% | 0% | 5.5 | 12.3 (+2.5) | 0.4 | 0% |
-| Scatter Laser (1 CP, power 1) | 79% (-1) | 20% | 1% | 0% | 5.0 | 10.2 (+0.4) | 0.3 | 0% |
-| Ion Disruptor (1 CP, power 1, cooldown 1) | 40% (-40) | 15% | 45% | 0% | 8.2 | 4.3 (-5.4) | 0.3 | 0% |
-| Piercing Rail (1 CP, power 2, cooldown 1) | 36% (-44) | 21% | 43% | 0% | 6.3 | 11.5 (+1.7) | 0.4 | 0% |
-| Salvage Cannon (1 CP, power 1, 1 part) | 70% (-10) | 25% | 5% | 0% | 4.9 | 9.1 (-0.6) | 1.7 | 0% |
-| Heavy Torpedo (2 CP, power 2, 1 part, cooldown 1) | 75% (-5) | 20% | 5% | 0% | 4.7 | 7.8 (-2.0) | 1.1 | 0% |
-| Arc Cutter (1 CP, power 2, cooldown 1) | 35% (-45) | 21% | 44% | 0% | 6.7 | 12.1 (+2.3) | 0.5 | 0% |
-| Burst Driver (2 CP, power 1) | 80% (+0) | 20% | 0% | 0% | 4.5 | 8.0 (-1.8) | 0.3 | 0% |
-| Phase Lance (2 CP, power 2, cooldown 1) | 55% (-25) | 20% | 25% | 0% | 5.4 | 9.2 (-0.5) | 0.3 | 0% |
-| Breaker Beam (1 CP, power 2, cooldown 1) | 30% (-50) | 20% | 50% | 0% | 6.3 | 11.1 (+1.4) | 0.4 | 0% |
-| Cold Spike (1 CP, power 1, cooldown 1) | 30% (-50) | 15% | 55% | 0% | 7.9 | 3.6 (-6.2) | 0.1 | 0% |
+| Baseline: Pulse Laser, nothing else | 99% | 1% | 0% | 0% | 3.9 | 9.3 | 0.3 | 0% |
+| Needle Laser (1 CP, power 1) | 85% (-14) | 10% | 5% | 0% | 4.8 | 13.2 (+3.9) | 0.5 | 0% |
+| Scatter Laser (1 CP, power 1) | 98% (-1) | 1% | 1% | 0% | 4.0 | 9.7 (+0.4) | 0.3 | 0% |
+| Ion Disruptor (1 CP, power 1, cooldown 1) | 45% (-54) | 10% | 45% | 0% | 8.1 | 4.5 (-4.8) | 0.4 | 0% |
+| Piercing Rail (1 CP, power 2, cooldown 1) | 36% (-63) | 15% | 49% | 0% | 5.7 | 13.0 (+3.7) | 1.0 | 0% |
+| Salvage Cannon (1 CP, power 1, 1 part) | 70% (-29) | 25% | 5% | 0% | 4.3 | 10.4 (+1.1) | 1.8 | 0% |
+| Heavy Torpedo (2 CP, power 2, 1 part, cooldown 1) | 75% (-24) | 20% | 5% | 0% | 4.6 | 9.4 (+0.1) | 1.4 | 0% |
+| Arc Cutter (1 CP, power 2, cooldown 1) | 35% (-64) | 15% | 50% | 0% | 6.0 | 13.8 (+4.5) | 1.1 | 0% |
+| Burst Driver (2 CP, power 1) | 94% (-5) | 1% | 5% | 0% | 3.2 | 6.8 (-2.6) | 0.3 | 0% |
+| Phase Lance (2 CP, power 2, cooldown 1) | 59% (-40) | 11% | 30% | 0% | 4.6 | 9.5 (+0.2) | 0.7 | 0% |
+| Breaker Beam (1 CP, power 2, cooldown 1) | 30% (-69) | 15% | 55% | 0% | 5.7 | 12.7 (+3.4) | 1.1 | 0% |
+| Cold Spike (1 CP, power 1, cooldown 1) | 35% (-64) | 10% | 55% | 0% | 8.0 | 4.3 (-5.0) | 0.4 | 0% |
 
 ### Modules, upgrades and gear vs All CONTENT05 enemies (later sectors included)
 
 | Fit | Win (vs baseline, points) | Lost | Enemy fled | Timed out (30 rounds) | Rounds | Hull lost (vs baseline) | Parts used | Stalled |
 |---|---|---|---|---|---|---|---|---|
-| Baseline: Pulse Laser, nothing else | 95% | 0% | 5% | 0% | 5.6 | 0.0 | 0.0 | 0% |
-| Module: Repair Drone | 95% (+0) | 0% | 5% | 0% | 5.6 | 0.0 (+0.0) | 0.0 | 0% |
-| Module: Shield Pulse | 95% (+0) | 0% | 5% | 0% | 7.1 | 0.0 (+0.0) | 0.0 | 0% |
-| Module: Decoy Projector | 94% (-1) | 0% | 6% | 0% | 5.6 | 0.0 (+0.0) | 0.0 | 0% |
-| Module: Wideband Scanner | 85% (-10) | 10% | 5% | 0% | 7.7 | 1.8 (+1.8) | 0.0 | 0% |
-| Module: Oxygen Injector | 95% (+0) | 0% | 5% | 0% | 5.6 | 0.0 (+0.0) | 0.0 | 0% |
-| Module: Medic Drone | 95% (+0) | 0% | 5% | 0% | 5.6 | 0.0 (+0.0) | 0.0 | 0% |
-| Module: Targeting Array | 81% (-14) | 10% | 9% | 0% | 6.3 | 1.8 (+1.8) | 0.0 | 0% |
-| Module: Foam Dispenser | 95% (+0) | 0% | 5% | 0% | 5.6 | 0.0 (+0.0) | 0.0 | 0% |
-| Module: Sealant Launcher | 95% (+0) | 0% | 5% | 0% | 5.6 | 0.0 (+0.0) | 0.0 | 0% |
-| Module: Auxiliary Bus | 85% (-10) | 10% | 0% | 5% | 11.6 | 1.7 (+1.7) | 0.0 | 0% |
-| Module: Emergency Plating | 94% (-1) | 0% | 6% | 0% | 5.5 | 0.0 (+0.0) | 0.0 | 0% |
-| Module: Field Fabricator | 95% (+0) | 0% | 5% | 0% | 5.6 | 0.0 (+0.0) | 0.0 | 0% |
-| Upgrade: Reinforced Hull | 95% (+0) | 0% | 5% | 0% | 5.6 | 0.0 (+0.0) | 0.0 | 0% |
-| Upgrade: Ablative Hull | 95% (+0) | 0% | 5% | 0% | 5.6 | 0.0 (+0.0) | 0.0 | 0% |
-| Upgrade: Deep Space Hull | 95% (+0) | 0% | 5% | 0% | 5.6 | 0.0 (+0.0) | 0.0 | 0% |
-| Upgrade: Capacitor Bank | 95% (+0) | 0% | 5% | 0% | 5.3 | 0.0 (+0.0) | 0.0 | 0% |
-| Upgrade: Fast Recharge Coil | 95% (+0) | 0% | 5% | 0% | 5.2 | 0.0 (+0.0) | 0.0 | 0% |
-| Upgrade: Reserve Cell | 95% (+0) | 0% | 5% | 0% | 5.4 | 0.0 (+0.0) | 0.0 | 0% |
-| Upgrade: Efficient Thrusters | 95% (+0) | 0% | 5% | 0% | 5.6 | 0.0 (+0.0) | 0.0 | 0% |
-| Upgrade: Vector Nozzles | 95% (+0) | 0% | 5% | 0% | 5.6 | 0.0 (+0.0) | 0.0 | 0% |
-| Upgrade: Oxygen Reservoir | 95% (+0) | 0% | 5% | 0% | 5.6 | 0.0 (+0.0) | 0.0 | 0% |
-| Upgrade: Closed-loop Scrubber | 95% (+0) | 0% | 5% | 0% | 5.6 | 0.0 (+0.0) | 0.0 | 0% |
-| Upgrade: Reactor Coil | 95% (+0) | 0% | 5% | 0% | 5.6 | 0.0 (+0.0) | 0.0 | 0% |
-| Upgrade: Sterile Medbay | 95% (+0) | 0% | 5% | 0% | 5.6 | 0.0 (+0.0) | 0.0 | 0% |
-| Gear: Pilot Harness | 95% (+0) | 0% | 5% | 0% | 5.6 | 0.0 (+0.0) | 0.0 | 0% |
-| Gear: Gunnery Sight | 90% (-5) | 0% | 10% | 0% | 5.6 | 0.0 (+0.0) | 0.0 | 0% |
-| Gear: Engineer Toolkit | 95% (+0) | 0% | 5% | 0% | 5.6 | 0.0 (+0.0) | 0.0 | 0% |
-| Gear: Medical Satchel | 95% (+0) | 0% | 5% | 0% | 5.6 | 0.0 (+0.0) | 0.0 | 0% |
-| Gear: Armoured Suit | 95% (+0) | 0% | 5% | 0% | 5.6 | 0.0 (+0.0) | 0.0 | 0% |
-| Gear: Fatigue Monitor | 95% (+0) | 0% | 5% | 0% | 5.6 | 0.0 (+0.0) | 0.0 | 0% |
-| Gear: Personal Recorder | 95% (+0) | 0% | 5% | 0% | 5.6 | 0.0 (+0.0) | 0.0 | 0% |
+| Baseline: Pulse Laser, nothing else | 95% | 0% | 5% | 0% | 5.5 | 0.0 | 0.0 | 0% |
+| Module: Repair Drone | 95% (+0) | 0% | 5% | 0% | 5.5 | 0.0 (+0.0) | 0.0 | 0% |
+| Module: Shield Pulse | 95% (+0) | 0% | 5% | 0% | 6.7 | 0.0 (+0.0) | 0.0 | 0% |
+| Module: Decoy Projector | 94% (-1) | 0% | 6% | 0% | 5.4 | 0.0 (+0.0) | 0.0 | 0% |
+| Module: Wideband Scanner | 95% (+0) | 0% | 5% | 0% | 7.5 | 0.9 (+0.9) | 0.0 | 5% |
+| Module: Oxygen Injector | 95% (+0) | 0% | 5% | 0% | 5.5 | 0.0 (+0.0) | 0.0 | 0% |
+| Module: Medic Drone | 95% (+0) | 0% | 5% | 0% | 5.5 | 0.0 (+0.0) | 0.0 | 0% |
+| Module: Targeting Array | 91% (-4) | 0% | 9% | 0% | 5.9 | 0.9 (+0.9) | 0.0 | 0% |
+| Module: Foam Dispenser | 95% (+0) | 0% | 5% | 0% | 5.5 | 0.0 (+0.0) | 0.0 | 0% |
+| Module: Sealant Launcher | 95% (+0) | 0% | 5% | 0% | 5.5 | 0.0 (+0.0) | 0.0 | 0% |
+| Module: Auxiliary Bus | 84% (-11) | 0% | 16% | 0% | 8.7 | 4.3 (+4.3) | 0.1 | 5% |
+| Module: Emergency Plating | 94% (-1) | 0% | 6% | 0% | 5.4 | 0.0 (+0.0) | 0.0 | 0% |
+| Module: Field Fabricator | 95% (+0) | 0% | 5% | 0% | 5.5 | 0.0 (+0.0) | 0.0 | 0% |
+| Upgrade: Reinforced Hull | 95% (+0) | 0% | 5% | 0% | 5.5 | 0.0 (+0.0) | 0.0 | 0% |
+| Upgrade: Ablative Hull | 95% (+0) | 0% | 5% | 0% | 5.5 | 0.0 (+0.0) | 0.0 | 0% |
+| Upgrade: Deep Space Hull | 95% (+0) | 0% | 5% | 0% | 5.5 | 0.0 (+0.0) | 0.0 | 0% |
+| Upgrade: Capacitor Bank | 95% (+0) | 0% | 5% | 0% | 5.2 | 0.0 (+0.0) | 0.0 | 0% |
+| Upgrade: Fast Recharge Coil | 95% (+0) | 0% | 5% | 0% | 5.1 | 0.0 (+0.0) | 0.0 | 0% |
+| Upgrade: Reserve Cell | 95% (+0) | 0% | 5% | 0% | 5.3 | 0.0 (+0.0) | 0.0 | 0% |
+| Upgrade: Efficient Thrusters | 95% (+0) | 0% | 5% | 0% | 5.5 | 0.0 (+0.0) | 0.0 | 0% |
+| Upgrade: Vector Nozzles | 95% (+0) | 0% | 5% | 0% | 5.4 | 0.0 (+0.0) | 0.0 | 0% |
+| Upgrade: Oxygen Reservoir | 95% (+0) | 0% | 5% | 0% | 5.5 | 0.0 (+0.0) | 0.0 | 0% |
+| Upgrade: Closed-loop Scrubber | 95% (+0) | 0% | 5% | 0% | 5.5 | 0.0 (+0.0) | 0.0 | 0% |
+| Upgrade: Reactor Coil | 95% (+0) | 0% | 5% | 0% | 5.5 | 0.0 (+0.0) | 0.0 | 0% |
+| Upgrade: Sterile Medbay | 95% (+0) | 0% | 5% | 0% | 5.5 | 0.0 (+0.0) | 0.0 | 0% |
+| Gear: Pilot Harness | 95% (+0) | 0% | 5% | 0% | 5.4 | 0.0 (+0.0) | 0.0 | 0% |
+| Gear: Gunnery Sight | 90% (-5) | 0% | 10% | 0% | 5.5 | 0.0 (+0.0) | 0.0 | 0% |
+| Gear: Engineer Toolkit | 95% (+0) | 0% | 5% | 0% | 5.5 | 0.0 (+0.0) | 0.0 | 0% |
+| Gear: Medical Satchel | 95% (+0) | 0% | 5% | 0% | 5.5 | 0.0 (+0.0) | 0.0 | 0% |
+| Gear: Armoured Suit | 95% (+0) | 0% | 5% | 0% | 5.5 | 0.0 (+0.0) | 0.0 | 0% |
+| Gear: Fatigue Monitor | 95% (+0) | 0% | 5% | 0% | 5.5 | 0.0 (+0.0) | 0.0 | 0% |
+| Gear: Personal Recorder | 95% (+0) | 0% | 5% | 0% | 5.5 | 0.0 (+0.0) | 0.0 | 0% |
 
 ### Baseline ship against each enemy
 
@@ -341,11 +341,11 @@ A fresh Standard ship, full hull, fights one enemy with one item fitted; everyth
 | Suture repair drone | shattered_relay | 14 / 2 / 1 | 100% | 0% | 0% | 4.0 | 0.0 | 0% |
 | Ghost Lancer pursuit frigate | shattered_relay, quiet_beyond | 16 / 2 / 1 | 100% | 0% | 0% | 7.0 | 0.0 | 0% |
 | Ledger armoured transport | shattered_relay, quiet_beyond | 21 / 4 / 1 | 100% | 0% | 0% | 7.0 | 0.0 | 0% |
-| Quarantine Eye (boss) | shattered_relay | 23 / 5 / 1 | 100% | 0% | 0% | 10.0 | 0.0 | 0% |
+| Quarantine Eye (boss) | shattered_relay | 20 / 5 / 1 | 100% | 0% | 0% | 7.0 | 0.0 | 0% |
 | Hollow Voice relay drone | quiet_beyond | 16 / 4 / 1 | 100% | 0% | 0% | 5.0 | 0.0 | 0% |
 | Oathbreaker corsair | quiet_beyond | 19 / 3 / 1 | 100% | 0% | 0% | 10.0 | 0.0 | 0% |
 | Last Courier escort | quiet_beyond | 18 / 4 / 1 | 0% | 0% | 100% | 5.0 | 0.0 | 0% |
 | Quiet Vault recovery ship | quiet_beyond | 24 / 5 / 1 | 100% | 0% | 0% | 9.3 | 0.0 | 0% |
 | Last Gate sentinel (boss) | quiet_beyond | 27 / 5 / 1 | 100% | 0% | 0% | 12.0 | 0.0 | 0% |
 
-_Generated in 378 s._
+_Generated in 717 s._

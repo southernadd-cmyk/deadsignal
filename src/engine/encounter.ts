@@ -6,6 +6,7 @@ import { CREW_DEFS } from '../content/crew';
 import { PACK_CREW } from '../content/crewPack';
 import { TRUST_WORDS, pairKey } from '../content/stories';
 import { arrivalNarration } from './narrative';
+import { CAMPAIGN, CAMPAIGN_DOCK } from '../content/campaign';
 import { pickVariant, variantPreview } from './campaign';
 import { activeGear } from './gear';
 import { startCombat } from './combat';
@@ -22,7 +23,19 @@ export function startEncounter(s: GameState, events: GameEvent[], id: string, rn
   s.phase = 'encounter';
   for (const c of s.crew) c.usedThisEncounter = [];
   log(s, events, `Arrived: ${def.title}.`);
+  if (id === CAMPAIGN_DOCK) dockRelief(s, events);
   arrivalNarration(s, events, id);
+}
+
+/** Free supplies on the first arrival at the Relay and Beyond campaign docks (DS09-1). */
+export const DOCK_RELIEF = 3;
+
+function dockRelief(s: GameState, events: GameEvent[]): void {
+  if (!s.campaign || (CAMPAIGN[s.sectorId]?.index ?? 0) < 1) return;
+  if (s.visited.filter((n) => n === s.nodeId).length !== 1) return;
+  const before = s.inventory.supplies;
+  s.inventory.supplies += DOCK_RELIEF;
+  log(s, events, `Relief stores: the dock hands over ${DOCK_RELIEF} supplies for crews coming in from the dark (${before} → ${s.inventory.supplies}).`, 'good');
 }
 
 export function encounterDef(s: GameState): EncounterDef | null {

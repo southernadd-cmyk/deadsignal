@@ -30,6 +30,8 @@ test.describe('DSQA03 save and return to title never silently discards a run', (
     await installSaveFailureSwitch(page);
     await page.goto('./');
     await twoSwitch(page, 'title-new');
+    await twoSwitch(page, 'launch-mode');
+    await twoSwitch(page, 'launch-m-slice');
     await twoSwitch(page, 'launch-start');
     await twoSwitch(page, 'br-nav');
     await twoSwitch(page, 'nav-kestrel');
@@ -67,6 +69,8 @@ test.describe('DSQA03 save and return to title never silently discards a run', (
     await installSaveFailureSwitch(page);
     await page.goto('./');
     await twoSwitch(page, 'title-new');
+    await twoSwitch(page, 'launch-mode');
+    await twoSwitch(page, 'launch-m-slice');
     await twoSwitch(page, 'launch-start');
     await page.evaluate(() => ((window as unknown as { __failSaves: boolean }).__failSaves = true));
     await twoSwitch(page, 'br-pause');
@@ -190,6 +194,8 @@ test.describe('DSQA09 one switch only: complete campaign victory', () => {
     await expect(page.locator('#mode-indicator, .mode, body')).toContainText(/One switch/i);
 
     await one(page, 'title-new');
+    await one(page, 'launch-mode');
+    await one(page, 'launch-m-slice');
     await one(page, 'launch-start');
     await expect(h1(page)).toHaveText('Bridge');
 

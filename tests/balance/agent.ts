@@ -131,9 +131,17 @@ export function planRound(s: GameState, policy: PolicyId, stalled = false): Orde
   };
 
   if (oxygenCritical) wants.push(...controls());
+  // Cannot fire at all (no weapons power, usually a damaged reactor): every policy repairs, as a
+  // player would, rather than trading empty rounds forever (DS09-1: the softer Eye left a stalemate).
+  const cannotFire = !!(canQueue(s, fire) && canQueue(s, fireSmart));
+  if (cannotFire) {
+    for (const sys of ['reactor', 'weapons'] as SystemId[]) {
+      if (s.ship.systems[sys].integrity < 3) for (const cr of ok) wants.push({ kind: 'repair', system: sys, crewId: cr.id });
+    }
+  }
   // Three shots in a row did no hull damage: do what a player would. Put weapons at 2 and mark the target.
   // One CP to raise weapons power (or mark the target once it is raised), one CP to shoot.
-  if (stalled) {
+  if (stalled || cannotFire) {
     const prep: Order[] =
       s.ship.systems.weapons.power < 2
         ? [{ kind: 'divert', from: 'reserve', to: 'weapons', amount: 1 }, { kind: 'divert', from: 'engines', to: 'weapons', amount: 1 }, { kind: 'divert', from: 'shields', to: 'weapons', amount: 1 }]
