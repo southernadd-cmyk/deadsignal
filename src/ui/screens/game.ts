@@ -1038,7 +1038,7 @@ function pauseScreen(app: App): ScreenView {
         const t = session!.lastReport.join(' ') || 'Nothing to repeat yet.';
         app.announce(t);
       }, { description: 'Reads the last result again.' }),
-      action('pa-hints', `Hints: ${app.settings.hints ? 'on' : 'off'}`, () => app.updateSettings({ hints: !app.settings.hints })),
+      action('pa-help', 'I Need Help', () => app.callForHelp(), { description: 'Says I need help, please, twice, even when ordinary speech is off.' }),
       action('pa-quit', 'Save and return to title', () => saveAndQuit(app), { description: `Your ${label} is saved first; choose Continue to return.` }),
       action('pa-abandon', `Abandon this ${label}`, () => {
         store.clear(session!.slot);
