@@ -1,6 +1,6 @@
 /** Mounts the 3D15 renderer onto a decorative canvas; never owns game actions. */
 import { createManagedRenderer, createWebGLRenderer, createSoftwareRenderer,
-  narrativeCameraTrack, sampleCamera, sampleCombat, sampleCombatCamera, type Renderer, type SceneDescriptor, type CombatDescriptor } from '../presentation3d/index.mjs';
+  narrativeCameraTrack, sampleCamera, sampleCombat, sampleCombatCamera, type Renderer, type SceneDescriptor, type CombatDescriptor, type CombatFrame } from '../presentation3d/index.mjs';
 import type { Presentation3D } from './presentation3d';
 
 export class PresentationHost {
@@ -23,6 +23,8 @@ export class PresentationHost {
 
   show(payload: Presentation3D | undefined, reducedMotion: boolean): void {
     this.root.hidden = !payload;
+    const hud = this.root.querySelector<HTMLElement>('#combat-hud')!;
+    hud.hidden = !payload?.replay;
     if (!payload) {
       this.stopAnimation();
       return;
@@ -63,8 +65,24 @@ export class PresentationHost {
     const line = this.root.querySelector<HTMLElement>('#scene-dialogue')!;
     if (line.textContent !== frame.text) line.textContent = frame.text;
     line.hidden = false;
+    this.updateCombatHud(frame);
     this.renderer.draw();
     return frame.finished;
+  }
+
+  /** Read-only survival strip; the semantic combat report remains fully available beside it. */
+  private updateCombatHud(frame: CombatFrame): void {
+    for (const side of ['player', 'enemy'] as const) {
+      const h = frame.state[side];
+      const hullPct = Math.max(0, Math.min(100, Math.round(h.hull / h.hullMax * 100)));
+      const shieldPct = Math.max(0, Math.min(100, Math.round(h.shield / Math.max(1, h.shieldMax) * 100)));
+      const readout = this.root.querySelector<HTMLElement>(`.combat-readout[data-ship="${side}"]`)!;
+      readout.dataset.danger = hullPct <= 25 ? 'critical' : hullPct <= 50 ? 'damaged' : 'normal';
+      this.root.querySelector<HTMLElement>(`#combat-${side}-value`)!.textContent =
+        `${h.hull}/${h.hullMax} H · ${h.shield}/${h.shieldMax} S${h.status !== 'active' ? ' · '+h.status.toUpperCase() : ''}`;
+      this.root.querySelector<HTMLElement>(`#combat-${side}-hull`)!.style.width = `${hullPct}%`;
+      this.root.querySelector<HTMLElement>(`#combat-${side}-shield`)!.style.width = `${shieldPct}%`;
+    }
   }
 
   private startCombatReplay(scene: SceneDescriptor & { combat: CombatDescriptor }): void {

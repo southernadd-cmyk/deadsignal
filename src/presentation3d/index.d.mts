@@ -38,7 +38,13 @@ export type CombatSide = 'player'|'enemy';
 export interface CombatHealth {hull:number;hullMax:number;shield:number;shieldMax:number;status:'active'|'destroyed'|'retreated'}
 export type CombatSnapshot=Record<CombatSide,CombatHealth>;
 export type CombatEventKind='scan'|'shot'|'evade'|'brace'|'repair'|'recharge'|'interrupt'|'destroy'|'retreat'|'message';
-export interface CombatEvent {kind:CombatEventKind;actor:CombatSide;text:string;after?:CombatSnapshot;weapon?:'laser'|'pulse'|'ion'|'rail'|'torpedo'|'energy';outcome?:'hit'|'miss'|'absorbed'}
+export interface CombatEvent {kind:CombatEventKind;actor:CombatSide;text:string;after?:CombatSnapshot;weapon?:'laser'|'pulse'|'ion'|'rail'|'torpedo'|'energy';weaponId?:string;targetSystem?:'weapons'|'engines'|'shields'|'bridge'|'reactor'|'life_support'|'medbay'|'cargo';systemDisabled?:boolean;outcome?:'hit'|'miss'|'absorbed'}
+export interface WeaponStyle {shape:string;colour:number;lanes:number;spread:number;projectile:boolean}
+export const WEAPON_STYLES:Readonly<Record<string,WeaponStyle>>;
+export function buildWeaponEffect(shape:string,colour:number):Geometry;
+export function buildWearEffect(kind:'scorch'|'outage'):Geometry;
+export function wearLevel(hull:number,hullMax:number):number;
+export function impactRecoil(beat:CombatBeat,p:number,side:CombatSide):{x:number;y:number;roll:number;scale:number}|null;
 export interface CombatReplay {initial:CombatSnapshot;events:CombatEvent[]}
 export interface CombatBeat extends CombatEvent {index:number;start:number;end:number;duration:number;impact:number;before:CombatSnapshot;after:CombatSnapshot}
 export interface CompiledReplay {initial:CombatSnapshot;beats:CombatBeat[];duration:number;final:CombatSnapshot}

@@ -13,3 +13,6 @@ export {CAMERA_SHOTS,createCameraTrack,sampleCamera,narrativeCameraTrack,createC
 export {createManagedRenderer} from './managed-renderer.mjs';
 
 export {createAmbientScene,sampleAmbient,sampleCharacter} from './ambient-motion.mjs';
+
+// DS09-6: exact equipped-weapon geometry and bounded render-only damage reactions.
+export {WEAPON_STYLES,buildWeaponEffect,buildWearEffect,wearLevel,impactRecoil} from './weapon-fx.mjs';

@@ -593,3 +593,47 @@ html.hc .scene-dialogue { border-color:#ff0; }
 .layout.has-3d.graphics-online .screen-body .routemap,
 .layout.has-3d.graphics-online .screen-body .bf-ships,
 .layout.has-3d.graphics-online .encounter-view > img.scene { display: none; }
+
+/* DS09-6: compact tactical survival readout within the decorative 3D viewport.
+   Existing text, switch menu, focus and spoken reports remain outside this canvas overlay. */
+.combat-hud[hidden] { display:none !important; }
+.combat-hud {
+  position:absolute; right:.85rem; top:4.55rem; z-index:2; width:min(19.5rem,46%);
+  pointer-events:none; display:grid; grid-template-columns:1fr; gap:.3rem;
+}
+.combat-readout {
+  min-width:0; padding:.27rem .45rem .3rem; background:rgba(4,13,19,.92);
+  border:1px solid rgba(140,164,168,.54); border-left:3px solid var(--teal);
+  font-family:var(--font); color:var(--text);
+}
+.combat-readout[data-ship="enemy"] { border-left-color:var(--amber); }
+.combat-readout[data-danger="critical"] { border-left-color:var(--red); }
+.combat-readout-top { display:flex; gap:.4rem; align-items:baseline; justify-content:space-between; min-width:0; }
+.combat-readout-top b { font-size:.73rem; letter-spacing:.045em; }
+.combat-readout-top span {
+  font-family:var(--mono); font-size:.65rem; white-space:nowrap; font-variant-numeric:tabular-nums;
+  color:var(--muted); line-height:1.4;
+}
+.combat-track { height:.19rem; background:#223039; margin:.25rem 0 0; overflow:hidden; }
+.combat-track > i { display:block; height:100%; background:var(--teal); }
+.combat-track.shield { height:.12rem; margin-top:.14rem; }
+.combat-track.shield > i { background:#779df8; }
+.combat-readout[data-danger="critical"] .combat-track:not(.shield) > i { background:var(--red); }
+.combat-readout[data-danger="damaged"] .combat-track:not(.shield) > i { background:var(--amber); }
+.scene-frame:has(.combat-hud:not([hidden])) .scene-overlay { right:49%; }
+.scene-frame:has(.combat-hud:not([hidden])) .scene-overlay span { max-width:100%; font-size:.7rem; }
+@media (max-width:700px) {
+  .combat-hud { top:3.25rem; right:.45rem; width:min(17.5rem,56%); }
+  .combat-readout { padding:.2rem .3rem; }
+  .combat-readout-top { flex-wrap:wrap; gap:0; }
+  .combat-readout-top b { width:100%; font-size:.63rem; }
+  .combat-readout-top span { font-size:.61rem; }
+  .scene-frame:has(.combat-hud:not([hidden])) .scene-overlay { right:59%; }
+  .scene-frame:has(.combat-hud:not([hidden])) .scene-overlay strong { font-size:.82rem; letter-spacing:.04em; }
+}
+@media (max-width:390px) {
+  .combat-hud { top:3.05rem; width:56%; }
+  .combat-readout-top span { font-size:.57rem; }
+}
+html.hc .combat-readout { border-color:#fff; background:#000; }
+html.hc .combat-track { background:#333; }
