@@ -83,6 +83,9 @@ export class App {
   private displayMode: 'scene' | 'log' | 'status' = 'scene';
   private textPage = 0;
   private textPages = 1;
+  private modalPage = 0;
+  private modalPages = 1;
+  private modalChoicePage = 0;
   private announceQueue: string[] = [];
   /** Subscribers for raw key events (input test screen). */
   rawListeners = new Set<(code: string, r: PressResult) => void>();
@@ -150,7 +153,10 @@ export class App {
       if (document.hidden) this.scanner.hold('blur');
       else if (document.hasFocus()) this.scanner.release('blur');
     });
-    window.addEventListener('resize', () => this.paginateBody());
+    window.addEventListener('resize', () => {
+      this.paginateBody();
+      if (this.modals.length) this.paginateModal();
+    });
     if (!document.hasFocus()) this.scanner.hold('blur');
   }
 
@@ -192,7 +198,7 @@ export class App {
           <p id="scene-fallback" class="scene-fallback" hidden></p>
         </section>
         <main class="main bezel" id="main" tabindex="-1">
-          <div class="vs-head"><span class="view-kicker" aria-hidden="true">MISSION COMPUTER</span><h1 id="screen-title"></h1></div>
+          <div class="vs-head"><span class="view-kicker" aria-hidden="true">MISSION COMPUTER</span><h1 id="screen-title"></h1><span id="reader-page-count" aria-hidden="true"></span></div>
           <div id="screen-body" class="screen-body"></div>
         </main>
         <section class="panel bezel" id="panel" aria-labelledby="menu-title">
@@ -400,11 +406,19 @@ export class App {
   private paginateBody(): void {
     const body = this.els.body;
     const width = body.clientWidth;
-    if (!width || !body.clientHeight) return;
-    this.textPages = Math.max(1, Math.ceil((body.scrollWidth - 1) / width));
+    const indicator = this.root.querySelector<HTMLElement>('#reader-page-count');
+    if (!width || !body.clientHeight) {
+      if (indicator) indicator.textContent = '';
+      return; // inactive content panel on narrow display
+    }
+    body.style.columnWidth = `${width}px`;
+    const pages = Math.max(1, Math.ceil((body.scrollWidth - 1) / width));
+    this.textPages = Math.min(100, pages);
     this.textPage = Math.max(0, Math.min(this.textPage, this.textPages - 1));
     body.scrollLeft = this.textPage * width;
     body.scrollTop = 0;
+    if (indicator) indicator.textContent = this.textPages > 1
+      ? `PAGE ${this.textPage + 1} / ${this.textPages}` : '';
   }
 
   private menuHtml(entries: MenuEntry[], prefix: string, map: Map<string, MenuEntry>): string {
@@ -494,6 +508,21 @@ export class App {
       return;
     }
     const inModal = this.modals.length > 0;
+    if (inModal && id === '__modal-more') {
+      this.modalChoicePage++;
+      this.paintModal();
+      this.scanner.refresh({reset:true});
+      return;
+    }
+    if (inModal && (id === '__modal-previous' || id === '__modal-next')) {
+      this.modalPage = Math.max(0, Math.min(this.modalPages - 1,
+        this.modalPage + (id === '__modal-next' ? 1 : -1)));
+      this.paginateModal();
+      this.paintModal();
+      this.scanner.refresh({prefer:id,reset:true});
+      this.announce(`Message page ${this.modalPage + 1} of ${this.modalPages}.`);
+      return;
+    }
     const entry = inModal ? this.modalEntries.get(id) : this.entryMap.get(id);
     if (!entry) return;
     if (entry.kind === 'system') {
@@ -579,6 +608,8 @@ export class App {
     this.scanner.hold('modal');
     this.scanner.pushScope();
     this.modals.push(m);
+    this.modalPage = 0;
+    this.modalChoicePage = 0;
     const el = document.createElement('div');
     el.className = 'modal-backdrop';
     el.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt-${esc(m.id)}" aria-describedby="mb-${esc(m.id)}">
@@ -586,6 +617,7 @@ export class App {
       <div class="modal-body" id="mb-${esc(m.id)}">${m.body}</div>
       <div class="menu modal-menu" role="group" aria-label="${esc(m.title)} choices"></div></div>`;
     this.els.modalRoot.appendChild(el);
+    this.paginateModal();
     this.paintModal();
     this.scanner.release('modal');
     this.scanner.refresh({ prefer: m.focus ?? null, reset: true });
@@ -600,12 +632,37 @@ export class App {
     const m = this.modals[this.modals.length - 1];
     const el = this.els.modalRoot.lastElementChild as HTMLElement;
     this.modalEntries = new Map();
-    const html = this.menuHtml(
-      m.menu.filter((n): n is ActionItem => n.kind === 'action'),
-      'x',
-      this.modalEntries,
-    );
+    const pager = this.modalPages > 1 ? [
+      action('__modal-previous', 'Previous message page', () => undefined, {
+        enabled:this.modalPage>0,disabledReason:'First page.',
+      }),
+      action('__modal-next', 'Next message page', () => undefined, {
+        enabled:this.modalPage<this.modalPages-1,disabledReason:'Last page.',
+      }),
+    ] : [];
+    const capacity = MAX_SCAN_GROUP-pager.length;
+    const choices = m.menu.filter((n): n is ActionItem => n.kind === 'action');
+    // Keep all dialog choices reachable, including on messages with many buttons.
+    const pageSize = choices.length>capacity ? capacity-1 : capacity;
+    const pages = Math.max(1,Math.ceil(choices.length/pageSize));
+    this.modalChoicePage = (this.modalChoicePage%pages+pages)%pages;
+    const shown = choices.slice(this.modalChoicePage*pageSize,(this.modalChoicePage+1)*pageSize);
+    const more: ActionItem[] = pages>1 ? [action('__modal-more', `More choices (page ${this.modalChoicePage+1} of ${pages})`, () => undefined)] : [];
+    const html = this.menuHtml([...shown,...more,...pager], 'x', this.modalEntries);
     el.querySelector('.modal-menu')!.innerHTML = html;
+  }
+
+  private paginateModal(): void {
+    const el = this.els.modalRoot.lastElementChild as HTMLElement | null;
+    const body = el?.querySelector<HTMLElement>('.modal-body');
+    if (!body || !body.clientWidth || !body.clientHeight) return;
+    const width=body.clientWidth;
+    body.style.columnWidth=`${width}px`;
+    this.modalPages=Math.max(1,Math.min(100,Math.ceil((body.scrollWidth-1)/width)));
+    this.modalPage=Math.max(0,Math.min(this.modalPage,this.modalPages-1));
+    body.scrollLeft=this.modalPage*width;
+    body.scrollTop=0;
+    body.setAttribute('aria-label', `Message page ${this.modalPage+1} of ${this.modalPages}`);
   }
 
   updateModalBody(id: string, html: string): void {
@@ -613,7 +670,13 @@ export class App {
     const m = this.modals[this.modals.length - 1];
     if (!el || !m || m.id !== id) return;
     const b = el.querySelector('.modal-body');
-    if (b) b.innerHTML = html;
+    if (b) {
+      b.innerHTML = html;
+      this.modalPage=0;
+      this.paginateModal();
+      this.paintModal();
+      this.scanner.refresh();
+    }
   }
 
   get modalOpen(): string | null {
@@ -625,6 +688,8 @@ export class App {
     if (!m) return;
     this.scanner.hold('modal');
     this.els.modalRoot.lastElementChild?.remove();
+    this.modalPage=0;
+    this.modalChoicePage=0;
     if (!this.modals.length) this.els.layout.inert = false;
     else {
       (this.els.modalRoot.lastElementChild as HTMLElement).inert = false;
