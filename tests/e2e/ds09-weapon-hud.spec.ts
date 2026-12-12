@@ -40,6 +40,7 @@ for (const viewport of [{ width: 1366, height: 768 }, { width: 360, height: 740 
     page.on('pageerror', e => errors.push(e.message));
     await openBattle(page, { textSize: viewport.width === 360 ? 26 : 18 });
     await expect(page.locator('#combat-hud')).toBeHidden();
+    await expect(page.locator('[data-id="c-commit"]')).toBeVisible();
     await twoSwitch(page, 'c-commit');
     await expect(page.locator('h1')).toHaveText('Combat — round 2');
     if(viewport.width===360){
@@ -51,7 +52,8 @@ for (const viewport of [{ width: 1366, height: 768 }, { width: 360, height: 740 
     await expect(page.locator('#combat-player-value')).toContainText('H');
     await expect(page.locator('#combat-enemy-value')).toContainText('S');
     await expect(page.locator('#combat-player-hull')).toHaveAttribute('style', /width/);
-    await expect(page.locator('[data-id="c-commit"]')).toBeVisible();
+    // On a compact fixed screen, the dedicated reader shows visual telemetry.
+    // Normal gameplay actions correctly return when the reader is closed.
     const box = await page.locator('#combat-hud').boundingBox();
     const scene = await page.locator('#scene-zone').boundingBox();
     expect(box).not.toBeNull();
@@ -64,6 +66,7 @@ for (const viewport of [{ width: 1366, height: 768 }, { width: 360, height: 740 
     expect(errors).toEqual([]);
     await test.info().attach(`combat-${viewport.width}`, {body: await page.screenshot(), contentType:'image/png'});
     if(viewport.width===360) await twoSwitch(page,'__reader-close');
+    await expect(page.locator('[data-id="c-commit"]')).toBeVisible();
 
     // Skip remains a scanned command under the existing Plan submenu.
     const before = await page.evaluate(() => localStorage.getItem('deadsignal.save.expedition.current'));
