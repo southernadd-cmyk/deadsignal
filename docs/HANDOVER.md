@@ -36,7 +36,7 @@
   - new triggers low_fuel, low_supplies, hull_breach, crew_injured and sector_change, plus a new priority order;
   - `ONCE_PER_STOP` (the N08 triggers plus crew_injured);
   - N03 `victory` lines join the `combatVictory` pool.
-  - Typecheck was clean before the last run. **The voice unit tests were still running when work stopped, so rerun them.**
+  - Typecheck is clean. **One voice unit test now fails:** "every CONTENT02 crew member has their situational lines" in `tests/unit/voice.test.ts`. It most likely expects the old line counts per trigger, and N03 adds lines to `combatVictory`, so update its expectation. 10 of 11 voice tests pass.
 
 **To do** (all text only; use the existing `s.narrative` string keys, which need no schema bump):
 1. **Opening:** a new screen after `startRun` (not the tutorial) when `!s.narrative.includes('opening')`.
