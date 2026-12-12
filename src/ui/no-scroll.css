@@ -402,3 +402,77 @@ html {scroll-behavior:auto!important;}
     grid-template-rows:minmax(0,1fr) minmax(0,50dvh)!important;
   }
 }
+
+/* Zoomed screens require a genuine full-screen command deck, even on title or
+   settings pages. Reserve a slim heading so identity is not lost. */
+@media (max-height:590px), (max-width:600px) {
+  .layout.no-hud:not(.has-3d)[data-display='actions'] {
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:minmax(0,19dvh) minmax(0,1fr)!important;
+    grid-template-areas:'main' 'panel'!important;
+  }
+  .layout.no-hud:not(.has-3d)[data-display='actions']>.main {
+    display:flex!important;
+    overflow:hidden!important;
+    min-height:0!important;
+  }
+  .layout.no-hud:not(.has-3d)[data-display='actions']>.main .screen-body {display:none!important;}
+  .layout.no-hud:not(.has-3d)[data-display='actions']>.panel {
+    grid-area:panel;
+    display:flex!important;
+    height:100%;
+    min-height:0!important;
+  }
+  .layout.no-hud:not(.has-3d)[data-display='actions'] .panel .menu {
+    grid-template-rows:repeat(3,minmax(48px,1fr))!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+/* Compact the ship's header at heavily zoomed, short heights. All hidden
+   resources remain in the switch-accessible ship-status reader. */
+@media (max-height:590px) {
+  .layout .status>.counters {display:none!important;}
+  .layout .topbar {padding:.18rem .32rem;gap:.25rem;}
+  .layout .brand {
+    flex-direction:row;
+    align-items:center;
+    gap:.5rem;
+    padding:0;
+    border:0;
+  }
+  .layout .brand b {font-size:.89rem;line-height:1.05;}
+  .layout .brand span {font-size:.8rem;line-height:1.05;}
+  .layout .vitals {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.2rem;}
+  .layout .gauge {
+    grid-column:auto!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    padding:.16rem .25rem;
+    gap:.1rem;
+  }
+  .layout .gauge .st-l {font-size:.86rem;line-height:1;}
+  .layout .gauge strong {font-size:1.05rem;line-height:1.05;}
+  .layout .gauge .segs {width:100%;height:.2rem;}
+  .layout .panel .scanbar .mode-line {display:none!important;}
+  .layout .panel .scanbar {
+    display:flex;
+    flex-direction:row;
+    align-items:stretch;
+    gap:.25rem;
+    padding:.1rem .2rem;
+    max-height:none!important;
+    min-height:2.4rem;
+  }
+  .layout .panel .scanbar .act {
+    flex:1;
+    min-width:0;
+    min-height:48px;
+    height:auto;
+    padding:.2rem .4rem;
+  }
+}
+/* Each separate 3D viewing page needs a visible seam above the command deck. */
+@media (max-width:1150px), (max-height:590px) {
+  .layout.has-3d[data-display='scene']>.scene-zone {margin-bottom:.5rem!important;}
+}
