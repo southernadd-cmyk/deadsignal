@@ -323,6 +323,7 @@ export class App {
     this.root.dataset.screen = view.id;
     this.els.layout.dataset.screen = view.id;
     this.els.layout.dataset.display = this.displayMode;
+    this.els.layout.dataset.reader = String(this.readerActive);
     document.title = view.title === 'DEAD SIGNAL' ? 'DEAD SIGNAL' : `${view.title} — DEAD SIGNAL`;
     this.els.status.innerHTML = view.status ?? '';
     this.els.status.hidden = !view.status;
@@ -400,19 +401,19 @@ export class App {
 
   private readerControls(view: ScreenView): MenuNode[] {
     return [
-      action('__reader-previous', 'Previous text page', () => this.changeTextPage(-1), {
+      action('__reader-previous', 'Previous page', () => this.changeTextPage(-1), {
         enabled: this.displayMode !== 'scene' && this.textPage > 0,
         disabledReason: 'First page.',
       }),
-      action('__reader-next', `Next text page (${this.textPage + 1}/${this.textPages})`,
+      action('__reader-next', `Next page (${this.textPage + 1}/${this.textPages})`,
         () => this.changeTextPage(1), {
           enabled: this.displayMode !== 'scene' && this.textPage < this.textPages - 1,
           disabledReason: 'Last page.',
         }),
       action('__reader-log', 'Mission text', () => this.changeDisplay('log')),
-      ...(view.status ? [action('__reader-status', 'Ship resources and condition', () => this.changeDisplay('status'))] : []),
+      ...(view.status ? [action('__reader-status', 'Ship status', () => this.changeDisplay('status'))] : []),
       ...(view.presentation3d ? [action('__reader-scene', '3D view', () => this.changeDisplay('scene'))] : []),
-      action('__reader-close', 'Return to game actions', () => this.closeReader()),
+      action('__reader-close', 'Back to actions', () => this.closeReader()),
     ];
   }
 
