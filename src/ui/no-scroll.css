@@ -57,6 +57,19 @@ html {scroll-behavior:auto!important;}
 .screen-body :where(.logbox,.battlefield,.combat-grid,ol,ul,dl,section) {
   break-inside:auto;
 }
+.screen-body .logbox ol {
+  max-height:none!important;
+  overflow:visible!important;
+  scrollbar-width:none!important;
+}
+.screen-body table,.screen-body .sys-table {
+  overflow:visible!important;
+  max-height:none!important;
+}
+.screen-body .combat-grid,.screen-body .viewport {
+  overflow:visible!important;
+  max-height:none!important;
+}
 .screen-body :where(img,svg) {object-fit:contain;}
 /* No vertical menu scroll. Existing MAX_SCAN_GROUP pagination handles choices. */
 .panel .menu,
