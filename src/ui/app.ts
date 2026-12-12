@@ -155,13 +155,18 @@ export class App {
       <div class="backdrop" aria-hidden="true"></div>
       <div class="layout cockpit" id="layout">
         <header class="topbar bezel">
-          <div class="brand" aria-hidden="true"><b>DEAD SIGNAL</b><span>WAYFARER · SALVAGE</span></div>
+          <div class="brand" aria-hidden="true">
+            <span class="brand-symbol">◆</span>
+            <div class="brand-type"><b>DEAD SIGNAL</b><span>THE WAYFARER / SHIPBOARD CONSOLE</span></div>
+          </div>
           <div class="status" id="status" role="status" aria-live="off"></div>
+          <div class="console-stamp" aria-hidden="true"><span>DS / WAYFARER</span><b>SYSTEMS DISPLAY</b></div>
         </header>
         <section class="scene-zone bezel" id="scene-zone" aria-hidden="true" hidden>
           <div class="scene-frame">
             <canvas id="scene-canvas"></canvas>
-            <div class="scene-overlay"><strong id="scene-heading"></strong><span id="scene-subtitle"></span></div>
+            <div class="scene-topline" aria-hidden="true"><span class="feed-signal"></span> EXTERNAL CAMERA <span class="scene-topline-right">VISUAL LINK</span></div>
+            <div class="scene-overlay"><span class="scene-label">ACTIVE VIEW</span><strong id="scene-heading"></strong><span id="scene-subtitle"></span></div>
             <div id="combat-hud" class="combat-hud" hidden>
               <div class="combat-readout" data-ship="player">
                 <div class="combat-readout-top"><b>WAYFARER</b><span id="combat-player-value"></span></div>
@@ -175,15 +180,22 @@ export class App {
               </div>
             </div>
             <p id="scene-dialogue" class="scene-dialogue" hidden></p>
+            <div class="scene-corner-tr" aria-hidden="true"></div>
+            <div class="scene-corner-bl" aria-hidden="true"></div>
+            <div class="scene-bottomline" aria-hidden="true"><span>WAYFARER / EXTERIOR FEED</span><span>LIVE 3D PRESENTATION</span></div>
           </div>
           <p id="scene-fallback" class="scene-fallback" hidden></p>
         </section>
         <main class="main bezel" id="main" tabindex="-1">
-          <div class="vs-head"><h1 id="screen-title"></h1></div>
+          <div class="vs-head"><span class="view-kicker" aria-hidden="true">MISSION COMPUTER</span><h1 id="screen-title"></h1></div>
           <div id="screen-body" class="screen-body"></div>
         </main>
         <section class="panel bezel" id="panel" aria-labelledby="menu-title">
-          <div class="console-head"><span class="lamp" aria-hidden="true"></span><h2 id="menu-title" class="menu-title"></h2></div>
+          <div class="console-head">
+            <span class="lamp" aria-hidden="true"></span>
+            <div class="console-titles"><span class="console-kicker" aria-hidden="true">COMMAND DECK / SELECT</span><h2 id="menu-title" class="menu-title"></h2></div>
+            <span class="console-head-end" aria-hidden="true">CONFIRM TO EXECUTE</span>
+          </div>
           <div class="hint" id="hint" hidden></div>
           <div id="menu" class="menu" role="group" aria-labelledby="menu-title"></div>
           <div id="scanbar" class="scanbar"></div>
@@ -274,6 +286,7 @@ export class App {
     }
     this.els.title.textContent = view.title;
     this.root.dataset.screen = view.id;
+    this.els.layout.dataset.screen = view.id;
     document.title = view.title === 'DEAD SIGNAL' ? 'DEAD SIGNAL' : `${view.title} — DEAD SIGNAL`;
     this.els.status.innerHTML = view.status ?? '';
     this.els.status.hidden = !view.status;
