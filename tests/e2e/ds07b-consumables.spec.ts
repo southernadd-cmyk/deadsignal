@@ -19,6 +19,7 @@ async function loadSave(page: Page, s: GameState) {
   }, wrap(s));
   await page.goto('./');
   await twoSwitch(page, 'title-continue');
+  if (await page.locator('[data-id=opening-skip]').count()) await twoSwitch(page, 'opening-skip');
 }
 
 test.describe('DS07b consumables, switch only', () => {
