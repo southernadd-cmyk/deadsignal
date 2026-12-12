@@ -665,6 +665,23 @@ export class App {
     this.scanner.replay();
   }
 
+  /** A deliberate communication request, independent of ordinary TTS/mute.
+   * Keep the message visible as well as speaking it, and park the scan until
+   * the help call finishes. No secondary input is required.
+   */
+  async callForHelp(): Promise<void> {
+    const message = 'I need help, please! I need help, please!';
+    this.els.hint.hidden = false;
+    this.els.hint.textContent = message;
+    this.els.live.textContent = message;
+    this.scanner.hold('speech');
+    try {
+      await this.speech.speak(message, true);
+    } finally {
+      this.scanner.release('speech');
+    }
+  }
+
   // ---------------------------------------------------------------- dialogs
 
   private modalEntries = new Map<string, MenuEntry>();
