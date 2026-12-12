@@ -3,6 +3,7 @@ import { ENCOUNTERS, type Chance, type Choice, type Effect, type EncounterDef, t
 import { makeCrew } from '../content/crew';
 import { addHazard, changeIntegrity, changeMorale, checkDefeat, crewById, damageCrew, endRun, grantXp, healCrew, living, log, systemWorking, clampShip, traitActive } from './core';
 import { CREW_DEFS } from '../content/crew';
+import { PACK_CREW } from '../content/crewPack';
 import { pickVariant, variantPreview } from './campaign';
 import { activeGear } from './gear';
 import { startCombat } from './combat';
@@ -209,6 +210,8 @@ function applyEffect(s: GameState, events: GameEvent[], e: Effect, out: string[]
       s.crew.push(makeCrew(e.id));
       s.recruitsTaken.push(e.id);
       out.push(`${name} joins the crew!`);
+      const line = PACK_CREW[e.id]?.dialogue.joined;
+      if (line) out.push(`${name}: "${line}"`);
       break;
     }
     case 'xp':
@@ -256,14 +259,27 @@ export function choose(s: GameState, events: GameEvent[], choiceId: string, rng:
   for (const e of ch.effects) if (first || e.kind === 'reveal') applyEffect(s, events, e, out, rng);
   let chanceText = '';
   let next = ch.next;
+  let succeeded = !ch.chance;
   if (ch.chance && first) {
     const p = chanceOf(s, ch.chance);
     const ok = (enc.rolls[ch.chance.roll] ?? 0) < p;
+    succeeded = ok;
     if (ch.chance.check) chanceText = `${checkText(s, ch.chance).replace(/: \d+% success\.$/, '')}: ${ok ? 'success' : 'failure'}.`;
     chanceText = [chanceText, ok ? ch.chance.successText : ch.chance.failureText].filter(Boolean).join(' ');
     const branch = ok ? ch.chance.successNext : ch.chance.failureNext;
     if (branch !== undefined) next = branch ?? undefined;
     for (const e of ok ? ch.chance.success : ch.chance.failure) applyEffect(s, events, e, out, rng);
+  }
+  // Kit's Listener: +1 morale on the first successful rescue per sector, if below the cap.
+  // "Successful": a choice in a rescue encounter that did something, and a check that passed.
+  if (first && ['rescue', 'distress'].includes(ENCOUNTERS[enc.id].category)) {
+    const did = ch.chance ? succeeded : ch.effects.length > 0;
+    const kit = s.crew.find((c) => c.trait === 'listener' && traitActive(c));
+    if (did && kit && !kit.usedThisSector.includes('listener') && kit.morale < 5) {
+      kit.usedThisSector.push('listener');
+      changeMorale(s, events, kit, 1);
+      out.push(`Listener: ${kit.name} +1 morale from the rescue.`);
+    }
   }
   clampShip(s);
   const text = [chanceText, ch.result, ...out].filter(Boolean).join(' ');

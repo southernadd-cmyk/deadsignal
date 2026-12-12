@@ -8,6 +8,7 @@ import { buyItem, equipGear, freshEquipment, removeGear, installItem, removeModu
 import { poweredUpgrade } from './upgrades';
 import { applyConsumable } from './consumables';
 import { CREW_DEFS, PERKS, STARTING_CREW, makeCrew } from '../content/crew';
+import { PACK_CREW } from '../content/crewPack';
 import { SECTORS } from '../content/sectors';
 import { canQueue, commitRound, cpUsed } from './combat';
 import {
@@ -64,6 +65,14 @@ export interface NewGameOptions {
 
 export { PRICES, STOCK, shopPrice, stockLeft, purchaseCost };
 export const DOCK_RECRUIT = 'sana';
+/**
+ * Who can be hired at this dock: Sana at Lantern Yard (the slice), Rafi at campaign docks
+ * (CONTENT02's "maintenance tender at a supply dock", same 8-scrap price). Sana joins the
+ * campaign through her CONTENT01 rescue instead.
+ */
+export function dockRecruit(s: GameState): string {
+  return s.campaign ? 'rafi' : DOCK_RECRUIT;
+}
 export const TOW = { fuel: 2, scrap: 4 };
 
 export function newGame(opts: NewGameOptions): GameState {
@@ -429,7 +438,8 @@ function buy(s: GameState, events: GameEvent[], item: ShopItem, qty: number): st
   if (stockLeft(s, item) < qty) return `The yard has only ${stockLeft(s, item)} left.`;
   if (item === 'hull' && s.ship.hull + qty > s.ship.hullMax) return `Hull can take only ${s.ship.hullMax - s.ship.hull} more repair.`;
   if (item === 'recruit') {
-    if (s.recruitsTaken.includes(DOCK_RECRUIT)) return 'Already recruited.';
+    const who = dockRecruit(s);
+    if (s.recruitsTaken.includes(who) || s.crew.some((c) => c.id === who)) return `${CREW_DEFS[who].name} is already with you.`;
     if (living(s).length >= MAX_CREW) return `The crew is full (${MAX_CREW}).`;
   }
   const total = purchaseCost(s, item, qty);
@@ -450,13 +460,20 @@ function buy(s: GameState, events: GameEvent[], item: ShopItem, qty: number): st
       s.ship.hull += qty;
       break;
     case 'recruit':
-      s.crew.push(makeCrew(DOCK_RECRUIT));
-      s.recruitsTaken.push(DOCK_RECRUIT);
+      s.crew.push(makeCrew(dockRecruit(s)));
+      s.recruitsTaken.push(dockRecruit(s));
+      joinedLine(s, events, dockRecruit(s));
       break;
   }
-  const what = item === 'recruit' ? `${CREW_DEFS[DOCK_RECRUIT].name} joins the crew` : item === 'hull' ? `${qty} hull repaired` : `${qty} ${item === 'parts' ? 'spare parts' : item}`;
+  const what = item === 'recruit' ? `${CREW_DEFS[dockRecruit(s)].name} joins the crew` : item === 'hull' ? `${qty} hull repaired` : `${qty} ${item === 'parts' ? 'spare parts' : item}`;
   log(s, events, `Bought: ${what} for ${total} scrap.`, 'good');
   return null;
+}
+
+/** CONTENT02 `joined` line, said once when someone actually joins. */
+function joinedLine(s: GameState, events: GameEvent[], id: string): void {
+  const line = PACK_CREW[id]?.dialogue.joined;
+  if (line) log(s, events, `${CREW_DEFS[id].name}: "${line}"`, 'info');
 }
 
 export function cpLeft(s: GameState): number {

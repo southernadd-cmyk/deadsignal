@@ -32,6 +32,7 @@ import {
   maxPowerFor,
   shieldCap,
   skillBonusActive,
+  traitActive,
   SYSTEM_MAX_INTEGRITY,
   systemWorking,
 } from './core';
@@ -217,10 +218,15 @@ export function weaponDamage(s: GameState, consume = false): { dmg: number; part
     dmg += 1;
     parts.push(`+1 gunner ${gunner.name}`);
   }
+  // Steady Aim and Dax's Covering Fire share the laser stack group: at most +1 per combat (CONTENT02).
   if (gunner && gunner.perks.includes('steady_aim') && !gunner.usedThisEncounter.includes('steady_aim')) {
     dmg += 1;
     parts.push('+1 Steady Aim');
     if (consume) gunner.usedThisEncounter.push('steady_aim');
+  } else if (gunner && gunner.trait === 'covering_fire' && traitActive(gunner) && installedWeapon(s).id === 'pulse_laser' && !gunner.usedThisEncounter.includes('covering_fire') && !gunner.usedThisEncounter.includes('steady_aim')) {
+    dmg += 1;
+    parts.push(`+1 Covering Fire (${gunner.name})`);
+    if (consume) gunner.usedThisEncounter.push('covering_fire');
   }
   const c = s.combat;
   const sight = stationGear(s, 'first_attack_bonus', 'weapons');
@@ -268,13 +274,13 @@ function repairAmount(s: GameState, crewId: string): number {
   return 1 + (cr && skillBonusActive(cr, 'engineering') ? 1 : 0);
 }
 
-function treatAmount(s: GameState, byId: string): number {
+export function treatAmount(s: GameState, byId: string): number {
   const by = crewById(s, byId);
   if (!by) return 0;
   let n = 3;
   if (skillBonusActive(by, 'medicine')) n += 1;
-  if (by.perks.includes('field_medic')) n += 1;
-  if (by.trait === 'steady_hands' && by.morale > 1) n += 1;
+  // Field Medic and Elias's Triage share the healing stack group: at most +1 (CONTENT02).
+  if (by.perks.includes('field_medic') || (by.trait === 'steady_hands' && traitActive(by))) n += 1;
   n += Math.max(poweredUpgrade(s, 'treat_bonus', 'medbay'), satchelBonus(s, byId));
   return n;
 }
@@ -391,6 +397,13 @@ function applyOrder(s: GameState, o: Order, ctx: RoundCtx, events: GameEvent[]):
         s.inventory.parts -= 1;
         amount = repairAmount(s, cr.id);
         log(s, events, `${cr.name} spends 1 spare part repairing ${SYSTEM_NAMES[o.system]}.`);
+        // Tomas's Reclaimer: refund the part on his first paid repair per encounter. Shares the
+        // repair stack group with Efficient Repairs, so a free repair never refunds (CONTENT02).
+        if (cr.trait === 'reclaimer' && traitActive(cr) && !cr.usedThisEncounter.includes('reclaimer') && !cr.usedThisEncounter.includes('efficient_repairs')) {
+          cr.usedThisEncounter.push('reclaimer');
+          s.inventory.parts += 1;
+          log(s, events, `Reclaimer: ${cr.name} recovers the part (first paid repair this encounter).`, 'good');
+        }
         const kit = activeGear(s, cr, 'first_repair_bonus');
         // Only when the extra point would actually be restored (integrity is capped at 3).
         if (kit && !fightFlagUsed(s, kit, cr) && target.integrity + amount < SYSTEM_MAX_INTEGRITY) {
@@ -818,6 +831,17 @@ function endCombat(s: GameState, events: GameEvent[], how: 'victory' | 'fled'): 
   }
   for (const l of lines) log(s, events, l, 'good');
   if (how === 'victory') for (const cr of s.crew) if (cr.status === 'ok') changeMorale(s, events, cr, 1);
+  // Amara's Steady Command: +1 morale after the first victory per sector in which she and
+  // another conscious crew member both contributed, only if below the cap (CONTENT02).
+  if (how === 'victory') {
+    const amara = s.crew.find((cr) => cr.trait === 'steady_command' && traitActive(cr) && c.contributions.includes(cr.id));
+    const other = amara && c.contributions.some((id) => id !== amara.id && s.crew.find((x) => x.id === id)?.status === 'ok');
+    if (amara && other && !amara.usedThisSector.includes('steady_command') && amara.morale < 5) {
+      amara.usedThisSector.push('steady_command');
+      changeMorale(s, events, amara, 1);
+      log(s, events, `Steady Command: ${amara.name} +1 morale from a shared success (once per sector).`, 'good');
+    }
+  }
   for (const cr of s.crew) {
     if (cr.status === 'ok') {
       grantXp(s, events, cr, 1, 'survived the fight');

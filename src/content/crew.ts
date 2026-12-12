@@ -1,4 +1,5 @@
 import type { Crew, SkillId, TraitId, PerkId } from '../engine/types';
+import { PACK_CREW, PACK_CREW_ORDER, type PackTraitId } from './crewPack';
 
 interface CrewDef {
   id: string;
@@ -10,13 +11,33 @@ interface CrewDef {
   skills: Partial<Record<SkillId, number>>;
 }
 
-export const TRAITS: Record<TraitId, { name: string; text: string }> = {
-  cautious: { name: 'Cautious', text: 'Reveals one extra hazard detail at anomalies when conscious.' },
-  improviser: { name: 'Improviser', text: '+1 scrap from the first salvage in each sector.' },
-  resolute: { name: 'Resolute', text: 'Ignores the first morale loss in each sector.' },
-  steady_hands: { name: 'Steady hands', text: 'Treat crew restores +1 HP when this crew member treats.' },
-  wayfinder: { name: 'Wayfinder', text: 'Spots one extra route detail (hazard) on the navigation screen.' },
+/** CONTENT02 trait id → the engine's trait id (the first five predate the pack). */
+export const TRAIT_FROM_PACK: Record<PackTraitId, TraitId> = {
+  hazard_detail: 'cautious',
+  salvage_scrap: 'improviser',
+  prevent_morale_loss: 'resolute',
+  treatment_bonus: 'steady_hands',
+  route_fuel_discount: 'pathfinder',
+  repair_part_refund: 'reclaimer',
+  purchase_discount: 'broker',
+  shield_cap: 'load_balancer',
+  shared_morale: 'steady_command',
+  laser_bonus: 'covering_fire',
+  anomaly_detail: 'analyst',
+  rescue_morale: 'listener',
 };
+
+/**
+ * Traits with no hook in the current content. CONTENT02 says they reveal authored details
+ * only, never invented ones; no route or anomaly has such details yet, so they do nothing
+ * and the crew screen says so.
+ */
+export const INERT_TRAITS: readonly TraitId[] = ['cautious', 'analyst'];
+
+/** Name and rule text for every trait, from CONTENT02. */
+export const TRAITS: Record<TraitId, { name: string; text: string }> = Object.fromEntries(
+  Object.values(PACK_CREW).map((c) => [TRAIT_FROM_PACK[c.trait.id], { name: c.trait.name, text: c.trait.rule }]),
+) as Record<TraitId, { name: string; text: string }>;
 
 export const PERKS: Record<PerkId, { name: string; text: string }> = {
   efficient_repairs: { name: 'Efficient Repairs', text: 'The first repair this crew member makes in each encounter costs no spare part.' },
@@ -31,53 +52,13 @@ export const XP_THRESHOLDS = [3, 7, 12, 18]; // total XP for levels 2..5
 
 const BASE_SKILLS: Record<SkillId, number> = { navigation: 1, engineering: 1, gunnery: 1, medicine: 1, diplomacy: 1 };
 
-export const CREW_DEFS: Record<string, CrewDef> = {
-  mara: {
-    id: 'mara',
-    name: 'Mara Venn',
-    role: 'Pilot',
-    portrait: 'portraits/mara.png',
-    bio: 'Flew relay couriers until the relays went dark. Counts every jump twice before committing to one.',
-    trait: 'cautious',
-    skills: { navigation: 2 },
-  },
-  ivo: {
-    id: 'ivo',
-    name: 'Ivo Chen',
-    role: 'Engineer',
-    portrait: 'portraits/ivo.png',
-    bio: 'Kept the Wayfarer flying on parts that were never meant to fit. Talks to the reactor when nobody is listening.',
-    trait: 'improviser',
-    skills: { engineering: 2 },
-  },
-  nia: {
-    id: 'nia',
-    name: 'Nia Okafor',
-    role: 'Gunner',
-    portrait: 'portraits/nia.png',
-    bio: 'Former hauler escort. Calm on the trigger, blunt in the mess hall.',
-    trait: 'resolute',
-    skills: { gunnery: 2 },
-  },
-  elias: {
-    id: 'elias',
-    name: 'Elias Rook',
-    role: 'Medic',
-    portrait: 'portraits/elias.png',
-    bio: 'Ship\'s doctor of the hauler Tamsin. Stayed with the injured when the lifeboats left.',
-    trait: 'steady_hands',
-    skills: { medicine: 2 },
-  },
-  sana: {
-    id: 'sana',
-    name: 'Sana Mori',
-    role: 'Navigator',
-    portrait: 'portraits/sana.png',
-    bio: 'Charts the Drift from memory since the beacons failed. Works for whoever pays in fuel.',
-    trait: 'wayfinder',
-    skills: { navigation: 2, diplomacy: 2 },
-  },
-};
+/** The twelve CONTENT02 characters, unchanged: names, roles, portraits, biographies, skills. */
+export const CREW_DEFS: Record<string, CrewDef> = Object.fromEntries(
+  PACK_CREW_ORDER.map((id) => {
+    const c = PACK_CREW[id];
+    return [id, { id, name: c.name, role: c.role, portrait: c.portrait, bio: c.biography, trait: TRAIT_FROM_PACK[c.trait.id], skills: c.skills }];
+  }),
+);
 
 export const STARTING_CREW = ['mara', 'ivo', 'nia'];
 

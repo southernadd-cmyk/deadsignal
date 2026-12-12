@@ -144,6 +144,37 @@ All five equipment categories are now live.
 - **Saves.** Schema 7 adds `equipment.gear` and `equipment.gearUsed`. Validation checks that gear is known and belongs to a crew member.
 - **Not done yet:** balance simulations.
 
+## Crew roster and traits (DS08-1, CONTENT02)
+
+All twelve CONTENT02 crew are now defined from the pack: skills, HP, morale, role, biography, portrait, trait and dialogue. The starting trio is unchanged. Recruits join with their pack stats. Sana's and Elias's skills now follow CONTENT02 (Sana: navigation 2, engineering 2; Elias: medicine 2, diplomacy 2).
+
+**Traits.** Each CONTENT02 trait id maps to an engine trait id (`TRAIT_FROM_PACK`), and the trait text comes from the pack. A trait works only while its holder is conscious, with morale 2 or more and fatigue 3 or less. That gate is stricter than the old "morale above 1" and now covers the starting trio too. Hooks:
+- **Pathfinder** (Sana, on the bridge): −1 fuel on one jump per sector.
+- **Reclaimer** (Tomas): refunds the part on his first paid repair per encounter.
+- **Broker** (Vesper): −1 scrap on her crew's first dock purchase.
+- **Load Balancer** (Rafi, on shields): +1 shield capacity while shields work.
+- **Steady Command** (Amara): +1 morale after the first victory per sector in which she and another conscious crew member both contributed, only if below the cap.
+- **Covering Fire** (Dax, on weapons): +1 damage on the first Pulse Laser shot per fight.
+- **Listener** (Kit): +1 morale on the first successful rescue per sector, only if below the cap. Successful means a choice in a rescue encounter that changed something, or a skill check that passed.
+- Triage (Elias), Resolute and Improviser keep their existing hooks.
+
+**One bonus per stack group.** CONTENT02 says that at most one bonus from the same group applies to a transaction. Each trait therefore shares a group with the matching perk:
+- Pathfinder with Navigator: only the source actually used is spent;
+- Broker with Negotiator;
+- Load Balancer with Shield Specialist;
+- Covering Fire with Steady Aim;
+- Triage with Field Medic;
+- Reclaimer with Efficient Repairs.
+Before this, Field Medic and Steady Hands stacked. That was a bug against the pack, and it is fixed.
+
+**Inert traits stay inert and say so.** Mara's Cautious and Lyra's Analyst reveal authored route or anomaly details, and no content has those yet. The crew screen labels them "no effect yet" rather than faking an effect.
+
+**Recruiting.** Eight recruits come from their CONTENT01 encounters, which already ran through the engine in DS07c. Docks hire **Sana** in the Drift slice, as before, and **Rafi** at campaign docks, at the same 8-scrap price. CONTENT02 describes Rafi as a maintenance tender at a supply dock, and Sana joins campaigns through her own rescue instead. The hire button's text now comes from the crew definition instead of being hard-coded. Recruiting is refused, with a reason and at no cost, when the crew is full (incapacitated crew hold berths), when the person is already aboard, or when they are dead. A recruit's CONTENT02 `joined` line is logged when they join. The other dialogue lines (low morale, refusal, quest) wait for the quest and relationship systems (DS08-2/3).
+
+**Saves: schema 10.** The only migration is Sana's placeholder trait `wayfinder`, which never had an effect, becoming `pathfinder`. Crew already aboard keep the stats they were saved with.
+
+**Not done here (DS08-2/3):** personal quests, the relationship track and CONTENT02's debrief lines.
+
 ## Campaign balance and skill-check gear (DS07c-3)
 
 `npm run balance` now also plays 1500 full campaigns: 100 per policy and difficulty. Dock purchasing in the agent follows the fuel plan: fuel to 6, and supplies for six jumps at the crew's upkeep, limited by the 6 in stock. It also sells parts for fuel when short, as a player can. Numbers are in docs/BALANCE.md. Simulations show where the numbers sit, not whether the game is fun, and do not replace human or switch playtests.

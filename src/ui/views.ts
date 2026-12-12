@@ -4,8 +4,8 @@
  */
 import { CAMPAIGN, CAMPAIGN_ORDER } from '../content/campaign';
 import { SECTORS } from '../content/sectors';
-import { TRAITS, PERKS } from '../content/crew';
-import { allHazards, freePower, hazardLabel, powerUsed, reactorCapacity, shieldCap, systemWorking } from '../engine/core';
+import { TRAITS, PERKS, INERT_TRAITS } from '../content/crew';
+import { allHazards, freePower, hazardLabel, powerUsed, reactorCapacity, shieldCap, systemWorking, traitActive } from '../engine/core';
 import { type Crew, type GameState, type SystemId, MAX_POWER, POWERED, SYSTEM_IDS, SYSTEM_NAMES, STATION_ROLE, type PoweredSystem } from '../engine/types';
 import { asset, esc } from './html';
 
@@ -127,7 +127,7 @@ export function crewCard(c: Crew, full = false): string {
       <h3>${esc(c.name)} <span class="crew-role">— ${esc(c.role)}, level ${c.level}</span></h3>
       <p class="crew-line"><strong>${crewStatusText(c)}</strong>. HP ${c.hp}/${c.hpMax} ${meter(c.hp, c.hpMax)} Morale ${c.morale}/5. Fatigue ${c.fatigue}/5${c.fatigue >= 4 ? ' (too tired: skill bonuses off)' : ''}.</p>
       <p class="crew-line">Station: ${esc(station)}. XP ${c.xp}${c.pendingLevelUps ? ` — <strong>level-up ready</strong>` : ''}.</p>
-      ${full ? `<p class="crew-line">Skills: ${esc(skills)}.</p><p class="crew-line">Trait: <strong>${esc(TRAITS[c.trait].name)}</strong> — ${esc(TRAITS[c.trait].text)}${c.morale <= 1 ? ' (inactive: morale too low)' : ''}</p>${c.perks.length ? `<p class="crew-line">Perks: ${c.perks.map((p) => esc(PERKS[p].name)).join(', ')}.</p>` : ''}<p class="crew-bio">${esc(c.bio)}</p>` : ''}
+      ${full ? `<p class="crew-line">Skills: ${esc(skills)}.</p><p class="crew-line">Trait: <strong>${esc(TRAITS[c.trait].name)}</strong> — ${esc(TRAITS[c.trait].text)}${INERT_TRAITS.includes(c.trait) ? ' (no effect yet: no route or anomaly has the authored details it reveals)' : traitActive(c) ? '' : c.status !== 'ok' ? ' (inactive while incapacitated)' : c.morale < 2 ? ' (inactive: morale below 2)' : ' (inactive: fatigue above 3)'}</p>${c.perks.length ? `<p class="crew-line">Perks: ${c.perks.map((p) => esc(PERKS[p].name)).join(', ')}.</p>` : ''}<p class="crew-bio">${esc(c.bio)}</p>` : ''}
     </div></article>`;
 }
 

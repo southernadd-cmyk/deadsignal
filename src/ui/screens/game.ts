@@ -6,7 +6,7 @@ import { SECTORS, nodeName } from '../../content/sectors';
 import { CAMPAIGN, CAMPAIGN_CLUES, ENDING_VARIANTS } from '../../content/campaign';
 import { allHazards, freePower, maxPowerFor, living, reactorCapacity, powerUsed, shieldCap, systemWorking } from '../../engine/core';
 import { choicePreview, choiceProblem, encounterDef, visibleChoices } from '../../engine/encounter';
-import { DOCK_RECRUIT, PRICES, purchaseCost, shopPrice, stockLeft, TOW } from '../../engine/game';
+import { dockRecruit, PRICES, purchaseCost, shopPrice, stockLeft, TOW } from '../../engine/game';
 import { baseWeaponDamage, cargoUnits, dockStock, installedModule, installedWeapon, moduleSummary, upgradeSummary, upgradeSwapTarget, weaponSummary } from '../../engine/equipment';
 import { installedUpgrades, reactorBonus, upgradeAmount, upgradeOf } from '../../engine/upgrades';
 import { ITEMS, LIMITS, isEnabled, type ConsumableDef, type GearDef, type ItemDef, type ModuleDef, type UpgradeDef, type WeaponDef } from '../../content/equipment';
@@ -652,7 +652,8 @@ function dockScreen(app: App): ScreenView {
   const missing = s.ship.hullMax - s.ship.hull;
   const sellP = session!.problem({ type: 'SELL', item: 'parts' });
   const debtP = session!.problem({ type: 'PAY_DEBT' });
-  const recruit = CREW_DEFS[DOCK_RECRUIT];
+  const recruit = CREW_DEFS[dockRecruit(s)];
+  const skillLine = (Object.entries(recruit.skills) as [string, number][]).filter(([, v]) => v >= 2).map(([k, v]) => `${k} ${v}`).join(', ');
   const menu: MenuNode[] = [
     group('dock-buy', 'Trade fuel, supplies, parts', [
       buy('fuel', 'Buy 1 fuel'),
@@ -662,7 +663,7 @@ function dockScreen(app: App): ScreenView {
       action('dock-sell', `Sell 1 spare part — +${PRICES.sellParts} scrap`, () => act(app, { type: 'SELL', item: 'parts' }), { enabled: !sellP, disabledReason: sellP ?? undefined }),
     ], `Fuel ${PRICES.fuel}, supplies ${PRICES.supplies}, spare part ${PRICES.parts} scrap. Sell a part for ${PRICES.sellParts}.`),
     group('dock-hull', `Repair hull (${s.ship.hull}/${s.ship.hullMax})`, hullOptions(missing).map(([qty, label]) => buy('hull', label, qty)), `${PRICES.hull} scrap per hull point.`),
-    buy('recruit', `Hire ${recruit.name} (${recruit.role})`, 1, 'Navigator; navigation 2, diplomacy 2.'),
+    buy('recruit', `Hire ${recruit.name} (${recruit.role})`, 1, `${recruit.role}; ${skillLine}. Trait: ${TRAITS[recruit.trait].name}: ${TRAITS[recruit.trait].text}`),
     hardwareMenu(app),
   ];
   if (s.debt) menu.unshift(action('dock-debt', `Pay tow debt (${s.debt} scrap)`, () => act(app, { type: 'PAY_DEBT' }), { enabled: !debtP, disabledReason: debtP ?? undefined }));
