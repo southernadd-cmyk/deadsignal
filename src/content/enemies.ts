@@ -94,6 +94,17 @@ ENEMIES.raider = {
   ),
 };
 
+/**
+ * DS09-1 campaign tuning (owner decision 2026-12-12; docs/BALANCE.md): the sector 2 guardian
+ * was a wall for fighting policies on Standard (0% win). Hull 23 → 20 and the precharged
+ * discharge 8 → 7. The pack file is unchanged; PACK_ENEMIES keeps the supplied values.
+ */
+ENEMIES.quarantine_eye = {
+  ...PACK_ENEMIES.quarantine_eye,
+  hull: 20,
+  pattern: PACK_ENEMIES.quarantine_eye.pattern.map((p) => (p.name === 'Isolation discharge' ? { ...p, damage: 7 } : p)),
+};
+
 export const SECTOR_BOSSES: Record<string, string> = pack.sectorBosses;
 
 /** Runtime sector ids mapped to CONTENT05 canonical sector keys. */

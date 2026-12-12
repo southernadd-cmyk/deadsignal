@@ -119,7 +119,7 @@ const MODES: { id: 'campaign' | 'slice'; label: string; text: string }[] = [
 
 export const launchScreen: ScreenFn = (app) => {
   const diff = (app.ui.difficulty as Difficulty) ?? 'standard';
-  const mode = (app.ui.mode as 'campaign' | 'slice') ?? 'slice';
+  const mode = (app.ui.mode as 'campaign' | 'slice') ?? 'campaign';
   const m = MODES.find((x) => x.id === mode)!;
   const exists = store.has('expedition');
   const d = DIFFS.find((x) => x.id === diff)!;

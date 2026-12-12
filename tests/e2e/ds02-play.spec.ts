@@ -35,6 +35,8 @@ test.describe('DS02–DS04 vertical slice, switch only', () => {
     await page.goto('./');
     await twoSwitch(page, 'title-new');
     await expect(h1(page)).toHaveText('New expedition');
+    await twoSwitch(page, 'launch-mode');
+    await twoSwitch(page, 'launch-m-slice');
     await twoSwitch(page, 'launch-start');
     await expect(h1(page)).toHaveText('Bridge');
     await expect(page.locator('.goal')).toContainText('Relay Kappa-7');
@@ -87,6 +89,8 @@ test.describe('DS02–DS04 vertical slice, switch only', () => {
     await oneSwitch(page, 'setup-faster');
     await oneSwitch(page, 'setup-one');
     await oneSwitch(page, 'title-new');
+    await oneSwitch(page, 'launch-mode');
+    await oneSwitch(page, 'launch-m-slice');
     await oneSwitch(page, 'launch-start');
     await expect(h1(page)).toHaveText('Bridge');
     await oneSwitch(page, 'br-nav');
@@ -101,6 +105,8 @@ test.describe('DS02–DS04 vertical slice, switch only', () => {
     await seedSettings(page);
     await page.goto('./');
     await twoSwitch(page, 'title-new');
+    await twoSwitch(page, 'launch-mode');
+    await twoSwitch(page, 'launch-m-slice');
     await twoSwitch(page, 'launch-start');
     await jump(page, 'kestrel');
     await twoSwitch(page, 'ch-leave');
@@ -129,6 +135,8 @@ test.describe('DS02–DS04 vertical slice, switch only', () => {
     await seedSettings(page);
     await page.goto('./');
     await twoSwitch(page, 'title-new');
+    await twoSwitch(page, 'launch-mode');
+    await twoSwitch(page, 'launch-m-slice');
     await twoSwitch(page, 'launch-start');
     await jump(page, 'kestrel');
     await twoSwitch(page, 'ch-leave');
@@ -162,6 +170,8 @@ test.describe('DS02–DS04 vertical slice, switch only', () => {
     await seedSettings(page);
     await page.goto('./');
     await twoSwitch(page, 'title-new');
+    await twoSwitch(page, 'launch-mode');
+    await twoSwitch(page, 'launch-m-slice');
     await twoSwitch(page, 'launch-start');
     await jump(page, 'kestrel');
     await twoSwitch(page, 'ch-leave');
@@ -214,6 +224,8 @@ test.describe('DS02–DS04 vertical slice, switch only', () => {
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
     await twoSwitch(page, 'title-new');
     await noScroll();
+    await twoSwitch(page, 'launch-mode');
+    await twoSwitch(page, 'launch-m-slice');
     await twoSwitch(page, 'launch-start');
     await noScroll();
     for (const v of ['br-ship', 'br-crew', 'br-journal']) {
