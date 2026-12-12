@@ -340,7 +340,20 @@ export class App {
       this.textPage = 0;
     }
     this.els.body.setAttribute('aria-label', this.displayMode === 'status' ? 'Ship resources and condition' : 'Mission text');
-    this.paginateBody();
+    if (this.readerActive) {
+      // The reading station is the authoritative paginated, fully navigable
+      // text view. Gameplay retains its complete semantic source DOM so live
+      // goal/result/plan state remains available even when the 3D scene is
+      // the primary visual. Never paginate or destroy source markup while
+      // actions are being selected.
+      this.paginateBody();
+    } else {
+      if (this.els.body.innerHTML !== bodyHtml) this.els.body.innerHTML = bodyHtml;
+      this.bodyPageKey = '';
+      this.textPage = 0;
+      this.textPages = 1;
+      this.root.querySelector<HTMLElement>('#reader-page-count')!.textContent = '';
+    }
     this.els.backdrop.dataset.backdrop = view.backdrop ?? 'deep_space';
     this.stage?.show(presentation, this.settings.reducedMotion);
     const hintOn = !!view.hint;
