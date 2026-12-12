@@ -234,4 +234,17 @@ html.reduce-motion .panel .act {transition:none}
   .layout:not(.has-3d)>.main {display:none!important}
   .layout:not(.has-3d)>.topbar {display:none!important}
   .layout:not(.has-3d)>.panel {grid-row:1!important}
+  .layout:not(.has-3d)[data-display='log'],
+  .layout:not(.has-3d)[data-display='status'] {
+    grid-template-rows:minmax(0,1fr) minmax(14rem,60dvh)!important;
+    grid-template-areas:'main' 'panel'!important;
+  }
+  .layout:not(.has-3d)[data-display='log']>.main,
+  .layout:not(.has-3d)[data-display='status']>.main {display:flex!important}
+  .layout:not(.has-3d)[data-display='log']>.panel,
+  .layout:not(.has-3d)[data-display='status']>.panel {grid-row:2!important}
+  .layout.has-3d[data-display='log'],
+  .layout.has-3d[data-display='status'] {
+    grid-template-rows:auto minmax(0,1fr) minmax(14rem,60dvh)!important;
+  }
 }
