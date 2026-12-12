@@ -324,3 +324,43 @@ html.reduce-motion .panel .act {transition:none}
   .layout.has-3d[data-display='log'],
   .layout.has-3d[data-display='status'] {grid-template-areas:'main' 'panel'!important}
 }
+
+/* Give every real 64px command a bounded row instead of letting the
+   auto-sized dashboard header and scanbar consume the menu's grid height. */
+@media (min-height:561px) {
+  .layout.has-3d {grid-template-rows:auto minmax(0,1fr) 340px!important}
+  .panel .menu,.layout.has-3d .panel .menu,
+  .layout:not(.has-3d) .panel .menu {min-height:0!important}
+}
+@media (max-width:1100px) and (min-height:561px) {
+  .layout.has-3d {grid-template-rows:auto minmax(0,1fr) 340px!important}
+}
+@media (max-width:600px) and (min-height:561px) {
+  .layout.has-3d:not([data-reader='true']) {
+    grid-template-rows:auto minmax(0,1fr) 335px!important;
+  }
+  .layout.has-3d[data-reader='true'][data-display='log'],
+  .layout.has-3d[data-reader='true'][data-display='status'],
+  .layout:not(.has-3d)[data-reader='true'][data-display='log'],
+  .layout:not(.has-3d)[data-reader='true'][data-display='status'] {
+    grid-template-rows:auto minmax(0,1fr) 315px!important;
+  }
+}
+@media (max-height:560px) {
+  .layout.has-3d:not([data-display='log']):not([data-display='status']) {
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:minmax(0,1fr)!important;
+    grid-template-areas:'panel'!important;
+  }
+  .layout.has-3d:not([data-display='log']):not([data-display='status'])>.topbar {display:none!important}
+  .layout.has-3d:not([data-display='log']):not([data-display='status'])>.panel {grid-row:1!important}
+  .panel .menu {min-height:0!important}
+}
+@media (min-width:601px) and (max-width:1100px) {
+  .topbar {display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto!important}
+  .topbar .brand {display:none!important}
+  .topbar .status {grid-column:1!important;width:100%!important}
+}
+/* Explicit height constraints: focus is never allowed to escape the menu. */
+.panel .menu .act {min-height:0!important;height:100%!important}
+.panel .menu .act-label {overflow-wrap:anywhere}
