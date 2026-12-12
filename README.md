@@ -50,6 +50,8 @@ DS09-5 adds animated **replay of the last committed combat round**, using snapsh
 
 DS09-6 adds **12 weapon-specific procedural effects**, drawn only for the weapon actually installed and fired: distinct beams, pulses, projectiles, ion arcs and heavy shots. Hull reactions and scorched plating scale with source-confirmed damage; a subsystem-outage flash appears only on a real disabling hit. A compact live combat readout shows both ships' hull and shields within the viewport (desktop and narrow mobile), without adding mandatory input or duplicate gameplay rules. See [DS09-6 art and HUD contract](docs/presentation3d/WEAPON_FX.md).
 
+DS09-8 is a **complete cockpit UI redesign**, not a palette swap: a single visual hierarchy (ship telemetry → large exterior feed → mission log → tactile command deck), new frame/labels, more legible survival values, and a consistent treatment of title, settings, pause and dialogue screens. The same semantic menu nodes, action IDs, narration, focus styles and one-/two-switch scan controls remain underneath the new visual structure. All layouts reflow for phones and large text; the graphics-off presentation is still fully playable. See [cockpit redesign acceptance and layout contract](docs/presentation3d/COCKPIT_REDESIGN.md).
+
 Automated tests cover authored replay snapshots, terminal outcomes, persistence isolation and keyboard-emulated switch access. Actual GPU performance, hardware switches and spoken quality require hands-on verification.
 
 ## Development
