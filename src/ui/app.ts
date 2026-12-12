@@ -341,7 +341,9 @@ export class App {
     if (bodyHtml !== this.lastBody) {
       this.lastBody = bodyHtml;
       this.bodyPageKey = '';
-      this.textPage = 0;
+      // Reading navigation must not silently jump back to page one when a
+      // presentation-only screen refresh changes the backing markup.
+      if (!this.readerActive) this.textPage = 0;
     }
     this.els.body.setAttribute('aria-label', this.displayMode === 'status' ? 'Ship resources and condition' : 'Mission text');
     if (this.readerActive) {
