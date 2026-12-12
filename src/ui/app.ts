@@ -364,7 +364,7 @@ export class App {
     this.els.hint.hidden = !hintOn;
     if (hintOn) this.els.hint.innerHTML = helpNotice
       ? '<strong>I need help, please!</strong>'
-      : `<span class="hint-tag">Hint</span> ${esc(view.hint)}`;
+      : `<span class="hint-tag">Hint</span> ${esc(view.hint ?? '')}`;
 
     // The global 'Pause scanning' control is not part of any group, so it does not count here.
     const cap = MAX_SCAN_GROUP;
