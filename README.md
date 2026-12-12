@@ -52,6 +52,8 @@ DS09-6 adds **12 weapon-specific procedural effects**, drawn only for the weapon
 
 DS09-7 polishes the event-synchronised combat camera with eased attacker-to-impact framing, bounded movement and reduced-motion static framing. The replay scheduler now avoids redundant GPU/Canvas draws, caps WebGL playback at 30 frames per second and the software renderer at 20, and freezes cosmetic time when a tab is inactive. The new multi-seed CPU sampling benchmark runs in CI and reports median and tail timings; these are **not** physical GPU/FPS measurements. See [DS09-7 camera and performance contract](docs/presentation3d/CAMERA_PERFORMANCE.md).
 
+DS09-8 is a **complete cockpit UI redesign**, not a palette swap: a single visual hierarchy (ship telemetry → large exterior feed → mission log → tactile command deck), new frame/labels, more legible survival values, and a consistent treatment of title, settings, pause and dialogue screens. The same semantic menu nodes, action IDs, narration, focus styles and one-/two-switch scan controls remain underneath the new visual structure. All layouts reflow for phones and large text; the graphics-off presentation is still fully playable. See [cockpit redesign acceptance and layout contract](docs/presentation3d/COCKPIT_REDESIGN.md).
+
 Automated tests cover authored replay snapshots, terminal outcomes, persistence isolation and keyboard-emulated switch access. Actual GPU performance, hardware switches and spoken quality require hands-on verification.
 
 ## Development

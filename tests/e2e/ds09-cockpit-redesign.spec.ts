@@ -1,0 +1,159 @@
+/** DS09-8: UI is a readable game cockpit at all target sizes, with original
+ * semantic controls, keyboard-emulated switch scanning and no overlapping zones.
+ * Screenshots are attached to the Playwright HTML report for visual inspection.
+ */
+import { expect, test, type Page } from '@playwright/test';
+import { newGame, resolve } from '../../src/engine/game';
+import type { GameAction, GameState } from '../../src/engine/types';
+import { wrap } from '../../src/storage/save';
+import { seedSettings, twoSwitch } from './helpers';
+
+function battle(): GameState {
+  let s=newGame({seed:42,difficulty:'standard'});
+  const actions:GameAction[]=[
+    {type:'JUMP',to:'kestrel'},{type:'CHOOSE',choiceId:'leave'},{type:'LEAVE'},
+    {type:'JUMP',to:'tamsin'},{type:'CHOOSE',choiceId:'leave'},{type:'LEAVE'},
+    {type:'JUMP',to:'narrows'},{type:'CHOOSE',choiceId:'fight'},
+  ];
+  for(const a of actions){
+    const out=resolve(s,a);
+    if(out.error)throw Error(out.error);
+    s=out.state;
+  }
+  if(!s.combat)throw Error('No combat');
+  s.combat.queued=[{kind:'fire',target:'weapons'},{kind:'brace'}];
+  return s;
+}
+async function open(page:Page,patch:Record<string,unknown>={}){
+  await seedSettings(page,{graphicsEnabled:true,...patch});
+  await page.addInitScript(raw=>{
+    if(!sessionStorage.getItem('ds09-8-seeded')){
+      localStorage.setItem('deadsignal.save.expedition.current',raw);
+      sessionStorage.setItem('ds09-8-seeded','1');
+    }
+  },wrap(battle()));
+  await page.goto('./');
+  await twoSwitch(page,'title-continue');
+}
+const rect=async(page:Page,selector:string)=>page.locator(selector).boundingBox();
+function separated(a:{x:number;y:number;width:number;height:number},b:{x:number;y:number;width:number;height:number}){
+  return a.x+a.width<=b.x+1||b.x+b.width<=a.x+1||
+         a.y+a.height<=b.y+1||b.y+b.height<=a.y+1;
+}
+
+/** Report actual overflowing elements if a responsive regression appears in CI. */
+async function assertNoHorizontalOverflow(page:Page):Promise<void>{
+  const finding=await page.evaluate(()=>{
+    const viewport=document.documentElement.clientWidth;
+    const scrollWidth=document.documentElement.scrollWidth;
+    const offenders=[...document.querySelectorAll<HTMLElement>('*')]
+      .filter(el=>{if(getComputedStyle(el).display==='none')return false;
+        const b=el.getBoundingClientRect();
+        return b.width>0&&(b.right>viewport+2||b.left< -2);
+      })
+      .slice(0,16)
+      .map(el=>{const b=el.getBoundingClientRect();
+        return {tag:el.tagName,id:el.id,cls:typeof el.className==='string'?el.className.slice(0,80):'',
+          x:Math.round(b.x),right:Math.round(b.right),width:Math.round(b.width),scroll:el.scrollWidth};
+      });
+    return {viewport,scrollWidth,offenders};
+  });
+  if(finding.scrollWidth>finding.viewport+2)console.log('DS09-8 mobile overflow offenders: '+JSON.stringify(finding));
+  expect(finding.scrollWidth).toBeLessThanOrEqual(finding.viewport+2);
+}
+
+for(const size of [
+  {width:1440,height:900,font:18},
+  {width:1024,height:768,font:18},
+  {width:390,height:844,font:18},
+  {width:360,height:740,font:26},
+]){
+  test(`DS09-8 ${size.width}px / text ${size.font}: theatre, log and command deck never overlap`,async({page})=>{
+    await page.setViewportSize({width:size.width,height:size.height});
+    const errs:string[]=[];
+    page.on('pageerror',e=>errs.push(e.message));
+    await open(page,{textSize:size.font});
+    const layout=page.locator('#layout');
+    await expect(layout).toHaveClass(/has-3d/);
+    await expect(page.locator('#scene-zone')).toBeVisible();
+    await expect(page.locator('#screen-body')).toBeVisible();
+    await expect(page.locator('#menu')).toBeVisible();
+    await expect(page.locator('.console-kicker')).toHaveText('COMMAND DECK / SELECT');
+    const scene=(await rect(page,'#scene-zone'))!;
+    const main=(await rect(page,'#main'))!;
+    const panel=(await rect(page,'#panel'))!;
+    expect(scene.width).toBeGreaterThan(220);
+    expect(scene.height).toBeGreaterThan(205);
+    expect(separated(scene,main)).toBe(true);
+    expect(separated(scene,panel)).toBe(true);
+    expect(separated(main,panel)).toBe(true);
+    await assertNoHorizontalOverflow(page);
+
+    const command=page.locator('#menu .act').first();
+    const commandBox=await command.boundingBox();
+    expect(commandBox!.height).toBeGreaterThanOrEqual(44);
+    await test.info().attach(`redesign-before-combat-${size.width}-${size.font}`,{
+      body:await page.screenshot({fullPage:true}),contentType:'image/png',
+    });
+
+    // Switch functionality remains the only way to advance the real game here.
+    await twoSwitch(page,'c-commit');
+    await expect(page.locator('h1')).toHaveText('Combat — round 2');
+    await expect(page.locator('#combat-hud')).toBeVisible();
+    await expect(page.locator('#scene-heading')).toContainText('REPLAY');
+    if(size.width===360 && size.font===26){
+      // Oversized phone typography must not block out the ships with duplicate
+      // caption text; the same text is in the accessible mission computer.
+      await expect(page.locator('#scene-dialogue')).toBeHidden();
+      await expect(page.locator('#screen-body')).toBeVisible();
+    }
+    const overlay=(await rect(page,'.scene-overlay'))!;
+    const combat=(await rect(page,'#combat-hud'))!;
+    expect(separated(overlay,combat)).toBe(true);
+    await assertNoHorizontalOverflow(page);
+    await test.info().attach(`redesign-combat-${size.width}-${size.font}`,{
+      body:await page.screenshot({fullPage:true}),contentType:'image/png',
+    });
+    const saved=await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'));
+    await twoSwitch(page,'c-plan');
+    await twoSwitch(page,'c-replay');
+    await expect(page.locator('#combat-hud')).toBeHidden();
+    expect(await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'))).toBe(saved);
+    expect(errs).toEqual([]);
+  });
+}
+
+test('DS09-8 graphics off keeps an unclipped, complete text UI with the same buttons',async({page})=>{
+  await page.setViewportSize({width:360,height:740});
+  await open(page,{graphicsEnabled:false,textSize:26});
+  await expect(page.locator('#scene-zone')).toBeHidden();
+  await expect(page.locator('#screen-title')).toHaveText('Combat — round 1');
+  await expect(page.locator('#menu [data-id="c-commit"]')).toBeVisible();
+  await assertNoHorizontalOverflow(page);
+  await twoSwitch(page,'c-commit');
+  await expect(page.locator('h1')).toHaveText('Combat — round 2');
+  await expect(page.locator('#scene-zone')).toBeHidden();
+});
+
+test('DS09-8 high contrast keeps strong scanner focus and action labels',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await open(page,{highContrast:true,textSize:26});
+  // Read the *real* scanner's active command, not a synthetic extra focused key.
+  // At this point the scanner selects Commit and the interface must show a
+  // yellow-on-black / black-on-yellow high-contrast contrast pair.
+  const action=page.locator('#menu .act.is-scan-focus').first();
+  await expect(action).toBeVisible();
+  const css=await action.evaluate(el=>{
+    const st=getComputedStyle(el);
+    return {outline:st.outlineStyle,width:st.outlineWidth,
+      text:getComputedStyle(el.querySelector('.act-label')!).color,
+      background:st.backgroundColor,
+      backgroundImage:st.backgroundImage};
+  });
+  expect(css.outline).not.toBe('none');
+  expect(parseFloat(css.width)).toBeGreaterThanOrEqual(3);
+  expect(css.text).not.toBe(css.background);
+  expect(css.background).not.toBe('rgb(0, 0, 0)');
+  await twoSwitch(page,'c-plan');
+  await expect(page.locator('#menu [data-id="c-replay"]')).toBeVisible();
+});
