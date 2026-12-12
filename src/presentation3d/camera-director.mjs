@@ -46,9 +46,42 @@ export function sampleCameraDemo(scene,time,options={}){
  if(scene.composition==='dock'||scene.composition==='departure'){const t=scene.composition==='dock'?p:1-p;ship.position=[-8+11*t,0,0];}
  return {...frame,transforms};
 }
-// Combat framing follows the event timeline without changing any combat state. Wide framing is retained on shots/retreat.
+// Combat follows only resolved events. Ease fully back to the same wide pose
+// at every beat boundary, with bounded framing for both small and large screens.
 export function sampleCombatCamera(scene,frame,{reducedMotion=false}={}){
- const base=scene.camera,beat=scene.combat.compiled.beats[frame.index];if(reducedMotion||frame.finished||!beat)return camera([...base.eye],[...base.target]);
- const p=clamp((frame.time-beat.start)/beat.duration),weight=Math.sin(Math.PI*p)**2,focus=scene.objects[scene.combat.slots[beat.actor]]?.position??[0,0,0];
- const close=['scan','brace','repair','recharge','destroy','evade','interrupt'].includes(beat.kind),target=[close?focus[0]*.30*weight:0,0,0],eye=[base.eye[0]+(close?focus[0]*.22:0)*weight,base.eye[1]-(close?1.8:.4)*weight,base.eye[2]-(close?2.5:.7)*weight];return camera(eye,target);
+ const base=scene.camera,beat=scene.combat.compiled.beats[frame.index];
+ const wide=()=>camera([...base.eye],[...base.target]);
+ if(reducedMotion||frame.finished||!beat)return wide();
+ const p=clamp((frame.time-beat.start)/beat.duration);
+ if(p===0||p===1)return wide(); // exact continuity, including +0, at every beat boundary
+ const weight=Math.sin(Math.PI*p)**2;
+ // Retreating ships leave camera view by design; do not chase them into the void.
+ if(beat.kind==='retreat'||beat.kind==='message')return wide();
+ const slots=scene.combat.slots;
+ const at=side=>frame.transforms[slots[side]]?.position??scene.objects[slots[side]]?.position??[0,0,0];
+ const close=['scan','brace','repair','recharge','destroy','evade','interrupt'].includes(beat.kind);
+ const shot=beat.kind==='shot',actor=at(beat.actor),victim=at(beat.actor==='player'?'enemy':'player');
+ // Start at the firing vessel; shift attention towards the target only after
+ // a projectile is under way. A real miss gets framing, never impact shake.
+ const handoff=shot?ease(clamp((p-.38)/.34)):0;
+ const focus=shot?mix(actor,victim,handoff):actor;
+ const target=[focus[0]*(shot?.18:.23)*weight,focus[1]*.12*weight,focus[2]*.14*weight];
+ const eye=[base.eye[0]+focus[0]*(shot?.09:.13)*weight,
+   base.eye[1]-(close?1.25:.30)*weight,
+   base.eye[2]-(shot?1.35:1.85)*weight];
+ const struck=beat.actor==='player'?'enemy':'player';
+ const damaged=shot&&beat.outcome!=='miss'&&
+   (beat.after[struck].hull<beat.before[struck].hull||beat.after[struck].shield<beat.before[struck].shield);
+ if(damaged&&p>=beat.impact){
+   const k=(p-beat.impact)/(1-beat.impact),envelope=Math.sin(Math.PI*k)**2*Math.exp(-3.2*k);
+   eye[0]+=Math.sin(k*22)*.09*envelope;eye[1]+=Math.sin(k*15)*.065*envelope;
+ }
+ // Protect field of view, focus overlays, and unusual seeded ship positions.
+ eye[0]=Math.max(base.eye[0]-1.1,Math.min(base.eye[0]+1.1,eye[0]));
+ eye[1]=Math.max(base.eye[1]-1.6,Math.min(base.eye[1]+1.6,eye[1]));
+ eye[2]=Math.max(base.eye[2]-2.1,Math.min(base.eye[2]+2.1,eye[2]));
+ target[0]=Math.max(-1.4,Math.min(1.4,target[0]));
+ target[1]=Math.max(-.5,Math.min(.5,target[1]));
+ target[2]=Math.max(-.5,Math.min(.5,target[2]));
+ return camera(eye,target);
 }

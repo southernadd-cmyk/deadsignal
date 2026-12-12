@@ -16,3 +16,5 @@ export {createAmbientScene,sampleAmbient,sampleCharacter} from './ambient-motion
 
 // DS09-6: exact equipped-weapon geometry and bounded render-only damage reactions.
 export {WEAPON_STYLES,buildWeaponEffect,buildWearEffect,wearLevel,impactRecoil} from './weapon-fx.mjs';
+
+export {createCombatPlaybackClock,combatFrameIntervalMs,MAX_REPLAY_FRAME_DELTA_MS} from './replay-timing.mjs';

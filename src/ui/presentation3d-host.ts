@@ -2,6 +2,7 @@
 import { createManagedRenderer, createWebGLRenderer, createSoftwareRenderer,
   narrativeCameraTrack, sampleCamera, sampleCombat, sampleCombatCamera, type Renderer, type SceneDescriptor, type CombatDescriptor, type CombatFrame } from '../presentation3d/index.mjs';
 import type { Presentation3D } from './presentation3d';
+import { createCombatPlaybackClock, combatFrameIntervalMs } from '../presentation3d/index.mjs';
 
 export class PresentationHost {
   private renderer: (Renderer & { canvas: HTMLCanvasElement; backend: string }) | null = null;
@@ -9,7 +10,6 @@ export class PresentationHost {
   private readonly root: HTMLElement;
   private observer: ResizeObserver | null = null;
   private frameId: number | null = null;
-  private readonly frameMinimumMs = 1000 / 30; // capped for modest devices
   private lastFrameMs = -Infinity;
 
   constructor(root: HTMLElement) {
@@ -27,13 +27,16 @@ export class PresentationHost {
     hud.hidden = !payload?.replay;
     if (!payload) {
       this.stopAnimation();
+      this.lastScene = null; // reopening a hidden replay must restore its first frame
       return;
     }
     this.root.querySelector<HTMLElement>('#scene-heading')!.textContent = payload.heading;
     this.root.querySelector<HTMLElement>('#scene-subtitle')!.textContent = payload.subtitle;
     const line = this.root.querySelector<HTMLElement>('#scene-dialogue')!;
-    line.textContent = payload.dialogue ?? '';
-    line.hidden = !payload.dialogue;
+    if (!payload.replay || this.lastScene !== payload.scene) {
+      line.textContent = payload.dialogue ?? '';
+      line.hidden = !payload.dialogue;
+    }
     if (!this.renderer) this.mount();
     if (!this.renderer) return;
     if (this.lastScene !== payload.scene) {
@@ -43,7 +46,10 @@ export class PresentationHost {
       if (payload.replay && payload.scene.combat) {
         const scene = payload.scene as SceneDescriptor & { combat: CombatDescriptor };
         if (reducedMotion) this.paintCombat(scene, scene.combat.compiled.duration, true);
-        else this.startCombatReplay(scene);
+        else {
+          this.paintCombat(scene, 0, false); // first authentic frame immediately, no blank pause
+          this.startCombatReplay(scene);
+        }
       } else {
         // Dialogue and choices never advance on a timer.
         const track = narrativeCameraTrack(payload.scene);
@@ -54,13 +60,14 @@ export class PresentationHost {
       this.paintCombat(payload.scene as SceneDescriptor & { combat: CombatDescriptor },
         payload.scene.combat.compiled.duration, true);
     }
-    this.renderer.draw();
+    // Static scene setters draw themselves. Replay uses one explicit draw per
+    // admitted frame, not a redundant paint after every menu re-render.
   }
 
   private paintCombat(scene: SceneDescriptor & { combat: CombatDescriptor }, elapsed: number, reducedMotion: boolean): boolean {
     if (!this.renderer) return true;
     const frame = sampleCombat(scene, elapsed);
-    this.renderer.setTransforms(frame.transforms);
+    this.renderer.setTransforms(frame.transforms, false);
     this.renderer.setCamera(sampleCombatCamera(scene, frame, { reducedMotion }), false);
     const line = this.root.querySelector<HTMLElement>('#scene-dialogue')!;
     if (line.textContent !== frame.text) line.textContent = frame.text;
@@ -86,13 +93,19 @@ export class PresentationHost {
   }
 
   private startCombatReplay(scene: SceneDescriptor & { combat: CombatDescriptor }): void {
-    const startedAt = performance.now();
+    const clock = createCombatPlaybackClock();
     const tick = (now: number) => {
       this.frameId = null;
       if (this.lastScene !== scene || this.root.hidden) return;
-      if (now - this.lastFrameMs >= this.frameMinimumMs) {
+      // Background tabs throttle RAF. The cosmetic clock must not fast-forward
+      // a committed replay when the user returns to this tab.
+      const visible = !document.hidden;
+      const elapsed = clock.sample(now, visible);
+      // CPU Canvas3D renders at 20 FPS; WebGL at 30. Both keep full input speed.
+      const interval = combatFrameIntervalMs(this.renderer?.backend);
+      if (visible && now - this.lastFrameMs >= interval) {
         this.lastFrameMs = now;
-        if (this.paintCombat(scene, now - startedAt, false)) return;
+        if (this.paintCombat(scene, elapsed, false)) return;
       }
       this.frameId = requestAnimationFrame(tick);
     };

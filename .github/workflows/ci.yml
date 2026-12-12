@@ -24,6 +24,8 @@ jobs:
         run: npm run typecheck
       - name: Unit tests
         run: npm test
+      - name: 3D combat sampling benchmark (CPU only)
+        run: node scripts/benchmark-combat-3d.mjs
       - name: Build
         run: npm run build
       - name: Install Playwright Chromium
