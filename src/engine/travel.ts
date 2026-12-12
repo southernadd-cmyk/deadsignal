@@ -1,7 +1,7 @@
 /** Jumps between nodes: fuel, supply upkeep, oxygen upkeep and arrival. */
 import { thrustersReady, upgradeOf } from './upgrades';
 import { SECTORS, type Edge } from '../content/sectors';
-import { ceilCrewUpkeep, changeMorale, checkDefeat, damageCrew, killCrew, living, log, atStation, systemWorking, conscious, tickHazards } from './core';
+import { ceilCrewUpkeep, changeMorale, checkDefeat, damageCrew, killCrew, living, log, atStation, systemWorking, conscious, tickHazards, traitActive } from './core';
 import { SYSTEM_NAMES } from './types';
 import { startEncounter } from './encounter';
 import { Rng } from './rng';
@@ -19,10 +19,15 @@ export function edgeTo(s: GameState, to: string): Edge | undefined {
  * only when chosen (`thrusters`) and only if they save fuel: discounts never stack (the
  * larger one is used, and Navigator's comes first, so the thrusters are not spent).
  */
-export function jumpFuelCost(s: GameState, edge: Edge, thrusters = false): { fuel: number; navigator: string | null; thrusters: boolean } {
+export function jumpFuelCost(s: GameState, edge: Edge, thrusters = false): { fuel: number; navigator: string | null; thrusters: boolean; source?: 'navigator' | 'pathfinder' } {
   const nav = atStation(s, 'bridge');
+  // Navigator perk and Sana's Pathfinder share the fuel stack group: one discount per jump,
+  // and only the source used is consumed (CONTENT02).
   if (nav && nav.perks.includes('navigator') && !nav.usedThisSector.includes('navigator') && edge.fuel > 0) {
-    return { fuel: Math.max(0, edge.fuel - 1), navigator: nav.id, thrusters: false };
+    return { fuel: Math.max(0, edge.fuel - 1), navigator: nav.id, thrusters: false, source: 'navigator' };
+  }
+  if (nav && nav.trait === 'pathfinder' && traitActive(nav) && !nav.usedThisSector.includes('pathfinder') && edge.fuel > 0) {
+    return { fuel: Math.max(0, edge.fuel - 1), navigator: nav.id, thrusters: false, source: 'pathfinder' };
   }
   if (thrusters && !thrustersProblem(s, edge)) {
     const amount = upgradeOf(s, 'travel_discount')!.effect.params.amount;
@@ -91,14 +96,15 @@ export function previewJump(s: GameState, edge: Edge, thrusters = false): JumpPr
  */
 export function travelAlong(s: GameState, events: GameEvent[], to: string, rng: Rng, opts: { retreat?: boolean; thrusters?: boolean } = {}): void {
   const edge = edgeTo(s, to)!;
-  const { fuel, navigator, thrusters } = jumpFuelCost(s, edge, !opts.retreat && !!opts.thrusters);
+  const { fuel, navigator, thrusters, source } = jumpFuelCost(s, edge, !opts.retreat && !!opts.thrusters);
   // Retreats pay exactly what retreatProblem() validated (DSQA07).
   const fuelCost = opts.retreat ? retreatFuelCost(s, edge) : fuel;
   s.inventory.fuel -= fuelCost;
   s.stats.fuelUsed += fuelCost;
   if (navigator) {
-    s.crew.find((c) => c.id === navigator)!.usedThisSector.push('navigator');
-    log(s, events, 'Navigator perk: this jump costs 1 less fuel.', 'good');
+    const who = s.crew.find((c) => c.id === navigator)!;
+    who.usedThisSector.push(source ?? 'navigator');
+    log(s, events, source === 'pathfinder' ? `Pathfinder: ${who.name} saves 1 fuel on this jump (once per sector).` : 'Navigator perk: this jump costs 1 less fuel.', 'good');
   }
   if (thrusters && !opts.retreat) {
     s.equipment.discountSectors.push(s.sectorId);

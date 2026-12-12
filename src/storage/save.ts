@@ -97,6 +97,12 @@ export function migrate(s: GameState): GameState {
     s.campaign ??= null;
     s.schemaVersion = 9;
   }
+  if (s.schemaVersion < 10) {
+    // 9 → 10 (DS08-1): Sana's placeholder trait (never had an effect) becomes CONTENT02's
+    // Pathfinder. Stats of crew already aboard are kept as they were.
+    for (const c of s.crew as { trait: string }[]) if (c.trait === 'wayfinder') c.trait = 'pathfinder';
+    s.schemaVersion = 10;
+  }
   return s;
 }
 

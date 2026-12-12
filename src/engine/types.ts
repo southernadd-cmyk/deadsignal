@@ -1,7 +1,7 @@
 /** Serialisable game state and action types. No DOM, no timers. */
 import type { AiMemory } from './ai';
 
-export const SCHEMA_VERSION = 9;
+export const SCHEMA_VERSION = 10;
 
 export type SystemId = 'bridge' | 'reactor' | 'weapons' | 'shields' | 'engines' | 'life_support' | 'medbay' | 'cargo';
 export const SYSTEM_IDS: SystemId[] = ['bridge', 'reactor', 'weapons', 'shields', 'engines', 'life_support', 'medbay', 'cargo'];
@@ -32,7 +32,19 @@ export const STATION_ROLE: Record<StationId, string> = {
 
 export type SkillId = 'navigation' | 'engineering' | 'gunnery' | 'medicine' | 'diplomacy';
 export const SKILLS: SkillId[] = ['navigation', 'engineering', 'gunnery', 'medicine', 'diplomacy'];
-export type TraitId = 'cautious' | 'improviser' | 'resolute' | 'steady_hands' | 'wayfinder';
+export type TraitId =
+  | 'cautious'
+  | 'improviser'
+  | 'resolute'
+  | 'steady_hands'
+  | 'pathfinder'
+  | 'reclaimer'
+  | 'broker'
+  | 'load_balancer'
+  | 'steady_command'
+  | 'covering_fire'
+  | 'analyst'
+  | 'listener';
 export type PerkId = 'efficient_repairs' | 'shield_specialist' | 'field_medic' | 'negotiator' | 'navigator' | 'steady_aim';
 export type FactionId = 'authority' | 'haulers' | 'choir';
 export type ClueId = 'relay_log' | 'echo_map' | 'crew_manifest' | 'source_key';

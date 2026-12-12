@@ -64,8 +64,10 @@ export function maxPowerFor(s: GameState, id: PoweredSystem): number {
 }
 
 export function shieldCap(s: GameState): number {
-  const spec = s.crew.find((c) => c.station === 'shields' && c.status === 'ok' && c.perks.includes('shield_specialist'));
-  return s.ship.shieldMax + (spec ? 1 : 0);
+  // Shield Specialist and Rafi's Load Balancer share a stack group: at most +1 (CONTENT02).
+  const op = s.ship.systems.shields.integrity > 0;
+  const spec = s.crew.find((c) => c.station === 'shields' && c.status === 'ok' && (c.perks.includes('shield_specialist') || (c.trait === 'load_balancer' && traitActive(c))));
+  return s.ship.shieldMax + (spec && op ? 1 : 0);
 }
 
 export function living(s: GameState): Crew[] {
@@ -85,8 +87,9 @@ export function atStation(s: GameState, st: StationId): Crew | undefined {
 }
 
 /** Optional trait bonuses need a conscious crew member with morale above 1. */
+/** CONTENT02: traits need the crew member conscious, morale 2 or more and fatigue 3 or less. */
 export function traitActive(c: Crew): boolean {
-  return c.status === 'ok' && c.morale > 1;
+  return c.status === 'ok' && c.morale >= 2 && c.fatigue <= 3;
 }
 
 /** Skill bonuses are disabled while fatigue is 4 or more. */

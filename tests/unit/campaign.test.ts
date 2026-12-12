@@ -372,5 +372,5 @@ describe('whole campaigns', () => {
         }
       }
     }
-  });
+  }, 60_000); // 30 whole campaigns: well over the 5 s default when the suite runs in parallel
 });

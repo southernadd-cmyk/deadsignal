@@ -2,7 +2,7 @@
  * Dock prices and stock, shared by the reducer, the stranding check and the UI so that
  * "can I still buy fuel here?" is always answered by the same rules the shop uses.
  */
-import { conscious } from './core';
+import { conscious, traitActive } from './core';
 import type { GameState, ShopItem } from './types';
 
 export const PRICES = { fuel: 2, supplies: 1, parts: 3, hull: 1, recruit: 8, sellParts: 1 };
@@ -11,7 +11,8 @@ export const STOCK: Record<ShopItem, number> = { fuel: 6, supplies: 6, parts: 3,
 /** Price of the next unit, given what has been bought on this visit. */
 function unitPrice(s: GameState, item: ShopItem, boughtAnything: boolean): number {
   let p = PRICES[item];
-  const neg = conscious(s).find((c) => c.perks.includes('negotiator'));
+  // Negotiator and Vesper's Broker share the purchase stack group: one discount (CONTENT02).
+  const neg = conscious(s).find((c) => c.perks.includes('negotiator') || (c.trait === 'broker' && traitActive(c)));
   if (neg && !boughtAnything) p = Math.max(0, p - 1);
   if (s.factionStanding.haulers >= 2 && item !== 'hull') p = Math.max(1, p - 1);
   return p;

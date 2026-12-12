@@ -1,7 +1,7 @@
 /** DS07c-1: CONTENT01/03/06 encounters through the engine (adapter, checks, effects). */
 import { describe, expect, it } from 'vitest';
 import { newGame, resolve } from '../../src/engine/game';
-import { chanceOf, checkActor, choicePreview, choiceProblem, startEncounter, visibleChoices } from '../../src/engine/encounter';
+import { chanceOf, checkActor, choicePreview, choiceProblem, requirementProblem, startEncounter, visibleChoices } from '../../src/engine/encounter';
 import { Rng } from '../../src/engine/rng';
 import { ENCOUNTERS } from '../../src/content/encounters';
 import { PACK_ENCOUNTERS } from '../../src/content/packEncounters';
@@ -173,11 +173,9 @@ describe('new requirements and effects', () => {
     expect(choiceProblem(s, c)).toBeNull();
   });
 
-  it('recruits the engine does not have yet are disabled with a reason, never faked', () => {
-    const e = Object.values(PACK_ENCOUNTERS).find((x) => x.scenes[x.start].choices.some((c) => c.requires?.some((r) => r.kind === 'canRecruit' && r.id === 'tomas')))!;
-    const c = e.scenes[e.start].choices.find((x) => x.requires?.some((r) => r.kind === 'canRecruit'))!;
-    const s = at(e.id);
-    expect(choiceProblem(s, c)).toMatch(/cannot join/);
+  it('unknown crew ids are refused with a reason, never faked', () => {
+    const s = at('c01_001');
+    expect(requirementProblem(s, { kind: 'canRecruit', id: 'nobody' })).toMatch(/cannot join/);
   });
 
   it('crew effects apply to the conscious crew, and story flags are stored once', () => {
