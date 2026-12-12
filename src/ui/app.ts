@@ -156,7 +156,11 @@ export class App {
       else if (document.hasFocus()) this.scanner.release('blur');
     });
     window.addEventListener('resize', () => {
-      this.paginateBody();
+      // When a window is zoomed or a phone rotates, select the appropriate
+      // fixed-screen composition without requiring a gameplay action or reload.
+      if (!this.readerActive && !this.modals.length && this.currentView &&
+          this.defaultDisplay(this.currentView) !== this.displayMode) this.render();
+      else this.paginateBody();
       if (this.modals.length) this.paginateModal();
     });
     if (!document.hasFocus()) this.scanner.hold('blur');
@@ -300,6 +304,13 @@ export class App {
       this.displayMode = this.defaultDisplay(view);
       this.textPage = 0;
       this.lastBody = '';
+    } else if (!this.readerActive) {
+      const preferred = this.defaultDisplay(view);
+      if (this.displayMode !== preferred) {
+        this.displayMode = preferred;
+        this.textPage = 0;
+        this.lastBody = '';
+      }
     }
     this.els.title.textContent = this.displayMode === 'status' ? 'Ship resources and condition' : view.title;
     this.root.dataset.screen = view.id;
