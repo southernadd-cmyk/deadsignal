@@ -4,6 +4,7 @@
  * later by balance simulations. It uses actionProblem(), so it can never disagree with
  * the rules the UI uses.
  */
+import { availableStories, currentScene } from './stories';
 import { SECTORS } from '../content/sectors';
 import { allHazards } from './core';
 import { visibleChoices } from './encounter';
@@ -34,6 +35,10 @@ function candidates(s: GameState): GameAction[] {
   for (const e of node.edges) out.push({ type: 'JUMP', to: e.to });
   out.push({ type: 'TOW' }, { type: 'REVISIT_DOCK' }, { type: 'LEAVE' });
   for (const ch of visibleChoices(s)) out.push({ type: 'CHOOSE', choiceId: ch.id });
+  for (const id of availableStories(s)) {
+    for (const ch of currentScene(s, id).choices) out.push({ type: 'STORY_CHOOSE', storyId: id, choiceId: ch.id });
+    out.push({ type: 'STORY_DECLINE', storyId: id });
+  }
   for (const item of ['fuel', 'supplies', 'parts', 'hull', 'recruit'] as const) out.push({ type: 'BUY', item });
   out.push({ type: 'SELL', item: 'parts' }, { type: 'PAY_DEBT' });
   for (const id of SYSTEM_IDS) out.push({ type: 'REPAIR', system: id });

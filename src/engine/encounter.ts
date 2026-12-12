@@ -4,6 +4,7 @@ import { makeCrew } from '../content/crew';
 import { addHazard, changeIntegrity, changeMorale, checkDefeat, crewById, damageCrew, endRun, grantXp, healCrew, living, log, systemWorking, clampShip, traitActive } from './core';
 import { CREW_DEFS } from '../content/crew';
 import { PACK_CREW } from '../content/crewPack';
+import { TRUST_WORDS, pairKey } from '../content/stories';
 import { pickVariant, variantPreview } from './campaign';
 import { activeGear } from './gear';
 import { startCombat } from './combat';
@@ -129,7 +130,7 @@ export function choicePreview(s: GameState, ch: Choice): string {
   return ch.chance?.check ? `${ch.preview} ${checkText(s, ch.chance)}` : ch.preview;
 }
 
-function applyEffect(s: GameState, events: GameEvent[], e: Effect, out: string[], rng: Rng): void {
+export function applyEffect(s: GameState, events: GameEvent[], e: Effect, out: string[], rng: Rng): void {
   const enc = s.encounter!;
   switch (e.kind) {
     case 'res': {
@@ -209,6 +210,7 @@ function applyEffect(s: GameState, events: GameEvent[], e: Effect, out: string[]
       }
       s.crew.push(makeCrew(e.id));
       s.recruitsTaken.push(e.id);
+      s.joinedAt[e.id] = s.visited.length;
       out.push(`${name} joins the crew!`);
       const line = PACK_CREW[e.id]?.dialogue.joined;
       if (line) out.push(`${name}: "${line}"`);
@@ -226,6 +228,22 @@ function applyEffect(s: GameState, events: GameEvent[], e: Effect, out: string[]
     case 'ending':
       break;
     case 'crew': {
+      if (e.target === 'one') {
+        const c = s.crew.find((x) => x.id === e.crewId);
+        const name = c?.name ?? CREW_DEFS[e.crewId!]?.name ?? e.crewId;
+        if (!c || c.status === 'dead') {
+          out.push(`${name} is not aboard: no change.`);
+          break;
+        }
+        const before = c[e.stat];
+        if (e.stat === 'morale') changeMorale(s, events, c, e.delta, 'encounter');
+        else if (e.stat === 'fatigue') c.fatigue = Math.max(0, Math.min(5, c.fatigue + e.delta));
+        else if (e.delta > 0) healCrew(s, events, c, e.delta);
+        else damageCrew(s, events, c, -e.delta, 'encounter');
+        // Report the actual change (caps and Resolute can make it smaller than written).
+        out.push(`${c.name} ${e.stat === 'hp' ? 'HP' : e.stat} ${before} → ${c[e.stat]}.`);
+        break;
+      }
       const who = e.target === 'allConscious' ? s.crew.filter((c) => c.status === 'ok') : living(s);
       for (const c of who) {
         if (e.stat === 'morale') changeMorale(s, events, c, e.delta, 'encounter');
@@ -240,6 +258,15 @@ function applyEffect(s: GameState, events: GameEvent[], e: Effect, out: string[]
     case 'flag':
       if (!s.storyFlags.includes(e.id)) s.storyFlags.push(e.id);
       break;
+    case 'trust': {
+      const k = pairKey(e.a, e.b);
+      const b = s.trust[k] ?? 0;
+      const v = Math.max(-2, Math.min(2, b + e.delta));
+      s.trust[k] = v;
+      const n = (id: string) => s.crew.find((c) => c.id === id)?.name ?? id;
+      out.push(`Trust between ${n(e.a)} and ${n(e.b)}: ${TRUST_WORDS[b]} → ${TRUST_WORDS[v]} (${v > 0 ? '+' : ''}${v}).`);
+      break;
+    }
   }
 }
 

@@ -23,6 +23,8 @@ import { crewCard, cutaway, goalLine, img, recentLog, routeMap, statusBar, syste
 import { combatScreen } from './combat';
 import { hintFor } from './hints';
 import { hooks, settingsScreen, titleScreen } from './system';
+import { crewFates, openStory, relationships, storiesScreen, storyHistory, storyNotice, storyScreen } from './stories';
+import { availableStories } from '../../engine/stories';
 
 let store: SaveStore;
 let session: Session | null = null;
@@ -31,7 +33,7 @@ export function getSession(): Session | null {
   return session;
 }
 
-type View = 'main' | 'nav' | 'ship' | 'crew' | 'journal' | 'pause';
+type View = 'main' | 'nav' | 'ship' | 'crew' | 'journal' | 'pause' | 'stories' | 'story';
 
 function view(app: App): View {
   return (app.ui.view as View) ?? 'main';
@@ -201,6 +203,8 @@ export const playScreen: ScreenFn = (app) => {
   if (v === 'ship') return withHint(app, shipScreen(app));
   if (v === 'crew') return withHint(app, crewScreen(app));
   if (v === 'journal') return journalScreen(app);
+  if (v === 'stories' && s.phase === 'bridge') return storiesScreen(app);
+  if (v === 'story' && s.phase === 'bridge') return storyScreen(app);
   if (s.phase === 'encounter') return withHint(app, encounterScreen(app));
   if (v === 'nav') return withHint(app, navScreen(app));
   return withHint(app, bridgeScreen(app));
@@ -246,6 +250,8 @@ function bridgeScreen(app: App): ScreenView {
     action('br-crew', 'Crew', () => setView(app, 'crew'), { description: 'Stations, treatment, rest, level-ups.' }),
     action('br-journal', 'Journal', () => setView(app, 'journal'), { description: 'Objective, clues, factions, full log.' }),
   ];
+  const story = storyNotice(s);
+  if (story) menu.splice(4, 0, action('br-story', story.label, () => openStory(app, story.id), { description: story.text }));
   if (isDockHere(s)) menu.push(action('br-dock', 'Visit the dock again', () => act(app, { type: 'REVISIT_DOCK' }), { description: `Trade and repair at ${node.name}.` }));
   const nextSector = s.campaign ? CAMPAIGN[s.sectorId].next : null;
   if (nextSector && s.nodeId === CAMPAIGN[s.sectorId].exit) {
@@ -476,7 +482,12 @@ function crewScreen(app: App): ScreenView {
     if (c.pendingLevelUps) items.push(levelUpGroup(app, c.id));
     return group(`cr-${c.id}`, `${c.name} — ${c.status === 'down' ? 'INCAPACITATED' : `HP ${c.hp}/${c.hpMax}`}${c.pendingLevelUps ? ', level-up ready' : ''}`, items, `${c.role}. ${c.station ? SYSTEM_NAMES[c.station] : 'Standby'}. ${gearLine(s, c)}`);
   });
+  if (s.phase === 'bridge') {
+    const n = availableStories(s).length;
+    menu.push(action('cr-stories', `Stories${n ? ` (${n} ready)` : ''}`, () => setView(app, 'stories'), { description: 'Side stories, their history, and trust between crew.' }));
+  }
   menu.push(action('back-main', s.phase === 'encounter' ? 'Back to the encounter' : 'Back to bridge', () => setView(app, 'main')));
+  const rel = cur ? relationships(s, cur.id) : '';
   return {
     id: 'game-crew',
     title: 'Crew',
@@ -485,6 +496,7 @@ function crewScreen(app: App): ScreenView {
     body: `
       <p>Each station gives its crew member's skill bonus to that system: Bridge (pilot: evasion), Weapons (gunner: +1 weapon damage at gunnery 2), Engines, Shields, Medbay (medic). Fatigue 4+ turns skill bonuses off. Incapacitated crew must be treated within 3 combat rounds or 2 jumps.</p>
       ${cur ? crewCard(cur, true) : ''}
+      ${rel ? `<h2 class="h-small">${esc(cur!.name.split(' ')[0])}'s trust</h2>${rel}` : ''}
       <h2 class="h-small">Whole crew</h2>
       ${s.crew.map((c) => crewCard(c)).join('')}`,
     menu,
@@ -525,6 +537,10 @@ function journalScreen(app: App): ScreenView {
       <h2 class="h-small">Clues (${s.clues.length})</h2>
       ${s.clues.length ? `<ul>${s.clues.map((c) => `<li>${esc(clueText[c])}</li>`).join('')}</ul>` : '<p>No clues yet. Clues unlock options at the end of the voyage.</p>'}
       ${s.campaign ? `<h2 class="h-small">Story notes</h2>${flags.length ? `<ul>${flags.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : '<p>None yet.</p>'}<p class="note">Story notes record what you chose. They change the epilogue context, not any control or bonus.</p>` : ''}
+      <h2 class="h-small">Side stories</h2>
+      ${storyHistory(s)}
+      <h2 class="h-small">Relationships</h2>
+      ${relationships(s)}
       <h2 class="h-small">Factions</h2>
       <ul>${(Object.keys(fac) as (keyof typeof fac)[]).map((k) => `<li>${fac[k]}: ${s.factionStanding[k] > 0 ? '+' : ''}${s.factionStanding[k]} (range −3 to +3; at +2 or more, prices drop)</li>`).join('')}</ul>
       <h2 class="h-small">Run</h2>
@@ -1009,7 +1025,7 @@ function debriefScreen(app: App): ScreenView {
   const r = s.result!;
   const sec = SECTORS[s.sectorId];
   const route = s.stats.route.map((id) => sec.nodes[id]?.name ?? nodeName(id)).join(' → ');
-  const fate = s.crew.map((c) => `<li>${esc(c.name)} (${esc(c.role)}): ${c.status === 'dead' ? '<strong>lost</strong>. Remembered.' : c.status === 'down' ? 'incapacitated, carried home' : `alive, level ${c.level}`}</li>`).join('');
+  const fate = crewFates(s);
   const tut = s.tutorial;
   return {
     id: 'game-debrief',
@@ -1021,6 +1037,8 @@ function debriefScreen(app: App): ScreenView {
       ${paras(r.text)}
       ${r.ending ? `<p class="note">Ending: ${esc(r.ending)}${r.endingVariantId ? ` (${esc(ENDING_VARIANTS[r.endingVariantId]?.title ?? r.endingVariantId)})` : ''}. Other endings exist: ${Object.keys(ENDINGS).filter((k) => k !== r.ending).join(', ')}. Clues and standing unlock them.</p>` : ''}
       <h2 class="h-small">Crew</h2><ul>${fate}</ul>
+      ${Object.keys(s.stories).length ? `<h2 class="h-small">Side stories</h2>${storyHistory(s)}` : ''}
+      ${Object.values(s.trust).some((v) => v !== 0) ? `<h2 class="h-small">Relationships</h2>${relationships(s)}` : ''}
       <h2 class="h-small">Route</h2><p>${esc(route)}</p>
       <h2 class="h-small">Run statistics</h2>
       <dl class="kv">

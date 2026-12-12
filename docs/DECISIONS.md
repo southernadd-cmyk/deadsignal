@@ -144,6 +144,37 @@ All five equipment categories are now live.
 - **Saves.** Schema 7 adds `equipment.gear` and `equipment.gearUsed`. Validation checks that gear is known and belongs to a crew member.
 - **Not done yet:** balance simulations.
 
+## Side stories and trust (DS08-2, CONTENT02)
+
+CONTENT02's 12 personal quests and 24 pair events (12 relationship arcs) are now playable. They are read unchanged from the pack, through the same requirement and effect adapter as the CONTENT01 encounters. Two additive effects come from the pack: `crewDelta` with `target: crewId`, and `trustDelta`.
+
+**Stories are downtime, not encounters.** They happen only at a safe stop: on the bridge, with no fight, fire or breach. They cost no jump and give no encounter XP or upkeep, and they never interrupt an event. When stories are ready, the bridge shows **one** notice, "Side story: …". The rest wait in **Crew → Stories**. Opening a story costs nothing.
+
+Each story offers its authored choices plus:
+- **Later**, which is not an engine action and changes nothing;
+- **Decline this story**, which is permanent, has no effects, and asks first with Cancel focused.
+
+Results are shown first, then Continue. A quest's second stage can be played at once or deferred, and its first-stage costs never reapply. Every choice is recorded, and the journal lists each story with what was chosen.
+
+**When they appear** (CONTENT02 rules 6–7):
+- **Quests:** full campaign, sector 2 or 3; the protagonist conscious, level 2+, morale 1+, and at least two stops since joining. "Stops" is `visited.length`; at a safe stop the current one is resolved. The starting crew count from 0, and recruits from the stop where they joined, which is stored in `joinedAt`.
+- **Pairs:** both crew conscious, with two stops together for the first event. The follow-up needs four stops together and two since the first event **completed**, so declining the first event removes the follow-up.
+- **Interruptions:** if someone dies with their story in progress, it closes as interrupted and is never replayed. Incapacitated crew's stories are hidden until they recover.
+- **Not in the slice:** the Drift slice has no stories, because the pack starts quests in sector 2.
+
+**Trust** is one symmetric value per sorted pair, from −2 to +2; unrecorded pairs count as 0. Only pair events change it.
+- **At +2:** a crew member who contributed to a **won fight** alongside a +2 partner gains +1 morale, at most once per sector however many such partners they have, and only if below the cap.
+- **Shared cap:** this bonus shares the +1-per-recipient-per-event cap with Amara's Steady Command, so they never stack.
+- **Fights only:** the engine records contributions only in combat, so "shared success" means a won fight.
+- **Negative trust** changes the relationship words (strained, wary), never orders, skills or availability.
+- **Where it shows:** the crew screen shows the selected crew member's trust, and the journal and Stories screens list every non-neutral pair.
+
+**Debrief** (rule 8) shows each crew member's actual fate and their personal story's status. CONTENT02's closing lines ("…starts planning a portable clinic") appear only after a **victory**; a lost run states fates factually. The `died` line honours the lost in every case, and the debrief also lists side stories and relationships.
+
+**Saves: schema 11** adds `stories`, `trust` and `joinedAt`, migrated as empty: everyone aboard counts as joined at the start. Validation rejects unknown stories, scenes or choices, unsorted or unknown pairs, and trust outside −2..+2.
+
+**Not done here (DS08-3):** CONTENT02's situational dialogue lines (low hull, low oxygen, fatigue, victory and so on).
+
 ## Crew roster and traits (DS08-1, CONTENT02)
 
 All twelve CONTENT02 crew are now defined from the pack: skills, HP, morale, role, biography, portrait, trait and dialogue. The starting trio is unchanged. Recruits join with their pack stats. Sana's and Elias's skills now follow CONTENT02 (Sana: navigation 2, engineering 2; Elias: medicine 2, diplomacy 2).

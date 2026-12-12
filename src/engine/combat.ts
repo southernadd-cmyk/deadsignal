@@ -36,6 +36,7 @@ import {
   SYSTEM_MAX_INTEGRITY,
   systemWorking,
 } from './core';
+import { pairKey } from '../content/stories';
 import { Rng } from './rng';
 import { CONSUMABLES, ITEMS, MODULES, WEAPONS } from '../content/equipment';
 import { applyConsumable } from './consumables';
@@ -833,13 +834,30 @@ function endCombat(s: GameState, events: GameEvent[], how: 'victory' | 'fled'): 
   if (how === 'victory') for (const cr of s.crew) if (cr.status === 'ok') changeMorale(s, events, cr, 1);
   // Amara's Steady Command: +1 morale after the first victory per sector in which she and
   // another conscious crew member both contributed, only if below the cap (CONTENT02).
+  // Shared-morale bonuses: at most +1 per recipient per event, from Amara or trust (CONTENT02).
+  const bonused = new Set<string>();
   if (how === 'victory') {
     const amara = s.crew.find((cr) => cr.trait === 'steady_command' && traitActive(cr) && c.contributions.includes(cr.id));
     const other = amara && c.contributions.some((id) => id !== amara.id && s.crew.find((x) => x.id === id)?.status === 'ok');
     if (amara && other && !amara.usedThisSector.includes('steady_command') && amara.morale < 5) {
       amara.usedThisSector.push('steady_command');
+      bonused.add(amara.id);
       changeMorale(s, events, amara, 1);
       log(s, events, `Steady Command: ${amara.name} +1 morale from a shared success (once per sector).`, 'good');
+    }
+  }
+  // Trust +2: each crew member who contributed alongside a +2 partner gains +1 morale, once per
+  // sector (not once per partner), only if below the cap. First partner in roster order is named.
+  if (how === 'victory') {
+    const helped = (id: string) => c.contributions.includes(id) && s.crew.find((x) => x.id === id)?.status === 'ok';
+    for (const r of s.crew) {
+      if (!helped(r.id) || bonused.has(r.id) || r.morale >= 5 || r.usedThisSector.includes('trust_bonus')) continue;
+      const partner = s.crew.find((p) => p.id !== r.id && helped(p.id) && (s.trust[pairKey(r.id, p.id)] ?? 0) >= 2);
+      if (!partner) continue;
+      r.usedThisSector.push('trust_bonus');
+      bonused.add(r.id);
+      changeMorale(s, events, r, 1);
+      log(s, events, `Trust: ${r.name} +1 morale, working alongside ${partner.name} (once per sector).`, 'good');
     }
   }
   for (const cr of s.crew) {

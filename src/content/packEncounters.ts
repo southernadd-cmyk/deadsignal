@@ -47,7 +47,7 @@ function clue(id: string, where: string): ClueId {
   return (CLUES as string[]).includes(id) ? (id as ClueId) : bad(where, `unknown clue ${id}`);
 }
 
-function requirement(r: Raw, where: string): Requirement {
+export function requirement(r: Raw, where: string): Requirement {
   switch (r.type) {
     case 'minResource':
       if (!(RESOURCES as readonly string[]).includes(r.id)) bad(where, `unknown resource ${r.id}`);
@@ -63,7 +63,7 @@ function requirement(r: Raw, where: string): Requirement {
   }
 }
 
-function effect(e: Raw, where: string): Effect {
+export function effect(e: Raw, where: string): Effect {
   switch (e.type) {
     case 'resourceDelta':
       if (e.id === 'hull') return { kind: 'hull', delta: e.delta };
@@ -77,6 +77,10 @@ function effect(e: Raw, where: string): Effect {
     case 'crewDelta': {
       const stat = e.id === 'crew_hp' ? 'hp' : e.id;
       if (!['morale', 'fatigue', 'hp'].includes(stat)) bad(where, `unknown crew stat ${e.id}`);
+      if (e.target === 'crewId') {
+        if (typeof e.crewId !== 'string') bad(where, 'crewId target without crewId');
+        return { kind: 'crew', stat, delta: e.delta, target: 'one', crewId: e.crewId };
+      }
       if (!['allConscious', 'allLiving'].includes(e.target)) bad(where, `unknown crew target ${e.target}`);
       return { kind: 'crew', stat, delta: e.delta, target: e.target };
     }
@@ -87,6 +91,11 @@ function effect(e: Raw, where: string): Effect {
       return { kind: 'system', system: e.id as SystemId, delta: e.delta };
     case 'setStoryFlag':
       return { kind: 'flag', id: e.id };
+    case 'trustDelta': {
+      if (!Array.isArray(e.crewIds) || e.crewIds.length !== 2) bad(where, 'trustDelta needs two crewIds');
+      const [a, b] = [...e.crewIds].sort();
+      return { kind: 'trust', a, b, delta: e.delta };
+    }
     default:
       return bad(where, `unknown effect ${e.type}`);
   }
@@ -108,7 +117,7 @@ function next(n: Raw, sceneIds: Set<string>, where: string): { scene: string | n
  * choice that could take the hull to zero is unavailable (explained), so an event choice never
  * spends what you do not have or ends the run.
  */
-function guards(requires: Requirement[], outcomes: Effect[][]): Requirement[] {
+export function guards(requires: Requirement[], outcomes: Effect[][]): Requirement[] {
   const out = [...requires];
   for (const res of RESOURCES) {
     const worst = Math.max(0, ...outcomes.map((fx) => -fx.reduce((n, e) => n + (e.kind === 'res' && e.res === res ? e.delta : 0), 0)));

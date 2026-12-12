@@ -7,7 +7,8 @@ import { CONSUMABLES, GEAR, ITEMS, LIMITS, MODULES, UPGRADES, WEAPONS } from '..
 import { derivedCaps } from '../engine/upgrades';
 import { ENCOUNTERS } from '../content/encounters';
 import { ENEMIES } from '../content/enemies';
-import { PERKS, TRAITS } from '../content/crew';
+import { CREW_DEFS, PERKS, TRAITS } from '../content/crew';
+import { STORIES } from '../content/stories';
 import { SECTORS } from '../content/sectors';
 import { CAMPAIGN, CAMPAIGN_ORDER, ENDING_VARIANTS } from '../content/campaign';
 import { MAX_POWER, POWERED, SKILLS, STATIONS, SYSTEM_IDS, type GameState } from '../engine/types';
@@ -297,6 +298,31 @@ export function deepValidate(x: unknown): string | null {
     strList(s.claimed, 'claimed');
     strList(s.recruitsTaken, 'recruitsTaken');
     strList(s.storyFlags, 'storyFlags');
+    const stories = obj(s.stories, 'stories');
+    for (const [id, raw] of Object.entries(stories)) {
+      const def = STORIES[id];
+      if (!def) fail(`stories.${id}`, 'unknown story');
+      const p = obj(raw, `stories.${id}`);
+      oneOf(p.status, ['active', 'completed', 'declined', 'interrupted'] as const, `stories.${id}.status`);
+      if (!def.scenes[str(p.sceneId, `stories.${id}.sceneId`)]) fail(`stories.${id}.sceneId`, 'unknown scene');
+      arr(p.picks, `stories.${id}.picks`).forEach((k, i) => {
+        const pk = obj(k, `stories.${id}.picks[${i}]`);
+        const sc = def.scenes[str(pk.sceneId, `stories.${id}.picks[${i}].sceneId`)];
+        if (!sc?.choices.some((c) => c.id === pk.choiceId)) fail(`stories.${id}.picks[${i}]`, 'unknown choice');
+        str(pk.label, `stories.${id}.picks[${i}].label`);
+      });
+      if (p.result !== null) str(p.result, `stories.${id}.result`);
+      if (p.doneAt !== null) int(p.doneAt, `stories.${id}.doneAt`, 0);
+    }
+    for (const [k, v] of Object.entries(obj(s.trust, 'trust'))) {
+      const ids = k.split('__');
+      if (ids.length !== 2 || ids[0] >= ids[1] || !CREW_DEFS[ids[0]] || !CREW_DEFS[ids[1]]) fail(`trust.${k}`, 'not a sorted crew pair');
+      int(v, `trust.${k}`, -2, 2);
+    }
+    for (const [k, v] of Object.entries(obj(s.joinedAt, 'joinedAt'))) {
+      if (!CREW_DEFS[k]) fail(`joinedAt.${k}`, 'unknown crew');
+      int(v, `joinedAt.${k}`, 0);
+    }
     return null;
   } catch (e) {
     if (e instanceof Bad) return e.message;
