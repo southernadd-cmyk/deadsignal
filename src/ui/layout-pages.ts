@@ -10,6 +10,44 @@
 export function buildReadingPages(host: HTMLElement, html: string): string[] {
   const template = document.createElement('template');
   template.innerHTML = html;
+  // In narrative mode the legacy cockpit nests reports inside fixed-height
+  // grids, cards and pseudo-windows. These are *not* reading semantics and
+  // attempting to split every wrapper yields hundreds of one-line pages on
+  // an enlarged 360px display. Extract each meaningful source text node into
+  // ordinary paragraphs, preserving all words in document order, without
+  // any of the decorative positioning. The full gameplay DOM is retained
+  // separately outside this reading station.
+  if (!html.includes('class="status-details"')) {
+    const texts: string[] = [];
+    const walk = (node: Node): void => {
+      if (node instanceof Element) {
+        if (node.matches('script,style,[aria-hidden="true"]')) return;
+        if (node instanceof HTMLTextAreaElement) {
+          const raw = node.value || node.textContent || '';
+          if (raw.trim()) texts.push(raw);
+          return;
+        }
+        if (node.matches('img')) {
+          const alt = node.getAttribute('alt');
+          if (alt) texts.push(alt);
+          return;
+        }
+      }
+      if (node.nodeType === Node.TEXT_NODE) {
+        const text = node.textContent?.replace(/\\s+/g, ' ').trim();
+        if (text) texts.push(text);
+        return;
+      }
+      for (const child of Array.from(node.childNodes)) walk(child);
+    };
+    walk(template.content);
+    template.content.replaceChildren(...texts.map(text => {
+      const p = document.createElement('p');
+      p.className = 'reader-narrative-line';
+      p.textContent = text;
+      return p;
+    }));
+  }
   // The 3D scene already carries the decorative ship schematics. Reproduce
   // their *text* (ship names, hull, shield and system room labels) in the
   // reading station, rather than forcing an enormous fixed-aspect illustration
