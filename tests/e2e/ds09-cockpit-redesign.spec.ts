@@ -176,9 +176,9 @@ for(const size of [
     await expect(page.locator('#status img,#status .ico')).toHaveCount(0);
     await expect(page.locator('#status .vitals .st-l')).toHaveText(['Hull','Shield','Oxygen']);
     await expect(page.locator('#status .counters .st-l')).toHaveText(['Fuel','Supplies','Scrap','Parts','Crew']);
-    await expect(page.locator('#status .vitals strong')).toHaveText([/^\d+\\/\d+$/,/^\d+\\/\d+$/,/^\d+\\/\d+$/]);
-    await expect(page.locator('#status .counters strong')).toHaveText([/^\d+$/,/^\d+$/,/^\d+$/,/^\d+$/,/^\d+\\/\d+$/]);
-    const sizes=await page.locator('#status .st').evaluateAll(elements=>elements.map(el=>{
+    await expect(page.locator('#status .vitals strong')).toHaveText([0,1,2].map(()=>new RegExp('^[0-9]+/[0-9]+$')));
+    await expect(page.locator('#status .counters strong')).toHaveText([0,1,2,3].map(()=>new RegExp('^[0-9]+$')).concat([new RegExp('^[0-9]+/[0-9]+$')]));
+    const sizes=await page.locator('#status .gauge,#status .counter').evaluateAll(elements=>elements.map(el=>{
       const label=el.querySelector<HTMLElement>('.st-l')!;
       const number=el.querySelector<HTMLElement>('strong')!;
       const outer=el.getBoundingClientRect();
