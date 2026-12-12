@@ -398,7 +398,7 @@ body { background:#020609; }
   }
   .layout.has-3d {
     grid-template-rows:auto clamp(17rem,41vh,30rem) minmax(13rem,auto) auto;
-    grid-template-areas:'top' 'scene' 'main' 'panel';
+    grid-template-areas:'top' 'scene' 'panel' 'main'; /* choices before long log on small screens */
   }
   .layout:not(.has-3d) {
     grid-template-rows:auto minmax(16rem,auto) auto;
@@ -468,3 +468,34 @@ html.hc .panel .act.is-scan-focus .act-desc,html.hc .panel .act:focus-visible .a
 html.hc .scene-overlay strong,html.hc .view-kicker,html.hc .console-kicker {color:#fff;}
 html.reduce-motion .panel .act {transition:none;}
 @media (prefers-reduced-motion: reduce) {.panel .act {transition:none;}}
+
+/* DS09-8 mobile QA: the command deck must appear immediately after the view.
+   Reading a multi-page mission log is optional and never precedes the next turn. */
+@container (max-width: 70em) {
+  .layout.has-3d > .panel {grid-area:panel;}
+  .layout.has-3d > .main {grid-area:main;}
+  .screen-body,.screen-body :where(.battlefield,.plan,.telegraph,.projection,
+     .combat-grid,.mfd,.cbox,.result,.logbox,.dialogue,.kv,.sys-table,.viewport) {
+    min-width:0;max-width:100%;overflow-wrap:anywhere;
+  }
+  .screen-body .battlefield {grid-template-columns:minmax(0,1fr);}
+  .screen-body .plan,.screen-body .telegraph {grid-column:1;grid-row:auto;}
+  .screen-body table {max-width:100%;overflow-x:auto;}
+}
+@container (max-width: 36em) {
+  .layout.has-3d > .panel .menu {grid-template-columns:minmax(0,1fr);}
+}
+/* Do not treat unavailable commands as emergency alarms; their reason is text,
+   not a bright red warning. True combat hazards retain red elsewhere. */
+.panel .act[aria-disabled='true'] .act-reason {color:#b7c6c8;}
+/* Strong contrast even where legacy .act background shorthand is later combined
+   with the high-contrast theme. Focus must work on a real scan target. */
+html.hc .panel button.act.is-scan-focus,
+html.hc .panel button.act:focus-visible {
+  background-color:#ff0 !important;
+  background-image:none !important;
+  color:#000 !important;
+  border-color:#fff !important;
+}
+html.hc .panel button.act.is-scan-focus .act-label,
+html.hc .panel button.act:focus-visible .act-label {color:#000 !important;}
