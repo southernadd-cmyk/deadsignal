@@ -50,6 +50,8 @@ DS09-5 adds animated **replay of the last committed combat round**, using snapsh
 
 DS09-6 adds **12 weapon-specific procedural effects**, drawn only for the weapon actually installed and fired: distinct beams, pulses, projectiles, ion arcs and heavy shots. Hull reactions and scorched plating scale with source-confirmed damage; a subsystem-outage flash appears only on a real disabling hit. A compact live combat readout shows both ships' hull and shields within the viewport (desktop and narrow mobile), without adding mandatory input or duplicate gameplay rules. See [DS09-6 art and HUD contract](docs/presentation3d/WEAPON_FX.md).
 
+DS09-7 polishes the event-synchronised combat camera with eased attacker-to-impact framing, bounded movement and reduced-motion static framing. The replay scheduler now avoids redundant GPU/Canvas draws, caps WebGL playback at 30 frames per second and the software renderer at 20, and freezes cosmetic time when a tab is inactive. The new multi-seed CPU sampling benchmark runs in CI and reports median and tail timings; these are **not** physical GPU/FPS measurements. See [DS09-7 camera and performance contract](docs/presentation3d/CAMERA_PERFORMANCE.md).
+
 Automated tests cover authored replay snapshots, terminal outcomes, persistence isolation and keyboard-emulated switch access. Actual GPU performance, hardware switches and spoken quality require hands-on verification.
 
 ## Development
