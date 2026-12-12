@@ -1,0 +1,226 @@
+/* DS10-1 · Fixed, paginated cockpit. NO scrollbars, swipe-only information
+   or pointer-only controls. Long mission text uses discrete switch-scannable pages. */
+html,body,#app {
+  height:100%;
+  max-height:100%;
+  overflow:hidden !important;
+  overscroll-behavior:none;
+}
+html {scroll-behavior:auto!important;}
+#app {position:relative;}
+.layout,
+.layout.has-3d,
+.layout.no-hud {
+  height:100dvh!important;
+  min-height:0!important;
+  max-height:100dvh!important;
+  overflow:hidden!important;
+  align-content:stretch;
+}
+.layout > * {min-height:0;min-width:0;}
+.topbar,.status {max-height:none!important;overflow:hidden!important;}
+.main,.panel {min-height:0!important;max-height:none!important;overflow:hidden!important;}
+.screen-body {
+  min-width:0!important;
+  min-height:0!important;
+  width:100%;
+  flex:1;
+  overflow:hidden!important;
+  overscroll-behavior:none;
+  scrollbar-width:none!important;
+  padding:0!important;
+  column-count:auto;
+  column-width:var(--reader-column-width,32rem);
+  column-gap:0;
+  column-fill:auto;
+}
+.screen-body::-webkit-scrollbar,.menu::-webkit-scrollbar,
+.modal-body::-webkit-scrollbar {display:none!important;}
+.screen-body > * {
+  max-width:calc(100% - 1.4rem)!important;
+  margin-left:.7rem!important;
+  margin-right:.7rem!important;
+  box-sizing:border-box;
+}
+.screen-body :where(p,li,dd,dt,td,th,.dialogue-text,.act-desc) {
+  overflow-wrap:anywhere;
+  hyphens:auto;
+}
+.screen-body :where(table,pre,img,figure,.battlefield,.combat-grid,.crew-card,.logbox,.viewport) {
+  max-width:100%!important;
+}
+.screen-body :where(table) {
+  width:100%;
+  table-layout:fixed;
+  overflow:hidden!important;
+}
+.screen-body :where(.logbox,.battlefield,.combat-grid,ol,ul,dl,section) {
+  break-inside:auto;
+}
+.screen-body :where(img,svg) {object-fit:contain;}
+/* No vertical menu scroll. Existing MAX_SCAN_GROUP pagination handles choices. */
+.panel .menu,
+.layout.has-3d .panel .menu,
+.layout:not(.has-3d) .panel .menu {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-rows:repeat(2,minmax(0,1fr));
+  grid-auto-flow:row;
+  gap:.32rem;
+  overflow:hidden!important;
+  overscroll-behavior:none;
+  scrollbar-width:none!important;
+  padding:.3rem .55rem;
+  flex:1;
+  min-height:0;
+  align-content:stretch;
+}
+.panel .menu .act {
+  min-width:0;
+  min-height:0;
+  height:100%;
+  max-height:100%;
+  overflow:hidden;
+  padding:.33rem .5rem;
+  align-items:center;
+}
+.panel .menu .act-text {min-height:0;overflow:hidden;}
+.panel .menu .act-label {font-size:clamp(.92rem,1.1vw,1.08rem);line-height:1.2;}
+.panel .menu .act-desc {font-size:.72rem;line-height:1.15;}
+.panel .hint {overflow:hidden;max-height:3.1rem;min-height:0;}
+.scanbar {max-height:4rem;min-height:0;overflow:hidden;}
+.mode-line {line-height:1.25;}
+/* Reading is a dedicated display page, not a nested scrolling window. */
+#reader-page-count {margin-left:auto;color:#e2d3ad;font-weight:800;font-size:.78rem;}
+.layout.has-3d[data-display='status'] .main,
+.layout.has-3d[data-display='log'] .main {display:flex;}
+.screen-body .status-details {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:.5rem;
+  padding:.65rem;
+  max-width:calc(100% - 1.4rem);
+  break-inside:auto;
+}
+.screen-body .status-details .vitals {display:grid;}
+.screen-body .status-details .counters {display:grid;}
+.screen-body .status-details .gauge,
+.screen-body .status-details .counter {
+  min-width:0;
+  font-size:1rem;
+}
+/* Fixed-size dialogs: content fragments into explicit pages instead of scrolling. */
+.modal-backdrop {max-height:100dvh;overflow:hidden!important;}
+.modal {
+  display:flex;
+  flex-direction:column;
+  width:min(40rem,100%);
+  height:min(90dvh,36rem);
+  max-height:90dvh!important;
+  min-height:0;
+  overflow:hidden!important;
+}
+.modal-body {
+  flex:1;
+  min-height:0;
+  overflow:hidden!important;
+  scrollbar-width:none;
+  column-fill:auto;
+  column-count:auto;
+  column-width:var(--dialog-column-width,20rem);
+  column-gap:0;
+}
+.modal-menu {
+  flex:none;
+  max-height:45%;
+  min-height:0;
+  overflow:hidden!important;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.4rem;
+}
+.modal-menu .act {height:100%;min-height:2.75rem;padding:.4rem .5rem;}
+/* Tablets, height-limited screens and phones show one content panel at a time;
+   the available switch menu opens text and status pages without touching gameplay. */
+@media (max-width:1150px), (max-height:760px) {
+  .layout.has-3d {
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto minmax(0,1fr) minmax(0,38dvh)!important;
+    grid-template-areas:'top' 'scene' 'panel'!important;
+  }
+  .layout.has-3d>.main {display:none;}
+  .layout.has-3d[data-display='log'],
+  .layout.has-3d[data-display='status'] {
+    grid-template-areas:'top' 'main' 'panel'!important;
+  }
+  .layout.has-3d[data-display='log']>.scene-zone,
+  .layout.has-3d[data-display='status']>.scene-zone {display:none!important;}
+  .layout.has-3d[data-display='log']>.main,
+  .layout.has-3d[data-display='status']>.main {display:flex;}
+  .layout:not(.has-3d),
+  .layout.no-hud:not(.has-3d) {
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto minmax(0,1fr) minmax(0,39dvh)!important;
+    grid-template-areas:'top' 'main' 'panel'!important;
+  }
+  .layout.no-hud:not(.has-3d) {
+    grid-template-rows:minmax(0,1fr) minmax(0,42dvh)!important;
+    grid-template-areas:'main' 'panel'!important;
+  }
+  .layout .screen-body {overflow:hidden!important;max-height:none!important;}
+  .layout .panel {min-height:0!important;overflow:hidden!important;}
+  .layout .panel .menu,
+  .layout.has-3d .panel .menu,
+  .layout:not(.has-3d) .panel .menu {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-template-rows:repeat(3,minmax(0,1fr));
+    overflow:hidden!important;
+  }
+  .layout .scene-zone,.layout .scene-frame {min-height:0!important;}
+  .layout .topbar {min-height:0;overflow:hidden!important;}
+}
+@media (max-width:600px) {
+  .layout.has-3d {
+    grid-template-rows:auto minmax(0,1fr) minmax(0,44dvh)!important;
+  }
+  .layout.has-3d .topbar {
+    gap:.25rem;
+    padding:.25rem .4rem;
+  }
+  .layout.has-3d .brand {
+    padding:0;
+    gap:.35rem;
+    border-bottom:0;
+  }
+  .layout.has-3d .brand b {font-size:.94rem;}
+  .layout.has-3d .brand span {font-size:.76rem;}
+  .layout.has-3d .vitals {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:.25rem;
+  }
+  .layout.has-3d .gauge {
+    grid-column:auto!important;
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:.15rem;
+    padding:.22rem .3rem;
+  }
+  .layout.has-3d .gauge .st-l {font-size:.69rem;line-height:1;}
+  .layout.has-3d .gauge strong {font-size:1.04rem;line-height:1.1;}
+  .layout.has-3d .gauge .segs {width:100%;height:.3rem;}
+  .layout.has-3d .status > .counters {display:none!important;}
+  .layout.has-3d[data-display='status'] .status-details .counters {display:grid!important;}
+  .layout .panel .menu .act-label {font-size:.82rem;line-height:1.12;}
+  .layout .panel .menu .act-desc {font-size:.65rem;line-height:1.13;}
+  .layout .panel .menu {padding:.22rem .35rem;gap:.27rem;}
+  .scene-zone .scene-dialogue {overflow:hidden!important;}
+  .layout .panel .console-head {padding:.25rem .4rem;}
+  .layout .panel .menu-title {font-size:.82rem;}
+  .layout .panel .scanbar {padding:.1rem .25rem 0;margin:0 .25rem .15rem;}
+  .layout .panel .mode-line {font-size:.65rem;}
+  .modal {width:100%;height:93dvh;max-height:93dvh!important;}
+  .modal-menu .act-label {font-size:.86rem;}
+}
