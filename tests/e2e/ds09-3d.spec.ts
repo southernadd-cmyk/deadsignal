@@ -36,6 +36,17 @@ test.describe('DS09-4 cockpit presentation stays accessible', () => {
     await expect(page.locator('#scene-zone')).toBeVisible();
     await oneSwitch(page, 'opening-skip');
     await expect(page.locator('[data-id="ch-log"]')).toBeVisible();
-    await expect(page.locator('#screen-body')).toContainText('Broadcast');
+    await expect(page.locator('h1#screen-title')).toHaveText('A Broadcast Without a Sender');
+  });
+  test('3D-off setting retains the opening, semantic choices and original artwork', async ({ page }) => {
+    await seedSettings(page, { graphicsEnabled: false });
+    await page.goto('./');
+    await twoSwitch(page, 'title-new');
+    await twoSwitch(page, 'launch-start');
+    await expect(page.locator('#scene-zone')).toBeHidden();
+    await expect(page.locator('.layout.has-3d')).toHaveCount(0);
+    await expect(page.locator('[data-id="opening-skip"]')).toBeVisible();
+    await twoSwitch(page, 'opening-skip');
+    await expect(page.locator('[data-id="ch-log"]')).toBeVisible();
   });
 });
