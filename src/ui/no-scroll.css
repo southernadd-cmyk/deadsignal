@@ -90,7 +90,7 @@ html {scroll-behavior:auto}
   grid-template-columns:repeat(3,minmax(0,1fr))!important;
   grid-template-rows:repeat(2,minmax(48px,1fr))!important;
   grid-auto-flow:row;align-content:stretch;
-  flex:1;min-height:0;overflow:clip!important;
+  flex:1;min-height:0;overflow:hidden!important;
   gap:.35rem;padding:.42rem .6rem;
 }
 .panel .menu .act {
