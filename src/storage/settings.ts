@@ -23,6 +23,12 @@ export interface Settings {
   speakDescriptions: boolean;
   holdScanForSpeech: boolean;
   sfxVolume: number;
+  musicVolume: number;
+  ambienceVolume: number;
+  uiVolume: number;
+  masterVolume: number;
+  focusCueEnabled: boolean;
+  duckMusicDuringSpeech: boolean;
   muted: boolean;
   highContrast: boolean;
   textSize: TextSize;
@@ -56,6 +62,12 @@ export function defaultSettings(prefersReducedMotion = false): Settings {
     speakDescriptions: true,
     holdScanForSpeech: true,
     sfxVolume: 0.4,
+    musicVolume: 0.35,
+    ambienceVolume: 0.2,
+    uiVolume: 0.45,
+    masterVolume: 1,
+    focusCueEnabled: false,
+    duckMusicDuringSpeech: true,
     muted: false,
     highContrast: false,
     textSize: 18,
@@ -116,6 +128,9 @@ export function sanitizeSettings(raw: unknown, base: Settings = defaultSettings(
   bool('speakDescriptions');
   bool('holdScanForSpeech');
   num('sfxVolume', 0, 1);
+  for (const k of ['musicVolume', 'ambienceVolume', 'uiVolume', 'masterVolume'] as const) num(k, 0, 1);
+  bool('focusCueEnabled');
+  bool('duckMusicDuringSpeech');
   bool('muted');
   bool('highContrast');
   if (r.textSize === 18 || r.textSize === 22 || r.textSize === 26) s.textSize = r.textSize;
