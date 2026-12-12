@@ -145,7 +145,7 @@ html {scroll-behavior:auto}
 }
 @media (max-width:600px) {
   .layout,.layout.has-3d,.layout.no-hud {gap:.28rem;padding:.3rem}
-  .layout.has-3d {grid-template-rows:auto minmax(0,1fr) minmax(17rem,48dvh)!important}
+  .layout.has-3d {grid-template-rows:auto minmax(0,1fr) minmax(15rem,48dvh)!important}
   .layout.has-3d[data-display='actions'] {grid-template-rows:auto minmax(0,1fr)!important;grid-template-areas:'top' 'panel'!important}
   .layout.has-3d[data-display='actions']>.panel {grid-row:2}
   .layout:not(.has-3d):not(.no-hud) {
