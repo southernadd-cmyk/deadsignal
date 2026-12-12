@@ -765,6 +765,23 @@ export class App {
     body.setAttribute('aria-label', `Message page ${this.modalPage+1} of ${this.modalPages}`);
     body.dataset.currentPage = String(this.modalPage + 1);
     body.dataset.totalPages = String(this.modalPages);
+    // Preserve a non-scrolling, read-only backing value for damaged-save
+    // recovery and copy/export inspection. The player reads the separate
+    // semantic pages; the full source field is hidden from focus and speech.
+    // Do not throw away an exact recovery payload while paginating its view.
+    if (m.body.includes('textarea') && !el.querySelector('.modal-raw-source')) {
+      const source = document.createElement('template');
+      source.innerHTML = m.body;
+      const input = source.content.querySelector('textarea[readonly]');
+      if (input) {
+        const backing = document.createElement('div');
+        backing.className = 'modal-raw-source';
+        backing.hidden = true;
+        backing.setAttribute('aria-hidden', 'true');
+        backing.append(input.cloneNode(true));
+        el.querySelector('.modal')?.append(backing);
+      }
+    }
   }
 
   updateModalBody(id: string, html: string): void {
