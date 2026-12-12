@@ -79,6 +79,7 @@ export class App {
   private busy = false;
   private lastBody = '';
   private lastMenuHtml = '';
+  private lastScanbarHtml = '';
   /** View-only page state: never part of the expedition save or action reducer. */
   private displayMode: 'scene' | 'log' | 'status' | 'actions' = 'scene';
   private textPage = 0;
@@ -530,7 +531,11 @@ export class App {
     } else {
       html += `<p class="mode-line">Two switches: ${esc(describeKeys(s.nextKeys))} = Next, ${esc(describeKeys(s.selectKeys))} = Select.</p>`;
     }
-    if (this.els.scanbar.innerHTML !== html) {
+    // Do not compare browser-serialized innerHTML to source markup: boolean
+    // attributes serialize differently, recreating the focused reading key on
+    // every switch press and making it impossible to reach by scanning.
+    if (this.lastScanbarHtml !== html) {
+      this.lastScanbarHtml = html;
       const hadFocus = this.scanner.currentId === '__pausescan';
       this.els.scanbar.innerHTML = html;
       if (hadFocus) this.scanner.refresh();
