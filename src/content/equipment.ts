@@ -3,7 +3,8 @@
  * imported unchanged and validated at load.
  *
  * The pack asks for incremental integration: a category is only offered in game once its
- * effect handlers and UI are tested. DS07b-1 enabled weapons and DS07b-2 utility modules;
+ * effect handlers and UI are tested. DS07b-1 enabled weapons, DS07b-2 utility modules and
+ * DS07b-3 ship upgrades;
  * the other categories stay in the data but are never stocked, bought or shown until
  * their own milestone.
  */
@@ -71,6 +72,37 @@ export interface ModuleParams {
   usesPerCombat: number;
 }
 
+export type UpgradeKind =
+  | 'hull_cap'
+  | 'shield_cap'
+  | 'oxygen_cap'
+  | 'reactor_cap'
+  | 'first_hull_reduce'
+  | 'shield_regen'
+  | 'first_shield_restore'
+  | 'travel_discount'
+  | 'evade_bonus'
+  | 'oxygen_regen'
+  | 'treat_bonus';
+
+export const UPGRADE_KINDS: readonly UpgradeKind[] = [
+  'hull_cap', 'shield_cap', 'oxygen_cap', 'reactor_cap', 'first_hull_reduce', 'shield_regen',
+  'first_shield_restore', 'travel_discount', 'evade_bonus', 'oxygen_regen', 'treat_bonus',
+];
+
+export interface UpgradeParams {
+  amount: number;
+  /** Power the slot's system needs for the effect (threshold). */
+  power?: number;
+  /** Reactor integrity needed (reactor_cap). */
+  minIntegrity?: number;
+  /** Uses per sector (travel_discount). */
+  usesPerSector?: number;
+  minFuel?: number;
+  /** New capacity starts empty (cap upgrades). */
+  initialFill?: number;
+}
+
 export interface ItemDef {
   id: string;
   name: string;
@@ -97,8 +129,15 @@ export interface ModuleDef extends ItemDef {
   effect: { kind: ModuleKind; params: ModuleParams };
 }
 
+export interface UpgradeDef extends ItemDef {
+  category: 'upgrade';
+  /** The system mount it uses: at most one upgrade per system. */
+  slot: 'hull' | 'shields' | 'engines' | 'life_support' | 'reactor' | 'medbay';
+  effect: { kind: UpgradeKind; params: UpgradeParams };
+}
+
 /** Categories that are live in game. Others are data only until their milestone. */
-export const ENABLED_CATEGORIES: readonly ItemCategory[] = ['weapon', 'module'];
+export const ENABLED_CATEGORIES: readonly ItemCategory[] = ['weapon', 'module', 'upgrade'];
 
 export const LIMITS = pack.limits as {
   weaponSlots: number;
@@ -122,6 +161,10 @@ export const WEAPONS: Record<string, WeaponDef> = Object.fromEntries(
 
 export const MODULES: Record<string, ModuleDef> = Object.fromEntries(
   Object.values(ITEMS).filter((i): i is ModuleDef => i.category === 'module').map((m) => [m.id, m]),
+);
+
+export const UPGRADES: Record<string, UpgradeDef> = Object.fromEntries(
+  Object.values(ITEMS).filter((i): i is UpgradeDef => i.category === 'upgrade').map((u) => [u.id, u]),
 );
 
 export function isEnabled(item: ItemDef): boolean {
@@ -170,6 +213,14 @@ export function validateEquipment(items: ItemDef[] = pack.items as unknown as It
       if (m.amount < 1 || m.usesPerCombat < 1) errs.push(`${p}: amount and uses must be at least 1`);
       if (m.parts !== undefined && (!Number.isInteger(m.parts) || m.parts < 0)) errs.push(`${p}: parts must be 0 or more`);
       if (m.minIntegrity !== undefined && (!Number.isInteger(m.minIntegrity) || m.minIntegrity < 1 || m.minIntegrity > 3)) errs.push(`${p}: minIntegrity must be 1 to 3`);
+    }
+    if (i.category === 'upgrade') {
+      const u = i.effect.params as unknown as UpgradeParams;
+      if (!UPGRADE_KINDS.includes(i.effect.kind as UpgradeKind)) errs.push(`${p}: unknown upgrade effect ${i.effect.kind}`);
+      if (!['hull', 'shields', 'engines', 'life_support', 'reactor', 'medbay'].includes(i.slot)) errs.push(`${p}: unknown upgrade mount ${i.slot}`);
+      if (!Number.isInteger(u.amount) || u.amount < 1) errs.push(`${p}: amount must be at least 1`);
+      if (u.power !== undefined && (!Number.isInteger(u.power) || u.power < 1 || u.power > 2)) errs.push(`${p}: power must be 1 or 2`);
+      if (u.initialFill !== undefined && u.initialFill !== 0) errs.push(`${p}: new capacity must start empty`);
     }
   }
   if (!ids.has(STARTING_WEAPON) || ITEMS[STARTING_WEAPON]?.category !== 'weapon') errs.push('starting weapon is not a weapon');

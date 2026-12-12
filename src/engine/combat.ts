@@ -4,6 +4,7 @@
  * player orders in sequence, then the enemy intent (if it survives and was not
  * interrupted), then oxygen/crew effects, then shield regeneration.
  */
+import { poweredUpgrade, upgradeOf } from './upgrades';
 import { ENEMIES, toIntent } from '../content/enemies';
 import { type AiSnapshot, FRESH_MEMORY, chooseIntent } from './ai';
 import { SECTORS } from '../content/sectors';
@@ -141,6 +142,7 @@ export function startCombat(s: GameState, events: GameEvent[], enemyId: string, 
     markBonus: MARK_BONUS,
     moduleUses: 0,
     moduleReadyRound: 0,
+    upgradeUsed: [],
     patchUsed: false,
     encounterKey: `${s.runId}:${s.sectorId}:${s.nodeId}:${s.encounter?.id ?? 'combat'}`,
     ai: { ...FRESH_MEMORY },
@@ -242,6 +244,11 @@ export function weaponProblem(s: GameState): string | null {
   return null;
 }
 
+/** Evasion reduction: 2, or 3 at engine power 2, plus Vector Nozzles at engine power 2. */
+export function evadeReduction(s: GameState): number {
+  return (s.ship.systems.engines.power >= 2 ? 3 : 2) + poweredUpgrade(s, 'evade_bonus', 'engines');
+}
+
 function repairAmount(s: GameState, crewId: string): number {
   const cr = crewById(s, crewId);
   return 1 + (cr && skillBonusActive(cr, 'engineering') ? 1 : 0);
@@ -254,6 +261,7 @@ function treatAmount(s: GameState, byId: string): number {
   if (skillBonusActive(by, 'medicine')) n += 1;
   if (by.perks.includes('field_medic')) n += 1;
   if (by.trait === 'steady_hands' && by.morale > 1) n += 1;
+  n += poweredUpgrade(s, 'treat_bonus', 'medbay');
   return n;
 }
 
@@ -322,7 +330,7 @@ function applyOrder(s: GameState, o: Order, ctx: RoundCtx, events: GameEvent[]):
       if (!pilot) return 'A conscious pilot must be assigned to the Bridge to evade.';
       if (sys.bridge.integrity <= 0) return 'The bridge is destroyed.';
       ctx.evading = true;
-      log(s, events, `${pilot.name} throws the Wayfarer into an evasive roll (incoming damage −${sys.engines.power >= 2 ? 3 : 2}).`);
+      log(s, events, `${pilot.name} throws the Wayfarer into an evasive roll (incoming damage −${evadeReduction(s)}).`);
       if (!c.contributions.includes(pilot.id)) c.contributions.push(pilot.id);
       return null;
     }
@@ -610,15 +618,25 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
         notes.push(`${installedModule(s)?.name ?? 'module'} −${r}`);
       }
       if (ctx.evading && systemWorking(s, 'engines')) {
-        const r = Math.min(dmg, s.ship.systems.engines.power >= 2 ? 3 : 2);
+        const r = Math.min(dmg, evadeReduction(s));
         dmg -= r;
         notes.push(`evasion −${r}`);
       }
       const absorbed = Math.min(s.ship.shield, dmg);
       s.ship.shield -= absorbed;
-      const hullDmg = dmg - absorbed;
+      let hullDmg = dmg - absorbed;
+      // Ablative Hull: the first hull damage each fight is reduced, after shields.
+      const abl = upgradeOf(s, 'first_hull_reduce');
+      let ablText = '';
+      if (abl && hullDmg > 0 && !c.upgradeUsed.includes(abl.id)) {
+        const r = Math.min(hullDmg, abl.effect.params.amount);
+        hullDmg -= r;
+        c.upgradeUsed.push(abl.id);
+        ablText = ` ${abl.name} stops ${r} hull damage (once per fight).`;
+      }
       let text = `Enemy ${actual.name} hits for ${actual.damage}${notes.length ? ` (${notes.join(', ')} → ${dmg})` : ''}.`;
       if (absorbed) text += ` Shields absorb ${absorbed} (shield ${s.ship.shield}).`;
+      text += ablText;
       if (hullDmg > 0) {
         s.ship.hull = Math.max(0, s.ship.hull - hullDmg);
         s.stats.hullLost += hullDmg;
@@ -672,7 +690,9 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
   tickHazards(s, events);
   const ls = systemWorking(s, 'life_support');
   const oBefore = s.ship.oxygen;
-  s.ship.oxygen = Math.max(0, Math.min(s.ship.oxygenMax, s.ship.oxygen + (ls ? 1 : -2)));
+  // Closed-Loop Scrubber adds 1 in combat only, while life support works.
+  const scrub = ls ? poweredUpgrade(s, 'oxygen_regen', 'life_support') : 0;
+  s.ship.oxygen = Math.max(0, Math.min(s.ship.oxygenMax, s.ship.oxygen + (ls ? 1 + scrub : -2)));
   if (s.ship.oxygen !== oBefore) log(s, events, `Oxygen ${oBefore} → ${s.ship.oxygen} (life support ${ls ? 'on' : 'off'}).`, ls ? 'info' : 'warn');
   if (s.ship.oxygen === 0) for (const cr of conscious(s)) damageCrew(s, events, cr, 2, 'no oxygen');
   for (const cr of s.crew) {
@@ -682,12 +702,20 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
     }
   }
 
-  // Shield regeneration.
+  // Shield regeneration, plus Fast Recharge at full shield power.
   if (s.ship.systems.shields.integrity > 0) {
-    const regen = s.ship.systems.shields.power;
+    const regen = s.ship.systems.shields.power + poweredUpgrade(s, 'shield_regen', 'shields');
     const b = s.ship.shield;
     s.ship.shield = Math.min(shieldCap(s), s.ship.shield + regen);
     if (s.ship.shield !== b) log(s, events, `Your shields regenerate ${b} → ${s.ship.shield}.`);
+  }
+  // Reserve Cell: once per fight, after normal regen, when still below cap and powered.
+  const cell = upgradeOf(s, 'first_shield_restore');
+  if (cell && !c.upgradeUsed.includes(cell.id) && systemWorking(s, 'shields') && s.ship.shield < shieldCap(s)) {
+    const b = s.ship.shield;
+    s.ship.shield = Math.min(shieldCap(s), s.ship.shield + cell.effect.params.amount);
+    c.upgradeUsed.push(cell.id);
+    log(s, events, `${cell.name} discharges: shields ${b} → ${s.ship.shield} (once per fight).`, 'good');
   }
   const def = ENEMIES[c.enemy.defId];
   if (c.enemy.systems.shields > 0 && !enemyFled) c.enemy.shield = Math.min(c.enemy.shieldMax, c.enemy.shield + def.shieldRegen);

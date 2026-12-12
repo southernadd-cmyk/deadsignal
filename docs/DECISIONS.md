@@ -85,6 +85,27 @@ Modules are now live alongside weapons. Upgrades, consumables and gear are still
 - **Saves.** Schema 5 adds `equipment.utility` and the three combat fields. A schema 4 mid-fight save gets an empty slot and keeps the scan mark at +2. Validation rejects unknown modules, installed or queued.
 - **Not done yet:** balance simulations, as for weapons.
 
+## Ship upgrades (DS07b-3, CONTENT04)
+
+Upgrades are live alongside weapons and modules. Consumables and gear are still data only.
+
+- **Mounts.** There are two upgrade mounts in total, with at most one upgrade per system mount (hull, shields, engines, life support, reactor, medbay). Installing onto an occupied mount swaps atomically, and the old upgrade goes to the hold. A third upgrade on a new mount is refused until one is removed, and the hold entry shows that reason without being opened. Upgrades can only be changed at a dock, and an installed upgrade cannot be sold.
+- **Capacities are derived, never accumulated.** Hull, shield and oxygen caps are always the base ship (30, 4, 10) plus the installed cap upgrades, recomputed by `applyCaps` on every install or remove. New capacity starts empty, and installing never refills anything. Removing an upgrade cuts current values down to the new maximum. The validator rejects a save whose caps do not match its upgrades. Caps are structural, so a damaged system does not remove them.
+- **Reactor Coil:** +1 reactor power only at reactor integrity 3. When capacity falls, through damage or removal, the normal power shedding runs. Individual system power caps never rise.
+- **Combat effects.**
+  - **Ablative Hull:** reduces the first hull damage of each fight, after shields, by up to 2. If no hull damage is left, the system and crew harm and any hazard are skipped too.
+  - **Fast Recharge:** +1 regen, only at shield power 2.
+  - **Reserve Cell:** once per fight, after normal regen, while shields are powered and below the cap. It is only used up when it actually restores shield.
+  - **Vector Nozzles:** Evade reduces 1 more, only at engine power 2.
+  - **Closed-Loop Scrubber:** +1 oxygen per combat round while life support works. Not on jumps.
+  - **Sterile Medbay:** +1 HP on normal Treat while the medbay is powered, in combat and on the bridge. It does not apply to drone healing.
+
+  Once-per-fight flags are saved as `combat.upgradeUsed` and reset at the start of each fight.
+- **Efficient Thrusters** are a choice, not automatic. Navigation shows a second key per route, "Jump to X with Efficient Thrusters (N fuel)", only when the discount would save fuel: thrusters ready in this sector, a jump that costs fuel, and no Navigator discount on that jump. Discounts never stack. The Navigator applies first and the thrusters are not spent. Retreats never use them. Use is saved per sector in `equipment.discountSectors`. The stranding check counts the discount, so a jump that is only affordable with thrusters is a legitimate way out.
+- **Text.** The Ship screen's power text names the coil, the regen bonus and the real shield maximum. The Evade description uses the real reduction. The Loadout panel lists upgrades and how many mounts are used.
+- **Saves.** Schema 6 adds `equipment.upgrades`, `equipment.discountSectors` and `combat.upgradeUsed`. Older saves migrate with no upgrades and base caps.
+- **Not done yet:** balance simulations.
+
 ## Cockpit HUD (UI overhaul)
 
 The first UI read as a web page, so the owner asked for an overhaul and chose the cockpit HUD direction (mock-up: `design/cockpit-hud-mockup.html`).

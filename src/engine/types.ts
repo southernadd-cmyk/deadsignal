@@ -1,7 +1,7 @@
 /** Serialisable game state and action types. No DOM, no timers. */
 import type { AiMemory } from './ai';
 
-export const SCHEMA_VERSION = 5;
+export const SCHEMA_VERSION = 6;
 
 export type SystemId = 'bridge' | 'reactor' | 'weapons' | 'shields' | 'engines' | 'life_support' | 'medbay' | 'cargo';
 export const SYSTEM_IDS: SystemId[] = ['bridge', 'reactor', 'weapons', 'shields', 'engines', 'life_support', 'medbay', 'cargo'];
@@ -172,6 +172,8 @@ export interface CombatState {
   /** Utility module uses this fight, and the round it is next ready (schema 5). */
   moduleUses: number;
   moduleReadyRound: number;
+  /** Once-per-fight upgrade effects already used this fight, by item id (schema 6). */
+  upgradeUsed: string[];
   patchUsed: boolean;
   rewards: { scrap: number; fuel: number; parts: number };
   /** Report of the last resolved round, for display and replay. */
@@ -247,7 +249,8 @@ export interface GameState {
 }
 
 export type GameAction =
-  | { type: 'JUMP'; to: string }
+  /** `thrusters`: spend the Efficient Thrusters discount on this jump (schema 6). */
+  | { type: 'JUMP'; to: string; thrusters?: boolean }
   | { type: 'CHOOSE'; choiceId: string }
   | { type: 'LEAVE' }
   | { type: 'REVISIT_DOCK' }
@@ -266,6 +269,7 @@ export type GameAction =
   | { type: 'SELL_ITEM'; itemId: string }
   | { type: 'INSTALL_ITEM'; itemId: string }
   | { type: 'REMOVE_ITEM'; slot: 'utility' }
+  | { type: 'REMOVE_ITEM'; slot: 'upgrade'; itemId: string }
   | { type: 'QUEUE'; order: Order }
   | { type: 'UNDO' }
   | { type: 'CLEAR_ORDERS' }
@@ -279,6 +283,10 @@ export interface EquipmentState {
   weapon: string;
   /** Installed utility module id, or null (schema 5). */
   utility: string | null;
+  /** Installed upgrade ids: at most 2, at most one per mount (schema 6). */
+  upgrades: string[];
+  /** Sector id once per Efficient Thrusters discount used there (schema 6). */
+  discountSectors: string[];
   /** Loose item units in the hold, by item id (max LIMITS.unequippedItemUnits in total). */
   cargo: Record<string, number>;
   /** Optional dock stock by node id, seeded once on the first visit: item id → units left. */

@@ -74,7 +74,7 @@ describe('CONTENT04 pack', () => {
 describe('baseline unchanged', () => {
   it('a new game has the Pulse Laser and an empty hold', () => {
     const s = newGame({ seed: 1, difficulty: 'standard' });
-    expect(s.equipment).toEqual({ weapon: 'pulse_laser', utility: null, cargo: {}, stock: {} });
+    expect(s.equipment).toEqual({ weapon: 'pulse_laser', utility: null, upgrades: [], discountSectors: [], cargo: {}, stock: {} });
     expect(s.schemaVersion).toBe(SCHEMA_VERSION);
   });
   it('training raider first round: Fire (no weapon id) at weapons + Brace gives the original result', () => {
@@ -166,8 +166,6 @@ describe('weapon rules', () => {
   });
   it('cooldown 1: fired in round 1, unavailable in round 2, ready in round 3', () => {
     let s = armed('arc_cutter', 2, 'raider');
-    s.ship.hull = 99;
-    s.ship.hullMax = 99;
     s = run(s, fire('arc_cutter', 'engines'), { type: 'COMMIT' });
     expect(s.combat!.round).toBe(2);
     expect(canQueue(s, { kind: 'fire', target: 'hull', weapon: 'arc_cutter' })).toMatch(/ready in round 3/);
@@ -252,10 +250,10 @@ describe('ion weapons', () => {
 });
 
 describe('dock stock', () => {
-  it('only enabled categories are stocked (one weapon and one module), from this sector, 1 unit each', () => {
+  it('only enabled categories are stocked (one weapon, module and upgrade), from this sector, 1 unit each', () => {
     const s = docked();
     const st = dockStock(s);
-    expect(Object.keys(st).map((id) => ITEMS[id].category)).toEqual(['weapon', 'module']);
+    expect(Object.keys(st).map((id) => ITEMS[id].category)).toEqual(['weapon', 'module', 'upgrade']);
     for (const [id, n] of Object.entries(st)) {
       expect(ITEMS[id].sectorIds).toContain('the_drift');
       expect(n).toBe(1);
@@ -370,8 +368,6 @@ describe('saves', () => {
   });
   it('cooldown and installed weapon survive save and reload', () => {
     let s = armed('arc_cutter', 2);
-    s.ship.hull = 99;
-    s.ship.hullMax = 99;
     s = run(s, fire('arc_cutter', 'engines'), { type: 'COMMIT' });
     const r = unwrap(wrap(s)).state!;
     expect(r.equipment.weapon).toBe('arc_cutter');

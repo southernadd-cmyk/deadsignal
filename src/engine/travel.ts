@@ -1,4 +1,5 @@
 /** Jumps between nodes: fuel, supply upkeep, oxygen upkeep and arrival. */
+import { thrustersReady, upgradeOf } from './upgrades';
 import { SECTORS, type Edge } from '../content/sectors';
 import { ceilCrewUpkeep, changeMorale, checkDefeat, damageCrew, killCrew, living, log, atStation, systemWorking, conscious, tickHazards } from './core';
 import { SYSTEM_NAMES } from './types';
@@ -12,12 +13,31 @@ export function edgeTo(s: GameState, to: string): Edge | undefined {
 }
 
 /** Fuel this jump will actually cost (Navigator perk applies once per sector). */
-export function jumpFuelCost(s: GameState, edge: Edge): { fuel: number; navigator: string | null } {
+/**
+ * Fuel for a normal jump. The Navigator perk applies by itself. Efficient Thrusters apply
+ * only when chosen (`thrusters`) and only if they save fuel: discounts never stack (the
+ * larger one is used, and Navigator's comes first, so the thrusters are not spent).
+ */
+export function jumpFuelCost(s: GameState, edge: Edge, thrusters = false): { fuel: number; navigator: string | null; thrusters: boolean } {
   const nav = atStation(s, 'bridge');
   if (nav && nav.perks.includes('navigator') && !nav.usedThisSector.includes('navigator') && edge.fuel > 0) {
-    return { fuel: Math.max(0, edge.fuel - 1), navigator: nav.id };
+    return { fuel: Math.max(0, edge.fuel - 1), navigator: nav.id, thrusters: false };
   }
-  return { fuel: edge.fuel, navigator: null };
+  if (thrusters && !thrustersProblem(s, edge)) {
+    const amount = upgradeOf(s, 'travel_discount')!.effect.params.amount;
+    return { fuel: Math.max(0, edge.fuel - amount), navigator: null, thrusters: true };
+  }
+  return { fuel: edge.fuel, navigator: null, thrusters: false };
+}
+
+/** Why the thrusters discount cannot be used on this jump (null = it saves fuel). */
+export function thrustersProblem(s: GameState, edge: Edge): string | null {
+  const u = upgradeOf(s, 'travel_discount');
+  if (!u) return 'No Efficient Thrusters installed.';
+  if (!thrustersReady(s)) return `${u.name} are already used in this sector.`;
+  if (edge.fuel <= 0) return 'This jump costs no fuel.';
+  if (jumpFuelCost(s, edge).navigator) return 'The Navigator already takes 1 fuel off this jump.';
+  return null;
 }
 
 /** Fuel a retreat along `edge` costs: the jump cost after Navigator, minimum 1 (DSQA07). */
@@ -43,13 +63,13 @@ export interface JumpPreview {
  * Preview a jump by running the real travel rules on a copy (DSQA06), so hazard damage,
  * power shedding, oxygen clamping and crew harm are exactly what the jump will do.
  */
-export function previewJump(s: GameState, edge: Edge): JumpPreview {
-  const { fuel } = jumpFuelCost(s, edge);
+export function previewJump(s: GameState, edge: Edge, thrusters = false): JumpPreview {
+  const { fuel } = jumpFuelCost(s, edge, thrusters);
   const need = ceilCrewUpkeep(s);
   const short = s.inventory.supplies < need;
   const sim: GameState = structuredClone(s);
   const ev: GameEvent[] = [];
-  travelAlong(sim, ev, edge.to, new Rng(sim.rngState));
+  travelAlong(sim, ev, edge.to, new Rng(sim.rngState), { thrusters });
   const oxy = sim.ship.oxygen - s.ship.oxygen;
   const effects = [...new Set(ev.filter((e) => e.kind === 'log' && (e.tone === 'bad' || e.tone === 'warn')).map((e) => e.text))];
   const endsRun = sim.phase === 'ended';
@@ -68,9 +88,9 @@ export function previewJump(s: GameState, edge: Edge): JumpPreview {
  * Move along an edge. Charges fuel and upkeep exactly once, then arrives and starts the
  * node's encounter. Used by normal jumps and by a successful combat retreat.
  */
-export function travelAlong(s: GameState, events: GameEvent[], to: string, rng: Rng, opts: { retreat?: boolean } = {}): void {
+export function travelAlong(s: GameState, events: GameEvent[], to: string, rng: Rng, opts: { retreat?: boolean; thrusters?: boolean } = {}): void {
   const edge = edgeTo(s, to)!;
-  const { fuel, navigator } = jumpFuelCost(s, edge);
+  const { fuel, navigator, thrusters } = jumpFuelCost(s, edge, !opts.retreat && !!opts.thrusters);
   // Retreats pay exactly what retreatProblem() validated (DSQA07).
   const fuelCost = opts.retreat ? retreatFuelCost(s, edge) : fuel;
   s.inventory.fuel -= fuelCost;
@@ -78,6 +98,10 @@ export function travelAlong(s: GameState, events: GameEvent[], to: string, rng: 
   if (navigator) {
     s.crew.find((c) => c.id === navigator)!.usedThisSector.push('navigator');
     log(s, events, 'Navigator perk: this jump costs 1 less fuel.', 'good');
+  }
+  if (thrusters && !opts.retreat) {
+    s.equipment.discountSectors.push(s.sectorId);
+    log(s, events, `${upgradeOf(s, 'travel_discount')!.name}: this jump costs less fuel (once per sector).`, 'good');
   }
   const need = ceilCrewUpkeep(s);
   if (s.inventory.supplies >= need) {
@@ -123,7 +147,7 @@ export function travelAlong(s: GameState, events: GameEvent[], to: string, rng: 
 export function cheapestJump(s: GameState): number | null {
   const node = SECTORS[s.sectorId].nodes[s.nodeId];
   if (!node.edges.length) return null;
-  return Math.min(...node.edges.map((e) => jumpFuelCost(s, e).fuel));
+  return Math.min(...node.edges.map((e) => jumpFuelCost(s, e, true).fuel));
 }
 
 export function isDockHere(s: GameState): boolean {

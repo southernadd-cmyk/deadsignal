@@ -28,7 +28,9 @@ Survival systems (DS06): telegraphed fire and hull breaches, damage control, mor
 
 Enemies (DS07a): the full CONTENT05 roster with tactical AI. Pattern enemies telegraph exactly. Adaptive enemies choose each round by a deterministic policy, and their future intents are labelled as forecasts. Every enemy's doctrine, moves and counterplay can be read on screen and through an Inspect action.
 
-Weapons (DS07b-1): the 12 CONTENT04 weapons. Docks sell one seeded weapon, and Hardware lets you buy, install (an atomic swap) and sell. Each weapon's damage, pierce, shield drain, ion interrupt, cooldown and parts cost are shown before you choose. Utility modules (DS07b-2): all 12 CONTENT04 modules, one slot. They cover repair, shields, decoys, scans, oxygen, healing, marks, firefighting and power. Each has uses per fight and a cooldown. Upgrades, consumables and gear are in the data but not yet live.
+Weapons (DS07b-1): the 12 CONTENT04 weapons. Docks sell one seeded weapon, and Hardware lets you buy, install (an atomic swap) and sell. Each weapon's damage, pierce, shield drain, ion interrupt, cooldown and parts cost are shown before you choose. Utility modules (DS07b-2): all 12 CONTENT04 modules, one slot. They cover repair, shields, decoys, scans, oxygen, healing, marks, firefighting and power. Each has uses per fight and a cooldown.
+
+Ship upgrades (DS07b-3): all 12 CONTENT04 upgrades on two mounts. They cover hull, shield and oxygen capacity (starting empty), the reactor coil, ablative plating, faster shields, a reserve cell, evasion nozzles, a scrubber, a sterile medbay, and thrusters for one discounted jump per sector. Consumables and gear are in the data but not yet live.
 
 ## Development
 

@@ -73,6 +73,14 @@ export function migrate(s: GameState): GameState {
     }
     s.schemaVersion = 5;
   }
+  if (s.schemaVersion < 6) {
+    // 5 → 6 (DS07b-3): no upgrades installed, no thruster discounts used, no once-per-fight
+    // upgrade effects spent. Caps are unchanged (base ship).
+    s.equipment.upgrades ??= [];
+    s.equipment.discountSectors ??= [];
+    if (s.combat) s.combat.upgradeUsed ??= [];
+    s.schemaVersion = 6;
+  }
   return s;
 }
 
