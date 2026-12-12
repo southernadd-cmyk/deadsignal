@@ -106,6 +106,15 @@ export function buildReadingPages(host: HTMLElement, html: string): string[] {
   }
 
   function append(node: Node, ancestors: Element[], depth = 0): void {
+    if (node instanceof HTMLTextAreaElement && node.readOnly) {
+      // Read-only raw-save previews cannot contain a little internal scrollbar.
+      // Render their entire data as selectable, splittable plain text pages.
+      const pre = document.createElement('pre');
+      pre.className = 'reader-raw-text';
+      pre.textContent = node.value || node.textContent || '';
+      append(pre, ancestors, depth);
+      return;
+    }
     if (node.nodeType === Node.TEXT_NODE && !(node.textContent ?? '').trim()) {
       // Indentation/spacing does not make a meaningful page. Keeping it out of
       // the filled counter also prevents a blank first page before long cards.
