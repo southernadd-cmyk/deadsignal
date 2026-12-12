@@ -78,6 +78,16 @@ export class App {
   private busy = false;
   private lastBody = '';
   private lastMenuHtml = '';
+  /** View-only page state: never part of the expedition save or action reducer. */
+  private displayMode: 'scene' | 'log' | 'status' | 'actions' = 'scene';
+  private textPage = 0;
+  private textPages = 1;
+  private readerActive = false;
+  private readerReturnFocus: string | null = null;
+  private currentView: ScreenView | null = null;
+  private modalPage = 0;
+  private modalPages = 1;
+  private modalChoicePage = 0;
   private announceQueue: string[] = [];
   /** Subscribers for raw key events (input test screen). */
   rawListeners = new Set<(code: string, r: PressResult) => void>();
@@ -145,6 +155,14 @@ export class App {
       if (document.hidden) this.scanner.hold('blur');
       else if (document.hasFocus()) this.scanner.release('blur');
     });
+    window.addEventListener('resize', () => {
+      // When a window is zoomed or a phone rotates, select the appropriate
+      // fixed-screen composition without requiring a gameplay action or reload.
+      if (!this.readerActive && !this.modals.length && this.currentView &&
+          this.defaultDisplay(this.currentView) !== this.displayMode) this.render();
+      else this.paginateBody();
+      if (this.modals.length) this.paginateModal();
+    });
     if (!document.hasFocus()) this.scanner.hold('blur');
   }
 
@@ -186,7 +204,7 @@ export class App {
           <p id="scene-fallback" class="scene-fallback" hidden></p>
         </section>
         <main class="main bezel" id="main" tabindex="-1">
-          <div class="vs-head"><span class="view-kicker" aria-hidden="true">MISSION COMPUTER</span><h1 id="screen-title"></h1></div>
+          <div class="vs-head"><span class="view-kicker" aria-hidden="true">MISSION COMPUTER</span><h1 id="screen-title"></h1><span id="reader-page-count" aria-hidden="true"></span></div>
           <div id="screen-body" class="screen-body"></div>
         </main>
         <section class="panel bezel" id="panel" aria-labelledby="menu-title">
@@ -235,7 +253,9 @@ export class App {
   applyDisplay(): void {
     const html = document.documentElement;
     html.style.fontSize = `${this.settings.textSize}px`;
+    html.classList.toggle('text-large', this.settings.textSize >= 26);
     html.classList.toggle('hc', this.settings.highContrast);
+    html.classList.add('no-scroll');
     html.classList.toggle('reduce-motion', this.settings.reducedMotion);
     html.dataset.mode = this.settings.inputMode;
   }
@@ -274,18 +294,28 @@ export class App {
   render(): void {
     const view = this.screen(this);
     this.sfx.scene(view.id);
+    this.currentView = view;
     const entering = view.id !== this.screenId;
     if (entering) {
       this.screenId = view.id;
       this.menuPath = [];
       this.menuPage = 0;
+      this.readerActive = false;
+      this.displayMode = this.defaultDisplay(view);
+      this.textPage = 0;
       this.lastBody = '';
-      this.els.main.scrollTop = 0;
-      this.els.body.scrollTop = 0;
+    } else if (!this.readerActive) {
+      const preferred = this.defaultDisplay(view);
+      if (this.displayMode !== preferred) {
+        this.displayMode = preferred;
+        this.textPage = 0;
+        this.lastBody = '';
+      }
     }
-    this.els.title.textContent = view.title;
+    this.els.title.textContent = this.displayMode === 'status' ? 'Ship resources and condition' : view.title;
     this.root.dataset.screen = view.id;
     this.els.layout.dataset.screen = view.id;
+    this.els.layout.dataset.display = this.displayMode;
     document.title = view.title === 'DEAD SIGNAL' ? 'DEAD SIGNAL' : `${view.title} — DEAD SIGNAL`;
     this.els.status.innerHTML = view.status ?? '';
     this.els.status.hidden = !view.status;
@@ -293,10 +323,18 @@ export class App {
     const presentation = this.settings.graphicsEnabled ? view.presentation3d : undefined;
     this.els.layout.classList.toggle('no-hud', !view.status && !presentation);
     this.els.layout.classList.toggle('has-3d', !!presentation);
-    if (view.body !== this.lastBody) {
-      this.els.body.innerHTML = view.body;
-      this.lastBody = view.body;
+    const bodyHtml = this.displayMode === 'status' && view.status
+      ? `<section class="status-details" aria-label="Ship status">${view.status}</section>`
+      : this.readerActive && this.displayMode === 'log' && view.hint
+        ? `<p class="reader-hint"><strong>Hint:</strong> ${esc(view.hint)}</p>${view.body}`
+        : view.body;
+    if (bodyHtml !== this.lastBody) {
+      this.els.body.innerHTML = bodyHtml;
+      this.lastBody = bodyHtml;
+      this.textPage = 0;
     }
+    this.els.body.setAttribute('aria-label', this.displayMode === 'status' ? 'Ship resources and condition' : 'Mission text');
+    this.paginateBody();
     this.els.backdrop.dataset.backdrop = view.backdrop ?? 'deep_space';
     this.stage?.show(presentation, this.settings.reducedMotion);
     const hintOn = !!view.hint;
@@ -305,7 +343,8 @@ export class App {
 
     // The global 'Pause scanning' control is not part of any group, so it does not count here.
     const cap = MAX_SCAN_GROUP;
-    const level = resolveLevel(view.menu, this.menuPath, this.menuPage, cap, view.menuTitle ?? 'Actions');
+    const level = resolveLevel(this.readerActive ? this.readerControls(view) : view.menu,
+      this.menuPath, this.menuPage, cap, this.readerActive ? 'READING STATION' : view.menuTitle ?? 'Actions');
     const pathChanged = level.path.length !== this.menuPath.length;
     this.menuPath = level.path;
     this.menuPage = level.page;
@@ -322,6 +361,102 @@ export class App {
     this.preferFocus = null;
     this.scanner.refresh({ prefer, reset: entering || pathChanged });
     this.flushAnnouncements(entering ? view.intro : undefined);
+  }
+
+
+
+  /** Switching to reading mode replaces—not extends—the action list, preserving
+   * existing 6-action menus and their tested positions. The player exits explicitly.
+   */
+  private defaultDisplay(view: ScreenView): 'scene' | 'log' | 'status' | 'actions' {
+    // At phone width or very short viewports, the gameplay action keys occupy
+    // their own screen. The 3D stage stays available through the reader station.
+    if (view.body.includes('class="result"')) return 'log';
+    if (window.innerHeight <= 590 ||
+        (window.innerWidth <= 600 && (view.status || this.settings.textSize >= 26))) return 'actions';
+    return 'scene';
+  }
+
+  private readerControls(view: ScreenView): MenuNode[] {
+    return [
+      action('__reader-previous', 'Previous text page', () => this.changeTextPage(-1), {
+        enabled: this.displayMode !== 'scene' && this.textPage > 0,
+        disabledReason: 'First page.',
+      }),
+      action('__reader-next', `Next text page (${this.textPage + 1}/${this.textPages})`,
+        () => this.changeTextPage(1), {
+          enabled: this.displayMode !== 'scene' && this.textPage < this.textPages - 1,
+          disabledReason: 'Last page.',
+        }),
+      action('__reader-log', 'Mission text', () => this.changeDisplay('log')),
+      ...(view.status ? [action('__reader-status', 'Ship resources and condition', () => this.changeDisplay('status'))] : []),
+      ...(view.presentation3d ? [action('__reader-scene', '3D view', () => this.changeDisplay('scene'))] : []),
+      action('__reader-close', 'Return to game actions', () => this.closeReader()),
+    ];
+  }
+
+  private openReader(): void {
+    this.readerReturnFocus = this.scanner.currentId;
+    this.readerActive = true;
+    this.displayMode = 'log';
+    this.menuPath = [];
+    this.menuPage = 0;
+    this.textPage = 0;
+    this.lastBody = '';
+    this.render();
+    this.announce(`Reading station. Mission text page 1 of ${this.textPages}. Select Return to game actions when finished.`);
+  }
+
+  private closeReader(): void {
+    this.readerActive = false;
+    this.displayMode = this.currentView ? this.defaultDisplay(this.currentView) : 'scene';
+    this.menuPath = [];
+    this.menuPage = 0;
+    this.preferFocus = this.readerReturnFocus;
+    this.readerReturnFocus = null;
+    this.lastBody = '';
+    this.render();
+    this.announce('Game actions restored.');
+  }
+
+  private changeDisplay(mode: 'scene' | 'log' | 'status'): void {
+    if (this.displayMode !== mode) {
+      this.displayMode = mode;
+      this.textPage = 0;
+      this.lastBody = ''; // status and mission text are different content
+    }
+    this.render();
+    this.announce(mode === 'scene' ? 'Three dimensional view.' :
+      mode === 'status' ? 'Ship resources and condition.' :
+        `Mission text, page ${this.textPage + 1} of ${this.textPages}.`);
+  }
+
+  private changeTextPage(direction: -1 | 1): void {
+    this.textPage = Math.max(0, Math.min(this.textPages - 1, this.textPage + direction));
+    this.paginateBody();
+    this.render();
+    this.announce(`Mission text, page ${this.textPage + 1} of ${this.textPages}.`);
+  }
+
+  /** Browser CSS columns wrap at line breaks; the only movement is an immediate,
+   * explicitly selected page jump. There is no user-scrollable text panel.
+   */
+  private paginateBody(): void {
+    const body = this.els.body;
+    const width = body.clientWidth;
+    const indicator = this.root.querySelector<HTMLElement>('#reader-page-count');
+    if (!width || !body.clientHeight) {
+      if (indicator) indicator.textContent = '';
+      return; // inactive content panel on narrow display
+    }
+    body.style.columnWidth = `${width}px`;
+    const pages = Math.max(1, Math.ceil((body.scrollWidth - 1) / width));
+    this.textPages = Math.min(100, pages);
+    this.textPage = Math.max(0, Math.min(this.textPage, this.textPages - 1));
+    body.scrollLeft = this.textPage * width;
+    body.scrollTop = 0;
+    if (indicator) indicator.textContent = this.textPages > 1
+      ? `PAGE ${this.textPage + 1} / ${this.textPages}` : '';
   }
 
   private menuHtml(entries: MenuEntry[], prefix: string, map: Map<string, MenuEntry>): string {
@@ -351,15 +486,19 @@ export class App {
     const s = this.settings;
     const sc = this.scanner;
     let html = '';
+    if (!this.readerActive && this.currentView?.body) {
+      html += '<button type="button" class="act act-system act-small" data-id="__reader-open" data-scan>' +
+        '<span class="act-text"><span class="act-label">Read mission / status</span></span></button>';
+    }
     if (s.inputMode === 'one') {
       if (sc.paused) {
-        html = `<p class="scan-paused" role="status">Scanning paused. Press your switch to resume.</p>`;
+        html += `<p class="scan-paused" role="status">Scanning paused. Press your switch to resume.</p>`;
       } else {
-        html = `<button type="button" class="act act-system act-small" data-id="__pausescan" data-scan><span class="act-marker" aria-hidden="true">▶</span><span class="act-text"><span class="act-label">Pause scanning</span></span></button>`;
+        html += `<button type="button" class="act act-system act-small" data-id="__pausescan" data-scan><span class="act-marker" aria-hidden="true">▶</span><span class="act-text"><span class="act-label">Pause scanning</span></span></button>`;
       }
       html += `<p class="mode-line">One switch: ${esc(describeKeys(s.oneSwitchKeys))} selects. Scan ${(s.scanIntervalMs / 1000).toFixed(1)} s.</p>`;
     } else {
-      html = `<p class="mode-line">Two switches: ${esc(describeKeys(s.nextKeys))} = Next, ${esc(describeKeys(s.selectKeys))} = Select.</p>`;
+      html += `<p class="mode-line">Two switches: ${esc(describeKeys(s.nextKeys))} = Next, ${esc(describeKeys(s.selectKeys))} = Select.</p>`;
     }
     if (this.els.scanbar.innerHTML !== html) {
       const hadFocus = this.scanner.currentId === '__pausescan';
@@ -409,7 +548,26 @@ export class App {
       this.announce('Scanning paused. Press your switch to resume.');
       return;
     }
+    if (id === '__reader-open' && !this.modals.length) {
+      this.openReader();
+      return;
+    }
     const inModal = this.modals.length > 0;
+    if (inModal && id === '__modal-more') {
+      this.modalChoicePage++;
+      this.paintModal();
+      this.scanner.refresh({reset:true});
+      return;
+    }
+    if (inModal && (id === '__modal-previous' || id === '__modal-next')) {
+      this.modalPage = Math.max(0, Math.min(this.modalPages - 1,
+        this.modalPage + (id === '__modal-next' ? 1 : -1)));
+      this.paginateModal();
+      this.paintModal();
+      this.scanner.refresh({prefer:id,reset:true});
+      this.announce(`Message page ${this.modalPage + 1} of ${this.modalPages}.`);
+      return;
+    }
     const entry = inModal ? this.modalEntries.get(id) : this.entryMap.get(id);
     if (!entry) return;
     if (entry.kind === 'system') {
@@ -491,6 +649,8 @@ export class App {
     this.scanner.hold('modal');
     this.scanner.pushScope();
     this.modals.push(m);
+    this.modalPage = 0;
+    this.modalChoicePage = 0;
     const el = document.createElement('div');
     el.className = 'modal-backdrop';
     el.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt-${esc(m.id)}" aria-describedby="mb-${esc(m.id)}">
@@ -498,6 +658,7 @@ export class App {
       <div class="modal-body" id="mb-${esc(m.id)}">${m.body}</div>
       <div class="menu modal-menu" role="group" aria-label="${esc(m.title)} choices"></div></div>`;
     this.els.modalRoot.appendChild(el);
+    this.paginateModal();
     this.paintModal();
     this.scanner.release('modal');
     this.scanner.refresh({ prefer: m.focus ?? null, reset: true });
@@ -512,12 +673,37 @@ export class App {
     const m = this.modals[this.modals.length - 1];
     const el = this.els.modalRoot.lastElementChild as HTMLElement;
     this.modalEntries = new Map();
-    const html = this.menuHtml(
-      m.menu.filter((n): n is ActionItem => n.kind === 'action'),
-      'x',
-      this.modalEntries,
-    );
+    const pager = this.modalPages > 1 ? [
+      action('__modal-previous', 'Previous message page', () => undefined, {
+        enabled:this.modalPage>0,disabledReason:'First page.',
+      }),
+      action('__modal-next', 'Next message page', () => undefined, {
+        enabled:this.modalPage<this.modalPages-1,disabledReason:'Last page.',
+      }),
+    ] : [];
+    const capacity = MAX_SCAN_GROUP-pager.length;
+    const choices = m.menu.filter((n): n is ActionItem => n.kind === 'action');
+    // Keep all dialog choices reachable, including on messages with many buttons.
+    const pageSize = choices.length>capacity ? capacity-1 : capacity;
+    const pages = Math.max(1,Math.ceil(choices.length/pageSize));
+    this.modalChoicePage = (this.modalChoicePage%pages+pages)%pages;
+    const shown = choices.slice(this.modalChoicePage*pageSize,(this.modalChoicePage+1)*pageSize);
+    const more: ActionItem[] = pages>1 ? [action('__modal-more', `More choices (page ${this.modalChoicePage+1} of ${pages})`, () => undefined)] : [];
+    const html = this.menuHtml([...shown,...more,...pager], 'x', this.modalEntries);
     el.querySelector('.modal-menu')!.innerHTML = html;
+  }
+
+  private paginateModal(): void {
+    const el = this.els.modalRoot.lastElementChild as HTMLElement | null;
+    const body = el?.querySelector<HTMLElement>('.modal-body');
+    if (!body || !body.clientWidth || !body.clientHeight) return;
+    const width=body.clientWidth;
+    body.style.columnWidth=`${width}px`;
+    this.modalPages=Math.max(1,Math.min(100,Math.ceil((body.scrollWidth-1)/width)));
+    this.modalPage=Math.max(0,Math.min(this.modalPage,this.modalPages-1));
+    body.scrollLeft=this.modalPage*width;
+    body.scrollTop=0;
+    body.setAttribute('aria-label', `Message page ${this.modalPage+1} of ${this.modalPages}`);
   }
 
   updateModalBody(id: string, html: string): void {
@@ -525,7 +711,13 @@ export class App {
     const m = this.modals[this.modals.length - 1];
     if (!el || !m || m.id !== id) return;
     const b = el.querySelector('.modal-body');
-    if (b) b.innerHTML = html;
+    if (b) {
+      b.innerHTML = html;
+      this.modalPage=0;
+      this.paginateModal();
+      this.paintModal();
+      this.scanner.refresh();
+    }
   }
 
   get modalOpen(): string | null {
@@ -537,6 +729,8 @@ export class App {
     if (!m) return;
     this.scanner.hold('modal');
     this.els.modalRoot.lastElementChild?.remove();
+    this.modalPage=0;
+    this.modalChoicePage=0;
     if (!this.modals.length) this.els.layout.inert = false;
     else {
       (this.els.modalRoot.lastElementChild as HTMLElement).inert = false;

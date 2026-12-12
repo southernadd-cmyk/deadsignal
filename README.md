@@ -58,6 +58,14 @@ DS09-9 increases the legibility of the top ship-status strip for low-vision play
 
 Automated tests cover authored replay snapshots, terminal outcomes, persistence isolation and keyboard-emulated switch access. Actual GPU performance, hardware switches and spoken quality require hands-on verification.
 
+## DS10-1: fixed-screen navigation (no scrolling)
+
+The cockpit uses a **single fixed screen** at all supported viewport sizes. There are no scrollable mission-text, menu, status, dialogue or modal panels. A global **Read mission / ship status** switch-scanned control opens a dedicated reading station: choose **Next text page**, **Previous text page**, **Ship resources and condition**, or **Return to game actions**. This temporarily replaces the action deck without adding entries to the six-choice combat menu, preserving **Commit**, **Plan / pause** and the other original key locations.
+
+At phone widths and very short/zoomed windows, the default view prioritises **six large readable action buttons**. A switch-accessible **Views / Read** key opens the full 3D scene, mission text, or detailed ship status as separate fixed pages. On tablets the 3D scene and command deck remain visible together, with mission text on demand. Nothing is stacked into a long scrolling page. The phone header keeps Hull/Shield/Oxygen prominent; all Fuel/Supplies/Scrap/Parts/Crew values remain available through **Read ship resources and condition**. Reduced motion, graphics-off and keyboard-emulated one/two-switch input still work. Modal messages use explicit page commands when their content exceeds the visible area; dialogs remain fully keyboard/switch controllable.
+
+This is a display-only change: it does not advance time, affect combat, modify saves or change scanner timing. The precise acceptance contract and limitations are in [fixed-screen accessibility](docs/DS10_FIXED_SCREEN.md). See browser tests at 1440×900, 1024×768, 390×844 and 360×740 (26px text).
+
 ## Development
 
 ```
