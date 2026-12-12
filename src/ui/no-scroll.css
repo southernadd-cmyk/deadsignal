@@ -476,3 +476,13 @@ html {scroll-behavior:auto!important;}
 @media (max-width:1150px), (max-height:590px) {
   .layout.has-3d[data-display='scene']>.scene-zone {margin-bottom:.5rem!important;}
 }
+
+/* On large-print phones the combat subtitles are already in the mission reader.
+   An overlay caption duplicates them and covers the ships. It never contains
+   a game action or the only copy of any narration. */
+@media (max-width:600px) {
+  html.text-large .scene-zone #scene-dialogue,
+  html.text-large .scene-zone #scene-subtitle {
+    display:none!important;
+  }
+}

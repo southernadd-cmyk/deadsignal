@@ -249,6 +249,7 @@ export class App {
   applyDisplay(): void {
     const html = document.documentElement;
     html.style.fontSize = `${this.settings.textSize}px`;
+    html.classList.toggle('text-large', this.settings.textSize >= 26);
     html.classList.toggle('hc', this.settings.highContrast);
     html.classList.add('no-scroll');
     html.classList.toggle('reduce-motion', this.settings.reducedMotion);
