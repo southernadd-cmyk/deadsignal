@@ -26,8 +26,6 @@ export function img(path: string, label: string, cls = '', alt = ''): string {
   return `<figure class="art ${cls}"><img src="${asset(path)}" alt="${esc(alt)}" ${alt ? '' : 'aria-hidden="true"'} onerror="this.parentElement.classList.add('art-missing')"><figcaption class="art-fallback" aria-hidden="true">${esc(label)}</figcaption></figure>`;
 }
 
-const icon = (name: string) => `<img class="ico" src="${asset(`icons/${name}.png`)}" alt="" aria-hidden="true" onerror="this.remove()">`;
-
 export function meter(value: number, max: number): string {
   const pct = max > 0 ? Math.round((value / max) * 100) : 0;
   return `<span class="meter" aria-hidden="true"><span style="width:${pct}%"></span></span>`;
@@ -46,21 +44,24 @@ export function statusBar(s: GameState): string {
   const crewOk = s.crew.filter((c) => c.status === 'ok').length;
   const alive = s.crew.filter((c) => c.status !== 'dead').length;
   const low = (v: number, t: number) => (v <= t ? ' st-low' : '');
-  const gauge = (ic: string, label: string, v: number, max: number, cls: string) =>
-    `<span class="st gauge ${cls}">${icon(ic)}<span class="st-l">${label}</span> <strong>${v}/${max}</strong>${segments(v, max)}</span>`;
-  const counter = (ic: string, label: string, val: string, cls = '') => `<span class="st counter${cls}">${icon(ic)}<span class="st-l">${label}</span> <strong>${val}</strong></span>`;
+  const gauge = (label: string, v: number, max: number, cls: string) =>
+    `<span class="st gauge ${cls}"><span class="st-l">${label}</span><strong>${v}/${max}</strong>${segments(v, max)}</span>`;
+  const counter = (label: string, val: string, cls = '') =>
+    `<span class="st counter${cls}"><span class="st-l">${label}</span><strong>${val}</strong></span>`;
   return [
-    gauge('alert', 'Hull', sh.hull, sh.hullMax, `g-hull${low(sh.hull, 10)}`),
-    gauge('shields', 'Shield', sh.shield, shieldCap(s), 'g-shield'),
-    gauge('life_support', 'Oxygen', sh.oxygen, sh.oxygenMax, `g-oxy${low(sh.oxygen, 3)}`),
-    `<span class="counters">`,
-    counter('fuel', 'Fuel', `${inv.fuel}`, low(inv.fuel, 1)),
-    counter('supplies', 'Supplies', `${inv.supplies}`, low(inv.supplies, 1)),
-    counter('scrap', 'Scrap', `${inv.scrap}`),
-    counter('parts', 'Parts', `${inv.parts}`),
-    counter('medbay', 'Crew', `${crewOk}/${alive}`),
+    `<span class="vitals">`,
+    gauge('Hull', sh.hull, sh.hullMax, `g-hull${low(sh.hull, 10)}`),
+    gauge('Shield', sh.shield, shieldCap(s), 'g-shield'),
+    gauge('Oxygen', sh.oxygen, sh.oxygenMax, `g-oxy${low(sh.oxygen, 3)}`),
     `</span>`,
-    ...allHazards(s).map((h) => `<span class="st st-low st-hz">${icon('alert')}<strong>${esc(hazardLabel(h.system, h.hazard))}</strong></span>`),
+    `<span class="counters">`,
+    counter('Fuel', `${inv.fuel}`, low(inv.fuel, 1)),
+    counter('Supplies', `${inv.supplies}`, low(inv.supplies, 1)),
+    counter('Scrap', `${inv.scrap}`),
+    counter('Parts', `${inv.parts}`),
+    counter('Crew', `${crewOk}/${alive}`),
+    `</span>`,
+    ...allHazards(s).map((h) => `<span class="st st-low st-hz"><strong>Hazard: ${esc(hazardLabel(h.system, h.hazard))}</strong></span>`),
   ].join('');
 }
 
