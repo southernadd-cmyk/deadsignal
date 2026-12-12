@@ -259,11 +259,26 @@ function withHint(app: App, v: ScreenView): ScreenView {
   if (clip && app.settings.graphicsEnabled) {
     try {
       v.presentation3d = combatReplayPresentation(clip);
-      // Put Skip first so a one-switch user does not have to page through six commands.
-      v.menu = [action('replay-skip', 'Skip combat animation', () => {
+      const stop = () => {
         session!.combatReplay = null;
         app.render();
-      }, { description: 'Immediately show the current game scene. No turn or reward changes.' }), ...v.menu];
+      };
+      // Combat already has six root actions. A seventh pushes Commit onto page 2,
+      // breaking switch access. Reuse its existing Plan → Repeat report slot until
+      // the animation is skipped; afterwards that original report action returns.
+      if (v.id === 'game-combat') {
+        const plan = v.menu.find(item => item.kind === 'group' && item.id === 'c-plan');
+        const report = plan?.kind === 'group' ? plan.children.find(item => item.id === 'c-replay') : undefined;
+        if (report?.kind === 'action') {
+          report.label = 'Skip combat animation';
+          report.description = 'Stop graphics only. The last round report remains on screen and can be repeated afterwards.';
+          report.handler = stop;
+        }
+      } else {
+        v.menu = [action('replay-skip', 'Skip combat animation', stop, {
+          description: 'Immediately show the current game scene. No turn or reward changes.',
+        }), ...v.menu];
+      }
     } catch (err) {
       console.warn('Combat replay unavailable; game remains playable.', err);
       session.combatReplay = null;
