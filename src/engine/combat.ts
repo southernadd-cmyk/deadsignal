@@ -619,11 +619,23 @@ export function combatVisualSnapshot(s: GameState, status: Partial<Record<'playe
   };
 }
 function visual(s: GameState, events: GameEvent[], kind: CombatVisualCue['kind'], actor: CombatVisualCue['actor'], text: string,
-  opts: { weapon?: CombatVisualCue['weapon']; outcome?: CombatVisualCue['outcome']; status?: Partial<Record<'player' | 'enemy', 'destroyed' | 'retreated'>> } = {}): void {
+  opts: {
+    weapon?: CombatVisualCue['weapon'];
+    weaponId?: string;
+    targetSystem?: CombatVisualCue['targetSystem'];
+    systemDisabled?: boolean;
+    outcome?: CombatVisualCue['outcome'];
+    status?: Partial<Record<'player' | 'enemy', 'destroyed' | 'retreated'>>;
+  } = {}): void {
   const after = combatVisualSnapshot(s, opts.status);
   if (!after) return;
-  const { weapon, outcome } = opts;
-  events.push({ kind: 'visual', text: '', visual: { kind, actor, text, after, ...(weapon ? { weapon } : {}), ...(outcome ? { outcome } : {}) } });
+  const { weapon, weaponId, outcome, targetSystem, systemDisabled } = opts;
+  events.push({ kind: 'visual', text: '', visual: {
+    kind, actor, text, after,
+    ...(weapon ? { weapon } : {}), ...(weaponId ? { weaponId } : {}),
+    ...(targetSystem ? { targetSystem } : {}), ...(systemDisabled ? { systemDisabled } : {}),
+    ...(outcome ? { outcome } : {}),
+  } });
 }
 function visualWeapon(id: string): NonNullable<CombatVisualCue['weapon']> {
   if (id === 'pulse_laser') return 'pulse';
@@ -653,6 +665,7 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
   const ctx = newCtx();
   for (const o of c.queued) {
     const before = combatVisualSnapshot(s)!;
+    const priorTargetIntegrity = o.kind === 'fire' && o.target !== 'hull' ? c.enemy.systems[o.target] : null;
     const eventStart = events.length;
     const error = applyOrder(s, o, ctx, events);
     if (error) {
@@ -666,7 +679,11 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
       const damagedShield = after.enemy.shield < before.enemy.shield;
       if (damagedHull || damagedShield) {
         visual(s, events, 'shot', 'player', text, {
-          weapon: visualWeapon(installedWeapon(s).id), outcome: damagedHull ? 'hit' : 'absorbed',
+          weapon: visualWeapon(installedWeapon(s).id),
+          weaponId: installedWeapon(s).id,
+          ...(damagedHull && o.target !== 'hull' && priorTargetIntegrity !== null && c.enemy.systems[o.target] < priorTargetIntegrity ?
+            { targetSystem: o.target, systemDisabled: priorTargetIntegrity > 0 && c.enemy.systems[o.target] === 0 } : {}),
+          outcome: damagedHull ? 'hit' : 'absorbed',
         });
       } else visual(s, events, 'message', 'player', text);
     } else if (after.player.hull > before.player.hull) visual(s, events, 'repair', 'player', text);
@@ -712,6 +729,7 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
       break;
     case 'attack': {
       const prior = combatVisualSnapshot(s)!;
+      const priorSystemIntegrity = actual.target ? s.ship.systems[actual.target].integrity : null;
       let dmg = actual.damage;
       const notes: string[] = [];
       if (ctx.braced) {
@@ -775,7 +793,12 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
       const shieldHit = after.player.shield < prior.player.shield;
       if (hullHit || shieldHit) {
         // Enemy AI specifies an attack but no weapon model: draw neutral energy, not an invented gun.
-        visual(s, events, 'shot', 'enemy', text, { weapon: 'energy', outcome: hullHit ? 'hit' : 'absorbed' });
+        visual(s, events, 'shot', 'enemy', text, {
+          weapon: 'energy',
+          ...(hullHit && actual.target && priorSystemIntegrity !== null && s.ship.systems[actual.target].integrity < priorSystemIntegrity ?
+            { targetSystem: actual.target, systemDisabled: priorSystemIntegrity > 0 && s.ship.systems[actual.target].integrity === 0 } : {}),
+          outcome: hullHit ? 'hit' : 'absorbed',
+        });
       } else visual(s, events, 'message', 'enemy', text);
       break;
     }
