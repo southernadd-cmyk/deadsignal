@@ -28,6 +28,7 @@ test.describe('DS05 complete vertical slice', () => {
     await twoSwitch(page, 'launch-mode');
     await twoSwitch(page, 'launch-m-slice');
     await twoSwitch(page, 'launch-start');
+    await twoSwitch(page, 'opening-skip');
     await expect(h1(page)).toHaveText('Bridge');
     await twoSwitch(page, 'br-pause');
     await twoSwitch(page, 'pa-quit');
@@ -69,6 +70,7 @@ test.describe('DS05 complete vertical slice', () => {
     await twoSwitch(page, 'launch-mode');
     await twoSwitch(page, 'launch-m-slice');
     await twoSwitch(page, 'launch-start');
+    await twoSwitch(page, 'opening-skip');
     const go = async (id: string) => void (await twoSwitch(page, id));
     await jump(page, 'kestrel', go);
     await go('ch-leave');
@@ -104,6 +106,7 @@ test.describe('DS05 complete vertical slice', () => {
     await c.go('launch-mode');
     await c.go('launch-m-slice');
     await c.go('launch-start');
+    await c.go('opening-skip');
     await jump(page, 'kestrel', c.go);
     await c.go('ch-sweep');
     await c.go('ch-pull');
@@ -146,6 +149,7 @@ test.describe('DS05 complete vertical slice', () => {
     await twoSwitch(page, 'launch-mode');
     await twoSwitch(page, 'launch-m-slice');
     await twoSwitch(page, 'launch-start');
+    await twoSwitch(page, 'opening-skip');
     await check();
     for (let i = 0; i < 4; i++) {
       await page.keyboard.press('Space');
