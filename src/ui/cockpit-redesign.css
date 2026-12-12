@@ -530,3 +530,14 @@ html.hc .panel button.act:focus-visible .act-label {color:#000 !important;}
     line-height:1.18;
   }
 }
+
+/* At truly oversized user text (e.g. 26px on a 360px screen), the decorative
+   3D subtitle and combat line would compete with the ship itself. The identical
+   complete, accessible text remains in the mission computer immediately below
+   the command deck; the scene itself must remain readable rather than clipping
+   a duplicate caption. Normal phone sizes still show their brief captions. */
+@container (max-width:16em) {
+  .scene-zone #scene-dialogue {display:none!important;}
+  .scene-overlay span#scene-subtitle {display:none!important;}
+  .scene-overlay {top:1.85rem;max-width:45%;}
+}

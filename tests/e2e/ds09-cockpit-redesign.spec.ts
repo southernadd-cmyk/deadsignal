@@ -101,6 +101,12 @@ for(const size of [
     await expect(page.locator('h1')).toHaveText('Combat — round 2');
     await expect(page.locator('#combat-hud')).toBeVisible();
     await expect(page.locator('#scene-heading')).toContainText('REPLAY');
+    if(size.width===360 && size.font===26){
+      // Oversized phone typography must not block out the ships with duplicate
+      // caption text; the same text is in the accessible mission computer.
+      await expect(page.locator('#scene-dialogue')).toBeHidden();
+      await expect(page.locator('#screen-body')).toBeVisible();
+    }
     const overlay=(await rect(page,'.scene-overlay'))!;
     const combat=(await rect(page,'#combat-hud'))!;
     expect(separated(overlay,combat)).toBe(true);
