@@ -266,14 +266,15 @@ export class App {
     this.els.status.innerHTML = view.status ?? '';
     this.els.status.hidden = !view.status;
     // Screens without a ship (title, settings) drop the HUD bar entirely.
-    this.els.layout.classList.toggle('no-hud', !view.status && !view.presentation3d);
-    this.els.layout.classList.toggle('has-3d', !!view.presentation3d);
+    const presentation = this.settings.graphicsEnabled ? view.presentation3d : undefined;
+    this.els.layout.classList.toggle('no-hud', !view.status && !presentation);
+    this.els.layout.classList.toggle('has-3d', !!presentation);
     if (view.body !== this.lastBody) {
       this.els.body.innerHTML = view.body;
       this.lastBody = view.body;
     }
     this.els.backdrop.dataset.backdrop = view.backdrop ?? 'deep_space';
-    this.stage?.show(view.presentation3d, this.settings.reducedMotion);
+    this.stage?.show(presentation, this.settings.reducedMotion);
     const hintOn = !!view.hint;
     this.els.hint.hidden = !hintOn;
     if (hintOn) this.els.hint.innerHTML = `<span class="hint-tag">Hint</span> ${esc(view.hint)}`;

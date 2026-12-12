@@ -31,6 +31,8 @@ export interface Settings {
   duckMusicDuringSpeech: boolean;
   muted: boolean;
   highContrast: boolean;
+  /** Optional 3D viewport: off keeps all text and switch actions, and avoids GPU work. */
+  graphicsEnabled: boolean;
   textSize: TextSize;
   reducedMotion: boolean;
   hints: boolean;
@@ -70,6 +72,7 @@ export function defaultSettings(prefersReducedMotion = false): Settings {
     duckMusicDuringSpeech: true,
     muted: false,
     highContrast: false,
+    graphicsEnabled: true,
     textSize: 18,
     reducedMotion: prefersReducedMotion,
     hints: true,
@@ -133,6 +136,7 @@ export function sanitizeSettings(raw: unknown, base: Settings = defaultSettings(
   bool('duckMusicDuringSpeech');
   bool('muted');
   bool('highContrast');
+  bool('graphicsEnabled');
   if (r.textSize === 18 || r.textSize === 22 || r.textSize === 26) s.textSize = r.textSize;
   bool('reducedMotion');
   bool('hints');
