@@ -32,6 +32,15 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: End-to-end tests (keyboard-emulated switches, Chromium)
         run: npm run test:e2e
+      # Preserve DS09-8 viewport screenshots and HTML report after a green UI PR
+      # so visual evaluation is possible without relying on geometry assertions.
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'pull_request'
+        with:
+          name: cockpit-visual-review
+          path: playwright-report
+          retention-days: 5
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
