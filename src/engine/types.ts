@@ -1,7 +1,7 @@
 /** Serialisable game state and action types. No DOM, no timers. */
 import type { AiMemory } from './ai';
 
-export const SCHEMA_VERSION = 7;
+export const SCHEMA_VERSION = 8;
 
 export type SystemId = 'bridge' | 'reactor' | 'weapons' | 'shields' | 'engines' | 'life_support' | 'medbay' | 'cargo';
 export const SYSTEM_IDS: SystemId[] = ['bridge', 'reactor', 'weapons', 'shields', 'engines', 'life_support', 'medbay', 'cargo'];
@@ -248,6 +248,8 @@ export interface GameState {
   /** Ids of rewards already granted (guards against duplicate rewards). */
   claimed: string[];
   recruitsTaken: string[];
+  /** CONTENT06 story flags: journal and epilogue context only (schema 8). */
+  storyFlags: string[];
 }
 
 export type GameAction =

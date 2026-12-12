@@ -281,6 +281,7 @@ export function deepValidate(x: unknown): string | null {
     strList(st.route, 'stats.route');
     strList(s.claimed, 'claimed');
     strList(s.recruitsTaken, 'recruitsTaken');
+    strList(s.storyFlags, 'storyFlags');
     return null;
   } catch (e) {
     if (e instanceof Bad) return e.message;

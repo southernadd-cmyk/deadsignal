@@ -1,10 +1,12 @@
 /** Authored encounters: requirement checks, previews and structured effects. */
-import { ENCOUNTERS, type Choice, type Effect, type EncounterDef, type Requirement, ENDINGS } from '../content/encounters';
+import { ENCOUNTERS, type Chance, type Choice, type Effect, type EncounterDef, type Requirement, type SkillCheck, ENDINGS } from '../content/encounters';
 import { makeCrew } from '../content/crew';
-import { addHazard, changeIntegrity, changeMorale, checkDefeat, crewById, endRun, grantXp, healCrew, living, log, systemWorking, clampShip, traitActive } from './core';
+import { addHazard, changeIntegrity, changeMorale, checkDefeat, crewById, damageCrew, endRun, grantXp, healCrew, living, log, systemWorking, clampShip, traitActive } from './core';
+import { CREW_DEFS } from '../content/crew';
+import { activeGear } from './gear';
 import { startCombat } from './combat';
 import type { Rng } from './rng';
-import { SYSTEM_NAMES, type GameEvent, type GameState } from './types';
+import { SYSTEM_NAMES, type Crew, type GameEvent, type GameState } from './types';
 
 export const MAX_CREW = 6;
 
@@ -47,7 +49,56 @@ export function requirementProblem(s: GameState, r: Requirement): string | null 
       return living(s).length < MAX_CREW ? null : `The crew is full (${MAX_CREW}).`;
     case 'any':
       return r.of.some((x) => requirementProblem(s, x) === null) ? null : r.text;
+    case 'standing': {
+      const names = { authority: 'Relay Authority', haulers: 'Free Haulers', choir: 'Choir of Silence' };
+      const v = s.factionStanding[r.faction];
+      return v >= r.min ? null : `Needs ${names[r.faction]} standing ${r.min} (now ${v}).`;
+    }
+    case 'canRecruit': {
+      const def = CREW_DEFS[r.id];
+      if (!def) return 'They cannot join this crew.';
+      if (s.crew.some((c) => c.id === r.id) || s.recruitsTaken.includes(r.id)) return `${def.name} is already with you.`;
+      return living(s).length < MAX_CREW ? null : `The crew is full (${MAX_CREW}).`;
+    }
   }
+}
+
+/** Who makes a skill check: the conscious crew member with the best usable skill. */
+export function checkActor(s: GameState, check: SkillCheck): { crew: Crew | null; skill: number; qualified: boolean } {
+  let best: Crew | null = null;
+  let bestSkill = -1;
+  for (const c of s.crew) {
+    if (c.status !== 'ok') continue;
+    // Fatigue 4+ disables skill bonuses (plan §8): the skill does not count.
+    const v = c.fatigue >= 4 ? 0 : c.skills[check.skill];
+    if (v > bestSkill) {
+      best = c;
+      bestSkill = v;
+    }
+  }
+  return { crew: best, skill: Math.max(0, bestSkill), qualified: bestSkill >= check.threshold };
+}
+
+/** Success chance (0–1) for a chance, using the crew for skill checks. */
+export function chanceOf(s: GameState, ch: Chance): number {
+  if (!ch.check) return ch.p;
+  const a = checkActor(s, ch.check);
+  if (!a.crew) return 0;
+  let pct = a.qualified ? ch.check.qualified : ch.check.unqualified;
+  const g = activeGear(s, a.crew, 'skill_check_bonus');
+  if (g && g.effect.params.skill === ch.check.skill) pct = Math.min(95, pct + g.effect.params.amount);
+  return pct / 100;
+}
+
+/** Plain text for a skill check's odds, shown before choosing. */
+export function checkText(s: GameState, ch: Chance): string {
+  if (!ch.check) return '';
+  const a = checkActor(s, ch.check);
+  const skill = ch.check.skill.charAt(0).toUpperCase() + ch.check.skill.slice(1);
+  if (!a.crew) return `${skill} check: nobody conscious to try it.`;
+  const g = activeGear(s, a.crew, 'skill_check_bonus');
+  const gear = g && g.effect.params.skill === ch.check.skill ? `, +${g.effect.params.amount} from ${g.name}` : '';
+  return `${skill} check by ${a.crew.name} (${ch.check.skill} ${a.skill}, needs ${ch.check.threshold} for the better odds${gear}): ${Math.round(chanceOf(s, ch) * 100)}% success.`;
 }
 
 export function choiceProblem(s: GameState, ch: Choice): string | null {
@@ -71,7 +122,7 @@ export function choicePreview(s: GameState, ch: Choice): string {
   if (rp && s.encounter?.revealed.includes(rp.key)) {
     return (s.encounter.rolls[rp.roll] ?? 1) < rp.p ? rp.ifSuccess : rp.ifFailure;
   }
-  return ch.preview;
+  return ch.chance?.check ? `${ch.preview} ${checkText(s, ch.chance)}` : ch.preview;
 }
 
 function applyEffect(s: GameState, events: GameEvent[], e: Effect, out: string[], rng: Rng): void {
@@ -168,6 +219,21 @@ function applyEffect(s: GameState, events: GameEvent[], e: Effect, out: string[]
       break;
     case 'ending':
       break;
+    case 'crew': {
+      const who = e.target === 'allConscious' ? s.crew.filter((c) => c.status === 'ok') : living(s);
+      for (const c of who) {
+        if (e.stat === 'morale') changeMorale(s, events, c, e.delta, 'encounter');
+        else if (e.stat === 'fatigue') c.fatigue = Math.max(0, Math.min(5, c.fatigue + e.delta));
+        else if (e.delta > 0) healCrew(s, events, c, e.delta);
+        else damageCrew(s, events, c, -e.delta, 'encounter');
+      }
+      const what = e.stat === 'hp' ? 'HP' : e.stat;
+      out.push(`${e.target === 'allConscious' ? 'Conscious crew' : 'All crew'} ${what} ${e.delta > 0 ? '+' : ''}${e.delta}.`);
+      break;
+    }
+    case 'flag':
+      if (!s.storyFlags.includes(e.id)) s.storyFlags.push(e.id);
+      break;
   }
 }
 
@@ -186,9 +252,14 @@ export function choose(s: GameState, events: GameEvent[], choiceId: string, rng:
   log(s, events, `Choice: ${ch.label}.`);
   for (const e of ch.effects) if (first || e.kind === 'reveal') applyEffect(s, events, e, out, rng);
   let chanceText = '';
+  let next = ch.next;
   if (ch.chance && first) {
-    const ok = (enc.rolls[ch.chance.roll] ?? 0) < ch.chance.p;
-    chanceText = ok ? ch.chance.successText : ch.chance.failureText;
+    const p = chanceOf(s, ch.chance);
+    const ok = (enc.rolls[ch.chance.roll] ?? 0) < p;
+    if (ch.chance.check) chanceText = `${checkText(s, ch.chance).replace(/: \d+% success\.$/, '')}: ${ok ? 'success' : 'failure'}.`;
+    chanceText = [chanceText, ok ? ch.chance.successText : ch.chance.failureText].filter(Boolean).join(' ');
+    const branch = ok ? ch.chance.successNext : ch.chance.failureNext;
+    if (branch !== undefined) next = branch ?? undefined;
     for (const e of ok ? ch.chance.success : ch.chance.failure) applyEffect(s, events, e, out, rng);
   }
   clampShip(s);
@@ -212,8 +283,8 @@ export function choose(s: GameState, events: GameEvent[], choiceId: string, rng:
     enc.resultText = null;
     return null;
   }
-  if (ch.next) {
-    enc.sceneId = ch.next;
+  if (next) {
+    enc.sceneId = next;
     enc.resultText = text;
   } else {
     enc.done = true;

@@ -3,7 +3,8 @@
  * applies them. Any chance is rolled once when the encounter starts and stored in the
  * save, so reloading never re-rolls an outcome.
  */
-import type { ClueId, EndingId, FactionId, HazardKind, SystemId } from '../engine/types';
+import { PACK_ENCOUNTERS } from './packEncounters';
+import type { ClueId, EndingId, FactionId, HazardKind, SkillId, SystemId } from '../engine/types';
 
 export type Resource = 'fuel' | 'supplies' | 'scrap' | 'parts';
 
@@ -16,7 +17,11 @@ export type Requirement =
   | { kind: 'notRevealed'; key: string }
   | { kind: 'revealed'; key: string }
   | { kind: 'crewSpace' }
-  | { kind: 'any'; of: Requirement[]; text: string };
+  | { kind: 'any'; of: Requirement[]; text: string }
+  /** Faction standing at least `min` (CONTENT01/03 minStanding). */
+  | { kind: 'standing'; faction: FactionId; min: number }
+  /** The crew member can join now: known, not aboard or taken, and there is room. */
+  | { kind: 'canRecruit'; id: string };
 
 export type Effect =
   | { kind: 'res'; res: Resource; delta: number }
@@ -33,7 +38,24 @@ export type Effect =
   | { kind: 'xp'; amount: number }
   | { kind: 'reveal'; key: string }
   | { kind: 'combat'; enemy: string }
-  | { kind: 'ending'; id: EndingId };
+  | { kind: 'ending'; id: EndingId }
+  /** CONTENT01 crewDelta: one stat for every conscious (or living) crew member. */
+  | { kind: 'crew'; stat: 'morale' | 'fatigue' | 'hp'; delta: number; target: 'allConscious' | 'allLiving' }
+  /** CONTENT06 setStoryFlag: journal and epilogue context only, never a mechanical bonus. */
+  | { kind: 'flag'; id: string };
+
+/**
+ * A skill check made by the best eligible crew member (CONTENT01 `check`). The chance is
+ * worked out from the crew when the choice is shown and again when it is made, and is
+ * always stated before choosing. The roll itself is stored when the encounter starts.
+ */
+export interface SkillCheck {
+  skill: SkillId;
+  threshold: number;
+  /** Percent when the best eligible crew member has the skill at or above the threshold. */
+  qualified: number;
+  unqualified: number;
+}
 
 export interface Chance {
   roll: string;
@@ -43,6 +65,11 @@ export interface Chance {
   failure: Effect[];
   successText: string;
   failureText: string;
+  /** When set, `p` comes from the crew (see chanceOf in the engine). */
+  check?: SkillCheck;
+  /** Per-outcome next scene; `null` ends the encounter. Absent: use the choice's `next`. */
+  successNext?: string | null;
+  failureNext?: string | null;
 }
 
 export interface Choice {
@@ -60,21 +87,32 @@ export interface Choice {
   next?: string;
   /** Choice is listed only if these hold (used for follow-up options, not to hide costs). */
   showIf?: Requirement[];
+  /** Ask for confirmation before committing (CONTENT01 `confirm`). */
+  confirm?: boolean;
 }
 
 export interface Scene {
   id: string;
   speaker?: string;
+  /** Pack scenes have their own titles. */
+  title?: string;
   text: string;
   choices: Choice[];
   /** Dock scenes open the merchant. */
   shop?: boolean;
+  /** Scene art (pack encounters): shown only if the depicted crew are aboard and conscious. */
+  art?: { path: string; crew: string[]; fallback: string };
 }
 
 export interface EncounterDef {
   id: string;
   title: string;
-  category: 'salvage' | 'distress' | 'anomaly' | 'combat' | 'merchant' | 'relay';
+  category: 'salvage' | 'distress' | 'anomaly' | 'combat' | 'merchant' | 'relay' | 'rescue' | 'diplomacy' | 'crew' | 'engineering' | 'medical' | 'signal';
+  /** Content pack (c01, c03, c06) for pack encounters; absent for the authored slice. */
+  pack?: string;
+  /** Sectors the encounter may appear in (CONTENT keys, e.g. the_drift). */
+  sectorIds?: string[];
+  weight?: number;
   art: string;
   backdrop: 'deep_space' | 'nebula' | 'relay_field';
   /** Rolls made when the encounter starts. */
@@ -87,7 +125,7 @@ export interface EncounterDef {
 
 const LEAVE_TEXT = 'You log the location and move on.';
 
-export const ENCOUNTERS: Record<string, EncounterDef> = {
+const AUTHORED: Record<string, EncounterDef> = {
   derelict_kestrel: {
     id: 'derelict_kestrel',
     title: 'Wreck of the Kestrel',
@@ -417,6 +455,9 @@ export const ENCOUNTERS: Record<string, EncounterDef> = {
     },
   },
 };
+
+/** Authored slice encounters plus the pack encounters (CONTENT01/03/06, campaign only). */
+export const ENCOUNTERS: Record<string, EncounterDef> = { ...AUTHORED, ...PACK_ENCOUNTERS };
 
 export const ENDINGS: Record<EndingId, { title: string; text: string }> = {
   restore: {

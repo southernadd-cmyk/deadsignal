@@ -87,6 +87,11 @@ export function migrate(s: GameState): GameState {
     s.equipment.gearUsed ??= [];
     s.schemaVersion = 7;
   }
+  if (s.schemaVersion < 8) {
+    // 7 → 8 (DS07c-1): no story flags yet.
+    s.storyFlags ??= [];
+    s.schemaVersion = 8;
+  }
   return s;
 }
 
