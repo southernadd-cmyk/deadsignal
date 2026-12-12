@@ -106,6 +106,24 @@ Upgrades are live alongside weapons and modules. Consumables and gear are still 
 - **Saves.** Schema 6 adds `equipment.upgrades`, `equipment.discountSectors` and `combat.upgradeUsed`. Older saves migrate with no upgrades and base caps.
 - **Not done yet:** balance simulations.
 
+## Consumables (DS07b-4, CONTENT04)
+
+Consumables are live. Only gear is still data only.
+
+- **Shared rules.** One function (`applyConsumable`) serves both the bridge action `USE_ITEM` and the combat order `{ kind: 'item' }`. It removes exactly one unit together with the effect. It refuses no-op uses: full hull, oxygen, shield or morale, an unhurt target, no fatigue, an undamaged room, or a hazard that isn't there. It never targets the dead. No consumable gives scrap, fuel or parts, so there is no arbitrage.
+- **Phases.** Bridge-only items (hull patches, comfort ration, rest pack) work on the bridge only. They are free and never advance the turn, jump or upkeep, and they need someone conscious. Combat-only items (shield charge, fire and breach capsules) work in combat only. "Either" items work in both, but not in encounter or dock scenes.
+- **Combat.** An item costs its CP and needs a conscious operator with no other order this round, and only one item can be used per round. The unit is spent only on commit. Preview, undo and reload spend nothing. If the plan is no longer valid at commit, for example because shields lost power, the commit is refused and nothing is spent.
+- **Specific rules.**
+  - Emergency oxygen ignores life support.
+  - Shield Charge needs working, powered shields.
+  - The integrity kit cannot restore a destroyed reactor in combat, though the crew's emergency repair can. On the bridge it can.
+  - Heal kits can revive incapacitated crew.
+  - Morale and fatigue stay within 0 to 5.
+- **Stock and stacks.** Docks stock 2 of their consumable. You can carry at most 3 of any one item, and the 8-item hold still applies. The validator rejects stacks over 3.
+- **UI.** The bridge gets a "Use an item (N)" key only when something is usable there. Inside it, items that need a target open a list of crew or rooms, and every use opens a confirmation showing the effect and the count change. In combat, items sit under Ship operations as "Use an item (N)". **The operator is picked automatically**: the first conscious crew member with no order yet this round, and every key names them ("by Mara Venn"). This saves a scanning level per item. If nobody is free, the keys say so. Unusable items are disabled with a reason and the scanner skips them.
+- **Saves.** No schema change: items already live in `equipment.cargo`. Queued `item` orders are validated.
+- **Not done yet:** balance simulations, and gear.
+
 ## Cockpit HUD (UI overhaul)
 
 The first UI read as a web page, so the owner asked for an overhaul and chose the cockpit HUD direction (mock-up: `design/cockpit-hud-mockup.html`).

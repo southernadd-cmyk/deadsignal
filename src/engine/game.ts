@@ -6,6 +6,7 @@
  */
 import { buyItem, freshEquipment, installItem, removeModule, removeUpgrade, sellItem } from './equipment';
 import { poweredUpgrade } from './upgrades';
+import { applyConsumable } from './consumables';
 import { CREW_DEFS, PERKS, STARTING_CREW, makeCrew } from '../content/crew';
 import { SECTORS } from '../content/sectors';
 import { canQueue, commitRound, cpUsed } from './combat';
@@ -331,6 +332,11 @@ function apply(s: GameState, a: GameAction, events: GameEvent[], rng: Rng): stri
       return sellItem(s, events, a.itemId, shopOpen);
     case 'INSTALL_ITEM':
       return installItem(s, events, a.itemId, shopOpen);
+    case 'USE_ITEM': {
+      if (s.phase !== 'bridge') return s.phase === 'combat' ? 'In combat, use items as an order (Ship operations).' : 'Items can be used from the bridge.';
+      if (!conscious(s).length) return 'Nobody is conscious to use it.';
+      return applyConsumable(s, events, a.itemId, { targetId: a.targetId, system: a.system }, 'bridge');
+    }
     case 'REMOVE_ITEM':
       return a.slot === 'upgrade' ? removeUpgrade(s, events, a.itemId, shopOpen) : removeModule(s, events, shopOpen);
     case 'PAY_DEBT': {

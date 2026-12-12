@@ -138,6 +138,7 @@ export function buyItemProblem(s: GameState, itemId: string, shopOpen: ShopCheck
   if (s.debt) return `Pay your ${s.debt} scrap tow debt first.`;
   if ((dockStock(s)[itemId] ?? 0) < 1) return 'Sold out here.';
   if (cargoUnits(s) >= LIMITS.unequippedItemUnits) return `The hold is full (${LIMITS.unequippedItemUnits} items). Sell something first.`;
+  if (item.category === 'consumable' && (s.equipment.cargo[itemId] ?? 0) >= LIMITS.maxConsumableStack) return `You can carry at most ${LIMITS.maxConsumableStack} ${item.name}.`;
   if (s.inventory.scrap < item.priceScrap) return `Costs ${item.priceScrap} scrap (you have ${s.inventory.scrap}).`;
   return null;
 }

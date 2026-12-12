@@ -3,8 +3,8 @@
  * imported unchanged and validated at load.
  *
  * The pack asks for incremental integration: a category is only offered in game once its
- * effect handlers and UI are tested. DS07b-1 enabled weapons, DS07b-2 utility modules and
- * DS07b-3 ship upgrades;
+ * effect handlers and UI are tested. DS07b-1 enabled weapons, DS07b-2 utility modules,
+ * DS07b-3 ship upgrades and DS07b-4 consumables;
  * the other categories stay in the data but are never stocked, bought or shown until
  * their own milestone.
  */
@@ -103,6 +103,30 @@ export interface UpgradeParams {
   initialFill?: number;
 }
 
+export type ConsumableKind =
+  | 'hull_restore'
+  | 'oxygen_restore'
+  | 'heal'
+  | 'morale_restore'
+  | 'fatigue_reduce'
+  | 'repair_integrity'
+  | 'clear_fire'
+  | 'clear_breach'
+  | 'shield_restore';
+
+export const CONSUMABLE_KINDS: readonly ConsumableKind[] = [
+  'hull_restore', 'oxygen_restore', 'heal', 'morale_restore', 'fatigue_reduce',
+  'repair_integrity', 'clear_fire', 'clear_breach', 'shield_restore',
+];
+
+export interface ConsumableParams {
+  amount: number;
+  /** bridge: outside combat only; combat: in combat only; either: both. */
+  phase: 'bridge' | 'combat' | 'either';
+  /** Command points in combat (0 for bridge-only items). */
+  cp: number;
+}
+
 export interface ItemDef {
   id: string;
   name: string;
@@ -136,8 +160,13 @@ export interface UpgradeDef extends ItemDef {
   effect: { kind: UpgradeKind; params: UpgradeParams };
 }
 
+export interface ConsumableDef extends ItemDef {
+  category: 'consumable';
+  effect: { kind: ConsumableKind; params: ConsumableParams };
+}
+
 /** Categories that are live in game. Others are data only until their milestone. */
-export const ENABLED_CATEGORIES: readonly ItemCategory[] = ['weapon', 'module', 'upgrade'];
+export const ENABLED_CATEGORIES: readonly ItemCategory[] = ['weapon', 'module', 'upgrade', 'consumable'];
 
 export const LIMITS = pack.limits as {
   weaponSlots: number;
@@ -165,6 +194,10 @@ export const MODULES: Record<string, ModuleDef> = Object.fromEntries(
 
 export const UPGRADES: Record<string, UpgradeDef> = Object.fromEntries(
   Object.values(ITEMS).filter((i): i is UpgradeDef => i.category === 'upgrade').map((u) => [u.id, u]),
+);
+
+export const CONSUMABLES: Record<string, ConsumableDef> = Object.fromEntries(
+  Object.values(ITEMS).filter((i): i is ConsumableDef => i.category === 'consumable').map((c) => [c.id, c]),
 );
 
 export function isEnabled(item: ItemDef): boolean {
@@ -221,6 +254,14 @@ export function validateEquipment(items: ItemDef[] = pack.items as unknown as It
       if (!Number.isInteger(u.amount) || u.amount < 1) errs.push(`${p}: amount must be at least 1`);
       if (u.power !== undefined && (!Number.isInteger(u.power) || u.power < 1 || u.power > 2)) errs.push(`${p}: power must be 1 or 2`);
       if (u.initialFill !== undefined && u.initialFill !== 0) errs.push(`${p}: new capacity must start empty`);
+    }
+    if (i.category === 'consumable') {
+      const c = i.effect.params as unknown as ConsumableParams;
+      if (!CONSUMABLE_KINDS.includes(i.effect.kind as ConsumableKind)) errs.push(`${p}: unknown consumable effect ${i.effect.kind}`);
+      if (!['bridge', 'combat', 'either'].includes(c.phase)) errs.push(`${p}: phase must be bridge, combat or either`);
+      if (c.phase === 'bridge' ? c.cp !== 0 : c.cp < 1 || c.cp > 2) errs.push(`${p}: cp must be 0 for bridge items and 1–2 for combat items`);
+      if (!Number.isInteger(c.amount) || c.amount < 1) errs.push(`${p}: amount must be at least 1`);
+      if (i.effect.kind === 'hull_restore' && c.phase !== 'bridge') errs.push(`${p}: hull restore is bridge only`);
     }
   }
   if (!ids.has(STARTING_WEAPON) || ITEMS[STARTING_WEAPON]?.category !== 'weapon') errs.push('starting weapon is not a weapon');

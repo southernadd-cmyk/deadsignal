@@ -3,14 +3,15 @@ import { type MenuNode, action, group } from '../../access/menu';
 import { ENCOUNTERS, ENDINGS } from '../../content/encounters';
 import { PERKS, TRAITS } from '../../content/crew';
 import { SECTORS } from '../../content/sectors';
-import { allHazards, freePower, maxPowerFor, reactorCapacity, powerUsed, shieldCap, systemWorking } from '../../engine/core';
+import { allHazards, freePower, maxPowerFor, living, reactorCapacity, powerUsed, shieldCap, systemWorking } from '../../engine/core';
 import { choicePreview, choiceProblem, encounterDef, visibleChoices } from '../../engine/encounter';
 import { DOCK_RECRUIT, PRICES, purchaseCost, shopPrice, stockLeft, TOW } from '../../engine/game';
 import { baseWeaponDamage, cargoUnits, dockStock, installedModule, installedWeapon, moduleSummary, upgradeSummary, upgradeSwapTarget, weaponSummary } from '../../engine/equipment';
 import { installedUpgrades, reactorBonus, upgradeAmount, upgradeOf } from '../../engine/upgrades';
-import { ITEMS, LIMITS, isEnabled, type ItemDef, type ModuleDef, type UpgradeDef, type WeaponDef } from '../../content/equipment';
+import { ITEMS, LIMITS, isEnabled, type ConsumableDef, type ItemDef, type ModuleDef, type UpgradeDef, type WeaponDef } from '../../content/equipment';
+import { consumableSummary, targetKind, usableConsumables } from '../../engine/consumables';
 import { previewJump, strandedState, jumpFuelCost, isDockHere, thrustersProblem } from '../../engine/travel';
-import { type Difficulty, type GameState, type PerkId, type SkillId, POWERED, SKILLS, STATIONS, STATION_ROLE, SYSTEM_IDS, SYSTEM_NAMES } from '../../engine/types';
+import { type Difficulty, type GameState, type PerkId, type SkillId, type SystemId, POWERED, SKILLS, STATIONS, STATION_ROLE, SYSTEM_IDS, SYSTEM_NAMES } from '../../engine/types';
 import { CREW_DEFS } from '../../content/crew';
 import { SaveStore, type SlotKind } from '../../storage/save';
 import type { App, ScreenFn, ScreenView } from '../app';
@@ -235,6 +236,8 @@ function bridgeScreen(app: App): ScreenView {
       confirm: { title: 'Call the emergency tow?', body: `This can be done only once per run. You gain ${TOW.fuel} fuel and pay ${TOW.scrap} scrap (any shortfall becomes debt at the next dock).`, confirmLabel: 'Call the tow' },
     }));
   }
+  const items = usableConsumables(s, 'bridge');
+  if (items.length) menu.push(bridgeItemsMenu(app, items));
   menu.push(action('br-pause', 'Pause menu', () => setView(app, 'pause'), { description: 'Settings, save and quit.' }));
   return {
     id: 'game-bridge',
@@ -624,6 +627,38 @@ function dockScreen(app: App): ScreenView {
   };
 }
 
+// ------------------------------------------------------------------ consumables on the bridge
+
+function bridgeItemsMenu(app: App, items: ConsumableDef[]): MenuNode {
+  const s = session!.state;
+  const nodes = items.map((c) => {
+    const n = s.equipment.cargo[c.id];
+    const one = (id: string, label: string, target: { targetId?: string; system?: SystemId }, desc: string, what = `${label}.`) => {
+      const p = session!.problem({ type: 'USE_ITEM', itemId: c.id, ...target });
+      return action(id, label, () => act(app, { type: 'USE_ITEM', itemId: c.id, ...target }), {
+        enabled: !p,
+        disabledReason: p ?? undefined,
+        description: desc,
+        confirm: { title: `Use ${c.name}?`, body: `${what} One ${c.name} is used (${n} → ${n - 1}).`, confirmLabel: 'Use' },
+      });
+    };
+    const kind = targetKind(c);
+    const label = `${c.name} (${n})`;
+    if (kind === 'crew') {
+      return group(`it-${c.id}`, label, living(s).map((cr) => one(`it-${c.id}-${cr.id}`, `${c.name} for ${cr.name}`, { targetId: cr.id },
+        `HP ${cr.hp}/${cr.hpMax}, morale ${cr.morale}, fatigue ${cr.fatigue}${cr.status === 'down' ? ', incapacitated' : ''}.`)), consumableSummary(c));
+    }
+    if (kind) {
+      const rooms = kind === 'room' ? SYSTEM_IDS.filter((x) => s.ship.systems[x].integrity < 3) : kind === 'fire' ? s.ship.fires : s.ship.breaches;
+      return group(`it-${c.id}`, label, rooms.length
+        ? rooms.map((x) => one(`it-${c.id}-${x}`, `${c.name} on ${SYSTEM_NAMES[x]}`, { system: x }, `${SYSTEM_NAMES[x]} integrity ${s.ship.systems[x].integrity}/3.`))
+        : [action(`it-${c.id}-none`, 'Nothing to use it on', () => undefined, { enabled: false, disabledReason: kind === 'room' ? 'Nothing is damaged.' : kind === 'fire' ? 'No fires.' : 'No breaches.' })], consumableSummary(c));
+    }
+    return one(`it-${c.id}`, label, {}, consumableSummary(c), `${consumableSummary(c).split('. ')[0]}.`);
+  });
+  return group('br-items', `Use an item (${items.reduce((n, c) => n + s.equipment.cargo[c.id], 0)})`, nodes, 'Consumables from the hold. Free on the bridge.');
+}
+
 // ------------------------------------------------------------------ hardware (CONTENT04)
 
 function loadoutPanel(s: GameState): string {
@@ -653,6 +688,7 @@ function itemDetail(s: GameState, it: ItemDef): string {
     const cur = installedModule(s);
     return `${moduleSummary(it as ModuleDef)}${cur && cur.id !== it.id ? ` Replaces your ${cur.name}.` : ''}`;
   }
+  if (it.category === 'consumable') return `${consumableSummary(it as ConsumableDef)} You carry ${s.equipment.cargo[it.id] ?? 0}/${LIMITS.maxConsumableStack}.`;
   if (it.category === 'upgrade') {
     const swap = upgradeSwapTarget(s, it.id);
     return `${upgradeSummary(it as UpgradeDef)}${swap && swap !== it.id ? ` Replaces your ${ITEMS[swap].name} (same mount).` : ''}`;

@@ -35,7 +35,8 @@ import {
   systemWorking,
 } from './core';
 import { Rng } from './rng';
-import { ITEMS, MODULES, WEAPONS } from '../content/equipment';
+import { CONSUMABLES, ITEMS, MODULES, WEAPONS } from '../content/equipment';
+import { applyConsumable } from './consumables';
 import { baseWeaponDamage, installedModule, installedWeapon, moduleProblem, orderWeaponId, shotAgainst } from './equipment';
 import { retreatFuelCost, travelAlong } from './travel';
 export { retreatFuelCost };
@@ -60,6 +61,7 @@ const MARK_BONUS = 2;
 export function orderCost(o: Order): number {
   if (o.kind === 'fire') return WEAPONS[orderWeaponId(o)]?.effect.params.cp ?? 1;
   if (o.kind === 'module') return MODULES[o.module]?.effect.params.cp ?? 1;
+  if (o.kind === 'item') return Math.max(1, CONSUMABLES[o.item]?.effect.params.cp ?? 1);
   return o.kind === 'retreat' ? 2 : 1;
 }
 
@@ -183,6 +185,8 @@ interface RoundCtx {
   ionLock: boolean;
   /** A utility module order is queued (one per round). */
   moduleUsed: boolean;
+  /** A consumable order is queued (one per round). */
+  itemUsed: boolean;
   /** Incoming attack reduction from a module (replaces Brace). */
   reduce: number;
   braced: boolean;
@@ -193,7 +197,7 @@ interface RoundCtx {
 }
 
 function newCtx(): RoundCtx {
-  return { fired: false, heavyShot: false, ionLock: false, moduleUsed: false, reduce: 0, braced: false, evading: false, scanned: false, usedCrew: new Set(), retreatTo: null };
+  return { fired: false, heavyShot: false, ionLock: false, moduleUsed: false, itemUsed: false, reduce: 0, braced: false, evading: false, scanned: false, usedCrew: new Set(), retreatTo: null };
 }
 
 /**
@@ -417,6 +421,17 @@ function applyOrder(s: GameState, o: Order, ctx: RoundCtx, events: GameEvent[]):
     }
     case 'module':
       return applyModule(s, o, ctx, events);
+    case 'item': {
+      if (ctx.itemUsed) return 'Only one item can be used per round.';
+      const op = crewById(s, o.crewId);
+      if (!op || op.status !== 'ok') return 'The crew member using the item must be conscious.';
+      if (ctx.usedCrew.has(op.id)) return `${op.name} already has an order this round.`;
+      const err = applyConsumable(s, events, o.item, { targetId: o.targetId, system: o.system }, 'combat', op.name);
+      if (err) return err;
+      ctx.itemUsed = true;
+      ctx.usedCrew.add(op.id);
+      return null;
+    }
     case 'retreat': {
       const err = retreatProblem(s, o.to);
       if (err) return err;
@@ -823,6 +838,11 @@ export function orderLabel(s: GameState, o: Order): string {
       return `Treat ${crewById(s, o.patientId)?.name ?? '?'} (by ${crewById(s, o.byId)?.name ?? '?'})`;
     case 'retreat':
       return `Retreat toward ${SECTORS[s.sectorId].nodes[o.to]?.name ?? o.to}`;
+    case 'item': {
+      const it = CONSUMABLES[o.item]?.name ?? 'Item';
+      const target = o.system ? SYSTEM_NAMES[o.system] : o.targetId ? crewById(s, o.targetId)?.name : '';
+      return `${it}${target ? `: ${target}` : ''} (${crewById(s, o.crewId)?.name ?? '?'})`;
+    }
     case 'module': {
       const m = MODULES[o.module]?.name ?? 'Module';
       if (o.system) return `${m}: ${SYSTEM_NAMES[o.system]}`;

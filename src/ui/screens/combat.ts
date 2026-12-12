@@ -3,6 +3,7 @@ import { type MenuNode, action, group } from '../../access/menu';
 import { ENEMIES } from '../../content/enemies';
 import { SECTORS } from '../../content/sectors';
 import { CP_PER_ROUND, cpUsed, evadeReduction, describeIntent, isAdaptive, orderCost, orderLabel, projectRound, retreatFuelCost, visibleIntents, weaponDamage, weaponProblem } from '../../engine/combat';
+import { consumableSummary, targetKind, usableConsumables } from '../../engine/consumables';
 import { installedModule, installedWeapon, moduleProblem, moduleSummary, moduleUsesLeft, shotAgainst, weaponSummary } from '../../engine/equipment';
 import type { ModuleDef } from '../../content/equipment';
 import { allHazards, freePower, hazardLabel, maxPowerFor, shieldCap } from '../../engine/core';
@@ -113,7 +114,8 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
       queue({ kind: 'control', system: h.system, hazard: h.hazard, crewId: cr.id }, `${h.hazard === 'fire' ? 'Put out' : 'Seal'}: ${cr.name}`, `No parts needed. ${h.hazard === 'fire' ? 'Stops the 1 integrity and 1 oxygen lost each round.' : 'Stops the 2 oxygen vented each round.'}`),
     )),
   ), 'Damage control: put out fires, seal breaches.');
-  const ops = group('c-ops', hazards.length ? `Ship operations (${hazards.length} hazard${hazards.length > 1 ? 's' : ''}!)` : 'Ship operations', [...(hazards.length ? [hazardGroup] : []), divert, repair, treat], 'Power, repairs, fires, treatment.');
+  const itemsNode = combatItemsMenu(s, queue);
+  const ops = group('c-ops', hazards.length ? `Ship operations (${hazards.length} hazard${hazards.length > 1 ? 's' : ''}!)` : 'Ship operations', [...(hazards.length ? [hazardGroup] : []), divert, repair, treat, ...(itemsNode ? [itemsNode] : [])], `Power, repairs, fires, treatment${itemsNode ? ', items' : ''}.`);
 
   // ---- Tactics
   const node = SECTORS[s.sectorId].nodes[s.nodeId];
@@ -272,4 +274,48 @@ function moduleMenu(s: GameState, m: ModuleDef, queue: QueueFn): MenuNode {
       return node;
     }
   }
+}
+
+/** Crew already given an order in the current plan. */
+function busyCrew(s: GameState): Set<string> {
+  const ids = new Set<string>();
+  for (const o of s.combat?.queued ?? []) {
+    if (o.kind === 'repair' || o.kind === 'control' || o.kind === 'item') ids.add(o.crewId);
+    if (o.kind === 'treat') ids.add(o.byId);
+  }
+  return ids;
+}
+
+/**
+ * Consumables as combat orders. The operator is chosen for the player: the first conscious
+ * crew member with no order yet this round (shown on every key), so using an item takes no
+ * extra scanning level. If nobody is free, the keys say so.
+ */
+function combatItemsMenu(s: GameState, queue: QueueFn): MenuNode | null {
+  const items = usableConsumables(s, 'combat');
+  if (!items.length) return null;
+  const busy = busyCrew(s);
+  const op = s.crew.find((c) => c.status === 'ok' && !busy.has(c.id)) ?? s.crew.find((c) => c.status === 'ok');
+  const opId = op?.id ?? '';
+  const by = op ? ` (by ${op.name})` : '';
+  const nodes = items.map((c) => {
+    const n = s.equipment.cargo[c.id];
+    const base = { kind: 'item' as const, item: c.id, crewId: opId };
+    const kind = targetKind(c);
+    const label = `${c.name} (${n})`;
+    const info = consumableSummary(c);
+    if (kind === 'crew') {
+      return group(`c-it-${c.id}`, label, s.crew.filter((x) => x.status !== 'dead' && x.hp < x.hpMax).map((x) =>
+        queue({ ...base, targetId: x.id }, `${c.name} on ${x.name}${by}`, `HP ${x.hp}/${x.hpMax}${x.status === 'down' ? ', incapacitated' : ''}. ${info}`),
+      ).concat(s.crew.some((x) => x.status !== 'dead' && x.hp < x.hpMax) ? [] : [action(`c-it-${c.id}-none`, 'Nobody is hurt', () => undefined, { enabled: false, disabledReason: 'Nobody is hurt.' })]), info);
+    }
+    if (kind) {
+      const rooms = kind === 'room' ? SYSTEM_IDS.filter((x) => s.ship.systems[x].integrity < 3) : kind === 'fire' ? s.ship.fires : s.ship.breaches;
+      return group(`c-it-${c.id}`, label, rooms.length
+        ? rooms.map((x) => queue({ ...base, system: x }, `${c.name} on ${SYSTEM_NAMES[x]}${by}`, `${SYSTEM_NAMES[x]} integrity ${s.ship.systems[x].integrity}/3. ${info}`))
+        : [action(`c-it-${c.id}-none`, 'Nothing to use it on', () => undefined, { enabled: false, disabledReason: kind === 'room' ? 'Nothing is damaged.' : kind === 'fire' ? 'No fires.' : 'No breaches.' })], info);
+    }
+    return queue(base, `${label}${by}`, info);
+  });
+  return group('c-items', `Use an item (${items.reduce((n, c) => n + s.equipment.cargo[c.id], 0)})`, nodes, `One item per round. Operator: ${op ? op.name : 'nobody is free'}.`);
 }

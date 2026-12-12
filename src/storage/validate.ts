@@ -3,7 +3,7 @@
  * range and reference integrity before the game trusts it, so a malformed save is shown
  * on the recovery screen instead of crashing or corrupting a run later.
  */
-import { ITEMS, LIMITS, MODULES, UPGRADES, WEAPONS } from '../content/equipment';
+import { CONSUMABLES, ITEMS, LIMITS, MODULES, UPGRADES, WEAPONS } from '../content/equipment';
 import { derivedCaps } from '../engine/upgrades';
 import { ENCOUNTERS } from '../content/encounters';
 import { ENEMIES } from '../content/enemies';
@@ -62,7 +62,7 @@ const TONES = ['info', 'good', 'bad', 'warn'] as const;
 const CLUES = ['relay_log', 'echo_map', 'crew_manifest', 'source_key'] as const;
 const STATUS = ['ok', 'down', 'dead'] as const;
 const INTENTS = ['attack', 'recharge', 'repair', 'flee'] as const;
-const ORDERS = ['fire', 'brace', 'evade', 'scan', 'divert', 'repair', 'control', 'treat', 'retreat', 'module'] as const;
+const ORDERS = ['fire', 'brace', 'evade', 'scan', 'divert', 'repair', 'control', 'treat', 'retreat', 'module', 'item'] as const;
 const FACTIONS = ['authority', 'haulers', 'choir'] as const;
 const RES = ['fuel', 'supplies', 'scrap', 'parts'] as const;
 
@@ -182,6 +182,7 @@ function combat(v: unknown): void {
     oneOf(ord.kind, ORDERS, `combat.queued[${i}].kind`);
     if (ord.weapon !== undefined && !(str(ord.weapon, `combat.queued[${i}].weapon`) in WEAPONS)) fail(`combat.queued[${i}].weapon`, 'unknown weapon');
     if (ord.kind === 'module' && !(str(ord.module, `combat.queued[${i}].module`) in MODULES)) fail(`combat.queued[${i}].module`, 'unknown module');
+    if (ord.kind === 'item' && !(str(ord.item, `combat.queued[${i}].item`) in CONSUMABLES)) fail(`combat.queued[${i}].item`, 'unknown item');
   });
   int(c.markExpiresRound, 'combat.markExpiresRound', 0);
   int(c.weaponReadyRound, 'combat.weaponReadyRound', 0);
@@ -235,7 +236,7 @@ export function deepValidate(x: unknown): string | null {
     let units = 0;
     for (const [id, n] of Object.entries(obj(eq.cargo, 'equipment.cargo'))) {
       if (!(id in ITEMS)) fail(`equipment.cargo.${id}`, 'unknown item');
-      units += int(n, `equipment.cargo.${id}`, 1);
+      units += int(n, `equipment.cargo.${id}`, 1, id in CONSUMABLES ? LIMITS.maxConsumableStack : Infinity);
     }
     if (units > LIMITS.unequippedItemUnits) fail('equipment.cargo', `more than ${LIMITS.unequippedItemUnits} items`);
     for (const [node, st] of Object.entries(obj(eq.stock, 'equipment.stock'))) {
