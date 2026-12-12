@@ -273,3 +273,24 @@ html.reduce-motion .panel .act {transition:none}
   .layout:not(.has-3d)>.panel {min-width:0;width:100%;box-sizing:border-box}
 }
 .panel .menu .act {box-sizing:border-box}
+
+/* Correct the original responsive header's two fixed columns: at 26px root
+   text the brand column consumed almost the entire phone width, stacking
+   vital signs into a tall clipped strip and leaving no scene space. */
+.layout,.layout.has-3d,.layout.no-hud {box-sizing:border-box!important}
+@media (max-width:600px) {
+  .topbar {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto auto!important;
+    align-content:start;
+    max-height:none!important;
+  }
+  .topbar .brand {grid-column:1;grid-row:1}
+  .topbar .status {grid-column:1;grid-row:2;min-width:0}
+  .topbar .vitals {grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .topbar .gauge {min-width:0!important;max-width:100%;box-sizing:border-box}
+}
+@media (min-width:601px) and (max-width:1100px) {
+  .topbar {max-height:none!important}
+}
