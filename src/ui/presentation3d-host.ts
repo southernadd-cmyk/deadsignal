@@ -1,6 +1,6 @@
 /** Mounts the 3D15 renderer onto a decorative canvas; never owns game actions. */
 import { createManagedRenderer, createWebGLRenderer, createSoftwareRenderer,
-  narrativeCameraTrack, sampleCamera, type Renderer } from '../presentation3d/index.mjs';
+  narrativeCameraTrack, sampleCamera, sampleCombat, sampleCombatCamera, type Renderer, type SceneDescriptor, type CombatDescriptor } from '../presentation3d/index.mjs';
 import type { Presentation3D } from './presentation3d';
 
 export class PresentationHost {
@@ -8,6 +8,9 @@ export class PresentationHost {
   private lastScene: Presentation3D['scene'] | null = null;
   private readonly root: HTMLElement;
   private observer: ResizeObserver | null = null;
+  private frameId: number | null = null;
+  private readonly frameMinimumMs = 1000 / 30; // capped for modest devices
+  private lastFrameMs = -Infinity;
 
   constructor(root: HTMLElement) {
     this.root = root;
@@ -20,7 +23,10 @@ export class PresentationHost {
 
   show(payload: Presentation3D | undefined, reducedMotion: boolean): void {
     this.root.hidden = !payload;
-    if (!payload) return;
+    if (!payload) {
+      this.stopAnimation();
+      return;
+    }
     this.root.querySelector<HTMLElement>('#scene-heading')!.textContent = payload.heading;
     this.root.querySelector<HTMLElement>('#scene-subtitle')!.textContent = payload.subtitle;
     const line = this.root.querySelector<HTMLElement>('#scene-dialogue')!;
@@ -29,14 +35,56 @@ export class PresentationHost {
     if (!this.renderer) this.mount();
     if (!this.renderer) return;
     if (this.lastScene !== payload.scene) {
+      this.stopAnimation();
       this.lastScene = payload.scene;
       this.renderer.setScene(payload.scene);
-      // Camera tracks are presentation-only and start at their final static frame.
-      // Dialogue and choices never advance on a timer, including in reduced motion.
-      const track = narrativeCameraTrack(payload.scene);
-      if (track) this.renderer.setCamera(sampleCamera(track, track.duration, { reducedMotion }).camera);
+      if (payload.replay && payload.scene.combat) {
+        const scene = payload.scene as SceneDescriptor & { combat: CombatDescriptor };
+        if (reducedMotion) this.paintCombat(scene, scene.combat.compiled.duration, true);
+        else this.startCombatReplay(scene);
+      } else {
+        // Dialogue and choices never advance on a timer.
+        const track = narrativeCameraTrack(payload.scene);
+        if (track) this.renderer.setCamera(sampleCamera(track, track.duration, { reducedMotion }).camera);
+      }
+    } else if (payload.replay && payload.scene.combat && reducedMotion && this.frameId !== null) {
+      this.stopAnimation();
+      this.paintCombat(payload.scene as SceneDescriptor & { combat: CombatDescriptor },
+        payload.scene.combat.compiled.duration, true);
     }
     this.renderer.draw();
+  }
+
+  private paintCombat(scene: SceneDescriptor & { combat: CombatDescriptor }, elapsed: number, reducedMotion: boolean): boolean {
+    if (!this.renderer) return true;
+    const frame = sampleCombat(scene, elapsed);
+    this.renderer.setTransforms(frame.transforms);
+    this.renderer.setCamera(sampleCombatCamera(scene, frame, { reducedMotion }), false);
+    const line = this.root.querySelector<HTMLElement>('#scene-dialogue')!;
+    if (line.textContent !== frame.text) line.textContent = frame.text;
+    line.hidden = false;
+    this.renderer.draw();
+    return frame.finished;
+  }
+
+  private startCombatReplay(scene: SceneDescriptor & { combat: CombatDescriptor }): void {
+    const startedAt = performance.now();
+    const tick = (now: number) => {
+      this.frameId = null;
+      if (this.lastScene !== scene || this.root.hidden) return;
+      if (now - this.lastFrameMs >= this.frameMinimumMs) {
+        this.lastFrameMs = now;
+        if (this.paintCombat(scene, now - startedAt, false)) return;
+      }
+      this.frameId = requestAnimationFrame(tick);
+    };
+    this.frameId = requestAnimationFrame(tick);
+  }
+
+  private stopAnimation(): void {
+    if (this.frameId !== null) cancelAnimationFrame(this.frameId);
+    this.frameId = null;
+    this.lastFrameMs = -Infinity;
   }
 
   private mount(): void {
@@ -55,6 +103,7 @@ export class PresentationHost {
   }
 
   dispose(): void {
+    this.stopAnimation();
     this.observer?.disconnect();
     this.observer = null;
     this.renderer?.dispose();

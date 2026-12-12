@@ -1,5 +1,7 @@
 /** Connects the pure engine to the app: dispatch, save after every action, announce. */
 import { actionProblem, newGame, resolve, type NewGameOptions } from '../engine/game';
+import { combatVisualSnapshot } from '../engine/combat';
+import type { CombatReplayPayload } from './presentation3d';
 import type { GameAction, GameState } from '../engine/types';
 import { SaveStore, type SlotKind, wrap } from '../storage/save';
 import type { App } from './app';
@@ -8,6 +10,8 @@ export class Session {
   /** Text of the last resolved action, for replay. */
   lastReport: string[] = [];
   saveFailed = false;
+  /** Last committed round's graphics, in memory only: never written to save slots. */
+  combatReplay: CombatReplayPayload | null = null;
 
   constructor(
     public state: GameState,
@@ -29,6 +33,7 @@ export class Session {
   /** Resolve an action atomically, save, then announce. Returns true on success. */
   dispatch(a: GameAction, opts: { quiet?: boolean } = {}): boolean {
     const before = this.state;
+    const initial = a.type === 'COMMIT' ? combatVisualSnapshot(before) : null;
     const res = resolve(before, a);
     if (res.error) {
       this.app.play('blocked');
@@ -37,6 +42,16 @@ export class Session {
     }
     this.state = res.state;
     this.persist();
+    // Capture the one committed resolution; never re-run combat to animate it.
+    if (a.type === 'COMMIT' && initial && before.combat && this.app.settings.graphicsEnabled) {
+      const cues = res.events.flatMap(e => e.kind === 'visual' && e.visual ? [e.visual] : []);
+      this.combatReplay = cues.length ? {
+        key: `${before.combat.encounterKey}:${before.combat.round}`, seed: before.seed,
+        round: before.combat.round,
+        enemy: { id: before.combat.enemy.defId, name: before.combat.enemy.name },
+        initial, events: cues,
+      } : null;
+    } else this.combatReplay = null;
     const lines = res.events.filter((e) => e.kind === 'log' && (!e.voice || this.app.settings.crewVoice)).map((e) => e.text);
     this.lastReport = lines;
     const sfx = res.events.find((e) => e.kind === 'sfx')?.sfx;

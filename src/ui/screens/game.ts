@@ -23,7 +23,7 @@ import { SaveStore, type SlotKind } from '../../storage/save';
 import type { App, ScreenFn, ScreenView } from '../app';
 import { esc, paras } from '../html';
 import { Session } from '../session';
-import { livePresentation, openingPresentation } from '../presentation3d';
+import { livePresentation, openingPresentation, combatReplayPresentation } from '../presentation3d';
 import { crewCard, cutaway, goalLine, img, recentLog, routeMap, statusBar, systemsTable } from '../views';
 import { combatScreen } from './combat';
 import { hintFor } from './hints';
@@ -232,7 +232,10 @@ export const controlsPracticeScreen: ScreenFn = (app) => {
 export const playScreen: ScreenFn = (app) => {
   if (!session) return titleScreen(app);
   const s = session.state;
-  if (s.phase === 'ended') return debriefScreen(app);
+  if (s.phase === 'ended') {
+    const done = debriefScreen(app);
+    return withHint(app, done);
+  }
   const v = view(app);
   if (v === 'pause') return pauseScreen(app);
   if (s.phase === 'combat') return withHint(app, combatScreen(app, session, (a) => act(app, a)));
@@ -250,7 +253,22 @@ function withHint(app: App, v: ScreenView): ScreenView {
   if (!session) return v;
   const show = session.state.tutorial || app.settings.hints;
   if (show && app.settings.hints) v.hint = hintFor(session.state, v.id);
-  v.presentation3d = livePresentation(session.state, v, (a) => session!.problem(a));
+  // A committed round may continue on a different engine screen (victory or retreat).
+  // Display only the real resolved clip; no queued action or animation changes the reducer.
+  const clip = session.combatReplay;
+  if (clip && app.settings.graphicsEnabled) {
+    try {
+      v.presentation3d = combatReplayPresentation(clip);
+      v.menu = [...v.menu, action('replay-skip', 'Skip combat animation', () => {
+        session!.combatReplay = null;
+        app.render();
+      }, { description: 'Immediately show the current game scene. No turn or reward changes.' })];
+    } catch (err) {
+      console.warn('Combat replay unavailable; game remains playable.', err);
+      session.combatReplay = null;
+    }
+  }
+  v.presentation3d ??= livePresentation(session.state, v, (a) => session!.problem(a));
   return v;
 }
 
