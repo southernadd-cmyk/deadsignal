@@ -3,9 +3,10 @@ import { type MenuNode, action, group } from '../../access/menu';
 import { ENEMIES } from '../../content/enemies';
 import { SECTORS } from '../../content/sectors';
 import { CP_PER_ROUND, cpUsed, describeIntent, isAdaptive, orderCost, orderLabel, projectRound, retreatFuelCost, visibleIntents, weaponDamage, weaponProblem } from '../../engine/combat';
-import { installedWeapon, shotAgainst, weaponSummary } from '../../engine/equipment';
+import { installedModule, installedWeapon, moduleProblem, moduleSummary, moduleUsesLeft, shotAgainst, weaponSummary } from '../../engine/equipment';
+import type { ModuleDef } from '../../content/equipment';
 import { allHazards, freePower, hazardLabel, maxPowerFor, shieldCap } from '../../engine/core';
-import { type FireTarget, type GameAction, type Order, type PoweredSystem, POWERED, SYSTEM_IDS, SYSTEM_NAMES } from '../../engine/types';
+import { type FireTarget, type GameAction, type GameState, type Order, type PoweredSystem, POWERED, SYSTEM_IDS, SYSTEM_NAMES } from '../../engine/types';
 import type { App, ScreenView } from '../app';
 import { asset, esc } from '../html';
 import type { Session } from '../session';
@@ -67,8 +68,14 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
   ], wProblem ?? `${dmg} damage. Enemy shield ${e.shield}. ${extras}`);
 
   // ---- Defend
-  const defend = group('c-defend', 'Defend', [
+  // ---- Utility module (DS07b-2): defensive modules sit with Brace, the rest in Tactics.
+  const mod = installedModule(s);
+  const moduleNode = mod ? moduleMenu(s, mod, queue) : null;
+  const defensive = mod?.effect.kind === 'incoming_reduce';
+
+  const defend = group('c-defend', defensive ? `Defend, ${mod!.name}` : 'Defend', [
     queue({ kind: 'brace' }, 'Brace for impact', 'Reduces the next incoming attack by 3 this round.'),
+    ...(defensive && moduleNode ? [moduleNode] : []),
     queue({ kind: 'evade' }, 'Evasive manoeuvre', `Needs powered engines and a conscious pilot. Reduces incoming damage by ${s.ship.systems.engines.power >= 2 ? 3 : 2}.`),
   ]);
 
@@ -110,7 +117,8 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
 
   // ---- Tactics
   const node = SECTORS[s.sectorId].nodes[s.nodeId];
-  const tactics = group('c-tactics', 'Tactics', [
+  const tactics = group('c-tactics', mod && !defensive ? `Tactics, ${mod.name}` : 'Tactics', [
+    ...(moduleNode && !defensive ? [moduleNode] : []),
     queue({ kind: 'scan' }, 'Tactical scan', 'Reveals the next two enemy intents and marks the enemy: +2 damage on your next shot before the end of next round.'),
     group('c-retreat', 'Retreat (2 CP)', node.edges.map((ed) =>
       queue({ kind: 'retreat', to: ed.to }, `Escape toward ${SECTORS[s.sectorId].nodes[ed.to].name}`, `Costs ${retreatFuelCost(s, ed)} fuel and the jump's supplies, only if you escape. You escape at the end of the round after the enemy acts. No salvage.`),
@@ -197,4 +205,71 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
     focus: left <= 0 ? 'c-commit' : 'c-attack',
     menu: [attack, defend, ops, tactics, commit, plan],
   };
+}
+
+type QueueFn = (o: Order, label: string, description: string) => MenuNode;
+
+/**
+ * The installed module's orders. Modules with no target are one key; the rest open a list
+ * of valid targets. Every key's enabled state and reason come from the engine (canQueue),
+ * so the menu never offers an order the engine would refuse.
+ */
+function moduleMenu(s: GameState, m: ModuleDef, queue: QueueFn): MenuNode {
+  const p = m.effect.params;
+  const id = `c-mod`;
+  const left = moduleUsesLeft(s);
+  const problem = moduleProblem(s);
+  const label = `${m.name} (${left} use${left === 1 ? '' : 's'} left)`;
+  const base = { kind: 'module' as const, module: m.id };
+  const info = moduleSummary(m);
+  const targetGroup = (items: MenuNode[], empty: string): MenuNode =>
+    group(id, label, items.length ? items : [action('c-mod-none', empty, () => undefined, { enabled: false, disabledReason: empty })], problem ?? info);
+  switch (m.effect.kind) {
+    case 'repair_integrity':
+      return targetGroup(
+        SYSTEM_IDS.filter((x) => s.ship.systems[x].integrity < 3).map((x) =>
+          queue({ ...base, system: x }, `Repair ${SYSTEM_NAMES[x]} (${s.ship.systems[x].integrity}/3)`, `+${p.amount} integrity, up to 3.${p.parts ? ` Uses ${p.parts} spare part (you have ${s.inventory.parts}).` : ' No parts.'} No crew needed.`),
+        ),
+        'Nothing is damaged.',
+      );
+    case 'heal':
+      return targetGroup(
+        s.crew.filter((c) => c.status !== 'dead' && c.hp < c.hpMax).map((c) =>
+          queue({ ...base, crewId: c.id }, `Treat ${c.name} (HP ${c.hp}/${c.hpMax}${c.status === 'down' ? ', incapacitated' : ''})`, `Heals ${p.amount} HP, up to max.${c.status === 'down' ? ' Brings them back on their feet.' : ''}`),
+        ),
+        'Nobody is hurt.',
+      );
+    case 'clear_fire':
+    case 'clear_breach': {
+      const hz = m.effect.kind === 'clear_fire' ? 'fire' : 'breach';
+      const rooms = hz === 'fire' ? s.ship.fires : s.ship.breaches;
+      return targetGroup(
+        rooms.map((x) => queue({ ...base, system: x }, `${hz === 'fire' ? 'Put out the fire' : 'Seal the breach'} in ${SYSTEM_NAMES[x]}`, 'No crew or parts needed. Does not repair integrity.')),
+        hz === 'fire' ? 'No fires aboard.' : 'No breaches.',
+      );
+    }
+    case 'divert_extended': {
+      const sources: (PoweredSystem | 'reserve')[] = [...(freePower(s) > 0 ? ['reserve' as const] : []), ...POWERED.filter((x) => s.ship.systems[x].power > 0)];
+      const nm = (x: PoweredSystem | 'reserve') => (x === 'reserve' ? 'Reactor reserve' : SYSTEM_NAMES[x]);
+      return targetGroup(
+        sources.map((from) => {
+          const avail = from === 'reserve' ? freePower(s) : s.ship.systems[from].power;
+          const dests: (PoweredSystem | 'reserve')[] = [...POWERED.filter((x) => x !== from && maxPowerFor(s, x) > s.ship.systems[x].power), ...(from !== 'reserve' ? ['reserve' as const] : [])];
+          return group(`c-mod-${from}`, `From ${nm(from)} (${avail})`, dests.map((to) => {
+            const room = to === 'reserve' ? 99 : maxPowerFor(s, to) - s.ship.systems[to].power;
+            const amounts = Array.from({ length: p.amount }, (_, i) => i + 1).filter((n) => n <= avail && n <= room);
+            return group(`c-mod-${from}-${to}`, `To ${nm(to)}`, amounts.map((n) =>
+              queue({ ...base, from, to, amount: n }, `Move ${n} power`, `${nm(to)} will be at ${(to === 'reserve' ? freePower(s) : s.ship.systems[to].power) + n}.`),
+            ));
+          }));
+        }),
+        'No power to move.',
+      );
+    }
+    default: {
+      // No target: shield, decoy, plating, scanners, oxygen.
+      const node = queue(base, label, info);
+      return node;
+    }
+  }
 }

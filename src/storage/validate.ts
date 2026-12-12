@@ -3,7 +3,7 @@
  * range and reference integrity before the game trusts it, so a malformed save is shown
  * on the recovery screen instead of crashing or corrupting a run later.
  */
-import { ITEMS, LIMITS, WEAPONS } from '../content/equipment';
+import { ITEMS, LIMITS, MODULES, WEAPONS } from '../content/equipment';
 import { ENCOUNTERS } from '../content/encounters';
 import { ENEMIES } from '../content/enemies';
 import { PERKS, TRAITS } from '../content/crew';
@@ -61,7 +61,7 @@ const TONES = ['info', 'good', 'bad', 'warn'] as const;
 const CLUES = ['relay_log', 'echo_map', 'crew_manifest', 'source_key'] as const;
 const STATUS = ['ok', 'down', 'dead'] as const;
 const INTENTS = ['attack', 'recharge', 'repair', 'flee'] as const;
-const ORDERS = ['fire', 'brace', 'evade', 'scan', 'divert', 'repair', 'control', 'treat', 'retreat'] as const;
+const ORDERS = ['fire', 'brace', 'evade', 'scan', 'divert', 'repair', 'control', 'treat', 'retreat', 'module'] as const;
 const FACTIONS = ['authority', 'haulers', 'choir'] as const;
 const RES = ['fuel', 'supplies', 'scrap', 'parts'] as const;
 
@@ -180,9 +180,13 @@ function combat(v: unknown): void {
     const ord = obj(o, `combat.queued[${i}]`);
     oneOf(ord.kind, ORDERS, `combat.queued[${i}].kind`);
     if (ord.weapon !== undefined && !(str(ord.weapon, `combat.queued[${i}].weapon`) in WEAPONS)) fail(`combat.queued[${i}].weapon`, 'unknown weapon');
+    if (ord.kind === 'module' && !(str(ord.module, `combat.queued[${i}].module`) in MODULES)) fail(`combat.queued[${i}].module`, 'unknown module');
   });
   int(c.markExpiresRound, 'combat.markExpiresRound', 0);
   int(c.weaponReadyRound, 'combat.weaponReadyRound', 0);
+  int(c.markBonus, 'combat.markBonus', 0, 9);
+  int(c.moduleUses, 'combat.moduleUses', 0, 9);
+  int(c.moduleReadyRound, 'combat.moduleReadyRound', 0);
   bool(c.patchUsed, 'combat.patchUsed');
   const rw = obj(c.rewards, 'combat.rewards');
   for (const k of ['scrap', 'fuel', 'parts']) int(rw[k], `combat.rewards.${k}`, 0);
@@ -217,6 +221,7 @@ export function deepValidate(x: unknown): string | null {
     int(s.debt, 'debt', 0);
     const eq = obj(s.equipment, 'equipment');
     if (!(str(eq.weapon, 'equipment.weapon') in WEAPONS)) fail('equipment.weapon', 'unknown weapon');
+    if (eq.utility !== null && !(str(eq.utility, 'equipment.utility') in MODULES)) fail('equipment.utility', 'unknown module');
     let units = 0;
     for (const [id, n] of Object.entries(obj(eq.cargo, 'equipment.cargo'))) {
       if (!(id in ITEMS)) fail(`equipment.cargo.${id}`, 'unknown item');

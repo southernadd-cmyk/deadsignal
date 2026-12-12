@@ -34,8 +34,8 @@ import {
   systemWorking,
 } from './core';
 import { Rng } from './rng';
-import { WEAPONS } from '../content/equipment';
-import { baseWeaponDamage, installedWeapon, orderWeaponId, shotAgainst } from './equipment';
+import { ITEMS, MODULES, WEAPONS } from '../content/equipment';
+import { baseWeaponDamage, installedModule, installedWeapon, moduleProblem, orderWeaponId, shotAgainst } from './equipment';
 import { retreatFuelCost, travelAlong } from './travel';
 export { retreatFuelCost };
 import {
@@ -58,6 +58,7 @@ const MARK_BONUS = 2;
 
 export function orderCost(o: Order): number {
   if (o.kind === 'fire') return WEAPONS[orderWeaponId(o)]?.effect.params.cp ?? 1;
+  if (o.kind === 'module') return MODULES[o.module]?.effect.params.cp ?? 1;
   return o.kind === 'retreat' ? 2 : 1;
 }
 
@@ -137,6 +138,9 @@ export function startCombat(s: GameState, events: GameEvent[], enemyId: string, 
     queued: [],
     markExpiresRound: 0,
     weaponReadyRound: 0,
+    markBonus: MARK_BONUS,
+    moduleUses: 0,
+    moduleReadyRound: 0,
     patchUsed: false,
     encounterKey: `${s.runId}:${s.sectorId}:${s.nodeId}:${s.encounter?.id ?? 'combat'}`,
     ai: { ...FRESH_MEMORY },
@@ -175,6 +179,10 @@ interface RoundCtx {
   heavyShot: boolean;
   /** An ion weapon hit the hull: the enemy's interruptible attack is cancelled this round. */
   ionLock: boolean;
+  /** A utility module order is queued (one per round). */
+  moduleUsed: boolean;
+  /** Incoming attack reduction from a module (replaces Brace). */
+  reduce: number;
   braced: boolean;
   evading: boolean;
   scanned: boolean;
@@ -183,7 +191,7 @@ interface RoundCtx {
 }
 
 function newCtx(): RoundCtx {
-  return { fired: false, heavyShot: false, ionLock: false, braced: false, evading: false, scanned: false, usedCrew: new Set(), retreatTo: null };
+  return { fired: false, heavyShot: false, ionLock: false, moduleUsed: false, reduce: 0, braced: false, evading: false, scanned: false, usedCrew: new Set(), retreatTo: null };
 }
 
 /**
@@ -209,8 +217,9 @@ export function weaponDamage(s: GameState, consume = false): { dmg: number; part
   }
   const c = s.combat;
   if (c && c.markExpiresRound >= c.round) {
-    dmg += MARK_BONUS;
-    parts.push(`+${MARK_BONUS} scan mark`);
+    const bonus = c.markBonus ?? MARK_BONUS;
+    dmg += bonus;
+    parts.push(`+${bonus} mark`);
     if (consume) c.markExpiresRound = 0;
   }
   return { dmg, parts };
@@ -302,6 +311,7 @@ function applyOrder(s: GameState, o: Order, ctx: RoundCtx, events: GameEvent[]):
     case 'brace':
       if (ctx.braced) return 'Brace is already ordered this round.';
       if (ctx.heavyShot) return 'The crew is busy with a 2 CP weapon shot: Brace cannot be added.';
+      if (ctx.reduce) return 'A defensive module is already ordered: it replaces Brace.';
       ctx.braced = true;
       log(s, events, `All hands brace: the next incoming attack is reduced by ${BRACE}.`);
       return null;
@@ -322,6 +332,7 @@ function applyOrder(s: GameState, o: Order, ctx: RoundCtx, events: GameEvent[]):
       ctx.scanned = true;
       c.revealedThrough = Math.max(c.revealedThrough, c.round + 2);
       c.markExpiresRound = c.round + 1;
+      c.markBonus = MARK_BONUS;
       log(s, events, `Tactical scan: the next two enemy intents are revealed, and the enemy is marked (+${MARK_BONUS} damage on your next shot before the end of next round).`);
       return null;
     case 'divert': {
@@ -396,6 +407,8 @@ function applyOrder(s: GameState, o: Order, ctx: RoundCtx, events: GameEvent[]):
       if (!c.contributions.includes(by.id)) c.contributions.push(by.id);
       return null;
     }
+    case 'module':
+      return applyModule(s, o, ctx, events);
     case 'retreat': {
       const err = retreatProblem(s, o.to);
       if (err) return err;
@@ -405,6 +418,106 @@ function applyOrder(s: GameState, o: Order, ctx: RoundCtx, events: GameEvent[]):
       return null;
     }
   }
+}
+
+/**
+ * A utility module order (DS07b-2). Every check runs here, so the menu, the preview and the
+ * commit share one set of rules. Uses, cooldown and parts are spent only on the real commit
+ * (on the preview's copy otherwise). Drone work gives no crew bonuses or XP.
+ */
+function applyModule(s: GameState, o: Order & { kind: 'module' }, ctx: RoundCtx, events: GameEvent[]): string | null {
+  const c = s.combat!;
+  const sys = s.ship.systems;
+  const m = installedModule(s);
+  if (!m || m.id !== o.module) return `That order is for ${ITEMS[o.module]?.name ?? 'another module'}, which is not installed.`;
+  if (ctx.moduleUsed) return `${m.name} can be used only once per round.`;
+  const mp = moduleProblem(s);
+  if (mp) return mp;
+  const p = m.effect.params;
+  let text = '';
+  switch (m.effect.kind) {
+    case 'repair_integrity': {
+      if (!o.system) return 'Choose a room to repair.';
+      const target = sys[o.system];
+      if (o.system === 'reactor' && target.integrity <= 0) return `${m.name} cannot repair a destroyed reactor. A crew emergency repair still can.`;
+      if (target.integrity >= SYSTEM_MAX_INTEGRITY) return `${SYSTEM_NAMES[o.system]} is not damaged.`;
+      changeIntegrity(s, events, o.system, p.amount);
+      text = `${m.name} repairs ${SYSTEM_NAMES[o.system]}.`;
+      break;
+    }
+    case 'shield_restore': {
+      if (!systemWorking(s, 'shields')) return 'Shields must be working and powered.';
+      const cap = shieldCap(s);
+      if (s.ship.shield >= cap) return `Shields are already full (${s.ship.shield}/${cap}).`;
+      const before = s.ship.shield;
+      s.ship.shield = Math.min(cap, s.ship.shield + p.amount);
+      text = `${m.name} restores shields ${before} → ${s.ship.shield}.`;
+      break;
+    }
+    case 'incoming_reduce':
+      if (ctx.braced) return `${m.name} replaces Brace: undo Brace first.`;
+      if (ctx.reduce) return 'A defensive module is already ordered.';
+      ctx.reduce = p.amount;
+      text = `${m.name} is ready: the enemy's attack this round is reduced by ${p.amount}.`;
+      break;
+    case 'scan_extended':
+      c.revealedThrough = Math.max(c.revealedThrough, c.round + p.amount);
+      text = `${m.name}: the next ${p.amount} enemy intents are revealed.`;
+      break;
+    case 'oxygen_restore': {
+      if (s.ship.oxygen >= s.ship.oxygenMax) return `Oxygen is already full (${s.ship.oxygen}/${s.ship.oxygenMax}).`;
+      const before = s.ship.oxygen;
+      s.ship.oxygen = Math.min(s.ship.oxygenMax, s.ship.oxygen + p.amount);
+      text = `${m.name} restores oxygen ${before} → ${s.ship.oxygen}.`;
+      break;
+    }
+    case 'heal': {
+      const pt = o.crewId ? crewById(s, o.crewId) : undefined;
+      if (!pt || pt.status === 'dead') return 'Choose a living crew member.';
+      if (pt.hp >= pt.hpMax) return `${pt.name} is not hurt.`;
+      log(s, events, `${m.name} treats ${pt.name}.`);
+      healCrew(s, events, pt, p.amount);
+      break;
+    }
+    case 'mark':
+      c.markExpiresRound = c.round + 1;
+      c.markBonus = p.amount;
+      text = `${m.name} marks the enemy: +${p.amount} damage on your next shot before the end of next round. This replaces any earlier mark.`;
+      break;
+    case 'clear_fire':
+    case 'clear_breach': {
+      const hz = m.effect.kind === 'clear_fire' ? 'fire' : 'breach';
+      if (!o.system) return `Choose a room with a ${hz}.`;
+      if (!hasHazard(s, o.system, hz)) return `There is no ${hazardLabel(o.system, hz).toLowerCase()}.`;
+      clearHazard(s, events, o.system, hz, m.name);
+      break;
+    }
+    case 'divert_extended': {
+      const { from, to, amount = 0 } = o;
+      if (!from || !to) return 'Choose where power comes from and goes to.';
+      if (from === to) return 'Choose two different systems.';
+      if (amount < 1 || amount > p.amount) return `${m.name} moves 1 to ${p.amount} power.`;
+      const avail = from === 'reserve' ? freePower(s) : sys[from].power;
+      if (avail < amount) return from === 'reserve' ? 'Not enough free reactor power.' : `${SYSTEM_NAMES[from]} has only ${avail} power.`;
+      if (to !== 'reserve') {
+        if (sys[to].integrity <= 0) return `${SYSTEM_NAMES[to]} is destroyed and cannot take power.`;
+        const room = maxPowerFor(s, to) - sys[to].power;
+        if (room < amount) return `${SYSTEM_NAMES[to]} can take only ${room} more power.`;
+      }
+      if (from !== 'reserve') sys[from].power -= amount;
+      if (to !== 'reserve') sys[to].power += amount;
+      text = `${m.name} moves ${amount} power from ${from === 'reserve' ? 'reactor reserve' : SYSTEM_NAMES[from]} to ${to === 'reserve' ? 'reactor reserve' : SYSTEM_NAMES[to]}.`;
+      break;
+    }
+  }
+  ctx.moduleUsed = true;
+  c.moduleUses += 1;
+  if (p.cooldown) c.moduleReadyRound = c.round + 1 + p.cooldown;
+  if (p.parts) s.inventory.parts -= p.parts;
+  const left = p.usesPerCombat - c.moduleUses;
+  text += `${text ? ' ' : `${m.name} used. `}${left} use${left === 1 ? '' : 's'} left this fight.${p.parts ? ` Used ${p.parts} spare part.` : ''}`;
+  log(s, events, text.trim(), 'good');
+  return null;
 }
 
 export function retreatProblem(s: GameState, to: string): string | null {
@@ -490,6 +603,11 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
         const r = Math.min(dmg, BRACE);
         dmg -= r;
         notes.push(`brace −${r}`);
+      }
+      if (ctx.reduce) {
+        const r = Math.min(dmg, ctx.reduce);
+        dmg -= r;
+        notes.push(`${installedModule(s)?.name ?? 'module'} −${r}`);
       }
       if (ctx.evading && systemWorking(s, 'engines')) {
         const r = Math.min(dmg, s.ship.systems.engines.power >= 2 ? 3 : 2);
@@ -677,6 +795,13 @@ export function orderLabel(s: GameState, o: Order): string {
       return `Treat ${crewById(s, o.patientId)?.name ?? '?'} (by ${crewById(s, o.byId)?.name ?? '?'})`;
     case 'retreat':
       return `Retreat toward ${SECTORS[s.sectorId].nodes[o.to]?.name ?? o.to}`;
+    case 'module': {
+      const m = MODULES[o.module]?.name ?? 'Module';
+      if (o.system) return `${m}: ${SYSTEM_NAMES[o.system]}`;
+      if (o.crewId) return `${m}: ${crewById(s, o.crewId)?.name ?? '?'}`;
+      if (o.from && o.to) return `${m}: ${o.amount} power ${o.from === 'reserve' ? 'reserve' : SYSTEM_NAMES[o.from]} → ${o.to === 'reserve' ? 'reserve' : SYSTEM_NAMES[o.to]}`;
+      return m;
+    }
   }
 }
 

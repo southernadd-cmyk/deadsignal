@@ -74,7 +74,7 @@ describe('CONTENT04 pack', () => {
 describe('baseline unchanged', () => {
   it('a new game has the Pulse Laser and an empty hold', () => {
     const s = newGame({ seed: 1, difficulty: 'standard' });
-    expect(s.equipment).toEqual({ weapon: 'pulse_laser', cargo: {}, stock: {} });
+    expect(s.equipment).toEqual({ weapon: 'pulse_laser', utility: null, cargo: {}, stock: {} });
     expect(s.schemaVersion).toBe(SCHEMA_VERSION);
   });
   it('training raider first round: Fire (no weapon id) at weapons + Brace gives the original result', () => {
@@ -252,12 +252,11 @@ describe('ion weapons', () => {
 });
 
 describe('dock stock', () => {
-  it('only enabled categories are stocked (weapons for now), from this sector, 1 unit each', () => {
+  it('only enabled categories are stocked (one weapon and one module), from this sector, 1 unit each', () => {
     const s = docked();
     const st = dockStock(s);
-    expect(Object.keys(st)).toHaveLength(1);
+    expect(Object.keys(st).map((id) => ITEMS[id].category)).toEqual(['weapon', 'module']);
     for (const [id, n] of Object.entries(st)) {
-      expect(ITEMS[id].category).toBe('weapon');
       expect(ITEMS[id].sectorIds).toContain('the_drift');
       expect(n).toBe(1);
     }
@@ -294,7 +293,7 @@ describe('buying, selling, installing', () => {
     const id = stocked(s);
     expect(resolve(s, { type: 'BUY_ITEM', itemId: id }).error).toMatch(/Costs/);
     expect(resolve(docked(99), { type: 'BUY_ITEM', itemId: 'phase_lance' }).error).toMatch(/Sold out/);
-    expect(resolve(docked(99), { type: 'BUY_ITEM', itemId: 'repair_drone' }).error).toMatch(/not sold here/);
+    expect(resolve(docked(99), { type: 'BUY_ITEM', itemId: 'field_patch' }).error).toMatch(/not sold here/);
     const d = docked(99);
     d.debt = 3;
     expect(resolve(d, { type: 'BUY_ITEM', itemId: id }).error).toMatch(/debt/);

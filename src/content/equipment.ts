@@ -3,10 +3,15 @@
  * imported unchanged and validated at load.
  *
  * The pack asks for incremental integration: a category is only offered in game once its
- * effect handlers and UI are tested. DS07b-1 enables weapons; the other categories stay
- * in the data but are never stocked, bought or shown until their own milestone.
+ * effect handlers and UI are tested. DS07b-1 enabled weapons and DS07b-2 utility modules;
+ * the other categories stay in the data but are never stocked, bought or shown until
+ * their own milestone.
  */
 import pack from '../../content/dead-signal/equipment.content04.json' with { type: 'json' };
+
+/** Ship systems, kept here so the content layer does not import the engine. */
+const SYSTEM_KEYS = ['bridge', 'weapons', 'engines', 'shields', 'life_support', 'reactor', 'medbay', 'cargo'];
+const POWERED_KEYS = ['weapons', 'engines', 'shields', 'life_support', 'medbay'];
 
 export type ItemCategory = 'weapon' | 'module' | 'upgrade' | 'consumable' | 'gear';
 export type Rarity = 'common' | 'uncommon' | 'rare';
@@ -32,6 +37,40 @@ export interface WeaponParams {
   ion: boolean;
 }
 
+export type ModuleKind =
+  | 'repair_integrity'
+  | 'shield_restore'
+  | 'incoming_reduce'
+  | 'scan_extended'
+  | 'oxygen_restore'
+  | 'heal'
+  | 'mark'
+  | 'clear_fire'
+  | 'clear_breach'
+  | 'divert_extended';
+
+export const MODULE_KINDS: readonly ModuleKind[] = [
+  'repair_integrity', 'shield_restore', 'incoming_reduce', 'scan_extended', 'oxygen_restore',
+  'heal', 'mark', 'clear_fire', 'clear_breach', 'divert_extended',
+];
+
+export interface ModuleParams {
+  /** Command points per use. */
+  cp: number;
+  /** Host system: needs integrity of at least `minIntegrity` (default 1). */
+  system: string;
+  minIntegrity?: number;
+  /** System whose allocated power must reach `power` (a threshold, not a cost); null = none. */
+  powerSystem: string | null;
+  power: number;
+  /** Spare parts per use (default 0). */
+  parts?: number;
+  amount: number;
+  /** Rounds unavailable after a use (1 = skips the next round). */
+  cooldown: number;
+  usesPerCombat: number;
+}
+
 export interface ItemDef {
   id: string;
   name: string;
@@ -53,8 +92,13 @@ export interface WeaponDef extends ItemDef {
   effect: { kind: 'attack'; params: WeaponParams };
 }
 
+export interface ModuleDef extends ItemDef {
+  category: 'module';
+  effect: { kind: ModuleKind; params: ModuleParams };
+}
+
 /** Categories that are live in game. Others are data only until their milestone. */
-export const ENABLED_CATEGORIES: readonly ItemCategory[] = ['weapon'];
+export const ENABLED_CATEGORIES: readonly ItemCategory[] = ['weapon', 'module'];
 
 export const LIMITS = pack.limits as {
   weaponSlots: number;
@@ -74,6 +118,10 @@ export const ITEMS: Record<string, ItemDef> = Object.fromEntries((pack.items as 
 
 export const WEAPONS: Record<string, WeaponDef> = Object.fromEntries(
   Object.values(ITEMS).filter((i): i is WeaponDef => i.category === 'weapon').map((w) => [w.id, w]),
+);
+
+export const MODULES: Record<string, ModuleDef> = Object.fromEntries(
+  Object.values(ITEMS).filter((i): i is ModuleDef => i.category === 'module').map((m) => [m.id, m]),
 );
 
 export function isEnabled(item: ItemDef): boolean {
@@ -108,6 +156,21 @@ export function validateEquipment(items: ItemDef[] = pack.items as unknown as It
       if (typeof w.ion !== 'boolean') errs.push(`${p}: ion must be true/false`);
       if (w.ion && w.systemDamage !== 0) errs.push(`${p}: ion weapons never damage systems`);
     }
+    if (i.category === 'module') {
+      const m = i.effect.params as unknown as ModuleParams;
+      if (!MODULE_KINDS.includes(i.effect.kind as ModuleKind)) errs.push(`${p}: unknown module effect ${i.effect.kind}`);
+      if (i.slot !== 'utility') errs.push(`${p}: modules go in the utility slot`);
+      if (![1, 2].includes(m.cp)) errs.push(`${p}: cp must be 1 or 2`);
+      if (!SYSTEM_KEYS.includes(m.system)) errs.push(`${p}: unknown host system ${m.system}`);
+      if (m.powerSystem !== null && !POWERED_KEYS.includes(m.powerSystem)) errs.push(`${p}: power system must be a powered system or null`);
+      if (m.powerSystem === null && m.power !== 0) errs.push(`${p}: power must be 0 with no power system`);
+      for (const k of ['power', 'amount', 'cooldown', 'usesPerCombat'] as const) {
+        if (!Number.isInteger(m[k]) || m[k] < 0) errs.push(`${p}: ${k} must be a whole number of 0 or more`);
+      }
+      if (m.amount < 1 || m.usesPerCombat < 1) errs.push(`${p}: amount and uses must be at least 1`);
+      if (m.parts !== undefined && (!Number.isInteger(m.parts) || m.parts < 0)) errs.push(`${p}: parts must be 0 or more`);
+      if (m.minIntegrity !== undefined && (!Number.isInteger(m.minIntegrity) || m.minIntegrity < 1 || m.minIntegrity > 3)) errs.push(`${p}: minIntegrity must be 1 to 3`);
+    }
   }
   if (!ids.has(STARTING_WEAPON) || ITEMS[STARTING_WEAPON]?.category !== 'weapon') errs.push('starting weapon is not a weapon');
   const pl = WEAPONS.pulse_laser?.effect.params;
@@ -116,4 +179,5 @@ export function validateEquipment(items: ItemDef[] = pack.items as unknown as It
 }
 
 const problems = validateEquipment();
+
 if (problems.length) throw new Error(`CONTENT04 equipment pack is invalid:\n${problems.join('\n')}`);

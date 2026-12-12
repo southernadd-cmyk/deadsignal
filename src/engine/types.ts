@@ -1,7 +1,7 @@
 /** Serialisable game state and action types. No DOM, no timers. */
 import type { AiMemory } from './ai';
 
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 5;
 
 export type SystemId = 'bridge' | 'reactor' | 'weapons' | 'shields' | 'engines' | 'life_support' | 'medbay' | 'cargo';
 export const SYSTEM_IDS: SystemId[] = ['bridge', 'reactor', 'weapons', 'shields', 'engines', 'life_support', 'medbay', 'cargo'];
@@ -130,7 +130,17 @@ export type Order =
   | { kind: 'repair'; system: SystemId; crewId: string }
   | { kind: 'control'; system: SystemId; hazard: HazardKind; crewId: string }
   | { kind: 'treat'; patientId: string; byId: string }
-  | { kind: 'retreat'; to: string };
+  | { kind: 'retreat'; to: string }
+  /** Use the installed utility module (schema 5). Targets depend on the module's effect. */
+  | {
+      kind: 'module';
+      module: string;
+      system?: SystemId;
+      crewId?: string;
+      from?: PoweredSystem | 'reserve';
+      to?: PoweredSystem | 'reserve';
+      amount?: number;
+    };
 
 export interface EnemyState {
   defId: string;
@@ -157,6 +167,11 @@ export interface CombatState {
   markExpiresRound: number; // 0 = no mark
   /** The installed weapon cannot fire before this round (cooldown; schema 4). */
   weaponReadyRound: number;
+  /** Damage bonus of the current mark: 2 from a tactical scan, more from a targeting module (schema 5). */
+  markBonus: number;
+  /** Utility module uses this fight, and the round it is next ready (schema 5). */
+  moduleUses: number;
+  moduleReadyRound: number;
   patchUsed: boolean;
   rewards: { scrap: number; fuel: number; parts: number };
   /** Report of the last resolved round, for display and replay. */
@@ -250,6 +265,7 @@ export type GameAction =
   | { type: 'BUY_ITEM'; itemId: string }
   | { type: 'SELL_ITEM'; itemId: string }
   | { type: 'INSTALL_ITEM'; itemId: string }
+  | { type: 'REMOVE_ITEM'; slot: 'utility' }
   | { type: 'QUEUE'; order: Order }
   | { type: 'UNDO' }
   | { type: 'CLEAR_ORDERS' }
@@ -261,6 +277,8 @@ export type ShopItem = 'fuel' | 'supplies' | 'parts' | 'hull' | 'recruit';
 export interface EquipmentState {
   /** Installed weapon id. Never empty. */
   weapon: string;
+  /** Installed utility module id, or null (schema 5). */
+  utility: string | null;
   /** Loose item units in the hold, by item id (max LIMITS.unequippedItemUnits in total). */
   cargo: Record<string, number>;
   /** Optional dock stock by node id, seeded once on the first visit: item id → units left. */
