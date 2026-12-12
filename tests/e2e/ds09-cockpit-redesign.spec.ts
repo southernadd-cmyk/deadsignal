@@ -157,3 +157,66 @@ test('DS09-8 high contrast keeps strong scanner focus and action labels',async({
   await twoSwitch(page,'c-plan');
   await expect(page.locator('#menu [data-id="c-replay"]')).toBeVisible();
 });
+
+/** DS09-9: genuinely legible text-first telemetry; icons are absent from markup.
+ * Check normal and enlarged accessibility text sizes in real Chromium screens.
+ */
+for(const size of [
+  {width:1440,height:900,font:18},
+  {width:1024,height:768,font:18},
+  {width:390,height:844,font:18},
+  {width:360,height:740,font:26},
+]){
+  test('DS09-9 top telemetry '+size.width+'px at '+size.font+'px text is readable, icon-free and scroll-safe',async({page})=>{
+    await page.setViewportSize({width:size.width,height:size.height});
+    await open(page,{textSize:size.font});
+    await expect(page.locator('.brand b')).toHaveText('DEAD SIGNAL');
+    await expect(page.locator('.brand > span')).toHaveText('WAYFARER');
+    await expect(page.locator('.brand-symbol,.console-stamp')).toHaveCount(0);
+    await expect(page.locator('#status img,#status .ico')).toHaveCount(0);
+    await expect(page.locator('#status .vitals .st-l')).toHaveText(['Hull','Shield','Oxygen']);
+    await expect(page.locator('#status .counters .st-l')).toHaveText(['Fuel','Supplies','Scrap','Parts','Crew']);
+    await expect(page.locator('#status .vitals strong')).toHaveText([/^\d+\\/\d+$/,/^\d+\\/\d+$/,/^\d+\\/\d+$/]);
+    await expect(page.locator('#status .counters strong')).toHaveText([/^\d+$/,/^\d+$/,/^\d+$/,/^\d+$/,/^\d+\\/\d+$/]);
+    const sizes=await page.locator('#status .st').evaluateAll(elements=>elements.map(el=>{
+      const label=el.querySelector<HTMLElement>('.st-l')!;
+      const number=el.querySelector<HTMLElement>('strong')!;
+      const outer=el.getBoundingClientRect();
+      const labelBox=label.getBoundingClientRect();
+      const numberBox=number.getBoundingClientRect();
+      return {
+        labelSize:parseFloat(getComputedStyle(label).fontSize),
+        numberSize:parseFloat(getComputedStyle(number).fontSize),
+        labelVisible:labelBox.width>0 && labelBox.height>0,
+        numberVisible:numberBox.width>0 && numberBox.height>0,
+        numberWithin:numberBox.left>=outer.left-1 && numberBox.right<=outer.right+1,
+      };
+    }));
+    expect(sizes).toHaveLength(8);
+    expect(sizes.every(s=>s.labelSize>=size.font*.92)).toBe(true);
+    expect(sizes.every(s=>s.numberSize>=size.font*1.3)).toBe(true);
+    expect(sizes.every(s=>s.labelVisible&&s.numberVisible&&s.numberWithin)).toBe(true);
+    await assertNoHorizontalOverflow(page);
+    await test.info().attach('legible-telemetry-'+size.width+'-'+size.font,{
+      body:await page.screenshot({fullPage:true}),contentType:'image/png',
+    });
+    await twoSwitch(page,'c-commit');
+    await expect(page.locator('#screen-title')).toHaveText('Combat — round 2');
+    await assertNoHorizontalOverflow(page);
+  });
+}
+
+test('DS09-9 high-contrast telemetry retains readable labels and values',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await open(page,{highContrast:true,textSize:26});
+  const colors=await page.locator('#status .gauge').first().evaluate(el=>{
+    const label=el.querySelector<HTMLElement>('.st-l')!;
+    const number=el.querySelector<HTMLElement>('strong')!;
+    return {label:getComputedStyle(label).color,number:getComputedStyle(number).color,
+      background:getComputedStyle(el).backgroundColor};
+  });
+  expect(colors.label).toBe('rgb(255, 255, 255)');
+  expect(colors.number).toBe('rgb(255, 255, 255)');
+  expect(colors.background).toBe('rgb(0, 0, 0)');
+  await assertNoHorizontalOverflow(page);
+});
