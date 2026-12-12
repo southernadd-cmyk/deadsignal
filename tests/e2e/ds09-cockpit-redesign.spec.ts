@@ -78,7 +78,7 @@ for(const size of [
     await expect(page.locator('#menu')).toBeVisible();
     await expect(page.locator('.console-kicker')).toHaveText('COMMAND DECK / SELECT');
     const compact=size.width<=1150||size.height<=590;
-    const actionsOnly=size.width<=600||size.height<=590;
+    const actionsOnly=size.height<=560;
     const panel=(await rect(page,'#panel'))!;
     if(actionsOnly){
       // All six large game actions have a dedicated screen on phones; the

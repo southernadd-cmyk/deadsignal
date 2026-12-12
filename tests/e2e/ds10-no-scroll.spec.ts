@@ -73,7 +73,7 @@ for(const v of [
     page.on('pageerror',e=>errors.push(e.message));
     await open(page,{textSize:v.textSize});
     await expect(page.locator('#screen-title')).toHaveText('Combat — round 1');
-    const actionsOnly=v.width<=600||v.height<=590;
+    const actionsOnly=v.height<=560;
     if(actionsOnly) await expect(page.locator('#scene-zone')).toBeHidden();
     else await expect(page.locator('#scene-zone')).toBeVisible();
     await assertNoScroll(page);
@@ -150,8 +150,8 @@ test('DS10-1 rotating or zooming a live game changes fixed views without clippin
   await assertNoScroll(page);
   const save=await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'));
   await page.setViewportSize({width:390,height:844});
-  await expect(page.locator('#layout')).toHaveAttribute('data-display','actions');
-  await expect(page.locator('#scene-zone')).toBeHidden();
+  await expect(page.locator('#layout')).toHaveAttribute('data-display','scene');
+  await expect(page.locator('#scene-zone')).toBeVisible();
   await expect(page.locator('[data-id="c-commit"]')).toBeVisible();
   await assertNoScroll(page);
   await twoSwitch(page,'__reader-open');
