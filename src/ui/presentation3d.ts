@@ -9,6 +9,7 @@ import {
   createScene, createNavigationScene, createNarrativeScene, createCombatScene,
   encounterStages,
   type SceneDescriptor, type SectorChart, type NarrativeCast, type InteriorState,
+  type CombatReplay,
 } from '../presentation3d/index.mjs';
 import type { ScreenView } from './app';
 
@@ -18,9 +19,40 @@ export interface Presentation3D {
   subtitle: string;
   /** Already-authorised words only, never a future outcome or undiscovered contact. */
   dialogue?: string;
+  /** Only an authoritative completed round may be animated. */
+  replay?: boolean;
 }
 
+/** UI-only replay payload. The source snapshots come from the reducer's resolution events. */
+export interface CombatReplayPayload extends CombatReplay {
+  key: string;
+  seed: number;
+  round: number;
+  enemy: { id: string; name: string };
+}
+
+
 const cached = new WeakMap<GameState, Map<string, SceneDescriptor>>();
+const replayCache = new WeakMap<CombatReplayPayload, SceneDescriptor>();
+const archetypeFor = (id: string) => id.includes('drone') ? 'drone' as const :
+  id.includes('sentinel') ? 'sentinel' as const : id.includes('interceptor') ? 'interceptor' as const :
+  id.includes('salvager') ? 'salvager' as const : 'raider' as const;
+
+/** Deterministic authored replay from the exact COMMIT's source-emitted events. */
+export function combatReplayPresentation(data: CombatReplayPayload): Presentation3D {
+  let scene = replayCache.get(data);
+  if (!scene) {
+    scene = createCombatScene({
+      seed: `${data.seed}:${data.key}:3d16`,
+      enemy: { id: data.enemy.id, name: data.enemy.name, archetype: archetypeFor(data.enemy.id) },
+      replay: { initial: data.initial, events: data.events },
+    });
+    replayCache.set(data, scene);
+  }
+  return { scene, replay: true, heading: `Combat · round ${data.round}`,
+    subtitle: `${data.enemy.name} · resolved actions, no changes to game state` };
+}
+
 const stableSeed = (s: GameState, part: string) => `${s.seed}:${s.sectorId}:${s.nodeId}:${part}`;
 const cast = (s: GameState): NarrativeCast[] => s.crew.map(c => ({ id: c.id, status: c.status }));
 
@@ -63,8 +95,7 @@ function interior(s: GameState): InteriorState {
 function combatScene(s: GameState): SceneDescriptor {
   const c = s.combat!;
   const def = c.enemy.defId;
-  const archetype = def.includes('drone') ? 'drone' as const : def.includes('sentinel') ? 'sentinel' as const
-    : def.includes('interceptor') ? 'interceptor' as const : 'raider' as const;
+  const archetype = archetypeFor(def);
   const snapshot = {
     player: { hull: s.ship.hull, hullMax: s.ship.hullMax, shield: s.ship.shield, shieldMax: s.ship.shieldMax, status: 'active' as const },
     enemy: { hull: c.enemy.hull, hullMax: c.enemy.hullMax, shield: c.enemy.shield, shieldMax: c.enemy.shieldMax, status: 'active' as const },

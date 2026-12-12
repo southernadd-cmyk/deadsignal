@@ -38,7 +38,7 @@ export type CombatSide = 'player'|'enemy';
 export interface CombatHealth {hull:number;hullMax:number;shield:number;shieldMax:number;status:'active'|'destroyed'|'retreated'}
 export type CombatSnapshot=Record<CombatSide,CombatHealth>;
 export type CombatEventKind='scan'|'shot'|'evade'|'brace'|'repair'|'recharge'|'interrupt'|'destroy'|'retreat'|'message';
-export interface CombatEvent {kind:CombatEventKind;actor:CombatSide;text:string;after?:CombatSnapshot;weapon?:'laser'|'pulse'|'ion'|'rail'|'torpedo';outcome?:'hit'|'miss'|'absorbed'}
+export interface CombatEvent {kind:CombatEventKind;actor:CombatSide;text:string;after?:CombatSnapshot;weapon?:'laser'|'pulse'|'ion'|'rail'|'torpedo'|'energy';outcome?:'hit'|'miss'|'absorbed'}
 export interface CombatReplay {initial:CombatSnapshot;events:CombatEvent[]}
 export interface CombatBeat extends CombatEvent {index:number;start:number;end:number;duration:number;impact:number;before:CombatSnapshot;after:CombatSnapshot}
 export interface CompiledReplay {initial:CombatSnapshot;beats:CombatBeat[];duration:number;final:CombatSnapshot}
