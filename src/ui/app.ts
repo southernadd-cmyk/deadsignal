@@ -79,7 +79,7 @@ export class App {
   private lastBody = '';
   private lastMenuHtml = '';
   /** View-only page state: never part of the expedition save or action reducer. */
-  private displayMode: 'scene' | 'log' | 'status' = 'scene';
+  private displayMode: 'scene' | 'log' | 'status' | 'actions' = 'scene';
   private textPage = 0;
   private textPages = 1;
   private readerActive = false;
@@ -296,7 +296,7 @@ export class App {
       this.menuPath = [];
       this.menuPage = 0;
       this.readerActive = false;
-      this.displayMode = view.body.includes('class="result"') ? 'log' : 'scene';
+      this.displayMode = this.defaultDisplay(view);
       this.textPage = 0;
       this.lastBody = '';
     }
@@ -356,6 +356,14 @@ export class App {
   /** Switching to reading mode replaces—not extends—the action list, preserving
    * existing 6-action menus and their tested positions. The player exits explicitly.
    */
+  private defaultDisplay(view: ScreenView): 'scene' | 'log' | 'status' | 'actions' {
+    // At phone width or very short viewports, the gameplay action keys occupy
+    // their own screen. The 3D stage stays available through the reader station.
+    if (view.body.includes('class="result"')) return 'log';
+    if (view.status && (window.innerWidth <= 600 || window.innerHeight <= 590)) return 'actions';
+    return 'scene';
+  }
+
   private readerControls(view: ScreenView): MenuNode[] {
     return [
       action('__reader-previous', 'Previous text page', () => this.changeTextPage(-1), {
@@ -388,7 +396,7 @@ export class App {
 
   private closeReader(): void {
     this.readerActive = false;
-    this.displayMode = 'scene';
+    this.displayMode = this.currentView ? this.defaultDisplay(this.currentView) : 'scene';
     this.menuPath = [];
     this.menuPage = 0;
     this.preferFocus = this.readerReturnFocus;
