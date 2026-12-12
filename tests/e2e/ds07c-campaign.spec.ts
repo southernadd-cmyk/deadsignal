@@ -20,6 +20,7 @@ async function loadSave(page: Page, s: GameState) {
   }, wrap(s));
   await page.goto('./');
   await twoSwitch(page, 'title-continue');
+  if (await page.locator('[data-id=opening-skip]').count()) await twoSwitch(page, 'opening-skip');
 }
 
 test.describe('DS07c campaign, switch only', () => {
@@ -34,6 +35,7 @@ test.describe('DS07c campaign, switch only', () => {
     await oneSwitch(page, 'launch-m-campaign');
     await expect(page.locator('[data-id="launch-start"] .act-label')).toHaveText(/Full campaign/);
     await oneSwitch(page, 'launch-start');
+    await oneSwitch(page, 'opening-skip');
     await expect(page.locator('h1#screen-title')).toHaveText('A Broadcast Without a Sender');
     await oneSwitch(page, 'ch-log');
     await oneSwitch(page, 'confirm-ok');
