@@ -142,3 +142,28 @@ test('DS10-1 confirmation dialog and all choices stay on one fixed viewport',asy
   await expect(modal).toHaveCount(0);
   await assertNoScroll(page);
 });
+
+test('DS10-1 rotating or zooming a live game changes fixed views without clipping controls',async({page})=>{
+  await page.setViewportSize({width:1024,height:768});
+  await open(page,{textSize:18});
+  await expect(page.locator('#scene-zone')).toBeVisible();
+  await assertNoScroll(page);
+  const save=await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'));
+  await page.setViewportSize({width:390,height:844});
+  await expect(page.locator('#layout')).toHaveAttribute('data-display','actions');
+  await expect(page.locator('#scene-zone')).toBeHidden();
+  await expect(page.locator('[data-id="c-commit"]')).toBeVisible();
+  await assertNoScroll(page);
+  await twoSwitch(page,'__reader-open');
+  await twoSwitch(page,'__reader-scene');
+  await expect(page.locator('#scene-zone')).toBeVisible();
+  await assertNoScroll(page);
+  await page.setViewportSize({width:1024,height:768});
+  await expect(page.locator('#scene-zone')).toBeVisible();
+  await assertNoScroll(page);
+  await twoSwitch(page,'__reader-close');
+  await expect(page.locator('#layout')).toHaveAttribute('data-display','scene');
+  await expect(page.locator('[data-id="c-commit"]')).toBeVisible();
+  await assertNoScroll(page);
+  expect(await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'))).toBe(save);
+});
