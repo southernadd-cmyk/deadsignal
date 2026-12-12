@@ -54,6 +54,11 @@ async function collectReaderPages(page:Page) {
     expect(await sheet.evaluate(el=>el.scrollHeight<=el.clientHeight+2)).toBe(true);
     if(n<count-1)await twoSwitch(page,'__reader-next');
   }
+  const endState = await page.locator('#screen-body').evaluate(el => ({
+    current: el.dataset.currentPage, total: el.dataset.totalPages,
+    next: document.querySelector('[data-id="__reader-next"]')?.outerHTML.slice(0,300)
+  }));
+  console.log('DS10 reader pagination end-state',JSON.stringify({initialCount:count,...endState}));
   await expect(page.locator('[data-id="__reader-next"]')).toHaveAttribute('aria-disabled','true');
   return strings;
 }
