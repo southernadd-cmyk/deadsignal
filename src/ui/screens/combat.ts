@@ -12,6 +12,7 @@ import type { App, ScreenView } from '../app';
 import { asset, esc } from '../html';
 import type { Session } from '../session';
 import { cutaway, meter, statusBar, voiceLine } from '../views';
+import { combatLines } from '../narrativeView';
 import { powerEffect, setView } from './game';
 
 export function combatScreen(app: App, session: Session, act: (a: GameAction) => boolean): ScreenView {
@@ -189,6 +190,7 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
         </div>
         <p class="projection" aria-hidden="true">${projLine}</p>
       </div>
+      ${combatLines(s)}
       ${voiceLine(s)}
       <div class="combat-grid">
         <section class="cbox" aria-label="If you commit now"><h2 class="h-small amber">If you commit now</h2>${proj.state.ship.oxygen === 0 && proj.state.phase === 'combat' ? '<p class="warn"><strong>Warning:</strong> oxygen will be 0 after this round. Every conscious crew member loses 2 HP each round at 0 oxygen.</p>' : ''}<ul class="proj">${proj.lines.slice(1, 12).map((l) => `<li>${esc(l)}</li>`).join('')}</ul></section>

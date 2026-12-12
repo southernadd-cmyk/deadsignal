@@ -1,0 +1,508 @@
+{
+  "schemaVersion": 1,
+  "packId": "narrative01",
+  "section": "N06",
+  "records": [
+    {
+      "id": "n01_n06_beat_01_signal_lock",
+      "triggerId": "story_beat_01_signal_lock",
+      "optional": false,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "lyra",
+          "visualDirection": "Bridge signal scope locking onto recurring pulse",
+          "text": "That pulse is no random drift noise, Captain—the spacing holds steady across every pass."
+        },
+        {
+          "speakerId": "mara",
+          "visualDirection": "Pilot plotting first bearing toward signal",
+          "text": "Bearing is clean from here. Tell me when you want us to push past the familiar lanes."
+        }
+      ]
+    },
+    {
+      "id": "n01_n06_beat_02_relay_wreck",
+      "triggerId": "story_beat_02_relay_wreck",
+      "optional": false,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Engineering scan of damaged relay node",
+          "text": "This relay did not just burn out from wear—someone tripped its core interlocks right before the line went cold."
+        },
+        {
+          "speakerId": "narrator",
+          "visualDirection": "Drifting relay struts and dark status arrays",
+          "text": "Scorched bus bars and intact memory cores sit side by side in the quiet."
+        }
+      ]
+    },
+    {
+      "id": "n01_n06_beat_03_first_clue",
+      "triggerId": "story_beat_03_first_clue",
+      "optional": false,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "lyra",
+          "visualDirection": "Analyst reading recovered log header",
+          "text": "Look at the header stamp on this trace, Captain—the shutdown command came from inside the relay grid itself."
+        }
+      ]
+    },
+    {
+      "id": "n01_n06_beat_04_faction_friction",
+      "triggerId": "story_beat_04_faction_friction",
+      "optional": false,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "vesper",
+          "visualDirection": "Negotiator checking faction comm traffic",
+          "text": "Every faction out here is reading the silence differently—some want the corridors locked down, others want open lanes."
+        },
+        {
+          "speakerId": "amara",
+          "visualDirection": "Former captain watching the plot",
+          "text": "Keep our crew steady in the middle of it, Captain. Pressure makes people hasty."
+        }
+      ]
+    },
+    {
+      "id": "n01_n06_beat_05_deeper_echo",
+      "triggerId": "story_beat_05_deeper_echo",
+      "optional": false,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "kit",
+          "visualDirection": "Comms station filtering carrier hum",
+          "text": "Under the carrier hum, there is a layered cadence repeating every cycle—like a message trying to get past heavy static."
+        }
+      ]
+    },
+    {
+      "id": "n01_n06_beat_06_second_clue",
+      "triggerId": "story_beat_06_second_clue",
+      "optional": false,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Engineer comparing power logs against trace",
+          "text": "The relay grid was not starved of power when it dropped—the load was routed away in steps to keep a deeper node alive."
+        }
+      ]
+    },
+    {
+      "id": "n01_n06_beat_07_hazard_belt",
+      "triggerId": "story_beat_07_hazard_belt",
+      "optional": false,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "sana",
+          "visualDirection": "Navigator marking dense debris and drift eddies",
+          "text": "The drift gets thick ahead, Captain. We can thread it if we read the currents and watch our fuel burn."
+        },
+        {
+          "speakerId": "dax",
+          "visualDirection": "Security operator checking restraint posture",
+          "text": "Keep eyes on the approach and save our fight for what actually threatens the hull."
+        }
+      ]
+    },
+    {
+      "id": "n01_n06_beat_08_signal_truth",
+      "triggerId": "story_beat_08_signal_truth",
+      "optional": false,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "lyra",
+          "visualDirection": "Analyst presenting verified trace synthesis",
+          "text": "Here is the picture, Captain: the relay collapse was triggered deliberately to isolate a runaway signal loop before it spread across the network."
+        },
+        {
+          "speakerId": "elias",
+          "visualDirection": "Medic listening quietly",
+          "text": "So isolating the grid spared immediate chaos, even as it left every station out here on its own."
+        }
+      ]
+    },
+    {
+      "id": "n01_n06_beat_09_convergence",
+      "triggerId": "story_beat_09_convergence",
+      "optional": false,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "mara",
+          "visualDirection": "Helm locking onto converging source vector",
+          "text": "All bearings converge on the source node ahead. Fuel, rations and hull status are right in front of us."
+        }
+      ]
+    },
+    {
+      "id": "n01_n06_beat_10_guardian_threshold",
+      "triggerId": "story_beat_10_guardian_threshold",
+      "optional": false,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "nia",
+          "visualDirection": "Gunner tracking automated guardian hulls",
+          "text": "Automated defenders holding the approach, Captain. They are guarding the node—call your shot or hold fire."
+        }
+      ]
+    },
+    {
+      "id": "n01_n06_beat_11_source_reached",
+      "triggerId": "story_beat_11_source_reached",
+      "optional": false,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "narrator",
+          "visualDirection": "Wide shot: Wayfarer holding station before the signal source node",
+          "text": "The repeating signal stands clear ahead—a quiet, active node holding the thread of the collapse and the choice of what to do next."
+        }
+      ]
+    },
+    {
+      "id": "n01_n06_guardian_01_greet",
+      "triggerId": "guardian_encounter_01_greet",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "guardian_unit",
+          "visualDirection": "Guardian hull holding perimeter stance; steady sensor beam",
+          "text": "Perimeter threshold active. State intent or clear the approach corridor."
+        }
+      ]
+    },
+    {
+      "id": "n01_n06_guardian_01_threaten",
+      "triggerId": "guardian_encounter_01_threaten",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "guardian_unit",
+          "visualDirection": "Guardian weapons capacitors charging",
+          "text": "Weapons lock detected. Unauthorized intrusion will be met with defensive fire."
+        }
+      ]
+    },
+    {
+      "id": "n01_n06_guardian_01_defeat",
+      "triggerId": "guardian_encounter_01_defeat",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "guardian_unit",
+          "visualDirection": "Guardian hull drifting with dimming core light",
+          "text": "Perimeter unit offline. Corridor access uncontested."
+        }
+      ]
+    },
+    {
+      "id": "n01_n06_guardian_02_greet",
+      "triggerId": "guardian_encounter_02_greet",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "guardian_unit",
+          "visualDirection": "Second guardian hull holding inner relay ring",
+          "text": "Inner relay ring monitored. Unlogged vessels hold position outside the containment line."
+        }
+      ]
+    },
+    {
+      "id": "n01_n06_guardian_02_threaten",
+      "triggerId": "guardian_encounter_02_threaten",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "guardian_unit",
+          "visualDirection": "Guardian hull aligning targeting array",
+          "text": "Containment breach protocol engaged. Hostile action authorized against approaching hull."
+        }
+      ]
+    },
+    {
+      "id": "n01_n06_guardian_02_defeat",
+      "triggerId": "guardian_encounter_02_defeat",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "guardian_unit",
+          "visualDirection": "Guardian thruster plume fading to dark",
+          "text": "Inner ward disabled. Forward path clear."
+        }
+      ]
+    },
+    {
+      "id": "n01_n06_guardian_03_greet",
+      "triggerId": "guardian_encounter_03_greet",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "guardian_unit",
+          "visualDirection": "Final guardian hull positioned before source core",
+          "text": "Final threshold before the signal source. Only verified commands pass unchallenged."
+        }
+      ]
+    },
+    {
+      "id": "n01_n06_guardian_03_threaten",
+      "triggerId": "guardian_encounter_03_threaten",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "guardian_unit",
+          "visualDirection": "Guardian hull locking full output on Wayfarer",
+          "text": "Unverified approach confirmed. Engaging full defensive output to protect the core."
+        }
+      ]
+    },
+    {
+      "id": "n01_n06_guardian_03_defeat",
+      "triggerId": "guardian_encounter_03_defeat",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "guardian_unit",
+          "visualDirection": "Final guardian hull going quiet",
+          "text": "Threshold guard deactivated. Source node open."
+        }
+      ]
+    },
+    {
+      "id": "n01_n06_finale_segmented_01",
+      "triggerId": "finale_choice_speech",
+      "optional": false,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "narrator",
+          "visualDirection": "Bridge console displaying the signal source core",
+          "text": "The source node hums before Wayfarer. Every system, clue and crew voice from the voyage leads to this moment."
+        },
+        {
+          "speakerId": "lyra",
+          "visualDirection": "Analyst at the trace display",
+          "text": "We have the full record here—what we release or hold back will shape how every station reads the collapse."
+        },
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Engineer watching the core bus",
+          "text": "The hardware can be routed to carry a clean signal across local links or locked down tight—it will not run both ways at once."
+        },
+        {
+          "speakerId": "amara",
+          "visualDirection": "Former captain looking to the crew and Captain",
+          "text": "Think of the people waiting on quiet docks and outposts, Captain. Make the call that holds up in daylight."
+        },
+        {
+          "speakerId": "narrator",
+          "visualDirection": "Bridge command view; choice options ready",
+          "text": "The core awaits your command, Captain."
+        }
+      ]
+    },
+    {
+      "id": "n01_n06_action_explain_broadcast_01",
+      "triggerId": "finale_action_broadcast",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "kit",
+          "visualDirection": "Comms console highlighting open broadcast path",
+          "text": "Broadcasting the trace openly puts the full record onto reachable frequencies so settlements and crews hear it directly."
+        }
+      ]
+    },
+    {
+      "id": "n01_n06_action_explain_seal_01",
+      "triggerId": "finale_action_seal",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Engineering console highlighting containment seal",
+          "text": "Sealing the source locks the loop down completely, preventing any further spread at the cost of keeping the archive closed."
+        }
+      ]
+    },
+    {
+      "id": "n01_n06_action_explain_handover_01",
+      "triggerId": "finale_action_handover",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "vesper",
+          "visualDirection": "Comms slate highlighting faction handover terms",
+          "text": "Handing the core over to a trusted faction places the record and hardware under their stewardship—make sure the terms match who you trust."
+        }
+      ]
+    }
+  ]
+}

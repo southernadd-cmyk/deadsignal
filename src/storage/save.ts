@@ -116,6 +116,11 @@ export function migrate(s: GameState): GameState {
     s.voice ??= { n: {}, at: {} };
     s.schemaVersion = 12;
   }
+  if (s.schemaVersion < 13) {
+    // 12 → 13 (DS08-4): no narrative01 lines played yet.
+    s.narrative ??= [];
+    s.schemaVersion = 13;
+  }
   return s;
 }
 

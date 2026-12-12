@@ -11,6 +11,7 @@ import type { App, ScreenView } from '../app';
 import { esc, paras } from '../html';
 import { img, statusBar } from '../views';
 import { act, getSession, setView } from './game';
+import { debriefQuote } from '../narrativeView';
 
 const nameOf = (s: GameState, id: string) => s.crew.find((c) => c.id === id)?.name ?? CREW_DEFS[id]?.name ?? id;
 const who = (s: GameState, id: string) => STORIES[id].crewIds.map((c) => nameOf(s, c).split(' ')[0]).join(' and ');
@@ -169,7 +170,8 @@ export function crewFates(s: GameState): string {
       else if (c.status === 'down') fate = `incapacitated at the end${won ? ', carried home' : ''}.`;
       else fate = `alive, level ${c.level}.`;
       const flavour = c.status !== 'dead' && won && d ? ` ${esc(quest?.status === 'completed' ? d.survivedQuestCompleted : d.survivedQuestIncomplete)}` : '';
-      return `<li>${esc(c.name)} (${esc(c.role)}): ${fate}${qline}${flavour}</li>`;
+      const quote = debriefQuote(s, c.id);
+      return `<li>${esc(c.name)} (${esc(c.role)}): ${fate}${qline}${flavour}${quote ? ` <q class="voice-line">${esc(quote)}</q>` : ''}</li>`;
     })
     .join('');
 }

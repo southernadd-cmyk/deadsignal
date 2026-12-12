@@ -1,0 +1,901 @@
+{
+  "schemaVersion": 1,
+  "packId": "narrative01",
+  "section": "N05",
+  "records": [
+    {
+      "id": "n01_n05_archon_pre_truth_01",
+      "factionId": "archon",
+      "speakerId": "archon_director",
+      "triggerId": "faction_hail_pre_truth",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "archon_director",
+          "visualDirection": "Formal station broadcast; director seated behind command desk",
+          "text": "Wayfarer, you are speaking with Directorate command. Keep your beacons active, respect regulated corridors, and report any unlogged relay activity immediately."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_archon_post_truth_01",
+      "factionId": "archon",
+      "speakerId": "archon_director",
+      "triggerId": "faction_hail_post_truth",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [
+          "clue_signal_truth"
+        ],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "archon_director",
+          "visualDirection": "Directorate comm terminal; measured, guarded tone",
+          "text": "So the trace reached your deck, Wayfarer. What the relay network did was meant to contain a worse cascade—do not turn raw telemetry into panic across the lanes."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_archon_standing_friendly_01",
+      "factionId": "archon",
+      "speakerId": "archon_director",
+      "triggerId": "faction_standing_friendly",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "archon_director",
+          "visualDirection": "Directorate comm ack",
+          "text": "Wayfarer, your record is in good order. Berth clearance and standard fuel support remain open to you."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_archon_standing_neutral_01",
+      "factionId": "archon",
+      "speakerId": "archon_director",
+      "triggerId": "faction_standing_neutral",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "archon_director",
+          "visualDirection": "Directorate comm neutral response",
+          "text": "Wayfarer, maintain lane discipline and state your business plainly. Routine transit is permitted while conditions hold."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_archon_standing_hostile_01",
+      "factionId": "archon",
+      "speakerId": "archon_director",
+      "triggerId": "faction_standing_hostile",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "archon_director",
+          "visualDirection": "Directorate comm warning",
+          "text": "Wayfarer, you have crossed our standing terms. Hold clear of Directorate perimeters or expect a patrol response."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_free_haulers_pre_truth_01",
+      "factionId": "free_haulers",
+      "speakerId": "hauler_marshal",
+      "triggerId": "faction_hail_pre_truth",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "hauler_marshal",
+          "visualDirection": "Convoy deck comm; pragmatic, welcoming voice",
+          "text": "Good to hear a steady hull on the band, Wayfarer. Out here we share fuel tips, watch each other's backs, and keep trade moving without paying a toll to nobody."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_free_haulers_post_truth_01",
+      "factionId": "free_haulers",
+      "speakerId": "hauler_marshal",
+      "triggerId": "faction_hail_post_truth",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [
+          "clue_signal_truth"
+        ],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "hauler_marshal",
+          "visualDirection": "Convoy deck comm; serious tone",
+          "text": "If the big relays went dark because of what you found, Wayfarer, the crews flying the lanes deserve the plain truth—not a closed door."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_free_haulers_standing_friendly_01",
+      "factionId": "free_haulers",
+      "speakerId": "hauler_marshal",
+      "triggerId": "faction_standing_friendly",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "hauler_marshal",
+          "visualDirection": "Convoy comm friendly check-in",
+          "text": "Wayfarer, you are welcome at our anchors anytime. Fair trade, straight fuel, and a warm berth if you need it."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_free_haulers_standing_neutral_01",
+      "factionId": "free_haulers",
+      "speakerId": "hauler_marshal",
+      "triggerId": "faction_standing_neutral",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "hauler_marshal",
+          "visualDirection": "Convoy comm neutral check-in",
+          "text": "Wayfarer, keep your running lights clear and do not crowd our tow lines. We can talk trade if you have got spare gear."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_free_haulers_standing_hostile_01",
+      "factionId": "free_haulers",
+      "speakerId": "hauler_marshal",
+      "triggerId": "faction_standing_hostile",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "hauler_marshal",
+          "visualDirection": "Convoy comm guarded alert",
+          "text": "Wayfarer, our crews do not trust your wake right now. Stay clear of our convoys and keep your weapons cold."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_scavengers_pre_truth_01",
+      "factionId": "scavengers",
+      "speakerId": "scrap_boss",
+      "triggerId": "faction_hail_pre_truth",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "scrap_boss",
+          "visualDirection": "Salvage yard comm; sharp, transactional cadence",
+          "text": "Wayfarer, if you are cutting hulls in our drift, mind the claim markers. Everything out here was left behind for whoever can haul it."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_scavengers_post_truth_01",
+      "factionId": "scavengers",
+      "speakerId": "scrap_boss",
+      "triggerId": "faction_hail_post_truth",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [
+          "clue_signal_truth"
+        ],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "scrap_boss",
+          "visualDirection": "Salvage yard comm; calculating tone",
+          "text": "So the signal ties straight into old relay hardware, Wayfarer. Good iron is one thing—strange gear that bites back is another."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_scavengers_standing_friendly_01",
+      "factionId": "scavengers",
+      "speakerId": "scrap_boss",
+      "triggerId": "faction_standing_friendly",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "scrap_boss",
+          "visualDirection": "Salvage comm friendly ping",
+          "text": "Wayfarer, you cut clean and keep your word. We have got spares and salvage leads if you are looking to deal."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_scavengers_standing_neutral_01",
+      "factionId": "scavengers",
+      "speakerId": "scrap_boss",
+      "triggerId": "faction_standing_neutral",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "scrap_boss",
+          "visualDirection": "Salvage comm neutral check",
+          "text": "Wayfarer, look before you pry and keep your distance from active cutters. Fair trade gets fair answers."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_scavengers_standing_hostile_01",
+      "factionId": "scavengers",
+      "speakerId": "scrap_boss",
+      "triggerId": "faction_standing_hostile",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "scrap_boss",
+          "visualDirection": "Salvage comm hostile warning",
+          "text": "Wayfarer, you burned your welcome on our yards. Keep off our wrecks or you will be treated like a hull on the block."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_solaris_pre_truth_01",
+      "factionId": "solaris",
+      "speakerId": "solaris_warden",
+      "triggerId": "faction_hail_pre_truth",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "solaris_warden",
+          "visualDirection": "Relay tower comm; calm, resolute voice",
+          "text": "Wayfarer, you have reached the Solaris watch. Keep your sensors disciplined and do not disturb unsealed relay nodes without care."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_solaris_post_truth_01",
+      "factionId": "solaris",
+      "speakerId": "solaris_warden",
+      "triggerId": "faction_hail_post_truth",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [
+          "clue_signal_truth"
+        ],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "solaris_warden",
+          "visualDirection": "Relay tower comm; earnest tone",
+          "text": "You see what the signal carries now, Wayfarer. We keep watch over these nodes so people are not caught blind by what is sleeping inside them."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_solaris_standing_friendly_01",
+      "factionId": "solaris",
+      "speakerId": "solaris_warden",
+      "triggerId": "faction_standing_friendly",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "solaris_warden",
+          "visualDirection": "Relay comm friendly response",
+          "text": "Wayfarer, your restraint has earned our trust. Our beacons and shelter bays are open when you need them."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_solaris_standing_neutral_01",
+      "factionId": "solaris",
+      "speakerId": "solaris_warden",
+      "triggerId": "faction_standing_neutral",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "solaris_warden",
+          "visualDirection": "Relay comm neutral response",
+          "text": "Wayfarer, proceed carefully around relay structures. Watch your emissions and tread lightly."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_solaris_standing_hostile_01",
+      "factionId": "solaris",
+      "speakerId": "solaris_warden",
+      "triggerId": "faction_standing_hostile",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "solaris_warden",
+          "visualDirection": "Relay comm stern warning",
+          "text": "Wayfarer, you have endangered our watch lines. Pull back from our nodes before we treat your hull as a threat."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_echo_pre_truth_01",
+      "factionId": "echo",
+      "speakerId": "echo_speaker",
+      "triggerId": "faction_hail_pre_truth",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "echo_speaker",
+          "visualDirection": "Static-laced comm; quiet, deliberate cadence",
+          "text": "Wayfarer, you hear the pulse too. Most look at a dead relay and see silence; we listen for what stayed behind in the quiet."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_echo_post_truth_01",
+      "factionId": "echo",
+      "speakerId": "echo_speaker",
+      "triggerId": "faction_hail_post_truth",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [
+          "clue_signal_truth"
+        ],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "echo_speaker",
+          "visualDirection": "Static-laced comm; solemn tone",
+          "text": "Now you know what was written into the collapse, Wayfarer. Do not rush to silence it—understand what it is asking before you answer."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_echo_standing_friendly_01",
+      "factionId": "echo",
+      "speakerId": "echo_speaker",
+      "triggerId": "faction_standing_friendly",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "echo_speaker",
+          "visualDirection": "Echo comm friendly reply",
+          "text": "Wayfarer, you have listened without breaking the thread. Our quiet bands will share what we trace."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_echo_standing_neutral_01",
+      "factionId": "echo",
+      "speakerId": "echo_speaker",
+      "triggerId": "faction_standing_neutral",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "echo_speaker",
+          "visualDirection": "Echo comm neutral reply",
+          "text": "Wayfarer, keep your receiver tuned and your pace unhurried. The quiet here holds more than it shows."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_echo_standing_hostile_01",
+      "factionId": "echo",
+      "speakerId": "echo_speaker",
+      "triggerId": "faction_standing_hostile",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "echo_speaker",
+          "visualDirection": "Echo comm sharp warning",
+          "text": "Wayfarer, you have torn up what we were trying to preserve. Step out of our shadow before we answer in kind."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_cinder_pre_truth_01",
+      "factionId": "cinder",
+      "speakerId": "cinder_boss",
+      "triggerId": "faction_hail_pre_truth",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "cinder_boss",
+          "visualDirection": "Gritty tactical comm; blunt, hard-edged voice",
+          "text": "Wayfarer, out here the strong take the margin and everyone else scrambles. Keep your guard up—nobody hands out charity for free."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_cinder_post_truth_01",
+      "factionId": "cinder",
+      "speakerId": "cinder_boss",
+      "triggerId": "faction_hail_post_truth",
+      "optional": true,
+      "repeatPolicy": "once_per_run",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [
+          "clue_signal_truth"
+        ],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "cinder_boss",
+          "visualDirection": "Gritty tactical comm; cold edge",
+          "text": "So the big relays went down over something real, Wayfarer. Whoever holds the lever on that signal holds the leverage out here."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_cinder_standing_friendly_01",
+      "factionId": "cinder",
+      "speakerId": "cinder_boss",
+      "triggerId": "faction_standing_friendly",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "cinder_boss",
+          "visualDirection": "Cinder comm gruff nod",
+          "text": "Wayfarer, you hit hard and pay straight. We can do business without trouble while you keep your edge."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_cinder_standing_neutral_01",
+      "factionId": "cinder",
+      "speakerId": "cinder_boss",
+      "triggerId": "faction_standing_neutral",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "cinder_boss",
+          "visualDirection": "Cinder comm flat warning",
+          "text": "Wayfarer, mind your own hull and stay out of our way. Cross lines and you will pay for the lesson."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_cinder_standing_hostile_01",
+      "factionId": "cinder",
+      "speakerId": "cinder_boss",
+      "triggerId": "faction_standing_hostile",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "cinder_boss",
+          "visualDirection": "Cinder comm threat",
+          "text": "Wayfarer, you made an enemy out here. Next time we cross paths, we do not talk first."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_ambient_01",
+      "factionId": "archon",
+      "speakerId": "archon_dispatch",
+      "triggerId": "ambient_radio",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "archon_dispatch",
+          "visualDirection": "Looping harbour bulletin on local band",
+          "text": "Directorate harbour advisory: long-range relay link remains offline. Local docking slots are allocated by fuel and safety manifest."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_ambient_02",
+      "factionId": "archon",
+      "speakerId": "archon_dispatch",
+      "triggerId": "ambient_radio",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "archon_dispatch",
+          "visualDirection": "Looping patrol notice",
+          "text": "Patrol notice: avoid unanchored salvage near active relay pylons until structural sweeps conclude."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_ambient_03",
+      "factionId": "free_haulers",
+      "speakerId": "hauler_convoy_radio",
+      "triggerId": "ambient_radio",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "hauler_convoy_radio",
+          "visualDirection": "Open convoy voice note",
+          "text": "Free Hauler line open: spare water and patch plates available at Waystation Three for fair cargo or cash."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_ambient_04",
+      "factionId": "free_haulers",
+      "speakerId": "hauler_convoy_radio",
+      "triggerId": "ambient_radio",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "hauler_convoy_radio",
+          "visualDirection": "Convoy weather call",
+          "text": "Convoy call: heavy drift shift reported along the outer lane—pilots, trim speed early and watch your wake."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_ambient_05",
+      "factionId": "scavengers",
+      "speakerId": "yard_beacon_radio",
+      "triggerId": "ambient_radio",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "yard_beacon_radio",
+          "visualDirection": "Crackle-edged salvage frequency",
+          "text": "Yard frequency: clean reactor housings and hull plates moving fast today. Bring parts or walk away."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_ambient_06",
+      "factionId": "scavengers",
+      "speakerId": "yard_beacon_radio",
+      "triggerId": "ambient_radio",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "yard_beacon_radio",
+          "visualDirection": "Salvage claim warning",
+          "text": "Salvage note: tagged hulls belong to the crew that staked them. Cut your own iron."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_ambient_07",
+      "factionId": "solaris",
+      "speakerId": "solaris_beacon_radio",
+      "triggerId": "ambient_radio",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "solaris_beacon_radio",
+          "visualDirection": "Steady watch broadcast",
+          "text": "Solaris watch: beacon seven is holding steady. Report any strange telemetry spikes without crowding the node."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_ambient_08",
+      "factionId": "solaris",
+      "speakerId": "solaris_beacon_radio",
+      "triggerId": "ambient_radio",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "solaris_beacon_radio",
+          "visualDirection": "Watch shelter reminder",
+          "text": "Watch reminder: emergency shelter beacons stay lit for stranded crews regardless of faction flag."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_ambient_09",
+      "factionId": "echo",
+      "speakerId": "echo_loop_radio",
+      "triggerId": "ambient_radio",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "echo_loop_radio",
+          "visualDirection": "Quiet carrier loop with faint chime",
+          "text": "Echo loop: six seconds of quiet, then a clean pulse. If you log the gap, keep the timestamp exact."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_ambient_10",
+      "factionId": "echo",
+      "speakerId": "echo_loop_radio",
+      "triggerId": "ambient_radio",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "echo_loop_radio",
+          "visualDirection": "Low-gain listening note",
+          "text": "Listening post note: not every signal out here is calling for rescue. Some are still finishing an old message."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_ambient_11",
+      "factionId": "cinder",
+      "speakerId": "cinder_band_radio",
+      "triggerId": "ambient_radio",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "cinder_band_radio",
+          "visualDirection": "Sharp short-range broadcast",
+          "text": "Cinder line: fuel is dear and promises are cheap. Keep your thrusters warm if you fly this stretch."
+        }
+      ]
+    },
+    {
+      "id": "n01_n05_ambient_12",
+      "factionId": "cinder",
+      "speakerId": "cinder_band_radio",
+      "triggerId": "ambient_radio",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "cinder_band_radio",
+          "visualDirection": "Short warning loop",
+          "text": "Band warning: raided hulls do not get second chances out here. Watch your blind spot."
+        }
+      ]
+    }
+  ]
+}

@@ -9,7 +9,7 @@ import { Rng } from '../../src/engine/rng';
 import { makeCrew } from '../../src/content/crew';
 import { DEBRIEF, QUEST_OF, STORIES, pairKey } from '../../src/content/stories';
 import { SECTORS } from '../../src/content/sectors';
-import type { GameAction, GameState } from '../../src/engine/types';
+import { SCHEMA_VERSION, type GameAction, type GameState } from '../../src/engine/types';
 import { migrate, validateState } from '../../src/storage/save';
 
 function run(s: GameState, ...actions: GameAction[]): GameState {
@@ -247,7 +247,7 @@ describe('saves', () => {
     delete s.joinedAt;
     s.schemaVersion = 10;
     const m = migrate(s as unknown as GameState);
-    expect(m).toMatchObject({ stories: {}, trust: {}, joinedAt: {}, schemaVersion: 12 });
+    expect(m).toMatchObject({ stories: {}, trust: {}, joinedAt: {}, schemaVersion: SCHEMA_VERSION });
     expect(validateState(m)).toBeNull();
   });
 

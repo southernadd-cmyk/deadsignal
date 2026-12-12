@@ -3,7 +3,9 @@ import { type MenuNode, action, group } from '../../access/menu';
 import { ENCOUNTERS, ENDINGS, type Scene } from '../../content/encounters';
 import { PERKS, TRAITS } from '../../content/crew';
 import { SECTORS, nodeName } from '../../content/sectors';
-import { CAMPAIGN, CAMPAIGN_CLUES, ENDING_VARIANTS } from '../../content/campaign';
+import { CAMPAIGN, CAMPAIGN_CLUES, ENDING_VARIANTS, FINALE_ID } from '../../content/campaign';
+import { RADIO_GLOSSARY } from '../../content/narrative';
+import { defeatLines, encounterLines, epilogue, finaleComment } from '../narrativeView';
 import { allHazards, freePower, maxPowerFor, living, reactorCapacity, powerUsed, shieldCap, systemWorking } from '../../engine/core';
 import { choicePreview, choiceProblem, encounterDef, visibleChoices } from '../../engine/encounter';
 import { dockRecruit, PRICES, purchaseCost, shopPrice, stockLeft, TOW } from '../../engine/game';
@@ -536,6 +538,7 @@ function journalScreen(app: App): ScreenView {
       ${goalLine(s)}
       <h2 class="h-small">Clues (${s.clues.length})</h2>
       ${s.clues.length ? `<ul>${s.clues.map((c) => `<li>${esc(clueText[c])}</li>`).join('')}</ul>` : '<p>No clues yet. Clues unlock options at the end of the voyage.</p>'}
+      ${s.campaign ? `<h2 class="h-small">Radio names</h2><dl class="kv">${RADIO_GLOSSARY.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
       ${s.campaign ? `<h2 class="h-small">Story notes</h2>${flags.length ? `<ul>${flags.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : '<p>None yet.</p>'}<p class="note">Story notes record what you chose. They change the epilogue context, not any control or bonus.</p>` : ''}
       <h2 class="h-small">Side stories</h2>
       ${storyHistory(s)}
@@ -584,7 +587,7 @@ function encounterScreen(app: App): ScreenView {
   } else {
     for (const ch of visibleChoices(s)) {
       const p = choiceProblem(s, ch);
-      const preview = choicePreview(s, ch);
+      const preview = choicePreview(s, ch) + (enc.id === FINALE_ID ? finaleComment(s, ch.id) : '');
       menu.push(action(`ch-${ch.id}`, ch.label, () => act(app, { type: 'CHOOSE', choiceId: ch.id }), {
         enabled: !p,
         disabledReason: p ?? undefined,
@@ -606,6 +609,7 @@ function encounterScreen(app: App): ScreenView {
     backdrop: def.backdrop,
     body: `<div class="encounter-view">
       ${img(sceneArt(s, def.art, scene), scene.title ?? def.title, 'scene')}
+      ${encounterLines(s, enc.id, enc.sceneId, def.start)}
       ${dialogue(s, scene.speaker, scene.text)}
       ${enc.resultText ? `<div class="result" role="status"><h2 class="h-small">Result</h2>${paras(enc.resultText)}</div>` : ''}
       ${enc.done ? '' : '<p class="note">Costs and risks are shown on each choice. Looking at the ship, crew or journal costs nothing.</p>'}</div>`,
@@ -698,6 +702,7 @@ function dockScreen(app: App): ScreenView {
     backdrop: def.backdrop,
     body: `<div class="encounter-view">
       ${img(def.art, def.title, 'scene')}
+      ${encounterLines(s, s.encounter!.id, 'shop', 'shop')}
       ${dialogue(s, def.scenes.shop.speaker, def.scenes.shop.text)}
       <section class="mfd" aria-label="Trade terms"><h2 class="h-small amber">Trade terms</h2><dl class="kv">
         <dt>Your scrap</dt><dd>${s.inventory.scrap}${s.debt ? ` (owing ${s.debt})` : ''}</dd>
@@ -1033,8 +1038,10 @@ function debriefScreen(app: App): ScreenView {
     status: statusBar(s),
     backdrop: r.ending ? 'relay_field' : 'deep_space',
     body: `
+      ${defeatLines(s)}
       <h2 class="ending-title">${esc(r.title)}</h2>
       ${paras(r.text)}
+      ${epilogue(s)}
       ${r.ending ? `<p class="note">Ending: ${esc(r.ending)}${r.endingVariantId ? ` (${esc(ENDING_VARIANTS[r.endingVariantId]?.title ?? r.endingVariantId)})` : ''}. Other endings exist: ${Object.keys(ENDINGS).filter((k) => k !== r.ending).join(', ')}. Clues and standing unlock them.</p>` : ''}
       <h2 class="h-small">Crew</h2><ul>${fate}</ul>
       ${Object.keys(s.stories).length ? `<h2 class="h-small">Side stories</h2>${storyHistory(s)}` : ''}

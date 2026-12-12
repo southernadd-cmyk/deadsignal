@@ -5,6 +5,7 @@ import { addHazard, changeIntegrity, changeMorale, checkDefeat, crewById, damage
 import { CREW_DEFS } from '../content/crew';
 import { PACK_CREW } from '../content/crewPack';
 import { TRUST_WORDS, pairKey } from '../content/stories';
+import { arrivalNarration } from './narrative';
 import { pickVariant, variantPreview } from './campaign';
 import { activeGear } from './gear';
 import { startCombat } from './combat';
@@ -21,6 +22,7 @@ export function startEncounter(s: GameState, events: GameEvent[], id: string, rn
   s.phase = 'encounter';
   for (const c of s.crew) c.usedThisEncounter = [];
   log(s, events, `Arrived: ${def.title}.`);
+  arrivalNarration(s, events, id);
 }
 
 export function encounterDef(s: GameState): EncounterDef | null {
