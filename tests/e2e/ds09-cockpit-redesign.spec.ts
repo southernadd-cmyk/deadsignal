@@ -41,6 +41,27 @@ function separated(a:{x:number;y:number;width:number;height:number},b:{x:number;
          a.y+a.height<=b.y+1||b.y+b.height<=a.y+1;
 }
 
+/** Report actual overflowing elements if a responsive regression appears in CI. */
+async function assertNoHorizontalOverflow(page:Page):Promise<void>{
+  const finding=await page.evaluate(()=>{
+    const viewport=document.documentElement.clientWidth;
+    const scrollWidth=document.documentElement.scrollWidth;
+    const offenders=[...document.querySelectorAll<HTMLElement>('*')]
+      .filter(el=>{if(getComputedStyle(el).display==='none')return false;
+        const b=el.getBoundingClientRect();
+        return b.width>0&&(b.right>viewport+2||b.left< -2);
+      })
+      .slice(0,16)
+      .map(el=>{const b=el.getBoundingClientRect();
+        return {tag:el.tagName,id:el.id,cls:typeof el.className==='string'?el.className.slice(0,80):'',
+          x:Math.round(b.x),right:Math.round(b.right),width:Math.round(b.width),scroll:el.scrollWidth};
+      });
+    return {viewport,scrollWidth,offenders};
+  });
+  if(finding.scrollWidth>finding.viewport+2)console.log('DS09-8 mobile overflow offenders: '+JSON.stringify(finding));
+  expect(finding.scrollWidth).toBeLessThanOrEqual(finding.viewport+2);
+}
+
 for(const size of [
   {width:1440,height:900,font:18},
   {width:1024,height:768,font:18},
@@ -66,7 +87,7 @@ for(const size of [
     expect(separated(scene,main)).toBe(true);
     expect(separated(scene,panel)).toBe(true);
     expect(separated(main,panel)).toBe(true);
-    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2)).toBe(true);
+    await assertNoHorizontalOverflow(page);
 
     const command=page.locator('#menu .act').first();
     const commandBox=await command.boundingBox();
@@ -82,7 +103,7 @@ for(const size of [
     const overlay=(await rect(page,'.scene-overlay'))!;
     const combat=(await rect(page,'#combat-hud'))!;
     expect(separated(overlay,combat)).toBe(true);
-    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2)).toBe(true);
+    await assertNoHorizontalOverflow(page);
     await test.info().attach(`redesign-combat-${size.width}-${size.font}`,{
       body:await page.screenshot({fullPage:true}),contentType:'image/png',
     });
@@ -101,7 +122,7 @@ test('DS09-8 graphics off keeps an unclipped, complete text UI with the same but
   await expect(page.locator('#scene-zone')).toBeHidden();
   await expect(page.locator('#screen-title')).toHaveText('Combat — round 1');
   await expect(page.locator('#menu [data-id="c-commit"]')).toBeVisible();
-  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2)).toBe(true);
+  await assertNoHorizontalOverflow(page);
   await twoSwitch(page,'c-commit');
   await expect(page.locator('h1')).toHaveText('Combat — round 2');
   await expect(page.locator('#scene-zone')).toBeHidden();
