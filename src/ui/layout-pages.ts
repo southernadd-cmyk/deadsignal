@@ -10,6 +10,17 @@
 export function buildReadingPages(host: HTMLElement, html: string): string[] {
   const template = document.createElement('template');
   template.innerHTML = html;
+  // The 3D scene already carries the decorative ship schematics. Reproduce
+  // their *text* (ship names, hull, shield and system room labels) in the
+  // reading station, rather than forcing an enormous fixed-aspect illustration
+  // onto a short text page. Text is never discarded.
+  for (const graphic of Array.from(template.content.querySelectorAll('.cutaway,.bf-ships'))) {
+    const summary = document.createElement('p');
+    summary.className = 'reader-visual-summary';
+    const words = graphic.textContent?.replace(/\s+/g, ' ').trim();
+    summary.textContent = words ? 'Ship schematic: ' + words : 'Ship schematic shown in 3D view.';
+    graphic.replaceWith(summary);
+  }
   const measure = document.createElement('div');
   measure.className = 'reader-sheet reader-measure';
   host.replaceChildren(measure);
@@ -88,9 +99,16 @@ export function buildReadingPages(host: HTMLElement, html: string): string[] {
         text.remove();
         prune(parent);
       }
+      if (!best && ancestors.length) {
+        // If a decorated wrapper (e.g. a grid with a forced minimum height)
+        // cannot hold even one character, continue its readable text outside
+        // that wrapper instead of creating one clipped character per page.
+        textParts(rest, ancestors.slice(0, -1));
+        return;
+      }
       if (!best) {
-        // An overlarge font/parent is an explicit page of its own; never drop
-        // a text node silently. The viewport geometry test will flag overflow.
+        // Only an impossibly short viewport can fail to fit one bare character.
+        // The geometry test will flag this, but no text is silently discarded.
         best = 1;
       } else if (best < rest.length && best > 8) {
         const boundary = rest.lastIndexOf(' ', best);
