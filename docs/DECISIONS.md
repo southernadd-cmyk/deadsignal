@@ -49,6 +49,23 @@ Places where the implementation interprets or departs from the build plan. Each 
 - **Saves.** Schema 3 adds the enemy's AI memory and encounter key to combat. Migration 2→3 gives fresh memory and keeps a mid-fight intent. Deep validation (DSQA02) covers the new fields, and a test checks that every pack enemy, bosses included, produces valid saves across several rounds.
 - **Scope.** DS07a adds the Glass Wasp as an optional fight at the ice field. Bosses, sector pools and random enemy selection come with the three-sector campaign (DS07c). Weapons and equipment are DS07b.
 
+## Weapons (DS07b-1, CONTENT04)
+
+The CONTENT04 pack (`content/dead-signal/equipment.content04.json`) is imported unchanged. It is validated at load, and an invalid pack fails loudly. The pack asks for incremental integration, so **only weapons are live**. Modules, upgrades, consumables and gear stay in the data, but are never stocked, sold or shown until their own handlers and UI have tests.
+
+- **Loadout.** One installed weapon (the Pulse Laser at the start) and a hold of up to 8 loose item units. The four resource counters are separate and have no new limits.
+- **Fire order.** The order carries the installed weapon's id. A fire order with no weapon id (from a schema 3 save) means the Pulse Laser, so a mid-fight save keeps its CP and damage. The engine checks: the exact installed weapon, working weapons, the minimum power, CP, spare parts and cooldown. At most one shot per round.
+- **Damage order.** First drain `min(shield, shieldDrain)`, then `min(D, pierce)` goes straight to the hull, then the remaining shield absorbs the rest. Hull damage is bypass plus overflow, so nothing is counted twice. System damage only applies on a targeted hull hit. Weapons with no system damage (both ion weapons) offer only the hull target. This keeps the scan list short, and the engine rejects the other targets.
+- **Ion.** A shot that does hull damage cancels the enemy's *interruptible* attack this round. It does nothing to recharge, repair or flee, and nothing to uninterruptible attacks. The Fire menu says which case applies before you commit, and the preview runs the same code as the commit.
+- **Cooldown.** `cooldown 1` means the weapon fires in round R, is unavailable in R+1, and is ready in R+2. This is saved as `combat.weaponReadyRound`, which resets at the start of each fight. While the weapon is cooling down, the Attack key is disabled and says when it will be ready.
+- **2 CP shots** cannot be combined with Brace.
+- **Gunner, Steady Aim and the scan mark** add to every weapon unchanged. The Pulse Laser with no equipment gives exactly the old numbers, and the training raider fixture is unchanged.
+- **Dock stock.** One seeded entry per enabled category (so one weapon for now). It is drawn by rarity weight (common 5, uncommon 3, rare 1) from items allowed in the current sector, with the seed `runId:nodeId`. It is stored on the first purchase. Because it is derived from the run, it never rerolls on reload or revisit. Equipment purchases do not touch essential stock, prices or discounts.
+- **Buy, sell, install** happen only at a dock. A bought item goes to the hold, and a full hold refuses purchases. Installing is an atomic swap: the old weapon goes to the hold, so the ship is never unarmed. The installed weapon cannot be sold. Sale price is `floor(price/2)` (minimum 1), and the yard does not buy items back to resell. Every purchase, install and sale opens a confirmation showing the scrap change, the hold count and where the old weapon goes.
+- **Accessibility.** Fire-order ids leave out the weapon id, because only one weapon is installed at a time. Learned scan paths and the existing tests are unchanged. The dock gains one top-level key (Hardware), and the part sale moved into the Trade group, so the dock menu still has 6 keys (7 when you owe tow debt).
+- **Saves.** Schema 4 adds `equipment` (weapon, cargo, stock) and `combat.weaponReadyRound`. Validation rejects unknown weapons or items, a hold over 8, and unknown weapon ids in queued orders.
+- **Not done yet:** balance simulations across builds. The pack says its numbers are proposed starting values; these are structural and rules tests only. Art per weapon is also left out: the pack's fx paths are not used yet, and the existing hit effects are reused.
+
 ## Cockpit HUD (UI overhaul)
 
 The first UI read as a web page, so the owner asked for an overhaul and chose the cockpit HUD direction (mock-up: `design/cockpit-hud-mockup.html`).

@@ -4,6 +4,7 @@
  * touches the DOM. actionProblem() runs the same rules, so the UI can never offer an
  * action the engine would reject.
  */
+import { buyItem, freshEquipment, installItem, sellItem } from './equipment';
 import { CREW_DEFS, PERKS, STARTING_CREW, makeCrew } from '../content/crew';
 import { SECTORS } from '../content/sectors';
 import { canQueue, commitRound, cpUsed } from './combat';
@@ -106,6 +107,7 @@ export function newGame(opts: NewGameOptions): GameState {
     crew,
     inventory: inv,
     debt: 0,
+    equipment: freshEquipment(),
     towUsed: false,
     factionStanding: { authority: 0, haulers: 0, choir: 0 },
     clues: [],
@@ -317,6 +319,12 @@ function apply(s: GameState, a: GameAction, events: GameEvent[], rng: Rng): stri
       log(s, events, `Sold 1 spare part for ${PRICES.sellParts} scrap.`);
       return null;
     }
+    case 'BUY_ITEM':
+      return buyItem(s, events, a.itemId, shopOpen);
+    case 'SELL_ITEM':
+      return sellItem(s, events, a.itemId, shopOpen);
+    case 'INSTALL_ITEM':
+      return installItem(s, events, a.itemId, shopOpen);
     case 'PAY_DEBT': {
       const err = shopOpen(s);
       if (err) return err;
@@ -368,7 +376,7 @@ export function emergencyPatchKey(s: GameState, system: 'bridge' | 'reactor'): s
   return `patch:${s.turn}:${system}`;
 }
 
-function shopOpen(s: GameState): string | null {
+export function shopOpen(s: GameState): string | null {
   if (s.phase !== 'encounter' || !s.encounter) return 'Not docked.';
   const def = encounterDef(s)!;
   if (!def.scenes[s.encounter.sceneId].shop) return 'Not docked.';

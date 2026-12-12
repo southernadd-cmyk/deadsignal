@@ -3,6 +3,7 @@
  * They teach by pointing at real choices; the player may always choose differently.
  */
 import { cpUsed } from '../../engine/combat';
+import { installedWeapon } from '../../engine/equipment';
 import type { GameState } from '../../engine/types';
 
 export function hintFor(s: GameState, screen: string): string | undefined {
@@ -14,7 +15,7 @@ export function hintFor(s: GameState, screen: string): string | undefined {
     if (c.intent.hazard && used === 0)
       return 'This shot starts a fire if it reaches your hull. Brace, Evade or full shields can stop it reaching the hull.';
     if (c.round === 1 && used === 0)
-      return 'The enemy shows its next move under "Enemy intent". You get 2 command points (CP) per round. Try Attack → Fire pulse laser → its weapons, then Defend → Brace.';
+      return `The enemy shows its next move under "Enemy intent". You get 2 command points (CP) per round. Try Attack → Fire ${installedWeapon(s).name} → its weapons, then Defend → Brace.`;
     if (used === 1) return 'One command point left. Brace or Evade can soften the incoming hit. "If you commit now" shows exactly what will happen.';
     if (used >= 2) return 'Plan full. Choose "Commit round" to carry it out — or Plan → Undo to change your mind. Nothing happens until you commit.';
     if (s.ship.hull < 12) return 'Hull is low. Retreat (Tactics) costs 2 CP and fuel, but saves the ship.';

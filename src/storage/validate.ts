@@ -3,6 +3,7 @@
  * range and reference integrity before the game trusts it, so a malformed save is shown
  * on the recovery screen instead of crashing or corrupting a run later.
  */
+import { ITEMS, LIMITS, WEAPONS } from '../content/equipment';
 import { ENCOUNTERS } from '../content/encounters';
 import { ENEMIES } from '../content/enemies';
 import { PERKS, TRAITS } from '../content/crew';
@@ -175,8 +176,13 @@ function combat(v: unknown): void {
   int(c.revealedThrough, 'combat.revealedThrough', 0);
   const q = arr(c.queued, 'combat.queued');
   if (q.length > 2) fail('combat.queued', 'more orders than command points');
-  q.forEach((o, i) => oneOf(obj(o, `combat.queued[${i}]`).kind, ORDERS, `combat.queued[${i}].kind`));
+  q.forEach((o, i) => {
+    const ord = obj(o, `combat.queued[${i}]`);
+    oneOf(ord.kind, ORDERS, `combat.queued[${i}].kind`);
+    if (ord.weapon !== undefined && !(str(ord.weapon, `combat.queued[${i}].weapon`) in WEAPONS)) fail(`combat.queued[${i}].weapon`, 'unknown weapon');
+  });
   int(c.markExpiresRound, 'combat.markExpiresRound', 0);
+  int(c.weaponReadyRound, 'combat.weaponReadyRound', 0);
   bool(c.patchUsed, 'combat.patchUsed');
   const rw = obj(c.rewards, 'combat.rewards');
   for (const k of ['scrap', 'fuel', 'parts']) int(rw[k], `combat.rewards.${k}`, 0);
@@ -209,6 +215,20 @@ export function deepValidate(x: unknown): string | null {
     const inv = obj(s.inventory, 'inventory');
     for (const k of RES) int(inv[k], `inventory.${k}`, 0);
     int(s.debt, 'debt', 0);
+    const eq = obj(s.equipment, 'equipment');
+    if (!(str(eq.weapon, 'equipment.weapon') in WEAPONS)) fail('equipment.weapon', 'unknown weapon');
+    let units = 0;
+    for (const [id, n] of Object.entries(obj(eq.cargo, 'equipment.cargo'))) {
+      if (!(id in ITEMS)) fail(`equipment.cargo.${id}`, 'unknown item');
+      units += int(n, `equipment.cargo.${id}`, 1);
+    }
+    if (units > LIMITS.unequippedItemUnits) fail('equipment.cargo', `more than ${LIMITS.unequippedItemUnits} items`);
+    for (const [node, st] of Object.entries(obj(eq.stock, 'equipment.stock'))) {
+      for (const [id, n] of Object.entries(obj(st, `equipment.stock.${node}`))) {
+        if (!(id in ITEMS)) fail(`equipment.stock.${node}.${id}`, 'unknown item');
+        int(n, `equipment.stock.${node}.${id}`, 0, 3);
+      }
+    }
     bool(s.towUsed, 'towUsed');
     const fs = obj(s.factionStanding, 'factionStanding');
     for (const k of FACTIONS) int(fs[k], `factionStanding.${k}`, -3, 3);
