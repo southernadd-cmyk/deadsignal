@@ -34,7 +34,7 @@ async function openBattle(page: Page, patch: Record<string, unknown> = {}) {
 }
 
 for (const viewport of [{ width: 1366, height: 768 }, { width: 360, height: 740 }]) {
-  test(\`DS09-6 HUD: \${viewport.width}px viewport, no clipped status or extra switch actions\`, async ({ page }) => {
+  test(`DS09-6 HUD: ${viewport.width}px viewport, no clipped status or extra switch actions`, async ({ page }) => {
     await page.setViewportSize(viewport);
     const errors: string[] = [];
     page.on('pageerror', e => errors.push(e.message));
@@ -57,7 +57,7 @@ for (const viewport of [{ width: 1366, height: 768 }, { width: 360, height: 740 
     expect(box!.y + box!.height).toBeLessThanOrEqual(scene!.y + scene!.height + 2);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
     expect(errors).toEqual([]);
-    await test.info().attach(\`combat-\${viewport.width}\`, {body: await page.screenshot(), contentType:'image/png'});
+    await test.info().attach(`combat-${viewport.width}`, {body: await page.screenshot(), contentType:'image/png'});
 
     // Skip remains a scanned command under the existing Plan submenu.
     const before = await page.evaluate(() => localStorage.getItem('deadsignal.save.expedition.current'));
