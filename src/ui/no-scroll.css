@@ -228,8 +228,8 @@ html {scroll-behavior:auto!important;}
   .layout .gauge .segs {width:100%;height:.3rem;}
   .layout .status > .counters {display:none!important;}
   .layout[data-display='status'] .status-details .counters {display:grid!important;}
-  .layout .panel .menu .act-label {font-size:.82rem;line-height:1.12;}
-  .layout .panel .menu .act-desc {font-size:.65rem;line-height:1.13;}
+  .layout .panel .menu .act-label {font-size:1rem;line-height:1.12;}
+  .layout .panel .menu .act-desc {font-size:.77rem;line-height:1.13;}
   .layout .panel .menu {padding:.22rem .35rem;gap:.27rem;}
   .scene-zone .combat-hud {top:2.55rem;max-height:calc(100% - 2.7rem);}
   .scene-zone .combat-readout {padding:.2rem .28rem;}
@@ -259,4 +259,94 @@ html {scroll-behavior:auto!important;}
   .layout.has-3d .panel .menu .act {
     min-height:48px;
   }
+}
+
+/* Reader status is one complete labelled value per row, not three microscopic
+   columns. Each row stays together while the dedicated reader paginates. */
+.screen-body .status-details {
+  display:block!important;
+  min-width:0;
+  max-width:calc(100% - 1.4rem)!important;
+  padding:.35rem .5rem!important;
+}
+.screen-body .status-details .vitals,
+.screen-body .status-details .counters {
+  display:block!important;
+  width:100%;
+  min-width:0;
+  break-inside:auto;
+}
+.screen-body .status-details .gauge,
+.screen-body .status-details .counter {
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  grid-template-rows:auto auto!important;
+  align-items:center!important;
+  width:100%!important;
+  min-width:0!important;
+  padding:.3rem .45rem!important;
+  margin:0 0 .3rem!important;
+  gap:.2rem .35rem!important;
+  break-inside:avoid-column!important;
+  white-space:normal;
+}
+.screen-body .status-details .gauge .st-l,
+.screen-body .status-details .counter .st-l {
+  font-size:1rem!important;
+  line-height:1.15!important;
+  min-width:0;
+}
+.screen-body .status-details .gauge strong,
+.screen-body .status-details .counter strong {
+  font-size:1.5rem!important;
+  line-height:1!important;
+  grid-column:2!important;
+  grid-row:1!important;
+  justify-self:end;
+}
+.screen-body .status-details .gauge .segs {
+  grid-column:1/-1!important;
+  grid-row:2!important;
+  height:.4rem;
+  width:100%;
+}
+.reader-hint {
+  border-left:3px solid var(--amber);
+  background:#252014;
+  color:#ffe6ad;
+  padding:.45rem .6rem;
+  break-inside:auto;
+}
+/* Short viewports reserve the command deck for commands. Hints remain readable
+   as the first page in the switch-accessible mission reader. */
+@media(max-width:600px) {
+  .layout .panel .hint {display:none!important;}
+  .layout .panel .scanbar .mode-line {display:none!important;}
+  .layout .panel .scanbar {
+    display:flex;
+    flex-direction:row;
+    align-items:stretch;
+    gap:.25rem;
+    max-height:none;
+    min-height:2.7rem;
+    padding:.15rem .2rem;
+  }
+  .layout .panel .scanbar .act {
+    flex:1 1 0;
+    min-width:0;
+    min-height:48px;
+    height:auto;
+    padding:.28rem .45rem;
+    overflow:hidden;
+  }
+  .layout .panel .scanbar .act-label {
+    font-size:.98rem;
+    line-height:1.12;
+  }
+  .layout .topbar .gauge .st-l {
+    font-size:.90rem;
+    letter-spacing:-.025em;
+    white-space:nowrap;
+  }
+  .layout .topbar .gauge strong {font-size:1.26rem;}
 }

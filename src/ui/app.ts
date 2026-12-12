@@ -313,7 +313,9 @@ export class App {
     this.els.layout.classList.toggle('has-3d', !!presentation);
     const bodyHtml = this.displayMode === 'status' && view.status
       ? `<section class="status-details" aria-label="Ship status">${view.status}</section>`
-      : view.body;
+      : this.readerActive && this.displayMode === 'log' && view.hint
+        ? `<p class="reader-hint"><strong>Hint:</strong> ${esc(view.hint)}</p>${view.body}`
+        : view.body;
     if (bodyHtml !== this.lastBody) {
       this.els.body.innerHTML = bodyHtml;
       this.lastBody = bodyHtml;
@@ -465,7 +467,7 @@ export class App {
     let html = '';
     if (!this.readerActive && this.currentView?.body) {
       html += '<button type="button" class="act act-system act-small" data-id="__reader-open" data-scan>' +
-        '<span class="act-text"><span class="act-label">Read mission / ship status</span></span></button>';
+        '<span class="act-text"><span class="act-label">Read mission / status</span></span></button>';
     }
     if (s.inputMode === 'one') {
       if (sc.paused) {
