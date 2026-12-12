@@ -300,6 +300,7 @@ export interface CampaignState {
 }
 
 export type GameAction =
+  | { type: 'OPENING_DONE' }
   /** `thrusters`: spend the Efficient Thrusters discount on this jump (schema 6). */
   | { type: 'JUMP'; to: string; thrusters?: boolean }
   | { type: 'CHOOSE'; choiceId: string }
