@@ -121,7 +121,7 @@ function applyEffect(s: GameState, events: GameEvent[], e: Effect, out: string[]
       out.push(`${e.hazard === 'fire' ? 'Fire' : 'Hull breach'} in ${SYSTEM_NAMES[e.system]}: deal with it from the Ship screen.`);
       break;
     case 'morale':
-      for (const c of living(s)) changeMorale(s, events, c, e.delta);
+      for (const c of living(s)) changeMorale(s, events, c, e.delta, 'encounter');
       out.push(`All crew morale ${e.delta > 0 ? '+' : ''}${e.delta}.`);
       break;
     case 'heal':

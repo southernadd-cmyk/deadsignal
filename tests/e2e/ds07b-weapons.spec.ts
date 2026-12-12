@@ -8,7 +8,7 @@ import { dockStock } from '../../src/engine/equipment';
 import type { GameState } from '../../src/engine/types';
 import { wrap } from '../../src/storage/save';
 import { ENCOUNTERS } from '../../src/content/encounters';
-import { seedSettings, twoSwitch } from './helpers';
+import { seedSettings, openHardware, twoSwitch } from './helpers';
 
 /** In the Lantern Yard shop with scrap to spend. Seed chosen so the yard stocks the Ion Disruptor. */
 function atDock(): GameState {
@@ -54,17 +54,19 @@ test.describe('DS07b weapons, switch only', () => {
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
     await loadSave(page, s);
     await expect(page.locator('main')).toContainText('For sale: Ion Disruptor 8 scrap');
-    await twoSwitch(page, 'dock-gear');
+    await openHardware(page, 'hw-shop');
     await twoSwitch(page, 'hw-buy-ion_disruptor');
     await expect(page.locator('.modal')).toContainText('Pay 8 scrap (30 → 22)');
     await twoSwitch(page, 'confirm-ok');
     await expect(page.locator('#status')).toContainText('Scrap 22');
+    await openHardware(page, 'hw-hold');
     await twoSwitch(page, 'hw-hold-ion_disruptor');
     await twoSwitch(page, 'hw-install-ion_disruptor');
     await expect(page.locator('.modal')).toContainText('Pulse Laser is removed and goes to the hold');
     await twoSwitch(page, 'confirm-ok');
-    await expect(page.locator('[data-id=hw-installed]')).toContainText('Installed: Ion Disruptor');
     await expect(page.locator('[data-id=hw-hold-pulse_laser]')).toBeVisible();
+    await openHardware(page, 'hw-fitted');
+    await expect(page.locator('[data-id=hw-installed]')).toContainText('Installed: Ion Disruptor');
 
     await page.reload();
     await twoSwitch(page, 'title-continue');

@@ -32,7 +32,9 @@ Weapons (DS07b-1): the 12 CONTENT04 weapons. Docks sell one seeded weapon, and H
 
 Ship upgrades (DS07b-3): all 12 CONTENT04 upgrades on two mounts. They cover hull, shield and oxygen capacity (starting empty), the reactor coil, ablative plating, faster shields, a reserve cell, evasion nozzles, a scrubber, a sterile medbay, and thrusters for one discounted jump per sector.
 
-Consumables (DS07b-4): all 12 CONTENT04 single-use items. They cover hull patches, oxygen, healing and revival, morale, rest, room repair, fire and breach capsules, and shield charges. Use them from the bridge for free, or in combat as a crew order. Gear is in the data but not yet live.
+Consumables (DS07b-4): all 12 CONTENT04 single-use items. They cover hull patches, oxygen, healing and revival, morale, rest, room repair, fire and breach capsules, and shield charges. Use them from the bridge for free, or in combat as a crew order.
+
+Crew gear (DS07b-5): one item per crew member. The 7 gear items with effects in the current sectors are live: pilot harness, gunnery sight, engineer toolkit, medical satchel, armoured suit, fatigue monitor and morale recorder. The navigation chart and the skill-check gear wait for content that uses them.
 
 ## Development
 

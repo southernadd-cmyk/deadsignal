@@ -7,7 +7,7 @@ import { newGame } from '../../src/engine/game';
 import type { GameState } from '../../src/engine/types';
 import { wrap } from '../../src/storage/save';
 import { ENCOUNTERS } from '../../src/content/encounters';
-import { seedSettings, twoSwitch } from './helpers';
+import { seedSettings, openHardware, twoSwitch } from './helpers';
 
 /** In the Lantern Yard shop. The yard's stock is stored in the save, so it is fixed. */
 function atDock(): GameState {
@@ -51,18 +51,21 @@ test.describe('DS07b utility modules, switch only', () => {
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
     await loadSave(page, atDock());
     await expect(page.locator('main')).toContainText('no utility module');
-    await twoSwitch(page, 'dock-gear');
+    await openHardware(page, 'hw-shop');
     await expect(page.locator('[data-id=hw-buy-shield_pulse]')).toContainText('Restores 3 shield before the enemy acts');
     await twoSwitch(page, 'hw-buy-shield_pulse');
     await twoSwitch(page, 'confirm-ok');
+    await openHardware(page, 'hw-hold');
     await twoSwitch(page, 'hw-hold-shield_pulse');
     await twoSwitch(page, 'hw-install-shield_pulse');
     await expect(page.locator('.modal')).toContainText('It leaves the hold');
     await twoSwitch(page, 'confirm-ok');
+    await openHardware(page, 'hw-fitted');
     await expect(page.locator('[data-id=hw-installed]')).toContainText('Pulse Laser and Shield Pulse');
     await twoSwitch(page, 'hw-remove-module');
     await expect(page.locator('.modal')).toContainText('The utility slot will be empty');
     await twoSwitch(page, 'confirm-ok');
+    await openHardware(page, 'hw-hold');
     await expect(page.locator('[data-id=hw-hold-shield_pulse]')).toBeVisible();
     expect(errors).toEqual([]);
   });

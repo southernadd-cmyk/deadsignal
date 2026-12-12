@@ -2,14 +2,14 @@
  * Equipment rules (CONTENT04, DS07b-1: weapons). Pure functions over GameState; the
  * reducer calls these, and the UI reads the same functions for previews and reasons.
  */
-import { ITEMS, LIMITS, MODULES, RARITY_WEIGHT, STARTING_WEAPON, UPGRADES, WEAPONS, isEnabled, type ItemCategory, type ModuleDef, type UpgradeDef, type WeaponDef } from '../content/equipment';
+import { GEAR, ITEMS, LIMITS, MODULES, RARITY_WEIGHT, STARTING_WEAPON, UPGRADES, WEAPONS, isEnabled, type ItemCategory, type ModuleDef, type UpgradeDef, type WeaponDef } from '../content/equipment';
 import { SECTOR_KEY } from '../content/enemies';
 import { fnv1a } from './ai';
 import { applyCaps, log } from './core';
 import { SYSTEM_NAMES, type EquipmentState, type GameEvent, type GameState, type PoweredSystem, type SystemId } from './types';
 
 export function freshEquipment(): EquipmentState {
-  return { weapon: STARTING_WEAPON, utility: null, upgrades: [], discountSectors: [], cargo: {}, stock: {} };
+  return { weapon: STARTING_WEAPON, utility: null, upgrades: [], discountSectors: [], gear: {}, gearUsed: [], cargo: {}, stock: {} };
 }
 
 export function installedWeapon(s: GameState): WeaponDef {
@@ -163,6 +163,7 @@ export function sellItemProblem(s: GameState, itemId: string, shopOpen: ShopChec
     if (s.equipment.weapon === itemId) return 'Installed: install another weapon first, then sell this one from the hold.';
     if (s.equipment.utility === itemId) return 'Installed: remove the module to the hold first.';
     if (s.equipment.upgrades.includes(itemId)) return 'Installed: remove the upgrade to the hold first.';
+    if (Object.values(s.equipment.gear).includes(itemId)) return 'Worn by the crew: take it to the hold first.';
     return 'Not in the hold.';
   }
   return null;
@@ -336,4 +337,50 @@ const MOUNT_NAMES: Record<string, string> = { hull: 'Hull', shields: 'Shields', 
 export function upgradeSummary(u: UpgradeDef): string {
   const t = UPGRADE_TEXT[u.effect.kind](u);
   return `${MOUNT_NAMES[u.slot]} mount: ${t}.`;
+}
+
+// ---------------------------------------------------------------- crew gear (DS07b-5)
+
+export function equipGearProblem(s: GameState, itemId: string, crewId: string, shopOpen: ShopCheck): string | null {
+  if (shopOpen(s)) return 'Gear can only be changed at a dock.';
+  const g = GEAR[itemId];
+  if (!g || !isEnabled(g)) return 'That is not crew gear.';
+  if ((s.equipment.cargo[itemId] ?? 0) < 1) return 'Not in the hold.';
+  const c = s.crew.find((x) => x.id === crewId);
+  if (!c || c.status === 'dead') return 'Choose a living crew member.';
+  if (s.equipment.gear[crewId] === itemId) return `${c.name} already wears ${g.name}.`;
+  return null;
+}
+
+/** Atomic swap: the gear leaves the hold; the wearer's old gear, if any, goes into it. */
+export function equipGear(s: GameState, events: GameEvent[], itemId: string, crewId: string, shopOpen: ShopCheck): string | null {
+  const err = equipGearProblem(s, itemId, crewId, shopOpen);
+  if (err) return err;
+  const c = s.crew.find((x) => x.id === crewId)!;
+  const old = s.equipment.gear[crewId];
+  s.equipment.cargo[itemId] -= 1;
+  if (!s.equipment.cargo[itemId]) delete s.equipment.cargo[itemId];
+  if (old) s.equipment.cargo[old] = (s.equipment.cargo[old] ?? 0) + 1;
+  s.equipment.gear[crewId] = itemId;
+  log(s, events, `${c.name} now wears ${GEAR[itemId].name}.${old ? ` ${ITEMS[old].name} goes to the hold.` : ''}`, 'good');
+  return null;
+}
+
+export function removeGearProblem(s: GameState, crewId: string, shopOpen: ShopCheck): string | null {
+  if (shopOpen(s)) return 'Gear can only be changed at a dock.';
+  if (!s.equipment.gear[crewId]) return 'Nothing to take.';
+  if (cargoUnits(s) >= LIMITS.unequippedItemUnits) return `The hold is full (${LIMITS.unequippedItemUnits} items).`;
+  return null;
+}
+
+/** Take gear to the hold; for a dead crew member this is the one-time recovery. */
+export function removeGear(s: GameState, events: GameEvent[], crewId: string, shopOpen: ShopCheck): string | null {
+  const err = removeGearProblem(s, crewId, shopOpen);
+  if (err) return err;
+  const id = s.equipment.gear[crewId];
+  const c = s.crew.find((x) => x.id === crewId);
+  delete s.equipment.gear[crewId];
+  s.equipment.cargo[id] = (s.equipment.cargo[id] ?? 0) + 1;
+  log(s, events, c?.status === 'dead' ? `Recovered ${ITEMS[id].name} from ${c.name}'s effects.` : `${c?.name ?? 'Crew'} hands ${ITEMS[id].name} to the hold.`);
+  return null;
 }

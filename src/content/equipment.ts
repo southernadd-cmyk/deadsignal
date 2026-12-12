@@ -4,7 +4,7 @@
  *
  * The pack asks for incremental integration: a category is only offered in game once its
  * effect handlers and UI are tested. DS07b-1 enabled weapons, DS07b-2 utility modules,
- * DS07b-3 ship upgrades and DS07b-4 consumables;
+ * DS07b-3 ship upgrades, DS07b-4 consumables and DS07b-5 crew gear;
  * the other categories stay in the data but are never stocked, bought or shown until
  * their own milestone.
  */
@@ -160,13 +160,55 @@ export interface UpgradeDef extends ItemDef {
   effect: { kind: UpgradeKind; params: UpgradeParams };
 }
 
+export type GearKind =
+  | 'evade_bonus'
+  | 'first_attack_bonus'
+  | 'first_repair_bonus'
+  | 'treat_bonus'
+  | 'hazard_detail'
+  | 'skill_check_bonus'
+  | 'first_crew_damage_reduce'
+  | 'first_fatigue_reduce'
+  | 'first_morale_reduce';
+
+export const GEAR_KINDS: readonly GearKind[] = [
+  'evade_bonus', 'first_attack_bonus', 'first_repair_bonus', 'treat_bonus', 'hazard_detail',
+  'skill_check_bonus', 'first_crew_damage_reduce', 'first_fatigue_reduce', 'first_morale_reduce',
+];
+
+/**
+ * Gear effects with a hook in the current content. `hazard_detail` needs authored extra route
+ * details and `skill_check_bonus` needs crew-chosen skill checks; the current sectors have
+ * neither, and the pack says gear must not invent knowledge. Gear with those effects is
+ * never stocked until content that uses it exists, so nobody can buy an item that does nothing.
+ */
+export const LIVE_GEAR_KINDS: readonly GearKind[] = [
+  'evade_bonus', 'first_attack_bonus', 'first_repair_bonus', 'treat_bonus',
+  'first_crew_damage_reduce', 'first_fatigue_reduce', 'first_morale_reduce',
+];
+
+export interface GearParams {
+  amount: number;
+  /** Station the wearer must be assigned to, conscious, for the bonus. */
+  station?: 'bridge' | 'weapons';
+  /** Engine power threshold (Pilot Harness). */
+  power?: number;
+  skill?: string;
+  usesPerSector?: number;
+}
+
+export interface GearDef extends ItemDef {
+  category: 'gear';
+  effect: { kind: GearKind; params: GearParams };
+}
+
 export interface ConsumableDef extends ItemDef {
   category: 'consumable';
   effect: { kind: ConsumableKind; params: ConsumableParams };
 }
 
 /** Categories that are live in game. Others are data only until their milestone. */
-export const ENABLED_CATEGORIES: readonly ItemCategory[] = ['weapon', 'module', 'upgrade', 'consumable'];
+export const ENABLED_CATEGORIES: readonly ItemCategory[] = ['weapon', 'module', 'upgrade', 'consumable', 'gear'];
 
 export const LIMITS = pack.limits as {
   weaponSlots: number;
@@ -200,7 +242,12 @@ export const CONSUMABLES: Record<string, ConsumableDef> = Object.fromEntries(
   Object.values(ITEMS).filter((i): i is ConsumableDef => i.category === 'consumable').map((c) => [c.id, c]),
 );
 
+export const GEAR: Record<string, GearDef> = Object.fromEntries(
+  Object.values(ITEMS).filter((i): i is GearDef => i.category === 'gear').map((g) => [g.id, g]),
+);
+
 export function isEnabled(item: ItemDef): boolean {
+  if (item.category === 'gear') return LIVE_GEAR_KINDS.includes(item.effect.kind as GearKind);
   return ENABLED_CATEGORIES.includes(item.category);
 }
 
@@ -254,6 +301,13 @@ export function validateEquipment(items: ItemDef[] = pack.items as unknown as It
       if (!Number.isInteger(u.amount) || u.amount < 1) errs.push(`${p}: amount must be at least 1`);
       if (u.power !== undefined && (!Number.isInteger(u.power) || u.power < 1 || u.power > 2)) errs.push(`${p}: power must be 1 or 2`);
       if (u.initialFill !== undefined && u.initialFill !== 0) errs.push(`${p}: new capacity must start empty`);
+    }
+    if (i.category === 'gear') {
+      const g = i.effect.params as unknown as GearParams;
+      if (!GEAR_KINDS.includes(i.effect.kind as GearKind)) errs.push(`${p}: unknown gear effect ${i.effect.kind}`);
+      if (i.slot !== 'crew') errs.push(`${p}: gear must use the crew slot`);
+      if (!Number.isInteger(g.amount) || g.amount < 1) errs.push(`${p}: amount must be at least 1`);
+      if (g.station !== undefined && !['bridge', 'weapons'].includes(g.station)) errs.push(`${p}: unsupported gear station ${g.station}`);
     }
     if (i.category === 'consumable') {
       const c = i.effect.params as unknown as ConsumableParams;
