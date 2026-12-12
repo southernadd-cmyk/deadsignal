@@ -5,8 +5,8 @@
 
 ## Model
 - One viewport height at desktop, tablet and phone sizes; no document-level or panel scrolling. Users move between screens, like a game.
-- When a screen contains too much text, the browser fragments it at real line/page boundaries into horizontal columns. Only one page is visible. A dedicated switch-scannable **Read text / ship status** menu group exposes Next/Previous text page. Page numbers are shown on the mission panel and spoken when pages change.
-- On a full six-action menu, the reading group is nested in an existing short submenu (prefer Tactics / Read), rather than pushing Commit or another established action off the first scanning page. Existing menu button IDs and handlers remain unchanged.
+- When a screen contains too much text, the browser fragments it at real line/page boundaries into horizontal columns. Only one page is visible. A global switch-scannable **Read mission / ship status** button opens a dedicated reading station with Next/Previous text page and Return to game actions. Page numbers are shown on the mission panel and spoken when pages change.
+- The reading station temporarily replaces the command deck, instead of extending its six-choice action menu. The original Commit/Plan/Pause layout is unchanged, and returning restores the previously focused action.
 - At a narrow/short viewport the major visual region is exclusive: the exterior 3D scene by default; the mission computer for reading; full text status when selected. The command deck stays available in each mode. The page can always return to the exterior scene through the same switch-scanned group.
 - The compact phone header shows Hull/Shield/Oxygen, while the full resources/crew are shown in the **Read ship resources and condition** display. No hidden gameplay stats are lost.
 - Confirmation and message dialogs are fixed-height with explicit Next/Previous page commands, and all dialog choices page if needed.
@@ -14,7 +14,7 @@
 
 ## Accessibility boundaries
 - No mandatory mouse, drag, scroll or camera gesture.
-- The original MAX_SCAN_GROUP cap (6) and existing grouped menus remain in place.
+- The original MAX_SCAN_GROUP cap (6) and existing grouped menus remain in place. A single global reading control is added to the scanner's utility strip.
 - Text-size setting (18/22/26 px), high contrast, reduced motion, graphics disabled and software fallback are retained.
 - Content must not silently disappear. Complex tables and exceptionally long unbreakable content must be checked against browser screenshots and tested in addition to automated geometry assertions.
 - Browser tests emulate switches by keyboard. Real switch hardware and low-vision user assessment still require a human check.

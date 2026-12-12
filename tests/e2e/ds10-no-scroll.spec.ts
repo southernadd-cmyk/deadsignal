@@ -40,12 +40,12 @@ async function assertNoScroll(page:Page) {
       windowHeight:document.documentElement.clientHeight,
       rootWidth:document.documentElement.scrollWidth,
       windowWidth:document.documentElement.clientWidth,
-      menuScroll:$('#menu')?.scrollTop,
-      menuHeight:$('#menu')?.clientHeight,
-      menuContent:$('#menu')?.scrollHeight,
-      bodyScroll:$('#screen-body')?.scrollTop,
-      sceneScroll:$('#scene-zone')?.scrollTop,
-      overflow: getComputedStyle($('#menu')!).overflowY,
+      menuScroll:$('menu')?.scrollTop,
+      menuHeight:$('menu')?.clientHeight,
+      menuContent:$('menu')?.scrollHeight,
+      bodyScroll:$('screen-body')?.scrollTop,
+      sceneScroll:$('scene-zone')?.scrollTop,
+      overflow: getComputedStyle($('menu')!).overflowY,
       visibleActions:[...document.querySelectorAll<HTMLElement>('#menu [data-scan]')].map(el=>{
         const e=el.getBoundingClientRect(),b=$('menu')!.getBoundingClientRect();
         return {id:el.dataset.id,within:e.left>=b.left-2&&e.right<=b.right+2&&e.top>=b.top-2&&e.bottom<=b.bottom+2};
@@ -78,24 +78,22 @@ for(const v of [
     const original=await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'));
     // The source menu keeps its original six top-level actions; the reading
     // display lives in the existing Tactics submenu.
-    await twoSwitch(page,'c-tactics');
-    await twoSwitch(page,'__display-reading');
+    await twoSwitch(page,'__reader-open');
     await expect(page.locator('#main')).toBeVisible();
     await expect(page.locator('#reader-page-count')).toContainText('PAGE');
     await assertNoScroll(page);
     const before=await page.locator('#reader-page-count').textContent();
-    await expect(page.locator('[data-id="__display-next"]')).toHaveAttribute('data-scan');
-    await twoSwitch(page,'__display-next');
+    await expect(page.locator('[data-id="__reader-next"]')).toHaveAttribute('data-scan');
+    await twoSwitch(page,'__reader-next');
     await expect(page.locator('#reader-page-count')).not.toHaveText(before??'');
     await assertNoScroll(page);
-    await twoSwitch(page,'__display-status');
+    await twoSwitch(page,'__reader-status');
     await expect(page.locator('#screen-title')).toHaveText('Ship resources and condition');
     await expect(page.locator('#screen-body .status-details .st-l')).toContainText(['Hull','Shield','Oxygen','Fuel','Supplies','Scrap','Parts','Crew']);
     await assertNoScroll(page);
-    await twoSwitch(page,'__display-scene');
+    await twoSwitch(page,'__reader-scene');
     await expect(page.locator('#scene-zone')).toBeVisible();
-    await twoSwitch(page,'__back');
-    await twoSwitch(page,'__back');
+    await twoSwitch(page,'__reader-close');
     expect(await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'))).toBe(original);
     await twoSwitch(page,'c-commit');
     await expect(page.locator('#screen-title')).toHaveText('Combat — round 2');
@@ -108,14 +106,13 @@ for(const v of [
 test('DS10-1 page buttons operate without scrolling or touching the save',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await open(page);
-  await twoSwitch(page,'c-tactics');
-  await twoSwitch(page,'__display-reading');
+  await twoSwitch(page,'__reader-open');
   const before=await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'));
   const body=page.locator('#screen-body');
   await body.hover();
   await page.mouse.wheel(0,10000);
   await expect.poll(()=>body.evaluate(el=>el.scrollTop)).toBe(0);
-  await twoSwitch(page,'__display-next');
+  await twoSwitch(page,'__reader-next');
   expect(await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'))).toBe(before);
 });
 

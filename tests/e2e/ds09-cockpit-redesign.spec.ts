@@ -178,7 +178,13 @@ for(const size of [
     await expect(page.locator('#status .counters .st-l')).toHaveText(['Fuel','Supplies','Scrap','Parts','Crew']);
     await expect(page.locator('#status .vitals strong')).toHaveText([0,1,2].map(()=>new RegExp('^[0-9]+/[0-9]+$')));
     await expect(page.locator('#status .counters strong')).toHaveText([0,1,2,3].map(()=>new RegExp('^[0-9]+$')).concat([new RegExp('^[0-9]+/[0-9]+$')]));
-    const sizes=await page.locator('#status .gauge,#status .counter').evaluateAll(elements=>elements.map(el=>{
+    // At phone sizes, 8 large status values live on a dedicated fixed reader page.
+    if(size.width<=600){
+      await twoSwitch(page,'__reader-open');
+      await twoSwitch(page,'__reader-status');
+    }
+    const telemetry=size.width<=600 ? page.locator('#screen-body .status-details') : page.locator('#status');
+    const sizes=await telemetry.locator('.gauge,.counter').evaluateAll(elements=>elements.map(el=>{
       const label=el.querySelector<HTMLElement>('.st-l')!;
       const number=el.querySelector<HTMLElement>('strong')!;
       const outer=el.getBoundingClientRect();
@@ -200,6 +206,7 @@ for(const size of [
     await test.info().attach('legible-telemetry-'+size.width+'-'+size.font,{
       body:await page.screenshot({fullPage:true}),contentType:'image/png',
     });
+    if(size.width<=600) await twoSwitch(page,'__reader-close');
     await twoSwitch(page,'c-commit');
     await expect(page.locator('#screen-title')).toHaveText('Combat — round 2');
     await assertNoHorizontalOverflow(page);

@@ -60,7 +60,7 @@ Automated tests cover authored replay snapshots, terminal outcomes, persistence 
 
 ## DS10-1: fixed-screen navigation (no scrolling)
 
-The cockpit uses a **single fixed screen** at all supported viewport sizes. There are no scrollable mission-text, menu, status, dialogue or modal panels. Long mission text is laid out as discrete browser-fragmented pages; use the **Read text / ship status** action to move **Previous text page** or **Next text page** using the normal switch scanner. On full six-action combat menus the reading station is nested within **Tactics / Read** so **Commit**, **Plan / pause** and the other original actions are not displaced.
+The cockpit uses a **single fixed screen** at all supported viewport sizes. There are no scrollable mission-text, menu, status, dialogue or modal panels. A global **Read mission / ship status** switch-scanned control opens a dedicated reading station: choose **Next text page**, **Previous text page**, **Ship resources and condition**, or **Return to game actions**. This temporarily replaces the action deck without adding entries to the six-choice combat menu, preserving **Commit**, **Plan / pause** and the other original key locations.
 
 At tablet and phone sizes, the same available screen space switches between the **3D scene**, **mission text** and **ship status**, instead of stacking all three into a tall page. The phone header keeps Hull/Shield/Oxygen prominent; all Fuel/Supplies/Scrap/Parts/Crew values remain available through **Read ship resources and condition**. Reduced motion, graphics-off and keyboard-emulated one/two-switch input still work. Modal messages use explicit page commands when their content exceeds the visible area; dialogs remain fully keyboard/switch controllable.
 

@@ -296,7 +296,7 @@ export class App {
       this.menuPath = [];
       this.menuPage = 0;
       this.readerActive = false;
-      this.displayMode = /class="[^"]*\\bresult\\b/.test(view.body) ? 'log' : 'scene';
+      this.displayMode = view.body.includes('class="result"') ? 'log' : 'scene';
       this.textPage = 0;
       this.lastBody = '';
     }
