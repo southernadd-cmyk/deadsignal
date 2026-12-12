@@ -303,6 +303,7 @@ export class App {
     this.currentView = view;
     const entering = view.id !== this.screenId;
     if (entering) {
+      if (view.id !== 'game-pause') delete this.ui.helpNotice;
       this.screenId = view.id;
       this.menuPath = [];
       this.menuPage = 0;
@@ -358,9 +359,12 @@ export class App {
     }
     this.els.backdrop.dataset.backdrop = view.backdrop ?? 'deep_space';
     this.stage?.show(presentation, this.settings.reducedMotion);
-    const hintOn = !!view.hint;
+    const helpNotice = view.id === 'game-pause' && this.ui.helpNotice === true;
+    const hintOn = !!view.hint || helpNotice;
     this.els.hint.hidden = !hintOn;
-    if (hintOn) this.els.hint.innerHTML = `<span class="hint-tag">Hint</span> ${esc(view.hint)}`;
+    if (hintOn) this.els.hint.innerHTML = helpNotice
+      ? '<strong>I need help, please!</strong>'
+      : `<span class="hint-tag">Hint</span> ${esc(view.hint)}`;
 
     // The global 'Pause scanning' control is not part of any group, so it does not count here.
     const cap = MAX_SCAN_GROUP;
@@ -671,6 +675,7 @@ export class App {
    */
   async callForHelp(): Promise<void> {
     const message = 'I need help, please! I need help, please!';
+    this.ui.helpNotice = true;
     this.els.hint.hidden = false;
     this.els.hint.textContent = message;
     this.els.live.textContent = message;
