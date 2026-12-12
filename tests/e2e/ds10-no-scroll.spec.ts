@@ -73,7 +73,9 @@ for(const v of [
     page.on('pageerror',e=>errors.push(e.message));
     await open(page,{textSize:v.textSize});
     await expect(page.locator('#screen-title')).toHaveText('Combat — round 1');
-    await expect(page.locator('#scene-zone')).toBeVisible();
+    const actionsOnly=v.width<=600||v.height<=590;
+    if(actionsOnly) await expect(page.locator('#scene-zone')).toBeHidden();
+    else await expect(page.locator('#scene-zone')).toBeVisible();
     await assertNoScroll(page);
     const original=await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'));
     // The source menu keeps its original six top-level actions; the reading
@@ -94,6 +96,8 @@ for(const v of [
     await twoSwitch(page,'__reader-scene');
     await expect(page.locator('#scene-zone')).toBeVisible();
     await twoSwitch(page,'__reader-close');
+    if(actionsOnly) await expect(page.locator('#scene-zone')).toBeHidden();
+    else await expect(page.locator('#scene-zone')).toBeVisible();
     expect(await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'))).toBe(original);
     await twoSwitch(page,'c-commit');
     await expect(page.locator('#screen-title')).toHaveText('Combat — round 2');

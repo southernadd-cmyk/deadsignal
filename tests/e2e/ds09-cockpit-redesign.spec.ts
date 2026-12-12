@@ -75,19 +75,32 @@ for(const size of [
     await open(page,{textSize:size.font});
     const layout=page.locator('#layout');
     await expect(layout).toHaveClass(/has-3d/);
-    await expect(page.locator('#scene-zone')).toBeVisible();
     await expect(page.locator('#menu')).toBeVisible();
     await expect(page.locator('.console-kicker')).toHaveText('COMMAND DECK / SELECT');
     const compact=size.width<=1150||size.height<=590;
-    const scene=(await rect(page,'#scene-zone'))!;
+    const actionsOnly=size.width<=600||size.height<=590;
     const panel=(await rect(page,'#panel'))!;
-    expect(scene.width).toBeGreaterThan(220);
-    expect(scene.height).toBeGreaterThan(205);
-    expect(separated(scene,panel)).toBe(true);
-    if(compact){
-      // On a narrow fixed screen the mission computer replaces, rather than
-      // stacks below, the 3D view. It is accessible through the switch reader.
+    if(actionsOnly){
+      // All six large game actions have a dedicated screen on phones; the
+      // real scene and report are still accessible with the switch reader.
+      await expect(page.locator('#scene-zone')).toBeHidden();
       await expect(page.locator('#screen-body')).toBeHidden();
+      await twoSwitch(page,'__reader-open');
+      await expect(page.locator('#screen-body')).toBeVisible();
+      await twoSwitch(page,'__reader-scene');
+      await expect(page.locator('#scene-zone')).toBeVisible();
+      const scene=(await rect(page,'#scene-zone'))!;
+      expect(scene.width).toBeGreaterThan(220);
+      expect(scene.height).toBeGreaterThan(205);
+      expect(separated(scene,panel)).toBe(true);
+      await twoSwitch(page,'__reader-close');
+      await expect(page.locator('#scene-zone')).toBeHidden();
+    }else if(compact){
+      await expect(page.locator('#scene-zone')).toBeVisible();
+      const scene=(await rect(page,'#scene-zone'))!;
+      expect(scene.width).toBeGreaterThan(220);
+      expect(scene.height).toBeGreaterThan(205);
+      expect(separated(scene,panel)).toBe(true);
       await twoSwitch(page,'__reader-open');
       await expect(page.locator('#screen-body')).toBeVisible();
       await expect(page.locator('#scene-zone')).toBeHidden();
@@ -96,9 +109,14 @@ for(const size of [
       await twoSwitch(page,'__reader-close');
       await expect(page.locator('#scene-zone')).toBeVisible();
     }else{
+      await expect(page.locator('#scene-zone')).toBeVisible();
       await expect(page.locator('#screen-body')).toBeVisible();
+      const scene=(await rect(page,'#scene-zone'))!;
       const main=(await rect(page,'#main'))!;
+      expect(scene.width).toBeGreaterThan(220);
+      expect(scene.height).toBeGreaterThan(205);
       expect(separated(scene,main)).toBe(true);
+      expect(separated(scene,panel)).toBe(true);
       expect(separated(main,panel)).toBe(true);
     }
     await assertNoHorizontalOverflow(page);
@@ -113,19 +131,23 @@ for(const size of [
     // Switch functionality remains the only way to advance the real game here.
     await twoSwitch(page,'c-commit');
     await expect(page.locator('h1')).toHaveText('Combat — round 2');
+    if(actionsOnly){
+      await expect(page.locator('#combat-hud')).toBeHidden();
+      await twoSwitch(page,'__reader-open');
+      await twoSwitch(page,'__reader-scene');
+    }
     await expect(page.locator('#combat-hud')).toBeVisible();
     await expect(page.locator('#scene-heading')).toContainText('REPLAY');
     if(size.width===360 && size.font===26){
-      // Oversized phone typography must not block out the ships with duplicate
-      // caption text; the same text is in the accessible mission computer.
       await expect(page.locator('#scene-dialogue')).toBeHidden();
-      await twoSwitch(page,'__reader-open');
-      await expect(page.locator('#screen-body')).toBeVisible();
-      await twoSwitch(page,'__reader-close');
     }
     const overlay=(await rect(page,'.scene-overlay'))!;
     const combat=(await rect(page,'#combat-hud'))!;
     expect(separated(overlay,combat)).toBe(true);
+    if(actionsOnly){
+      await twoSwitch(page,'__reader-close');
+      await expect(page.locator('#combat-hud')).toBeHidden();
+    }
     await assertNoHorizontalOverflow(page);
     await test.info().attach(`redesign-combat-${size.width}-${size.font}`,{
       body:await page.screenshot({fullPage:true}),contentType:'image/png',
