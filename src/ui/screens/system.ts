@@ -269,6 +269,7 @@ export function settingsScreen(back: ScreenFn, backLabel = 'Back'): ScreenFn {
           <dt>Reduced motion</dt><dd>${s.reducedMotion ? 'On' : 'Off'}</dd>
           <dt>Sound effects</dt><dd>${s.muted ? 'Muted' : Math.round(s.sfxVolume * 100) + '%'}</dd>
           <dt>Hints</dt><dd>${s.hints ? 'On' : 'Off'}</dd>
+          <dt>Crew voice lines</dt><dd>${s.crewVoice ? 'Announced' : 'Log only'}</dd>
         </dl>
         <p class="note">Settings are saved on this device and kept when you start a new expedition. Pressing Escape or the arrow keys is optional and never required.</p>`,
       menu: [
@@ -301,6 +302,7 @@ export function settingsScreen(back: ScreenFn, backLabel = 'Back'): ScreenFn {
           }),
           toggle('speakDescriptions', 'Read costs and details aloud'),
           toggle('holdScanForSpeech', 'Wait for speech before moving on'),
+          toggle('crewVoice', 'Announce crew voice lines'),
           action('set-rate', `Speech rate: ${s.speechRate.toFixed(1)}× (change)`, () => {
             const order = [0.7, 1, 1.3, 1.6];
             const next = order[(order.indexOf(s.speechRate) + 1) % order.length] ?? 1;

@@ -323,6 +323,7 @@ html.hc .segs i.off { background: #000; outline: 1px solid #fff; outline-offset:
 .encounter-view .scene { margin: 0 0 0.6rem; }
 .dialogue { display: flex; gap: 0.8rem; align-items: flex-start; padding: 0.7rem 0.8rem; margin: 0.6rem 0; }
 .dialogue .portrait { width: 80px; height: 80px; }
+.voice-line { font-style: italic; }
 .dialogue .portrait img { width: 80px; height: 80px; }
 .dialogue-text { flex: 1; min-width: 0; }
 .dialogue-text p { margin: 0.3rem 0 0; }

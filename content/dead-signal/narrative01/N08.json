@@ -1,0 +1,634 @@
+{
+  "schemaVersion": 1,
+  "packId": "narrative01",
+  "section": "N08",
+  "records": [
+    {
+      "id": "n01_n08_combat_start_01",
+      "triggerId": "combat_start",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "nia",
+          "visualDirection": "Tactical alert on bridge; weapons armed",
+          "text": "Hostile contact locked in range! Call your target, Captain."
+        }
+      ]
+    },
+    {
+      "id": "n01_n08_combat_start_02",
+      "triggerId": "combat_start",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "mara",
+          "visualDirection": "Helm shifting into combat trim",
+          "text": "Engaging combat trim now—keep your eyes on range and shield draw."
+        }
+      ]
+    },
+    {
+      "id": "n01_n08_combat_start_03",
+      "triggerId": "combat_start",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Engineering balancing combat bus",
+          "text": "Power bus balanced for action! Watch the heat if we push hard."
+        }
+      ]
+    },
+    {
+      "id": "n01_n08_enemy_telegraph_01",
+      "triggerId": "enemy_telegraph",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "nia",
+          "visualDirection": "Target sensor highlighting charged enemy weapon",
+          "text": "Enemy weapons charging up—brace for a heavy hit if we do not break their lock."
+        }
+      ]
+    },
+    {
+      "id": "n01_n08_enemy_telegraph_02",
+      "triggerId": "enemy_telegraph",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "mara",
+          "visualDirection": "Helm tracking incoming enemy vector",
+          "text": "They are lining up a shot! Watch the facing and angle shields if you can."
+        }
+      ]
+    },
+    {
+      "id": "n01_n08_enemy_telegraph_03",
+      "triggerId": "enemy_telegraph",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Engineering brace warning",
+          "text": "Spike on their firing array—brace the bulkheads before impact!"
+        }
+      ]
+    },
+    {
+      "id": "n01_n08_hit_confirmed_01",
+      "triggerId": "hit_confirmed",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "nia",
+          "visualDirection": "Gunnery scope confirming solid strike",
+          "text": "Solid hit! Keep the pressure right there while their guard is rattled."
+        }
+      ]
+    },
+    {
+      "id": "n01_n08_hit_confirmed_02",
+      "triggerId": "hit_confirmed",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "lyra",
+          "visualDirection": "Sensor trace showing target system drop",
+          "text": "That strike took a chunk out of their output—reading a clear drop on their board."
+        }
+      ]
+    },
+    {
+      "id": "n01_n08_hit_confirmed_03",
+      "triggerId": "hit_confirmed",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "tomas",
+          "visualDirection": "Salvage view of damaged target frame",
+          "text": "Good shot! That is going to leave some useful parts if they drop."
+        }
+      ]
+    },
+    {
+      "id": "n01_n08_shield_break_01",
+      "triggerId": "shield_break",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Shield bus warning lamp on engineering panel",
+          "text": "Shields down! Hull is taking direct hits until we bring them back up."
+        }
+      ]
+    },
+    {
+      "id": "n01_n08_shield_break_02",
+      "triggerId": "shield_break",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "nia",
+          "visualDirection": "Weapons console noting shield collapse",
+          "text": "Shields collapsed! Keep moving and hit their weapons hard so we do not eat a clean volley."
+        }
+      ]
+    },
+    {
+      "id": "n01_n08_shield_break_03",
+      "triggerId": "shield_break",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "rafi",
+          "visualDirection": "Power meter showing shield circuit trip",
+          "text": "Shield circuit tripped! Tell me if you want power shifted back to recharge."
+        }
+      ]
+    },
+    {
+      "id": "n01_n08_system_damage_01",
+      "triggerId": "system_damage",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Engineering fault indicator lit on subsystem",
+          "text": "System took a knock! I can patch it with spare parts when you give the word."
+        }
+      ]
+    },
+    {
+      "id": "n01_n08_system_damage_02",
+      "triggerId": "system_damage",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "rafi",
+          "visualDirection": "Subsystem load drop on power board",
+          "text": "Damaged system is dragging on the bus—routing around it to keep output steady."
+        }
+      ]
+    },
+    {
+      "id": "n01_n08_system_damage_03",
+      "triggerId": "system_damage",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "mara",
+          "visualDirection": "Bridge status alert on damaged system",
+          "text": "We lost a step on that system—adjusting our handling until it is patched."
+        }
+      ]
+    },
+    {
+      "id": "n01_n08_retreat_01",
+      "triggerId": "retreat",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "mara",
+          "visualDirection": "Helm burning out of combat range",
+          "text": "Pulling out of range now! Better to live and chart another pass than stay in a bad spot."
+        }
+      ]
+    },
+    {
+      "id": "n01_n08_retreat_02",
+      "triggerId": "retreat",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "dax",
+          "visualDirection": "Covering rear as Wayfarer breaks off",
+          "text": "Disengaging cleanly—keep the exit lane clear and get everyone out."
+        }
+      ]
+    },
+    {
+      "id": "n01_n08_retreat_03",
+      "triggerId": "retreat",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "amara",
+          "visualDirection": "Steady nod on tactical withdrawal",
+          "text": "A smart pull-back keeps the crew alive to fight on better ground, Captain."
+        }
+      ]
+    },
+    {
+      "id": "n01_n08_salvage_found_01",
+      "triggerId": "salvage_found",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "tomas",
+          "visualDirection": "Salvage scanner picking up intact parts",
+          "text": "Found usable parts in the debris! Good housings and clean metal worth hauling."
+        }
+      ]
+    },
+    {
+      "id": "n01_n08_salvage_found_02",
+      "triggerId": "salvage_found",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Engineering noting salvage value",
+          "text": "Salvage sweep turned up real spares—I can put those to work on the ship."
+        }
+      ]
+    },
+    {
+      "id": "n01_n08_salvage_found_03",
+      "triggerId": "salvage_found",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "sana",
+          "visualDirection": "Charting salvage pocket",
+          "text": "Nice find out here in the drift—let us scoop the clean stuff without lingering too long."
+        }
+      ]
+    },
+    {
+      "id": "n01_n08_repair_complete_01",
+      "triggerId": "repair_complete",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Engineering patch seal green",
+          "text": "Repair complete and holding pressure! Back to work."
+        }
+      ]
+    },
+    {
+      "id": "n01_n08_repair_complete_02",
+      "triggerId": "repair_complete",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "rafi",
+          "visualDirection": "Repaired circuit back online",
+          "text": "Line is patched and back on the bus—readouts look solid."
+        }
+      ]
+    },
+    {
+      "id": "n01_n08_repair_complete_03",
+      "triggerId": "repair_complete",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "tomas",
+          "visualDirection": "Wiping down patched plate",
+          "text": "Patch is set tight—that plate will hold for the next stretch."
+        }
+      ]
+    },
+    {
+      "id": "n01_n08_crew_healed_01",
+      "triggerId": "crew_healed",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "elias",
+          "visualDirection": "Medical bay dressing finished",
+          "text": "Dressing is set and vitals are steady—good to get back on your feet when ready."
+        }
+      ]
+    },
+    {
+      "id": "n01_n08_crew_healed_02",
+      "triggerId": "crew_healed",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "elias",
+          "visualDirection": "Medical bay check-in",
+          "text": "Patched up and breathing easy—take it steady on the first shift back."
+        }
+      ]
+    },
+    {
+      "id": "n01_n08_crew_healed_03",
+      "triggerId": "crew_healed",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "kit",
+          "visualDirection": "Relieved check-in on deck",
+          "text": "Good to see you back on your feet—take it easy at first."
+        }
+      ]
+    },
+    {
+      "id": "n01_n08_trade_complete_01",
+      "triggerId": "trade_complete",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "vesper",
+          "visualDirection": "Trade manifest signed and logged",
+          "text": "Trade settled on plain terms—goods stowed and our copy logged."
+        }
+      ]
+    },
+    {
+      "id": "n01_n08_trade_complete_02",
+      "triggerId": "trade_complete",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "tomas",
+          "visualDirection": "Checking traded cargo in hold",
+          "text": "Fair swap—we got useful gear and kept our good parts."
+        }
+      ]
+    },
+    {
+      "id": "n01_n08_trade_complete_03",
+      "triggerId": "trade_complete",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "mara",
+          "visualDirection": "Helm clearing trade berth",
+          "text": "Cargo secured and berth clear—ready for the next bearing."
+        }
+      ]
+    },
+    {
+      "id": "n01_n08_dock_complete_01",
+      "triggerId": "dock_complete",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "mara",
+          "visualDirection": "Wayfarer casting off from dock clamps",
+          "text": "Clamps released and hull clear of the berth—good to be back on the line."
+        }
+      ]
+    },
+    {
+      "id": "n01_n08_dock_complete_02",
+      "triggerId": "dock_complete",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "ivo",
+          "visualDirection": "Engineering post-dock seal check",
+          "text": "Docking seals checked and tanks topped—ready for the next stretch."
+        }
+      ]
+    },
+    {
+      "id": "n01_n08_dock_complete_03",
+      "triggerId": "dock_complete",
+      "optional": true,
+      "repeatPolicy": "replayable",
+      "guards": {
+        "crewConscious": [],
+        "minSectorId": "the_drift",
+        "requiredClues": [],
+        "requiredQuestCompletions": []
+      },
+      "beats": [
+        {
+          "speakerId": "vesper",
+          "visualDirection": "Filing dock clearance slip",
+          "text": "Berth settled cleanly and our slip is filed—onward, Captain."
+        }
+      ]
+    }
+  ]
+}

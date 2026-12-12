@@ -144,6 +144,30 @@ All five equipment categories are now live.
 - **Saves.** Schema 7 adds `equipment.gear` and `equipment.gearUsed`. Validation checks that gear is known and belongs to a crew member.
 - **Not done yet:** balance simulations.
 
+## Crew voice lines (DS08-3: narrative01 N08 + CONTENT02 dialogue)
+
+Crew now say short lines about what is actually happening. The lines come from two sources, read unchanged:
+- **narrative01 N08**, `content/dead-signal/narrative01/N08.json`, a byte-for-byte copy from the 3D15 handover: 33 lines, three per trigger, covering fight start, enemy telegraph, hit confirmed, shield break, system damage, retreat, salvage found, repair complete, crew healed, trade complete and undocking.
+- **CONTENT02's own lines** for each crew member: low hull, low oxygen, high fatigue, an ally incapacitated, victory, a new clue and level-up. `joined` was already said when someone joins.
+
+**Rules (CONTENT02 rule 5):**
+- **Real events only.** After each successful action, the reducer compares the state before and after. Rendering, scanning, previews, reloads and refused actions never trigger a line.
+- **At most one line per action, by priority:** incapacitation, low oxygen, low hull, shield break, system damage, fatigue, fight start, telegraph, retreat, victory, hit, clue, level-up, salvage, repair, healing, trade, undocking.
+- **Who speaks.** Only crew who are aboard and conscious; the dead, the absent and the incapacitated never speak. A line about someone ("an ally is down") is never said by that person. First-person lines (fatigue, level-up) are said only by that person.
+- **Rotation.** Eligible speakers take turns in roster order per trigger, with a counter kept in the save.
+- **Frequency.** N08 lines are flavour, so each trigger speaks at most once per stop. CONTENT02 lines fire on the crossing itself: hull to 10 or below, oxygen to 3 or below, fatigue to 4 or more, a new incapacitation, a victory, a new clue or a new level-up. Staying low says nothing more.
+- **Order.** The line is logged after all of the action's own messages, so critical status is announced first and is never replaced.
+- **Shown, logged and optional.** The combat screen shows the latest line with the speaker's portrait under the ships. The bridge log shows lines in italics, and the journal keeps them. Settings → Audio → **Announce crew voice lines** (on by default) keeps them out of speech and the screen-reader announcement while still showing them. No audio waits on a line, and scanning never moves because of one.
+
+**Saves: schema 12** adds `voice` (the rotation counters and the stop each flavour trigger last spoke) and an optional `speaker` on log entries.
+
+**What was not taken from the 3D15 handover, and why** (`docs/narrative01/` keeps its original docs and the integration audit):
+- **N06** (story beats, guardian lines, finale speech) follows an 11-beat storyline with its own guardians and finale actions (broadcast, seal, handover). It does not line up with the CONTENT06 campaign, whose guardians are the Warden, the Quarantine Eye and the Last Gate, and whose finale is Restore, Isolate or Destroy. Its guardian lines are spoken by a generic "guardian unit", not crew.
+- **N05 and N07** use six factions and five endings that the game does not have.
+- **N01–N04** are missing from the archive, as the handover's own audit says.
+
+All of these wait for a mapping decision or a revised pack. The 3D renderer is also not integrated: plan §14 lists a 3D engine under "what not to build yet".
+
 ## Side stories and trust (DS08-2, CONTENT02)
 
 CONTENT02's 12 personal quests and 24 pair events (12 relationship arcs) are now playable. They are read unchanged from the pack, through the same requirement and effect adapter as the CONTENT01 encounters. Two additive effects come from the pack: `crewDelta` with `target: crewId`, and `trustDelta`.

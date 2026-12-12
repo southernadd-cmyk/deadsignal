@@ -28,6 +28,8 @@ export interface Settings {
   textSize: TextSize;
   reducedMotion: boolean;
   hints: boolean;
+  /** Speak crew voice lines aloud (they are always in the log and journal). */
+  crewVoice: boolean;
 }
 
 export const SETTINGS_KEY = 'deadsignal.settings.v1';
@@ -59,6 +61,7 @@ export function defaultSettings(prefersReducedMotion = false): Settings {
     textSize: 18,
     reducedMotion: prefersReducedMotion,
     hints: true,
+    crewVoice: true,
   };
 }
 
@@ -118,6 +121,7 @@ export function sanitizeSettings(raw: unknown, base: Settings = defaultSettings(
   if (r.textSize === 18 || r.textSize === 22 || r.textSize === 26) s.textSize = r.textSize;
   bool('reducedMotion');
   bool('hints');
+  bool('crewVoice');
   return s;
 }
 

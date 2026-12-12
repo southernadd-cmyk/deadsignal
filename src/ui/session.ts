@@ -36,7 +36,7 @@ export class Session {
     }
     this.state = res.state;
     this.persist();
-    const lines = res.events.filter((e) => e.kind === 'log').map((e) => e.text);
+    const lines = res.events.filter((e) => e.kind === 'log' && (!e.voice || this.app.settings.crewVoice)).map((e) => e.text);
     this.lastReport = lines;
     const sfx = res.events.find((e) => e.kind === 'sfx')?.sfx;
     if (sfx) this.app.play(sfx);
