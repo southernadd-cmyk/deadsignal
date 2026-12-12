@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "packId": "narrative01",
+  "title": "Dead Signal Narrative Pack 01",
+  "settingYear": 2187,
+  "vesselId": "wayfarer",
+  "defaults": {
+    "minSectorId": "the_drift",
+    "encoding": "UTF-8"
+  },
+  "totals": {
+    "files": 8,
+    "records": 427,
+    "spokenBeats": 538
+  },
+  "files": [
+    {
+      "path": "content/dead-signal/opening.narrative01.json",
+      "section": "N01",
+      "description": "Opening cinematics, short tutorial, title hook, first departure bridge dialogue, and alternate radio intros",
+      "recordCount": 7,
+      "spokenBeatCount": 14
+    },
+    {
+      "path": "content/dead-signal/crew_speeches.narrative01.json",
+      "section": "N02",
+      "description": "Crew recruitment meetings, introductions, personal speeches, vulnerabilities, hopes, and milestones across all 12 crew members",
+      "recordCount": 69,
+      "spokenBeatCount": 78
+    },
+    {
+      "path": "content/dead-signal/crew_barks.narrative01.json",
+      "section": "N03",
+      "description": "Short operational barks across 6 triggers (low_fuel, low_supplies, hull_breach, crew_injured, sector_change, victory), 2 lines per trigger, for all 12 crew members",
+      "recordCount": 144,
+      "spokenBeatCount": 144
+    },
+    {
+      "path": "content/dead-signal/crew_conversations.narrative01.json",
+      "section": "N04",
+      "description": "12 two-person crew conversations (4 beats each)",
+      "recordCount": 12,
+      "spokenBeatCount": 48
+    },
+    {
+      "path": "content/dead-signal/faction_radio.narrative01.json",
+      "section": "N05",
+      "description": "6 factions × 5 leader hails (pre-truth, post-truth, friendly, neutral, hostile) plus 12 ambient radio broadcasts",
+      "recordCount": 42,
+      "spokenBeatCount": 42
+    },
+    {
+      "path": "content/dead-signal/story_speeches.narrative01.json",
+      "section": "N06",
+      "description": "11 campaign story beats, 3 guardian encounter sets (greet/threaten/defeat), 5-beat finale choice speech, and 3 action explanations",
+      "recordCount": 23,
+      "spokenBeatCount": 31
+    },
+    {
+      "path": "content/dead-signal/endings.narrative01.json",
+      "section": "N07",
+      "description": "5 ending epilogues, 3 defeat screens, and 48 crew debrief lines (12 crew × 4 lines)",
+      "recordCount": 56,
+      "spokenBeatCount": 66
+    },
+    {
+      "path": "content/dead-signal/operations.narrative01.json",
+      "section": "N08",
+      "description": "33 combat and ship operations lines across 11 trigger contexts (3 lines each)",
+      "recordCount": 33,
+      "spokenBeatCount": 33
+    }
+  ]
+}

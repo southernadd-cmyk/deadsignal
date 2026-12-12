@@ -9,6 +9,7 @@ import { ENCOUNTERS } from '../content/encounters';
 import { ENEMIES } from '../content/enemies';
 import { CREW_DEFS, PERKS, TRAITS } from '../content/crew';
 import { STORIES } from '../content/stories';
+import { VOICE_LINES } from '../content/voice';
 import { SECTORS } from '../content/sectors';
 import { CAMPAIGN, CAMPAIGN_ORDER, ENDING_VARIANTS } from '../content/campaign';
 import { MAX_POWER, POWERED, SKILLS, STATIONS, SYSTEM_IDS, type GameState } from '../engine/types';
@@ -284,6 +285,7 @@ export function deepValidate(x: unknown): string | null {
       int(e.turn, `log[${i}].turn`, 0);
       str(e.text, `log[${i}].text`);
       oneOf(e.tone, TONES, `log[${i}].tone`);
+      if (e.speaker !== undefined && !CREW_DEFS[str(e.speaker, `log[${i}].speaker`)]) fail(`log[${i}].speaker`, 'unknown crew');
     });
     if (s.result !== null) {
       const r = obj(s.result, 'result');
@@ -318,6 +320,13 @@ export function deepValidate(x: unknown): string | null {
       const ids = k.split('__');
       if (ids.length !== 2 || ids[0] >= ids[1] || !CREW_DEFS[ids[0]] || !CREW_DEFS[ids[1]]) fail(`trust.${k}`, 'not a sorted crew pair');
       int(v, `trust.${k}`, -2, 2);
+    }
+    const voice = obj(s.voice, 'voice');
+    for (const part of ['n', 'at'] as const) {
+      for (const [k, v] of Object.entries(obj(voice[part], `voice.${part}`))) {
+        if (!(k in VOICE_LINES)) fail(`voice.${part}.${k}`, 'unknown voice trigger');
+        int(v, `voice.${part}.${k}`, 0);
+      }
     }
     for (const [k, v] of Object.entries(obj(s.joinedAt, 'joinedAt'))) {
       if (!CREW_DEFS[k]) fail(`joinedAt.${k}`, 'unknown crew');

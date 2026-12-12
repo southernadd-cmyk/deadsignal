@@ -111,6 +111,11 @@ export function migrate(s: GameState): GameState {
     s.joinedAt ??= {};
     s.schemaVersion = 11;
   }
+  if (s.schemaVersion < 12) {
+    // 11 → 12 (DS08-3): no crew voice lines said yet.
+    s.voice ??= { n: {}, at: {} };
+    s.schemaVersion = 12;
+  }
   return s;
 }
 

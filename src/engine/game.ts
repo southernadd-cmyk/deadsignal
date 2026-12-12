@@ -10,6 +10,7 @@ import { applyConsumable } from './consumables';
 import { CREW_DEFS, PERKS, STARTING_CREW, makeCrew } from '../content/crew';
 import { PACK_CREW } from '../content/crewPack';
 import { chooseStory, declineStory } from './stories';
+import { speak } from './voice';
 import { SECTORS } from '../content/sectors';
 import { canQueue, commitRound, cpUsed } from './combat';
 import {
@@ -139,6 +140,7 @@ export function newGame(opts: NewGameOptions): GameState {
     stories: {},
     trust: {},
     joinedAt: {},
+    voice: { n: {}, at: {} },
     campaign: campaign ? { assigned: {}, used: [] } : null,
   };
   if (campaign) {
@@ -169,6 +171,7 @@ export function resolve(state: GameState, action: GameAction): ResolveResult {
   if (strandedState(s) === 'stranded') {
     endRun(s, events, 'defeat', null, 'stranded');
   }
+  speak(state, s, action, events);
   return { state: s, events, error: null };
 }
 

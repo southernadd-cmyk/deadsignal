@@ -133,7 +133,16 @@ export function crewCard(c: Crew, full = false): string {
 
 export function recentLog(s: GameState, n = 6): string {
   const items = s.log.slice(-n).reverse();
-  return `<section class="logbox" aria-label="Ship's log"><h2 class="h-small">Ship's log</h2><ol>${items.map((l) => `<li class="tone-${l.tone}">${esc(l.text)}</li>`).join('')}</ol></section>`;
+  return `<section class="logbox" aria-label="Ship's log"><h2 class="h-small">Ship's log</h2><ol>${items.map((l) => `<li class="tone-${l.tone}${l.speaker ? ' voice-line' : ''}">${esc(l.text)}</li>`).join('')}</ol></section>`;
+}
+
+/** The latest crew voice line, if it is the newest log entry: portrait, name and words. */
+export function voiceLine(s: GameState): string {
+  const l = s.log.at(-1);
+  const c = l?.speaker ? s.crew.find((x) => x.id === l.speaker) : undefined;
+  if (!l || !c) return '';
+  const words = l.text.slice(l.text.indexOf(':') + 1).trim();
+  return `<div class="dialogue voice-box">${img(c.portrait, c.name, 'portrait')}<div class="dialogue-text"><p class="speaker">${esc(c.name)}</p><p>${esc(words)}</p></div></div>`;
 }
 
 /** Decorative route map; the route list in the menu and table is the real interface. */

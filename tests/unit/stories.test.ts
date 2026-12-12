@@ -247,7 +247,7 @@ describe('saves', () => {
     delete s.joinedAt;
     s.schemaVersion = 10;
     const m = migrate(s as unknown as GameState);
-    expect(m).toMatchObject({ stories: {}, trust: {}, joinedAt: {}, schemaVersion: 11 });
+    expect(m).toMatchObject({ stories: {}, trust: {}, joinedAt: {}, schemaVersion: 12 });
     expect(validateState(m)).toBeNull();
   });
 

@@ -1,7 +1,7 @@
 /** Serialisable game state and action types. No DOM, no timers. */
 import type { AiMemory } from './ai';
 
-export const SCHEMA_VERSION = 11;
+export const SCHEMA_VERSION = 12;
 
 export type SystemId = 'bridge' | 'reactor' | 'weapons' | 'shields' | 'engines' | 'life_support' | 'medbay' | 'cargo';
 export const SYSTEM_IDS: SystemId[] = ['bridge', 'reactor', 'weapons', 'shields', 'engines', 'life_support', 'medbay', 'cargo'];
@@ -211,6 +211,8 @@ export interface LogEntry {
   turn: number;
   text: string;
   tone: 'info' | 'good' | 'bad' | 'warn';
+  /** Set on crew voice lines: who said it (schema 12). */
+  speaker?: string;
 }
 
 export interface RunResult {
@@ -272,6 +274,8 @@ export interface GameState {
   trust: Record<string, number>;
   /** Stops reached (`visited.length`) when each recruit joined; the starting crew is 0. */
   joinedAt: Record<string, number>;
+  /** Crew voice rotation: lines said per trigger, and the stop each flavour trigger last spoke (schema 12). */
+  voice: { n: Record<string, number>; at: Record<string, number> };
 }
 
 export interface StoryProgress {
@@ -358,6 +362,8 @@ export interface GameEvent {
   text: string;
   tone?: LogEntry['tone'];
   sfx?: 'hit' | 'shield' | 'alarm' | 'success';
+  /** A crew voice line: logged always, spoken only when crew voice is on. */
+  voice?: boolean;
 }
 
 export interface ResolveResult {
