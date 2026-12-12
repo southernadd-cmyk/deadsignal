@@ -31,7 +31,8 @@ async function load(page: Page, s: GameState, patch: Record<string, unknown> = {
     }
   }, wrap(s));
   await page.goto('./');
-  await twoSwitch(page, 'title-continue');
+  if (patch.inputMode === 'one') await oneSwitch(page, 'title-continue');
+  else await twoSwitch(page, 'title-continue');
 }
 
 test.describe('DS09-5 combat replay, no change to game controls', () => {
