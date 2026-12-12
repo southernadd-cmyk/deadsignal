@@ -11,7 +11,7 @@ import { CREW_DEFS, PERKS, STARTING_CREW, makeCrew } from '../content/crew';
 import { PACK_CREW } from '../content/crewPack';
 import { chooseStory, declineStory } from './stories';
 import { speak } from './voice';
-import { narrate } from './narrative';
+import { narrate, openingLines, say } from './narrative';
 import { SECTORS } from '../content/sectors';
 import { canQueue, commitRound, cpUsed } from './combat';
 import {
@@ -196,6 +196,11 @@ function bestCrew(s: GameState, skill: 'engineering' | 'medicine'): ReturnType<t
 
 function apply(s: GameState, a: GameAction, events: GameEvent[], rng: Rng): string | null {
   switch (a.type) {
+    case 'OPENING_DONE': {
+      if (s.tutorial || s.phase !== 'bridge' || s.narrative.includes('opening') || s.visited.length > 1) return 'Opening is not available.';
+      say(s, events, 'opening', openingLines(s));
+      return null;
+    }
     case 'JUMP': {
       if (s.phase !== 'bridge') return s.phase === 'combat' ? 'You cannot jump away mid-combat; use Retreat.' : 'Finish or leave the current encounter first.';
       const edge = edgeTo(s, a.to);
