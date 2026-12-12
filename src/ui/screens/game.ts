@@ -259,10 +259,11 @@ function withHint(app: App, v: ScreenView): ScreenView {
   if (clip && app.settings.graphicsEnabled) {
     try {
       v.presentation3d = combatReplayPresentation(clip);
-      v.menu = [...v.menu, action('replay-skip', 'Skip combat animation', () => {
+      // Put Skip first so a one-switch user does not have to page through six commands.
+      v.menu = [action('replay-skip', 'Skip combat animation', () => {
         session!.combatReplay = null;
         app.render();
-      }, { description: 'Immediately show the current game scene. No turn or reward changes.' })];
+      }, { description: 'Immediately show the current game scene. No turn or reward changes.' }), ...v.menu];
     } catch (err) {
       console.warn('Combat replay unavailable; game remains playable.', err);
       session.combatReplay = null;
