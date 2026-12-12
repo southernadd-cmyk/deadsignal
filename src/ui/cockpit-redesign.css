@@ -499,3 +499,34 @@ html.hc .panel button.act:focus-visible {
 }
 html.hc .panel button.act.is-scan-focus .act-label,
 html.hc .panel button.act:focus-visible .act-label {color:#000 !important;}
+
+/* DS09-8 enlarged-text QA: brand identity must wrap, never push the entire
+   cockpit sideways at 26+ px text. No clipping or hidden overflow. */
+@container (max-width: 36em) {
+  .topbar > .brand {
+    flex:1 1 100%;
+    width:100%;
+    min-width:0;
+    max-width:100%;
+    gap:.38rem;
+    padding:0;
+  }
+  .brand .brand-symbol {
+    flex:0 0 1.6rem;
+    width:1.6rem;
+    height:1.6rem;
+  }
+  .brand .brand-type {
+    flex:1 1 auto;
+    min-width:0;
+    max-width:100%;
+    overflow-wrap:anywhere;
+  }
+  .brand .brand-type b {white-space:normal;letter-spacing:.04em;}
+  .brand .brand-type span {
+    white-space:normal;
+    overflow-wrap:anywhere;
+    letter-spacing:.025em;
+    line-height:1.18;
+  }
+}

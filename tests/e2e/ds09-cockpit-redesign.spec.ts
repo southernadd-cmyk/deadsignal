@@ -132,17 +132,22 @@ test('DS09-8 graphics off keeps an unclipped, complete text UI with the same but
 test('DS09-8 high contrast keeps strong scanner focus and action labels',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await open(page,{highContrast:true,textSize:26});
-  const action=page.locator('#menu [data-id="c-plan"]');
+  // Read the *real* scanner's active command, not a synthetic extra focused key.
+  // At this point the scanner selects Commit and the interface must show a
+  // yellow-on-black / black-on-yellow high-contrast contrast pair.
+  const action=page.locator('#menu .act.is-scan-focus').first();
   await expect(action).toBeVisible();
   const css=await action.evaluate(el=>{
-    el.classList.add('is-scan-focus');
     const st=getComputedStyle(el);
-    return {outline:st.outlineStyle,width:st.outlineWidth,label:getComputedStyle(el.querySelector('.act-label')!).color,
-      text:st.color,background:st.backgroundColor};
+    return {outline:st.outlineStyle,width:st.outlineWidth,
+      text:getComputedStyle(el.querySelector('.act-label')!).color,
+      background:st.backgroundColor,
+      backgroundImage:st.backgroundImage};
   });
   expect(css.outline).not.toBe('none');
   expect(parseFloat(css.width)).toBeGreaterThanOrEqual(3);
   expect(css.text).not.toBe(css.background);
+  expect(css.background).not.toBe('rgb(0, 0, 0)');
   await twoSwitch(page,'c-plan');
   await expect(page.locator('#menu [data-id="c-replay"]')).toBeVisible();
 });

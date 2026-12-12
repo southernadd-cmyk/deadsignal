@@ -50,7 +50,7 @@ export function combatReplayPresentation(data: CombatReplayPayload): Presentatio
     replayCache.set(data, scene);
   }
   return { scene, replay: true, heading: `REPLAY · ROUND ${data.round}`,
-    subtitle: `${data.enemy.name} · last committed round, already saved` };
+    subtitle: `${data.enemy.name} · resolved actions from the last committed round, already saved` };
 }
 
 const stableSeed = (s: GameState, part: string) => `${s.seed}:${s.sectorId}:${s.nodeId}:${part}`;
