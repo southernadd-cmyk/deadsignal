@@ -107,8 +107,16 @@ export function buildReadingPages(host: HTMLElement, html: string): string[] {
 
   function append(node: Node, ancestors: Element[], depth = 0): void {
     if (node.nodeType === Node.TEXT_NODE && !(node.textContent ?? '').trim()) {
-      // Preserve interword spacing without creating blank pages.
-      if (!fit(node, ancestors) && filled) { finish(); fit(node, ancestors); }
+      // Indentation/spacing does not make a meaningful page. Keeping it out of
+      // the filled counter also prevents a blank first page before long cards.
+      const parent = parentFor(ancestors);
+      const space = node.cloneNode(true);
+      parent.append(space);
+      if (tooTall()) {
+        space.parentNode?.removeChild(space);
+        prune(parent);
+        if (filled) finish();
+      }
       return;
     }
     if (fit(node, ancestors)) return;
