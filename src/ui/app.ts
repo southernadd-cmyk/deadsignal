@@ -357,12 +357,12 @@ export class App {
   private readerControls(view: ScreenView): MenuNode[] {
     return [
       action('__reader-previous', 'Previous text page', () => this.changeTextPage(-1), {
-        enabled: this.displayMode === 'log' && this.textPage > 0,
+        enabled: this.displayMode !== 'scene' && this.textPage > 0,
         disabledReason: 'First page.',
       }),
       action('__reader-next', `Next text page (${this.textPage + 1}/${this.textPages})`,
         () => this.changeTextPage(1), {
-          enabled: this.displayMode === 'log' && this.textPage < this.textPages - 1,
+          enabled: this.displayMode !== 'scene' && this.textPage < this.textPages - 1,
           disabledReason: 'Last page.',
         }),
       action('__reader-log', 'Mission text', () => this.changeDisplay('log')),
