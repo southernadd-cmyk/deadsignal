@@ -81,6 +81,12 @@ export function migrate(s: GameState): GameState {
     if (s.combat) s.combat.upgradeUsed ??= [];
     s.schemaVersion = 6;
   }
+  if (s.schemaVersion < 7) {
+    // 6 → 7 (DS07b-5): nobody wears gear and no once-per-sector gear use is spent.
+    s.equipment.gear ??= {};
+    s.equipment.gearUsed ??= [];
+    s.schemaVersion = 7;
+  }
   return s;
 }
 

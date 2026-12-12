@@ -124,6 +124,26 @@ Consumables are live. Only gear is still data only.
 - **Saves.** No schema change: items already live in `equipment.cargo`. Queued `item` orders are validated.
 - **Not done yet:** balance simulations, and gear.
 
+## Crew gear (DS07b-5, CONTENT04)
+
+All five equipment categories are now live.
+
+- **Ownership.** Each crew member wears at most one gear item (`equipment.gear[crewId]`). Gear changes only at a dock. Giving an item to someone who already wears one swaps atomically, and their old item goes to the hold. Taking gear off needs hold space. Worn gear cannot be sold. Gear on a dead crew member does nothing and stays on the manifest until it is recovered to the hold at a dock, once.
+- **Who benefits.** Gear only helps its wearer. Every bonus stops while the wearer is dead, has morale 1 or less, or has fatigue 4 or more. The crew screen shows each person's gear and, when it isn't working, the exact reason. Station gear also needs the wearer conscious at that station.
+- **Effects.**
+  - **Pilot Harness:** +1 Evade with the wearer as the conscious pilot and engines powered. It takes the larger of itself and Vector Nozzles rather than adding to them, so equipment adds at most 1.
+  - **Gunnery Sight:** +1 damage on the first non-ion shot each fight, with the wearer as the conscious gunner. It is shown in the fire preview and spent on commit.
+  - **Engineer Toolkit:** +1 integrity on the wearer's first repair each fight that uses a spare part, and only when that extra point would actually be restored.
+  - **Medical Satchel:** +1 HP on the wearer's combat Treat. It takes the larger of itself and the Sterile Medbay.
+  - **Armoured Suit:** stops the first point of damage each fight from a hit on the wearer's station. It gives no protection from lack of oxygen.
+  - **Fatigue Monitor:** prevents the wearer's first post-combat fatigue gain each sector.
+  - **Morale Recorder:** prevents the first encounter morale loss each sector. Resolute applies first, and the recorder is only spent when it actually prevents a loss.
+- **Flags.** Once-per-fight flags are saved in `combat.upgradeUsed` as `itemId@crewId`. Once-per-sector flags are saved in `equipment.gearUsed` as `sectorId:itemId`, so moving the item to someone else in the same sector does not give a second use.
+- **Not stocked yet.** The Nav Chart and the four skill-check items (Diplomat Badge, Lab Analyser, Triage Reader, Signal Decoder) have nothing to act on in the current content. Routes have no authored extra hazard details, and encounter checks have fixed odds with no chosen crew member. The pack says gear must not invent knowledge, so these items are never stocked (`LIVE_GEAR_KINDS`) until content that uses them exists. Nobody can buy something that does nothing.
+- **Dock UI.** Hardware is now split into three sub-lists: For sale, In the hold, and Installed and worn. With five stocked categories, the flat list ran past one scan page. Each sub-list is short, and the path to an item is the same every time. When an action empties a sub-list, that list is disabled and focus returns to Hardware.
+- **Saves.** Schema 7 adds `equipment.gear` and `equipment.gearUsed`. Validation checks that gear is known and belongs to a crew member.
+- **Not done yet:** balance simulations.
+
 ## Cockpit HUD (UI overhaul)
 
 The first UI read as a web page, so the owner asked for an overhaul and chose the cockpit HUD direction (mock-up: `design/cockpit-hud-mockup.html`).

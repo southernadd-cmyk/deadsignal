@@ -46,3 +46,20 @@ export async function twoSwitch(page: Page, id: string, opts: { gap?: number; ma
 export async function heading(page: Page) {
   return page.locator('h1#screen-title').textContent();
 }
+
+/**
+ * Open a dock Hardware sub-list (hw-shop, hw-hold, hw-fitted) from wherever focus is after
+ * an action: inside another sub-list, on the Hardware list, or on the dock's top level
+ * (an emptied sub-list is disabled, so focus can fall back past it).
+ */
+export async function openHardware(page: Page, sub: 'hw-shop' | 'hw-hold' | 'hw-fitted'): Promise<void> {
+  for (let i = 0; i < 4; i++) {
+    if (await page.locator(`[data-id="${sub}"]`).count()) {
+      await twoSwitch(page, sub);
+      return;
+    }
+    if (await page.locator('[data-id="dock-gear"]').count()) await twoSwitch(page, 'dock-gear');
+    else await twoSwitch(page, '__back');
+  }
+  throw new Error(`Could not open ${sub}`);
+}

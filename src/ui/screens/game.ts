@@ -8,8 +8,9 @@ import { choicePreview, choiceProblem, encounterDef, visibleChoices } from '../.
 import { DOCK_RECRUIT, PRICES, purchaseCost, shopPrice, stockLeft, TOW } from '../../engine/game';
 import { baseWeaponDamage, cargoUnits, dockStock, installedModule, installedWeapon, moduleSummary, upgradeSummary, upgradeSwapTarget, weaponSummary } from '../../engine/equipment';
 import { installedUpgrades, reactorBonus, upgradeAmount, upgradeOf } from '../../engine/upgrades';
-import { ITEMS, LIMITS, isEnabled, type ConsumableDef, type ItemDef, type ModuleDef, type UpgradeDef, type WeaponDef } from '../../content/equipment';
+import { ITEMS, LIMITS, isEnabled, type ConsumableDef, type GearDef, type ItemDef, type ModuleDef, type UpgradeDef, type WeaponDef } from '../../content/equipment';
 import { consumableSummary, targetKind, usableConsumables } from '../../engine/consumables';
+import { GEAR_CONDITIONS, gearOf, gearSummary, gearSuppressed } from '../../engine/gear';
 import { previewJump, strandedState, jumpFuelCost, isDockHere, thrustersProblem } from '../../engine/travel';
 import { type Difficulty, type GameState, type PerkId, type SkillId, type SystemId, POWERED, SKILLS, STATIONS, STATION_ROLE, SYSTEM_IDS, SYSTEM_NAMES } from '../../engine/types';
 import { CREW_DEFS } from '../../content/crew';
@@ -432,7 +433,7 @@ function crewScreen(app: App): ScreenView {
     const items: MenuNode[] = [
       action(`cr-view-${c.id}`, `Show ${c.name.split(' ')[0]}'s details`, () => {
         app.ui.crewSel = c.id;
-        app.announce(`${c.name}. HP ${c.hp} of ${c.hpMax}. Morale ${c.morale}. Fatigue ${c.fatigue}. ${c.station ? 'Station ' + SYSTEM_NAMES[c.station] : 'Standby'}.`);
+        app.announce(`${c.name}. HP ${c.hp} of ${c.hpMax}. Morale ${c.morale}. Fatigue ${c.fatigue}. ${c.station ? 'Station ' + SYSTEM_NAMES[c.station] : 'Standby'}. ${gearLine(s, c)}`);
       }),
       group(`cr-assign-${c.id}`, `Assign station (now ${c.station ? SYSTEM_NAMES[c.station] : 'standby'})`, assign, 'One crew member per station.'),
       action(`cr-treat-${c.id}`, `Treat (HP ${c.hp}/${c.hpMax})`, () => act(app, { type: 'TREAT', crewId: c.id }), {
@@ -447,7 +448,7 @@ function crewScreen(app: App): ScreenView {
       }),
     ];
     if (c.pendingLevelUps) items.push(levelUpGroup(app, c.id));
-    return group(`cr-${c.id}`, `${c.name} — ${c.status === 'down' ? 'INCAPACITATED' : `HP ${c.hp}/${c.hpMax}`}${c.pendingLevelUps ? ', level-up ready' : ''}`, items, `${c.role}. ${c.station ? SYSTEM_NAMES[c.station] : 'Standby'}.`);
+    return group(`cr-${c.id}`, `${c.name} — ${c.status === 'down' ? 'INCAPACITATED' : `HP ${c.hp}/${c.hpMax}`}${c.pendingLevelUps ? ', level-up ready' : ''}`, items, `${c.role}. ${c.station ? SYSTEM_NAMES[c.station] : 'Standby'}. ${gearLine(s, c)}`);
   });
   menu.push(action('back-main', s.phase === 'encounter' ? 'Back to the encounter' : 'Back to bridge', () => setView(app, 'main')));
   return {
@@ -674,11 +675,19 @@ function loadoutPanel(s: GameState): string {
   </dl></section>`;
 }
 
+/** A crew member's gear, what it does, and whether it is working now. */
+function gearLine(s: GameState, c: GameState['crew'][number]): string {
+  const g = gearOf(s, c.id);
+  if (!g) return 'No gear.';
+  const off = gearSuppressed(c);
+  return `Gear: ${g.name}${off ? ` (not working: ${off})` : ''}. ${gearSummary(g)}`;
+}
+
 function hardwareLine(s: GameState): string {
   const stock = Object.entries(dockStock(s)).filter(([, n]) => n > 0).map(([id]) => `${ITEMS[id].name} ${ITEMS[id].priceScrap} scrap`);
   const mod = installedModule(s);
   const ups = installedUpgrades(s).map((u) => u.name);
-  return `Installed: ${installedWeapon(s).name}${mod ? ` and ${mod.name}` : ', no utility module'}; upgrades ${ups.length ? ups.join(', ') : 'none'} (${ups.length}/${LIMITS.upgradeSlots}). Hold ${cargoUnits(s)}/${LIMITS.unequippedItemUnits}. For sale: ${stock.length ? stock.join(', ') : 'nothing'}.`;
+  return `Installed: ${installedWeapon(s).name}${mod ? ` and ${mod.name}` : ', no utility module'}; upgrades ${ups.length ? ups.join(', ') : 'none'} (${ups.length}/${LIMITS.upgradeSlots}); crew gear ${Object.keys(s.equipment.gear).length ? Object.entries(s.equipment.gear).map(([c, g]) => `${ITEMS[g].name} on ${s.crew.find((x) => x.id === c)?.name.split(' ')[0] ?? '?'}`).join(', ') : 'none'}. Hold ${cargoUnits(s)}/${LIMITS.unequippedItemUnits}. For sale: ${stock.length ? stock.join(', ') : 'nothing'}.`;
 }
 
 /** Effect text for an item: weapons are compared with the installed one. */
@@ -688,6 +697,7 @@ function itemDetail(s: GameState, it: ItemDef): string {
     const cur = installedModule(s);
     return `${moduleSummary(it as ModuleDef)}${cur && cur.id !== it.id ? ` Replaces your ${cur.name}.` : ''}`;
   }
+  if (it.category === 'gear') return `${gearSummary(it as GearDef)} ${GEAR_CONDITIONS}`;
   if (it.category === 'consumable') return `${consumableSummary(it as ConsumableDef)} You carry ${s.equipment.cargo[it.id] ?? 0}/${LIMITS.maxConsumableStack}.`;
   if (it.category === 'upgrade') {
     const swap = upgradeSwapTarget(s, it.id);
@@ -710,19 +720,21 @@ function compareWeapon(s: GameState, w: WeaponDef): string {
 function hardwareMenu(app: App): MenuNode {
   const s = session!.state;
   const cur = installedWeapon(s);
-  const items: MenuNode[] = [];
+  const shop: MenuNode[] = [];
+  const hold: MenuNode[] = [];
+  const fitted: MenuNode[] = [];
   for (const [id, n] of Object.entries(dockStock(s))) {
     const it = ITEMS[id];
     if (n < 1 || !isEnabled(it)) continue;
     const detail = itemDetail(s, it);
     const p = session!.problem({ type: 'BUY_ITEM', itemId: id });
-    items.push(action(`hw-buy-${id}`, `Buy ${it.name} — ${it.priceScrap} scrap`, () => act(app, { type: 'BUY_ITEM', itemId: id }), {
+    shop.push(action(`hw-buy-${id}`, `Buy ${it.name} — ${it.priceScrap} scrap`, () => act(app, { type: 'BUY_ITEM', itemId: id }), {
       enabled: !p,
       disabledReason: p ?? undefined,
       description: `${it.description} ${detail} Goes to the hold (${cargoUnits(s)}/${LIMITS.unequippedItemUnits}). You have ${s.inventory.scrap} scrap.`,
       confirm: {
         title: `Buy ${it.name}?`,
-        body: `Pay ${it.priceScrap} scrap (${s.inventory.scrap} → ${s.inventory.scrap - it.priceScrap}). It goes to the hold (${cargoUnits(s) + 1}/${LIMITS.unequippedItemUnits} items). Install it afterwards from this menu.`,
+        body: `Pay ${it.priceScrap} scrap (${s.inventory.scrap} → ${s.inventory.scrap - it.priceScrap}). It goes to the hold (${cargoUnits(s) + 1}/${LIMITS.unequippedItemUnits} items). ${it.category === 'gear' ? 'Give it to a crew member afterwards from this menu.' : it.category === 'consumable' ? 'Use it from the bridge or in combat.' : 'Install it afterwards from this menu.'}`,
         confirmLabel: 'Buy',
       },
     }));
@@ -748,6 +760,22 @@ function hardwareMenu(app: App): MenuNode {
         },
       }));
     }
+    if (it.category === 'gear') {
+      for (const c of s.crew.filter((x) => x.status !== 'dead')) {
+        const oldId = s.equipment.gear[c.id];
+        const ep = session!.problem({ type: 'EQUIP_GEAR', itemId: id, crewId: c.id });
+        opts.push(action(`hw-equip-${id}-${c.id}`, `Give to ${c.name}${oldId ? `, replacing ${ITEMS[oldId].name}` : ''}`, () => act(app, { type: 'EQUIP_GEAR', itemId: id, crewId: c.id }), {
+          enabled: !ep,
+          disabledReason: ep ?? undefined,
+          description: `${c.role}, ${c.station ? SYSTEM_NAMES[c.station] : 'standby'}. Morale ${c.morale}, fatigue ${c.fatigue}.${gearSuppressed(c) ? ` It would not work now: ${gearSuppressed(c)}.` : ''}`,
+          confirm: {
+            title: `Give ${it.name} to ${c.name}?`,
+            body: `${oldId ? `${ITEMS[oldId].name} goes to the hold, which stays at ${cargoUnits(s)}/${LIMITS.unequippedItemUnits}.` : `It leaves the hold (${cargoUnits(s) - 1}/${LIMITS.unequippedItemUnits} after).`} No scrap is spent. ${gearSummary(it as GearDef)}`,
+            confirmLabel: 'Give',
+          },
+        }));
+      }
+    }
     const sp = session!.problem({ type: 'SELL_ITEM', itemId: id });
     opts.push(action(`hw-sell-${id}`, `Sell — +${it.sellScrap} scrap`, () => act(app, { type: 'SELL_ITEM', itemId: id }), {
       enabled: !sp,
@@ -759,11 +787,11 @@ function hardwareMenu(app: App): MenuNode {
       },
     }));
     const cannot = ['weapon', 'module', 'upgrade'].includes(it.category) ? session!.problem({ type: 'INSTALL_ITEM', itemId: id }) : null;
-    items.push(group(`hw-hold-${id}`, `${it.name} (in hold${n > 1 ? `, ${n}` : ''})`, opts, `${itemDetail(s, it) || it.description}${cannot ? ` Cannot install now: ${cannot}` : ''}`));
+    hold.push(group(`hw-hold-${id}`, `${it.name} (in hold${n > 1 ? `, ${n}` : ''})`, opts, `${itemDetail(s, it) || it.description}${cannot ? ` Cannot install now: ${cannot}` : ''}`));
   }
   for (const u of installedUpgrades(s)) {
     const rp = session!.problem({ type: 'REMOVE_ITEM', slot: 'upgrade', itemId: u.id });
-    items.push(action(`hw-remove-${u.id}`, `Remove ${u.name} to the hold`, () => act(app, { type: 'REMOVE_ITEM', slot: 'upgrade', itemId: u.id }), {
+    fitted.push(action(`hw-remove-${u.id}`, `Remove ${u.name} to the hold`, () => act(app, { type: 'REMOVE_ITEM', slot: 'upgrade', itemId: u.id }), {
       enabled: !rp,
       disabledReason: rp ?? undefined,
       description: upgradeSummary(u),
@@ -774,10 +802,27 @@ function hardwareMenu(app: App): MenuNode {
       },
     }));
   }
+  for (const [crewId, gid] of Object.entries(s.equipment.gear)) {
+    const c = s.crew.find((x) => x.id === crewId);
+    const g = ITEMS[gid];
+    if (!c || !g) continue;
+    const dead = c.status === 'dead';
+    const rp = session!.problem({ type: 'REMOVE_ITEM', slot: 'gear', crewId });
+    fitted.push(action(`hw-unequip-${crewId}`, dead ? `Recover ${g.name} from ${c.name}'s effects` : `Take ${g.name} from ${c.name} to the hold`, () => act(app, { type: 'REMOVE_ITEM', slot: 'gear', crewId }), {
+      enabled: !rp,
+      disabledReason: rp ?? undefined,
+      description: dead ? `${c.name} is dead, so it does nothing. Recover it to reuse or sell it.` : gearSummary(g as GearDef),
+      confirm: {
+        title: dead ? `Recover ${g.name}?` : `Take ${g.name} from ${c.name}?`,
+        body: `It goes to the hold (${cargoUnits(s) + 1}/${LIMITS.unequippedItemUnits}).${dead ? '' : ` ${c.name} will have no gear.`}`,
+        confirmLabel: dead ? 'Recover' : 'Take',
+      },
+    }));
+  }
   const mod = installedModule(s);
   if (mod) {
     const rp = session!.problem({ type: 'REMOVE_ITEM', slot: 'utility' });
-    items.push(action('hw-remove-module', `Remove ${mod.name} to the hold`, () => act(app, { type: 'REMOVE_ITEM', slot: 'utility' }), {
+    fitted.push(action('hw-remove-module', `Remove ${mod.name} to the hold`, () => act(app, { type: 'REMOVE_ITEM', slot: 'utility' }), {
       enabled: !rp,
       disabledReason: rp ?? undefined,
       description: `${moduleSummary(mod)} Leaves the utility slot empty; you can sell it from the hold.`,
@@ -788,9 +833,16 @@ function hardwareMenu(app: App): MenuNode {
       },
     }));
   }
-  items.push(action('hw-installed', `Installed: ${cur.name}${mod ? ` and ${mod.name}` : ''}`, () => app.announce(`${cur.name}: ${weaponSummary(cur)}${mod ? ` ${mod.name}: ${moduleSummary(mod)}` : ' No utility module.'}`), {
+  fitted.unshift(action('hw-installed', `Installed: ${cur.name}${mod ? ` and ${mod.name}` : ''}`, () => app.announce(`${cur.name}: ${weaponSummary(cur)}${mod ? ` ${mod.name}: ${moduleSummary(mod)}` : ' No utility module.'}`), {
     description: `${weaponSummary(cur)} To remove it, install another weapon: the ship always keeps one.${mod ? ` ${mod.name}: ${moduleSummary(mod)}` : ' Utility slot empty.'} Upgrades: ${installedUpgrades(s).map((u) => u.name).join(', ') || 'none'}.`,
   }));
+  const holdUnits = cargoUnits(s);
+  const forSale = shop.length;
+  const items: MenuNode[] = [
+    group('hw-shop', `For sale (${forSale})`, forSale ? shop : [action('hw-shop-none', 'Nothing left for sale', () => undefined, { enabled: false, disabledReason: 'This dock has sold out.' })], `One of each kind of equipment, seeded per dock. You have ${s.inventory.scrap} scrap.`),
+    group('hw-hold', `In the hold (${holdUnits}/${LIMITS.unequippedItemUnits})`, hold.length ? hold : [action('hw-hold-none', 'The hold is empty', () => undefined, { enabled: false, disabledReason: 'Buy or remove something first.' })], 'Install, give to crew, or sell.'),
+    group('hw-fitted', 'Installed and worn', fitted, 'Weapon, module, upgrades and crew gear. Remove or take items to the hold.'),
+  ];
   return group('dock-gear', `Hardware (${cur.name}${mod ? `, ${mod.name}` : ''})`, items, hardwareLine(s));
 }
 

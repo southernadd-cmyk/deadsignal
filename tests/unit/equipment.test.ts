@@ -74,7 +74,7 @@ describe('CONTENT04 pack', () => {
 describe('baseline unchanged', () => {
   it('a new game has the Pulse Laser and an empty hold', () => {
     const s = newGame({ seed: 1, difficulty: 'standard' });
-    expect(s.equipment).toEqual({ weapon: 'pulse_laser', utility: null, upgrades: [], discountSectors: [], cargo: {}, stock: {} });
+    expect(s.equipment).toEqual({ weapon: 'pulse_laser', utility: null, upgrades: [], discountSectors: [], gear: {}, gearUsed: [], cargo: {}, stock: {} });
     expect(s.schemaVersion).toBe(SCHEMA_VERSION);
   });
   it('training raider first round: Fire (no weapon id) at weapons + Brace gives the original result', () => {
@@ -250,10 +250,10 @@ describe('ion weapons', () => {
 });
 
 describe('dock stock', () => {
-  it('only enabled categories are stocked (gear not yet), from this sector: 1 of each durable, 2 consumables', () => {
+  it('only enabled categories are stocked, from this sector: 1 of each durable, 2 consumables', () => {
     const s = docked();
     const st = dockStock(s);
-    expect(Object.keys(st).map((id) => ITEMS[id].category)).toEqual(['weapon', 'module', 'upgrade', 'consumable']);
+    expect(Object.keys(st).map((id) => ITEMS[id].category)).toEqual(['weapon', 'module', 'upgrade', 'consumable', 'gear']);
     for (const [id, n] of Object.entries(st)) {
       expect(ITEMS[id].sectorIds).toContain('the_drift');
       expect(n).toBe(ITEMS[id].category === 'consumable' ? 2 : 1);
@@ -291,7 +291,7 @@ describe('buying, selling, installing', () => {
     const id = stocked(s);
     expect(resolve(s, { type: 'BUY_ITEM', itemId: id }).error).toMatch(/Costs/);
     expect(resolve(docked(99), { type: 'BUY_ITEM', itemId: 'phase_lance' }).error).toMatch(/Sold out/);
-    expect(resolve(docked(99), { type: 'BUY_ITEM', itemId: 'pilot_harness' }).error).toMatch(/not sold here/);
+    expect(resolve(docked(99), { type: 'BUY_ITEM', itemId: 'nav_chart' }).error).toMatch(/not sold here/);
     const d = docked(99);
     d.debt = 3;
     expect(resolve(d, { type: 'BUY_ITEM', itemId: id }).error).toMatch(/debt/);

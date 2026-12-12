@@ -6,7 +6,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { newGame } from '../../src/engine/game';
 import type { GameState } from '../../src/engine/types';
 import { wrap } from '../../src/storage/save';
-import { seedSettings, twoSwitch } from './helpers';
+import { seedSettings, openHardware, twoSwitch } from './helpers';
 
 /** In the Lantern Yard shop with a fixed stock and hold. */
 function atDock(): GameState {
@@ -38,9 +38,10 @@ test.describe('DS07b ship upgrades, switch only', () => {
     const errors: string[] = [];
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
     await loadSave(page, atDock());
-    await twoSwitch(page, 'dock-gear');
+    await openHardware(page, 'hw-shop');
     await twoSwitch(page, 'hw-buy-reinforced_hull');
     await twoSwitch(page, 'confirm-ok');
+    await openHardware(page, 'hw-hold');
     await twoSwitch(page, 'hw-hold-reinforced_hull');
     await twoSwitch(page, 'hw-install-reinforced_hull');
     await expect(page.locator('.modal')).toContainText('New capacity starts empty');
@@ -54,6 +55,7 @@ test.describe('DS07b ship upgrades, switch only', () => {
     // Both mounts used: the capacitor cannot go on, and says why (the scanner skips it).
     await expect(page.locator('[data-id=hw-hold-capacitor_bank]')).toContainText('Both upgrade mounts are in use');
 
+    await twoSwitch(page, '__back');
     await twoSwitch(page, '__back');
     await twoSwitch(page, 'dock-leave');
     await twoSwitch(page, 'br-nav');

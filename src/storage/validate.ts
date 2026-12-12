@@ -3,7 +3,7 @@
  * range and reference integrity before the game trusts it, so a malformed save is shown
  * on the recovery screen instead of crashing or corrupting a run later.
  */
-import { CONSUMABLES, ITEMS, LIMITS, MODULES, UPGRADES, WEAPONS } from '../content/equipment';
+import { CONSUMABLES, GEAR, ITEMS, LIMITS, MODULES, UPGRADES, WEAPONS } from '../content/equipment';
 import { derivedCaps } from '../engine/upgrades';
 import { ENCOUNTERS } from '../content/encounters';
 import { ENEMIES } from '../content/enemies';
@@ -189,7 +189,10 @@ function combat(v: unknown): void {
   int(c.markBonus, 'combat.markBonus', 0, 9);
   int(c.moduleUses, 'combat.moduleUses', 0, 9);
   int(c.moduleReadyRound, 'combat.moduleReadyRound', 0);
-  for (const id of strList(c.upgradeUsed, 'combat.upgradeUsed')) if (!(id in UPGRADES)) fail('combat.upgradeUsed', `unknown upgrade ${id}`);
+  for (const id of strList(c.upgradeUsed, 'combat.upgradeUsed')) {
+    // Upgrade ids, or once-per-fight gear flags written as itemId@crewId.
+    if (!(id in UPGRADES) && !(id.split('@')[0] in GEAR && id.includes('@'))) fail('combat.upgradeUsed', `unknown upgrade or gear flag ${id}`);
+  }
   bool(c.patchUsed, 'combat.patchUsed');
   const rw = obj(c.rewards, 'combat.rewards');
   for (const k of ['scrap', 'fuel', 'parts']) int(rw[k], `combat.rewards.${k}`, 0);
@@ -230,6 +233,12 @@ export function deepValidate(x: unknown): string | null {
     for (const id of ups) if (!(id in UPGRADES)) fail('equipment.upgrades', `unknown upgrade ${id}`);
     if (new Set(ups.map((id) => UPGRADES[id].slot)).size !== ups.length) fail('equipment.upgrades', 'two upgrades on one mount');
     strList(eq.discountSectors, 'equipment.discountSectors');
+    const crewIds = new Set(((x as GameState).crew ?? []).map((c) => c.id));
+    for (const [cid, gid] of Object.entries(obj(eq.gear, 'equipment.gear'))) {
+      if (!crewIds.has(cid)) fail(`equipment.gear.${cid}`, 'not a crew member');
+      if (!(str(gid, `equipment.gear.${cid}`) in GEAR)) fail(`equipment.gear.${cid}`, 'unknown gear');
+    }
+    strList(eq.gearUsed, 'equipment.gearUsed');
     const caps = derivedCaps(x as GameState);
     const shipCaps = (x as GameState).ship;
     if (shipCaps.hullMax !== caps.hull || shipCaps.shieldMax !== caps.shield || shipCaps.oxygenMax !== caps.oxygen) fail('ship', 'capacities do not match the installed upgrades');

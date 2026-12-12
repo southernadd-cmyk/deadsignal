@@ -1,5 +1,6 @@
 /** Shared rule helpers used by the reducer, combat and encounters. All pure. */
 import { derivedCaps, reactorBonus } from './upgrades';
+import { activeGear, sectorFlag, sectorFlagUsed } from './gear';
 import { XP_THRESHOLDS } from '../content/crew';
 import {
   type Crew,
@@ -246,12 +247,23 @@ export function hazardLabel(id: SystemId, kind: HazardKind): string {
   return `${HAZARD_NAMES[kind]} in ${SYSTEM_NAMES[id]}`;
 }
 
-export function changeMorale(s: GameState, events: GameEvent[], c: Crew, delta: number): void {
+export function changeMorale(s: GameState, events: GameEvent[], c: Crew, delta: number, source?: 'encounter'): void {
   if (c.status === 'dead' || delta === 0) return;
   if (delta < 0 && c.trait === 'resolute' && traitActive(c) && !c.usedThisSector.includes('resolute')) {
     c.usedThisSector.push('resolute');
     log(s, events, `${c.name} is Resolute: the first morale loss this sector is ignored.`, 'info');
     return;
+  }
+  // Morale Recorder: after Resolute, and only when it prevents a loss that would happen.
+  if (delta < 0 && source === 'encounter' && c.morale > 0) {
+    const rec = activeGear(s, c, 'first_morale_reduce');
+    if (rec && !sectorFlagUsed(s, rec)) {
+      s.equipment.gearUsed.push(sectorFlag(s, rec));
+      const saved = Math.min(-delta, rec.effect.params.amount);
+      delta += saved;
+      log(s, events, `${c.name}'s ${rec.name} prevents ${saved} morale loss (once per sector).`, 'good');
+      if (delta === 0) return;
+    }
   }
   const before = c.morale;
   c.morale = Math.max(0, Math.min(5, c.morale + delta));

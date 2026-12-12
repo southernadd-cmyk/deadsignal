@@ -5,6 +5,7 @@
  * interrupted), then oxygen/crew effects, then shield regeneration.
  */
 import { poweredUpgrade, upgradeOf } from './upgrades';
+import { activeGear, fightFlag, fightFlagUsed, harnessBonus, satchelBonus, sectorFlag, sectorFlagUsed, stationGear } from './gear';
 import { ENEMIES, toIntent } from '../content/enemies';
 import { type AiSnapshot, FRESH_MEMORY, chooseIntent } from './ai';
 import { SECTORS } from '../content/sectors';
@@ -222,6 +223,12 @@ export function weaponDamage(s: GameState, consume = false): { dmg: number; part
     if (consume) gunner.usedThisEncounter.push('steady_aim');
   }
   const c = s.combat;
+  const sight = stationGear(s, 'first_attack_bonus', 'weapons');
+  if (c && sight && !installedWeapon(s).effect.params.ion && !fightFlagUsed(s, sight.gear, sight.crew)) {
+    dmg += sight.gear.effect.params.amount;
+    parts.push(`+${sight.gear.effect.params.amount} ${sight.gear.name}`);
+    if (consume) c.upgradeUsed.push(fightFlag(sight.gear, sight.crew));
+  }
   if (c && c.markExpiresRound >= c.round) {
     const bonus = c.markBonus ?? MARK_BONUS;
     dmg += bonus;
@@ -248,9 +255,12 @@ export function weaponProblem(s: GameState): string | null {
   return null;
 }
 
-/** Evasion reduction: 2, or 3 at engine power 2, plus Vector Nozzles at engine power 2. */
+/**
+ * Evasion reduction: 2, or 3 at engine power 2, plus the larger of Vector Nozzles (engine
+ * power 2) and a Pilot Harness on the conscious pilot. Equipment adds at most 1.
+ */
 export function evadeReduction(s: GameState): number {
-  return (s.ship.systems.engines.power >= 2 ? 3 : 2) + poweredUpgrade(s, 'evade_bonus', 'engines');
+  return (s.ship.systems.engines.power >= 2 ? 3 : 2) + Math.max(poweredUpgrade(s, 'evade_bonus', 'engines'), harnessBonus(s));
 }
 
 function repairAmount(s: GameState, crewId: string): number {
@@ -265,7 +275,7 @@ function treatAmount(s: GameState, byId: string): number {
   if (skillBonusActive(by, 'medicine')) n += 1;
   if (by.perks.includes('field_medic')) n += 1;
   if (by.trait === 'steady_hands' && by.morale > 1) n += 1;
-  n += poweredUpgrade(s, 'treat_bonus', 'medbay');
+  n += Math.max(poweredUpgrade(s, 'treat_bonus', 'medbay'), satchelBonus(s, byId));
   return n;
 }
 
@@ -381,6 +391,13 @@ function applyOrder(s: GameState, o: Order, ctx: RoundCtx, events: GameEvent[]):
         s.inventory.parts -= 1;
         amount = repairAmount(s, cr.id);
         log(s, events, `${cr.name} spends 1 spare part repairing ${SYSTEM_NAMES[o.system]}.`);
+        const kit = activeGear(s, cr, 'first_repair_bonus');
+        // Only when the extra point would actually be restored (integrity is capped at 3).
+        if (kit && !fightFlagUsed(s, kit, cr) && target.integrity + amount < SYSTEM_MAX_INTEGRITY) {
+          amount += kit.effect.params.amount;
+          c.upgradeUsed.push(fightFlag(kit, cr));
+          log(s, events, `${kit.name}: +${kit.effect.params.amount} integrity (first paid repair this fight).`);
+        }
       } else if (!c.patchUsed) {
         c.patchUsed = true;
         amount = 1;
@@ -662,7 +679,15 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
           changeIntegrity(s, events, actual.target, -actual.systemDamage);
           const st = actual.target as StationId;
           const victim = s.crew.find((x) => x.station === st && x.status === 'ok');
-          if (victim) damageCrew(s, events, victim, 1, `hit in ${SYSTEM_NAMES[actual.target]}`);
+          if (victim) {
+            const suit = activeGear(s, victim, 'first_crew_damage_reduce');
+            if (suit && !c.upgradeUsed.includes(fightFlag(suit, victim))) {
+              c.upgradeUsed.push(fightFlag(suit, victim));
+              const left = Math.max(0, 1 - suit.effect.params.amount);
+              log(s, events, `${victim.name}'s ${suit.name} stops ${1 - left} damage from the hit (once per fight).`, 'good');
+              damageCrew(s, events, victim, left, `hit in ${SYSTEM_NAMES[actual.target]}`);
+            } else damageCrew(s, events, victim, 1, `hit in ${SYSTEM_NAMES[actual.target]}`);
+          }
           if (actual.hazard) addHazard(s, events, actual.target, actual.hazard);
         }
       } else {
@@ -798,7 +823,12 @@ function endCombat(s: GameState, events: GameEvent[], how: 'victory' | 'fled'): 
       grantXp(s, events, cr, 1, 'survived the fight');
       if (c.contributions.includes(cr.id)) grantXp(s, events, cr, 1, 'role contribution');
     }
-    if (cr.status !== 'dead') cr.fatigue = Math.min(5, cr.fatigue + 1);
+    if (cr.status === 'dead' || cr.fatigue >= 5) continue;
+    const mon = activeGear(s, cr, 'first_fatigue_reduce');
+    if (mon && !sectorFlagUsed(s, mon)) {
+      s.equipment.gearUsed.push(sectorFlag(s, mon));
+      log(s, events, `${cr.name}'s ${mon.name} prevents their fatigue gain (once per sector).`, 'good');
+    } else cr.fatigue += 1;
   }
   log(s, events, 'All crew fatigue +1 after combat.');
   s.combat = null;

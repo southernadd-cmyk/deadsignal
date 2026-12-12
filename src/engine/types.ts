@@ -1,7 +1,7 @@
 /** Serialisable game state and action types. No DOM, no timers. */
 import type { AiMemory } from './ai';
 
-export const SCHEMA_VERSION = 6;
+export const SCHEMA_VERSION = 7;
 
 export type SystemId = 'bridge' | 'reactor' | 'weapons' | 'shields' | 'engines' | 'life_support' | 'medbay' | 'cargo';
 export const SYSTEM_IDS: SystemId[] = ['bridge', 'reactor', 'weapons', 'shields', 'engines', 'life_support', 'medbay', 'cargo'];
@@ -273,6 +273,10 @@ export type GameAction =
   | { type: 'USE_ITEM'; itemId: string; targetId?: string; system?: SystemId }
   | { type: 'REMOVE_ITEM'; slot: 'utility' }
   | { type: 'REMOVE_ITEM'; slot: 'upgrade'; itemId: string }
+  /** Take a crew member's gear to the hold (also recovers gear from the dead). */
+  | { type: 'REMOVE_ITEM'; slot: 'gear'; crewId: string }
+  /** Give gear from the hold to a crew member; their old gear goes to the hold. */
+  | { type: 'EQUIP_GEAR'; itemId: string; crewId: string }
   | { type: 'QUEUE'; order: Order }
   | { type: 'UNDO' }
   | { type: 'CLEAR_ORDERS' }
@@ -290,6 +294,10 @@ export interface EquipmentState {
   upgrades: string[];
   /** Sector id once per Efficient Thrusters discount used there (schema 6). */
   discountSectors: string[];
+  /** Crew gear by crew id, one each; kept on dead crew until recovered at a dock (schema 7). */
+  gear: Record<string, string>;
+  /** Once-per-sector gear uses, as `sectorId:itemId` (schema 7). */
+  gearUsed: string[];
   /** Loose item units in the hold, by item id (max LIMITS.unequippedItemUnits in total). */
   cargo: Record<string, number>;
   /** Optional dock stock by node id, seeded once on the first visit: item id → units left. */
