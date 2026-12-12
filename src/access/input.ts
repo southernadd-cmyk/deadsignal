@@ -1,6 +1,6 @@
 /**
  * Switch input. Physical switches usually emulate a keyboard key, so we listen for
- * keydown and treat each physical press as exactly one logical press:
+ * keydown and keyup, accepting the press on keydown but acting on release:
  *  - OS auto-repeat is ignored (event.repeat, or a key already held down);
  *  - presses within the debounce window after an accepted press are ignored;
  *  - the native button activation that Space/Enter would cause is suppressed,
@@ -56,6 +56,8 @@ export class PressFilter {
 
 export interface InputHandlers {
   onCommand(cmd: SwitchCommand, code: string): void;
+  /** Freeze scan on an accepted press until release (long holds must not retarget). */
+  onInputHold?(holding: boolean): void;
   /** Every raw press, accepted or not (used by the input test screen). */
   onRaw?(code: string, result: PressResult): void;
   /** Optional keyboard conveniences (never required). */
@@ -80,6 +82,7 @@ function isTypingTarget(t: EventTarget | null): boolean {
 export class InputController {
   readonly filter: PressFilter;
   private suppressUp = new Set<string>();
+  private pending = new Map<string, SwitchCommand>();
 
   constructor(
     settings: () => Settings,
@@ -89,7 +92,12 @@ export class InputController {
     this.filter = new PressFilter(settings);
     target.addEventListener('keydown', this.onKeyDown, true);
     target.addEventListener('keyup', this.onKeyUp, true);
-    target.addEventListener('blur', () => this.filter.reset());
+    target.addEventListener('blur', () => {
+      this.filter.reset();
+      this.pending.clear();
+      this.suppressUp.clear();
+      this.handlers.onInputHold?.(false);
+    });
   }
 
   setCapture(fn: ((code: string) => void) | null): void {
@@ -121,7 +129,12 @@ export class InputController {
       this.suppressUp.add(code);
       const res = this.filter.down(code, e.repeat, performance.now());
       this.handlers.onRaw?.(code, res);
-      if (res.accepted && res.command) this.handlers.onCommand(res.command, code);
+      if (res.accepted && res.command) {
+        // A long physical switch press must never advance a menu or activate
+        // an action until release. Freeze the scan on the chosen target.
+        this.pending.set(code, res.command);
+        this.handlers.onInputHold?.(true);
+      }
       return;
     }
     this.handlers.onRaw?.(code, { accepted: false, command: null, reason: 'unbound' });
@@ -140,6 +153,12 @@ export class InputController {
   private onKeyUp = (e: KeyboardEvent): void => {
     const code = e.code || e.key;
     this.filter.up(code);
+    const command = this.pending.get(code);
+    if (command) {
+      this.pending.delete(code);
+      this.handlers.onCommand(command, code);
+      if (!this.pending.size) this.handlers.onInputHold?.(false);
+    }
     if (this.suppressUp.has(code)) {
       // Space activates buttons on keyup; suppress that native click.
       this.suppressUp.delete(code);
