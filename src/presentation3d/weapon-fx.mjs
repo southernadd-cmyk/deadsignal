@@ -53,6 +53,8 @@ export function buildWearEffect(kind) {
     b.box([-.26,.058,.10],[.18,.015,.12],rgb(0xfa994f),.55);
   } else if(kind==='outage') {
     const c=rgb(0xff9072);
+    // A central electrical-break flash makes this a complete authored mesh part.
+    b.box([0,0,0],[.08,.12,.08],c,1);
     // Disabling a real subsystem earns a single non-lingering circuit-break effect.
     for(let ring of [0,1])for(let i=0;i<28;i++){
       const t=i*Math.PI/14,u=(i+1)*Math.PI/14;

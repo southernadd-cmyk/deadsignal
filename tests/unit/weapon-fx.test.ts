@@ -85,7 +85,10 @@ describe('DS09-6 exact weapon art, source verified', () => {
     const shot = events.find(e => e.kind === 'shot' && e.actor === 'player')!;
     expect(shot.targetSystem).toBe('weapons');
     expect(shot.systemDisabled).toBe(true);
-    expect(result.state.combat!.enemy.systems.weapons).toBe(0);
+    // The enemy repairs weapons later in this same round; the source-timed
+    // disabling flash still belongs at the player's shot, before that repair.
+    expect(result.state.combat!.enemy.systems.weapons).toBe(1);
+    expect(events.some(e => e.kind === 'repair' && e.actor === 'enemy')).toBe(true);
     const replay = { initial, events };
     const compiled = compileReplay(replay);
     const scene = createCombatScene({ seed: 42, enemy: { id: 'raider', archetype: 'raider' }, replay });
