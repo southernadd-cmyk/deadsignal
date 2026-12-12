@@ -6,7 +6,7 @@ import { SECTORS, nodeName } from '../../content/sectors';
 import { CAMPAIGN, CAMPAIGN_CLUES, ENDING_VARIANTS, FINALE_ID } from '../../content/campaign';
 import { RADIO_GLOSSARY } from '../../content/narrative';
 import { TUTORIAL_OPENER, DEPARTURE } from '../../content/narrativeCrew';
-import { openingLines, lineText } from '../../engine/narrative';
+import { openingLines, lineText, nextTalk } from '../../engine/narrative';
 import { boxes, defeatLines, encounterLines, epilogue, finaleComment } from '../narrativeView';
 import { allHazards, freePower, maxPowerFor, living, reactorCapacity, powerUsed, shieldCap, systemWorking } from '../../engine/core';
 import { choicePreview, choiceProblem, encounterDef, visibleChoices } from '../../engine/encounter';
@@ -76,7 +76,7 @@ function continueRun(app: App, slot: SlotKind): void {
     app.ui.view = 'main';
     app.announce('Expedition loaded.');
     app.ui.openingIndex = 0;
-    app.go(!res.state.tutorial && res.state.phase === 'bridge' && res.state.visited.length <= 1 && !res.state.narrative.includes('opening') ? openingScreen : playScreen);
+    app.go(!res.state.tutorial && res.state.stats.jumps === 0 && res.state.visited.length <= 1 && !res.state.narrative.includes('opening') ? openingScreen : playScreen);
     return;
   }
   if (res.corrupt) app.go(recoveryScreen(slot, res.corrupt.error, res.corrupt.raw));
@@ -514,6 +514,17 @@ function crewScreen(app: App): ScreenView {
         description: isDockHere(s) ? 'Free at the dock: fatigue to 0.' : 'Costs 1 supplies: fatigue −2.',
       }),
     ];
+    const talk = nextTalk(s, c.id);
+    const talkP = session!.problem({ type: 'TALK', crewId: c.id });
+    if (talk) items.push(action(`cr-talk-${c.id}`, `Talk to ${c.name}`, () => {
+      if (session!.dispatch({ type: 'TALK', crewId: c.id })) {
+        app.go(() => ({
+          id: 'crew-talk', title: c.name, backdrop: 'deep_space',
+          body: boxes(session!.state, talk.lines),
+          menu: [action('talk-continue', 'Continue', () => setView(app, 'crew'))],
+        }));
+      }
+    }, { enabled: !talkP, disabledReason: talkP ?? undefined }));
     if (c.pendingLevelUps) items.push(levelUpGroup(app, c.id));
     return group(`cr-${c.id}`, `${c.name} — ${c.status === 'down' ? 'INCAPACITATED' : `HP ${c.hp}/${c.hpMax}`}${c.pendingLevelUps ? ', level-up ready' : ''}`, items, `${c.role}. ${c.station ? SYSTEM_NAMES[c.station] : 'Standby'}. ${gearLine(s, c)}`);
   });
