@@ -1,0 +1,41 @@
+/** Keyboard-emulated switches, not a claim of physical-switch hardware testing. */
+import { test, expect } from '@playwright/test';
+import { seedSettings, twoSwitch, oneSwitch } from './helpers';
+
+test.describe('DS09-4 cockpit presentation stays accessible', () => {
+  test('two-switch controls work through 3D opening, encounter, bridge and chart', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await seedSettings(page);
+    await page.goto('./');
+    await twoSwitch(page, 'title-new');
+    await twoSwitch(page, 'launch-start');
+    await expect(page.locator('#scene-zone')).toBeVisible();
+    await expect(page.locator('#scene-canvas')).toBeVisible();
+    await expect(page.locator('.layout.has-3d')).toHaveCount(1);
+    await expect(page.locator('[data-id="opening-skip"]')).toBeVisible();
+    await twoSwitch(page, 'opening-skip');
+    await expect(page.locator('#scene-zone')).toBeVisible();
+    await twoSwitch(page, 'ch-log');
+    await twoSwitch(page, 'confirm-ok');
+    await twoSwitch(page, 'enc-continue');
+    await expect(page.locator('h1#screen-title')).toHaveText('Bridge');
+    await expect(page.locator('.layout.has-3d .panel .menu')).toBeVisible();
+    await twoSwitch(page, 'br-nav');
+    await expect(page.locator('h1#screen-title')).toHaveText('Navigation');
+    await expect(page.locator('#scene-zone')).toBeVisible();
+    await expect(page.locator('.sys-table')).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  test('one-switch and reduced motion still allow skipping dialogue', async ({ page }) => {
+    await seedSettings(page, { inputMode: 'one', reducedMotion: true, scanIntervalMs: 1100, firstDwellMs: 1100 });
+    await page.goto('./');
+    await oneSwitch(page, 'title-new');
+    await oneSwitch(page, 'launch-start');
+    await expect(page.locator('#scene-zone')).toBeVisible();
+    await oneSwitch(page, 'opening-skip');
+    await expect(page.locator('[data-id="ch-log"]')).toBeVisible();
+    await expect(page.locator('#screen-body')).toContainText('Broadcast');
+  });
+});
