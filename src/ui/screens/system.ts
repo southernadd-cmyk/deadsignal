@@ -316,6 +316,16 @@ export function settingsScreen(back: ScreenFn, backLabel = 'Back'): ScreenFn {
             const next = order[(i + 1) % order.length];
             set({ sfxVolume: next }, `Sound effects ${Math.round(next * 100)} percent.`);
           }),
+          ...(['masterVolume', 'musicVolume', 'ambienceVolume', 'uiVolume'] as const).map((k) => {
+            const label = {masterVolume:'Master', musicVolume:'Music', ambienceVolume:'Ambience', uiVolume:'Interface'}[k];
+            return action('set-' + k, label + ' volume: ' + Math.round(s[k]*100) + '% (change)', () => {
+              const levels = [0, 0.2, 0.35, 0.45, 0.7, 1];
+              const next = levels.find(v => v > s[k] + 0.001) ?? 0;
+              set({ [k]: next }, label + ' volume ' + Math.round(next*100) + ' percent.');
+            });
+          }),
+          toggle('focusCueEnabled', 'Focus sound'),
+          toggle('duckMusicDuringSpeech', 'Lower music during speech'),
           toggle('muted', 'Mute all audio'),
           action('set-speech-vol', `Speech volume: ${Math.round(s.speechVolume * 100)}% (change)`, () => {
             const order = [0.4, 0.7, 1];

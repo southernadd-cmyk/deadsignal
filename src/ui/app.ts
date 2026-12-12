@@ -20,7 +20,8 @@ import { ScanController } from '../access/scanner';
 import { SpeechController } from '../access/speech';
 import { type Settings, loadSettings, saveSettings, sanitizeSettings, describeKeys } from '../storage/settings';
 import { esc } from './html';
-import { SfxPlayer, type Sfx } from './sfx';
+import type { Sfx } from './sfx';
+import { ArtAudio } from './audio';
 
 export interface ScreenView {
   /** Stable screen id; changing it resets menu navigation. */
@@ -59,7 +60,7 @@ export class App {
   readonly speech: SpeechController;
   readonly scanner: ScanController;
   readonly input: InputController;
-  readonly sfx: SfxPlayer;
+  readonly sfx: ArtAudio;
   readonly storage: Storage | undefined;
 
   private screen: ScreenFn;
@@ -102,9 +103,11 @@ export class App {
     this.speech = new SpeechController(() => ({
       enabled: this.settings.speechEnabled && !this.settings.muted,
       rate: this.settings.speechRate,
-      volume: this.settings.speechVolume,
+      volume: this.settings.speechVolume * this.settings.masterVolume,
     }));
-    this.sfx = new SfxPlayer(() => (this.settings.muted ? 0 : this.settings.sfxVolume));
+    this.sfx = new ArtAudio(() => this.settings, () => this.speech.speaking);
+    window.addEventListener('keydown', () => this.sfx.unlock(), {once:true, capture:true});
+    window.addEventListener('pointerdown', () => this.sfx.unlock(), {once:true, capture:true});
     this.scanner = new ScanController(
       {
         scope: () => this.scopeEl(),
@@ -233,6 +236,7 @@ export class App {
   /** Re-render the current screen, keeping focus and menu level where possible. */
   render(): void {
     const view = this.screen(this);
+    this.sfx.scene(view.id);
     const entering = view.id !== this.screenId;
     if (entering) {
       this.screenId = view.id;
@@ -550,6 +554,7 @@ export class App {
     const prevMode = this.settings.inputMode;
     this.settings = sanitizeSettings({ ...this.settings, ...patch }, this.settings);
     saveSettings(this.storage, this.settings);
+    this.sfx.refresh();
     this.applyDisplay();
     if (!this.settings.speechEnabled) this.speech.cancel();
     if (prevMode !== this.settings.inputMode) this.scanner.setPaused(false);

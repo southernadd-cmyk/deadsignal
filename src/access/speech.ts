@@ -30,6 +30,8 @@ export class SpeechController {
     return this.available && !this.failed;
   }
 
+  get speaking(): boolean { return this.pendingResolve !== null; }
+
   get active(): boolean {
     return this.opts().enabled && this.usable;
   }

@@ -28,7 +28,8 @@ export class Session {
 
   /** Resolve an action atomically, save, then announce. Returns true on success. */
   dispatch(a: GameAction, opts: { quiet?: boolean } = {}): boolean {
-    const res = resolve(this.state, a);
+    const before = this.state;
+    const res = resolve(before, a);
     if (res.error) {
       this.app.play('blocked');
       this.app.announce(res.error);
@@ -40,6 +41,17 @@ export class Session {
     this.lastReport = lines;
     const sfx = res.events.find((e) => e.kind === 'sfx')?.sfx;
     if (sfx) this.app.play(sfx);
+    const cue = (id: string) => this.app.sfx.effect('sfx', id);
+    if (a.type === 'JUMP' || a.type === 'NEXT_SECTOR') cue('jump');
+    if (a.type === 'REVISIT_DOCK') cue('dock');
+    if (a.type === 'REPAIR') cue('repair');
+    if (a.type === 'COMMIT') this.app.sfx.effect('ui','turn_commit');
+    if (this.state.ship.breaches.length > before.ship.breaches.length) cue('hull_breach');
+    if (this.state.ship.fires.length > before.ship.fires.length) cue('fire_alert');
+    if (before.ship.oxygen > 3 && this.state.ship.oxygen <= 3) cue('low_oxygen');
+    if (this.state.clues.length > before.clues.length) cue('signal_found');
+    if (!before.result && this.state.result) cue(this.state.result.outcome === 'victory' ? 'victory' : 'defeat');
+    else if (before.combat && !this.state.combat && this.state.stats.enemiesDefeated > before.stats.enemiesDefeated) cue('victory');
     if (!opts.quiet && lines.length) this.app.announce(lines.join(' '));
     return true;
   }
