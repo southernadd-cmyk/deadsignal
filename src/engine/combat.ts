@@ -856,11 +856,10 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
     if (c.enemy.shield > before) visual(s, events, 'recharge', 'enemy', `Enemy shields regenerate ${before} → ${c.enemy.shield}.`);
   }
 
-  if (checkDefeat(s, events)) {
-    if (s.ship.hull <= 0) visual(s, events, 'destroy', 'player', 'Wayfarer destroyed.', { status: { player: 'destroyed' } });
-    else visual(s, events, 'message', 'player', 'Combat ended: all crew incapacitated.');
-    return null;
-  }
+  // checkDefeat() clears s.combat; emit the terminal visual before that happens.
+  if (s.ship.hull <= 0) visual(s, events, 'destroy', 'player', 'Wayfarer destroyed.', { status: { player: 'destroyed' } });
+  else if (!conscious(s).length) visual(s, events, 'message', 'player', 'Combat ended: all crew incapacitated.');
+  if (checkDefeat(s, events)) return null;
 
   if (enemyFled) {
     visual(s, events, 'retreat', 'enemy', `${c.enemy.name} escapes.`, { status: { enemy: 'retreated' } });
