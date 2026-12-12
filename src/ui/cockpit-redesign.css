@@ -441,7 +441,7 @@ body { background:#020609; }
   .combat-readout-top {flex-wrap:wrap;}
   .combat-readout-top b {font-size:.64rem;width:100%;}
   .combat-readout-top span {font-size:.62rem;}
-  .scene-frame:has(.combat-hud:not([hidden])) .scene-overlay {width:49%;}
+  .scene-frame:has(.combat-hud:not([hidden])) .scene-overlay {width:45%;}
   .panel .menu,.layout.has-3d .panel .menu,.layout:not(.has-3d) .panel .menu {
     grid-template-columns:minmax(0,1fr);
     gap:.4rem;
