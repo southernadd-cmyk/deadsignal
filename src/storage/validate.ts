@@ -321,6 +321,7 @@ export function deepValidate(x: unknown): string | null {
       if (ids.length !== 2 || ids[0] >= ids[1] || !CREW_DEFS[ids[0]] || !CREW_DEFS[ids[1]]) fail(`trust.${k}`, 'not a sorted crew pair');
       int(v, `trust.${k}`, -2, 2);
     }
+    strList(s.narrative, 'narrative');
     const voice = obj(s.voice, 'voice');
     for (const part of ['n', 'at'] as const) {
       for (const [k, v] of Object.entries(obj(voice[part], `voice.${part}`))) {

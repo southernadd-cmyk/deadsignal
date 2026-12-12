@@ -1,7 +1,7 @@
 /** Serialisable game state and action types. No DOM, no timers. */
 import type { AiMemory } from './ai';
 
-export const SCHEMA_VERSION = 12;
+export const SCHEMA_VERSION = 13;
 
 export type SystemId = 'bridge' | 'reactor' | 'weapons' | 'shields' | 'engines' | 'life_support' | 'medbay' | 'cargo';
 export const SYSTEM_IDS: SystemId[] = ['bridge', 'reactor', 'weapons', 'shields', 'engines', 'life_support', 'medbay', 'cargo'];
@@ -276,6 +276,8 @@ export interface GameState {
   joinedAt: Record<string, number>;
   /** Crew voice rotation: lines said per trigger, and the stop each flavour trigger last spoke (schema 12). */
   voice: { n: Record<string, number>; at: Record<string, number> };
+  /** narrative01 lines already played this run: beat:, hail:, radio:, threaten:, defeat: keys (schema 13). */
+  narrative: string[];
 }
 
 export interface StoryProgress {
