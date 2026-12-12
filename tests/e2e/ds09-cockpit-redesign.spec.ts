@@ -100,6 +100,7 @@ for(const size of [
     await twoSwitch(page,'c-commit');
     await expect(page.locator('h1')).toHaveText('Combat — round 2');
     await expect(page.locator('#combat-hud')).toBeVisible();
+    await expect(page.locator('#scene-heading')).toContainText('REPLAY');
     const overlay=(await rect(page,'.scene-overlay'))!;
     const combat=(await rect(page,'#combat-hud'))!;
     expect(separated(overlay,combat)).toBe(true);
