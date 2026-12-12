@@ -107,7 +107,7 @@ export function rollStock(s: GameState, nodeId = s.nodeId): Record<string, numbe
   const out: Record<string, number> = {};
   const cats: ItemCategory[] = ['weapon', 'module', 'upgrade', 'consumable', 'gear'];
   for (const cat of cats) {
-    const pool = Object.values(ITEMS).filter((i) => i.category === cat && isEnabled(i) && i.sectorIds.includes(sectorKey(s)));
+    const pool = Object.values(ITEMS).filter((i) => i.category === cat && isEnabled(i, !!s.campaign) && i.sectorIds.includes(sectorKey(s)));
     if (!pool.length) continue;
     const total = pool.reduce((n, i) => n + RARITY_WEIGHT[i.rarity], 0);
     let pick = fnv1a(`${s.runId}:${nodeId}:stock:${cat}`) % total;
@@ -134,7 +134,7 @@ export function buyItemProblem(s: GameState, itemId: string, shopOpen: ShopCheck
   const err = shopOpen(s);
   if (err) return err;
   const item = ITEMS[itemId];
-  if (!item || !isEnabled(item)) return 'That item is not sold here.';
+  if (!item || !isEnabled(item, !!s.campaign)) return 'That item is not sold here.';
   if (s.debt) return `Pay your ${s.debt} scrap tow debt first.`;
   if ((dockStock(s)[itemId] ?? 0) < 1) return 'Sold out here.';
   if (cargoUnits(s) >= LIMITS.unequippedItemUnits) return `The hold is full (${LIMITS.unequippedItemUnits} items). Sell something first.`;
@@ -344,7 +344,7 @@ export function upgradeSummary(u: UpgradeDef): string {
 export function equipGearProblem(s: GameState, itemId: string, crewId: string, shopOpen: ShopCheck): string | null {
   if (shopOpen(s)) return 'Gear can only be changed at a dock.';
   const g = GEAR[itemId];
-  if (!g || !isEnabled(g)) return 'That is not crew gear.';
+  if (!g || !isEnabled(g, !!s.campaign)) return 'That is not crew gear.';
   if ((s.equipment.cargo[itemId] ?? 0) < 1) return 'Not in the hold.';
   const c = s.crew.find((x) => x.id === crewId);
   if (!c || c.status === 'dead') return 'Choose a living crew member.';

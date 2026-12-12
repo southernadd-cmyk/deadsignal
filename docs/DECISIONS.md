@@ -144,6 +144,27 @@ All five equipment categories are now live.
 - **Saves.** Schema 7 adds `equipment.gear` and `equipment.gearUsed`. Validation checks that gear is known and belongs to a crew member.
 - **Not done yet:** balance simulations.
 
+## Campaign balance and skill-check gear (DS07c-3)
+
+`npm run balance` now also plays 1500 full campaigns: 100 per policy and difficulty. Dock purchasing in the agent follows the fuel plan: fuel to 6, and supplies for six jumps at the crew's upkeep, limited by the 6 in stock. It also sells parts for fuel when short, as a player can. Numbers are in docs/BALANCE.md. Simulations show where the numbers sit, not whether the game is fun, and do not replace human or switch playtests.
+
+**Findings (Standard unless stated):**
+1. **The campaign is far harder than the slice.** It averages 48% across policies, inside the plan's 30–60%, but that average hides a split:
+   - careful policies win 95–100% (Defensive 95%, Resource-preserving 100%);
+   - Aggressive and Repair-first lose 100%;
+   - the random Explorer wins 45% (36–45% across difficulties).
+2. **The Quarantine Eye is the wall for anyone who takes hits.** Policies that fight every guardian while trading damage arrive in sector 2 with around 25–35 hull lost and die there. Careful policies fight the same guardians and lose no hull, so it is the same "defending is free" pattern as the slice (Balance simulations, finding 2), now with real consequences.
+3. **Supplies are the campaign's real clock.** Crews reach the second and third docks with a median of **0 supplies**. A dock sells at most 6, which is exactly six jumps for three crew. A recruited fourth member doubles upkeep, to 2 per jump, so a crew of 4–6 starves unless events give supplies. Explorer losses are mostly stranding (30 of 100) and crew loss (18 of 100), almost all in the Quiet Beyond. Fuel on arrival at the third dock has a median of 1, and scrap a median of 10.
+4. **Difficulty changes little for careful play** (Defensive 99 → 95 → 98%). For hit-taking play it moves Repair-first from 100% on Story to 0% on Standard.
+5. **Endings vary only with choices.** Scripted policies always reach Restore (supervised). The Explorer reaches all five variants. Surviving to the finale is what predicts a win, not any particular earlier choice.
+
+**Recommendations (not applied):**
+- Decide whether supplies should be this tight. Options: larger dock supply stock, supply rewards in pool events, or upkeep per 3 crew rounded down.
+- The "defending is free" recommendations from the slice report apply even more strongly here.
+- Show a guardian's threat on the gate scene, so a player who is losing fights knows that escort is free.
+
+**Skill-check gear (CONTENT04)** has had no use until now. Pack encounters in the campaign make skill checks, so Envoy Credentials, Lab Analyser, Triage Reader and Signal Decoder are now **stocked and wearable in campaigns only** (`isEnabled(item, campaign)`). Each gives +10 points on its skill's checks, up to 95%, shown before choosing. The Drift slice has no checks, so it still never sells them. The navigation chart (`hazard_detail`) still waits for authored route details.
+
 ## Three-sector campaign (DS07c-2, CONTENT06)
 
 A **Full campaign** option on the launch screen plays the three CONTENT06 sectors: the Drift, the Shattered Relay and the Quiet Beyond. The **Short expedition** (the original Drift slice) is still the default and is unchanged, as are its saves: a schema 8 save migrates with `campaign: null` and stays a one-sector run. A slice run is never silently turned into a campaign.

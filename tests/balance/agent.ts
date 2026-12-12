@@ -7,7 +7,7 @@
 import { CONSUMABLES, GEAR, ITEMS, MODULES, UPGRADES, WEAPONS, isEnabled } from '../../src/content/equipment';
 import { SECTORS } from '../../src/content/sectors';
 import { canQueue, CP_PER_ROUND, orderCost, startCombat } from '../../src/engine/combat';
-import { allHazards, freePower } from '../../src/engine/core';
+import { allHazards, ceilCrewUpkeep, freePower } from '../../src/engine/core';
 import { visibleChoices } from '../../src/engine/encounter';
 import { dockStock } from '../../src/engine/equipment';
 import { actionProblem, newGame, resolve } from '../../src/engine/game';
@@ -24,7 +24,17 @@ export const POLICIES: { id: PolicyId; label: string; summary: string }[] = [
   { id: 'explorer', label: 'Explorer (random choices)', summary: 'Routes and encounter choices picked at random; competent defensive combat. Used to measure which choices matter.' },
 ];
 
+export interface DockVisit {
+  sector: string;
+  fuel: number;
+  supplies: number;
+  scrap: number;
+  parts: number;
+}
+
 export interface RunResult {
+  /** Resources on arrival at each dock (before trading). */
+  docks: DockVisit[];
   mode: 'slice' | 'campaign';
   /** Campaign: sectors entered (1–3). */
   sectorsReached: number;
@@ -292,7 +302,8 @@ function shop(s: GameState, policy: PolicyId, bought: string[]): GameState {
   const fuelNeed = s.campaign ? 6 : 2;
   // Sell spare parts for fuel when scrap runs short, as a player would (DSQA04).
   while (s.inventory.fuel < fuelNeed && (buy({ type: 'BUY', item: 'fuel' }, 'fuel') || buy({ type: 'SELL', item: 'parts' }, 'sell-part')));
-  while (s.inventory.supplies < (s.campaign ? 6 : 3) && buy({ type: 'BUY', item: 'supplies' }, 'supplies'));
+  // Campaign: six jumps to the next dock at the crew's real upkeep (dock stock still limits it).
+  while (s.inventory.supplies < (s.campaign ? 6 * ceilCrewUpkeep(s) : 3) && buy({ type: 'BUY', item: 'supplies' }, 'supplies'));
   if (policy === 'repair_first') while (s.inventory.parts < 3 && buy({ type: 'BUY', item: 'parts' }, 'parts'));
   if (policy === 'defensive' || policy === 'explorer') buy({ type: 'BUY', item: 'recruit' }, 'recruit');
   // Equipment builds (CONTENT04): what each policy would want, if it can afford it.
@@ -377,6 +388,7 @@ export function playRun(policy: PolicyId, difficulty: Difficulty, seed: number, 
   const choices: string[] = [];
   const bought: string[] = [];
   let scrapAtDock: number | null = null;
+  const docks: DockVisit[] = [];
   let combats = 0;
   let rounds = 0;
   let partsUsed = 0;
@@ -398,6 +410,7 @@ export function playRun(policy: PolicyId, difficulty: Difficulty, seed: number, 
     if (s.phase === 'encounter' && s.encounter && !s.encounter.done) {
       const node = SECTORS[s.sectorId].nodes[s.nodeId];
       if (node.kind === 'dock' && scrapAtDock === null) scrapAtDock = s.inventory.scrap;
+      if (node.kind === 'dock' && !docks.some((d) => d.sector === s.sectorId)) docks.push({ sector: s.sectorId, fuel: s.inventory.fuel, supplies: s.inventory.supplies, scrap: s.inventory.scrap, parts: s.inventory.parts });
       if (node.kind === 'dock') {
         s = upkeep(s, policy, true);
         s = shop(s, policy, bought);
@@ -451,6 +464,7 @@ export function playRun(policy: PolicyId, difficulty: Difficulty, seed: number, 
     difficulty,
     seed,
     mode,
+    docks,
     sectorsReached: s.campaign ? new Set(s.stats.route.map((id) => id.split(':')[0])).size : 1,
     endingVariant: r?.endingVariantId ?? null,
     outcome: r ? r.outcome : 'stuck',
