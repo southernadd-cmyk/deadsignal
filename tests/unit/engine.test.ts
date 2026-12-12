@@ -349,10 +349,11 @@ describe('content validation', () => {
         expect(sc.text.length).toBeGreaterThan(10);
         if (!sc.shop) expect(sc.choices.length).toBeGreaterThan(0);
         for (const ch of sc.choices) {
-          expect(ch.label && ch.preview && ch.result).toBeTruthy();
+          expect(ch.label && ch.preview && (ch.result || (ch.chance?.successText && ch.chance.failureText)), `${enc.id}.${ch.id}`).toBeTruthy();
           if (ch.next) expect(enc.scenes[ch.next], `${enc.id}.${ch.next}`).toBeTruthy();
+          for (const n of [ch.chance?.successNext, ch.chance?.failureNext]) if (n) expect(enc.scenes[n], `${enc.id}.${n}`).toBeTruthy();
           for (const r of [ch.chance?.roll, ch.revealedPreview?.roll]) if (r) expect(enc.rolls).toContain(r);
-          for (const e of ch.effects) {
+          for (const e of [...ch.effects, ...(ch.chance?.success ?? []), ...(ch.chance?.failure ?? [])]) {
             if (e.kind === 'salvage') expect(enc.rolls).toContain(e.roll);
             if (e.kind === 'combat') expect(ENEMIES[e.enemy]).toBeTruthy();
           }

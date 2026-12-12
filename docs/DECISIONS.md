@@ -144,6 +144,19 @@ All five equipment categories are now live.
 - **Saves.** Schema 7 adds `equipment.gear` and `equipment.gearUsed`. Validation checks that gear is known and belongs to a crew member.
 - **Not done yet:** balance simulations.
 
+## Pack encounters (DS07c-1, CONTENT01/03/06)
+
+`src/content/packEncounters.ts` translates the 129 pack encounters (CONTENT01: 100, CONTENT03: 18, CONTENT06: 11) into the engine's encounter shape at load. The JSON files are unchanged. If a pack uses something the engine does not support, loading fails and so do the tests. The encounters are registered and saveable, but **no sector places them yet**: that is DS07c-2 (the three-sector graph). The authored Drift slice is unchanged.
+
+- **Fields.** `requirements` become choice requirements. `outcomes.fixed` becomes effects, result and next. `success`/`failure` with `check` becomes a skill check. `next: combat` starts a fight with that CONTENT05 enemy. Long faction ids map to the live ones (relay_authority → authority, free_haulers → haulers, choir_of_silence → choir). No new reputation currencies.
+- **Skill checks (CONTENT01 rule 4).** The best conscious crew member makes the check. Fatigue 4 or more means their skill doesn't count, so with nobody else qualified the odds drop. The odds are qualified 75% or unqualified 40%. Matching skill gear adds 10 points, up to 95%. The preview always says who rolls and the real chance. The roll is stored when the encounter starts, so reloading never rerolls it. Success and failure can lead to different scenes. Four CONTENT01 choices use this (e.g. c01_054: failing starts a fight).
+- **Costs and safety (rule 3).** A choice's resource minimum is raised to the worst outcome's cost, so a failed check never spends what you don't have. A choice that could take the hull to zero is disabled with the reason. No event choice can end the run.
+- **Recruits.** The eight CONTENT01 recruits (Sana, Tomas, …) need CONTENT02 crew definitions, which are DS08. Until then, those choices are disabled with "They cannot join this crew."
+- **Story flags** (`setStoryFlag`) are stored once in `storyFlags` (schema 8). They give no bonus.
+- **Art.** Each pack scene's art uses its named-crew image only if those crew are aboard and conscious, otherwise the fallback (rule 7).
+- **Choices marked `confirm`** ask for confirmation, and the confirmation shows the preview.
+- **Bundle.** Including the packs grows the bundle to about 520 kB (114 kB gzip). Vite warns about chunk size. Splitting the packs into a lazily loaded chunk can wait until load time is measured.
+
 ## Balance simulations (DS07b, plan §11)
 
 `npm run balance` plays seeded runs through the real reducer and writes `docs/BALANCE.md`. It covers 200 runs per policy and difficulty (3000 in total), plus a combat arena: one fight per item and enemy, from a fresh ship. It is local and offline, and is not part of `npm test` or CI. A unit test (`tests/unit/balance-agent.test.ts`) keeps the agent working as the game changes.

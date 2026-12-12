@@ -1,6 +1,6 @@
 /** Game screens: launch, bridge, navigation, ship, crew, journal, encounter, pause, debrief. */
 import { type MenuNode, action, group } from '../../access/menu';
-import { ENCOUNTERS, ENDINGS } from '../../content/encounters';
+import { ENCOUNTERS, ENDINGS, type Scene } from '../../content/encounters';
 import { PERKS, TRAITS } from '../../content/crew';
 import { SECTORS } from '../../content/sectors';
 import { allHazards, freePower, maxPowerFor, living, reactorCapacity, powerUsed, shieldCap, systemWorking } from '../../engine/core';
@@ -508,7 +508,11 @@ function journalScreen(app: App): ScreenView {
 // ------------------------------------------------------------------ encounter
 
 /** ART05 named-crew scenes only show if the depicted crew are aboard and conscious. */
-function sceneArt(s: GameState, art: string): string {
+function sceneArt(s: GameState, art: string, scene?: Scene): string {
+  if (scene?.art) {
+    const a = scene.art;
+    return a.crew.every((id) => s.crew.some((c) => c.id === id && c.status === 'ok')) ? a.path : a.fallback;
+  }
   const alt: Record<string, { art: string; crew: string[] }> = {
     'events/derelict.png': { art: 'events/salvage_boarding.png', crew: ['nia'] },
   };
@@ -535,10 +539,12 @@ function encounterScreen(app: App): ScreenView {
   } else {
     for (const ch of visibleChoices(s)) {
       const p = choiceProblem(s, ch);
+      const preview = choicePreview(s, ch);
       menu.push(action(`ch-${ch.id}`, ch.label, () => act(app, { type: 'CHOOSE', choiceId: ch.id }), {
         enabled: !p,
         disabledReason: p ?? undefined,
-        description: choicePreview(s, ch),
+        description: preview,
+        confirm: ch.confirm ? { title: `${ch.label}?`, body: preview, confirmLabel: 'Confirm' } : undefined,
       }));
     }
   }
@@ -554,7 +560,7 @@ function encounterScreen(app: App): ScreenView {
     ...common(s),
     backdrop: def.backdrop,
     body: `<div class="encounter-view">
-      ${img(sceneArt(s, def.art), def.title, 'scene')}
+      ${img(sceneArt(s, def.art, scene), scene.title ?? def.title, 'scene')}
       ${dialogue(s, scene.speaker, scene.text)}
       ${enc.resultText ? `<div class="result" role="status"><h2 class="h-small">Result</h2>${paras(enc.resultText)}</div>` : ''}
       ${enc.done ? '' : '<p class="note">Costs and risks are shown on each choice. Looking at the ship, crew or journal costs nothing.</p>'}</div>`,

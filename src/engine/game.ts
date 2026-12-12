@@ -120,6 +120,7 @@ export function newGame(opts: NewGameOptions): GameState {
     stats: { jumps: 0, fuelUsed: 0, suppliesUsed: 0, scrapEarned: 0, enemiesDefeated: 0, retreats: 0, hullLost: 0, route: [sector.start] },
     claimed: [],
     recruitsTaken: [],
+    storyFlags: [],
   };
   s.log.push({
     turn: 0,
