@@ -23,6 +23,7 @@ import { SaveStore, type SlotKind } from '../../storage/save';
 import type { App, ScreenFn, ScreenView } from '../app';
 import { esc, paras } from '../html';
 import { Session } from '../session';
+import { livePresentation, openingPresentation } from '../presentation3d';
 import { crewCard, cutaway, goalLine, img, recentLog, routeMap, statusBar, systemsTable } from '../views';
 import { combatScreen } from './combat';
 import { hintFor } from './hints';
@@ -104,6 +105,7 @@ const openingScreen: ScreenFn = (app) => {
     id: 'opening',
     title: 'Opening transmission',
     backdrop: 'deep_space',
+    presentation3d: openingPresentation(s, lineText(s, lines[i])),
     body: `<p>Transmission ${i + 1} of ${lines.length}</p>${boxes(s, [lines[i]])}`,
     intro: lineText(s, lines[i]),
     focus: 'opening-next',
@@ -248,6 +250,7 @@ function withHint(app: App, v: ScreenView): ScreenView {
   if (!session) return v;
   const show = session.state.tutorial || app.settings.hints;
   if (show && app.settings.hints) v.hint = hintFor(session.state, v.id);
+  v.presentation3d = livePresentation(session.state, v, (a) => session!.problem(a));
   return v;
 }
 

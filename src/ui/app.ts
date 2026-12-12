@@ -22,6 +22,8 @@ import { type Settings, loadSettings, saveSettings, sanitizeSettings, describeKe
 import { esc } from './html';
 import type { Sfx } from './sfx';
 import { ArtAudio } from './audio';
+import { PresentationHost } from './presentation3d-host';
+import type { Presentation3D } from './presentation3d';
 
 export interface ScreenView {
   /** Stable screen id; changing it resets menu navigation. */
@@ -39,6 +41,8 @@ export interface ScreenView {
   hint?: string;
   /** Visual theme for the backdrop. */
   backdrop?: 'title' | 'deep_space' | 'nebula' | 'relay_field' | 'plain';
+  /** Procedural 3D presentation, never the source of game rules or focus. */
+  presentation3d?: Presentation3D;
   /** Text spoken when the screen is entered (speech only). */
   intro?: string;
 }
@@ -63,6 +67,7 @@ export class App {
   readonly sfx: ArtAudio;
   readonly storage: Storage | undefined;
 
+  private stage: PresentationHost | null = null;
   private screen: ScreenFn;
   private screenId = '';
   private menuPath: string[] = [];
@@ -126,6 +131,7 @@ export class App {
     });
     this.screen = initial;
     this.buildShell();
+    this.stage = new PresentationHost(this.root.querySelector<HTMLElement>('#scene-zone')!);
     this.applyDisplay();
     window.addEventListener('blur', () => {
       this.speech.cancel();
@@ -152,6 +158,14 @@ export class App {
           <div class="brand" aria-hidden="true"><b>DEAD SIGNAL</b><span>WAYFARER · SALVAGE</span></div>
           <div class="status" id="status" role="status" aria-live="off"></div>
         </header>
+        <section class="scene-zone bezel" id="scene-zone" aria-hidden="true" hidden>
+          <div class="scene-frame">
+            <canvas id="scene-canvas"></canvas>
+            <div class="scene-overlay"><strong id="scene-heading"></strong><span id="scene-subtitle"></span></div>
+            <p id="scene-dialogue" class="scene-dialogue" hidden></p>
+          </div>
+          <p id="scene-fallback" class="scene-fallback" hidden></p>
+        </section>
         <main class="main bezel" id="main" tabindex="-1">
           <div class="vs-head"><h1 id="screen-title"></h1></div>
           <div id="screen-body" class="screen-body"></div>
@@ -252,12 +266,14 @@ export class App {
     this.els.status.innerHTML = view.status ?? '';
     this.els.status.hidden = !view.status;
     // Screens without a ship (title, settings) drop the HUD bar entirely.
-    this.els.layout.classList.toggle('no-hud', !view.status);
+    this.els.layout.classList.toggle('no-hud', !view.status && !view.presentation3d);
+    this.els.layout.classList.toggle('has-3d', !!view.presentation3d);
     if (view.body !== this.lastBody) {
       this.els.body.innerHTML = view.body;
       this.lastBody = view.body;
     }
     this.els.backdrop.dataset.backdrop = view.backdrop ?? 'deep_space';
+    this.stage?.show(view.presentation3d, this.settings.reducedMotion);
     const hintOn = !!view.hint;
     this.els.hint.hidden = !hintOn;
     if (hintOn) this.els.hint.innerHTML = `<span class="hint-tag">Hint</span> ${esc(view.hint)}`;
