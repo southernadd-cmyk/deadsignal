@@ -361,8 +361,22 @@ export interface EquipmentState {
   stock: Record<string, Record<string, number>>;
 }
 
+/** Transient source-timestamped combat cue: consumed by the 3D renderer, never saved. */
+export interface CombatVisualHealth { hull: number; hullMax: number; shield: number; shieldMax: number; status: 'active' | 'destroyed' | 'retreated' }
+export interface CombatVisualSnapshot { player: CombatVisualHealth; enemy: CombatVisualHealth }
+export interface CombatVisualCue {
+  kind: 'scan' | 'shot' | 'evade' | 'brace' | 'repair' | 'recharge' | 'interrupt' | 'destroy' | 'retreat' | 'message';
+  actor: 'player' | 'enemy';
+  text: string;
+  after: CombatVisualSnapshot;
+  weapon?: 'laser' | 'pulse' | 'ion' | 'rail' | 'torpedo' | 'energy';
+  outcome?: 'hit' | 'miss' | 'absorbed';
+}
+
 export interface GameEvent {
-  kind: 'log' | 'sfx';
+  kind: 'log' | 'sfx' | 'visual';
+  /** Visual cues are render-only, not part of the saved game or narrative log. */
+  visual?: CombatVisualCue;
   text: string;
   tone?: LogEntry['tone'];
   sfx?: 'hit' | 'shield' | 'alarm' | 'success';

@@ -9,7 +9,7 @@ const roles=['player','enemy'];
 const states=['active','destroyed','retreated'];
 const kinds=['scan','shot','evade','brace','repair','recharge','interrupt','destroy','retreat','message'];
 const durations={scan:720,shot:1180,evade:650,brace:650,repair:780,recharge:780,interrupt:750,destroy:1300,retreat:1400,message:650};
-const weapons={laser:{colour:0x83fff2,projectile:false},pulse:{colour:0xff9257,projectile:false},ion:{colour:0xb399ff,projectile:false},rail:{colour:0xffdf9b,projectile:true},torpedo:{colour:0xff8650,projectile:true}};
+const weapons={energy:{colour:0xa1d8f3,projectile:false},laser:{colour:0x83fff2,projectile:false},pulse:{colour:0xff9257,projectile:false},ion:{colour:0xb399ff,projectile:false},rail:{colour:0xffdf9b,projectile:true},torpedo:{colour:0xff8650,projectile:true}};
 function validateState(s){for(let side of roles){let v=s?.[side];if(!v||!Number.isFinite(v.hull)||!Number.isFinite(v.shield)||!Number.isFinite(v.hullMax)||!Number.isFinite(v.shieldMax)||v.hullMax<=0||v.shieldMax<0||v.hull<0||v.hull>v.hullMax||v.shield<0||v.shield>v.shieldMax||!states.includes(v.status))throw Error('Invalid combat snapshot: '+side)}}
 export function compileReplay(input){
  const {initial,events}=clone(input);validateState(initial);if(!Array.isArray(events)||events.length===0||events.length>100)throw Error('Expected 1–100 ordered events');

@@ -45,6 +45,8 @@ import { retreatFuelCost, travelAlong } from './travel';
 export { retreatFuelCost };
 import {
   type CombatState,
+  type CombatVisualCue,
+  type CombatVisualSnapshot,
   type FireTarget,
   type GameEvent,
   type GameState,
@@ -604,6 +606,35 @@ export function validateSequence(s: GameState, orders: Order[]): string | null {
   return null;
 }
 
+
+/** Game-state snapshots made at the exact resolution site, not inferred from prose.
+ * A visual snapshot is never written to the expedition save.
+ */
+export function combatVisualSnapshot(s: GameState, status: Partial<Record<'player' | 'enemy', 'destroyed' | 'retreated'>> = {}): CombatVisualSnapshot | null {
+  const c = s.combat;
+  if (!c) return null;
+  return {
+    player: { hull: s.ship.hull, hullMax: s.ship.hullMax, shield: s.ship.shield, shieldMax: shieldCap(s), status: status.player ?? 'active' },
+    enemy: { hull: c.enemy.hull, hullMax: c.enemy.hullMax, shield: c.enemy.shield, shieldMax: c.enemy.shieldMax, status: status.enemy ?? 'active' },
+  };
+}
+function visual(s: GameState, events: GameEvent[], kind: CombatVisualCue['kind'], actor: CombatVisualCue['actor'], text: string,
+  opts: { weapon?: CombatVisualCue['weapon']; outcome?: CombatVisualCue['outcome']; status?: Partial<Record<'player' | 'enemy', 'destroyed' | 'retreated'>> } = {}): void {
+  const after = combatVisualSnapshot(s, opts.status);
+  if (!after) return;
+  const { weapon, outcome } = opts;
+  events.push({ kind: 'visual', text: '', visual: { kind, actor, text, after, ...(weapon ? { weapon } : {}), ...(outcome ? { outcome } : {}) } });
+}
+function visualWeapon(id: string): NonNullable<CombatVisualCue['weapon']> {
+  if (id === 'pulse_laser') return 'pulse';
+  if (id === 'ion_disruptor') return 'ion';
+  if (id === 'heavy_torpedo') return 'torpedo';
+  if (['piercing_rail', 'salvage_cannon', 'burst_driver', 'cold_spike'].includes(id)) return 'rail';
+  if (['needle_laser', 'scatter_laser', 'arc_cutter', 'phase_lance', 'breaker_beam'].includes(id)) return 'laser';
+  // Unknown future equipment gets a neutral effect, never an invented weapon name.
+  return 'energy';
+}
+
 // ---------------------------------------------------------------- round resolution
 
 /**
@@ -621,13 +652,38 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
   const downAtStart = new Set(s.crew.filter((x) => x.status === 'down').map((x) => x.id));
   const ctx = newCtx();
   for (const o of c.queued) {
-    const e = applyOrder(s, o, ctx, events);
-    if (e) log(s, events, `Order could not be carried out: ${e}`, 'warn');
+    const before = combatVisualSnapshot(s)!;
+    const eventStart = events.length;
+    const error = applyOrder(s, o, ctx, events);
+    if (error) {
+      log(s, events, `Order could not be carried out: ${error}`, 'warn');
+      continue;
+    }
+    const after = combatVisualSnapshot(s)!;
+    const text = events.slice(eventStart).find(e => e.kind === 'log')?.text ?? orderLabel(s, o);
+    if (o.kind === 'fire') {
+      const damagedHull = after.enemy.hull < before.enemy.hull;
+      const damagedShield = after.enemy.shield < before.enemy.shield;
+      if (damagedHull || damagedShield) {
+        visual(s, events, 'shot', 'player', text, {
+          weapon: visualWeapon(installedWeapon(s).id), outcome: damagedHull ? 'hit' : 'absorbed',
+        });
+      } else visual(s, events, 'message', 'player', text);
+    } else if (after.player.hull > before.player.hull) visual(s, events, 'repair', 'player', text);
+    else if (after.player.shield > before.player.shield) visual(s, events, 'recharge', 'player', text);
+    else {
+      const kind = o.kind === 'brace' || o.kind === 'evade' || o.kind === 'scan' || o.kind === 'repair' ? o.kind : 'message';
+      visual(s, events, kind, 'player', text);
+    }
   }
-  if (!c.queued.length) log(s, events, 'No orders this round.');
+  if (!c.queued.length) {
+    log(s, events, 'No orders this round.');
+    visual(s, events, 'message', 'player', 'No orders this round.');
+  }
 
   // Enemy destroyed by player orders: it never acts.
   if (c.enemy.hull <= 0) {
+    visual(s, events, 'destroy', 'enemy', `${c.enemy.name} destroyed.`, { status: { enemy: 'destroyed' } });
     finishRound(events, c, startLog);
     endCombat(s, events, 'victory');
     return null;
@@ -646,11 +702,16 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
   }
   let enemyFled = false;
   const ionCancel = actual.kind === 'attack' && ctx.ionLock && actual.interruptible;
-  if (ionCancel) log(s, events, `Ion charge scrambles the enemy: ${actual.name} is cancelled this round.`, 'good');
+  if (ionCancel) {
+    const text = `Ion charge scrambles the enemy: ${actual.name} is cancelled this round.`;
+    log(s, events, text, 'good');
+    visual(s, events, 'interrupt', 'enemy', text);
+  }
   switch (ionCancel ? 'cancelled' : actual.kind) {
     case 'cancelled':
       break;
     case 'attack': {
+      const prior = combatVisualSnapshot(s)!;
       let dmg = actual.damage;
       const notes: string[] = [];
       if (ctx.braced) {
@@ -709,18 +770,29 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
         log(s, events, text, 'good');
         events.push({ kind: 'sfx', text: '', sfx: 'shield' });
       }
+      const after = combatVisualSnapshot(s)!;
+      const hullHit = after.player.hull < prior.player.hull;
+      const shieldHit = after.player.shield < prior.player.shield;
+      if (hullHit || shieldHit) {
+        // Enemy AI specifies an attack but no weapon model: draw neutral energy, not an invented gun.
+        visual(s, events, 'shot', 'enemy', text, { weapon: 'energy', outcome: hullHit ? 'hit' : 'absorbed' });
+      } else visual(s, events, 'message', 'enemy', text);
       break;
     }
     case 'recharge': {
       const before = c.enemy.shield;
       if (c.enemy.systems.shields > 0) c.enemy.shield = Math.min(c.enemy.shieldMax, c.enemy.shield + actual.amount);
-      log(s, events, `Enemy recharges shields (${before} → ${c.enemy.shield}).`);
+      const text = `Enemy recharges shields (${before} → ${c.enemy.shield}).`;
+      log(s, events, text);
+      visual(s, events, c.enemy.shield > before ? 'recharge' : 'message', 'enemy', text);
       break;
     }
     case 'repair': {
       const before = c.enemy.systems.weapons;
       c.enemy.systems.weapons = Math.min(3, c.enemy.systems.weapons + Math.max(1, actual.amount));
-      log(s, events, `Enemy repairs its weapons (integrity ${before} → ${c.enemy.systems.weapons}).`);
+      const text = `Enemy repairs its weapons (integrity ${before} → ${c.enemy.systems.weapons}).`;
+      log(s, events, text);
+      visual(s, events, 'repair', 'enemy', text);
       if (actual.voluntary && c.enemy.systems.weapons > before) c.ai.voluntaryRepairs += 1;
       break;
     }
@@ -761,7 +833,11 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
     const regen = s.ship.systems.shields.power + poweredUpgrade(s, 'shield_regen', 'shields');
     const b = s.ship.shield;
     s.ship.shield = Math.min(shieldCap(s), s.ship.shield + regen);
-    if (s.ship.shield !== b) log(s, events, `Your shields regenerate ${b} → ${s.ship.shield}.`);
+    if (s.ship.shield !== b) {
+      const text = `Your shields regenerate ${b} → ${s.ship.shield}.`;
+      log(s, events, text);
+      visual(s, events, 'recharge', 'player', text);
+    }
   }
   // Reserve Cell: once per fight, after normal regen, when still below cap and powered.
   const cell = upgradeOf(s, 'first_shield_restore');
@@ -769,14 +845,25 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
     const b = s.ship.shield;
     s.ship.shield = Math.min(shieldCap(s), s.ship.shield + cell.effect.params.amount);
     c.upgradeUsed.push(cell.id);
-    log(s, events, `${cell.name} discharges: shields ${b} → ${s.ship.shield} (once per fight).`, 'good');
+    const text = `${cell.name} discharges: shields ${b} → ${s.ship.shield} (once per fight).`;
+    log(s, events, text, 'good');
+    visual(s, events, 'recharge', 'player', text);
   }
   const def = ENEMIES[c.enemy.defId];
-  if (c.enemy.systems.shields > 0 && !enemyFled) c.enemy.shield = Math.min(c.enemy.shieldMax, c.enemy.shield + def.shieldRegen);
+  if (c.enemy.systems.shields > 0 && !enemyFled) {
+    const before = c.enemy.shield;
+    c.enemy.shield = Math.min(c.enemy.shieldMax, c.enemy.shield + def.shieldRegen);
+    if (c.enemy.shield > before) visual(s, events, 'recharge', 'enemy', `Enemy shields regenerate ${before} → ${c.enemy.shield}.`);
+  }
 
-  if (checkDefeat(s, events)) return null;
+  if (checkDefeat(s, events)) {
+    if (s.ship.hull <= 0) visual(s, events, 'destroy', 'player', 'Wayfarer destroyed.', { status: { player: 'destroyed' } });
+    else visual(s, events, 'message', 'player', 'Combat ended: all crew incapacitated.');
+    return null;
+  }
 
   if (enemyFled) {
+    visual(s, events, 'retreat', 'enemy', `${c.enemy.name} escapes.`, { status: { enemy: 'retreated' } });
     finishRound(events, c, startLog);
     endCombat(s, events, 'fled');
     return null;
@@ -788,6 +875,7 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
       finishRound(events, c, startLog);
       const to = ctx.retreatTo;
       s.stats.retreats += 1;
+      visual(s, events, 'retreat', 'player', 'Wayfarer retreats successfully.', { status: { player: 'retreated' } });
       s.combat = null;
       log(s, events, 'The Wayfarer breaks away and jumps. No salvage from this fight.', 'warn');
       travelAlong(s, events, to, rng, { retreat: true });
