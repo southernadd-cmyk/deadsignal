@@ -2,6 +2,7 @@
  * Read-only renderers for game state. Decorative visuals are aria-hidden; every
  * meaningful value also appears as text.
  */
+import { CAMPAIGN, CAMPAIGN_ORDER } from '../content/campaign';
 import { SECTORS } from '../content/sectors';
 import { TRAITS, PERKS } from '../content/crew';
 import { allHazards, freePower, hazardLabel, powerUsed, reactorCapacity, shieldCap, systemWorking } from '../engine/core';
@@ -66,7 +67,8 @@ export function statusBar(s: GameState): string {
 export function goalLine(s: GameState): string {
   const sec = SECTORS[s.sectorId];
   const node = sec.nodes[s.nodeId];
-  return `<p class="goal"><span class="tag">Goal</span> ${esc(sec.goal)}</p><p class="where"><span class="tag">Location</span> ${esc(node.name)} — ${esc(sec.name)}. Jumps made: ${s.turn}.</p>`;
+  const part = s.campaign && CAMPAIGN[s.sectorId] ? ` (sector ${CAMPAIGN[s.sectorId].index + 1} of ${CAMPAIGN_ORDER.length})` : '';
+  return `<p class="goal"><span class="tag">Goal</span> ${esc(sec.goal)}</p><p class="where"><span class="tag">Location</span> ${esc(node.name)} — ${esc(sec.name)}${part}. Jumps made: ${s.turn}.</p>`;
 }
 
 export function integrityText(n: number): string {
@@ -147,7 +149,7 @@ export function routeMap(s: GameState): string {
   );
   const dots = nodes.map((n) => {
     const cls = n.id === s.nodeId ? 'here' : s.visited.includes(n.id) ? 'seen' : '';
-    return `<g class="${cls}"><circle cx="${n.x * 100}" cy="${n.y * 60}" r="${n.id === s.nodeId ? 2.6 : 1.8}"/><text x="${n.x * 100}" y="${n.y * 60 - 3.5}">${esc(n.name)}</text></g>`;
+    return `<g class="${cls}"><circle cx="${n.x * 100}" cy="${n.y * 60}" r="${n.id === s.nodeId ? 2.6 : 1.8}"/><text x="${n.x * 100}" y="${n.y * 60 - 3.5}">${esc(n.label ?? n.name)}</text></g>`;
   });
   return `<svg class="routemap" viewBox="-6 -6 112 72" aria-hidden="true">${lines.join('')}${dots.join('')}</svg>`;
 }

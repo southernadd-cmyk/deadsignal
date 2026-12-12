@@ -1,7 +1,9 @@
-/** Handcrafted vertical-slice sector: The Drift. */
+/** Handcrafted vertical-slice sector (The Drift) plus the CONTENT06 campaign sectors. */
+import { CAMPAIGN_SECTORS } from './campaign';
 
 export type Hazard = 'low' | 'medium' | 'high';
-export type RewardEstimate = 'none' | 'low' | 'medium' | 'high';
+/** `unknown`: campaign pool events, whose rewards are not revealed before arrival. */
+export type RewardEstimate = 'none' | 'low' | 'medium' | 'high' | 'unknown';
 
 export interface Edge {
   to: string;
@@ -15,7 +17,7 @@ export interface Edge {
 export interface SectorNode {
   id: string;
   name: string;
-  kind: 'start' | 'salvage' | 'distress' | 'anomaly' | 'combat' | 'dock' | 'relay';
+  kind: 'start' | 'salvage' | 'distress' | 'anomaly' | 'combat' | 'dock' | 'relay' | 'event' | 'story' | 'gate';
   /** What sensors report before arrival. */
   scan: string;
   encounter: string | null;
@@ -24,6 +26,8 @@ export interface SectorNode {
   x: number;
   y: number;
   final?: boolean;
+  /** Short label for the route map, where the full name would not fit. */
+  label?: string;
 }
 
 export interface Sector {
@@ -34,7 +38,7 @@ export interface Sector {
   nodes: Record<string, SectorNode>;
 }
 
-export const SECTORS: Record<string, Sector> = {
+const SLICE: Record<string, Sector> = {
   drift: {
     id: 'drift',
     name: 'The Drift',
@@ -134,3 +138,12 @@ export const SECTORS: Record<string, Sector> = {
     },
   },
 };
+
+/** Every sector: the slice's `drift` and the three campaign sectors. */
+export const SECTORS: Record<string, Sector> = { ...SLICE, ...CAMPAIGN_SECTORS };
+
+/** A node's name in any sector (debrief routes cross sectors). */
+export function nodeName(id: string): string {
+  for (const sec of Object.values(SECTORS)) if (sec.nodes[id]) return sec.nodes[id].name;
+  return id;
+}

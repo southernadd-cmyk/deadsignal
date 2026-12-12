@@ -3,6 +3,7 @@ import { ENCOUNTERS, type Chance, type Choice, type Effect, type EncounterDef, t
 import { makeCrew } from '../content/crew';
 import { addHazard, changeIntegrity, changeMorale, checkDefeat, crewById, damageCrew, endRun, grantXp, healCrew, living, log, systemWorking, clampShip, traitActive } from './core';
 import { CREW_DEFS } from '../content/crew';
+import { pickVariant, variantPreview } from './campaign';
 import { activeGear } from './gear';
 import { startCombat } from './combat';
 import type { Rng } from './rng';
@@ -122,6 +123,8 @@ export function choicePreview(s: GameState, ch: Choice): string {
   if (rp && s.encounter?.revealed.includes(rp.key)) {
     return (s.encounter.rolls[rp.roll] ?? 1) < rp.p ? rp.ifSuccess : rp.ifFailure;
   }
+  const ending = ch.effects.find((e): e is Extract<Effect, { kind: 'ending' }> => e.kind === 'ending');
+  if (ending?.variants) return `${ch.preview} ${variantPreview(s, ending.variants)}`;
   return ch.chance?.check ? `${ch.preview} ${checkText(s, ch.chance)}` : ch.preview;
 }
 
@@ -273,9 +276,17 @@ export function choose(s: GameState, events: GameEvent[], choiceId: string, rng:
   const ending = ch.effects.find((e): e is Extract<Effect, { kind: 'ending' }> => e.kind === 'ending');
   if (ending) {
     if (checkDefeat(s, events)) return null;
+    // Variant conditions are rechecked here, at commit, against the state after the choice's effects.
+    const variant = ending.variants ? pickVariant(s, ending.variants) : null;
     endRun(s, events, 'victory', ending.id, null);
-    s.result!.title = ENDINGS[ending.id].title;
-    s.result!.text = `${text}\n\n${ENDINGS[ending.id].text}`;
+    if (variant) {
+      s.result!.title = variant.title;
+      s.result!.text = [text, variant.text, `Cost: ${variant.cost}`, `What follows: ${variant.future}`].filter(Boolean).join('\n\n');
+      s.result!.endingVariantId = variant.id;
+    } else {
+      s.result!.title = ENDINGS[ending.id].title;
+      s.result!.text = `${text}\n\n${ENDINGS[ending.id].text}`;
+    }
     return null;
   }
   if (checkDefeat(s, events)) return null;

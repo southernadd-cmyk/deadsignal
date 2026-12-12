@@ -1,7 +1,7 @@
 /** Serialisable game state and action types. No DOM, no timers. */
 import type { AiMemory } from './ai';
 
-export const SCHEMA_VERSION = 8;
+export const SCHEMA_VERSION = 9;
 
 export type SystemId = 'bridge' | 'reactor' | 'weapons' | 'shields' | 'engines' | 'life_support' | 'medbay' | 'cargo';
 export const SYSTEM_IDS: SystemId[] = ['bridge', 'reactor', 'weapons', 'shields', 'engines', 'life_support', 'medbay', 'cargo'];
@@ -207,6 +207,8 @@ export interface RunResult {
   cause: 'hull' | 'crew' | 'stranded' | null;
   title: string;
   text: string;
+  /** CONTENT06 ending variant (campaign only), kept permanently with the result. */
+  endingVariantId?: string;
 }
 
 export interface RunStats {
@@ -250,6 +252,15 @@ export interface GameState {
   recruitsTaken: string[];
   /** CONTENT06 story flags: journal and epilogue context only (schema 8). */
   storyFlags: string[];
+  /** Three-sector campaign state; null for the one-sector Drift expedition (schema 9). */
+  campaign: CampaignState | null;
+}
+
+export interface CampaignState {
+  /** Pool node id → encounter id, chosen and stored when the sector is entered. */
+  assigned: Record<string, string>;
+  /** Pack encounters already placed this run (no repeats across sectors). */
+  used: string[];
 }
 
 export type GameAction =
@@ -258,6 +269,8 @@ export type GameAction =
   | { type: 'CHOOSE'; choiceId: string }
   | { type: 'LEAVE' }
   | { type: 'REVISIT_DOCK' }
+  /** Campaign: cross from a resolved sector exit into the next sector (no cost). */
+  | { type: 'NEXT_SECTOR' }
   | { type: 'SET_POWER'; system: PoweredSystem; power: number }
   | { type: 'ASSIGN'; crewId: string; station: StationId | null }
   | { type: 'REPAIR'; system: SystemId }

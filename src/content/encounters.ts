@@ -4,6 +4,7 @@
  * save, so reloading never re-rolls an outcome.
  */
 import { PACK_ENCOUNTERS } from './packEncounters';
+import { DOCK_ENCOUNTER, FINALE, QUIET_ENCOUNTER } from './campaign';
 import type { ClueId, EndingId, FactionId, HazardKind, SkillId, SystemId } from '../engine/types';
 
 export type Resource = 'fuel' | 'supplies' | 'scrap' | 'parts';
@@ -38,7 +39,8 @@ export type Effect =
   | { kind: 'xp'; amount: number }
   | { kind: 'reveal'; key: string }
   | { kind: 'combat'; enemy: string }
-  | { kind: 'ending'; id: EndingId }
+  /** `variants`: CONTENT06 variant order; the first whose conditions hold is the result. */
+  | { kind: 'ending'; id: EndingId; variants?: string[] }
   /** CONTENT01 crewDelta: one stat for every conscious (or living) crew member. */
   | { kind: 'crew'; stat: 'morale' | 'fatigue' | 'hp'; delta: number; target: 'allConscious' | 'allLiving' }
   /** CONTENT06 setStoryFlag: journal and epilogue context only, never a mechanical bonus. */
@@ -457,7 +459,13 @@ const AUTHORED: Record<string, EncounterDef> = {
 };
 
 /** Authored slice encounters plus the pack encounters (CONTENT01/03/06, campaign only). */
-export const ENCOUNTERS: Record<string, EncounterDef> = { ...AUTHORED, ...PACK_ENCOUNTERS };
+export const ENCOUNTERS: Record<string, EncounterDef> = {
+  ...AUTHORED,
+  ...PACK_ENCOUNTERS,
+  [FINALE.id]: FINALE,
+  [DOCK_ENCOUNTER.id]: DOCK_ENCOUNTER,
+  [QUIET_ENCOUNTER.id]: QUIET_ENCOUNTER,
+};
 
 export const ENDINGS: Record<EndingId, { title: string; text: string }> = {
   restore: {

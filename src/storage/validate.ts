@@ -9,6 +9,7 @@ import { ENCOUNTERS } from '../content/encounters';
 import { ENEMIES } from '../content/enemies';
 import { PERKS, TRAITS } from '../content/crew';
 import { SECTORS } from '../content/sectors';
+import { CAMPAIGN, CAMPAIGN_ORDER, ENDING_VARIANTS } from '../content/campaign';
 import { MAX_POWER, POWERED, SKILLS, STATIONS, SYSTEM_IDS, type GameState } from '../engine/types';
 
 class Bad extends Error {}
@@ -217,8 +218,21 @@ export function deepValidate(x: unknown): string | null {
     if (!sector) fail('sectorId', `unknown sector ${JSON.stringify(sectorId)}`);
     const nodeId = str(s.nodeId, 'nodeId');
     if (!sector.nodes[nodeId]) fail('nodeId', `unknown location ${JSON.stringify(nodeId)}`);
+    // Campaign: sector must be a campaign sector, and visited may span the sectors crossed.
+    const camp = s.campaign === undefined ? null : s.campaign;
+    if (camp !== null) {
+      if (!CAMPAIGN[sectorId]) fail('sectorId', 'not a campaign sector');
+      const c = obj(camp, 'campaign');
+      const assigned = obj(c.assigned, 'campaign.assigned');
+      for (const [node, enc] of Object.entries(assigned)) {
+        if (!Object.values(CAMPAIGN).some((i) => node in i.pools)) fail('campaign.assigned', `unknown pool ${JSON.stringify(node)}`);
+        if (!ENCOUNTERS[str(enc, `campaign.assigned.${node}`)]) fail(`campaign.assigned.${node}`, 'unknown encounter');
+      }
+      for (const id of strList(c.used, 'campaign.used')) if (!ENCOUNTERS[id]) fail('campaign.used', `unknown encounter ${JSON.stringify(id)}`);
+    } else if (CAMPAIGN[sectorId]) fail('campaign', 'missing for a campaign sector');
+    const known = camp !== null ? (id: string) => CAMPAIGN_ORDER.some((k) => SECTORS[k].nodes[id]) : (id: string) => !!sector.nodes[id];
     arr(s.visited, 'visited').forEach((n, i) => {
-      if (!sector.nodes[str(n, `visited[${i}]`)]) fail(`visited[${i}]`, 'unknown location');
+      if (!known(str(n, `visited[${i}]`))) fail(`visited[${i}]`, 'unknown location');
     });
     ship(s.ship);
     crew(s.crew);
@@ -275,6 +289,7 @@ export function deepValidate(x: unknown): string | null {
       oneOf(r.outcome, ['victory', 'defeat'] as const, 'result.outcome');
       str(r.title, 'result.title');
       str(r.text, 'result.text');
+      if (r.endingVariantId !== undefined && !ENDING_VARIANTS[str(r.endingVariantId, 'result.endingVariantId')]) fail('result.endingVariantId', 'unknown ending variant');
     } else if (phase === 'ended') fail('result', 'missing for a finished run');
     const st = obj(s.stats, 'stats');
     for (const k of ['jumps', 'fuelUsed', 'suppliesUsed', 'scrapEarned', 'enemiesDefeated', 'retreats', 'hullLost']) int(st[k], `stats.${k}`, 0);

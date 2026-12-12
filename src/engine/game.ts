@@ -33,7 +33,9 @@ import {
   skillBonusActive,
   systemWorking,
 } from './core';
-import { choose, encounterDef } from './encounter';
+import { choose, encounterDef, startEncounter } from './encounter';
+import { assignPools, enterNextSector, nextSectorProblem } from './campaign';
+import { CAMPAIGN_ORDER } from '../content/campaign';
 import { PRICES, STOCK, purchaseCost, shopPrice, stockLeft } from './shop';
 import { MAX_CREW } from './encounter';
 import { Rng, hashSeed } from './rng';
@@ -56,6 +58,8 @@ export interface NewGameOptions {
   seed: number | string;
   difficulty: Difficulty;
   tutorial?: boolean;
+  /** 'campaign': the three CONTENT06 sectors. Default: the one-sector Drift expedition. */
+  mode?: 'slice' | 'campaign';
 }
 
 export { PRICES, STOCK, shopPrice, stockLeft, purchaseCost };
@@ -64,7 +68,8 @@ export const TOW = { fuel: 2, scrap: 4 };
 
 export function newGame(opts: NewGameOptions): GameState {
   const seed = typeof opts.seed === 'string' ? hashSeed(opts.seed) : opts.seed >>> 0;
-  const sector = SECTORS.drift;
+  const campaign = opts.mode === 'campaign' && !opts.tutorial;
+  const sector = campaign ? SECTORS[CAMPAIGN_ORDER[0]] : SECTORS.drift;
   const d = opts.difficulty;
   const inv = { fuel: 8, supplies: 8, scrap: 6, parts: 3 };
   if (d === 'story') {
@@ -121,7 +126,16 @@ export function newGame(opts: NewGameOptions): GameState {
     claimed: [],
     recruitsTaken: [],
     storyFlags: [],
+    campaign: campaign ? { assigned: {}, used: [] } : null,
   };
+  if (campaign) {
+    s.log.push({ turn: 0, text: `${sector.name}: ${sector.goal}`, tone: 'info' });
+    assignPools(s, sector.id);
+    const rng = new Rng(s.rngState);
+    startEncounter(s, [], sector.nodes[sector.start].encounter!, rng);
+    s.rngState = rng.state;
+    return s;
+  }
   s.log.push({
     turn: 0,
     text: 'Cinder Station falls behind. The transmission repeats: a relay that should be dead, calling from Kappa-7.',
@@ -187,6 +201,12 @@ function apply(s: GameState, a: GameAction, events: GameEvent[], rng: Rng): stri
       s.encounter.done = true;
       s.phase = 'bridge';
       log(s, events, shop ? 'You undock from the yard.' : 'Back on the bridge.');
+      return null;
+    }
+    case 'NEXT_SECTOR': {
+      const p = nextSectorProblem(s);
+      if (p) return p;
+      enterNextSector(s, events, rng);
       return null;
     }
     case 'REVISIT_DOCK': {

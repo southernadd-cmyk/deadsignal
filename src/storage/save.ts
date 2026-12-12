@@ -92,6 +92,11 @@ export function migrate(s: GameState): GameState {
     s.storyFlags ??= [];
     s.schemaVersion = 8;
   }
+  if (s.schemaVersion < 9) {
+    // 8 → 9 (DS07c-2): older saves are one-sector Drift expeditions and stay that way.
+    s.campaign ??= null;
+    s.schemaVersion = 9;
+  }
   return s;
 }
 
