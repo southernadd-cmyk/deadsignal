@@ -5,7 +5,8 @@ import { addHazard, changeIntegrity, changeMorale, checkDefeat, crewById, damage
 import { CREW_DEFS } from '../content/crew';
 import { PACK_CREW } from '../content/crewPack';
 import { TRUST_WORDS, pairKey } from '../content/stories';
-import { arrivalNarration } from './narrative';
+import { INTRODUCTION } from '../content/narrativeCrew';
+import { say, lineText, arrivalNarration } from './narrative';
 import { CAMPAIGN, CAMPAIGN_DOCK } from '../content/campaign';
 import { pickVariant, variantPreview } from './campaign';
 import { activeGear } from './gear';
@@ -229,6 +230,9 @@ export function applyEffect(s: GameState, events: GameEvent[], e: Effect, out: s
       out.push(`${name} joins the crew!`);
       const line = PACK_CREW[e.id]?.dialogue.joined;
       if (line) out.push(`${name}: "${line}"`);
+      const intro = INTRODUCTION[e.id] ?? [];
+      say(s, events, `intro:${e.id}`, intro);
+      out.push(...intro.map(l => lineText(s,l)));
       break;
     }
     case 'xp':
