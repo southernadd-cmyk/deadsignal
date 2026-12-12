@@ -157,7 +157,7 @@ html {scroll-behavior:auto!important;}
 .modal-menu .act {height:100%;min-height:2.75rem;padding:.4rem .5rem;}
 /* Tablets, height-limited screens and phones show one content panel at a time;
    the available switch menu opens text and status pages without touching gameplay. */
-@media (max-width:1150px), (max-height:760px) {
+@media (max-width:1150px), (max-height:590px) {
   .layout.has-3d {
     grid-template-columns:minmax(0,1fr)!important;
     grid-template-rows:auto minmax(0,1fr) minmax(0,38dvh)!important;

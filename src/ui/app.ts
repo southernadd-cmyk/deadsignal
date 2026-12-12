@@ -469,13 +469,13 @@ export class App {
     }
     if (s.inputMode === 'one') {
       if (sc.paused) {
-        html = `<p class="scan-paused" role="status">Scanning paused. Press your switch to resume.</p>`;
+        html += `<p class="scan-paused" role="status">Scanning paused. Press your switch to resume.</p>`;
       } else {
-        html = `<button type="button" class="act act-system act-small" data-id="__pausescan" data-scan><span class="act-marker" aria-hidden="true">▶</span><span class="act-text"><span class="act-label">Pause scanning</span></span></button>`;
+        html += `<button type="button" class="act act-system act-small" data-id="__pausescan" data-scan><span class="act-marker" aria-hidden="true">▶</span><span class="act-text"><span class="act-label">Pause scanning</span></span></button>`;
       }
       html += `<p class="mode-line">One switch: ${esc(describeKeys(s.oneSwitchKeys))} selects. Scan ${(s.scanIntervalMs / 1000).toFixed(1)} s.</p>`;
     } else {
-      html = `<p class="mode-line">Two switches: ${esc(describeKeys(s.nextKeys))} = Next, ${esc(describeKeys(s.selectKeys))} = Select.</p>`;
+      html += `<p class="mode-line">Two switches: ${esc(describeKeys(s.nextKeys))} = Next, ${esc(describeKeys(s.selectKeys))} = Select.</p>`;
     }
     if (this.els.scanbar.innerHTML !== html) {
       const hadFocus = this.scanner.currentId === '__pausescan';
