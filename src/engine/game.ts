@@ -4,6 +4,7 @@
  * touches the DOM. actionProblem() runs the same rules, so the UI can never offer an
  * action the engine would reject.
  */
+import { directorArrive, directorJumpProblem } from './storyDirector';
 import { freshStoryDispatch, dispatchNarrative } from './storyDispatch';
 import { freshNarrativeState, recordNarrativeTransition } from './storyHistory';
 import { buyItem, equipGear, freshEquipment, removeGear, installItem, removeModule, removeUpgrade, sellItem } from './equipment';
@@ -183,6 +184,7 @@ export function resolve(state: GameState, action: GameAction): ResolveResult {
   speak(state, s, action, events);
   recordNarrativeTransition(state, s, action);
   dispatchNarrative(s);
+  directorArrive(s);
   return { state: s, events, error: null };
 }
 
@@ -218,6 +220,8 @@ function apply(s: GameState, a: GameAction, events: GameEvent[], rng: Rng): stri
       return null;
     }
     case 'JUMP': {
+      const storyProblem = directorJumpProblem(s, a.to);
+      if (storyProblem) return storyProblem;
       if (s.phase !== 'bridge') return s.phase === 'combat' ? 'You cannot jump away mid-combat; use Retreat.' : 'Finish or leave the current encounter first.';
       const edge = edgeTo(s, a.to);
       if (!edge) return 'No route to that location from here.';
