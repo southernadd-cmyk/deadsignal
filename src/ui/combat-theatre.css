@@ -90,7 +90,7 @@ html.hc .combat-theatre .act:is(.is-scan-focus,:focus-visible){background:#ff0!i
 #layout.combat-theatre .scene-frame:has(#combat-hud:not([hidden])) #scene-canvas{grid-area:camera;height:100%;min-height:0}
 #layout.combat-theatre .scene-frame:has(#combat-hud:not([hidden])) .scene-overlay{grid-area:heading;position:static;width:auto;min-width:0}
 #layout.combat-theatre .scene-frame:has(#combat-hud:not([hidden])) #combat-hud{grid-area:telemetry;position:static;width:auto;min-width:0}
-#layout.combat-theatre .scene-frame:has(#combat-hud:not([hidden])) #scene-dialogue{grid-area:caption;position:static;max-height:22%}
+#layout.combat-theatre .scene-frame:has(#combat-hud:not([hidden])) #scene-dialogue{grid-area:caption;position:static;max-height:none;min-height:0;height:auto;align-self:stretch}
 @media(min-height:561px) and (max-width:1100px){
  #layout.combat-theatre.has-3d:has(#combat-hud:not([hidden])){grid-template-rows:38px minmax(180px,1fr) 32px auto}
  #layout.combat-theatre:has(#combat-hud:not([hidden])) .combat-brief{padding:0;border:0;overflow:visible}
