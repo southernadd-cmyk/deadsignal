@@ -415,10 +415,12 @@ function navScreen(app: App): ScreenView {
   return {
     id: 'game-nav',
     title: 'Navigation',
+    menuTitle: 'Plot a course',
     ...common(s),
     backdrop: 'deep_space',
     body: `
       ${goalLine(s)}
+      <p class="navigation-stock">Fuel: <strong>${s.inventory.fuel}</strong> · Supplies: <strong>${s.inventory.supplies}</strong></p>
       ${routeMap(s)}
       ${routes.length ? `<table class="sys-table"><caption>Routes from ${esc(node.name)}. You have ${s.inventory.fuel} fuel and ${s.inventory.supplies} supplies. Each jump uses 1 supply per 3 living crew (rounded up). What waits at each place is unknown until you arrive.</caption>
       <thead><tr><th scope="col">Destination</th><th scope="col">Cost</th><th scope="col">Danger</th><th scope="col">Estimated reward</th><th scope="col">Sensor note</th><th scope="col">Next hop</th></tr></thead><tbody>${rows}</tbody></table>` : '<p>No routes onward from here.</p>'}`,

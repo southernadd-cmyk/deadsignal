@@ -50,6 +50,7 @@ for (const v of [{width:1440,height:900,textSize:18},{width:1024,height:768,text
     for(const [id,screen] of [['br-nav','game-nav'],['br-ship','game-ship'],['br-crew','game-crew'],['br-journal','game-journal']]){
       await twoSwitch(page,id);
       await expect(page.locator('#layout')).toHaveAttribute('data-screen',screen);
+      if(screen==='game-nav') await expect(page.locator('#layout')).toHaveClass(/navigation-theatre/);
       await inspect(page,screen);
       await twoSwitch(page,'__reader-open');
       await expect(page.locator('.reader-sheet')).toBeVisible();

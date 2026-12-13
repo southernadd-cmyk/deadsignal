@@ -24,6 +24,7 @@ import { syncAaaShell } from './aaa-shell';
 import { createEncounterTheatre, type TheatreScene } from './encounter-theatre';
 import { createTitleTheatre } from './title-theatre';
 import { createBridgeTheatre } from './bridge-theatre';
+import { createNavigationTheatre } from './navigation-theatre';
 import type { Sfx } from './sfx';
 import { ArtAudio } from './audio';
 import { PresentationHost } from './presentation3d-host';
@@ -78,6 +79,7 @@ export class App {
   private theatreLayout: HTMLElement | null = null;
   private titleLayout: HTMLElement | null = null;
   private bridgeLayout: HTMLElement | null = null;
+  private navigationLayout: HTMLElement | null = null;
   private stageElement: HTMLElement | null = null;
   private screen: ScreenFn;
   private screenId = '';
@@ -144,7 +146,10 @@ export class App {
         scope: () => this.scopeEl(),
         activate: (el) => this.activateEl(el),
         speakText: (el) => this.speakTextFor(el),
-        onStateChange: () => this.paintScanbar(),
+        onStateChange: () => {
+          this.paintScanbar();
+          this.highlightNavigationRoute();
+        },
         tick: (k) => this.sfx.play(k),
       },
       () => this.settings,
@@ -274,15 +279,18 @@ export class App {
   private selectPresentation(view: ScreenView): boolean {
     const title = view.id === 'title' && !this.readerActive;
     const bridge = view.id === 'game-bridge' && !this.readerActive;
+    const navigation = view.id === 'game-nav' && !this.readerActive;
     const use = !!view.theatre && !this.readerActive && window.innerWidth >= 1101 && window.innerHeight >= 561;
     if (!this.legacyLayout || !this.stageElement) return false;
     if (use && !this.theatreLayout) this.theatreLayout = createEncounterTheatre();
     if (title && !this.titleLayout) this.titleLayout = createTitleTheatre();
     if (bridge && !this.bridgeLayout) this.bridgeLayout = createBridgeTheatre();
-    const next = title ? this.titleLayout! : bridge ? this.bridgeLayout! : use ? this.theatreLayout! : this.legacyLayout;
+    if (navigation && !this.navigationLayout) this.navigationLayout = createNavigationTheatre();
+    const next = title ? this.titleLayout! : bridge ? this.bridgeLayout! : navigation ? this.navigationLayout! : use ? this.theatreLayout! : this.legacyLayout;
     if (next !== this.els.layout) {
       if (title) next.querySelector('.title-visual')!.prepend(this.stageElement);
       else if (bridge) next.querySelector('.bridge-visual')!.prepend(this.stageElement);
+      else if (navigation) next.querySelector('.navigation-visual')!.prepend(this.stageElement);
       else if (use) next.querySelector('.theatre-visual')!.prepend(this.stageElement);
       else next.querySelector('#main')!.before(this.stageElement);
       this.els.layout.replaceWith(next);
@@ -386,7 +394,7 @@ export class App {
       // presentation-only screen refresh changes the backing markup.
       if (!this.readerActive) this.textPage = 0;
     }
-    if (!theatre && !this.els.layout.matches('.title-theatre,.bridge-theatre')) syncAaaShell(this.els.layout, view.id, this.readerActive);
+    if (!theatre && !this.els.layout.matches('.title-theatre,.bridge-theatre,.navigation-theatre')) syncAaaShell(this.els.layout, view.id, this.readerActive);
     else if (theatre) {
       const art = this.els.layout.querySelector<HTMLImageElement>('.theatre-art')!;
       const portrait = this.els.layout.querySelector<HTMLImageElement>('.theatre-person')!;
@@ -441,6 +449,7 @@ export class App {
     const prefer = this.preferFocus ?? (entering ? view.focus ?? null : null);
     this.preferFocus = null;
     this.scanner.refresh({ prefer, reset: entering || pathChanged });
+    this.highlightNavigationRoute();
     this.flushAnnouncements(entering ? view.intro : undefined);
   }
 
@@ -575,6 +584,15 @@ export class App {
           ${desc ? `aria-describedby="${descId}"` : ''}><span class="act-marker" aria-hidden="true">▶</span><span class="act-text"><span class="act-label">${esc(visibleLabel)}</span>${descHtml}${extra}</span>${arrow}</button>`;
       })
       .join('');
+  }
+
+  private highlightNavigationRoute(): void {
+    if (!this.els.layout.matches('.navigation-theatre')) return;
+    const active = this.scanner.currentId ?? '';
+    this.els.body.querySelectorAll<HTMLElement>('[data-route-node]').forEach(node => {
+      const id = node.dataset.routeNode;
+      node.classList.toggle('route-focused', active === 'nav-' + id || active === 'nav-' + id + '-thrust');
+    });
   }
 
   private paintScanbar(): void {

@@ -49,6 +49,10 @@ for (const v of [{width:1757,height:782,textSize:22},{width:1440,height:900,text
   await expect(page.locator('#layout')).toHaveClass(/bridge-theatre/);
   await test.info().attach('AAA-bridge-'+v.width,{body:await page.screenshot(),contentType:'image/png'});
   await twoSwitch(page,'br-nav');
+  await expect(page.locator('#layout')).toHaveClass(/navigation-theatre/);
+  await expect(page.locator('.topbar,.panel,.vs-head')).toHaveCount(0);
+  await expect(page.locator('.navigation-stock')).toBeVisible();
+  expect(await page.locator('.navigation-visual').evaluate(el=>el.getBoundingClientRect().width/innerWidth)).toBeGreaterThan(.95);
   await expect(page.locator('#screen-body .where')).toBeVisible();
   await expect(page.locator('.where')).toHaveCount(1);
   await test.info().attach('AAA-navigation-'+v.width,{body:await page.screenshot(),contentType:'image/png'});
