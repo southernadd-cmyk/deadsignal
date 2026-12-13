@@ -674,13 +674,39 @@ html.hc .layout[data-reader='false'][data-screen='settings'] .settings-brief {
     white-space:normal; overflow-wrap:anywhere;
   }
 }
-@media (max-width:600px) and (min-height:561px) {
-  .layout.no-hud:not(.has-3d)[data-reader='false']:is([data-screen='settings'],[data-screen='inputtest'])[data-display='log'] {
+/* The generic log-mode rule introduces a third grid row even without a
+   HUD. Explicitly pin the two stations to their intended rows. */
+@media (max-width:1100px) and (min-height:561px) {
+  .layout[data-reader='false']:is([data-screen='settings'],[data-screen='inputtest']) {
     grid-template-columns:minmax(0,1fr)!important;
     grid-template-rows:minmax(0,1fr) 350px!important;
     grid-template-areas:'main' 'panel'!important;
   }
-  .layout.no-hud:not(.has-3d)[data-reader='false']:is([data-screen='settings'],[data-screen='inputtest'])[data-display='log']>.main {
+  .layout[data-reader='false']:is([data-screen='settings'],[data-screen='inputtest'])>.main {
+    grid-area:main!important;grid-row:1!important;grid-column:1!important;
     width:100%;height:100%!important;max-height:100%!important;align-self:stretch;
+  }
+  .layout[data-reader='false']:is([data-screen='settings'],[data-screen='inputtest'])>.panel {
+    grid-area:panel!important;grid-row:2!important;grid-column:1!important;
+    min-height:0;height:100%;max-height:100%;
+  }
+  .layout[data-reader='false']:is([data-screen='settings'],[data-screen='inputtest'])>.topbar,
+  .layout[data-reader='false']:is([data-screen='settings'],[data-screen='inputtest'])>.scene-zone {
+    display:none!important;
+  }
+}
+@media (max-width:600px) and (min-height:561px) {
+  .layout[data-reader='false'][data-screen='game-journal'] .panel .menu:has(> .act:only-child) {
+    grid-template-rows:minmax(0,1fr)!important;
+  }
+  .layout[data-reader='false'][data-screen='game-journal'] .panel .scanbar,
+  .layout[data-reader='false']:is([data-screen='settings'],[data-screen='inputtest']) .panel .scanbar {
+    min-width:0;max-width:100%;flex-shrink:0;
+  }
+  .layout[data-reader='false'][data-screen='game-journal'] .panel .scanbar .act {
+    min-width:0;max-width:100%;flex:1 1 0;
+  }
+  .layout[data-reader='false'][data-screen='game-journal'] .panel .scanbar .act-text {
+    min-width:0;overflow-wrap:anywhere;
   }
 }
