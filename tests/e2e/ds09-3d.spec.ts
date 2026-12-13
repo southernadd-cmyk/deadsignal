@@ -20,7 +20,7 @@ test.describe('DS09-4 cockpit presentation stays accessible', () => {
     await twoSwitch(page, 'confirm-ok');
     await twoSwitch(page, 'enc-continue');
     await expect(page.locator('h1#screen-title')).toHaveText('Bridge');
-    await expect(page.locator('.layout.has-3d .panel .menu')).toBeVisible();
+    await expect(page.locator('#layout.bridge-theatre.has-3d #menu')).toBeVisible();
     await twoSwitch(page, 'br-nav');
     await expect(page.locator('h1#screen-title')).toHaveText('Navigation');
     await expect(page.locator('#scene-zone')).toBeVisible();
