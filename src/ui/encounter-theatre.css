@@ -86,3 +86,16 @@ html.hc .encounter-theatre .act:is(.is-scan-focus,:focus-visible){background:#ff
 .encounter-theatre[data-mission-art=true] .theatre-shade{background:none}
 .encounter-theatre[data-mission-art=true] .theatre-contact{display:none}
 .encounter-theatre[data-mission-art=true] .theatre-art[hidden]{display:none}
+
+/* Tablet and smaller laptop mission composition. Below the safe bounds the
+   existing fixed-screen reading/action layout remains authoritative. */
+@media (min-width:900px) and (max-width:1100px) and (min-height:700px){
+ #layout.encounter-theatre[data-mission-art=true]{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px;padding-inline:10px}
+ .encounter-theatre[data-mission-art=true] .theatre-script{padding:10px 12px}
+ .encounter-theatre[data-mission-art=true] #menu{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .encounter-theatre[data-mission-art=true] #menu>.act{padding:6px 8px;gap:6px}
+ .encounter-theatre[data-mission-art=true] .theatre-footer{grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:6px}
+}
+/* Graphics off: dedicate the entire narrative row to text. */
+#layout.encounter-theatre[data-mission-art=true]:has(.theatre-art[hidden]) .theatre-visual{display:none}
+#layout.encounter-theatre[data-mission-art=true]:has(.theatre-art[hidden]) .theatre-script{grid-column:1/-1;max-width:100%;border-radius:0}
