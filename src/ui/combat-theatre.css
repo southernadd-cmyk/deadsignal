@@ -61,3 +61,21 @@ html.hc .combat-theatre .act:is(.is-scan-focus,:focus-visible){background:#ff0!i
 .combat-brief .doctrine strong{color:var(--combat-amber)}
 @media(max-width:1100px){.combat-brief .doctrine{grid-column:1/-1}.combat-brief .doctrine p:not(:has(strong)){display:none}}
 @media(max-width:600px){.combat-brief .doctrine{font-size:14px}.combat-brief .doctrine p:first-child,.combat-brief .doctrine p:nth-child(2){display:none}.combat-brief .battlefield .telegraph li:not(.now){display:none}}
+
+/* Explicit bounded tracks: auto briefing/command rows must not consume the camera.
+   On compact screens detailed intelligence remains in the switch reader. */
+@media(min-height:561px) and (max-width:1100px){
+ #layout.combat-theatre.has-3d{grid-template-rows:38px minmax(100px,1fr) minmax(0, min(23vh,180px)) auto}
+ .combat-theatre .combat-visual{min-height:100px}
+ .combat-theatre .combat-brief{min-height:0;max-height:100%;overflow:hidden}
+ .combat-theatre .combat-brief #screen-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px}
+ .combat-theatre .combat-brief .doctrine{display:none}
+ .combat-theatre .combat-brief .battlefield .telegraph li:not(.now){display:none}
+ .combat-theatre .combat-orders .act-desc,.combat-theatre .combat-orders .act-reason{display:none}
+}
+@media(min-height:561px) and (max-width:600px){
+ #layout.combat-theatre.has-3d{grid-template-rows:30px minmax(100px,1fr) minmax(0, min(23vh,165px)) auto}
+ .combat-theatre .combat-brief .battlefield .slots{margin:0;padding-left:12px}
+ .combat-theatre .combat-brief .battlefield .slots li{font-size:14px;line-height:1.1}
+ .combat-theatre .combat-brief .battlefield .telegraph{margin:0}
+}
