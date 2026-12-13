@@ -28,7 +28,37 @@ export function paintEnvironment(ctx:CanvasRenderingContext2D,d:CinematicDescrip
  const glow=(x:number,y:number,r:number,c:string)=>{const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);};
  const panel=(x:number,y:number,a:number,b:number)=>{rect(x,y,a,b,'#0b121a');rect(x+3,y+3,a-6,b-6,metal);line([[x+4,y+b-4],[x+4,y+4],[x+a-4,y+4]],mid);};
  const stars=()=>{rect(0,0,1600,900, '#060c17');glow(1000,280,720,mid+'70');for(let i=0;i<460;i++){const x=rand()*1600,y=rand()*900,r=rand();rect(x,y,r>.98?2.5:1,r>.98?2.5:1,r>.8?'#b6c6d8':'#566578');}};
- const planet=(x:number,y:number,r:number)=>{ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.clip();const g=ctx.createRadialGradient(x-r*.45,y-r*.5,r*.05,x,y,r);g.addColorStop(0,light);g.addColorStop(.6,mid);g.addColorStop(1,dark);ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);for(let i=0;i<45;i++){const yy=y-r+i*r*2/45;ctx.globalAlpha=.12+rand()*.16;ctx.fillStyle=i%2?light:dark;ctx.fillRect(x-r,yy,r*2,4+rand()*13);}ctx.restore();};
+ const planet=(x:number,y:number,r:number)=>{
+  glow(x,y,r*1.14,light+'35');
+  ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.clip();
+  const g=ctx.createRadialGradient(x-r*.43,y-r*.5,r*.02,x,y,r*1.12);
+  g.addColorStop(0,light);g.addColorStop(.55,mid);g.addColorStop(1,dark);
+  ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);
+  // Fine irregular atmospheric flows, curved around the sphere rather than straight stripes.
+  for(let i=0;i<140;i++){
+   const yy=y-r+i*r*2/140,phase=rand()*6.28;
+   ctx.globalAlpha=.025+rand()*.1;ctx.beginPath();
+   for(let j=0;j<=48;j++){const xx=x-r+j*r/24,dy=Math.sin(j*.15+phase)*r*.012+Math.sin(j*.39+phase)*r*.006;j?ctx.lineTo(xx,yy+dy):ctx.moveTo(xx,yy+dy);}
+   ctx.strokeStyle=i%2?light:dark;ctx.lineWidth=1+rand()*r*.017;ctx.stroke();
+  }
+  ctx.globalAlpha=1;
+  const shadow=ctx.createLinearGradient(x-r*.7,y-r*.8,x+r*.8,y+r*.8);
+  shadow.addColorStop(0,'transparent');shadow.addColorStop(.45,'transparent');shadow.addColorStop(1,'#020611ee');
+  ctx.fillStyle=shadow;ctx.fillRect(x-r,y-r,r*2,r*2);ctx.restore();
+  ctx.beginPath();ctx.arc(x,y,r,Math.PI*.85,Math.PI*1.67);ctx.strokeStyle=light+'85';ctx.lineWidth=3;ctx.stroke();
+ };
+ // Exterior construction language: tapered machinery, segmented skin, trusses and practical lamps.
+ const hull=(x:number,y:number,a:number,b:number)=>{
+  poly([[x,y+b*.22],[x+a*.12,y],[x+a*.85,y],[x+a,y+b*.27],[x+a,y+b*.73],[x+a*.85,y+b],[x+a*.12,y+b],[x,y+b*.78]],gradient(x,y,x,y+b,mid,dark));
+  poly([[x,y+b*.22],[x+a*.12,y],[x+a*.85,y],[x+a,y+b*.27],[x+a*.84,y+b*.35],[x+a*.14,y+b*.35]],gradient(x,y,x,y+b*.4,light+'aa',metal));
+  for(let j=1;j<10;j++){const xx=x+a*j/10;line([[xx,y+b*.36],[xx,y+b*.88]],dark,2);rect(xx-7,y+b*.47,13,b*.13,j%3?metal:light);}
+  line([[x+a*.14,y+b*.36],[x+a*.85,y+b*.36]],light,2);
+  for(let j=0;j<12;j++)rect(x+a*.18+j*a*.055,y+b*.78,a*.027,3,j%4?'#080d17':light);
+ };
+ const truss=(x:number,y:number,a:number,b:number)=>{
+  rect(x,y,a,b,dark);line([[x,y],[x+a,y]],mid,7);line([[x,y+b],[x+a,y+b]],mid,7);
+  for(let j=0;j<8;j++){const xx=x+j*a/8;line([[xx,y],[xx+a/8,y+b],[xx+a/8,y]],metal,7);line([[xx,y],[xx,y+b]],light+'70',2);}
+ };
  const windowFrame=()=>{poly([[0,0],[1600,0],[1600,110],[1370,155],[230,155],[0,110]],metal);poly([[0,0],[220,155],[170,630],[0,840]],dark);poly([[1600,0],[1380,155],[1430,630],[1600,840]],dark);line([[220,155],[170,630],[1430,630],[1380,155],[220,155]],mid,18);poly([[0,760],[170,630],[1430,630],[1600,760],[1600,900],[0,900]],gradient(0,630,0,900,metal,dark));};
  const room=()=>{
   rect(0,0,1600,900,dark);
@@ -49,16 +79,34 @@ export function paintEnvironment(ctx:CanvasRenderingContext2D,d:CinematicDescrip
  const console=(x:number,y:number,a:number,b:number)=>{poly([[x,y],[x+a,y],[x+a+40,y+b],[x-40,y+b]],dark);panel(x+12,y+12,a-24,b*.52);for(let i=0;i<10;i++)rect(x+25+i*(a-50)/10,y+b*.74,8,4,i%3?mid:light);};
  const shelf=(x:number,y:number,a:number,b:number,books:boolean)=>{panel(x,y,a,b);for(let k=0;k<4;k++){const yy=y+10+k*(b-20)/4;rect(x+9,yy,a-18,(b-20)/4-7,dark);for(let j=0;j<8;j++){const xx=x+14+j*(a-28)/8;rect(xx,yy+8,(a-35)/8-2,(b-20)/4-19,books?(j%3===0?light:mid):metal);}rect(x+8,yy+(b-20)/4-6,a-16,4,mid);}};
  switch(d.art.set){
- case 'departure':
-  stars();planet(1160,510,445);windowFrame();
-  // Docking gantry in the foreground.
-  for(const x of [250,390,530]){poly([[x,145],[x+42,145],[x+155,635],[x+104,635]],metal);line([[x,145],[x+104,635]],mid,5);}
-  line([[215,285],[720,285],[860,495]],light,10);break;
- case 'courier':
-  stars();windowFrame();poly([[470,340],[1050,278],[1180,378],[1090,460],[440,480],[360,414]],gradient(0,280,0,480,mid,dark));
-  poly([[530,340],[650,300],[960,282],[1050,340]],metal);
-  for(let i=0;i<9;i++)rect(490+i*58,383,27,7,i===3?'#d95347':light);
-  glow(1080,400,105,'#df514b55');rect(1075,395,12,9,'#ffba9c');break;
+ case 'departure': {
+  // Exterior establishing view of the orbital berth. No invented crew or event outcome.
+  stars();planet(1170,540,575);
+  ctx.save();ctx.translate(180,340);ctx.rotate(-.14);
+  truss(-140,50,1100,94);
+  hull(-70,-95,450,170);hull(465,30,440,138);
+  for(const x of [150,615]){
+   truss(x,-220,58,270);
+   for(const side of [-1,1]){const xx=x+side*92-72;rect(xx,-245,144,164,'#111e35');for(let i=0;i<7;i++){line([[xx+i*24,-245],[xx+i*24,-81]],mid,2);line([[xx,-245+i*27],[xx+144,-245+i*27]],mid,2);}line([[xx,-245],[xx+144,-245]],light,3);}
+  }
+  // Visible docking collar, concentric rims and approach markings.
+  ctx.translate(370,98);
+  for(const [rx,ry,c,lw] of [[110,150,dark,28],[99,139,mid,14],[87,128,light,3]] as [number,number,string,number][]){
+   ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,Math.PI*2);ctx.strokeStyle=c;ctx.lineWidth=lw;ctx.stroke();
+  }
+  for(let i=0;i<12;i++){const a=i*Math.PI/6,xx=Math.cos(a)*103,yy=Math.sin(a)*142;rect(xx-5,yy-5,10,10,i%3?'#e4bb76':light);glow(xx,yy,24,'#b5d8ff40');}
+  ctx.restore();break;
+ }
+ case 'courier': {
+  stars();planet(1510,790,410);
+  ctx.save();ctx.translate(325,325);ctx.rotate(-.13);
+  hull(0,0,870,220);hull(125,-72,440,95);hull(85,202,360,62);
+  for(let i=0;i<3;i++){const yy=25+i*64;rect(-55,yy,90,44,dark);rect(-50,yy+7,16,29,mid);}
+  // The distress beacon is visible; no claim that rescue has succeeded.
+  rect(727,76,28,15,'#ff977b');glow(740,83,110,'#e65e4766');
+  for(let j=0;j<7;j++)line([[600+j*17,130],[618+j*17,165]],'#10141c',4);
+  ctx.restore();break;
+ }
  case 'crossing':
  case 'buoy':
   stars();windowFrame();
