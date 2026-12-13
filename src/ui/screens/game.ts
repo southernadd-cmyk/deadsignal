@@ -113,6 +113,7 @@ function startRun(app: App, slot: SlotKind, difficulty: Difficulty, tutorial: bo
   app.ui.view = 'main';
   for(const k of Object.keys(app.ui))if(k.startsWith('mission:'))delete app.ui[k];
   app.ui.openingIndex = 0;
+  if (tutorial) app.ui.practice = 0;
   app.go(tutorial ? controlsPracticeScreen : mode==='aapa' ? playScreen : openingScreen);
 }
 
@@ -232,6 +233,7 @@ export const controlsPracticeScreen: ScreenFn = (app) => {
   return {
     id: 'practice',
     title: 'Tutorial: controls',
+    intro: one ? 'Practise choosing a highlighted item. Wait for a choice to highlight, then press your switch. Choose Ready when you want to go to the bridge.' : 'Practise choosing a highlighted item. Press Next to move the highlight and Select to choose. Choose Ready when you want to go to the bridge.',
     backdrop: 'deep_space',
     hint: one
       ? 'Wait until "Ready" is highlighted, then press your switch once.'
@@ -251,6 +253,7 @@ export const controlsPracticeScreen: ScreenFn = (app) => {
         app.announce('Good. Any time you change your mind, Back and Cancel are always there.');
       }),
       action('prac-ready', 'Ready — go to the bridge', () => setView(app, 'main')),
+      action('prac-title', 'Return to title', () => app.go(titleScreen)),
     ],
   };
 };
@@ -281,7 +284,7 @@ export const playScreen: ScreenFn = (app) => {
 function withHint(app: App, v: ScreenView): ScreenView {
   if (!session) return v;
   const show = session.state.tutorial || app.settings.hints;
-  if (show && app.settings.hints) v.hint = hintFor(session.state, v.id);
+  if (show) v.hint = hintFor(session.state, v.id);
   // A committed round may continue on a different engine screen (victory or retreat).
   // Display only the real resolved clip; no queued action or animation changes the reducer.
   const clip = session.combatReplay;

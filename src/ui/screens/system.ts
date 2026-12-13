@@ -122,7 +122,7 @@ export const setupScreen: ScreenFn = (app) => {
         <li><strong>Two switches:</strong> one switch moves to the next choice, the other chooses it.</li>
       </ul>
       <p>You can change this, the speed, and speech at any time in Settings.</p>`,
-    intro: 'Welcome to Dead Signal. Choose how you play.',
+    intro: 'Welcome to Dead Signal. Choices highlight automatically. Press Space, Enter or your switch to choose. Select one-switch or two-switch play. You can change speech and scanning speed here.',
     menu: [
       action('setup-one', 'Play with one switch', () => setInputMode(app, 'one', finish), {
         description: 'Automatic scanning. Space or Enter selects.',
@@ -190,7 +190,7 @@ export const titleScreen: ScreenFn = (app) => {
       action('title-tutorial', 'Tutorial', () => hooks.tutorial?.(app), {
         enabled: !!hooks.tutorial,
         disabledReason: notYet,
-        description: 'Learn to command the Wayfarer.',
+        description: 'Recommended for new players. Practise controls and learn to command the Wayfarer without replacing your expedition.',
       }),
       action('title-settings', 'Accessibility and settings', () => app.go(settingsScreen(titleScreen))),
       action('title-credits', 'Credits', () => app.go(creditsScreen)),

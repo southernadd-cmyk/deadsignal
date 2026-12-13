@@ -137,3 +137,23 @@ for (const v of [{width:1440,height:900,textSize:18},{width:1024,height:768,text
     expect(errors).toEqual([]);
   });
 }
+
+for (const v of [{width:1440,height:900,textSize:18},{width:1024,height:768,textSize:22},{width:390,height:844,textSize:18},{width:360,height:740,textSize:26}]) {
+  test('Onboarding and tutorial guidance '+v.width, async ({page}) => {
+    await page.setViewportSize({width:v.width,height:v.height});
+    await seedSettings(page,{firstLaunchDone:false,textSize:v.textSize,hints:false,speechEnabled:false});
+    await page.goto('./');
+    await expect(page.locator('#layout')).toHaveAttribute('data-screen','setup');
+    await twoSwitch(page,'setup-two');
+    await expect(page.locator('#layout')).toHaveAttribute('data-screen','title');
+    await twoSwitch(page,'title-tutorial');
+    await expect(page.locator('#layout')).toHaveAttribute('data-screen','practice');
+    await twoSwitch(page,'prac-a');
+    await twoSwitch(page,'prac-ready');
+    await expect(page.locator('#layout')).toHaveAttribute('data-screen','game-bridge');
+    await expect(page.locator('#layout')).toHaveClass(/bridge-theatre/);
+    expect(await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'))).toBeNull();
+    await page.reload();
+    await expect(page.locator('#layout')).toHaveAttribute('data-screen','title');
+  });
+}
