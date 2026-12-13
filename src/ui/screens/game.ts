@@ -29,6 +29,10 @@ import { combatScreen } from './combat';
 import { hintFor } from './hints';
 import { hooks, settingsScreen, titleScreen } from './system';
 import { crewFates, openStory, relationships, storiesScreen, storyHistory, storyNotice, storyScreen } from './stories';
+import { AAPA_DIALOGUE } from '../../content/aapaDialogue';
+import { AAPA_EPISODES, episodeScene } from '../../engine/episodeGraph';
+import { availableDirectorChoices, availableOptionalEpisodes, directorTravelChoice } from '../../engine/storyDirector';
+import { narrativeSafeStop } from '../../engine/storyDispatch';
 import { availableStories } from '../../engine/stories';
 
 let store: SaveStore;
@@ -38,7 +42,7 @@ export function getSession(): Session | null {
   return session;
 }
 
-type View = 'main' | 'nav' | 'ship' | 'crew' | 'journal' | 'pause' | 'stories' | 'story';
+type View = 'mission' | 'main' | 'nav' | 'ship' | 'crew' | 'journal' | 'pause' | 'stories' | 'story';
 
 function view(app: App): View {
   return (app.ui.view as View) ?? 'main';
@@ -95,18 +99,18 @@ function continueRun(app: App, slot: SlotKind): void {
     app.ui.view = 'main';
     app.announce('Expedition loaded.');
     app.ui.openingIndex = 0;
-    app.go(!res.state.tutorial && res.state.stats.jumps === 0 && res.state.visited.length <= 1 && !res.state.narrative.includes('opening') ? openingScreen : playScreen);
+    app.go(!res.state.director && !res.state.tutorial && res.state.stats.jumps === 0 && res.state.visited.length <= 1 && !res.state.narrative.includes('opening') ? openingScreen : playScreen);
     return;
   }
   if (res.corrupt) app.go(recoveryScreen(slot, res.corrupt.error, res.corrupt.raw));
 }
 
-function startRun(app: App, slot: SlotKind, difficulty: Difficulty, tutorial: boolean, mode: 'campaign' | 'slice' = 'slice'): void {
+function startRun(app: App, slot: SlotKind, difficulty: Difficulty, tutorial: boolean, mode: 'campaign' | 'slice' | 'aapa' = 'slice'): void {
   const seed = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0;
   session = Session.start(app, store, slot, { seed, difficulty, tutorial, mode });
   app.ui.view = 'main';
   app.ui.openingIndex = 0;
-  app.go(tutorial ? controlsPracticeScreen : openingScreen);
+  app.go(tutorial ? controlsPracticeScreen : mode==='aapa' ? playScreen : openingScreen);
 }
 
 const openingScreen: ScreenFn = (app) => {
@@ -264,6 +268,7 @@ export const playScreen: ScreenFn = (app) => {
   if (v === 'story' && s.phase === 'bridge') return storyScreen(app);
   if (s.phase === 'encounter') return withHint(app, encounterScreen(app));
   if (v === 'nav') return withHint(app, navScreen(app));
+  if(s.director && (v==='mission'||v==='main'&&!s.director.pendingTravel)) return withHint(app,missionScreen(app));
   return withHint(app, bridgeScreen(app));
 };
 
@@ -339,7 +344,8 @@ function bridgeScreen(app: App): ScreenView {
     action('br-crew', 'Crew', () => setView(app, 'crew'), { description: 'Stations, treatment, rest, level-ups.' }),
     action('br-journal', 'Journal', () => setView(app, 'journal'), { description: 'Objective, clues, factions, full log.' }),
   ];
-  const story = storyNotice(s);
+  if(s.director)menu.unshift(action('br-mission','Mission computer',()=>setView(app,'mission')));
+  const story = s.director?null:storyNotice(s);
   if (story) menu.splice(4, 0, action('br-story', story.label, () => openStory(app, story.id), { description: story.text }));
   if (isDockHere(s)) menu.push(action('br-dock', 'Visit the dock again', () => act(app, { type: 'REVISIT_DOCK' }), { description: `Trade and repair at ${node.name}.` }));
   const nextSector = s.campaign ? CAMPAIGN[s.sectorId].next : null;
@@ -621,6 +627,10 @@ function levelUpGroup(app: App, crewId: string): MenuNode {
 
 function journalScreen(app: App): ScreenView {
   const s = session!.state;
+  if(s.director)return {id:'game-journal',title:'Expedition journal',...common(s),backdrop:'plain',
+    body: '<h2 class="h-small">The Names We Carry</h2>'+s.director.picks.map(p=>'<p>'+esc(episodeScene(AAPA_EPISODES,p.scene).choices.find(c=>c.id===p.choice)?.label??p.choice)+'</p>').join('')+
+    '<h2 class="h-small">Recorded events</h2>'+s.log.slice().reverse().map(l=>'<p>'+esc(l.text)+'</p>').join(''),
+    menu:[action('back-main','Back',()=>setView(app,'main'))]};
   const clueText: Record<string, string> = {
     relay_log: 'Relay log (from the Kestrel): relay traffic stopped all at once, as if on command. It holds restart codes.',
     echo_map: 'Echo map (from the signal echo): the transmission is being re-broadcast by Relay Kappa-7.',
@@ -1142,7 +1152,7 @@ function debriefScreen(app: App): ScreenView {
       ${defeatLines(s)}
       <h2 class="ending-title">${esc(r.title)}</h2>
       ${paras(r.text)}
-      ${epilogue(s)}
+      ${s.director?'':epilogue(s)}
       ${r.ending ? `<p class="note">Ending: ${esc(r.ending)}${r.endingVariantId ? ` (${esc(ENDING_VARIANTS[r.endingVariantId]?.title ?? r.endingVariantId)})` : ''}. Other endings exist: ${Object.keys(ENDINGS).filter((k) => k !== r.ending).join(', ')}. Clues and standing unlock them.</p>` : ''}
       <h2 class="h-small">Crew</h2><ul>${fate}</ul>
       ${Object.keys(s.stories).length ? `<h2 class="h-small">Side stories</h2>${storyHistory(s)}` : ''}
@@ -1224,3 +1234,48 @@ function recoveryScreen(slot: SlotKind, error: string, raw: string): ScreenFn {
 }
 
 export { ENCOUNTERS, TRAITS, jumpFuelCost };
+
+/** One authored line at a time; reading and scanning never commit a story action. */
+function missionScreen(app:App):ScreenView {
+ const s=session!.state,d=s.director!,scene=episodeScene(AAPA_EPISODES,d.cursor.node);
+ const ep=AAPA_EPISODES.episodes.find(e=>e.id===scene.episode)!;
+ const lines=[...(AAPA_DIALOGUE[scene.id]??[])];
+ if(scene.id==='finale.test')lines.push(d.consoleTest==='passed'?'Readout: The synthetic test passed. No connection has been opened.':'Readout: The synthetic test failed. All connections remain isolated.');
+ if(scene.id==='return.personal'){
+  if(d.passengers)lines.push('Passenger transfer: '+(d.passengers.status==='transferred'?'Seven passengers transferred safely.':'Transfer is not confirmed.'));
+  for(const c of s.crew.filter(c=>c.status==='dead'))lines.push(c.name+' was lost during the expedition.');
+  if(d.facts.includes('ferryman.tug_requested'))lines.push('The tug received the rescue request. Outcome unverified.');
+  if(d.resolution?.aid)lines.push('Voluntary aid route agreed. Deliveries not yet confirmed.');
+ }
+ if(!lines.length)lines.push('Mission computer: '+ep.title+'.');
+ const key='mission:'+scene.id;
+ const i=Math.max(0,Math.min(Number(app.ui[key]??0),lines.length-1));
+ const ready=i===lines.length-1;
+ const choices=availableDirectorChoices(s);
+ const travel=directorTravelChoice(s);
+ const menu:MenuNode[]=[];
+ const choose=(id:string)=>{
+  if(act(app,{type:'DIRECTOR_CHOOSE',choiceId:id})){delete app.ui[key];setView(app,'main');}
+ };
+ if(!ready)menu.push(action('mission-next','Continue transmission',()=>{app.ui[key]=i+1;app.render();app.announce(lines[i+1]);}));
+ if(ready){
+  for(const c of choices)menu.push(action('mission-'+c.id,c.label,()=>choose(c.id),{description:c.preview,confirm:c.id==='finale.shutdown.1'?{title:'Permanently disable the index?',body:c.preview,confirmLabel:'Confirm shutdown'}:undefined}));
+  if(travel)menu.push(action('mission-depart','Authorise departure',()=>{if(act(app,{type:'DIRECTOR_DEPART',choiceId:travel.id}))setView(app,'nav');},{description:'Opens navigation. Normal jump costs apply.'}));
+  if(d.pendingTravel)menu.push(action('mission-nav','Navigate',()=>setView(app,'nav')));
+  if(scene.route==='contract'&&narrativeSafeStop(s))menu.push(action('mission-contract','Review agreement',()=>{if(act(app,{type:'DIRECTOR_CONTRACT'}))setView(app,'main');}));
+  const optional=availableOptionalEpisodes(s);
+  if(optional.length)menu.push(group('mission-optional','Optional encounters',optional.map(id=>action('mission-ep-'+id,AAPA_EPISODES.episodes.find(e=>e.id===id)!.title,()=>{if(act(app,{type:'DIRECTOR_OPTIONAL',episodeId:id}))setView(app,'main');}))));
+ }
+ if(i>0)menu.push(action('mission-previous','Previous transmission',()=>{app.ui[key]=i-1;app.render();app.announce(lines[i-1]);}));
+ menu.push(action('mission-repeat','Repeat transmission',()=>app.announce(lines[i])));
+ menu.push(group('mission-ship','Ship and crew',[
+  action('mission-repair','Ship systems',()=>setView(app,'ship')),
+  action('mission-crew','Crew',()=>setView(app,'crew')),
+  ...(isDockHere(s)?[action('mission-dock','Visit supply dock',()=>act(app,{type:'REVISIT_DOCK'}))]:[]),
+  action('mission-journal','Journal',()=>setView(app,'journal')),
+  action('mission-pause','Pause menu',()=>setView(app,'pause'))
+ ]));
+ return {id:'game-mission-'+scene.id,title:ep.title,...common(s),backdrop:'deep_space',
+  body:'<p class="opening-progress">Transmission '+(i+1)+' of '+lines.length+'</p><p class="opening-narrative">'+esc(lines[i])+'</p>',
+  intro:lines[i],menu,menuTitle:'Mission computer',focus:menu[0]?.id};
+}
