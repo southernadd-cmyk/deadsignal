@@ -108,6 +108,7 @@ for(const size of [
       await expect(page.locator('#screen-body')).toBeVisible();
       await expect(page.locator('#scene-zone')).toBeHidden();
       const main=(await rect(page,'#main'))!;
+      if (!separated(main,panel)) console.log('DS09 main/panel overlap',JSON.stringify({viewport:size,main,panel}));
       expect(separated(main,panel)).toBe(true);
       await twoSwitch(page,'__reader-close');
       await expect(page.locator('#scene-zone')).toBeVisible();
@@ -247,6 +248,8 @@ for(const size of [
     expect(sizes).toHaveLength(8);
     expect(sizes.every(s=>s.labelSize>=size.font*.92)).toBe(true);
     expect(sizes.every(s=>s.numberSize>=size.font*1.3)).toBe(true);
+    if (!sizes.every(s=>s.labelVisible&&s.numberVisible&&s.numberWithin))
+      console.log('DS09 telemetry visibility',JSON.stringify({viewport:size,values:sizes}));
     expect(sizes.every(s=>s.labelVisible&&s.numberVisible&&s.numberWithin)).toBe(true);
     await assertNoHorizontalOverflow(page);
     await test.info().attach('legible-telemetry-'+size.width+'-'+size.font,{
