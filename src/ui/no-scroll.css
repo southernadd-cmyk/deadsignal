@@ -659,3 +659,72 @@ html.hc .layout[data-reader='false'][data-screen='settings'] .settings-brief {
     padding:5px 7px;
   }
 }
+
+/* DSUI08: compact route decks need space for the destination, not unused
+   rows. Settings has no HUD: explicitly use a two-row layout on phones. */
+@media (max-width:1100px) and (min-height:561px) {
+  .layout[data-screen='game-nav'][data-reader='false'] .panel .menu:has(> .act:nth-child(2):last-child) {
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:repeat(2,minmax(0,1fr))!important;
+  }
+  .layout[data-screen='game-nav'][data-reader='false'] .panel .menu .act-text {
+    width:100%; min-width:0; overflow-wrap:anywhere;
+  }
+  .layout[data-screen='game-nav'][data-reader='false'] .panel .menu .act-label {
+    white-space:normal; overflow-wrap:anywhere;
+  }
+}
+/* The generic log-mode rule introduces a third grid row even without a
+   HUD. Explicitly pin the two stations to their intended rows. */
+@media (max-width:1100px) and (min-height:561px) {
+  .layout[data-reader='false']:is([data-screen='settings'],[data-screen='inputtest']) {
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:minmax(0,1fr) 350px!important;
+    grid-template-areas:'main' 'panel'!important;
+  }
+  .layout[data-reader='false']:is([data-screen='settings'],[data-screen='inputtest'])>.main {
+    grid-area:main!important;grid-row:1!important;grid-column:1!important;
+    width:100%;height:100%!important;max-height:100%!important;align-self:stretch;
+  }
+  .layout[data-reader='false']:is([data-screen='settings'],[data-screen='inputtest'])>.panel {
+    grid-area:panel!important;grid-row:2!important;grid-column:1!important;
+    min-height:0;height:100%;max-height:100%;
+  }
+  .layout[data-reader='false']:is([data-screen='settings'],[data-screen='inputtest'])>.topbar,
+  .layout[data-reader='false']:is([data-screen='settings'],[data-screen='inputtest'])>.scene-zone {
+    display:none!important;
+  }
+}
+@media (max-width:600px) and (min-height:561px) {
+  .layout[data-reader='false'][data-screen='game-journal'] .panel .menu:has(> .act:only-child) {
+    grid-template-rows:minmax(0,1fr)!important;
+  }
+  .layout[data-reader='false'][data-screen='game-journal'] .panel .scanbar,
+  .layout[data-reader='false']:is([data-screen='settings'],[data-screen='inputtest']) .panel .scanbar {
+    min-width:0;max-width:100%;flex-shrink:0;
+  }
+  .layout[data-reader='false'][data-screen='game-journal'] .panel .scanbar .act {
+    min-width:0;max-width:100%;flex:1 1 0;
+  }
+  .layout[data-reader='false'][data-screen='game-journal'] .panel .scanbar .act-text {
+    min-width:0;overflow-wrap:anywhere;
+  }
+}
+
+/* DSUI08 measured overflow: legacy compact layout rules override the
+   viewport height for no-HUD screens and the minimum height of the deck.
+   Bound the compositor itself, not just its internal grid tracks. */
+@media (max-width:1100px) and (min-height:561px) {
+  #layout.layout[data-reader='false']:is([data-screen='settings'],[data-screen='inputtest']) {
+    height:100dvh!important;min-height:0!important;max-height:100dvh!important;
+    box-sizing:border-box;overflow:hidden;
+  }
+}
+@media (max-width:600px) and (min-height:561px) {
+  #layout.layout[data-reader='false'][data-screen='game-journal'] {
+    grid-template-rows:auto minmax(0,1fr) 315px!important;
+  }
+  #layout.layout[data-reader='false'][data-screen='game-journal']>.panel {
+    min-height:0!important;height:100%;max-height:100%;margin:0;
+  }
+}
