@@ -16,6 +16,18 @@ test.describe('DS09-4 cockpit presentation stays accessible', () => {
     await expect(page.locator('[data-id="opening-skip"]')).toBeVisible();
     await twoSwitch(page, 'opening-skip');
     await expect(page.locator('#scene-zone')).toBeVisible();
+    await expect(page.locator('[data-id="__reader-open"]')).toContainText('Read scene and choices');
+    const before=await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'));
+    await twoSwitch(page,'__reader-open');
+    const total=Number(await page.locator('#screen-body').getAttribute('data-total-pages'));
+    let report='';
+    for(let i=0;i<total;i++){
+      report+=' '+await page.locator('.reader-sheet').innerText();
+      if(i+1<total)await twoSwitch(page,'__reader-next');
+    }
+    expect(report).toContain('Choice details');
+    await twoSwitch(page,'__reader-close');
+    expect(await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'))).toBe(before);
     await twoSwitch(page, 'ch-log');
     await twoSwitch(page, 'confirm-ok');
     await twoSwitch(page, 'enc-continue');

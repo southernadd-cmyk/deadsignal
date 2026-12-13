@@ -753,7 +753,8 @@ function encounterScreen(app: App): ScreenView {
       ${encounterLines(s, enc.id, enc.sceneId, def.start)}
       ${dialogue(s, scene.speaker, scene.text)}
       ${enc.resultText ? `<div class="result" role="status"><h2 class="h-small">Result</h2>${paras(enc.resultText)}</div>` : ''}
-      ${enc.done ? '' : '<p class="note">Costs and risks are shown on each choice. Looking at the ship, crew or journal costs nothing.</p>'}</div>`,
+      ${enc.done ? '' : '<p class="note">Costs and risks are shown on each choice. Looking at the ship, crew or journal costs nothing.</p>'}</div>
+      ${enc.done ? '' : '<section class="encounter-choice-brief"><h2>Choice details</h2>'+visibleChoices(s).map(ch=>{const problem=choiceProblem(s,ch);return '<p><strong>'+esc(ch.label)+'</strong>: '+esc(choicePreview(s,ch)+(enc.id===FINALE_ID?finaleComment(s,ch.id):''))+(problem?' Unavailable: '+esc(problem):'')+'</p>';}).join('')+'</section>'}`,
     intro: `${def.title}. ${scene.text}`,
     menu,
   };
