@@ -7,6 +7,7 @@ import { installedWeapon } from '../../engine/equipment';
 import type { GameState } from '../../engine/types';
 
 export function hintFor(s: GameState, screen: string): string | undefined {
+  if (screen.startsWith('game-mission-')) return 'Read or listen to the transmission, then choose an available response. Repeat transmission reads the current passage again.';
   if (s.phase === 'combat' && s.combat) {
     const c = s.combat;
     const used = cpUsed(c);

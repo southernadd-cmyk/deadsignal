@@ -23,6 +23,16 @@ test('CA14 mission art is local, noninteractive and stable across transmission a
   await twoSwitch(page,'mission-next');
   await expect(art).toHaveAttribute('src',url!);
  }
+ const geometry=await page.evaluate(()=>{
+  const visual=document.querySelector('.theatre-visual')!.getBoundingClientRect();
+  const script=document.querySelector('.theatre-script')!.getBoundingClientRect();
+  const layout=document.querySelector('#layout')!.getBoundingClientRect();
+  return {fraction:visual.width/layout.width,visualRight:visual.right,scriptLeft:script.left,centreDelta:Math.abs((visual.top+visual.bottom-script.top-script.bottom)/2)};
+ });
+ expect(geometry.fraction).toBeGreaterThan(.60);
+ expect(geometry.visualRight).toBeLessThanOrEqual(geometry.scriptLeft);
+ expect(geometry.centreDelta).toBeLessThan(5);
+ await expect(page.locator('#hint')).not.toContainText('Welcome to the bridge');
  await info.attach('mission-art',{body:await page.screenshot(),contentType:'image/png'});
  expect(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+2)).toBe(true);
  await twoSwitch(page,'__reader-open');

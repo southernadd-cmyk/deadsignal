@@ -75,8 +75,14 @@ html.hc .encounter-theatre .act:is(.is-scan-focus,:focus-visible){background:#ff
  .encounter-theatre .theatre-dialogue p {margin:3px 0 5px}
 }
 
-/* Mission stills use a dedicated, uncropped illustration area beside the script. */
-.encounter-theatre[data-mission-art=true] .theatre-art{width:40%;height:100%;object-fit:contain;object-position:center;opacity:1}
+/* Mission theatre: independent picture and script columns, with no overlap. */
+#layout.encounter-theatre[data-mission-art=true]{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);column-gap:16px}
+.encounter-theatre[data-mission-art=true] :is(.theatre-masthead,.theatre-orders,.theatre-footer){grid-column:1/-1}
+.encounter-theatre[data-mission-art=true] .theatre-visual{grid-column:1;background:#080b18}
+.encounter-theatre[data-mission-art=true] .theatre-art{width:100%;height:100%;object-fit:contain;object-position:center;opacity:1}
+.encounter-theatre[data-mission-art=true] .theatre-script{grid-column:2;align-self:center;justify-self:stretch;width:100%;padding:16px 18px;border-radius:18px 0 0 18px}
+.encounter-theatre[data-mission-art=true] .theatre-dialogue .opening-narrative{font-size:1.08rem;line-height:1.4}
+.encounter-theatre[data-mission-art=true] .theatre-dialogue .opening-progress{font-size:.8rem;color:var(--story-violet)}
 .encounter-theatre[data-mission-art=true] .theatre-shade{background:none}
 .encounter-theatre[data-mission-art=true] .theatre-contact{display:none}
 .encounter-theatre[data-mission-art=true] .theatre-art[hidden]{display:none}
