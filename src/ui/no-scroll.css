@@ -710,3 +710,21 @@ html.hc .layout[data-reader='false'][data-screen='settings'] .settings-brief {
     min-width:0;overflow-wrap:anywhere;
   }
 }
+
+/* DSUI08 measured overflow: legacy compact layout rules override the
+   viewport height for no-HUD screens and the minimum height of the deck.
+   Bound the compositor itself, not just its internal grid tracks. */
+@media (max-width:1100px) and (min-height:561px) {
+  #layout.layout[data-reader='false']:is([data-screen='settings'],[data-screen='inputtest']) {
+    height:100dvh!important;min-height:0!important;max-height:100dvh!important;
+    box-sizing:border-box;overflow:hidden;
+  }
+}
+@media (max-width:600px) and (min-height:561px) {
+  #layout.layout[data-reader='false'][data-screen='game-journal'] {
+    grid-template-rows:auto minmax(0,1fr) 315px!important;
+  }
+  #layout.layout[data-reader='false'][data-screen='game-journal']>.panel {
+    min-height:0!important;height:100%;max-height:100%;margin:0;
+  }
+}
