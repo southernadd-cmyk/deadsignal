@@ -687,7 +687,7 @@ function sceneArt(s: GameState, art: string, scene?: Scene): string {
 
 /** A dialogue box: the speaker's portrait (when they are crew), name plate and words. */
 function dialogue(s: GameState, speaker: string | undefined, text: string): string {
-  const who = speaker ? s.crew.find((c) => speaker.startsWith(c.name)) : undefined;
+  const who = speaker ? s.crew.find((c) => speaker.startsWith(c.name)) ?? Object.values(CREW_DEFS).find(c => speaker.startsWith(c.name)) : undefined;
   return `<div class="dialogue">${who ? img(who.portrait, who.name, 'portrait') : ''}<div class="dialogue-text">${speaker ? `<p class="speaker">${esc(speaker)}</p>` : ''}${paras(text)}</div></div>`;
 }
 
@@ -722,6 +722,7 @@ function encounterScreen(app: App): ScreenView {
     id: `game-enc-${enc.id}-${enc.sceneId}-${enc.done ? 'done' : 'open'}`,
     title: def.title,
     ...common(s),
+    menuTitle: "Captain's orders",
     backdrop: def.backdrop,
     body: `<div class="encounter-view">
       ${img(sceneArt(s, def.art, scene), scene.title ?? def.title, 'scene')}
