@@ -810,3 +810,21 @@ html:not(.hc) .brand .brand-signal {color:#ff947a}
 }
 
 html:not(.hc) .brand .brand-division {color:#89d5ce}
+
+
+/* UI03 — navigation chart framing; keep the camera and combat composition intact. */
+html:not(.hc) .scene-zone[data-scene-mode='navigation'] {
+  border-color:#527b85;
+  box-shadow:inset 0 0 0 1px #18333e,0 5px 18px #0008;
+}
+html:not(.hc) .scene-zone[data-scene-mode='navigation'] .scene-frame {
+  background:radial-gradient(ellipse at 55% 50%,#142d3a,#04090f 75%);
+}
+.scene-zone[data-scene-mode='navigation'] .scene-topline {
+  font-weight:800;letter-spacing:.08em;
+}
+html:not(.hc) .scene-zone[data-scene-mode='navigation'] .scene-overlay {
+  background:linear-gradient(90deg,#06141eea,#06141e00);
+}
+html:not(.hc) .scene-zone[data-scene-mode='navigation'] .scene-corner-tr,
+html:not(.hc) .scene-zone[data-scene-mode='navigation'] .scene-corner-bl {border-color:#91c3c9}
