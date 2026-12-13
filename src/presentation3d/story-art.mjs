@@ -3,10 +3,10 @@
 import {MeshBuilder,rgb,buildShip,buildCelestial} from './geometry.mjs';
 import {WEAPON_STYLES,wearLevel} from './weapon-fx.mjs';
 const steel=rgb(0x82939a),dark=rgb(0x263640),paper=rgb(0xd4cbb1),amber=rgb(0xe3a657),teal=rgb(0x62d8c4),red=rgb(0xd85d4f);
+const box=(b,p,size,c,e=0)=>b.box(p,size,c,e);
 export function storyArtObjects(d){
  const objects=[];
  const add=(name,b,position=[0,0,0],scale=1,rotation=[0,0,0])=>objects.push({name,geometry:b.result(),position,scale,rotation});
- const box=(b,p,size,c,e=0)=>b.box(p,size,c,e);
  const book=(b,x,y,z)=>{box(b,[x,y,z],[.65,.08,.45],dark);box(b,[x,y+.055,z],[.61,.04,.41],paper);for(let i=0;i<5;i++)box(b,[x,y+.08,z-.14+i*.065],[.43,.008,.012],steel);};
  const rack=(b,x,z)=>{for(let i=0;i<4;i++){const y=.3+i*.47;box(b,[x,y,z],[1.2,.065,.65],steel);for(let j=0;j<5;j++)box(b,[x-.44+j*.22,y+.19,z],[.16,.31,.46],j%2?paper:dark);}for(let side of [-1,1])box(b,[x+side*.59,1.05,z],[.08,2.1,.68],dark);};
  const b=new MeshBuilder();
