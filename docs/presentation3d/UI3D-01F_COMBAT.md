@@ -1,0 +1,7 @@
+# UI3D-01F — Combat planning and resolution
+
+createCombatPlanningStage takes the real enemy descriptor, authoritative health snapshot, supplied system IDs, optional explicit enemy intent and exact card-to-object mappings and labels. Ship positions are left/right; active shields use existing hoop geometry. Named systems use schematic markers, not invented damage/status. Caller maps attack/fire/target to enemy or enemy:system, defend to player:shield, repair/hazard to player:system, retreat to player:engines and commit to both. The host supplies intent text; the renderer only draws an intent beam when its explicit target exists. Missing/unavailable targets are not invented. The planning scene has no replay, does not execute a turn and does not alter the scanner.
+
+createCombatResolutionStage wraps the existing structured replay, preserving all event strings and snapshots. No focus targets. The host owns Skip, transcript and replay completion; reduced motion uses final sampling through createStage.
+
+Tests cover immutable inputs, deterministic descriptors, supplied focus links, exact text and final snapshots across six existing fixtures. Schematic markers, shield shape, wide commitment highlight and camera framing need visual review; hazard-specific geometry, actual browser mock-ups, PNG fallback assets, GPU and physical switch verification remain outstanding. No gameplay or scanner changes.

@@ -88,7 +88,7 @@ export function createStageCore(canvas,options={},factories=[]){
   const target=focus&&source.focusTargets?.[focus],object=target&&shown.objects.find(o=>o.name===target.object);
   if(object){
    for(const name of target.relatedObjects??[]){const related=shown.objects.find(o=>o.name===name);if(!related)continue;const g=related.geometry;g.colors=g.colors.map((_,i)=>(hc?[1,1,0]:[1,.82,.4])[i%3]);g.emission=g.emission.map(()=>1);}
-   ring=shown.objects.length;shown.objects.push(ringFor(object,hc));
+   ring=shown.objects.length;const marker=ringFor(object,hc);if(Number.isFinite(target.ringScale)&&target.ringScale>0)marker.scale=target.ringScale;shown.objects.push(marker);
   }
   renderer.setScene(shown);renderer.setCamera(camera(),false);transforms();
  }
