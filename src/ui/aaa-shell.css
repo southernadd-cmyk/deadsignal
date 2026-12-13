@@ -70,3 +70,40 @@
  #layout.aaa-shell:not(.aaa-title) .panel .menu:has(>.act:nth-child(5):last-child) {grid-template-columns:repeat(5,minmax(0,1fr))!important}
  #layout.aaa-shell:not(.aaa-title) .panel .menu:has(>.act:nth-child(5):last-child)>.act {grid-column:span 1}
 }
+
+/* Title theatre uses the actual Wayfarer model and real save summary.
+   Desktop composition only; the reader and compact title stay unchanged. */
+@media(min-width:1151px) and (min-height:650px) {
+ #layout.aaa-title.has-3d[data-reader='false'] {
+   grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)!important;
+   grid-template-rows:auto minmax(0,1fr) auto!important;
+   grid-template-areas:"top top" "scene main" "panel panel"!important;
+   background:#040b13;
+ }
+ #layout.aaa-title.has-3d>.topbar {
+   display:block!important;padding:10px 14px;background:#09171e;
+ }
+ #layout.aaa-title.has-3d .brand {
+   display:flex!important;align-items:center;justify-content:space-between;gap:16px;border:0;
+ }
+ #layout.aaa-title.has-3d .brand b {font-size:1.1rem;white-space:nowrap}
+ #layout.aaa-title.has-3d .brand .brand-division {display:block;flex:1;font-size:.8rem}
+ #layout.aaa-title.has-3d .brand .brand-vessel {display:block;font-size:.85rem}
+ #layout.aaa-title.has-3d .scene-zone {display:flex!important;min-height:0;position:relative;border-color:#49757e}
+ #layout.aaa-title.has-3d .scene-frame {min-height:0;height:100%}
+ #layout.aaa-title.has-3d>.main {display:flex!important;background:#09171e;position:relative}
+ #layout.aaa-title.has-3d #screen-body {
+   display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:6px;
+   padding:12px 16px!important;
+ }
+ #layout.aaa-title.has-3d .title-art {flex:0 1 auto;height:auto;max-height:28%;min-height:0}
+ #layout.aaa-title.has-3d .title-logo {max-height:100%;width:100%;min-height:0;object-fit:contain}
+ #layout.aaa-title.has-3d .title-identity {display:none}
+ #layout.aaa-title.has-3d #screen-body>p {padding:4px 8px;font-size:.8rem;line-height:1.2;margin:0}
+ #layout.aaa-title.has-3d .expedition-summary {border-top:1px solid #49757e;padding:6px 8px;min-height:0}
+ #layout.aaa-title.has-3d .expedition-summary h2 {color:var(--teal);font-size:.9rem;text-transform:uppercase;margin:5px 0}
+ #layout.aaa-title.has-3d .expedition-summary p {font-size:1rem;line-height:1.2;margin:3px 0}
+ #layout.aaa-title.has-3d .panel .menu {grid-template-columns:repeat(6,minmax(0,1fr))!important}
+ #layout.aaa-title.has-3d .panel .menu>.act:nth-child(-n+3) {grid-column:span 2}
+ #layout.aaa-title.has-3d .panel .menu>.act:nth-child(n+4) {grid-column:span 3}
+}
