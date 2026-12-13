@@ -16,7 +16,14 @@ for(const v of [{width:1757,height:782,textSize:22},{width:1440,height:900,textS
   });
   expect(geometry.every(x=>x.fits),JSON.stringify(geometry)).toBe(true);
   await expect(page.locator('.tagline')).toBeVisible();
-  if(v.width>600){await expect(page.locator('#screen-body>p').last()).toBeVisible();}
+  await expect(page.locator('#screen-body>p:not(.tagline)').first()).toBeHidden();
+  const composition = await page.evaluate(()=>{
+    const rect=(s:string)=>document.querySelector(s)!.getBoundingClientRect();
+    return {logo:rect('.title-logo'),tagline:rect('.tagline'),menu:rect('#menu'),stage:rect('.title-visual'),width:innerWidth};
+  });
+  expect(composition.stage.width).toBeGreaterThan(composition.width*.95);
+  expect(composition.tagline.bottom).toBeLessThanOrEqual(composition.menu.top);
+  expect(composition.logo.bottom).toBeLessThanOrEqual(composition.menu.top);
   const bounds=await page.locator('#menu .act').evaluateAll(nodes=>nodes.map(e=>{const b=e.getBoundingClientRect();return b.height>=64&&b.bottom<=innerHeight+1&&b.top>=0;}));
   expect(bounds.every(Boolean)).toBe(true);
 
