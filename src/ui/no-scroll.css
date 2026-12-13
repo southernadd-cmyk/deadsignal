@@ -369,3 +369,37 @@ html.reduce-motion .panel .act{transition:none}
     display:flex!important;
   }
 }
+
+/* DSUI01: distribute incomplete action rows without changing the reader's
+   measured geometry. Keep established mobile/large-text and scanner sizing
+   until those compositions are separately verified. */
+@media (min-width:1101px) and (min-height:561px) {
+  .layout[data-reader='false']:not([data-screen='opening']) .panel .menu {
+    grid-template-columns:repeat(6,minmax(0,1fr))!important;
+  }
+  .layout[data-reader='false']:not([data-screen='opening']) .panel .menu > .act {
+    grid-column:span 2;
+  }
+  .layout[data-reader='false']:not([data-screen='opening']) .panel .menu:has(> .act:only-child) > .act,
+  .layout[data-reader='false']:not([data-screen='opening']) .panel .menu:has(> .act:nth-child(4):last-child) > .act:last-child {
+    grid-column:span 6;
+  }
+  .layout[data-reader='false']:not([data-screen='opening']) .panel .menu:has(> .act:nth-child(2):last-child) > .act,
+  .layout[data-reader='false']:not([data-screen='opening']) .panel .menu:has(> .act:nth-child(5):last-child) > .act:nth-child(n+4) {
+    grid-column:span 3;
+  }
+  .layout[data-reader='false']:not([data-screen='opening']):not([data-screen='title']):has(.panel .menu > .act:last-child:nth-child(-n+3)) {
+    grid-template-rows:auto minmax(0,1fr) 210px;
+  }
+  .layout.no-hud[data-reader='false']:not([data-screen='opening']):not([data-screen='title']):has(.panel .menu > .act:last-child:nth-child(-n+3)) {
+    grid-template-rows:minmax(0,1fr) 210px;
+  }
+  .layout[data-reader='false']:not([data-screen='opening']) .panel .menu:has(> .act:last-child:nth-child(-n+3)) {
+    grid-template-rows:minmax(0,1fr)!important;
+  }
+}
+@media (max-width:600px) and (min-height:561px) {
+  .layout[data-reader='false']:not([data-screen='opening']) .panel .menu:has(> .act:nth-child(odd):last-child) > .act:last-child {
+    grid-column:1/-1;
+  }
+}
