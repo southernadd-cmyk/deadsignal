@@ -33,6 +33,9 @@ for (const v of [{width:1757,height:782,textSize:22},{width:1440,height:900,text
   await expect(page.locator('.topbar,.panel,.vs-head')).toHaveCount(0);
   await expect(page.locator('#screen-body .goal')).toBeVisible();
   await expect(page.locator('.goal')).toHaveCount(1);
+  await expect(page.locator('.bridge-condition')).toBeVisible();
+  await expect(page.locator('.bridge-condition')).toContainText('Hull: '+s.ship.hull+'/'+s.ship.hullMax);
+  await expect(page.locator('.bridge-condition')).toContainText('Fuel: '+s.inventory.fuel);
   const g=await page.evaluate(()=>{
    const box=(s:string)=>document.querySelector(s)!.getBoundingClientRect();
    return {scene:box('.bridge-visual').height,stageWidth:box('.bridge-visual').width,viewport:innerHeight,width:innerWidth,
