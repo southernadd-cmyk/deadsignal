@@ -1,7 +1,7 @@
 /** Local still-image service; caller owns display and cancellation on screen changes.
  * No game mutations, animation loop, external requests or object URL allocations.
  */
-import {createSoftwareRenderer} from './index.mjs';
+import {paintEnvironment} from './environment-art';
 import {composeCinematic} from '../engine/cinematicComposition';
 import type {CinematicDescriptor} from '../engine/cinematic';
 export interface StillOptions {width?:number;height?:number;highContrast?:boolean}
@@ -14,7 +14,7 @@ export function stillDimensions(options:StillOptions={}){
 }
 export function stillKey(d:CinematicDescriptor,options:StillOptions={}){
  const {width,height}=stillDimensions(options);
- return JSON.stringify(['CA07-v1',d.key,width,height,!!options.highContrast]);
+ return JSON.stringify(['CA09-v1',d.key,width,height,!!options.highContrast]);
 }
 export function portraitAsset(base:string,path:string):string|null{
  // Only packaged portrait PNGs, never arbitrary save-provided URLs.
@@ -65,10 +65,9 @@ export async function renderCinematicStill(doc:Document,base:string,d:CinematicD
  const canvas=doc.createElement('canvas');
  Object.defineProperties(canvas,{clientWidth:{value:width},clientHeight:{value:height}});
  canvas.width=width;canvas.height=height;
- const renderer=createSoftwareRenderer(canvas);
  try{
-  renderer.setScene(composition.scene);renderer.draw();
   const ctx=canvas.getContext('2d');if(!ctx)throw Error('Still canvas unavailable');
+  paintEnvironment(ctx,d,width,height);
   const images=await Promise.all(composition.portraits.map(p=>{
    const url=portraitAsset(base,p.portrait);return url?loadPortrait(doc,url):Promise.resolve(null);
   }));
@@ -100,7 +99,7 @@ export async function renderCinematicStill(doc:Document,base:string,d:CinematicD
   });
   const blob=await new Promise<Blob>((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Still PNG export failed')),'image/png'));
   return {blob,alt:stillAlt(d),width,height,missingPortraits};
- }finally{renderer.dispose();canvas.width=1;canvas.height=1;}
+ }finally{canvas.width=1;canvas.height=1;}
 }
 export function createCinematicStillService(doc:Document,base:string){
  return createStillCache((d,options)=>renderCinematicStill(doc,base,d,options));
