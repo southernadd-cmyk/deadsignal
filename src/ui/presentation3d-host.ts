@@ -24,6 +24,12 @@ export class PresentationHost {
 
   show(payload: Presentation3D | undefined, reducedMotion: boolean): void {
     this.root.hidden = !payload;
+    this.root.dataset.sceneMode = payload?.scene.mode ?? '';
+    const chart = payload?.scene.mode === 'navigation';
+    const feed = this.root.querySelector<HTMLElement>('.scene-topline')!;
+    const feedText = feed.childNodes[1];
+    if (feedText?.nodeType === Node.TEXT_NODE) feedText.textContent = chart ? ' LIVE NAVIGATION ' : ' EXTERNAL CAMERA ';
+    this.root.querySelector<HTMLElement>('.scene-topline-right')!.textContent = chart ? 'SECTOR CHART' : 'VISUAL LINK';
     const hud = this.root.querySelector<HTMLElement>('#combat-hud')!;
     hud.hidden = !payload?.replay;
     if (!payload) {
