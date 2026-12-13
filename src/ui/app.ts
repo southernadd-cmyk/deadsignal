@@ -268,8 +268,7 @@ export class App {
 
   /** Switch complete presentation roots; only the renderer's canvas host is shared. */
   private selectPresentation(view: ScreenView): boolean {
-    const use = !!view.theatre && !this.readerActive && window.innerWidth >= 1101 &&
-      window.innerHeight >= 650 && this.settings.textSize <= 22;
+    const use = !!view.theatre && !this.readerActive && window.innerWidth >= 1101 && window.innerHeight >= 561;
     if (!this.legacyLayout || !this.stageElement) return false;
     if (use && !this.theatreLayout) this.theatreLayout = createEncounterTheatre();
     const next = use ? this.theatreLayout! : this.legacyLayout;
