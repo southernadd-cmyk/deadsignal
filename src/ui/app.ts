@@ -181,8 +181,9 @@ export class App {
       <div class="layout cockpit" id="layout">
         <header class="topbar bezel">
           <div class="brand" aria-hidden="true">
-            <b>DEAD SIGNAL</b>
-            <span>WAYFARER</span>
+            <b>DEAD <span class="brand-signal">SIGNAL</span></b>
+            <span class="brand-division">SCP FOUNDATION <span class="brand-divider">/</span> EXTRASOLAR ACTIVITIES DIVISION</span>
+            <span class="brand-vessel">AD ASTRA PER ASPERA <span class="brand-divider">/</span> WAYFARER</span>
           </div>
           <div class="status" id="status" role="status" aria-live="off"></div>
         </header>
