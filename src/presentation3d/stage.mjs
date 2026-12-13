@@ -83,7 +83,10 @@ export function createStageCore(canvas,options={},factories=[]){
   if(!source||disposed)return;
   shown=stylize(source,quality,hc);ring=null;
   const target=focus&&source.focusTargets?.[focus],object=target&&shown.objects.find(o=>o.name===target.object);
-  if(object){ring=shown.objects.length;shown.objects.push(ringFor(object,hc));}
+  if(object){
+   for(const name of target.relatedObjects??[]){const related=shown.objects.find(o=>o.name===name);if(!related)continue;const g=related.geometry;g.colors=g.colors.map((_,i)=>(hc?[1,1,0]:[1,.82,.4])[i%3]);g.emission=g.emission.map(()=>1);}
+   ring=shown.objects.length;shown.objects.push(ringFor(object,hc));
+  }
   renderer.setScene(shown);renderer.setCamera(camera(),false);transforms();
  }
  function stop(){if(raf&&win)win.cancelAnimationFrame(raf);raf=0;last=null;}
