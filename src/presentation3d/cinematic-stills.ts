@@ -3,7 +3,7 @@
  */
 import {paintEnvironment} from './environment-art';
 import {portraitLayers} from '../engine/cinematicComposition';
-import {paintCharacterMontage} from './character-montage';
+import {paintCharacterMontage,shotPortraitCount} from './character-montage';
 import type {CinematicDescriptor} from '../engine/cinematic';
 export interface StillOptions {width?:number;height?:number;highContrast?:boolean}
 export interface CinematicStill {blob:Blob;alt:string;width:number;height:number;missingPortraits:string[]}
@@ -15,7 +15,7 @@ export function stillDimensions(options:StillOptions={}){
 }
 export function stillKey(d:CinematicDescriptor,options:StillOptions={}){
  const {width,height}=stillDimensions(options);
- return JSON.stringify(['CA10-v1',d.key,width,height,!!options.highContrast]);
+ return JSON.stringify(['CA13-v1',d.key,width,height,!!options.highContrast]);
 }
 export function portraitAsset(base:string,path:string):string|null{
  // Only packaged portrait PNGs, never arbitrary save-provided URLs.
@@ -62,7 +62,7 @@ async function loadPortrait(doc:Document,url:string):Promise<HTMLImageElement|nu
  });
 }
 export async function renderCinematicStill(doc:Document,base:string,d:CinematicDescriptor,options:StillOptions={}):Promise<CinematicStill>{
- const {width,height}=stillDimensions(options),portraits=portraitLayers(d);
+ const {width,height}=stillDimensions(options),portraits=portraitLayers(d).slice(0,shotPortraitCount(d.art.shot,d.cast.length));
  const canvas=doc.createElement('canvas');
  Object.defineProperties(canvas,{clientWidth:{value:width},clientHeight:{value:height}});
  canvas.width=width;canvas.height=height;
@@ -72,7 +72,7 @@ export async function renderCinematicStill(doc:Document,base:string,d:CinematicD
   const images=await Promise.all(portraits.map(p=>{
    const url=portraitAsset(base,p.portrait);return url?loadPortrait(doc,url):Promise.resolve(null);
   }));
-  const missingPortraits=paintCharacterMontage(ctx,doc,portraits,images,width,height,d.art.palette,!!options.highContrast);
+  const missingPortraits=paintCharacterMontage(ctx,doc,portraits,images,width,height,d.art.palette,!!options.highContrast,d.art.shot);
   const blob=await new Promise<Blob>((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Still PNG export failed')),'image/png'));
   return {blob,alt:stillAlt(d),width,height,missingPortraits};
  }finally{canvas.width=1;canvas.height=1;}
