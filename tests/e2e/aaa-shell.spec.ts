@@ -16,7 +16,8 @@ for (const v of [{width:1757,height:782,textSize:22},{width:1440,height:900,text
   await test.info().attach('AAA-title-'+v.width,{body:await page.screenshot(),contentType:'image/png'});
   await twoSwitch(page,'title-continue');
   await expect(page.locator('#layout')).toHaveClass(/aaa-shell/);
-  await expect(page.locator('#aaa-briefing .goal')).toBeVisible();
+  await expect(page.locator('#screen-body .goal')).toBeVisible();
+  await expect(page.locator('.goal')).toHaveCount(1);
   const g=await page.evaluate(()=>{
    const box=(s:string)=>document.querySelector(s)!.getBoundingClientRect();
    const top=box('.topbar'),scene=box('#scene-zone'),panel=box('#panel'),brand=box('.brand');
@@ -30,7 +31,8 @@ for (const v of [{width:1757,height:782,textSize:22},{width:1440,height:900,text
   expect(g.targets.every(h=>h>=64)).toBe(true);
   await test.info().attach('AAA-bridge-'+v.width,{body:await page.screenshot(),contentType:'image/png'});
   await twoSwitch(page,'br-nav');
-  await expect(page.locator('#aaa-briefing .where')).toBeVisible();
+  await expect(page.locator('#screen-body .where')).toBeVisible();
+  await expect(page.locator('.where')).toHaveCount(1);
   await test.info().attach('AAA-navigation-'+v.width,{body:await page.screenshot(),contentType:'image/png'});
   await twoSwitch(page,'__reader-open');
   await expect(page.locator('#layout')).not.toHaveClass(/aaa-shell/);
