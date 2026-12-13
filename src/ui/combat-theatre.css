@@ -114,3 +114,11 @@ html.text-large #layout.combat-theatre #scanbar .act-label{font-size:1rem;line-h
  html.text-large #layout.combat-theatre.has-3d .combat-brief #screen-body{display:none}
  html.text-large #layout.combat-theatre #menu>.act{padding:5px 8px}
 }
+
+/* Commands have intrinsic priority over optional briefing space, including
+   after dismissing a confirmation modal with a changed command description. */
+#layout.combat-theatre .combat-orders #menu{flex:0 0 auto;grid-auto-rows:minmax(64px,auto)}
+#layout.combat-theatre .combat-orders h2,
+#layout.combat-theatre .combat-footer{flex:0 0 auto}
+#layout.combat-theatre .combat-orders #hint[hidden]{display:none!important}
+#layout.combat-theatre .combat-orders #hint:not([hidden]){flex:0 0 auto;max-height:3em;overflow:hidden}
