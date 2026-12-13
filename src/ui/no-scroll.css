@@ -905,3 +905,16 @@ html:not(.hc) .scene-zone[data-scene-mode='navigation'] .scene-corner-bl {border
   }
   html:not(.text-large) #layout.has-3d[data-reader='false'][data-display='scene']:is([data-screen='game-bridge'],[data-screen='game-nav']) .panel .menu:has(> .act:nth-child(5):last-child) > .act {grid-column:span 1}
 }
+
+/* Large-text dialogs: reserve real space for commands, not a clipped percentage.
+   The message body already paginates, so let it yield space to the buttons. */
+@media(max-width:600px){
+ html.text-large .modal-backdrop{padding:8px}
+ html.text-large .modal{padding:10px;max-height:calc(100dvh - 16px)!important;height:calc(100dvh - 16px)}
+ html.text-large .modal-menu{max-height:none;min-height:0;flex:0 0 auto;padding:0;margin-top:8px;gap:6px;grid-auto-rows:minmax(64px,auto);overflow:visible}
+ html.text-large .modal-menu>.act{height:auto;max-height:none;min-height:64px;min-width:0;padding:8px;align-items:center}
+ html.text-large .modal-menu .act-marker{display:none}
+ html.text-large .modal-menu .act-text{overflow:visible;min-width:0}
+ html.text-large .modal-menu .act-label{font-size:1rem;line-height:1.15;white-space:normal;overflow-wrap:anywhere}
+ html.text-large .modal-menu .act-desc,html.text-large .modal-menu .act-reason{display:none}
+}
