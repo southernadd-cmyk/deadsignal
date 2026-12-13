@@ -35,6 +35,8 @@ for (const v of [{width:1440,height:900,textSize:18},{width:1024,height:768,text
     page.on('pageerror',e=>errors.push(e.message));
     await page.goto('./');
     await twoSwitch(page,'title-continue');
+    await expect(page.locator('#layout')).toHaveAttribute('data-screen','opening');
+    await twoSwitch(page,'opening-skip');
     await expect(page.locator('#layout')).toHaveAttribute('data-screen','game-bridge');
     const save=await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'));
     await inspect(page,'bridge');
