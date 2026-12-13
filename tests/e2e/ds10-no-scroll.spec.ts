@@ -58,6 +58,16 @@ async function assertNoScroll(page:Page) {
   expect(positions.bodyScroll).toBe(0);
   expect(positions.overflow).toBe('hidden');
   expect(positions.visibleActions.length).toBeGreaterThan(0);
+  if (!positions.visibleActions.every(a=>a.within)) {
+    const geometry=await page.evaluate(()=>{
+      const ids=['layout','panel','menu','scanbar'];
+      return Object.fromEntries(ids.map(id=>{
+        const el=document.getElementById(id)!;const r=el.getBoundingClientRect();
+        return [id,{x:r.x,y:r.y,width:r.width,height:r.height,scrollHeight:el.scrollHeight,clientHeight:el.clientHeight}];
+      }));
+    });
+    console.log('DS10 out-of-bounds command geometry:',JSON.stringify(geometry));
+  }
   expect(positions.visibleActions.every(a=>a.within),JSON.stringify(positions.visibleActions)).toBe(true);
 }
 
