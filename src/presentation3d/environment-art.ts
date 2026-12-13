@@ -285,33 +285,52 @@ export function paintEnvironment(ctx:CanvasRenderingContext2D,d:CinematicDescrip
   break;
  }
  }
- // Insert shots: a physical object fills the frame instead of a row of faces.
+ // Distinct editorial inserts. Marks and displays are illustrative, never invented evidence.
  if(d.art.shot==='detail'){
   const motif=d.art.motif;
-  ctx.fillStyle='#071019b8';ctx.fillRect(0,0,1600,900);
-  poly([[150,790],[400,310],[1200,310],[1450,790],[1450,900],[150,900]],gradient(0,310,0,900,mid,dark));
-  const paper=/letter|manifest|book|ledger|instructions|contract|records/.test(motif);
-  if(paper){
-   ctx.save();ctx.translate(800,530);ctx.rotate(-.09);
-   rect(-265,-192,550,380,'#080a10');
-   poly([[-280,-205],[240,-205],[280,-165],[280,175],[-280,175]],gradient(0,-205,0,175,'#e9dbc0','#a79576'));
-   poly([[240,-205],[240,-165],[280,-165]],'#9b8869');
-   for(let i=0;i<10;i++)line([[-218,-130+i*26],[180-(i%3)*45,-130+i*26]],'#655e50',i===0?5:3);
-   // Abstract marks only: no invented names, count, signature or evidence.
+  rect(0,0,1600,900,'#07101999');
+  const tabletop=()=>poly([[90,900],[365,320],[1235,320],[1510,900]],gradient(0,320,0,900,mid,dark));
+  const sheet=(x:number,y:number,w:number,h:number,angle:number,fold:boolean)=>{
+   ctx.save();ctx.translate(x,y);ctx.rotate(angle);
+   rect(-w/2+12,-h/2+16,w,h,'#080a1099');
+   ctx.fillStyle=gradient(0,-h/2,0,h/2,'#e9dbc0','#a79576');ctx.fillRect(-w/2,-h/2,w,h);
+   if(fold){poly([[w/2-65,-h/2],[w/2,-h/2+65],[w/2-65,-h/2+65]],'#b1a084');}
+   for(let i=0;i<8;i++)line([[-w*.36,-h*.28+i*h*.075],[w*(.22+(i%3)*.035),-h*.28+i*h*.075]],'#655e50',i===0?4:2);
    ctx.restore();
-  }else if(/assembly|mount|hardware/.test(motif)){
-   panel(440,310,720,300);
-   for(let i=0;i<6;i++){const x=485+i*110;rect(x,360,90,200,dark);for(let j=0;j<8;j++)line([[x+8,375+j*21],[x+82,375+j*21]],mid,4);}
-   line([[480,335],[1120,335]],light,7);
-  }else{
-   panel(420,285,760,370);rect(450,315,700,225,'#07151e');
-   const isController=d.art.set==='controller';
-   if(isController){
-    for(let i=0;i<3;i++){const x=570+i*230;const c=d.indexDisabled?'#9b7774':i<d.links?light:'#8c826f';rect(x-70,380,140,65,c);glow(x,410,100,c+'38');}
-   }else{
-    for(let i=0;i<6;i++)line([[490,345+i*29],[730+(i%3)*100,345+i*29]],mid,4);
+  };
+  if(/book|ledger|journal/.test(motif)){
+   tabletop();ctx.save();ctx.translate(800,535);ctx.rotate(-.06);
+   rect(-430,-240,860,480,'#17120f');rect(-412,-225,824,450,'#837259');
+   for(const side of [-1,1]){
+    const x=side===-1?-400:8;
+    ctx.fillStyle=gradient(x,0,x+392,0,'#b0a080','#eadbc0');ctx.fillRect(x,-215,392,425);
+    for(let i=0;i<12;i++)line([[x+35,-155+i*28],[x+350,-155+i*28]],'#8b7b62',2);
    }
-   for(let i=0;i<5;i++)rect(475+i*140,575,100,34,i===4&&motif.includes('stop')?'#ab7969':metal);
+   line([[0,-218],[0,218]],'#514538',9);ctx.restore();
+  }else if(/letter|manifest|instructions|contract|records/.test(motif)){
+   tabletop();
+   if(/contract|records|instructions/.test(motif))sheet(925,480,480,350,.14,false);
+   sheet(710,550,620,430,-.12,/manifest|letter/.test(motif));
+  }else if(/assembly|mount|hardware/.test(motif)){
+   tabletop();ctx.save();ctx.translate(800,540);ctx.rotate(-.16);
+   hull(-390,-125,780,250);
+   for(let i=0;i<5;i++){const x=-275+i*115;cabinet(x,-75,85,150);for(let j=0;j<6;j++)line([[x+12,-50+j*19],[x+73,-50+j*19]],mid,4);}
+   for(const x of [-340,340]){ctx.beginPath();ctx.arc(x,0,24,0,Math.PI*2);ctx.fillStyle=dark;ctx.fill();ctx.strokeStyle=mid;ctx.lineWidth=5;ctx.stroke();}
+   ctx.restore();
+  }else if(/stop|shutdown/.test(motif)){
+   // Local control, unpressed; do not imply the player has chosen it.
+   cabinet(505,240,590,425);rect(530,265,540,375,metal);
+   ctx.beginPath();ctx.arc(800,450,118,0,Math.PI*2);ctx.fillStyle='#3d3024';ctx.fill();ctx.strokeStyle='#bca56c';ctx.lineWidth=18;ctx.stroke();
+   ctx.beginPath();ctx.arc(800,450,81,0,Math.PI*2);ctx.fillStyle=gradient(0,369,0,531,'#bf7065','#63352f');ctx.fill();
+   if(d.art.set==='controller')for(let i=0;i<3;i++){const c=d.indexDisabled?'#9b7774':i<d.links?light:'#8c826f';rect(620+i*150,580,60,12,c);}
+  }else{
+   cabinet(390,205,820,455);rect(420,235,760,290,'#07151e');
+   if(d.art.set==='controller'){
+    for(let i=0;i<3;i++){const x=560+i*240,c=d.indexDisabled?'#9b7774':i<d.links?light:'#8c826f';rect(x-65,345,130,75,c);glow(x,380,100,c+'38');}
+   }else{
+    for(let i=0;i<9;i++){line([[455,270+i*24],[780+(i%3)*90,270+i*24]],mid,3);}
+   }
+   for(let i=0;i<5;i++)rect(465+i*140,560,100,34,metal);
   }
   glow(800,350,520,light+'25');
  }
