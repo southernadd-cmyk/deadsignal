@@ -312,6 +312,10 @@ export interface CampaignState {
 }
 
 export type GameAction =
+  | { type: 'DIRECTOR_CHOOSE'; choiceId:string }
+  | { type: 'DIRECTOR_OPTIONAL'; episodeId:string }
+  | { type: 'DIRECTOR_DEPART'; choiceId:string }
+  | { type: 'DIRECTOR_CONTRACT' }
   | { type: 'OPENING_DONE' }
   | { type: 'TALK'; crewId: string }
   /** `thrusters`: spend the Efficient Thrusters discount on this jump (schema 6). */
