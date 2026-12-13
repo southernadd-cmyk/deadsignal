@@ -48,3 +48,18 @@ html.hc .engineering-theatre .act:is(.is-scan-focus,:focus-visible){background:#
 @media(max-width:600px){#layout.engineering-theatre{padding:0 6px 4px;grid-template-rows:30px minmax(0,1fr) auto}.engineering-masthead{font-size:11px}.engineering-masthead b{font-size:16px}.engineering-brief{padding:4px}.engineering-brief #screen-title{font-size:18px}.engineering-brief .station-brief{font-size:16px;line-height:1.2;padding:4px 6px}.engineering-cutaway .room-name{font-size:9px}.engineering-cutaway .room-crew,.engineering-cutaway .room-pips{display:none}.engineering-orders #menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.engineering-orders #menu>.act{padding:4px 8px}.engineering-orders .act-label{font-size:16px}.engineering-orders .act-desc,.engineering-orders .act-reason{display:none}.engineering-footer #scanbar .act-label{font-size:16px}.engineering-footer .mode-line{font-size:11px}.engineering-footer #scanbar{gap:4px}}
 @media(max-height:560px){.engineering-orders .act-desc{display:none}.engineering-brief .station-brief{font-size:14px}}
 html.hc .engineering-cutaway .room.engineering-focused{outline-color:#ff0}
+
+/* The cutaway is the ship's physical damage-control board. A readable
+   selected-system caption complements tiny room labels without adding actions. */
+.engineering-visual #scene-zone{opacity:.08}
+.engineering-cutaway .room-name{letter-spacing:0;text-transform:none}
+.engineering-cutaway .room.engineering-focused{outline:4px solid var(--engineering-amber);outline-offset:-4px;background:#a77e4466;z-index:2}
+.engineering-selection{flex:none;min-height:2.5em;margin:4px 0 0;padding:5px 10px;border-left:4px solid var(--engineering-amber);background:#101020;color:#f4effa;font-size:.85rem;line-height:1.2;overflow-wrap:anywhere}
+html.hc .engineering-selection{background:#000;color:#fff;border-color:#ff0}
+html.hc .engineering-cutaway .room{border-color:#fff}
+html.hc .engineering-cutaway .room-hurt{border-color:#ff0}
+html.hc .engineering-cutaway .room-dead{border-style:dashed}
+@media(max-width:600px){
+ .engineering-selection{font-size:.76rem;padding:4px 6px;min-height:2.4em}
+ .engineering-cutaway .room-name{font-size:10px;line-height:1.05;padding:0 1px}
+}
