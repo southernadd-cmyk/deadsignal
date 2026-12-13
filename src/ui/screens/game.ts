@@ -66,6 +66,24 @@ export function registerGame(app: App): void {
     if (!store.has('expedition')) return { enabled: false, reason: 'No saved expedition on this device.', run: () => undefined };
     return { enabled: true, label: 'Continue expedition', run: () => continueRun(app, 'expedition') };
   };
+  hooks.expeditionSummary = () => {
+    const saved = store.load('expedition');
+    const state = saved.state;
+    if (!state) return {
+      status: saved.corrupt ? 'Save requires recovery' : 'No saved expedition',
+      location: 'Wayfarer — awaiting launch',
+      event: saved.corrupt ? 'Continue to recover your expedition.' : 'The relay network has fallen silent.',
+    };
+    const sector = SECTORS[state.sectorId];
+    const node = sector.nodes[state.nodeId];
+    return {
+      status: state.phase === 'ended' ? 'Expedition concluded' : 'Expedition in progress',
+      location: `${node.name} · ${sector.name} · ${state.stats.jumps} jumps`,
+      event: state.phase === 'combat' ? 'Hostile contact: '+ (state.combat?.enemy.name ?? 'Unknown') :
+        state.phase === 'ended' ? 'Expedition report available' :
+        state.phase === 'encounter' ? 'Encounter at '+node.name : sector.goal,
+    };
+  };
   hooks.newRun = () => app.go(launchScreen);
   hooks.tutorial = () => startTutorial(app);
 }
