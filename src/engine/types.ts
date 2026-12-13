@@ -5,7 +5,9 @@ import type { NarrativeState } from './storyHistory';
 
 import type { StoryDispatch } from './storyDispatch';
 
-export const SCHEMA_VERSION = 15;
+import type { DirectorState } from './storyDirector';
+
+export const SCHEMA_VERSION = 16;
 
 export type SystemId = 'bridge' | 'reactor' | 'weapons' | 'shields' | 'engines' | 'life_support' | 'medbay' | 'cargo';
 export const SYSTEM_IDS: SystemId[] = ['bridge', 'reactor', 'weapons', 'shields', 'engines', 'life_support', 'medbay', 'cargo'];
@@ -286,6 +288,8 @@ export interface GameState {
   storyHistory: NarrativeState;
   /** SG04: cursor and deferred narrative opportunities. */
   storyDispatch: StoryDispatch;
+  /** SG06A: null for all existing expedition modes until campaign activation. */
+  director: DirectorState | null;
 }
 
 export interface StoryProgress {
