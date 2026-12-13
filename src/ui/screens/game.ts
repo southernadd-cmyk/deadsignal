@@ -838,9 +838,11 @@ function dockScreen(app: App): ScreenView {
   return {
     id: 'game-dock',
     title: def.title,
+    dockArt: asset(def.art),
+    menuTitle: 'Dock services',
     ...common(s),
     backdrop: def.backdrop,
-    body: `<div class="encounter-view">
+    body: `<section class="dock-summary"><p class="dock-balance">${s.inventory.scrap} scrap available${s.debt ? ` · ${s.debt} owed` : ''}</p><p>Fuel ${shopPrice(s,'fuel')} · Supplies ${shopPrice(s,'supplies')} · Parts ${shopPrice(s,'parts')} scrap</p><p>Hull repairs ${shopPrice(s,'hull')} scrap per point. Crew rest is free.</p></section><div class="encounter-view">
       ${img(def.art, def.title, 'scene')}
       ${encounterLines(s, s.encounter!.id, 'shop', 'shop')}
       ${dialogue(s, def.scenes.shop.speaker, def.scenes.shop.text)}
@@ -1070,7 +1072,7 @@ function hardwareMenu(app: App): MenuNode {
     group('hw-hold', `In the hold (${holdUnits}/${LIMITS.unequippedItemUnits})`, hold.length ? hold : [action('hw-hold-none', 'The hold is empty', () => undefined, { enabled: false, disabledReason: 'Buy or remove something first.' })], 'Install, give to crew, or sell.'),
     group('hw-fitted', 'Installed and worn', fitted, 'Weapon, module, upgrades and crew gear. Remove or take items to the hold.'),
   ];
-  return group('dock-gear', `Hardware (${cur.name}${mod ? `, ${mod.name}` : ''})`, items, hardwareLine(s));
+  return group('dock-gear', 'Hardware', items, hardwareLine(s));
 }
 
 // ------------------------------------------------------------------ pause
