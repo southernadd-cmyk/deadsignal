@@ -15,7 +15,13 @@ async function inspect(page: Page, name: string) {
         labelFits: label.left >= r.left-2 && label.right <= r.right+2 &&
           label.top >= r.top-2 && label.bottom <= r.bottom+2 };
     });
-    return { commands, rootWidth:document.documentElement.scrollWidth,
+    const geometry = Object.fromEntries(['layout','main','panel','menu','scanbar'].map(id=>{
+      const el=document.getElementById(id)!;
+      const css=getComputedStyle(el);
+      return [id,{rect:el.getBoundingClientRect().toJSON(),display:css.display,position:css.position,gridArea:css.gridArea,rows:css.gridTemplateRows,areas:css.gridTemplateAreas,height:css.height,minHeight:css.minHeight,maxHeight:css.maxHeight,scrollHeight:el.scrollHeight,clientHeight:el.clientHeight}];
+    }));
+    const controlRects=[...document.querySelectorAll<HTMLElement>('#menu [data-scan], #scanbar [data-scan]')].map(el=>({id:el.dataset.id,rect:el.getBoundingClientRect().toJSON()}));
+    return { geometry, controlRects, layoutClass:document.querySelector('#layout')!.className, screen:document.querySelector<HTMLElement>('#layout')!.dataset, commands, rootWidth:document.documentElement.scrollWidth,
       rootHeight:document.documentElement.scrollHeight,
       viewportWidth:innerWidth, viewportHeight:innerHeight };
   });
