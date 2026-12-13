@@ -50,3 +50,24 @@ p {margin:0}
 .hc .card.focus {background:#000;color:#fff}
 .hc .card.disabled {background:#000;color:#fff;border-style:dashed}
 .hc #stage {background:#000}
+
+/* H3E: keep full-size labels, compact vertical chrome, and reserve the stage. */
+.narrow #counters {display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}
+.narrow #counters span {flex-direction:row;white-space:nowrap;overflow-wrap:normal;gap:.3em}
+.narrow #counters #status {flex-basis:100%}
+.narrow #gauges .gauge span {flex-direction:row;flex-wrap:wrap;justify-content:space-between;gap:0 4px}
+.narrow #context {line-height:1.25}
+.narrow #deck {padding:6px 10px}
+.narrow .card {padding:8px 12px}
+.large-text.narrow {grid-template-rows:auto auto minmax(40px,1fr) auto minmax(0,27%)!important}
+.large-text.narrow #hud {grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:8px 12px}
+.large-text.narrow #gauges {grid-template-columns:repeat(3,minmax(0,1fr))}
+.large-text.narrow .gauge span {flex-direction:column;align-items:center}
+.large-text.narrow #counters {justify-content:flex-start;align-content:center;gap:4px 16px}
+.large-text.narrow #context {gap:4px 12px;padding:4px 8px}
+.large-text.narrow #cards {gap:16px}
+.large-text.narrow #detail {line-height:1.25}
+.hc #hud,.hc #context,.hc #log,.hc #deck,.hc #chip,.hc .card {background:#000;color:#fff;border-color:#fff}
+.hc meter,.hc meter::-webkit-meter-bar {background:#000}
+.hc meter::-webkit-meter-optimum-value {background:#fff}
+.hc #focus-leader line {stroke:#ff0}

@@ -11,6 +11,22 @@ import {highContrastGeometry} from './stage-contrast.mjs';
 import {fitStageCamera,stageFov} from './stage-framing.mjs';
 const qualities=['Auto','High','Standard','Low'],breakpoints=['wide','medium','narrow'];
 const copy=x=>structuredClone(x);
+// Reduce only the decorative focus ring near viewport edges. The target mesh
+// and command label remain unchanged. Test the real ring vertices in projection.
+export function containedRingScale(geometry,position,scale,camera,w,h){
+ if(!(scale>0)||!camera||!(w>0&&h>0))return 0;
+ const fits=k=>{
+  const a=geometry.positions;
+  for(let i=0;i<a.length;i+=3){
+   const p=project([position[0]+a[i]*k,position[1]+a[i+1]*k,position[2]+a[i+2]*k],camera,w,h);
+   if(!p||p.x<.025||p.x>.975||p.y<.025||p.y>.975)return false;
+  }return true;
+ };
+ if(fits(scale))return scale;
+ let low=0,high=scale;
+ for(let i=0;i<12;i++){const mid=(low+high)/2;if(fits(mid))low=mid;else high=mid;}
+ return low;
+}
 const pose=o=>({position:o.position.slice(),rotation:o.rotation.slice(),scale:o.scale});
 const duration=s=>s?.idleMotion==='title'?Infinity:s?.jump?.duration??s?.combat?.compiled?.duration??0;
 const finalTime=s=>s?.idleMotion==='title'?0:duration(s);
@@ -86,7 +102,7 @@ export function createStageCore(canvas,options={},factories=[]){
   const ts=f?.transforms??source.objects.map(pose);
   const selected=focus&&source.focusTargets?.[focus];
   if(selected?.offset){const i=source.objects.findIndex(o=>o.name===selected.object);if(i>=0)ts[i]={...ts[i],position:ts[i].position.map((v,j)=>v+selected.offset[j])};}
-  if(ring!==null){const i=source.objects.findIndex(o=>o.name===source.focusTargets[focus].object);const p=ts[i];ts.push({...pose(shown.objects[ring]),position:p.position.slice(),scale:p.scale>0?shown.objects[ring].scale*p.scale/(Math.abs(source.objects[i].scale)||1):0});}
+  if(ring!==null){const i=source.objects.findIndex(o=>o.name===source.focusTargets[focus].object);const p=ts[i];ts.push({...pose(shown.objects[ring]),position:p.position.slice(),scale:containedRingScale(shown.objects[ring].geometry,p.position,p.scale>0?shown.objects[ring].scale*p.scale/(Math.abs(source.objects[i].scale)||1):0,camera(),width,height)});}
   renderer.setTransforms(ts);
   fallback();notify();
  }
