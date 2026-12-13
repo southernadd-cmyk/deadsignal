@@ -307,3 +307,65 @@ html.reduce-motion .panel .act{transition:none}
     font-size:1rem;line-height:1.25;padding:4px 5px;background:#08141a;
   }
 }
+
+/* Opening transmissions have their own reading-first cockpit composition.
+   Keep narrative in the mission computer, not over the camera. */
+.layout[data-screen='opening'][data-reader='false'] .opening-progress {
+  color:var(--muted); margin:0 0 .6em; font-weight:700;
+}
+.layout[data-screen='opening'][data-reader='false'] .opening-narrative {
+  color:var(--text); font-size:1.15rem; line-height:1.45;
+  margin:0; overflow-wrap:anywhere; white-space:normal;
+}
+.layout[data-screen='opening'][data-reader='false'] #screen-body {
+  padding:12px 16px!important;
+}
+@media (min-height:561px) {
+  .layout[data-screen='opening'][data-reader='false'] {
+    grid-template-rows:auto minmax(0,1fr) auto!important;
+  }
+  .layout[data-screen='opening'][data-reader='false'].no-hud {
+    grid-template-rows:minmax(0,1fr) auto!important;
+  }
+  .layout[data-screen='opening'][data-reader='false'] .topbar {
+    min-height:0; padding:6px 12px;
+  }
+  .layout[data-screen='opening'][data-reader='false'] .brand {
+    display:flex; flex-direction:row; align-items:center; gap:12px;
+    width:auto; border:0; padding:0;
+  }
+  .layout[data-screen='opening'][data-reader='false'] .topbar {
+    grid-template-columns:minmax(0,1fr);
+  }
+  .layout[data-screen='opening'][data-reader='false'] .panel .console-head {
+    display:none;
+  }
+  .layout[data-screen='opening'][data-reader='false'] .panel .menu {
+    flex:none; grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-template-rows:minmax(76px,auto)!important;
+  }
+  .layout[data-screen='opening'][data-reader='false'] .panel .menu .act {
+    min-height:76px; font-size:1rem;
+  }
+  .layout[data-screen='opening'][data-reader='false'] .panel .menu .act-label {
+    font-size:1.15rem;
+  }
+  .layout[data-screen='opening'][data-reader='false'] .scene-overlay,
+  .layout[data-screen='opening'][data-reader='false'] #scene-dialogue {
+    display:none!important;
+  }
+}
+@media (min-width:1101px) and (min-height:561px) {
+  .layout[data-screen='opening'][data-reader='false'] {
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  }
+}
+@media (max-width:1100px) and (min-height:561px) {
+  .layout.has-3d[data-screen='opening'][data-reader='false'][data-display='scene'] {
+    grid-template-areas:'top' 'scene' 'main' 'panel';
+    grid-template-rows:auto minmax(0,1fr) minmax(0,1.4fr) auto!important;
+  }
+  .layout.has-3d[data-screen='opening'][data-reader='false'][data-display='scene']>.main {
+    display:flex!important;
+  }
+}
