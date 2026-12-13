@@ -6,6 +6,7 @@ import './ui/encounter-theatre.css';
 import './ui/title-theatre.css';
 import './ui/bridge-theatre.css';
 import './ui/navigation-theatre.css';
+import './ui/crew-theatre.css';
 import { App } from './ui/app';
 import { setupScreen, titleScreen } from './ui/screens/system';
 import { registerGame } from './ui/screens/game';

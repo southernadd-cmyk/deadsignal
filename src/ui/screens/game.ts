@@ -550,7 +550,8 @@ export function powerEffect(s: GameState, id: string, n: number): string {
 function crewScreen(app: App): ScreenView {
   const s = session!.state;
   const members = s.crew.filter((c) => c.status !== 'dead');
-  const open = app.openGroups[0]?.startsWith('cr-') ? app.openGroups[0].slice(3) : null;
+  const open = members.find(c => app.openGroups[0] === `cr-${c.id}`)?.id ?? null;
+  if (open) app.ui.crewSel = open;
   const sel = open ?? (app.ui.crewSel as string) ?? members[0]?.id;
   const cur = s.crew.find((c) => c.id === sel) ?? members[0];
   const menu: MenuNode[] = members.map((c) => {
@@ -590,7 +591,7 @@ function crewScreen(app: App): ScreenView {
       if (session!.dispatch({ type: 'TALK', crewId: c.id })) {
         app.go(() => ({
           id: 'crew-talk', title: c.name, backdrop: 'deep_space',
-          body: boxes(session!.state, talk.lines),
+          body: `<section class="crew-conversation">${img(c.portrait, c.name, 'crew-conversation-portrait')}<div class="crew-words">${boxes(session!.state, talk.lines)}</div></section>`,
           menu: [action('talk-continue', 'Continue', () => setView(app, 'crew'))],
         }));
       }
@@ -607,15 +608,16 @@ function crewScreen(app: App): ScreenView {
   return {
     id: 'game-crew',
     title: 'Crew',
+    menuTitle: 'Speak to a crew member',
     ...common(s),
     backdrop: 'deep_space',
     body: `
       <p class="station-brief"><strong>Crew:</strong> ${s.crew.filter(c => c.status === "ok").length} conscious, ${s.crew.filter(c => c.status === "down").length} incapacitated, ${s.crew.filter(c => c.status === "dead").length} dead.</p>
       <p class="station-guide">Each station gives its crew member's skill bonus to that system: Bridge (pilot: evasion), Weapons (gunner: +1 weapon damage at gunnery 2), Engines, Shields, Medbay (medic). Fatigue 4+ turns skill bonuses off. Incapacitated crew must be treated within 3 combat rounds or 2 jumps.</p>
-      ${cur ? crewCard(cur, true) : ''}
-      ${rel ? `<h2 class="h-small">${esc(cur!.name.split(' ')[0])}'s trust</h2>${rel}` : ''}
+      ${cur ? `<section class="crew-feature">${crewCard(cur, true)}</section>` : '<p>No surviving crew members.</p>'}
+      <section class="crew-dossier">${rel ? `<h2 class="h-small">${esc(cur!.name.split(' ')[0])}'s trust</h2>${rel}` : ''}
       <h2 class="h-small">Whole crew</h2>
-      ${s.crew.map((c) => crewCard(c)).join('')}`,
+      ${s.crew.map((c) => crewCard(c)).join('')}</section>`,
     menu,
   };
 }

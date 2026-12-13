@@ -51,6 +51,13 @@ for (const v of [{width:1440,height:900,textSize:18},{width:1024,height:768,text
       await twoSwitch(page,id);
       await expect(page.locator('#layout')).toHaveAttribute('data-screen',screen);
       if(screen==='game-nav') await expect(page.locator('#layout')).toHaveClass(/navigation-theatre/);
+      if(screen==='game-crew') {
+        await expect(page.locator('#layout')).toHaveClass(/crew-theatre/);
+        await expect(page.locator('.crew-feature .portrait')).toBeVisible();
+        await expect(page.locator('.topbar,.panel,.vs-head')).toHaveCount(0);
+        const portrait = page.locator('.crew-feature .portrait');
+        expect(await portrait.evaluate(e => e.getBoundingClientRect().width)).toBeGreaterThan(64);
+      }
       await inspect(page,screen);
       await twoSwitch(page,'__reader-open');
       await expect(page.locator('.reader-sheet')).toBeVisible();
