@@ -185,12 +185,12 @@ export const titleScreen: ScreenFn = (app) => {
       action('title-new', 'New expedition', () => hooks.newRun?.(app), {
         enabled: !!hooks.newRun,
         disabledReason: notYet,
-        description: 'Choose difficulty and launch.',
+        description: 'Begin a new voyage.',
       }),
       action('title-tutorial', 'Tutorial', () => hooks.tutorial?.(app), {
         enabled: !!hooks.tutorial,
         disabledReason: notYet,
-        description: 'A guided first voyage. Does not touch your expedition save.',
+        description: 'Learn to command the Wayfarer.',
       }),
       action('title-settings', 'Accessibility and settings', () => app.go(settingsScreen(titleScreen))),
       action('title-credits', 'Credits', () => app.go(creditsScreen)),

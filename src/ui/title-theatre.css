@@ -43,3 +43,64 @@ html.hc .title-theatre .act:is(.is-scan-focus,:focus-visible){background:#ff0!im
 @media(max-width:1100px){.title-story{width:75%}.title-navigation #menu{grid-template-columns:repeat(3,minmax(0,1fr))}.title-masthead span:last-child{display:none}}
 @media(max-width:600px){#layout.title-theatre{padding:0 6px 4px;grid-template-rows:30px minmax(0,1fr) auto}.title-masthead{font-size:10px;letter-spacing:0}.title-story{width:100%;padding:6px 8px;align-self:center}.title-vignette{background:#08091188}.title-caption{display:none}.title-theatre .title-art{height:70px}.title-story #screen-body>p:not(.tagline),.title-theatre .expedition-summary{display:none}.title-story #screen-body>p.tagline{font-size:.85rem}.title-navigation #menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.title-navigation #menu>.act{padding:4px 8px}.title-navigation .act-label{font-size:16px}.title-navigation .act-desc,.title-navigation .act-reason{display:none}.title-footer #scanbar .act-label{font-size:16px}.title-footer .mode-line{font-size:11px}.title-footer #scanbar{gap:4px}}
 @media(max-height:560px){.title-story #screen-body>p:not(.tagline),.title-theatre .expedition-summary{display:none}.title-theatre .title-art{height:64px}.title-story{padding:4px 8px}.title-navigation .act-desc{display:none}}
+
+/* Opening composition: a poster and a vertical game menu, not a command deck.
+   Keep the full semantic introduction for the reading station. */
+#layout.title-theatre{grid-template-areas:none;grid-auto-columns:0;grid-auto-flow:row;grid-template-rows:42px minmax(0,1fr) 72px;padding:0 20px 8px}
+#layout.title-theatre>.title-masthead{grid-row:1;grid-column:1/-1;border:0;letter-spacing:.18em;font-weight:600;color:#e7d9cc}
+#layout.title-theatre>.title-visual{grid-row:1/4;grid-column:1/-1;margin:0 -20px -8px}
+.title-theatre .title-vignette{background:linear-gradient(90deg,#080911fc 0%,#080911e8 25%,#0809119c 47%,transparent 75%),linear-gradient(0deg,#080911 0%,#08091126 24%,transparent 70%,#080911b8 100%)}
+#layout.title-theatre>.title-story{grid-row:2;grid-column:1/-1;align-self:start;width:49%;padding:16px 12px 0 36px;overflow:visible;z-index:2}
+.title-theatre .title-art{height:clamp(90px,19vh,190px)}
+.title-theatre .title-story #screen-body{gap:6px}
+.title-theatre .title-story #screen-body>p:not(.tagline){display:none}
+.title-theatre .title-story #screen-body>p.tagline{font-size:.94rem;line-height:1.2;font-weight:500;letter-spacing:.02em}
+.title-theatre .expedition-summary{background:none;border:0;border-left:2px solid #b8adee88;border-radius:0;margin:8px 0 0;padding:0 10px}
+.title-theatre .expedition-summary h2{font-size:.59rem;margin:0 0 2px;color:#b8adee}
+.title-theatre .expedition-summary p{font-size:.7rem;line-height:1.15;margin:0 0 4px;color:#ddd5e5}
+#layout.title-theatre>.title-navigation{grid-row:2/4;grid-column:1/-1;align-self:end;justify-self:start;width:100%;z-index:3;background:none;border:0;padding:0;pointer-events:none;gap:8px}
+.title-theatre .title-navigation #menu{width:46%;margin:0 0 0 36px;display:grid;grid-template-columns:minmax(0,1fr);gap:5px;pointer-events:auto}
+.title-theatre .title-navigation #menu>.act{border:0;border-left:4px solid #b8adee;border-radius:0 3px 3px 0;background:linear-gradient(90deg,#302640e8,#12101c70);min-height:64px;padding:8px 16px;box-shadow:none}
+.title-theatre .title-navigation #menu>.act[data-id="title-new"],.title-theatre .title-navigation #menu>.act[data-id="title-continue"]:not([aria-disabled="true"]){border-left-color:#ffc780}
+.title-theatre .title-navigation #menu>.act[aria-disabled="true"]{border-left:4px solid #6e657e;background:#11111b99;opacity:.8}
+.title-theatre .title-navigation .act-label{font-size:1.03rem;font-weight:650;letter-spacing:.04em}
+.title-theatre .title-navigation .act-desc,.title-theatre .title-navigation .act-reason{display:none}
+.title-theatre .title-navigation .act-arrow{color:#b8adee}
+.title-theatre .title-navigation .act:is(.is-scan-focus,:focus-visible) .act-arrow{color:#18101d}
+.title-theatre .title-footer{pointer-events:auto;width:100%;background:#080911e8}
+.title-theatre .title-footer #scanbar{border:0}
+.title-theatre .title-caption{bottom:90px;right:4%;border:0;letter-spacing:.15em;color:#e3d6c3}
+@media(min-width:1101px) and (max-height:800px){
+ #layout.title-theatre>.title-story{padding:8px 12px 0 24px;width:52%}
+ .title-theatre .title-art{height:clamp(74px,13vh,116px)}
+ .title-theatre .title-navigation #menu{margin-left:24px;width:48%;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .title-theatre .title-navigation #menu>.act[data-id="title-continue"]{grid-column:1/-1}
+}
+@media(max-width:1100px){
+ #layout.title-theatre>.title-story{width:67%;padding:12px 12px 0 18px}
+ .title-theatre .title-art{height:clamp(78px,14vh,130px)}
+ .title-theatre .title-navigation #menu{width:62%;margin-left:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .title-theatre .title-navigation #menu>.act[data-id="title-continue"]{grid-column:1/-1}
+}
+@media(max-width:600px){
+ #layout.title-theatre{grid-template-rows:30px minmax(0,1fr) 72px;padding:0 6px 4px}
+ #layout.title-theatre>.title-visual{margin:0 -6px -4px}
+ #layout.title-theatre>.title-story{width:100%;padding:10px 6px 0}
+ .title-theatre .title-art{height:clamp(70px,15vh,112px)}
+ .title-theatre .title-vignette{background:linear-gradient(0deg,#080911f5 5%,#08091150 70%,#0809119c)}
+ .title-theatre .title-story #screen-body>p.tagline{font-size:16px}
+ .title-theatre .title-navigation #menu{width:100%;margin:0;gap:4px}
+ .title-theatre .title-navigation #menu>.act{padding:6px 10px;min-height:64px}
+ .title-theatre .title-navigation .act-label{font-size:16px}
+ .title-theatre .title-footer{width:100%}
+}
+@media(max-height:560px){
+ #layout.title-theatre>.title-story{padding-top:0}
+ .title-theatre .title-art{height:64px}
+ .title-theatre .title-navigation #menu{width:100%;margin:0;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .title-theatre .title-navigation #menu>.act[data-id="title-continue"]{grid-column:auto}
+ .title-theatre .expedition-summary{display:none}
+}
+html.hc .title-theatre .title-navigation{background:transparent}
+html.hc .title-theatre .title-navigation #menu>.act{background:#000!important;border:2px solid #fff}
+html.hc .title-theatre .title-navigation #menu>.act:is(.is-scan-focus,:focus-visible){background:#ff0!important;color:#000!important}
