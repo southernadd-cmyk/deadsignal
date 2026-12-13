@@ -728,3 +728,27 @@ html.hc .layout[data-reader='false'][data-screen='settings'] .settings-brief {
     min-height:0!important;height:100%;max-height:100%;margin:0;
   }
 }
+
+
+/* UI01: Ad Astra cockpit materials. Paint only; preserve fixed-screen geometry. */
+html:not(.hc) .layout {background:radial-gradient(ellipse at 50% 0%,#172a33,#071117 45%,#03080c)}
+html:not(.hc) .layout .bezel {border-color:#38535c;border-radius:8px;box-shadow:inset 0 1px 0 #90b4bd22,0 4px 12px #0007}
+html:not(.hc) .layout .topbar {background:linear-gradient(110deg,#0c1c24,#071117 62%,#0d2027);border-bottom-color:#47626a}
+html:not(.hc) .topbar .brand b {color:#f3eee3;letter-spacing:.055em}
+html:not(.hc) .topbar .brand span {color:#89d5ce}
+html:not(.hc) .topbar .gauge,html:not(.hc) .topbar .counter {background:linear-gradient(145deg,#12252d,#081318 75%);border:1px solid #35535d;border-radius:5px;box-shadow:inset 0 1px 0 #99bac21a}
+html:not(.hc) .topbar .gauge .segs {border-radius:2px}
+html:not(.hc) .scene-zone {border-color:#47717a}
+html:not(.hc) .scene-frame::before {border-color:#7bbfc733;border-radius:5px}
+html:not(.hc) .layout .main {background:#08171e}
+html:not(.hc) .layout .vs-head {background:linear-gradient(100deg,#19333d,#0c2028 72%);border-bottom:1px solid #42616a}
+html:not(.hc) .layout .screen-body {background:linear-gradient(125deg,#0d2028,#071319)}
+html:not(.hc) .layout .panel {background:linear-gradient(180deg,#0e2028,#071218)}
+html:not(.hc) .panel .console-head {background:transparent;border-color:#29454f}
+html:not(.hc) .panel .menu .act,html:not(.hc) .panel .scanbar .act {background:linear-gradient(135deg,#203740,#0c1d25 65%);border:1px solid #4a6872;border-radius:7px;box-shadow:inset 0 1px 0 #b8d8dd20,0 2px 4px #0005}
+html:not(.hc) .panel .act .act-label {color:#f3f3e9}
+html:not(.hc) .panel .act .act-desc {color:#c5d5d8}
+html:not(.hc) .panel .act[aria-disabled="true"] {background:#111d23;border-color:#37464c}
+html:not(.hc) .panel .act[aria-disabled="true"] .act-label {color:#aebdc0}
+html:not(.hc) .panel .act.is-scan-focus,html:not(.hc) .panel .act:focus-visible {background:linear-gradient(135deg,#ffe7a4,#ffc966);border-color:#fff0b5;outline:4px solid #ffdf85;outline-offset:-4px;box-shadow:inset 0 0 0 6px #5a401b,0 0 10px #e8ad4640;color:#11160e}
+html:not(.hc) .panel .act.is-scan-focus :is(.act-label,.act-desc),html:not(.hc) .panel .act:focus-visible :is(.act-label,.act-desc) {color:#182016}
