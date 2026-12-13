@@ -2,6 +2,7 @@ import {newGame} from '../../src/engine/game';
 import {makeCrew} from '../../src/content/crew';
 import {AAPA_EPISODES} from '../../src/engine/episodeGraph';
 import {cinematicDescriptor} from '../../src/engine/cinematic';
+import {shotPortraitCount} from '../../src/presentation3d/character-montage';
 import {createCinematicStillService} from '../../src/presentation3d/cinematic-stills';
 
 const service=createCinematicStillService(document,'./');
@@ -36,7 +37,7 @@ async function render(id:string){
  const colours=new Set<number>();
  for(let i=0;i<pixels.length;i+=64)colours.add((pixels[i]<<16)|(pixels[i+1]<<8)|pixels[i+2]);
  bitmap.close();
- return {id,bytes:Array.from(bytes),alt:still.alt,width:canvas.width,height:canvas.height,
+ return {id,shot:d.art.shot,portraitCount:shotPortraitCount(d.art.shot,d.cast.length),bytes:Array.from(bytes),alt:still.alt,width:canvas.width,height:canvas.height,
   missing:still.missingPortraits,duration,colours:colours.size,cacheHit:hit===still,
   unchanged:JSON.stringify(s)===before,cacheSize:service.size,cacheBytes:service.bytes};
 }
