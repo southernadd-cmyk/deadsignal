@@ -476,7 +476,8 @@ function shipScreen(app: App): ScreenView {
     ...common(s),
     backdrop: 'deep_space',
     body: `
-      <p>Power comes from the reactor (capacity ${reactorCapacity(s)}: 6 when intact, 4/2/0 when damaged${reactorBonus(s) || upgradeOf(s, 'reactor_cap') ? `, +1 from ${upgradeOf(s, 'reactor_cap')!.name} only at full integrity` : ''}). Systems only work with power. Changing power outside combat is free. Repairs restore system integrity; hull is repaired at docks.</p>
+      <p class="station-brief"><strong>Reactor:</strong> ${powerUsed(s)}/${reactorCapacity(s)} power used, ${freePower(s)} free. <strong>Spare parts:</strong> ${s.inventory.parts}. ${hazards.length ? `<strong>Hazards:</strong> ${hazards.length}.` : "No active fires or breaches."}</p>
+      <p class="station-guide">Power comes from the reactor (capacity ${reactorCapacity(s)}: 6 when intact, 4/2/0 when damaged${reactorBonus(s) || upgradeOf(s, 'reactor_cap') ? `, +1 from ${upgradeOf(s, 'reactor_cap')!.name} only at full integrity` : ''}). Systems only work with power. Changing power outside combat is free. Repairs restore system integrity; hull is repaired at docks.</p>
       ${cutaway(s)}
       ${systemsTable(s)}
       <p>Spare parts: ${s.inventory.parts}. Free reactor power: ${freePower(s)}.</p>
@@ -577,7 +578,8 @@ function crewScreen(app: App): ScreenView {
     ...common(s),
     backdrop: 'deep_space',
     body: `
-      <p>Each station gives its crew member's skill bonus to that system: Bridge (pilot: evasion), Weapons (gunner: +1 weapon damage at gunnery 2), Engines, Shields, Medbay (medic). Fatigue 4+ turns skill bonuses off. Incapacitated crew must be treated within 3 combat rounds or 2 jumps.</p>
+      <p class="station-brief"><strong>Crew:</strong> ${s.crew.filter(c => c.status === "ok").length} conscious, ${s.crew.filter(c => c.status === "down").length} incapacitated, ${s.crew.filter(c => c.status === "dead").length} dead.</p>
+      <p class="station-guide">Each station gives its crew member's skill bonus to that system: Bridge (pilot: evasion), Weapons (gunner: +1 weapon damage at gunnery 2), Engines, Shields, Medbay (medic). Fatigue 4+ turns skill bonuses off. Incapacitated crew must be treated within 3 combat rounds or 2 jumps.</p>
       ${cur ? crewCard(cur, true) : ''}
       ${rel ? `<h2 class="h-small">${esc(cur!.name.split(' ')[0])}'s trust</h2>${rel}` : ''}
       <h2 class="h-small">Whole crew</h2>
