@@ -508,3 +508,45 @@ html.reduce-motion .panel .act{transition:none}
     grid-template-areas:'heading telemetry' 'camera camera';
   }
 }
+
+/* DSUI04: give the desktop mission computer a readable tactical briefing.
+   Keep the full semantic report in the DOM and in the paginated reader.
+   The primary camera is unchanged on compact viewports. */
+@media (min-width:1101px) and (min-height:561px) {
+  .layout.has-3d[data-reader='false']:is([data-screen='game-bridge'],[data-screen='game-combat'],[data-screen='game-nav']) {
+    grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+  }
+  .layout.has-3d[data-reader='false']:is([data-screen='game-bridge'],[data-screen='game-combat'],[data-screen='game-nav']) .vs-head {
+    flex-direction:row; align-items:center; padding:5px 10px;
+  }
+  .layout.has-3d[data-reader='false']:is([data-screen='game-bridge'],[data-screen='game-combat'],[data-screen='game-nav']) .vs-head .view-kicker {
+    display:none;
+  }
+  .layout.has-3d[data-reader='false']:is([data-screen='game-bridge'],[data-screen='game-combat'],[data-screen='game-nav']) #screen-body {
+    padding:6px 12px!important; font-size:1rem; line-height:1.3;
+  }
+  .layout.has-3d[data-reader='false']:is([data-screen='game-bridge'],[data-screen='game-combat'],[data-screen='game-nav']) #screen-body :is(.h-small,.tag) {
+    font-size:.85rem; letter-spacing:0;
+  }
+  .layout.has-3d[data-reader='false'][data-screen='game-combat'] .battlefield {
+    display:flex; flex-direction:column; gap:4px; margin:0;
+  }
+  .layout.has-3d[data-reader='false'][data-screen='game-combat'] .battlefield :is(.plan,.telegraph) {
+    margin:0; padding:5px 8px; min-width:0;
+  }
+  .layout.has-3d[data-reader='false'][data-screen='game-combat'] .battlefield :is(h2,ol,ul,p) {
+    margin:2px 0;
+  }
+  .layout.has-3d[data-reader='false'][data-screen='game-bridge'] .bridge-view {
+    display:flex; flex-direction:column; gap:4px;
+  }
+  .layout.has-3d[data-reader='false'][data-screen='game-bridge'] .mfd-grid {
+    order:-1; display:flex; flex-direction:column; gap:4px;
+  }
+  .layout.has-3d[data-reader='false'][data-screen='game-bridge'] .mfd-grid .mfd {
+    margin:0; padding:5px 8px;
+  }
+  .layout.has-3d[data-reader='false'][data-screen='game-bridge'] .mfd-grid .mfd p {
+    margin:3px 0;
+  }
+}
