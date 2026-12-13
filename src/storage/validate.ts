@@ -14,6 +14,7 @@ import { SECTORS } from '../content/sectors';
 import { CAMPAIGN, CAMPAIGN_ORDER, ENDING_VARIANTS } from '../content/campaign';
 import { MAX_POWER, POWERED, SKILLS, STATIONS, SYSTEM_IDS, type GameState } from '../engine/types';
 
+import { OPPORTUNITY_KINDS, opportunityRule } from '../engine/storyDispatch';
 import { HISTORY_KINDS } from '../engine/storyHistory';
 
 class Bad extends Error {}
@@ -334,6 +335,23 @@ export function deepValidate(x: unknown): string | null {
       oneOf(e.kind,HISTORY_KINDS,p+'.kind');
       for(const k of ['subject','detail','node']) str(e[k],p+'.'+k);
       int(e.turn,p+'.turn',0,s.turn as number);
+    });
+    const dispatch = obj(s.storyDispatch, 'storyDispatch');
+    int(dispatch.version, 'storyDispatch.version', 1, 1);
+    const historyEvents = (x as GameState).storyHistory.events;
+    const cursor = int(dispatch.cursor, 'storyDispatch.cursor', historyEvents.length, historyEvents.length);
+    const sources = new Set<number>();
+    arr(dispatch.opportunities, 'storyDispatch.opportunities').forEach((raw,i)=>{
+      const p = 'storyDispatch.opportunities['+i+']';
+      const o = obj(raw,p);
+      const seq = int(o.sourceSequence,p+'.sourceSequence',1,cursor);
+      if(sources.has(seq))fail(p,'duplicate source event');
+      sources.add(seq);
+      const kind=oneOf(o.kind,OPPORTUNITY_KINDS,p+'.kind');
+      if(opportunityRule(historyEvents[seq-1])?.kind!==kind)fail(p,'source event does not match opportunity');
+      const due=int(o.dueJump,p+'.dueJump',0);
+      const status=oneOf(o.status,['pending','ready','consumed'] as const,p+'.status');
+      if(status!=='pending'&&due>(x as GameState).stats.jumps)fail(p,'premature readiness');
     });
     const voice = obj(s.voice, 'voice');
     for (const part of ['n', 'at'] as const) {
