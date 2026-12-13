@@ -79,3 +79,25 @@ html.hc .combat-theatre .act:is(.is-scan-focus,:focus-visible){background:#ff0!i
  .combat-theatre .combat-brief .battlefield .slots li{font-size:14px;line-height:1.1}
  .combat-theatre .combat-brief .battlefield .telegraph{margin:0}
 }
+
+/* Replay has its own measured grid, rather than competing with a flex camera.
+   Reclaim briefing space while replay telemetry is active; controls stay put. */
+#layout.combat-theatre .scene-frame:has(#combat-hud:not([hidden])){
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+ grid-template-rows:auto minmax(0,1fr) auto;
+ grid-template-areas:"heading telemetry" "camera camera" "caption caption";
+}
+#layout.combat-theatre .scene-frame:has(#combat-hud:not([hidden])) #scene-canvas{grid-area:camera;height:100%;min-height:0}
+#layout.combat-theatre .scene-frame:has(#combat-hud:not([hidden])) .scene-overlay{grid-area:heading;position:static;width:auto;min-width:0}
+#layout.combat-theatre .scene-frame:has(#combat-hud:not([hidden])) #combat-hud{grid-area:telemetry;position:static;width:auto;min-width:0}
+#layout.combat-theatre .scene-frame:has(#combat-hud:not([hidden])) #scene-dialogue{grid-area:caption;position:static;max-height:22%}
+@media(min-height:561px) and (max-width:1100px){
+ #layout.combat-theatre.has-3d:has(#combat-hud:not([hidden])){grid-template-rows:38px minmax(180px,1fr) 32px auto}
+ #layout.combat-theatre:has(#combat-hud:not([hidden])) .combat-brief{padding:0;border:0;overflow:visible}
+ #layout.combat-theatre:has(#combat-hud:not([hidden])) .combat-brief #screen-title{margin:4px 8px;font-size:16px;line-height:1.2}
+ #layout.combat-theatre:has(#combat-hud:not([hidden])) .combat-brief #screen-body{display:none}
+}
+@media(min-height:561px) and (max-width:600px){
+ #layout.combat-theatre.has-3d:has(#combat-hud:not([hidden])){grid-template-rows:30px minmax(180px,1fr) 32px auto}
+ #layout.combat-theatre .scene-frame:has(#combat-hud:not([hidden])){grid-template-rows:auto minmax(0,1fr);grid-template-areas:"heading telemetry" "camera camera"}
+}
