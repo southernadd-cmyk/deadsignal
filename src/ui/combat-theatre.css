@@ -1,0 +1,124 @@
+/* Battle theatre: live camera and tactical briefing are separate, not dashboard cards. */
+#layout.combat-theatre{--combat-amber:#ffc780;--combat-violet:#b8adee;display:grid;isolation:isolate;position:relative;width:100%;height:100dvh;overflow:hidden;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:42px minmax(0,1fr) auto;grid-template-areas:none;grid-auto-columns:0;grid-auto-flow:row;gap:0;padding:0 14px 8px;background:#080911;color:#f4effa}
+.combat-theatre>*{min-width:0;min-height:0}
+.combat-masthead{grid-row:1;grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:3px solid #e47779;color:#ffc9c5;font-size:.65rem;letter-spacing:.1em}
+.combat-masthead b{color:var(--combat-amber);font-size:1rem}
+.combat-visual{grid-row:2;grid-column:1;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#332340,#080911 75%)}
+.combat-visual #scene-zone{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;box-shadow:none;background:none;min-height:0;max-height:none;display:flex;flex-direction:column}
+.combat-visual #scene-zone[hidden]{display:none!important}
+.combat-visual .scene-frame{width:100%;height:100%;min-height:0;display:flex;flex-direction:column;position:relative}
+.combat-visual .scene-frame::before,.combat-visual .scene-frame::after{display:none}
+.combat-visual #scene-canvas{position:relative;flex:1;min-height:0;width:100%;height:auto}
+.combat-visual .scene-overlay,.combat-visual #combat-hud,.combat-visual #scene-dialogue{position:relative;inset:auto;flex:none;max-width:100%;margin:0;background:#101020;box-shadow:none}
+.combat-visual :is(.scene-corner-tr,.scene-corner-bl,.scene-topline,.scene-bottomline){display:none}
+.combat-brief{grid-row:2;grid-column:2;z-index:2;min-height:0;overflow:hidden;padding:10px 16px;background:#101020;border-left:4px solid #b8adee}
+.combat-brief #screen-title{font-size:1.05rem;color:var(--combat-amber);margin:0 0 5px}
+.combat-brief #screen-body{min-height:0;overflow:hidden}
+.combat-contact h2{font-size:1.2rem;color:#ffc9c5;margin:0 0 4px}
+.combat-contact p{font-size:.85rem;line-height:1.2;margin:3px 0}
+.combat-brief .battlefield{display:flex;flex-direction:column;gap:5px;background:none;border:0;box-shadow:none;padding:0;margin:6px 0}
+.combat-brief .battlefield :is(.plan,.telegraph){background:none;border:0;padding:4px 0;margin:0}
+.combat-brief .battlefield h2{font-size:.85rem;color:var(--combat-amber);margin:0 0 3px}
+.combat-brief .battlefield :is(ul,ol){margin:0;padding-left:1.25em;font-size:.83rem;line-height:1.2}
+.combat-brief .battlefield li{margin:2px 0}
+.combat-brief .battlefield .telegraph li:not(.now){color:#d4c9ec}
+.combat-brief .battlefield .projection{font-size:.8rem;margin:4px 0;color:#f4effa}
+.combat-brief .bf-ships,.combat-brief .combat-grid,.combat-brief .viewport,.combat-brief #screen-body>.dialogue{display:none}
+.combat-brief #screen-body>:not(.combat-contact):not(.battlefield):not(.doctrine){display:none}
+.combat-theatre:not(.has-3d) .combat-visual{display:none}
+.combat-theatre:not(.has-3d) .combat-brief{grid-column:1/-1}
+.combat-theatre:not(.has-3d) .combat-brief .bf-ships{display:flex;max-height:160px;overflow:hidden}
+.combat-orders{grid-row:3;z-index:3;display:flex;flex-direction:column;gap:4px;min-height:0;background:#080911;border-top:4px solid var(--combat-violet);padding:5px 0 0}
+.combat-orders h2{font-size:.72rem;line-height:1.1;margin:0;padding-left:12px;border-left:10px solid var(--combat-amber);color:var(--combat-amber);letter-spacing:.1em;text-transform:uppercase}
+.combat-orders #menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.combat-orders #menu>.act{min-height:64px;min-width:0;height:auto;max-height:none;display:flex;align-items:center;padding:6px 12px;gap:6px;background:#201b35;border:1px solid #8877b9;border-radius:4px 20px 20px 4px;color:#f4effa;box-shadow:none}
+.combat-orders .act-marker{display:none}
+.combat-orders .act-label{font-size:.86rem;line-height:1.15;color:inherit}
+.combat-orders .act-desc,.combat-orders .act-reason{font-size:.67rem;line-height:1.15;color:#e0d5ef}
+.combat-orders #menu>.act[aria-disabled=true]{opacity:.75;border-style:dashed}
+.combat-footer #status{display:none!important}
+.combat-footer #scanbar{display:flex;align-items:center;gap:8px;min-height:64px;margin:0;padding:0}
+.combat-footer #scanbar .act{min-height:64px;min-width:0;max-width:none;flex:1;border:1px solid #776a9a;border-radius:24px;background:#151223;color:#f4effa;box-shadow:none;padding:6px 10px}
+.combat-footer .mode-line{flex:1;min-width:0;font-size:.65rem;line-height:1.15;color:#c9c2dc;margin:0}
+.combat-theatre .act:is(.is-scan-focus,:focus-visible){background:var(--combat-amber)!important;color:#18101d!important;outline:3px solid #fff3c7;outline-offset:-4px}
+.combat-theatre .act:is(.is-scan-focus,:focus-visible) :is(.act-label,.act-desc,.act-reason){color:#18101d!important}
+html.hc .combat-theatre{--combat-amber:#ff0;--combat-violet:#fff;background:#000}
+html.hc .combat-theatre :is(.combat-brief,.combat-orders){background:#000}
+html.hc .combat-theatre .act{background:#000!important;color:#fff;border:2px solid #fff}
+html.hc .combat-theatre .act:is(.is-scan-focus,:focus-visible){background:#ff0!important;color:#000!important}
+
+
+
+
+.combat-orders{grid-column:1/-1}
+@media(max-width:1100px){#layout.combat-theatre{grid-template-columns:minmax(0,1fr);grid-template-rows:38px minmax(0,1fr) auto auto}.combat-masthead span:last-child{display:none}.combat-visual{grid-row:2;grid-column:1/-1}.combat-brief{grid-row:3;grid-column:1/-1;border-left:0;padding:5px 10px}.combat-orders{grid-row:4}.combat-brief #screen-body{display:grid;grid-template-columns:1fr 1fr;gap:6px}.combat-brief .battlefield{margin:0}.combat-brief .projection{display:none}.combat-theatre:not(.has-3d) .combat-brief{grid-row:2/4}.combat-theatre:not(.has-3d) .combat-brief #screen-body{display:block}}
+@media(max-width:600px){#layout.combat-theatre{padding:0 6px 4px;grid-template-rows:30px minmax(0,1fr) auto auto}.combat-masthead{font-size:11px}.combat-masthead b{font-size:16px}.combat-brief{padding:3px 5px}.combat-brief #screen-title,.combat-contact h2{font-size:16px}.combat-contact p,.combat-brief .battlefield :is(ul,ol,h2){font-size:14px;line-height:1.15}.combat-brief .battlefield .slots li{padding:0}.combat-brief .battlefield :is(.plan,.telegraph){padding:0}.combat-orders #menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.combat-orders #menu>.act{padding:4px 8px}.combat-orders .act-label,.combat-footer #scanbar .act-label{font-size:16px}.combat-orders .act-desc,.combat-orders .act-reason{display:none}.combat-footer .mode-line{font-size:11px}.combat-footer #scanbar{gap:4px}.combat-visual #scene-dialogue{display:none!important}}
+@media(max-height:560px){.combat-visual,.combat-brief{display:none!important}.combat-orders{grid-row:2/-1;align-self:center}.combat-orders .act-desc{display:none}}
+
+/* Enemy intelligence belongs on the tactical briefing, not in a hidden card. */
+.combat-brief .doctrine{display:block;border-top:1px solid #8877b9;padding:6px 0;margin:4px 0;font-size:.76rem;line-height:1.2;color:#f4effa}
+.combat-brief .doctrine p{margin:3px 0}
+.combat-brief .doctrine strong{color:var(--combat-amber)}
+@media(max-width:1100px){.combat-brief .doctrine{grid-column:1/-1}.combat-brief .doctrine p:not(:has(strong)){display:none}}
+@media(max-width:600px){.combat-brief .doctrine{font-size:14px}.combat-brief .doctrine p:first-child,.combat-brief .doctrine p:nth-child(2){display:none}.combat-brief .battlefield .telegraph li:not(.now){display:none}}
+
+/* Explicit bounded tracks: auto briefing/command rows must not consume the camera.
+   On compact screens detailed intelligence remains in the switch reader. */
+@media(min-height:561px) and (max-width:1100px){
+ #layout.combat-theatre.has-3d{grid-template-rows:38px minmax(100px,1fr) minmax(0, min(23vh,180px)) auto}
+ .combat-theatre .combat-visual{min-height:100px}
+ .combat-theatre .combat-brief{min-height:0;max-height:100%;overflow:hidden}
+ .combat-theatre .combat-brief #screen-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px}
+ .combat-theatre .combat-brief .doctrine{display:none}
+ .combat-theatre .combat-brief .battlefield .telegraph li:not(.now){display:none}
+ .combat-theatre .combat-orders .act-desc,.combat-theatre .combat-orders .act-reason{display:none}
+}
+@media(min-height:561px) and (max-width:600px){
+ #layout.combat-theatre.has-3d{grid-template-rows:30px minmax(100px,1fr) minmax(0, min(23vh,165px)) auto}
+ .combat-theatre .combat-brief .battlefield .slots{margin:0;padding-left:12px}
+ .combat-theatre .combat-brief .battlefield .slots li{font-size:14px;line-height:1.1}
+ .combat-theatre .combat-brief .battlefield .telegraph{margin:0}
+}
+
+/* Replay has its own measured grid, rather than competing with a flex camera.
+   Reclaim briefing space while replay telemetry is active; controls stay put. */
+#layout.combat-theatre .scene-frame:has(#combat-hud:not([hidden])){
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+ grid-template-rows:auto minmax(0,1fr) auto;
+ grid-template-areas:"heading telemetry" "camera camera" "caption caption";
+}
+#layout.combat-theatre .scene-frame:has(#combat-hud:not([hidden])) #scene-canvas{grid-area:camera;height:100%;min-height:0}
+#layout.combat-theatre .scene-frame:has(#combat-hud:not([hidden])) .scene-overlay{grid-area:heading;position:static;width:auto;min-width:0}
+#layout.combat-theatre .scene-frame:has(#combat-hud:not([hidden])) #combat-hud{grid-area:telemetry;position:static;width:auto;min-width:0}
+#layout.combat-theatre .scene-frame:has(#combat-hud:not([hidden])) #scene-dialogue{grid-area:caption;position:static;max-height:none;min-height:0;height:auto;align-self:stretch}
+@media(min-height:561px) and (max-width:1100px){
+ #layout.combat-theatre.has-3d:has(#combat-hud:not([hidden])){grid-template-rows:38px minmax(180px,1fr) 32px auto}
+ #layout.combat-theatre:has(#combat-hud:not([hidden])) .combat-brief{padding:0;border:0;overflow:visible}
+ #layout.combat-theatre:has(#combat-hud:not([hidden])) .combat-brief #screen-title{margin:4px 8px;font-size:16px;line-height:1.2}
+ #layout.combat-theatre:has(#combat-hud:not([hidden])) .combat-brief #screen-body{display:none}
+}
+@media(min-height:561px) and (max-width:600px){
+ #layout.combat-theatre.has-3d:has(#combat-hud:not([hidden])){grid-template-rows:30px minmax(180px,1fr) 32px auto}
+ #layout.combat-theatre .scene-frame:has(#combat-hud:not([hidden])){grid-template-rows:auto minmax(0,1fr);grid-template-areas:"heading telemetry" "camera camera"}
+}
+
+/* Fixed decision deck: preserve the user's large-text preference and let
+   grid rows grow with wrapped labels instead of creating a scrolling menu. */
+#layout.combat-theatre #menu{overflow:hidden;min-height:0}
+#layout.combat-theatre #menu .act-text{min-width:0;max-width:100%;overflow-wrap:anywhere}
+html.text-large #layout.combat-theatre #menu .act-label,
+html.text-large #layout.combat-theatre #scanbar .act-label{font-size:1rem;line-height:1.12}
+@media(max-width:600px) and (min-height:561px){
+ html.text-large #layout.combat-theatre.has-3d{grid-template-rows:30px minmax(100px,1fr) 32px auto}
+ html.text-large #layout.combat-theatre.has-3d:has(#combat-hud:not([hidden])){grid-template-rows:30px minmax(180px,1fr) 32px auto}
+ html.text-large #layout.combat-theatre.has-3d .combat-brief #screen-body{display:none}
+ html.text-large #layout.combat-theatre #menu>.act{padding:5px 8px}
+}
+
+/* Commands have intrinsic priority over optional briefing space, including
+   after dismissing a confirmation modal with a changed command description. */
+#layout.combat-theatre .combat-orders #menu{flex:0 0 auto;grid-auto-rows:minmax(64px,auto)}
+#layout.combat-theatre .combat-orders h2,
+#layout.combat-theatre .combat-footer{flex:0 0 auto}
+#layout.combat-theatre .combat-orders #hint[hidden]{display:none!important}
+#layout.combat-theatre .combat-orders #hint:not([hidden]){flex:0 0 auto;max-height:3em;overflow:hidden}

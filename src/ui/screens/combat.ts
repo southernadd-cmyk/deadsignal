@@ -177,9 +177,11 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
   return {
     id: 'game-combat',
     title: `Combat — round ${c.round}`,
+    menuTitle: 'Tactical orders',
     status: statusBar(s),
     backdrop: 'nebula',
     body: `
+      <section class="combat-contact"><h2>${esc(e.name)}</h2><p>Enemy hull ${e.hull}/${e.hullMax} · Shield ${e.shield}/${e.shieldMax}</p><p>Wayfarer hull ${sh.hull}/${sh.hullMax} · Shield ${sh.shield}/${shieldCap(s)} · Oxygen ${sh.oxygen}/${sh.oxygenMax}</p></section>
       <div class="battlefield">
         <section class="plan" aria-label="Your plan"><h2 class="h-small">Your plan: ${cpUsed(c)}/${CP_PER_ROUND} command points</h2><ol class="slots">${slots.join('')}</ol></section>
         <section class="telegraph intent" aria-label="Enemy intent"><h2 class="h-small">Enemy intent</h2><ul>${intentHtml}</ul></section>
@@ -190,6 +192,7 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
         </div>
         <p class="projection" aria-hidden="true">${projLine}</p>
       </div>
+      <div class="doctrine"><p><strong>Doctrine.</strong> ${esc(doctrine)}</p><p><strong>Moves:</strong> ${esc(moves)}.</p><p><strong>Counterplay:</strong> ${esc(def.counterplay)}</p>${c.intent.reason ? `<p class="note">Why this move: ${esc(c.intent.reason)}</p>` : ''}</div>
       ${combatLines(s)}
       ${voiceLine(s)}
       <div class="combat-grid">
@@ -198,7 +201,7 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
           <p>Hull ${e.hull}/${e.hullMax} ${meter(e.hull, e.hullMax)} Shield ${e.shield}/${e.shieldMax}</p>
           <p>Weapons ${e.systems.weapons}/${sysMax('weapons')}, engines ${e.systems.engines}/${sysMax('engines')}, shields ${e.systems.shields}/${sysMax('shields')}.${def.canFlee ? ` Flees at hull ${def.fleeHullThreshold} or less if its engines work.` : ' Never flees.'}</p>
           <p class="note">${esc(def.description)}</p>
-          <div class="doctrine"><p><strong>Doctrine.</strong> ${esc(doctrine)}</p><p><strong>Moves:</strong> ${esc(moves)}.</p><p><strong>Counterplay:</strong> ${esc(def.counterplay)}</p>${c.intent.reason ? `<p class="note">Why this move: ${esc(c.intent.reason)}</p>` : ''}</div></section>
+          </section>
         <section class="cbox"><h2 class="h-small">Wayfarer</h2>
           <p>Hull ${sh.hull}/${sh.hullMax} ${meter(sh.hull, sh.hullMax)} Shield ${sh.shield}/${shieldCap(s)} Oxygen ${sh.oxygen}/${sh.oxygenMax}</p>
           ${hazards.length ? `<p class="warn">${hazards.map((h) => esc(hazardLabel(h.system, h.hazard))).join('. ')}.</p>` : ''}
