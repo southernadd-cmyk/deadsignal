@@ -46,3 +46,13 @@ html.hc .dock-brief,html.hc .dock-theatre .act{background:#000;color:#fff}
  .dock-orders #menu>.act{padding:5px 8px;min-height:64px}.dock-orders .act-label{font-size:.9rem}
  .dock-orders #hint{display:none}.dock-footer .mode-line{display:none}
 }
+
+/* Keep footer controls reachable without relying on the visual preview. */
+.dock-footer #scanbar{flex-wrap:wrap}
+.dock-footer #scanbar>.act{flex:1 1 24%;min-width:0}
+.dock-footer #scanbar>.mode-line{flex:1 1 18%}
+@media(max-width:600px),(max-height:560px){
+ .dock-footer #scanbar>.act{flex:1 1 30%;font-size:.78rem;padding:5px;min-height:56px}
+ .dock-footer #scanbar{gap:4px}
+}
+html.hc .dock-theatre .act:is(.is-scan-focus,:focus-visible){background:#ff0!important;color:#000!important}
