@@ -68,6 +68,12 @@ for (const v of [{width:1440,height:900,textSize:18},{width:1024,height:768,text
         await expect(page.locator('.engineering-cutaway [data-system]')).not.toHaveCount(0);
         const ship=await page.locator('.engineering-cutaway .cutaway').boundingBox();
         expect(ship!.width).toBeGreaterThan(64);
+        expect(ship!.height).toBeGreaterThan(32);
+        await twoSwitch(page,'ship-power');
+        await expect(page.locator('.engineering-cutaway .engineering-focused')).toHaveCount(1);
+        await expect(page.locator('.engineering-selection')).toContainText('Integrity');
+        await inspect(page,'engineering-power');
+        await twoSwitch(page,'__back');
       }
       if(screen==='game-crew') {
         await expect(page.locator('#layout')).toHaveClass(/crew-theatre/);

@@ -513,7 +513,7 @@ function shipScreen(app: App): ScreenView {
     body: `
       <p class="station-brief"><strong>Reactor:</strong> ${powerUsed(s)}/${reactorCapacity(s)} power used, ${freePower(s)} free. <strong>Spare parts:</strong> ${s.inventory.parts}. ${hazards.length ? `<strong>Hazards:</strong> ${hazards.length}.` : "No active fires or breaches."}</p>
       <p class="station-guide">Power comes from the reactor (capacity ${reactorCapacity(s)}: 6 when intact, 4/2/0 when damaged${reactorBonus(s) || upgradeOf(s, 'reactor_cap') ? `, +1 from ${upgradeOf(s, 'reactor_cap')!.name} only at full integrity` : ''}). Systems only work with power. Changing power outside combat is free. Repairs restore system integrity; hull is repaired at docks.</p>
-      <section class="engineering-cutaway">${cutaway(s)}</section>
+      <section class="engineering-cutaway">${cutaway(s)}</section><p class="engineering-selection">Select a power, repair or hazard order to inspect its system.</p>
       <section class="engineering-dossier">${systemsTable(s)}
       <p>Spare parts: ${s.inventory.parts}. Free reactor power: ${freePower(s)}.</p>
       ${loadoutPanel(s)}</section>`,

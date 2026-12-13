@@ -672,10 +672,15 @@ export class App {
   private highlightNavigationRoute(): void {
     if (this.els.layout.matches('.engineering-theatre')) {
       const active = this.scanner.currentId ?? '';
+      let summary = 'Select a power, repair or hazard order to inspect its system.';
       this.els.body.querySelectorAll<HTMLElement>('[data-system]').forEach(room => {
         const id = room.dataset.system;
-        room.classList.toggle('engineering-focused', active === 'pw-' + id || active.startsWith('pw-' + id + '-') || active === 'rp-' + id || active === 'hz-fire-' + id || active === 'hz-breach-' + id);
+        const focused = active === 'pw-' + id || active.startsWith('pw-' + id + '-') || active === 'rp-' + id || active === 'hz-fire-' + id || active === 'hz-breach-' + id;
+        room.classList.toggle('engineering-focused', focused);
+        if (focused) summary = room.dataset.systemSummary ?? summary;
       });
+      const caption = this.els.body.querySelector<HTMLElement>('.engineering-selection');
+      if (caption && caption.textContent !== summary) caption.textContent = summary;
     }
     if (!this.els.layout.matches('.navigation-theatre')) return;
     const active = this.scanner.currentId ?? '';
