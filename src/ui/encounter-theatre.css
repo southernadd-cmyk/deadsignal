@@ -107,3 +107,10 @@ html.hc .encounter-theatre .act:is(.is-scan-focus,:focus-visible){background:#ff
 .encounter-theatre #menu>.act .act-label{white-space:normal}
 html.text-large .encounter-theatre #menu>.act .act-label{font-size:1rem}
 html.hc .encounter-theatre .theatre-dialogue .speaker{color:#ff0}
+
+/* Compact desktop: recover vertical space from framing, not dialogue text. */
+@media(min-width:1101px) and (max-height:800px){
+ .encounter-theatre:not([data-mission-art=true]) .theatre-script{padding-block:5px 8px}
+ .encounter-theatre:not([data-mission-art=true]) h1#screen-title{margin-bottom:5px}
+ .encounter-theatre .theatre-dialogue .dialogue:last-child{margin-bottom:0}
+}
