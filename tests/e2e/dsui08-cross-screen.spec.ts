@@ -89,6 +89,9 @@ for (const v of [{width:1440,height:900,textSize:18},{width:1024,height:768,text
         await expect(page.locator('#layout')).toHaveClass(/journal-theatre/);
         await expect(page.locator('.journal-feature')).toBeVisible();
         await expect(page.locator('.journal-feature')).toContainText('Latest recorded event');
+        await expect(page.locator('.journal-objective')).toBeVisible();
+        await expect(page.locator('[data-id="__reader-open"]')).toContainText('Read full journal');
+        await expect(page.locator('.journal-reading-hint')).toBeVisible();
         await expect(page.locator('.topbar,.panel,.vs-head')).toHaveCount(0);
       }
       await inspect(page,screen);
