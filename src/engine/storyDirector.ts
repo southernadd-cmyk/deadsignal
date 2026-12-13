@@ -6,6 +6,8 @@ import { AAPA_SECTOR_ID, STORY_TRAVEL_LEGS } from '../content/aapaRoute';
 import type { EpisodeCursor } from './episodeGraph';
 import { narrativeSafeStop, predicatesMet, predicateMet, dispatchNarrative } from './storyDispatch';
 import type { NarrativePredicate } from './storyDispatch';
+import { cargoUnits } from './equipment';
+import { LIMITS } from '../content/equipment';
 import { startCombat } from './combat';
 import { Rng } from './rng';
 import type { CommittedRoute } from './episodeGraph';
@@ -36,10 +38,32 @@ interface Adapter {
   passengers?:'embark';
   console?:'ack'|'test'|'restore'|'isolate'|'shutdown'|'disable'|'finish';
   combat?:boolean;
+  equipment?:'purchase'|'install'|'hold';
   result:string;
   preview:string;
 }
 const adapters:Record<string,Adapter>={
+  'golden.offer.1':{equipment:'purchase',cost:{scrap:5},facts:['golden.hardware_purchased'],preview:'Spend five scrap for a Wideband Scanner diagnostic module; no remote access.',result:'Ren delivers the diagnostic hardware into the hold.'},
+  'golden.install.1':{equipment:'install',facts:['golden.hardware_installed'],preview:'Install the acquired scanner in the empty utility slot.',result:'The scanner is installed. It still requires functioning systems.'},
+  'golden.install.2':{equipment:'hold',preview:'Keep the acquired hardware in cargo.',result:'The hardware remains in the hold.'},
+  'gift.offer.2':{cost:{scrap:4},gain:{parts:2},facts:['gift.ordinary_purchase'],preview:'Spend four scrap for two parts without data obligation.',result:'Ren issues an ordinary purchase receipt.'},
+  'broken.entry.1':{facts:['broken.explanation'],preview:'Arrange an independent clinical explanation; no access authorised.',result:'Jo explains the distinction between measurement and intervention.'},
+  'broken.entry.3':{facts:['broken.referred'],preview:'Refer to the local clinician without consenting on Arun’s behalf.',result:'Jo takes the request for independent review.'},
+  'broken.decision.2':{facts:['broken.offline'],preview:'Offer local assessment without remote intervention.',result:'Arun elects to continue offline.'},
+  'mine.trade.1':{cost:{scrap:3},gain:{supplies:2},facts:['mine.ordinary_trade'],preview:'Spend three scrap for two supplies.',result:'The settlement transfers the provisions.'},
+  'vault.arrival.3':{needsFacts:['labyrinth.release_repaired','evidence.station_audit'],facts:['evidence.isolation_report','evidence.audit_comparison'],preview:'Ask Edda to confirm the comparison remotely using the signed audit.',result:'Edda confirms the chronology and Tavi supplies the report.'},
+  'vault.report.1':{requires:[{kind:'module',id:'wideband_scanner'}],facts:['evidence.synthetic_audit'],preview:'Run a non-personal comparison using the installed working scanner.',result:'The isolated comparison supports the sequence of events, not a universal explanation.'},
+  'vault.report.2':{needsFacts:['evidence.broker_trace'],facts:['evidence.commercial_comparison'],preview:'Compare the permitted commercial trace with the offline report.',result:'Tavi records matching timestamps and distinct sources.'},
+  'vault.copy.1':{needsFacts:['evidence.isolation_report'],facts:['custody.independent','evidence.technical_copy'],preview:'Tavi accepts an independent copy of the non-personal isolation report only.',result:'Tavi signs a custody receipt for the permitted report.'},
+  'vault.copy.2':{needsFacts:['evidence.isolation_report'],facts:['custody.wayfarer','evidence.technical_copy'],preview:'Keep a permitted technical copy aboard, excluding personal testimony.',result:'The crew records the report’s provenance and restricted contents.'},
+  'vault.gift.1':{needsFacts:['gift.accepted','evidence.technical_copy'],facts:['gift.fulfilled'],preview:'Share a permitted non-personal technical copy only.',result:'Ren acknowledges fulfilment of the technical-data agreement.'},
+  'vault.gift.4':{needsFacts:['gift.accepted'],facts:['gift.pending_review'],preview:'Explain that no permitted trace is available; retain unresolved obligation.',result:'Ren records the matter for later review.'},
+  'sirens.signal.1':{requires:[{kind:'module',id:'signal_decoder'}],facts:['evidence.sirens_pattern'],preview:'Compare the modulation using a functioning installed Signal Decoder.',result:'The decoder identifies a repeating structure, not a verified translation.'},
+  'sirens.interpret.2':{facts:['sirens.second_review'],preview:'Request a second independent interpretation without treating the signal as instruction.',result:'Senka sends a request for independent review. No conclusion yet.'},
+  'finale.approach.2':{facts:['console.acknowledged'],preview:'Record acknowledgement over the unaffected channel; no restart.',result:'The review request is acknowledged outside the index.'},
+  'return.report.1':{needsFacts:['evidence.isolation_report'],facts:['report.technical'],preview:'Send the permitted isolation report and actual resolution only.',result:'Bell acknowledges the technical report.'},
+  'return.report.2':{needsFacts:['custody.independent'],facts:['report.restricted_custody'],preview:'Retain the restricted material with its authorised custodian.',result:'Tavi confirms custody; Bell acknowledges the permitted summary.'},
+
   'shores.contact.1':{requires:[{kind:'skill',skill:'diplomacy',minimum:2}],facts:['shores.escorted'],preview:'Negotiate escorted neutral passage; no claim of courier safety.',result:'The patrol agrees to escort the Wayfarer.'},
   'shores.contact.2':{anyFacts:['evidence.station_audit','evidence.convoy_manifest'],preview:'Offer independent review of the competing accounts.',result:'Both parties agree to a hearing.'},
   'shores.contact.3':{combat:true,preview:'Enter combat with the patrol. Victory does not establish courier safety.',result:'The Wayfarer accepts the defence request.'},
@@ -142,6 +166,9 @@ export function availableDirectorChoices(s:GameState):{id:string;label:string;pr
     const a=Object.hasOwn(adapters,c.id)?adapters[c.id]:undefined;
     if(!a||!predicatesMet(s,a.requires??[])||!(a.needsFacts??[]).every(f=>d.facts.includes(f)))return [];
     if((a.anyFacts||a.anyRequires)&&!(a.anyFacts??[]).some(f=>d.facts.includes(f))&&!(a.anyRequires??[]).some(p=>predicateMet(s,p)))return [];
+    if(a.equipment==='purchase'&&(cargoUnits(s)>=LIMITS.unequippedItemUnits||s.ship.systems.cargo.integrity<=0))return [];
+    if(a.equipment==='install'&&(s.equipment.utility!==null||!(s.equipment.cargo.wideband_scanner>0)||s.ship.systems.cargo.integrity<=0))return [];
+    if(c.id==='vault.gift.4'&&d.facts.includes('evidence.technical_copy'))return [];
     if(a.combat&&(s.sectorId!==AAPA_SECTOR_ID||s.nodeId!=='aapa:crossing'||d.battle||s.ship.systems.weapons.integrity<=0))return [];
     if(a.console&&(s.sectorId!==AAPA_SECTOR_ID||s.nodeId!=='aapa:controller'))return [];
     if(a.console&&a.console!=='isolate'&&a.console!=='finish'&&(s.nodeId!=='aapa:controller'||s.ship.systems.bridge.integrity<=0))return [];
@@ -182,11 +209,19 @@ export function directorChoose(s:GameState,id:string):{state:GameState;result:st
  }
  for(const [k,v] of Object.entries(a.cost??{})){next.inventory[k as keyof Inventory]-=v;if(k==='supplies')next.stats.suppliesUsed+=v;}
  for(const [k,v] of Object.entries(a.gain??{})){next.inventory[k as keyof Inventory]+=v;if(k==='scrap')next.stats.scrapEarned+=v;}
+ if(a.equipment==='purchase')next.equipment.cargo.wideband_scanner=(next.equipment.cargo.wideband_scanner??0)+1;
+ if(a.equipment==='install'){
+  next.equipment.cargo.wideband_scanner--;
+  if(!next.equipment.cargo.wideband_scanner)delete next.equipment.cargo.wideband_scanner;
+  next.equipment.utility='wideband_scanner';
+ }
  if(a.passengers)d.passengers={count:7,status:'aboard'};
  d.facts=[...new Set([...d.facts,...(a.facts??[])])].sort();
  d.picks.push({scene,choice:id});
  next.storyHistory.events.push({sequence:next.storyHistory.events.length+1,kind:'choice',subject:scene,detail:id,turn:next.turn,node:next.nodeId});
  if(id==='gift.offer.1'||id==='vault.gift.2')next.storyHistory.events.push({sequence:next.storyHistory.events.length+1,kind:'trade',subject:id,detail:id==='gift.offer.1'?'scrap:-2,parts:2':'scrap:-2,release',turn:next.turn,node:next.nodeId});
+ if(a.equipment==='purchase'||id==='gift.offer.2'||id==='mine.trade.1')next.storyHistory.events.push({sequence:next.storyHistory.events.length+1,kind:'trade',subject:a.equipment==='purchase'?'wideband_scanner':id,detail:'narrative purchase',turn:next.turn,node:next.nodeId});
+ if(a.equipment==='install')next.storyHistory.events.push({sequence:next.storyHistory.events.length+1,kind:'installation',subject:'wideband_scanner',detail:'installed',turn:next.turn,node:next.nodeId});
  dispatchNarrative(next);
  return {state:next,result:a.result,error:null};
 }
