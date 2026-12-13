@@ -1,7 +1,9 @@
 /** Serialisable game state and action types. No DOM, no timers. */
 import type { AiMemory } from './ai';
 
-export const SCHEMA_VERSION = 13;
+import type { NarrativeState } from './storyHistory';
+
+export const SCHEMA_VERSION = 14;
 
 export type SystemId = 'bridge' | 'reactor' | 'weapons' | 'shields' | 'engines' | 'life_support' | 'medbay' | 'cargo';
 export const SYSTEM_IDS: SystemId[] = ['bridge', 'reactor', 'weapons', 'shields', 'engines', 'life_support', 'medbay', 'cargo'];
@@ -278,6 +280,8 @@ export interface GameState {
   voice: { n: Record<string, number>; at: Record<string, number> };
   /** narrative01 lines already played this run: beat:, hail:, radio:, threaten:, defeat: keys (schema 13). */
   narrative: string[];
+  /** SG03: history recorded from committed transitions, not reconstructed from legacy saves. */
+  storyHistory: NarrativeState;
 }
 
 export interface StoryProgress {

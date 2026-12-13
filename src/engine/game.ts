@@ -4,6 +4,7 @@
  * touches the DOM. actionProblem() runs the same rules, so the UI can never offer an
  * action the engine would reject.
  */
+import { freshNarrativeState, recordNarrativeTransition } from './storyHistory';
 import { buyItem, equipGear, freshEquipment, removeGear, installItem, removeModule, removeUpgrade, sellItem } from './equipment';
 import { poweredUpgrade } from './upgrades';
 import { applyConsumable } from './consumables';
@@ -144,6 +145,7 @@ export function newGame(opts: NewGameOptions): GameState {
     joinedAt: {},
     voice: { n: {}, at: {} },
     narrative: [],
+    storyHistory: freshNarrativeState(),
     campaign: campaign ? { assigned: {}, used: [] } : null,
   };
   if (campaign) {
@@ -176,6 +178,7 @@ export function resolve(state: GameState, action: GameAction): ResolveResult {
   }
   if (s.phase !== 'ended') narrate(state, s, events);
   speak(state, s, action, events);
+  recordNarrativeTransition(state, s, action);
   return { state: s, events, error: null };
 }
 
