@@ -74,3 +74,9 @@ html.hc .encounter-theatre .act:is(.is-scan-focus,:focus-visible){background:#ff
  .encounter-theatre .theatre-script {width:64%}
  .encounter-theatre .theatre-dialogue p {margin:3px 0 5px}
 }
+
+/* Mission stills use a dedicated, uncropped illustration area beside the script. */
+.encounter-theatre[data-mission-art=true] .theatre-art{width:40%;height:100%;object-fit:contain;object-position:center;opacity:1}
+.encounter-theatre[data-mission-art=true] .theatre-shade{background:none}
+.encounter-theatre[data-mission-art=true] .theatre-contact{display:none}
+.encounter-theatre[data-mission-art=true] .theatre-art[hidden]{display:none}

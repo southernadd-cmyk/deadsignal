@@ -1,7 +1,9 @@
+import type {CinematicDescriptor} from '../engine/cinematic';
 /** Independent narrative presentation. Controller IDs are an integration contract,
  * not legacy layout classes. The canvas host is supplied by the shared renderer. */
 export interface TheatreScene {
   art: string;
+  cinematic?: CinematicDescriptor;
   portrait?: string;
   speaker?: string;
   alerts?: string;
