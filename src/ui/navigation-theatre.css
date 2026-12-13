@@ -48,3 +48,31 @@ html.hc .navigation-theatre .act:is(.is-scan-focus,:focus-visible){background:#f
 
 .navigation-brief .routemap .route-focused circle{fill:#ffc780;stroke:#fff;stroke-width:1}
 .navigation-brief .routemap .route-focused text{fill:#ffc780;font-weight:700}
+
+/* The actual navigable sector chart is the primary artwork. Keep the 3D
+   scene available in the reading station, but do not compete with the map. */
+#layout.navigation-theatre>.navigation-visual{display:none}
+#layout.navigation-theatre>.navigation-brief{grid-column:1/-1;grid-row:2;align-self:stretch;justify-self:stretch;width:100%;max-height:none;display:flex;flex-direction:column;justify-content:start;border:0;border-radius:0;padding:8px 12px;background:radial-gradient(ellipse at 50% 40%,#232640,#080911 80%)}
+.navigation-theatre .navigation-brief #screen-body{flex:1;min-height:0;display:flex;flex-direction:column;gap:4px}
+.navigation-theatre .navigation-brief .goal{display:none}
+.navigation-theatre .navigation-brief .navigation-stock{flex:none}
+.navigation-theatre .navigation-brief .routemap{display:block;flex:1 1 0;width:100%;height:100%;min-height:0;max-width:none;max-height:none;margin:0}
+.navigation-theatre .navigation-brief .routemap line{stroke:#7b83a6;stroke-width:1;vector-effect:non-scaling-stroke}
+.navigation-theatre .navigation-brief .routemap line.reach{stroke:#ffc780;stroke-width:2.5}
+.navigation-theatre .navigation-brief .routemap circle{stroke:#c4b9ef;fill:#211c35}
+.navigation-theatre .navigation-brief .routemap .seen circle{fill:#8a80be}
+.navigation-theatre .navigation-brief .routemap .here circle{fill:#ffc780;stroke:#fff}
+.navigation-theatre .navigation-brief .routemap text{fill:#f4effa;font-size:3.5px;stroke:#080911;stroke-width:.65px}
+.navigation-theatre .navigation-brief .routemap .route-focused circle{fill:#ffc780;stroke:#fff;stroke-width:1}
+.navigation-theatre .navigation-brief .routemap .route-focused text{fill:#ffc780;font-weight:700}
+.navigation-theatre .navigation-legend{flex:none;font-size:.72rem;margin:0;color:#c9c2dc}
+html.hc .navigation-theatre .navigation-brief{background:#000}
+html.hc .navigation-theatre .navigation-brief .routemap text{fill:#fff;stroke:#000}
+html.hc .navigation-theatre .navigation-brief .routemap line{stroke:#fff}
+html.hc .navigation-theatre .navigation-brief .routemap line.reach{stroke:#ff0}
+html.hc .navigation-theatre .navigation-brief .routemap :is(.here,.route-focused) circle{fill:#ff0;stroke:#fff}
+@media(max-width:600px){
+ #layout.navigation-theatre>.navigation-brief{padding:4px 6px}
+ .navigation-theatre .navigation-legend{font-size:12px}
+ .navigation-theatre .navigation-brief .routemap text{font-size:4px}
+}

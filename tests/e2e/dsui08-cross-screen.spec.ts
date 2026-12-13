@@ -50,7 +50,16 @@ for (const v of [{width:1440,height:900,textSize:18},{width:1024,height:768,text
     for(const [id,screen] of [['br-nav','game-nav'],['br-ship','game-ship'],['br-crew','game-crew'],['br-journal','game-journal']]){
       await twoSwitch(page,id);
       await expect(page.locator('#layout')).toHaveAttribute('data-screen',screen);
-      if(screen==='game-nav') await expect(page.locator('#layout')).toHaveClass(/navigation-theatre/);
+      if(screen==='game-nav') {
+        await expect(page.locator('#layout')).toHaveClass(/navigation-theatre/);
+        const map=page.locator('.navigation-brief .routemap');
+        await expect(map).toBeVisible();
+        const bounds=await map.boundingBox();
+        expect(bounds!.width).toBeGreaterThan(v.width*.75);
+        expect(bounds!.height).toBeGreaterThan(75);
+        await expect(map.locator('.here')).toHaveCount(1);
+        await expect(map.locator('.route-focused')).toHaveCount(1);
+      }
       if(screen==='game-ship') {
         await expect(page.locator('#layout')).toHaveClass(/engineering-theatre/);
         await expect(page.locator('.engineering-cutaway .cutaway')).toBeVisible();

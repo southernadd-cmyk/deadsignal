@@ -23,7 +23,8 @@ test.describe('DS09-4 cockpit presentation stays accessible', () => {
     await expect(page.locator('#layout.bridge-theatre.has-3d #menu')).toBeVisible();
     await twoSwitch(page, 'br-nav');
     await expect(page.locator('h1#screen-title')).toHaveText('Navigation');
-    await expect(page.locator('#scene-zone')).toBeVisible();
+    await expect(page.locator('.navigation-brief .routemap')).toBeVisible();
+    await expect(page.locator('#scene-zone')).toBeHidden();
     await expect(page.locator('#layout')).toHaveClass(/navigation-theatre/);
     await expect(page.locator('.navigation-stock')).toBeVisible();
     await twoSwitch(page, '__reader-open');

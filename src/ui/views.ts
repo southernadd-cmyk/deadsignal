@@ -164,7 +164,11 @@ export function routeMap(s: GameState): string {
     const cls = n.id === s.nodeId ? 'here' : s.visited.includes(n.id) ? 'seen' : '';
     return `<g data-route-node="${esc(n.id)}" class="${cls}"><circle cx="${n.x * 100}" cy="${n.y * 60}" r="${n.id === s.nodeId ? 2.6 : 1.8}"/><text x="${n.x * 100}" y="${n.y * 60 - 3.5}">${esc(n.label ?? n.name)}</text></g>`;
   });
-  return `<svg class="routemap" viewBox="-6 -6 112 72" aria-hidden="true">${lines.join('')}${dots.join('')}</svg>`;
+  // Fit the discovered chart, rather than leaving empty space for undiscovered nodes.
+  const xs=nodes.map(n=>n.x*100),ys=nodes.map(n=>n.y*60);
+  const left=Math.min(...xs)-18,top=Math.min(...ys)-12;
+  const width=Math.max(36,Math.max(...xs)-left+18),height=Math.max(24,Math.max(...ys)-top+10);
+  return `<svg class="routemap" viewBox="${left} ${top} ${width} ${height}" aria-hidden="true">${lines.join('')}${dots.join('')}</svg>`;
 }
 
 export { POWERED, MAX_POWER };
