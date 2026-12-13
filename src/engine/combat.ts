@@ -984,7 +984,9 @@ function endCombat(s: GameState, events: GameEvent[], how: 'victory' | 'fled'): 
   }
   log(s, events, 'All crew fatigue +1 after combat.');
   s.combat = null;
-  s.phase = 'encounter';
+  // Standalone authored battles have no encounter result screen to leave.
+  // Return directly to the bridge so the director can consume the recorded victory.
+  s.phase = s.encounter ? 'encounter' : 'bridge';
   if (s.encounter) {
     s.encounter.done = true;
     s.encounter.resultText = lines.join(' ');
