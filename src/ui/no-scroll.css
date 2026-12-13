@@ -205,3 +205,13 @@ html.reduce-motion .panel .act{transition:none}
    grid-template-rows:repeat(3,minmax(0,1fr))!important;
  }
 }
+
+/* The 26px action board uses text, not decorative chevrons or bullets.
+   The reclaimed width keeps 'operations' intact on a 360px screen. */
+@media(max-width:400px) and (min-height:561px){
+ html.text-large .layout[data-display='actions'] .act-marker,
+ html.text-large .layout[data-display='actions'] .act-arrow{display:none!important}
+ html.text-large .layout[data-display='actions'] .panel .menu .act-text{width:100%;overflow:visible}
+ html.text-large .layout[data-display='actions'] .panel .menu .act-label{
+   word-break:normal;overflow-wrap:normal;hyphens:auto}
+}
