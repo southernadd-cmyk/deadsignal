@@ -1,5 +1,5 @@
 import type {PortraitLayer} from '../engine/cinematicComposition';
-import type {ArtDirection} from '../engine/cinematic';
+import type {ArtDirection,ShotKind} from '../engine/cinematic';
 export function montageLayout(count:number,width:number,height:number){
  // Keep the upper half of the environment clear; larger central lead, smaller flanks.
  const n=Math.max(0,Math.min(3,count));
@@ -9,11 +9,25 @@ export function montageLayout(count:number,width:number,height:number){
   return {x:width*center-size*.43,y:height-size,width:size*.86,height:size,lead};
  });
 }
+/** Editorial roster overlays: never imply that an actor attended the encounter. */
+export function shotPortraitCount(shot:ShotKind,count:number){
+ return Math.max(0,Math.min(count,shot==='portrait'?1:shot==='tableau'?3:0));
+}
+export function shotLayout(shot:ShotKind,count:number,width:number,height:number){
+ const n=shotPortraitCount(shot,count);
+ if(shot==='portrait'&&n){const h=height*.94,w=Math.min(width*.49,h*.86);return [{x:width*.23-w/2,y:height-h,width:w,height:h,lead:true}];}
+ if(shot==='tableau')return Array.from({length:n},(_,i)=>{
+  const h=height*(i===0?.47:.39),w=Math.min(width*.22,h*.86);
+  const center=n===1?.18:[.18,.82,.06][i];
+  return {x:Math.max(0,width*center-w/2),y:height-h,width:w,height:h,lead:i===0};
+ });
+ return [];
+}
 const tints:Record<ArtDirection['palette'],string>={cold:'#5986af',amber:'#b48c55',neutral:'#8ba8ad',emergency:'#b76b60'};
-export function paintCharacterMontage(ctx:CanvasRenderingContext2D,doc:Document,portraits:PortraitLayer[],images:(HTMLImageElement|null)[],width:number,height:number,palette:ArtDirection['palette'],highContrast:boolean):string[]{
+export function paintCharacterMontage(ctx:CanvasRenderingContext2D,doc:Document,portraits:PortraitLayer[],images:(HTMLImageElement|null)[],width:number,height:number,palette:ArtDirection['palette'],highContrast:boolean,shot?:ShotKind):string[]{
  const missing=portraits.filter((_,i)=>!images[i]).map(p=>p.id);
  if(!portraits.length)return missing;
- const positions=montageLayout(portraits.length,width,height);
+ const positions=shot?shotLayout(shot,portraits.length,width,height):montageLayout(portraits.length,width,height);
  const shade=ctx.createLinearGradient(0,height*.7,0,height);
  shade.addColorStop(0,'transparent');shade.addColorStop(1,'rgba(4,8,14,.90)');
  ctx.fillStyle=shade;ctx.fillRect(0,height*.7,width,height*.3);
