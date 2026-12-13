@@ -17,6 +17,9 @@ const cases=[
  {id:'ship-normal',scene:'shores.victory',variant:'normal'},
  {id:'ship-damaged',scene:'shores.victory',variant:'damage'},
  {id:'ship-equipped',scene:'shores.victory',variant:'equipped'},
+ {id:'ship-bridge-breach',scene:'shores.victory',variant:'bridge-breach'},
+ {id:'ship-remote-fire',scene:'shores.victory',variant:'remote-fire'},
+ {id:'ship-torpedo',scene:'shores.victory',variant:'torpedo'},
 ];
 async function render(id:string){
  const c=cases.find(x=>x.id===id);if(!c)throw Error('Unknown fixture');
@@ -27,6 +30,12 @@ async function render(id:string){
   s.crew[2].hp=3;s.crew.push(makeCrew('sana'));s.ship.hull=1;s.ship.fires=['bridge'];
  }else if(c.variant==='damage'){
   s.ship.hull=1;s.ship.shield=0;s.ship.fires=['bridge'];s.ship.breaches=['cargo'];s.ship.systems.bridge.integrity=1;
+ }else if(c.variant==='bridge-breach'){
+  s.ship.breaches=['bridge'];s.ship.systems.bridge.integrity=1;
+ }else if(c.variant==='remote-fire'){
+  s.ship.fires=['cargo'];s.ship.systems.cargo.integrity=1;
+ }else if(c.variant==='torpedo'){
+  s.equipment.weapon='heavy_torpedo';s.equipment.utility='wideband_scanner';
  }else if(c.variant==='equipped'){
   s.equipment.weapon=Object.keys(WEAPONS).find(id=>id!==s.equipment.weapon)!;
   s.equipment.utility=Object.keys(MODULES)[0];s.equipment.upgrades=[Object.keys(UPGRADES)[0]];

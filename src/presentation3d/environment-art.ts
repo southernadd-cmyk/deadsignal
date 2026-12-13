@@ -293,6 +293,70 @@ export function paintEnvironment(ctx:CanvasRenderingContext2D,d:CinematicDescrip
   const label=(t:string,x:number,y:number,size=18,color=light,maxWidth=460)=>{
    ctx.save();ctx.font='600 '+size+'px sans-serif';ctx.textAlign='left';ctx.fillStyle=color;ctx.fillText(t,x,y,maxWidth);ctx.restore();
   };
+  // Exterior-condition schematic on a recessed side console: illustrative
+  // geometry, not a claim about the exact physical location of hull damage.
+  ctx.save();ctx.translate(250,580);
+  panel(-82,-88,345,143);rect(-72,-78,325,123,'#0a1822');
+  const sections=['bridge','reactor','weapons','shields','engines','life_support','medbay','cargo'] as const;
+  for(let i=0;i<8;i++){
+   const x=-55+(i%4)*72,y=-58+Math.floor(i/4)*42,id=sections[i];
+   const integrity=d.ship.systems[id].integrity;
+   const fire=d.ship.fires.includes(id),breach=d.ship.breaches.includes(id);
+   rect(x,y,64,34,integrity===3?mid:integrity===0?'#13191f':'#63574c');
+   line([[x,y+34],[x,y],[x+64,y]],light+'80',1);
+   if(integrity<3)line([[x+7,y+7],[x+25,y+18],[x+18,y+25],[x+53,y+31]],dark,3);
+   if(fire){glow(x+32,y+17,22,'#ed783b88');poly([[x+22,y+28],[x+18,y+16],[x+30,y+5],[x+35,y+18],[x+44,y+10],[x+47,y+28]],'#db8a50');}
+   if(breach){poly([[x+44,y+5],[x+57,y+13],[x+50,y+25],[x+37,y+18]],'#050b10');line([[x+39,y+3],[x+57,y+13],[x+51,y+26]],'#cab98f',2);}
+  }
+  ctx.restore();
+  // Physical effects are confined to the occupied bridge, not the external
+  // location. Damage elsewhere is only shown on the schematic.
+  if(d.ship.systems.bridge.integrity<3){
+   for(const x of [196,1404]){
+    const k=x<800?1:-1;
+    line([[x,170],[x+k*22,230],[x+k*8,260],[x+k*37,315]],'#090d13',5);
+    line([[x+k*3,172],[x+k*25,230],[x+k*11,260]],mid,2);
+   }
+  }
+  if(d.ship.fires.includes('bridge')){
+   glow(205,510,125,'#e8753c70');
+   for(let i=0;i<16;i++){
+    const x=175+(rand()-.5)*90,y=530-i*12;
+    glow(x,y,24+i*4,'#27303b45');
+   }
+   poly([[170,555],[158,531],[180,501],[192,532],[208,515],[221,555]],'#d78048');
+   poly([[184,555],[181,540],[193,524],[202,555]],'#f6c879');
+  }
+  if(d.ship.breaches.includes('bridge')){
+   // Damaged interior wall panel, not a fabricated hole in the viewport.
+   poly([[1410,420],[1450,430],[1462,470],[1437,499],[1401,476]],'#080d15');
+   line([[1401,476],[1410,420],[1450,430],[1462,470],[1437,499]],mid,4);
+  }
+  // Equipment silhouettes on the opposite console depict the fitted loadout,
+  // not a weapon firing or a utility activation.
+  ctx.save();ctx.translate(1120,580);
+  panel(-30,-88,335,143);rect(-20,-78,315,123,'#0a1822');
+  const weapon=d.ship.weapon;
+  const beam=/laser|beam|lance|cutter/.test(weapon);
+  const torpedo=weapon==='heavy_torpedo';
+  const ion=weapon==='ion_disruptor';
+  hull(-4,-52,125,54);
+  if(beam){rect(100,-39,55,12,light);rect(148,-43,12,20,mid);}
+  else if(torpedo){for(let i=0;i<3;i++)rect(102,-49+i*17,48,12,mid);}
+  else if(ion){for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(112+i*15,-25,8,24,0,0,Math.PI*2);ctx.strokeStyle=light;ctx.lineWidth=3;ctx.stroke();}}
+  else{rect(103,-41,52,28,metal);line([[105,-35],[155,-35]],light,2);}
+  const utility=d.ship.utility;
+  if(utility){
+   const kind=ITEMS[utility]?.effect.kind;
+   cabinet(181,-57,82,61);
+   if(kind==='heal'||kind==='repair_integrity'){line([[197,-28],[247,-28]],light,6);line([[222,-48],[222,-8]],light,6);}
+   else if(kind==='scan_extended'||kind==='mark'){ctx.beginPath();ctx.arc(222,-27,20,0,Math.PI*2);ctx.strokeStyle=light;ctx.lineWidth=3;ctx.stroke();line([[222,-47],[222,-7]],mid,2);}
+   else if(kind==='clear_fire'||kind==='clear_breach'||kind==='oxygen_restore'){rect(198,-46,18,37,mid);rect(227,-46,18,37,mid);line([[207,-46],[207,-55],[236,-55],[236,-46]],light,3);}
+   else{for(let i=0;i<4;i++)rect(196,-45+i*10,52,5,i%2?mid:light);}
+  }else rect(181,-57,82,61,'#101923');
+  // Upgrade slots are drawn only for fitted items.
+  d.ship.upgrades.slice(0,6).forEach((id,i)=>{const x=-3+i*47;rect(x,17,39,16,mid);label((ITEMS[id]?.slot??'').slice(0,3).toUpperCase(),x+3,29,11,light,33);});
+  ctx.restore();
   // An in-world engineering readout, deliberately separate from the narrative
   // outcome display above it. All labels describe actual fitted state.
   panel(570,610,460,250);rect(581,621,438,228,'#09141e');

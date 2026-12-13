@@ -19,7 +19,7 @@ test('CA08 actual cinematic PNGs for all episodes and state variants',async({pag
  await page.goto('./cinematic-fixture.html');
  await page.waitForFunction(()=>!!(window as unknown as {cinematicFixture?:Fixture}).cinematicFixture);
  const ids=await page.evaluate(()=>(window as unknown as {cinematicFixture:Fixture}).cinematicFixture.ids);
- expect(ids).toHaveLength(26);
+ expect(ids).toHaveLength(29);
  const shots=new Set<string>();
  const endingHashes=new Set<string>();
  const shipHashes=new Set<string>();
@@ -45,7 +45,7 @@ test('CA08 actual cinematic PNGs for all episodes and state variants',async({pag
  }
  expect(shots.size).toBe(4);
  expect(endingHashes.size).toBe(5);
- expect(shipHashes.size).toBe(3);
+ expect(shipHashes.size).toBe(6);
  await writeFile(info.outputPath('cinematic-summary.json'),JSON.stringify(summary,null,2));
  await info.attach('cinematic-summary',{body:JSON.stringify(summary,null,2),contentType:'application/json'});
  expect(errors).toEqual([]);
