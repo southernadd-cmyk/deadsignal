@@ -69,26 +69,27 @@ def choice(raw,i):
     c['confirm']=any(e['type']=='resourceDelta' and e['delta']<0 or e['type']=='integrityDelta' and e['delta']<0 or e['type']=='recruit' for o in c['outcomes'].values() for e in o['effects']) or any(o['next']['type']=='combat' for o in c['outcomes'].values())
     return c
 
-def leave():return {'id':'leave','label':'Leave encounter','requirements':[],'preview':'No additional resource or stat changes; normal travel upkeep still applies.','confirm':False,'outcomes':{'fixed':{'text':'You end the encounter and return to the ship’s route plan.','effects':[],'next':{'type':'resolve'}}}}
+LEAVE_LINES=['You log the coordinates and swing back onto the plotted route.', 'The helm brings the Wayfarer back onto the plot.', 'You leave it behind and get back to the route.', 'Nothing more to do here. The Wayfarer moves on.', 'You mark the spot on the chart and carry on.', 'The crew stand down and the ship returns to its heading.']
+def leave(k=0):return {'id':'leave','label':'Leave encounter','requirements':[],'preview':'No additional resource or stat changes; normal travel upkeep still applies.','confirm':False,'outcomes':{'fixed':{'text':LEAVE_LINES[k%len(LEAVE_LINES)],'effects':[],'next':{'type':'resolve'}}}}
 def scene_art(category,title):
     a,crew,fallback=SPECIAL.get(title,(ART[category],[],ART[category]));return {'path':f'assets/events/{a}.png','requiredLivingCrewIds':crew,'fallbackPath':f'assets/events/{fallback}.png'}
 enc=[]; bytitle={}
-for i,line in enumerate((BASE/'encounters-source.txt').read_text().splitlines()[1:],1):
+for i,line in enumerate((BASE/'encounters-source.txt').read_text(encoding='utf-8').splitlines()[1:],1):
     cat,title,scene,*raw=line.split('|'); assert len(raw)==3
     cs=[choice(r,n) for n,r in enumerate(raw,1)]
-    if cat!='combat':cs.append(leave())
+    if cat!='combat':cs.append(leave(i))
     sectors=['the_drift','the_shattered_relay','the_quiet_beyond']
     if cat=='signal':sectors=sectors[1:] if i>=96 else sectors
     if title=='Sentinel at the Gate':sectors=['the_shattered_relay','the_quiet_beyond']
     eid=f'c01_{i:03d}'
     event={'id':eid,'title':title,'category':cat,'sectorIds':sectors,'oncePerRun':True,'weight':1,'startSceneId':'start','scenes':[{'id':'start','title':title,'text':scene,'art':scene_art(cat,title),'choices':cs}]}
     enc.append(event);bytitle[title]=event
-for line in (BASE/'followups-source.txt').read_text().splitlines()[1:]:
+for line in (BASE/'followups-source.txt').read_text(encoding='utf-8').splitlines()[1:]:
     title,n,sub,text,*raw=line.split('|');e=bytitle[title]; assert len(raw)==3
     c=e['scenes'][0]['choices'][int(n)-1];
     # Only link successful checks (failure resolves the root as before).
     o=c['outcomes'].get('fixed',c['outcomes'].get('success')); assert o['next']['type']=='resolve';o['next']={'type':'scene','sceneId':'followup'}; c['preview']+='; opens a follow-up decision on '+('success' if 'check' in c else 'selection')
-    e['scenes'].append({'id':'followup','title':sub,'text':text,'art':scene_art(e['category'],''),'choices':[choice(r,i) for i,r in enumerate(raw,1)]+[leave()]})
+    e['scenes'].append({'id':'followup','title':sub,'text':text,'art':scene_art(e['category'],''),'choices':[choice(r,i) for i,r in enumerate(raw,1)]+[leave(len(enc)+int(n))]})
 pack={'schemaVersion':'1.0.0-proposed','packId':'CONTENT01','encounters':enc}
-OUT.parent.mkdir(parents=True,exist_ok=True);OUT.write_text(json.dumps(pack,indent=2,ensure_ascii=False)+'\n')
+OUT.parent.mkdir(parents=True,exist_ok=True);OUT.write_text(json.dumps(pack,indent=2,ensure_ascii=False)+'\n',encoding='utf-8',newline='\n')
 print(OUT, len(enc),'encounters',sum(len(e['scenes']) for e in enc),'scenes')

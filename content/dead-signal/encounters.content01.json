@@ -18,7 +18,7 @@
         {
           "id": "start",
           "title": "The Last Cargo",
-          "text": "A freighter's cargo bay is spinning slowly away from its broken spine. Its manifest lists sealed fuel drums.",
+          "text": "A freighter's cargo bay tumbles slowly away from its broken spine. The manifest lists sealed fuel drums. The last log entry reads: rerouted by Authority order, destination withheld.",
           "art": {
             "path": "assets/events/salvage_boarding.png",
             "requiredLivingCrewIds": [
@@ -33,7 +33,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "A drum scrapes the hull, but two units of fuel are secured.",
+                  "text": "A drum scrapes the hull on the way in, but two units of fuel are secured.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -61,7 +61,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The winch brings a pair of usable assemblies aboard.",
+                  "text": "The winch drags a pair of usable assemblies aboard, still in their factory wrap.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -83,7 +83,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The loose crates come aboard without touching the wreck.",
+                  "text": "The loose crates come aboard without anyone setting foot in the wreck.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -107,7 +107,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The helm brings the Wayfarer back onto the plot.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -120,7 +120,7 @@
         {
           "id": "followup",
           "title": "The Drum With a Seal",
-          "text": "One recovered drum bears the name of a stranded civilian transport. Its contents are already accounted for in your tanks.",
+          "text": "One recovered drum is stencilled with the name of a stranded civilian transport. You've already pumped it into your tanks.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -139,7 +139,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The transport receives its fuel.",
+                  "text": "The transport receives its fuel, and a short apology.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -199,7 +199,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "You retain the salvaged fuel and proceed.",
+                  "text": "You keep the fuel and move on.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -217,7 +217,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The crew stand down and the ship returns to its heading.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -245,7 +245,7 @@
         {
           "id": "start",
           "title": "Cold Iron",
-          "text": "A refinery tug has frozen solid. Heat signatures suggest its battery bank still holds charge.",
+          "text": "A refinery tug has frozen solid, frost thick on the viewports. Heat sensors say its battery bank is still holding charge.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -264,7 +264,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "A ration heater frees three intact cells.",
+                  "text": "A ration heater, a lot of patience and some swearing free three intact cells.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -291,7 +291,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "You recover metal without entering the frozen tug.",
+                  "text": "You strip the outer plating and never open a hatch.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -321,7 +321,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The lock opens and the cells slide free.",
+                  "text": "The lock opens with a sigh of cold gas and the cells slide free.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -334,7 +334,7 @@
                   }
                 },
                 "failure": {
-                  "text": "A coolant burst forces a hurried extraction.",
+                  "text": "A coolant burst fogs the airlock and forces a hurried extraction.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -363,7 +363,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You leave it behind and get back to the route.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -391,7 +391,7 @@
         {
           "id": "start",
           "title": "The Auction That Never Was",
-          "text": "Rows of auction crates float beside a deserted transport. Some have genuine ownership tags.",
+          "text": "Rows of auction crates float beside a deserted transport, lot numbers still stencilled on the sides. Some carry genuine ownership tags.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -404,7 +404,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "A Hauler beacon acknowledges the returned property.",
+                  "text": "A Hauler beacon acknowledges the returned property and logs your registry with thanks.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -431,7 +431,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The unclaimed stock is safely aboard.",
+                  "text": "The unclaimed stock comes aboard. Nobody's coming back for it.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -453,7 +453,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The reserve yields tools, but its owner records the breach.",
+                  "text": "The sealed reserve holds good tools. Its owner's tracker pings once, and records the breach.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -482,7 +482,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "Nothing more to do here. The Wayfarer moves on.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -510,7 +510,7 @@
         {
           "id": "start",
           "title": "Graveyard of Antennas",
-          "text": "A maintenance field is crowded with dead antennas; one still transmits a faint timing pulse.",
+          "text": "A maintenance field is crowded with dead antennas, all angled at the same empty patch of sky. One of them is still transmitting a faint timing pulse.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -523,7 +523,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The log records an intentional relay shutdown.",
+                  "text": "The pulse carries a shutdown log. The isolation was deliberate, and it carries an Authority stamp.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -544,7 +544,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The coils are worth a modest fortune.",
+                  "text": "The copper coils are worth a modest fortune. Somebody in the salvage crew calls them beautiful.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -572,7 +572,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "You tow a functioning relay module away.",
+                  "text": "You tow a working relay module away. It keeps blinking in the hold, out of step with the ship's clock.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -601,7 +601,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You mark the spot on the chart and carry on.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -629,7 +629,7 @@
         {
           "id": "start",
           "title": "A Ship Within a Ship",
-          "text": "An escape shuttle remains inside a carrier's crushed hangar. The outer door has buckled.",
+          "text": "An escape shuttle sits inside a carrier's crushed hangar like a seed in a shell. The outer door has buckled.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -642,7 +642,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The shuttle's reserve tanks are intact.",
+                  "text": "The hangar tears open and scrapes the Wayfarer, but the shuttle's reserve tanks are intact.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -677,7 +677,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The hangar opens without disturbing the shuttle.",
+                  "text": "The latch gives without a fight and the hangar opens cleanly.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -695,7 +695,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The latch jams and you settle for a single tank.",
+                  "text": "The latch jams halfway. You settle for the one tank you can reach.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -722,7 +722,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The door plates are recovered without entering.",
+                  "text": "The door plates come off in clean sheets. The shuttle stays where it is.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -746,7 +746,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The crew stand down and the ship returns to its heading.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -774,7 +774,7 @@
         {
           "id": "start",
           "title": "The Quiet Refrigerator",
-          "text": "A food courier's emergency refrigeration is failing; there is still time to save part of its stock.",
+          "text": "A food courier's emergency refrigeration is failing. There's still time to save part of its stock, if you're willing to spend fuel on it.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -793,7 +793,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The recovered food remains safe to eat.",
+                  "text": "The freezer hums back to life. The food is safe, and the galley smells of real bread for the first time in weeks.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -820,7 +820,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "You leave the delicate stock and take sealed ration packs.",
+                  "text": "You leave the delicate stock and take the sealed ration packs.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -842,7 +842,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The refrigeration equipment is more useful as spare parts.",
+                  "text": "The cooling units are worth more as spare parts than the food is as dinner.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -866,7 +866,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You log the coordinates and swing back onto the plotted route.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -894,7 +894,7 @@
         {
           "id": "start",
           "title": "Warning Painted in Red",
-          "text": "A wreck bears a hand-painted quarantine mark. Exterior sensors detect no living organisms, but the hold is untested.",
+          "text": "A wreck bears a hand-painted quarantine mark beside an older, stencilled one: a three-arrow symbol, half scraped away. Sensors detect no life, but the hold is untested.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -907,7 +907,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The outside of the hull yields clean metal.",
+                  "text": "The outer hull yields clean metal. Nobody touches the hold.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -937,7 +937,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The sealed packs test clean.",
+                  "text": "The probe comes back clean. The sealed packs are safe.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -950,7 +950,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The probe detects contamination; you vent its chamber.",
+                  "text": "The probe flags contamination. You vent the sample chamber and log the hull.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -972,7 +972,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The warning becomes part of the patrol database.",
+                  "text": "The warning goes into the patrol database. An Authority clerk asks, very politely, if you saw the older symbol.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -996,7 +996,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The helm brings the Wayfarer back onto the plot.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -1024,7 +1024,7 @@
         {
           "id": "start",
           "title": "The Unfinished Bridge",
-          "text": "A half-built survey vessel has a pristine navigation console but no engines.",
+          "text": "A half-built survey vessel drifts with a pristine navigation console and no engines. Its builders never came back for it.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -1037,7 +1037,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "Two navigation modules are recovered.",
+                  "text": "Two navigation modules come out whole.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -1059,7 +1059,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The charts reveal an unregistered route to the relay field.",
+                  "text": "The charts show an unregistered route toward the relay field, marked in hand: DO NOT SYNC.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -1080,7 +1080,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The scaffolding breaks into valuable alloy stock.",
+                  "text": "The scaffolding breaks into good alloy stock.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -1104,7 +1104,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You leave it behind and get back to the route.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -1132,7 +1132,7 @@
         {
           "id": "start",
           "title": "Chain of Custody",
-          "text": "A drifting evidence container is marked as property of the Relay Authority. A private buyer broadcasts an offer.",
+          "text": "A drifting evidence container is stamped RELAY AUTHORITY: SECURE CUSTODY. On an open channel, a private buyer is already making an offer.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -1145,7 +1145,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "An Authority cutter accepts the evidence and pays a token fee.",
+                  "text": "An Authority cutter collects the container and pays a token fee. The officer doesn't say what's in it.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -1172,7 +1172,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The buyer pays and the Authority flags your registration.",
+                  "text": "The buyer pays well. Within the hour, the Authority flags your registration.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -1207,7 +1207,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The sealed record is copied without breaking the lock.",
+                  "text": "You copy the sealed record without breaking the lock. Inside: a shutdown order with a Foundation file number.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -1219,7 +1219,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The tamper alarm identifies the Wayfarer.",
+                  "text": "A tamper alarm fires. The container transmits the Wayfarer's registry before you can stop it.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -1243,7 +1243,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "Nothing more to do here. The Wayfarer moves on.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -1271,7 +1271,7 @@
         {
           "id": "start",
           "title": "The Tether",
-          "text": "Two wrecks are connected by a cable under dangerous tension. Each contains something worth recovering.",
+          "text": "Two wrecks are joined by a cable under dangerous tension. Each holds something worth recovering, and the cable is singing.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -1284,7 +1284,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The smaller hull drifts clear and its tools are recovered.",
+                  "text": "The smaller hull drifts free and its tool lockers come aboard.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -1306,7 +1306,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The winch survives but tears a panel loose.",
+                  "text": "The winch holds both, but the strain tears a panel off your hull.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -1341,7 +1341,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "Both wrecks separate cleanly.",
+                  "text": "The helm threads the gap. Both wrecks separate cleanly.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -1359,7 +1359,7 @@
                   }
                 },
                 "failure": {
-                  "text": "A cable lashes the bow before separation.",
+                  "text": "The cable whips across the bow before the wrecks part.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -1388,7 +1388,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You mark the spot on the chart and carry on.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -1416,7 +1416,7 @@
         {
           "id": "start",
           "title": "Three Knocks",
-          "text": "Three tapping sounds come from an escape capsule. A child's voice asks whether there is room aboard.",
+          "text": "Three taps come from an escape capsule, then three more. A child's voice on the suit radio asks whether there's room aboard.",
           "art": {
             "path": "assets/events/survivor_dilemma.png",
             "requiredLivingCrewIds": [
@@ -1438,7 +1438,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The family survives until a Hauler ferry arrives.",
+                  "text": "You pass across food and water. The family holds on until a Hauler ferry arrives, and the child knocks three times on the hull to say goodbye.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -1477,7 +1477,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Your beacon brings a ferry safely through the debris.",
+                  "text": "Your beacon walks a ferry safely through the debris.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -1504,7 +1504,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "You broadcast the location and continue without confirmation of rescue.",
+                  "text": "You broadcast their position and move on. You never hear whether anyone came.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -1522,7 +1522,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The crew stand down and the ship returns to its heading.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -1550,7 +1550,7 @@
         {
           "id": "start",
           "title": "The Empty Suit",
-          "text": "A drifting pressure suit is tethered to a damaged shuttle. Its occupant is conscious but cannot reach the hatch.",
+          "text": "A pressure suit drifts at the end of a tether from a damaged shuttle. Its occupant is conscious, and just out of reach of the hatch.",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -1569,7 +1569,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The occupant stabilises and thanks your crew.",
+                  "text": "The medical pack reaches them. They stabilise, and thank you in a voice cracked with relief.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -1605,7 +1605,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The rescued pilot gives you the shuttle's salvage claim.",
+                  "text": "The Wayfarer comes alongside and the pilot is hauled in. They sign over the shuttle's salvage claim on the spot.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -1624,7 +1624,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The shuttle scrapes your hull, but the pilot is brought aboard.",
+                  "text": "The shuttle scrapes your hull, but the pilot comes aboard alive.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -1652,7 +1652,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "A patrol acknowledges the position.",
+                  "text": "A patrol acknowledges the position and promises a cutter.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -1676,7 +1676,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You log the coordinates and swing back onto the plotted route.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -1704,7 +1704,7 @@
         {
           "id": "start",
           "title": "One Bed Left",
-          "text": "A field clinic has run out of supplies. Two patients need help, but its director insists on keeping the clinic open.",
+          "text": "A field clinic has run out of almost everything. Two patients need help, and the director refuses to close.",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -1723,7 +1723,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The director treats both patients and keeps the clinic operating.",
+                  "text": "The director treats both patients. The clinic stays open another month.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -1756,7 +1756,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The repaired steriliser lets the clinic reuse equipment.",
+                  "text": "With the steriliser working, the clinic can reuse its instruments again.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -1797,7 +1797,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The team learns how to safely stretch its remaining stock.",
+                  "text": "The team learns to stretch what it has without cutting corners.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -1810,7 +1810,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The team can use only part of your advice.",
+                  "text": "The team can use part of your advice. Not all of it.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -1834,7 +1834,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The helm brings the Wayfarer back onto the plot.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -1862,7 +1862,7 @@
         {
           "id": "start",
           "title": "The Pilot's Debt",
-          "text": "A stranded pilot named Sana Mori offers her navigation skills in exchange for passage. Her damaged launch still carries a fuel reserve.",
+          "text": "A stranded pilot named Sana Mori is drifting in a battered launch, cheerfully charting the debris field while she waits to be rescued. She offers her navigation skills for passage.",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -1885,7 +1885,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Sana joins the Wayfarer and secures her kit.",
+                  "text": "Sana joins the Wayfarer, stows her kit and immediately starts correcting your charts.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -1917,7 +1917,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Sana reaches a nearby station safely.",
+                  "text": "You tow her launch to a nearby station. She waves the whole way.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -1950,7 +1950,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Sana trades her reserve and sends for a tow.",
+                  "text": "Sana sells you her reserve fuel and sends for a tow.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -1979,7 +1979,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You leave it behind and get back to the route.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -2007,7 +2007,7 @@
         {
           "id": "start",
           "title": "Pressure on the Glass",
-          "text": "A research pod is losing pressure. Its crew can survive if you deliver a regulator.",
+          "text": "A research pod is losing pressure. Its crew will survive if someone gets them a regulator.",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -2026,7 +2026,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The leak is isolated before the pod loses pressure.",
+                  "text": "The leak is isolated with minutes to spare.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -2060,7 +2060,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "A rough tow brings the researchers to a station.",
+                  "text": "A rough tow brings the researchers to a station. The Authority logs your assistance.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -2100,7 +2100,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The researchers seal the regulator remotely.",
+                  "text": "You talk the researchers through a fix and they seal the regulator themselves.",
                   "effects": [
                     {
                       "type": "crewDelta",
@@ -2119,7 +2119,7 @@
                   }
                 },
                 "failure": {
-                  "text": "A test connection drains some of your oxygen before the team aborts.",
+                  "text": "A test connection bleeds your oxygen before the team aborts.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -2143,7 +2143,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "Nothing more to do here. The Wayfarer moves on.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -2171,7 +2171,7 @@
         {
           "id": "start",
           "title": "The Lifeboat Register",
-          "text": "A lifeboat carries a list of people evacuated from a relay station. They need food, not a new ship.",
+          "text": "A lifeboat full of relay-station evacuees drifts on emergency power. They need food, not rescue. Several of them can't remember the station's name.",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -2190,7 +2190,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The passengers share their evacuation register.",
+                  "text": "They share their evacuation register over a meal. Beside half the names: PROCESSED.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -2223,7 +2223,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "They sell you a copy to pay for food at the next dock.",
+                  "text": "They sell you a copy of the register to pay for food at the next dock.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -2273,7 +2273,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You mark the spot on the chart and carry on.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -2286,7 +2286,7 @@
         {
           "id": "followup",
           "title": "A Name on the List",
-          "text": "A passenger identifies a technician listed in the register and offers to share the service credentials that technician left behind.",
+          "text": "A passenger recognises a technician on the register and offers you the service credentials the technician left behind. The technician, she says, won't remember them.",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -2299,7 +2299,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The technician's token is stored in the journal.",
+                  "text": "The technician's token goes into the journal.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -2320,7 +2320,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The passenger sketches the evacuation corridor.",
+                  "text": "The passenger sketches the evacuation corridor from memory. Her memory, at least, is intact.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -2341,7 +2341,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "You thank the passenger without requesting further details.",
+                  "text": "You thank her without asking for more.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -2359,7 +2359,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The crew stand down and the ship returns to its heading.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -2387,7 +2387,7 @@
         {
           "id": "start",
           "title": "The Mechanic in the Mine",
-          "text": "Tomas Vale is trapped inside a mining lift with a broken drive. He offers to sign on if freed.",
+          "text": "Tomas Vale is trapped inside a mining lift with a broken drive, talking calmly to the machinery. He offers to sign on if you get him out.",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -2410,7 +2410,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Tomas frees himself and joins your crew.",
+                  "text": "Tomas frees himself the moment the drive is fixed, then joins your crew and complains about the quality of your tools.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -2442,7 +2442,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The mining cooperative retrieves Tomas.",
+                  "text": "The mining cooperative pulls Tomas out. He sends a rude, grateful message.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -2504,7 +2504,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The crew stand down and the ship returns to its heading.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -2532,7 +2532,7 @@
         {
           "id": "start",
           "title": "Distress in Stereo",
-          "text": "Two rescue beacons repeat the same distress recording from different bearings. One is a malfunctioning repeater.",
+          "text": "Two rescue beacons repeat the same distress recording from different bearings, out of step by eleven seconds. One of them is a broken repeater.",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -2551,7 +2551,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "One capsule is recovered; the other beacon is salvaged.",
+                  "text": "You check both. One capsule is recovered, and the other beacon is salvaged.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -2598,7 +2598,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "You find the real capsule without wasting fuel.",
+                  "text": "You find the live beacon first and waste no fuel.",
                   "effects": [
                     {
                       "type": "crewDelta",
@@ -2617,7 +2617,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The first signal leads to a dead repeater; you leave a rescue marker.",
+                  "text": "The first bearing leads to a dead repeater. You leave a rescue marker for the other.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -2663,7 +2663,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You log the coordinates and swing back onto the plotted route.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -2691,7 +2691,7 @@
         {
           "id": "start",
           "title": "A Doctor's Fare",
-          "text": "Elias Rook has a portable clinic and no safe passage. His patients have already evacuated.",
+          "text": "Elias Rook is waiting at a dock with a portable clinic and nowhere to go. His last patients were relay crews. He doesn't want to talk about them.",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -2714,7 +2714,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Elias brings his medical experience aboard.",
+                  "text": "Elias comes aboard and quietly rearranges the medbay.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -2746,7 +2746,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Elias sells surplus consumables.",
+                  "text": "Elias sells his surplus consumables, carefully labelled.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -2797,7 +2797,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The helm brings the Wayfarer back onto the plot.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -2825,7 +2825,7 @@
         {
           "id": "start",
           "title": "The Last Shift",
-          "text": "Workers on a failing orbital platform refuse to leave their colleague behind. The emergency winch has enough power for one extra lift.",
+          "text": "Workers on a failing orbital platform refuse to leave a colleague behind. The emergency winch has enough power for one more lift.",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -2844,7 +2844,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The winch is repaired and all workers evacuate.",
+                  "text": "The winch runs again and every worker comes home.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -2883,7 +2883,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The last lift completes under auxiliary power.",
+                  "text": "The last lift completes on auxiliary power.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -2919,7 +2919,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The workers organise a successful evacuation.",
+                  "text": "The workers organise themselves and get everyone out.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -2938,7 +2938,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The exhausted workers reject your advice; a local tug takes over.",
+                  "text": "The exhausted crew won't take your advice. A local tug takes over.",
                   "effects": [
                     {
                       "type": "crewDelta",
@@ -2963,7 +2963,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You leave it behind and get back to the route.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -2991,7 +2991,7 @@
         {
           "id": "start",
           "title": "A Price for Tomorrow",
-          "text": "A Hauler fuel dealer needs food for the next convoy and offers better value in barter.",
+          "text": "A Hauler fuel dealer needs food for the next convoy and gives better value in barter than in scrap.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -3010,7 +3010,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Two units of fuel are transferred.",
+                  "text": "Two units of fuel are pumped across.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -3043,7 +3043,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The dealer exchanges food for fuel.",
+                  "text": "The dealer swaps food for fuel and thanks you on behalf of a convoy you'll never meet.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -3076,7 +3076,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The mechanic pays slightly above normal value.",
+                  "text": "The dealer's mechanic pays a little over the odds for the part.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -3105,7 +3105,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "Nothing more to do here. The Wayfarer moves on.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -3133,7 +3133,7 @@
         {
           "id": "start",
           "title": "The Dented Toolbox",
-          "text": "A mechanic has refurbished equipment but needs fuel to leave the sector.",
+          "text": "A mechanic has refurbished equipment and needs fuel to get out of the sector before the next Authority sweep.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -3185,7 +3185,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The mechanic accepts one tank for two parts.",
+                  "text": "The mechanic takes one tank for two parts and leaves in a hurry.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -3218,7 +3218,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The mechanic uses your payment to patch four hull points.",
+                  "text": "The mechanic spends your scrap patching four points of hull.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -3247,7 +3247,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You mark the spot on the chart and carry on.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -3275,7 +3275,7 @@
         {
           "id": "start",
           "title": "Bread on Credit",
-          "text": "A station grocer has excess food and too little scrap to buy new filters.",
+          "text": "A station grocer has too much food and too little scrap to buy new filters.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -3294,7 +3294,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The ration bundle is loaded.",
+                  "text": "The ration bundle is loaded, still warm in places.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -3327,7 +3327,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The grocer gladly takes the part.",
+                  "text": "The grocer takes the filter gratefully and loads you up.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -3389,7 +3389,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The crew stand down and the ship returns to its heading.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -3417,7 +3417,7 @@
         {
           "id": "start",
           "title": "A Quiet Drydock",
-          "text": "A repair dock has one bay open before its crew goes off duty. Its proprietor offers three fixed services.",
+          "text": "A repair dock has one bay open before its crew goes off shift. The proprietor offers three fixed services.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -3436,7 +3436,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The dock repairs five hull points.",
+                  "text": "The dock repairs five points of hull.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -3502,7 +3502,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The crew enjoy a quiet shift away from the ship.",
+                  "text": "The crew spend a quiet shift ashore, away from the ship's noise.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -3532,7 +3532,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You log the coordinates and swing back onto the plotted route.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -3560,7 +3560,7 @@
         {
           "id": "start",
           "title": "The Missing Invoice",
-          "text": "A merchant's payment terminal is broken. She will trade at cost if someone repairs it.",
+          "text": "A merchant's payment terminal is dead. She'll trade at cost to whoever fixes it.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -3579,7 +3579,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The merchant pays for the repair.",
+                  "text": "The terminal boots. She pays for the repair.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -3613,7 +3613,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The transaction is entered manually.",
+                  "text": "The transaction is written up by hand.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -3661,7 +3661,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The fix fails, but she offers a meal.",
+                  "text": "The fix fails, but she offers you a meal anyway.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -3685,7 +3685,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The helm brings the Wayfarer back onto the plot.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -3698,7 +3698,7 @@
         {
           "id": "followup",
           "title": "A Second Fault",
-          "text": "The merchant's terminal now works, but its fuel gauge remains disconnected. She asks whether you can take on one more job.",
+          "text": "The terminal works now, but the merchant's fuel gauge is still disconnected. She asks if you'll take one more job.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -3717,7 +3717,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The merchant pays for the extra repair in fuel.",
+                  "text": "She pays for the extra repair in fuel.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -3795,7 +3795,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The crew stand down and the ship returns to its heading.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -3823,7 +3823,7 @@
         {
           "id": "start",
           "title": "Exchange at Periapsis",
-          "text": "A mobile market offers fuel, food and salvage stock before it changes orbit.",
+          "text": "A mobile market offers fuel, food and salvage before it swings onto its next orbit.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -3937,7 +3937,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You leave it behind and get back to the route.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -3965,7 +3965,7 @@
         {
           "id": "start",
           "title": "The Spare Seat",
-          "text": "Vesper Sato, a former station negotiator, is looking for employment near a busy trading pier.",
+          "text": "Vesper Sato, a former station negotiator, is looking for work near a busy pier. She is reading every posted notice, and correcting the grammar.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -3988,7 +3988,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Vesper signs a berth agreement.",
+                  "text": "Vesper signs a berth agreement after reading it twice.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -4020,7 +4020,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Vesper introduces you to convoy representatives.",
+                  "text": "Vesper introduces you to convoy representatives by name, and notes who flinched.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -4082,7 +4082,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "Nothing more to do here. The Wayfarer moves on.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -4110,7 +4110,7 @@
         {
           "id": "start",
           "title": "Toolmaker's Bargain",
-          "text": "A toolmaker wants a functioning spare part as a reference sample and has fuel and metal to trade.",
+          "text": "A toolmaker wants a working spare part as a reference sample, and has fuel and metal to trade.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -4162,7 +4162,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Fuel is transferred.",
+                  "text": "Fuel is pumped across.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -4224,7 +4224,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You mark the spot on the chart and carry on.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -4252,7 +4252,7 @@
         {
           "id": "start",
           "title": "Outside the Tariff Ring",
-          "text": "An independent broker operates just outside a customs zone. Her goods are legal; her paperwork is not recognised.",
+          "text": "An independent broker works just outside an Authority customs zone. Her goods are legal. Her paperwork isn't recognised.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -4309,7 +4309,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The broker issues a registered receipt at the regular price.",
+                  "text": "The broker issues a registered receipt at the normal price.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -4376,7 +4376,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The crew stand down and the ship returns to its heading.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -4404,7 +4404,7 @@
         {
           "id": "start",
           "title": "Last Market Before the Dark",
-          "text": "The final caravan before an uncharted stretch is selling expedition bundles.",
+          "text": "The last caravan before an uncharted stretch is selling expedition bundles. The traders keep glancing at your heading.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -4489,7 +4489,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The caravan patches the hull and supplies a spare.",
+                  "text": "The caravan patches your hull and throws in a spare.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -4523,7 +4523,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You log the coordinates and swing back onto the plotted route.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -4551,7 +4551,7 @@
         {
           "id": "start",
           "title": "A Light With No Star",
-          "text": "A point of light appears on sensors but not the optical feed. It repeats every seventeen seconds.",
+          "text": "A point of light shows on sensors but not on the optical feed. It repeats every seventeen seconds, exactly.",
           "art": {
             "path": "assets/events/anomaly.png",
             "requiredLivingCrewIds": [],
@@ -4570,7 +4570,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The recording reveals a navigation pattern.",
+                  "text": "Up close, the light is a bearing, repeated in the dark for anyone who looks.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -4604,7 +4604,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "Your crew reconstruct the bearing.",
+                  "text": "Your crew reconstruct the bearing from range.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -4616,7 +4616,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The signal fades before a usable bearing is found.",
+                  "text": "The light fades before you can fix a bearing.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -4632,7 +4632,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The mineral dust is valuable, even if the light remains unexplained.",
+                  "text": "The mineral dust is worth something, even if the light stays unexplained.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -4656,7 +4656,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The helm brings the Wayfarer back onto the plot.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -4684,7 +4684,7 @@
         {
           "id": "start",
           "title": "The Wrong Clock",
-          "text": "Every clock in the cargo hold briefly disagrees with the bridge. A nearby relay is sending obsolete timing data.",
+          "text": "Every clock in the cargo hold briefly disagrees with the bridge. They don't agree with each other either. A nearby relay is still broadcasting timing data from somewhere it shouldn't be.",
           "art": {
             "path": "assets/events/anomaly.png",
             "requiredLivingCrewIds": [],
@@ -4703,7 +4703,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The isolated recorder captures the relay's shutdown command.",
+                  "text": "The isolated recorder captures a relay shutdown command, sent from inside the network.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -4729,7 +4729,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The console recalibrates badly but preserves the strange pattern.",
+                  "text": "The console recalibrates badly, but the strange pattern is preserved.",
                   "effects": [
                     {
                       "type": "integrityDelta",
@@ -4763,7 +4763,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The error is traced to a deliberate timing override.",
+                  "text": "The error traces back to a deliberate timing override.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -4775,7 +4775,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The inconsistent records are insufficient to draw a conclusion.",
+                  "text": "The records contradict each other. You can't draw a conclusion.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -4793,7 +4793,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You leave it behind and get back to the route.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -4821,7 +4821,7 @@
         {
           "id": "start",
           "title": "Frozen Lightning",
-          "text": "A dust cloud contains luminous electrical filaments. Sensors identify useful charged material.",
+          "text": "A dust cloud is threaded with luminous electrical filaments that hold perfectly still. Sensors call it useful charged material.",
           "art": {
             "path": "assets/events/anomaly.png",
             "requiredLivingCrewIds": [],
@@ -4834,7 +4834,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The collector brings valuable material through a discharge.",
+                  "text": "The collector brings the material through a discharge that rattles the hull.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -4861,7 +4861,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "A small sample reaches the cargo hold.",
+                  "text": "A small sample reaches the hold safely.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -4891,7 +4891,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The pattern aligns with a hidden relay route.",
+                  "text": "The filaments line up with a hidden relay route.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -4903,7 +4903,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The filaments rearrange before the chart is complete.",
+                  "text": "The filaments rearrange themselves before the chart is finished.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -4921,7 +4921,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "Nothing more to do here. The Wayfarer moves on.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -4949,7 +4949,7 @@
         {
           "id": "start",
           "title": "A Voice in Reverse",
-          "text": "A message played backwards contains intelligible words and a fragment of a relay identifier.",
+          "text": "A message played backwards contains intelligible words, a fragment of a relay identifier, and a count that goes down instead of up.",
           "art": {
             "path": "assets/events/anomaly.png",
             "requiredLivingCrewIds": [],
@@ -4962,7 +4962,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The journal records the identifier and partial shutdown sequence.",
+                  "text": "The journal records the identifier and part of a shutdown sequence.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -4989,7 +4989,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The source responds with a valid handshake fragment.",
+                  "text": "The source answers with a valid handshake fragment. Whoever's on comms takes the headset off and doesn't put it back on for an hour.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -5015,7 +5015,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The Choir acknowledges the signal and asks you not to amplify it.",
+                  "text": "The Choir acknowledges the signal and asks you, very firmly, not to amplify it.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -5039,7 +5039,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You mark the spot on the chart and carry on.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -5067,7 +5067,7 @@
         {
           "id": "start",
           "title": "The Invisible Moon",
-          "text": "Navigation charts show a small moon missing from every current map. Its automated beacon still works.",
+          "text": "Navigation charts show a small moon that is missing from every current map. Its automated beacon is still working.",
           "art": {
             "path": "assets/events/anomaly.png",
             "requiredLivingCrewIds": [],
@@ -5086,7 +5086,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The new survey restores a missing route marker.",
+                  "text": "Your survey restores a missing route marker.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -5139,7 +5139,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The Authority accepts your corrected coordinates.",
+                  "text": "The Authority accepts your corrected coordinates, after a pause long enough to notice.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -5163,7 +5163,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The crew stand down and the ship returns to its heading.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -5191,7 +5191,7 @@
         {
           "id": "start",
           "title": "Echo Chamber",
-          "text": "A relay repeats the Wayfarer's own signal with a delay that should be impossible at this range.",
+          "text": "A relay repeats the Wayfarer's own signal back at you. The reply arrives a fraction of a second before you send it.",
           "art": {
             "path": "assets/events/anomaly.png",
             "requiredLivingCrewIds": [],
@@ -5210,7 +5210,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The reply includes part of a valid authentication token.",
+                  "text": "The reply contains part of a valid authentication token.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -5244,7 +5244,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The delay reveals an undocumented relay path.",
+                  "text": "The delay maps an undocumented relay path.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -5256,7 +5256,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The test overloads the receiver without locating the path.",
+                  "text": "The test overloads the receiver without finding the path.",
                   "effects": [
                     {
                       "type": "integrityDelta",
@@ -5278,7 +5278,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "A research station offers a small reward for the data.",
+                  "text": "A research station pays a small reward for the recording and asks no questions.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -5302,7 +5302,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You log the coordinates and swing back onto the plotted route.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -5330,7 +5330,7 @@
         {
           "id": "start",
           "title": "Blue Snow",
-          "text": "A charged particle storm is approaching the relay field. The instruments predict safe and hazardous corridors.",
+          "text": "A charged particle storm is rolling toward the relay field. The instruments show safe and hazardous corridors.",
           "art": {
             "path": "assets/events/anomaly.png",
             "requiredLivingCrewIds": [],
@@ -5349,7 +5349,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The long route avoids the storm.",
+                  "text": "The long route keeps you clear of the storm.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -5371,7 +5371,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The sample collector fills before the storm passes.",
+                  "text": "The sample collector fills before the storm passes, and scours the hull on the way.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -5406,7 +5406,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The Wayfarer samples the storm from a safe pocket.",
+                  "text": "The helm finds a calm pocket inside the storm, and you sample it safely.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -5443,7 +5443,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The helm brings the Wayfarer back onto the plot.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -5471,7 +5471,7 @@
         {
           "id": "start",
           "title": "The Silent Beacon",
-          "text": "A beacon is active but deliberately broadcasts an empty packet. Its casing bears a Choir emblem.",
+          "text": "A beacon is active but broadcasts an empty packet, on purpose. Its casing bears a Choir emblem.",
           "art": {
             "path": "assets/events/anomaly.png",
             "requiredLivingCrewIds": [],
@@ -5484,7 +5484,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The Choir thanks you for leaving its beacon undisturbed.",
+                  "text": "The Choir thanks you for leaving its silence undisturbed.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -5506,7 +5506,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The casing contains two useful modules.",
+                  "text": "The casing holds two useful modules. The Choir notices.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -5541,7 +5541,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The log identifies a controlled isolation command.",
+                  "text": "The diagnostic log records a controlled isolation command.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -5553,7 +5553,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The port reports an unauthorised access attempt.",
+                  "text": "The port reports an unauthorised access attempt to the Choir.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -5577,7 +5577,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You leave it behind and get back to the route.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -5605,7 +5605,7 @@
         {
           "id": "start",
           "title": "The Ghost Wake",
-          "text": "A trail of exhaust traces a vessel that cannot be found. The trail passes a floating sensor cache.",
+          "text": "A trail of exhaust traces a vessel that cannot be found. The trail is three days old and still warm. It passes a floating sensor cache.",
           "art": {
             "path": "assets/events/anomaly.png",
             "requiredLivingCrewIds": [],
@@ -5624,7 +5624,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The wake traces an uncharted shortcut between relays.",
+                  "text": "The wake marks an uncharted shortcut between relays.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -5696,7 +5696,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "Nothing more to do here. The Wayfarer moves on.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -5724,7 +5724,7 @@
         {
           "id": "start",
           "title": "The Ring Beneath the Ring",
-          "text": "A broken orbital ring encloses a second structure invisible to ordinary scans. Its access panel still responds.",
+          "text": "A broken orbital ring hides a second structure that ordinary scans miss. Its builders didn't put a name on it. Its access panel still responds.",
           "art": {
             "path": "assets/events/anomaly.png",
             "requiredLivingCrewIds": [],
@@ -5743,7 +5743,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The panel provides a fragment of the source handshake.",
+                  "text": "The panel offers a fragment of a source handshake.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -5841,7 +5841,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You mark the spot on the chart and carry on.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -5854,7 +5854,7 @@
         {
           "id": "followup",
           "title": "The Service Panel",
-          "text": "The newly powered panel reveals a spare power module and a protected maintenance recording. It cannot hold power indefinitely after disconnection.",
+          "text": "The powered panel reveals a spare power module and a protected maintenance recording. It won't hold power long once you disconnect.",
           "art": {
             "path": "assets/events/anomaly.png",
             "requiredLivingCrewIds": [],
@@ -5910,7 +5910,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "You leave the structure undisturbed and report your restraint.",
+                  "text": "You leave the structure as you found it, and tell the Choir you did.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -5934,7 +5934,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The crew stand down and the ship returns to its heading.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -5962,7 +5962,7 @@
         {
           "id": "start",
           "title": "A Flag in the Airlock",
-          "text": "An Authority officer demands to inspect your manifest before allowing you through a checkpoint.",
+          "text": "An Authority officer demands to inspect your manifest before you pass a checkpoint. She is looking for relay hardware.",
           "art": {
             "path": "assets/events/faction_negotiation.png",
             "requiredLivingCrewIds": [
@@ -6005,7 +6005,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Your clearance is recorded as a paid priority inspection.",
+                  "text": "Your clearance is logged as a paid priority inspection.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -6053,7 +6053,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The officer notes your resistance and lets you through.",
+                  "text": "The officer notes your resistance, and lets you through.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -6077,7 +6077,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The crew stand down and the ship returns to its heading.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -6105,7 +6105,7 @@
         {
           "id": "start",
           "title": "The Price of Neutrality",
-          "text": "Haulers and the Choir each ask you to carry a sealed message to a nearby relay. They disagree about who controls its channel.",
+          "text": "The Haulers and the Choir each ask you to carry a sealed message to a nearby relay. They disagree about who has the right to its channel.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -6203,7 +6203,7 @@
                   }
                 },
                 "failure": {
-                  "text": "Neither side accepts your proposal.",
+                  "text": "Neither side will accept your proposal.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -6221,7 +6221,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You log the coordinates and swing back onto the plotted route.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -6249,7 +6249,7 @@
         {
           "id": "start",
           "title": "The Missing Captain",
-          "text": "Amara Sol has been accused of abandoning a convoy. Her flight log suggests the convoy ordered her to leave.",
+          "text": "Amara Sol has been accused of abandoning a convoy. Her flight log suggests the convoy ordered her away. Half of the log is classified.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -6272,7 +6272,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Amara joins you, grateful for a fresh start.",
+                  "text": "Amara joins you. She thanks you formally and means every word.",
                   "effects": [
                     {
                       "type": "recruit",
@@ -6325,7 +6325,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "A survey broker buys the non-private navigation data.",
+                  "text": "A survey broker buys the public navigation data.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -6349,7 +6349,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The helm brings the Wayfarer back onto the plot.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -6377,7 +6377,7 @@
         {
           "id": "start",
           "title": "The Toll Dispute",
-          "text": "A Hauler escort and Authority patrol argue over an emergency toll imposed on civilian vessels.",
+          "text": "A Hauler escort and an Authority patrol are arguing over an emergency toll on civilian ships.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -6417,7 +6417,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The patrol enforces its emergency tariff.",
+                  "text": "The patrol enforces its emergency toll.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -6452,7 +6452,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "Both parties accept a reduced civilian toll.",
+                  "text": "Both sides accept a reduced civilian toll.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -6471,7 +6471,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The parties agree only to let your ship pass.",
+                  "text": "They agree on only one thing: you can pass.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -6489,7 +6489,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You leave it behind and get back to the route.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -6502,7 +6502,7 @@
         {
           "id": "followup",
           "title": "A Convoy's Thanks",
-          "text": "A convoy representative approaches after your mediation attempt. Whatever the result, they ask whether you can assist their stranded escort.",
+          "text": "A convoy representative finds you after the mediation. Whatever the result, they need help with a stranded escort.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -6521,7 +6521,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The escort receives enough fuel to return to port.",
+                  "text": "The escort gets enough fuel to make port.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -6554,7 +6554,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The escort receives its requested component.",
+                  "text": "The escort gets its component.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -6599,7 +6599,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The helm brings the Wayfarer back onto the plot.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -6627,7 +6627,7 @@
         {
           "id": "start",
           "title": "A Seat at the Table",
-          "text": "A Choir representative invites you to witness a debate about whether silence should remain permanent.",
+          "text": "A Choir representative invites you to witness a debate. The question: should the silence be permanent?",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -6640,7 +6640,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "A speaker provides a copy of the original isolation order.",
+                  "text": "A speaker gives you a copy of the original isolation order. It was never meant to be public.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -6699,7 +6699,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The hosts share your gift with their isolated members.",
+                  "text": "The hosts share your gift with their most isolated members.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -6728,7 +6728,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "Nothing more to do here. The Wayfarer moves on.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -6756,7 +6756,7 @@
         {
           "id": "start",
           "title": "A Debt in Metal",
-          "text": "A Hauler captain claims your salvaged cargo belongs to his lost sister ship. His receipt is credible.",
+          "text": "A Hauler captain says your salvaged cargo belongs to his lost sister ship. His receipt is credible.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -6843,7 +6843,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The captain accepts a mutual salvage agreement.",
+                  "text": "The captain agrees to a mutual salvage arrangement.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -6880,7 +6880,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You mark the spot on the chart and carry on.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -6908,7 +6908,7 @@
         {
           "id": "start",
           "title": "The Black Box Trial",
-          "text": "An Authority tribunal wants the testimony of any independent ship that has seen evidence of the blackout.",
+          "text": "An Authority tribunal wants testimony from any independent ship that has seen evidence about the silence. The tribunal's members have been carefully chosen.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -6954,7 +6954,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "A clerk provides an authorised copy of the evacuation list.",
+                  "text": "A clerk provides an authorised copy of the evacuation list. Several names on it are marked PROCESSED.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -6980,7 +6980,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The tribunal continues without your involvement.",
+                  "text": "The tribunal continues without you.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -6998,7 +6998,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The crew stand down and the ship returns to its heading.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -7026,7 +7026,7 @@
         {
           "id": "start",
           "title": "The Prisoner Exchange",
-          "text": "Two factions dispute the release of civilian communications technicians. Both sides want a neutral ship to verify the transfer.",
+          "text": "Two factions dispute the release of civilian communications technicians. Both want a neutral ship to witness the transfer.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -7045,7 +7045,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "You witness a peaceful exchange.",
+                  "text": "Nine technicians cross between two airlocks. Nobody shoots. Somebody cries. You log it all.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -7136,7 +7136,7 @@
                   }
                 },
                 "failure": {
-                  "text": "They decline remote verification and seek another mediator.",
+                  "text": "They refuse remote verification and look for another mediator.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -7154,7 +7154,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You log the coordinates and swing back onto the plotted route.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -7182,7 +7182,7 @@
         {
           "id": "start",
           "title": "A Signal for Sale",
-          "text": "A broker offers to sell an intercepted source handshake. The Authority wants the broker's identity; the Choir wants the recording erased.",
+          "text": "A broker offers to sell an intercepted source handshake. The Authority wants the broker's name. The Choir wants the recording destroyed.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -7201,7 +7201,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The purchased key fragment checks out.",
+                  "text": "The key fragment checks out.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -7227,7 +7227,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The Authority receives the broker's public call sign.",
+                  "text": "The Authority receives the broker's call sign.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -7255,7 +7255,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The broker accepts payment to destroy the copy.",
+                  "text": "The broker takes your payment and destroys the copy, on camera.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -7284,7 +7284,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The helm brings the Wayfarer back onto the plot.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -7312,7 +7312,7 @@
         {
           "id": "start",
           "title": "The Open Channel",
-          "text": "A convoy broadcasts an invitation to share your discoveries with civilian captains before the next relay crossing.",
+          "text": "A convoy invites captains to share what they've found before the next relay crossing.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -7330,7 +7330,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Your charts become available to civilian navigation crews.",
+                  "text": "Your charts become available to civilian navigators.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -7357,7 +7357,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The documented sequence helps both groups understand the outage.",
+                  "text": "The shutdown record helps both groups understand the outage. The Authority's liaison asks to speak to you privately.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -7384,7 +7384,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "Your evidence remains aboard the Wayfarer.",
+                  "text": "Your evidence stays aboard the Wayfarer.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -7402,7 +7402,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You leave it behind and get back to the route.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -7449,7 +7449,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The raider accepts the payment and disengages.",
+                  "text": "The raider takes the payment and disengages.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -7477,7 +7477,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The raider accepts the component instead.",
+                  "text": "The raider takes the component instead.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -7499,7 +7499,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The raider rejects your claim and begins an attack.",
+                  "text": "The raider rejects your claim and opens fire.",
                   "effects": [],
                   "next": {
                     "type": "combat",
@@ -7530,7 +7530,7 @@
         {
           "id": "start",
           "title": "The Drone That Waited",
-          "text": "A maintenance drone guards a relay entrance and requests a valid work order. It has not fired yet.",
+          "text": "A maintenance drone guards a relay entrance and asks for a valid work order. It hasn't fired. It has been waiting a long time.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -7548,7 +7548,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The token passes the drone's verification check.",
+                  "text": "The token passes the drone's check.",
                   "effects": [],
                   "next": {
                     "type": "scene",
@@ -7571,7 +7571,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The drone identifies your civilian registration and stands aside.",
+                  "text": "The repaired drone reads your civilian registration and moves aside.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -7609,7 +7609,7 @@
         {
           "id": "followup",
           "title": "The Service Locker",
-          "text": "The verified work order unlocks a small maintenance locker. The drone requests an inventory choice.",
+          "text": "The work order unlocks a small maintenance locker. The drone asks which inventory you want, and sounds almost pleased to be asked.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -7683,7 +7683,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The crew stand down and the ship returns to its heading.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -7711,7 +7711,7 @@
         {
           "id": "start",
           "title": "The Fastest Ship in the Drift",
-          "text": "An interceptor threatens to impound the Wayfarer unless you surrender your fuel reserve.",
+          "text": "An interceptor threatens to impound the Wayfarer unless you hand over your fuel reserve.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -7730,7 +7730,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The interceptor accepts two units rather than risking a fight.",
+                  "text": "The interceptor takes two units rather than risk a fight.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -7758,7 +7758,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "You make a short diversion and avoid contact.",
+                  "text": "You make a short detour and avoid contact.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -7780,7 +7780,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The interceptor initiates an interception battle.",
+                  "text": "The interceptor moves to intercept.",
                   "effects": [],
                   "next": {
                     "type": "combat",
@@ -7811,7 +7811,7 @@
         {
           "id": "start",
           "title": "An Escort Gone Rogue",
-          "text": "A former patrol raider offers protection for an inflated fee. The escort code has been revoked.",
+          "text": "A former patrol ship offers protection for an inflated fee. Its escort code was revoked months ago.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -7860,7 +7860,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The captain abandons the protection demand.",
+                  "text": "The captain drops the demand and slinks off.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -7873,7 +7873,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The captain loses patience and orders an attack.",
+                  "text": "The captain loses patience and attacks.",
                   "effects": [],
                   "next": {
                     "type": "combat",
@@ -7940,7 +7940,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The repaired drone recognises you as civilian traffic.",
+                  "text": "The repaired drone recognises you as civilian traffic and powers down.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -8005,7 +8005,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The drone detects hostile intent and engages.",
+                  "text": "The drone reads hostile intent and engages.",
                   "effects": [],
                   "next": {
                     "type": "combat",
@@ -8036,7 +8036,7 @@
         {
           "id": "start",
           "title": "The Boarding Tax",
-          "text": "A raider threatens to board unless you hand over supplies. You can see that its ship is already damaged.",
+          "text": "A raider threatens to board unless you hand over supplies. Its ship is already badly damaged.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -8055,7 +8055,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The raider accepts your provisions and disengages.",
+                  "text": "The raider takes the provisions and disengages.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -8105,7 +8105,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "You refuse the boarding demand and combat begins.",
+                  "text": "You refuse the boarding demand. Combat begins.",
                   "effects": [],
                   "next": {
                     "type": "combat",
@@ -8136,7 +8136,7 @@
         {
           "id": "start",
           "title": "Checkpoint Without Orders",
-          "text": "An automated interceptor no longer receives instructions from its command station. It blocks your projected route.",
+          "text": "An Authority interceptor hasn't heard from its command station since the silence. It's still blocking your route.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -8155,7 +8155,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Your recognised credentials allow passage.",
+                  "text": "Your credentials are recognised and you're allowed through.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -8177,7 +8177,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The Wayfarer takes a longer corridor.",
+                  "text": "The Wayfarer takes a longer corridor around its patrol.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -8199,7 +8199,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The interceptor activates its pursuit protocol.",
+                  "text": "The interceptor starts its pursuit protocol.",
                   "effects": [],
                   "next": {
                     "type": "combat",
@@ -8230,7 +8230,7 @@
         {
           "id": "start",
           "title": "The Convoy's Shadow",
-          "text": "A hostile raider follows a civilian convoy. The convoy asks for protection and offers payment for a decoy transmission.",
+          "text": "A raider is shadowing a civilian convoy. The convoy asks for protection, and offers to pay for a decoy transmission.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -8249,7 +8249,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The raider follows a false signal away from the convoy.",
+                  "text": "The raider chases a false signal away from the convoy.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -8281,7 +8281,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The convoy changes course and avoids immediate contact.",
+                  "text": "The convoy changes course and avoids contact.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -8333,7 +8333,7 @@
         {
           "id": "start",
           "title": "Sentinel at the Gate",
-          "text": "A relay sentinel announces that the source is under isolation. Its weapons remain pointed away from you.",
+          "text": "A relay sentinel announces that the source is under containment. Its weapons point away from you, for now.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -8351,7 +8351,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The sentinel acknowledges your evidence and allows a remote approach.",
+                  "text": "The sentinel accepts your evidence and permits a remote approach.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -8373,7 +8373,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "You leave the isolation perimeter undisturbed.",
+                  "text": "You leave the containment perimeter undisturbed.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -8389,7 +8389,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The sentinel interprets the approach as a containment breach.",
+                  "text": "The sentinel reads your approach as a containment breach.",
                   "effects": [],
                   "next": {
                     "type": "combat",
@@ -8420,7 +8420,7 @@
         {
           "id": "start",
           "title": "The False Surrender",
-          "text": "A raider transmits a surrender message before battle. Its weapons are still powered and it refuses to identify itself.",
+          "text": "A raider broadcasts a surrender before the fight. Its weapons are still powered and it won't identify itself.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -8439,7 +8439,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "You increase separation before the raider can close.",
+                  "text": "You open the range before the raider can close.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -8469,7 +8469,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The raider shuts down its weapons and pays for safe passage.",
+                  "text": "The raider powers down its weapons and pays for safe passage.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -8482,7 +8482,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The captain rejects your condition and attacks.",
+                  "text": "The captain refuses your terms and attacks.",
                   "effects": [],
                   "next": {
                     "type": "combat",
@@ -8499,7 +8499,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "You enter combat without trusting the surrender message.",
+                  "text": "You fight without trusting the surrender.",
                   "effects": [],
                   "next": {
                     "type": "combat",
@@ -8530,7 +8530,7 @@
         {
           "id": "start",
           "title": "The Uneaten Meal",
-          "text": "The crew mess is unusually quiet. Everyone has been working through the same exhausting cycle.",
+          "text": "The mess is unusually quiet. Everyone has been working the same exhausting cycle, and nobody has finished a meal in days.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -8549,7 +8549,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The crew talk openly over a proper meal.",
+                  "text": "The crew eat together and talk properly for the first time in a week.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -8600,7 +8600,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The crew return to duty with the ration stock unchanged.",
+                  "text": "The crew go back on duty. The ration stock is untouched.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -8618,7 +8618,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The helm brings the Wayfarer back onto the plot.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -8646,7 +8646,7 @@
         {
           "id": "start",
           "title": "A Voice from Home",
-          "text": "An old civilian broadcast contains messages from families still waiting for contact. The crew ask to listen.",
+          "text": "An old civilian broadcast is still looping: messages from families waiting for contact. The crew ask to listen.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -8659,7 +8659,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The crew listen together and find comfort in the familiar voices.",
+                  "text": "The crew listen together. Nobody says much afterwards, and nobody needs to.",
                   "effects": [
                     {
                       "type": "crewDelta",
@@ -8682,7 +8682,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The broadcast includes an evacuation list.",
+                  "text": "The broadcast includes an evacuation list. Some of the families are asking after relay crews.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -8721,7 +8721,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You leave it behind and get back to the route.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -8749,7 +8749,7 @@
         {
           "id": "start",
           "title": "Two Arguments, One Ship",
-          "text": "Two crew members disagree over whether to trust the Authority. The debate is becoming personal.",
+          "text": "Two crew members disagree about whether the Authority can be trusted. It's getting personal.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -8770,7 +8770,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "Both sides feel heard and agree on common ground.",
+                  "text": "Both sides feel heard and find some common ground.",
                   "effects": [
                     {
                       "type": "crewDelta",
@@ -8784,7 +8784,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The conversation ends without resolution.",
+                  "text": "The conversation ends with nothing settled.",
                   "effects": [
                     {
                       "type": "crewDelta",
@@ -8807,7 +8807,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "Your public endorsement is logged, but some crew resent it.",
+                  "text": "Your endorsement is logged, and some of the crew resent it.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -8853,7 +8853,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "Nothing more to do here. The Wayfarer moves on.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -8881,7 +8881,7 @@
         {
           "id": "start",
           "title": "An Extra Bunk",
-          "text": "Kit Arden, a communications specialist, asks for a berth after losing their ship. Their luggage includes a sealed ration pack.",
+          "text": "Kit Arden, a communications specialist, needs a berth after losing their ship. Their luggage is a headset, a sealed ration pack and a notebook full of call signs.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -8899,7 +8899,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Kit joins the ship and contributes the pack.",
+                  "text": "Kit joins the ship, contributes the ration pack and asks where the best receiver is.",
                   "effects": [
                     {
                       "type": "recruit",
@@ -8931,7 +8931,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Kit sells the pack and remains at the station.",
+                  "text": "Kit sells you the pack and stays at the station.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -8958,7 +8958,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "Kit finds passage aboard a civilian transport.",
+                  "text": "Kit finds passage on a civilian transport and promises to keep listening.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -8982,7 +8982,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You mark the spot on the chart and carry on.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -9010,7 +9010,7 @@
         {
           "id": "start",
           "title": "The Sleepless Watch",
-          "text": "Several crew members report poor sleep after repeated sensor alarms. No actual threat has been detected.",
+          "text": "Several crew are sleeping badly after repeated sensor alarms. No actual threat has been detected. The alarms keep firing on the same eleven-second interval.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -9029,7 +9029,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The quieter alarm system allows proper rest.",
+                  "text": "The quieter alarm module lets everyone rest.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -9064,7 +9064,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "A hot meal and a short rest improve spirits.",
+                  "text": "A hot meal and a short rest improve everyone's mood.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -9106,7 +9106,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The false alarms are traced to a misconfigured threshold.",
+                  "text": "The false alarms trace to a misconfigured threshold. Probably.",
                   "effects": [
                     {
                       "type": "crewDelta",
@@ -9120,7 +9120,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The diagnostics cannot reproduce the fault.",
+                  "text": "The diagnostics can't reproduce the fault.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -9138,7 +9138,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The crew stand down and the ship returns to its heading.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -9151,7 +9151,7 @@
         {
           "id": "followup",
           "title": "The First Quiet Shift",
-          "text": "The new alarm module is working. The crew can use the coming quiet shift for recovery or a small technical project.",
+          "text": "The new alarm module is working. The crew can use the quiet shift to rest or to tinker.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -9164,7 +9164,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The crew enjoy uninterrupted sleep.",
+                  "text": "The crew sleep straight through.",
                   "effects": [
                     {
                       "type": "crewDelta",
@@ -9221,7 +9221,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The crew identify a surplus fitting for sale.",
+                  "text": "The crew find a surplus fitting worth selling.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -9245,7 +9245,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The crew stand down and the ship returns to its heading.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -9273,7 +9273,7 @@
         {
           "id": "start",
           "title": "A Quiet Memorial",
-          "text": "The crew discover a wall of names left by a missing expedition at a relay. They ask to leave their own tribute.",
+          "text": "At an abandoned relay, the crew find a wall of names left by a missing expedition. They ask to add a tribute of their own.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -9286,7 +9286,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The names are preserved in a memorial transmission.",
+                  "text": "The names go out in a memorial transmission.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -9314,7 +9314,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "A portable recorder contains the expedition's manifest.",
+                  "text": "A portable recorder holds the expedition's manifest.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -9335,7 +9335,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "You observe the memorial and continue.",
+                  "text": "You read the names in silence and move on.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -9353,7 +9353,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You log the coordinates and swing back onto the plotted route.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -9381,7 +9381,7 @@
         {
           "id": "start",
           "title": "Lessons in the Cargo Bay",
-          "text": "Dax Mercer offers to teach your crew emergency drills in exchange for passage.",
+          "text": "Dax Mercer offers to teach your crew evacuation drills in exchange for passage. He has run a great many evacuations, and never asked why.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -9404,7 +9404,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Dax joins and begins organising drills.",
+                  "text": "Dax joins and starts timing everyone's route to the lifeboats.",
                   "effects": [
                     {
                       "type": "recruit",
@@ -9436,7 +9436,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The crew finish the exercise with renewed confidence.",
+                  "text": "The crew finish the drill with renewed confidence, and some bruises.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -9482,7 +9482,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The helm brings the Wayfarer back onto the plot.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -9510,7 +9510,7 @@
         {
           "id": "start",
           "title": "The Shared Locker",
-          "text": "An unused locker is full of personal keepsakes. The crew disagree about using it for practical stock.",
+          "text": "An unused locker is full of personal keepsakes left by a previous crew. Some of your crew want the space for practical stock.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -9523,7 +9523,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The crew retain the small collection of memories.",
+                  "text": "The crew keep the small collection of other people's memories.",
                   "effects": [
                     {
                       "type": "crewDelta",
@@ -9546,7 +9546,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The metal fittings are traded without destroying the keepsakes.",
+                  "text": "The fittings are sold, and the keepsakes stay where they are.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -9568,7 +9568,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "An old emergency kit is recovered from the locker.",
+                  "text": "Under the keepsakes, an old emergency kit.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -9592,7 +9592,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You leave it behind and get back to the route.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -9620,7 +9620,7 @@
         {
           "id": "start",
           "title": "A Scientist's Question",
-          "text": "Lyra Keene asks whether the Wayfarer will investigate the signal scientifically or simply destroy it.",
+          "text": "Lyra Keene asks whether the Wayfarer means to study the signal or simply destroy it. She doesn't seem to mind which answer is true, only that it's honest.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -9643,7 +9643,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Lyra joins with a promise to pursue the evidence.",
+                  "text": "Lyra joins, with a promise to follow the evidence wherever it goes.",
                   "effects": [
                     {
                       "type": "recruit",
@@ -9706,7 +9706,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Lyra forwards the isolation record to independent researchers.",
+                  "text": "Lyra forwards the isolation record to independent researchers, outside any Authority system.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -9730,7 +9730,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "Nothing more to do here. The Wayfarer moves on.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -9758,7 +9758,7 @@
         {
           "id": "start",
           "title": "No One Left Behind",
-          "text": "A station worker asks why the Wayfarer is taking risks for strangers. The crew look to you for an answer.",
+          "text": "A station worker asks why the Wayfarer keeps taking risks for strangers. The crew look to you for the answer.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -9777,7 +9777,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Your answer is backed by a tangible gift.",
+                  "text": "You hand over a crate of rations instead of a speech. The worker stops asking.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -9811,7 +9811,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The relief team receives useful equipment.",
+                  "text": "The relief team gets the equipment. The crew get to see why you do it.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -9844,7 +9844,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The crew recognise the importance of preserving expedition resources.",
+                  "text": "The crew agree you need everything you have to reach the source.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -9862,7 +9862,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You mark the spot on the chart and carry on.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -9890,7 +9890,7 @@
         {
           "id": "start",
           "title": "The Warm Bulkhead",
-          "text": "A heat sensor reports a hot spot near the reactor's coolant manifold. The reactor is still online.",
+          "text": "A heat sensor reports a hot spot near the reactor's coolant manifold. The reactor is still online, and engineering is already moving.",
           "art": {
             "path": "assets/events/reactor_emergency.png",
             "requiredLivingCrewIds": [
@@ -9938,7 +9938,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The flush clears the blockage, using a little compressed gas.",
+                  "text": "The flush clears the blockage at the cost of a little compressed air.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -9968,7 +9968,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The existing valve returns to normal operation.",
+                  "text": "The old valve settles back into normal operation.",
                   "effects": [
                     {
                       "type": "integrityDelta",
@@ -9981,7 +9981,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The valve seizes and reactor integrity falls.",
+                  "text": "The valve seizes and reactor integrity drops.",
                   "effects": [
                     {
                       "type": "integrityDelta",
@@ -10005,7 +10005,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The crew stand down and the ship returns to its heading.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -10033,7 +10033,7 @@
         {
           "id": "start",
           "title": "The Fading Screen",
-          "text": "The bridge display is flickering. An old spare console in the cargo bay may contain a compatible component.",
+          "text": "The bridge display is flickering. An old console in the cargo bay may have a compatible board.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -10052,7 +10052,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The display becomes reliable again.",
+                  "text": "The display is steady again.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -10087,7 +10087,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The contacts work after cleaning.",
+                  "text": "The contacts work after a careful clean.",
                   "effects": [
                     {
                       "type": "integrityDelta",
@@ -10100,7 +10100,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The fault remains intermittent.",
+                  "text": "The fault stays intermittent.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -10116,7 +10116,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The crew switch to the existing backup readout.",
+                  "text": "The crew switch to the backup readout.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -10134,7 +10134,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You log the coordinates and swing back onto the plotted route.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -10162,7 +10162,7 @@
         {
           "id": "start",
           "title": "A Breath of Metal",
-          "text": "The air filters smell of burnt metal after a nearby dust storm. The life-support monitor suggests a blocked filter.",
+          "text": "The air smells of burnt metal after a dust storm. The life-support monitor reports a blocked filter.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -10181,7 +10181,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The new filter restores clean circulation.",
+                  "text": "The new filter restores clean air.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -10261,7 +10261,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The filter sheds dust and a small amount of air is vented.",
+                  "text": "The filter sheds dust, and a little air is vented.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -10285,7 +10285,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The helm brings the Wayfarer back onto the plot.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -10313,7 +10313,7 @@
         {
           "id": "start",
           "title": "A Shudder at Thrust",
-          "text": "The engine mounts vibrate at ordinary thrust. The ship can travel, but the mechanic recommends inspection.",
+          "text": "The engine mounts vibrate at ordinary thrust. The ship can still fly, but engineering wants a look.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -10332,7 +10332,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The replacement mount reduces vibration.",
+                  "text": "The replacement mount kills the vibration.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -10365,7 +10365,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "A fabricated bracket stabilises the drive.",
+                  "text": "A fabricated bracket steadies the drive.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -10400,7 +10400,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The drive is balanced without extra materials.",
+                  "text": "The drive is balanced without using any materials.",
                   "effects": [
                     {
                       "type": "integrityDelta",
@@ -10413,7 +10413,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The adjustment exposes a fractured mount.",
+                  "text": "The adjustment exposes a cracked mount.",
                   "effects": [
                     {
                       "type": "integrityDelta",
@@ -10437,7 +10437,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You leave it behind and get back to the route.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -10465,7 +10465,7 @@
         {
           "id": "start",
           "title": "The Unwanted Charge",
-          "text": "The shield capacitors retain charge after shutdown. Discharge lines appear worn.",
+          "text": "The shield capacitors are holding charge after shutdown, and the discharge lines look worn.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -10484,7 +10484,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The capacitor bank can safely cycle again.",
+                  "text": "The capacitor bank can cycle safely again.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -10519,7 +10519,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "A spare capacitor stores the charge safely.",
+                  "text": "A spare capacitor soaks up the charge.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -10554,7 +10554,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The charge is grounded without recovering any energy.",
+                  "text": "The charge is grounded harmlessly, and wasted.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -10572,7 +10572,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "Nothing more to do here. The Wayfarer moves on.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -10600,7 +10600,7 @@
         {
           "id": "start",
           "title": "The Sticking Breech",
-          "text": "A weapons diagnostic identifies a feed assembly sticking under repeated cycling.",
+          "text": "A weapons diagnostic shows a feed assembly sticking under repeated cycling.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -10687,7 +10687,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The gunner corrects the alignment.",
+                  "text": "The gunner corrects the alignment by feel.",
                   "effects": [
                     {
                       "type": "integrityDelta",
@@ -10700,7 +10700,7 @@
                   }
                 },
                 "failure": {
-                  "text": "A damaged guide rail worsens during testing.",
+                  "text": "A damaged guide rail gets worse under testing.",
                   "effects": [
                     {
                       "type": "integrityDelta",
@@ -10724,7 +10724,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You mark the spot on the chart and carry on.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -10752,7 +10752,7 @@
         {
           "id": "start",
           "title": "The Broken Stretcher",
-          "text": "A medbay diagnostics rack has failed. A damaged trolley nearby contains a compatible power board.",
+          "text": "A medbay diagnostics rack has failed. A damaged trolley nearby has a compatible power board.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -10771,7 +10771,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The rack passes its tests.",
+                  "text": "The rack passes its self-test.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -10819,7 +10819,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The trolley board is incompatible.",
+                  "text": "The trolley board isn't compatible.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -10859,7 +10859,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The crew stand down and the ship returns to its heading.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -10887,7 +10887,7 @@
         {
           "id": "start",
           "title": "The Loose Crate",
-          "text": "A loose cargo crate has damaged its retaining rail. Its contents include salvaged parts and a valuable metal casing.",
+          "text": "A loose cargo crate has bent its retaining rail. Inside are salvaged parts and a valuable metal casing.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -10906,7 +10906,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The cargo bay is secure again.",
+                  "text": "The crew bolt the rail back down. Someone pats the crate like a nervous animal.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -10934,7 +10934,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The casing is recovered at the expense of the bent rail.",
+                  "text": "The casing is recovered, and the rail stays bent.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -10988,7 +10988,7 @@
                   }
                 },
                 "failure": {
-                  "text": "A small piece of salvage is ruined while moving the crate.",
+                  "text": "A small piece of salvage is crushed while moving the crate.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -11012,7 +11012,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You log the coordinates and swing back onto the plotted route.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -11025,7 +11025,7 @@
         {
           "id": "followup",
           "title": "Under the Rail",
-          "text": "While fixing the rail, your crew find a forgotten sealed pouch beneath it. It contains a small emergency cache.",
+          "text": "Under the rail, the crew find a forgotten sealed pouch holding a small emergency cache.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -11038,7 +11038,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The emergency component enters inventory.",
+                  "text": "The emergency component goes into stores.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -11060,7 +11060,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The casing is marked for salvage sale.",
+                  "text": "The casing is tagged for salvage sale.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -11082,7 +11082,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The cache is delivered to a civilian supply office.",
+                  "text": "The cache goes to a civilian supply office.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -11106,7 +11106,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The crew stand down and the ship returns to its heading.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -11134,7 +11134,7 @@
         {
           "id": "start",
           "title": "The Spare Reactor",
-          "text": "A derelict tug's small auxiliary reactor could be dismantled for either repair components or intact control electronics.",
+          "text": "A derelict tug's small auxiliary reactor could be stripped for components or for its intact control electronics.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -11188,7 +11188,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The design helps repair the Wayfarer's controls.",
+                  "text": "The design helps repair the Wayfarer's own controls.",
                   "effects": [
                     {
                       "type": "integrityDelta",
@@ -11206,7 +11206,7 @@
                   }
                 },
                 "failure": {
-                  "text": "Only one compatible module is recovered.",
+                  "text": "Only one compatible module comes out.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -11252,7 +11252,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The helm brings the Wayfarer back onto the plot.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -11280,7 +11280,7 @@
         {
           "id": "start",
           "title": "A Night in the Workshop",
-          "text": "A station workshop offers access to tools for a single work shift. The crew must decide which repairs matter most.",
+          "text": "A station workshop offers tools for one work shift. The crew have to choose which repair matters most.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -11394,7 +11394,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You leave it behind and get back to the route.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -11422,7 +11422,7 @@
         {
           "id": "start",
           "title": "Fever in the Mess",
-          "text": "Several crew report a mild fever after a dusty salvage trip. The symptoms are uncomfortable, not immediately life-threatening.",
+          "text": "Several crew report a mild fever after a dusty salvage run. They're uncomfortable, not in danger.",
           "art": {
             "path": "assets/events/medical_emergency.png",
             "requiredLivingCrewIds": [
@@ -11479,7 +11479,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The assessment guides an effective treatment plan.",
+                  "text": "The assessment points to an effective treatment.",
                   "effects": [
                     {
                       "type": "crewDelta",
@@ -11493,7 +11493,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The crew need an additional recovery shift.",
+                  "text": "The crew need an extra recovery shift.",
                   "effects": [
                     {
                       "type": "crewDelta",
@@ -11516,7 +11516,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The crew rest while symptoms are monitored.",
+                  "text": "The crew rest while the symptoms are monitored.",
                   "effects": [
                     {
                       "type": "crewDelta",
@@ -11541,7 +11541,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "Nothing more to do here. The Wayfarer moves on.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -11569,7 +11569,7 @@
         {
           "id": "start",
           "title": "The Old Clinic",
-          "text": "A deserted clinic has sealed supplies, but its inventory computer is unreliable.",
+          "text": "A deserted clinic still has sealed supplies, but its inventory computer is unreliable. Its patient files have been wiped. The recovery-protocol cabinet has not.",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -11647,7 +11647,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The crew take only reliably identified packs.",
+                  "text": "The crew take only the clearly labelled packs.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -11671,7 +11671,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You mark the spot on the chart and carry on.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -11699,7 +11699,7 @@
         {
           "id": "start",
           "title": "A Strain on the Watch",
-          "text": "Crew members complain of sore joints and headaches after a rough crossing. A dock physician offers treatment.",
+          "text": "After a rough crossing the crew complain of sore joints and headaches. A dock physician offers treatment.",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -11752,7 +11752,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The ship's own provisions support recovery.",
+                  "text": "The ship's own supplies see them through.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -11780,7 +11780,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The crew recover some energy without medical treatment.",
+                  "text": "The crew recover some energy without treatment.",
                   "effects": [
                     {
                       "type": "crewDelta",
@@ -11805,7 +11805,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The crew stand down and the ship returns to its heading.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -11833,7 +11833,7 @@
         {
           "id": "start",
           "title": "The Distress Physician",
-          "text": "A medical volunteer asks for help delivering emergency stock to an isolated settlement.",
+          "text": "A medical volunteer asks for help getting emergency stock to an isolated settlement.",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -11918,7 +11918,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The request is forwarded to another relief ship.",
+                  "text": "The request is passed to another relief ship.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -11936,7 +11936,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You log the coordinates and swing back onto the plotted route.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -11964,7 +11964,7 @@
         {
           "id": "start",
           "title": "The Damaged Cryopod",
-          "text": "An abandoned cryopod contains a living research technician. Its thawing system is failing.",
+          "text": "An abandoned cryopod holds a living research technician. Its thawing system is failing.",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -11983,7 +11983,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The technician wakes safely and is transferred to a rescue shuttle.",
+                  "text": "The technician wakes safely and is moved to a rescue shuttle.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -12039,7 +12039,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The thaw is aborted; a specialist recovery team takes over.",
+                  "text": "The thaw is aborted. A specialist team takes over.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -12067,7 +12067,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The pod reaches a functioning clinic.",
+                  "text": "The pod reaches a working clinic.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -12096,7 +12096,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The helm brings the Wayfarer back onto the plot.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -12109,7 +12109,7 @@
         {
           "id": "followup",
           "title": "A Researcher's Gift",
-          "text": "The awakened technician offers to repay you with a copy of research data or the remaining supplies in their pod.",
+          "text": "The technician offers to repay you with a copy of her research data or the supplies left in her pod. She was studying relay timing.",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -12122,7 +12122,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The research record documents an earlier relay fault.",
+                  "text": "Her research documents an earlier relay fault, months before the silence.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -12143,7 +12143,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "Two sealed ration packs enter inventory.",
+                  "text": "Two sealed ration packs go into stores.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -12165,7 +12165,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The crew appreciate your decision to ask for nothing.",
+                  "text": "The crew appreciate that you asked for nothing.",
                   "effects": [
                     {
                       "type": "crewDelta",
@@ -12190,7 +12190,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The crew stand down and the ship returns to its heading.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -12218,7 +12218,7 @@
         {
           "id": "start",
           "title": "Clean Water",
-          "text": "A damaged purification plant offers clean water if someone can restore a failed pump.",
+          "text": "A damaged purification plant can supply clean water, if someone fixes its failed pump.",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -12237,7 +12237,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The plant returns to service and shares clean provisions.",
+                  "text": "The plant is back in service and shares clean provisions.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -12307,7 +12307,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "A local worker sells sealed containers.",
+                  "text": "A local worker sells you sealed water.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -12336,7 +12336,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You leave it behind and get back to the route.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -12364,7 +12364,7 @@
         {
           "id": "start",
           "title": "A Doctor's Log",
-          "text": "A clinic's physician recorded the names of evacuees from an isolated relay. The record is stored beside medical supplies.",
+          "text": "A clinic physician kept the names of evacuees from an isolated relay. Beside each name is a dose. The record is stored with the medical supplies.",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -12377,7 +12377,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The names are added to your journal.",
+                  "text": "The names go into your journal. Whoever reads the doses aloud stops halfway through.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -12404,7 +12404,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The remaining stock is sold to your ship.",
+                  "text": "The clinic sells you its remaining stock.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -12437,7 +12437,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The clinic restores its steriliser.",
+                  "text": "The clinic's steriliser runs again.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -12466,7 +12466,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "Nothing more to do here. The Wayfarer moves on.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -12494,7 +12494,7 @@
         {
           "id": "start",
           "title": "The Long Recovery",
-          "text": "A rehabilitation station offers rest, medical attention or a paid morale programme to passing crews.",
+          "text": "A rehabilitation station offers passing crews rest, medical care or a paid morale programme.",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -12587,7 +12587,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "A communal meal improves morale.",
+                  "text": "A shared meal improves morale.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -12617,7 +12617,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You mark the spot on the chart and carry on.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -12645,7 +12645,7 @@
         {
           "id": "start",
           "title": "The Counterfeit Kit",
-          "text": "A sealed medical kit offered by a broker carries mismatched serial numbers. Its contents may be genuine.",
+          "text": "A broker's sealed medical kit has mismatched serial numbers. The contents may still be genuine.",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -12679,7 +12679,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The contents fail inspection and you reject them.",
+                  "text": "The contents fail inspection and you refuse them.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -12752,7 +12752,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The crew stand down and the ship returns to its heading.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -12780,7 +12780,7 @@
         {
           "id": "start",
           "title": "The Isolation Ward",
-          "text": "A settlement's isolation ward is running low on filters. Its doctor offers a small salvage reward for help.",
+          "text": "A settlement's isolation ward is running out of filters. Its doctor offers a small salvage reward for help.",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -12799,7 +12799,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The ward receives the filter and pays the promised reward.",
+                  "text": "The ward gets its filter and pays the promised reward.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -12873,7 +12873,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The doctor adopts your suggested rationing plan.",
+                  "text": "The doctor adopts your rationing plan.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -12886,7 +12886,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The ward already uses the suggested procedure.",
+                  "text": "The ward is already using that procedure.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -12904,7 +12904,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You log the coordinates and swing back onto the plotted route.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -12932,7 +12932,7 @@
         {
           "id": "start",
           "title": "The First Silence",
-          "text": "A relay maintenance log shows traffic was cut deliberately, seconds after a cascade began. The command carries a valid machine signature.",
+          "text": "A relay maintenance log shows traffic was cut deliberately, seconds after a cascade began. The command carries a valid machine signature, and a Foundation file number.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -12945,7 +12945,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The journal records that isolation was intentional, not an unexplained disappearance.",
+                  "text": "The journal records it: the isolation was intentional, not a disappearance.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -12972,7 +12972,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The two logs agree and reveal the next transmission corridor.",
+                  "text": "Two logs agree, and between them they reveal the next transmission corridor.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -13002,7 +13002,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The Authority acknowledges the record, although it has not explained the command.",
+                  "text": "The Authority acknowledges the record. It doesn't explain the command.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -13030,7 +13030,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The helm brings the Wayfarer back onto the plot.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -13058,7 +13058,7 @@
         {
           "id": "start",
           "title": "The Missing Names",
-          "text": "An evacuation list omits several technicians whose identities appear in an older shift roster.",
+          "text": "An evacuation list leaves out several technicians who appear on an older shift roster.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -13071,7 +13071,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The complete manifest proves the absent technicians were reassigned before the isolation.",
+                  "text": "The complete roster shows the missing technicians were taken off shift before the isolation, and sent to a recovery station.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -13092,7 +13092,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The archive confirms their evacuation destination.",
+                  "text": "The civilian archive confirms where they were sent. It doesn't know what happened to them there.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -13118,7 +13118,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The recorder is dismantled for usable electronics.",
+                  "text": "The recorder is stripped for usable electronics.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -13142,7 +13142,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You leave it behind and get back to the route.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -13170,7 +13170,7 @@
         {
           "id": "start",
           "title": "The Route That Closed",
-          "text": "An old survey chart shows a corridor that was physically intact when the relays stopped accepting traffic.",
+          "text": "An old survey chart shows a corridor that was physically intact when the relays stopped taking traffic.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -13188,7 +13188,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The chart and log confirm the corridor was deliberately excluded.",
+                  "text": "The chart and the log confirm the corridor was cut off on purpose.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -13215,7 +13215,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Your independent survey identifies its safe approach.",
+                  "text": "Your independent survey finds a safe approach.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -13265,7 +13265,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "Nothing more to do here. The Wayfarer moves on.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -13318,7 +13318,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "A reconstructed checksum validates the fragment.",
+                  "text": "A rebuilt checksum validates the fragment.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -13330,7 +13330,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The sequence cannot yet be verified.",
+                  "text": "The sequence can't be verified yet.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -13352,7 +13352,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The port returns a complete valid token fragment.",
+                  "text": "The service port returns a complete, valid token fragment.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -13378,7 +13378,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The waveform confirms the original machine command format.",
+                  "text": "The waveform confirms the machine command format.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -13401,7 +13401,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You mark the spot on the chart and carry on.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -13429,7 +13429,7 @@
         {
           "id": "start",
           "title": "The Operator's Testimony",
-          "text": "An evacuated operator remembers being told to leave the relay while its autonomous control system remained active.",
+          "text": "A relay operator remembers being told to leave while the autonomous control system stayed active. She remembers nothing after the recovery station, and she wants to know why.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -13442,7 +13442,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The operator's account ties the evacuation to the relay shutdown.",
+                  "text": "Her account ties the evacuation directly to the shutdown.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -13471,7 +13471,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The operator describes the cascading fault and the isolation command.",
+                  "text": "She describes the cascading fault and the isolation command, and the clocks that were wrong.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -13487,7 +13487,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The operator confirms the evacuation but cannot recall the technical sequence.",
+                  "text": "She confirms the evacuation but can't recall the technical sequence. She keeps apologising for that.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -13536,7 +13536,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The crew stand down and the ship returns to its heading.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -13563,7 +13563,7 @@
         {
           "id": "start",
           "title": "The Failsafe Diagram",
-          "text": "A service terminal displays a network diagram. An autonomous failsafe was designed to isolate any relay feeding a cascading fault.",
+          "text": "A service terminal shows a network diagram. An autonomous containment intelligence was built to cut off any relay feeding a cascade, and the diagram calls it LANTERN.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -13576,7 +13576,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The diagram explains how the machine could shut down the entire relay network.",
+                  "text": "The diagram shows how one machine could shut down the whole network.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -13602,7 +13602,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Your charts identify a maintenance path to the source controller.",
+                  "text": "Your charts identify a maintenance path to LANTERN itself.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -13623,7 +13623,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The Choir accepts the evidence as support for keeping the fault contained.",
+                  "text": "The Choir accepts the evidence as proof the network should stay contained.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -13647,7 +13647,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You log the coordinates and swing back onto the plotted route.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -13674,7 +13674,7 @@
         {
           "id": "start",
           "title": "The Fault Was Real",
-          "text": "A damaged diagnostic record identifies a feedback fault that propagated faster than operators could manually intervene.",
+          "text": "A damaged diagnostic record shows a feedback fault spreading faster than any operator could react. The fault's timing was ahead of the network's own clock.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -13687,7 +13687,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The record confirms that the failsafe responded to a genuine cascading fault.",
+                  "text": "The record confirms the failsafe answered something real.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -13713,7 +13713,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The matching evidence locates the controller's service channel.",
+                  "text": "The matching evidence locates LANTERN's service channel.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -13734,7 +13734,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "Both factions acknowledge that the fault existed.",
+                  "text": "Both factions acknowledge that the fault existed. They disagree about everything else.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -13763,7 +13763,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The helm brings the Wayfarer back onto the plot.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -13790,7 +13790,7 @@
         {
           "id": "start",
           "title": "The Maintenance Window",
-          "text": "A source maintenance channel responds to a low-power query. It offers a read-only copy of its current isolation status.",
+          "text": "A source maintenance channel answers a low-power query. It offers a read-only copy of its isolation status, and adds: ARE YOU AUTHORISED?",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -13803,7 +13803,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The controller reports that it is still enforcing the isolation order.",
+                  "text": "The controller reports that it is still enforcing the isolation order, and still waiting.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -13830,7 +13830,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The operator credentials in the evacuation record unlock a service token.",
+                  "text": "The operator credentials in the evacuation record unlock a service token. Their owner doesn't know she still holds them.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -13885,7 +13885,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You leave it behind and get back to the route.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -13898,7 +13898,7 @@
         {
           "id": "followup",
           "title": "Read-only Access",
-          "text": "The status record exposes two read-only diagnostic channels. You can safely query either one before disconnecting.",
+          "text": "The status record exposes two read-only diagnostic channels. You can safely query one before disconnecting.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -13911,7 +13911,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The fault history confirms the recorded cascade.",
+                  "text": "The fault history confirms the cascade.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -13971,7 +13971,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "The crew stand down and the ship returns to its heading.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -13998,7 +13998,7 @@
         {
           "id": "start",
           "title": "The Unsent Request",
-          "text": "A queued message asks the original operators to approve a network restart, but no human acknowledgement was ever recorded.",
+          "text": "A queued message asks the original operators to approve a network restart. No human ever answered it.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -14037,7 +14037,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The recipient records expose an alternate authorised service identity.",
+                  "text": "The recipient records reveal an alternate authorised service identity, belonging to someone who was processed.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -14058,7 +14058,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "Both civilian and Authority channels receive the evidence.",
+                  "text": "Civilian and Authority channels both receive the evidence.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -14087,7 +14087,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "Nothing more to do here. The Wayfarer moves on.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -14114,7 +14114,7 @@
         {
           "id": "start",
           "title": "The Choice Ahead",
-          "text": "A relay simulation offers three projections: restoring communications, leaving isolation in place, or destroying the controller. Each has a different failure risk.",
+          "text": "A relay simulation offers three projections: restoring communication, keeping the quarantine, or destroying the controller. Each fails in a different way.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -14127,7 +14127,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The simulation identifies the verified restart authorisation path.",
+                  "text": "The simulation identifies the verified restart path.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -14148,7 +14148,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The projection shows the network can remain contained without a restart.",
+                  "text": "The projection shows the Lattice can stay contained without a restart.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -14192,7 +14192,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You end the encounter and return to the ship’s route plan.",
+                  "text": "You mark the spot on the chart and carry on.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
