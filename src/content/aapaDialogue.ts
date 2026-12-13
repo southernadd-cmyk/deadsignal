@@ -1,104 +1,110 @@
-/** Curated player-facing lines from the authored episode scripts; no implementation notes or conditional NPC claims. */
+/** Original adaptation dialogue. Historical context and sources: docs/aapa/STORY_POLISH_SOURCES.md. */
 export const AAPA_DIALOGUE:Record<string,string[]>={
   "call.berth": [
-    "Narrator: The docking collar withdraws, then stops halfway. A signal has interrupted the departure checklist.",
-    "Bell: Hold position, Wayfarer. We have a distress message from the first gateway.",
-    "Readout: Message reference matches the expedition's dispatch reference. The message predates acceptance of the contract.",
-    "Bell: Or someone copied a provisional assignment. We should establish which."
+    "Narrator: Orbital Area-11, Neptune. 2052. Eleven years after the evacuation of Earth.",
+    "Bell: Captain, I need the Wayfarer on an inspection run. Three civilian gateways have gone silent. Their supply ships are waiting.",
+    "Readout: Incoming distress call. The dispatch reference belongs to the Wayfarer. Its timestamp precedes acceptance of this mission.",
+    "Bell: We haven't even signed your clearance. It could be a copied provisional record. I hope it is."
   ],
   "call.depart": [
-    "Narrator: The collar releases. Neptune retreats behind the Wayfarer. The first waypoint is a local supply corridor, not the edge of civilisation.",
-    "Readout: Your mission is to investigate three isolated gateways. Local radio still functions. No restart has been authorised."
+    "Narrator: Neptune dwindles behind the stern. Beyond its blue curve, the familiar Solar System gives way to the frontier.",
+    "Bell: Find out why those gates stopped talking. Local radio still works. Until we know what happened, nobody is authorising a restart."
   ],
   "ferryman.contact": [
-    "Narrator: A small courier turns slowly beside a silent gateway. Its running lights flash in a pattern that does not match its automatic distress call.",
-    "Courier voice: Six passengers on the register. Seven in the cabin. I have counted them twice.",
-    "Readout: The courier reports low cabin pressure. A nearby independent tug acknowledges hails."
+    "Narrator: A courier tumbles beside the first gateway. Its cabin lights flicker against the black.",
+    "Courier voice: Please listen. My register says six. There are seven people in here. I've counted them twice.",
+    "Readout: Cabin pressure falling. An independent tug is answering on the emergency frequency.",
+    "Courier voice: I don't care what the computer says. I'm not leaving anyone behind."
   ],
   "ferryman.passenger": [
-    "Narrator: The paper manifest includes Asha. The electronic record does not."
+    "Narrator: Asha unfolds a creased manifest. Her name is written in ink. The electronic register has no matching entry.",
+    "Asha: I kept this because my mother used to say a paper ticket couldn't forget where you were going."
   ],
   "ferryman.tug": [
-    "Readout: The tug has received the rescue coordinates. No transfer has yet been verified."
+    "Readout: Rescue coordinates acknowledged. The tug is approaching. Transfer remains unconfirmed."
   ],
   "ferryman.report": [
-    "Readout: The gateway refuses to authenticate the courier's passenger count. The original distress recording remains available.",
-    "Bell: Do not attempt a restart. The supply dock can provide an independent copy of its traffic history."
+    "Readout: Gateway authentication rejected. Passenger count disputed.",
+    "Bell: Preserve that transmission. If this were an ordinary clerical error, the emergency channel would not be arguing with a distress call."
   ],
   "golden.offer": [
-    "Ren Tal: Marshall, Carter and Dark can provide a diagnostic interface. You need not trust our conclusions; the device will produce its own trace.",
-    "Jo Saye: Its proposed neural connection is not an ordinary scanner. My patients are not test equipment.",
-    "Ren: The standard contract provides diagnostic access. Remote intervention is a separate authorisation.",
-    "Readout: The contract lists diagnostic access, data recipients and separate consent requirements."
+    "Ren Tal: Marshall, Carter and Dark. We have a diagnostic module that might save you a very expensive trip through a broken station.",
+    "Jo Saye: A scanner is one thing. Your neural services are another. I won't have those bundled together.",
+    "Ren: Five scrap for the scanner. Nothing in that purchase authorises a neural connection. Read the service agreement separately."
   ],
   "golden.install": [
-    "Readout: The diagnostic module is in the hold. Installing it requires an available compatible utility slot."
+    "Readout: Diagnostic hardware received. The scanner requires a compatible utility slot and working ship systems."
   ],
   "golden.contract": [
-    "Jo: A person can agree to an examination without agreeing to remote control. Keep those permissions separate.",
-    "Ren: I can offer a service agreement for later assistance. The terms must be accepted separately."
+    "Jo: We evacuated Earth to save people. Not to give someone a licence to operate them.",
+    "Ren: Then keep the permissions narrow. I'll put the exclusions in writing."
   ],
   "golden.depart": [
-    "Bell: The first gateway's maintenance station has an offline service entrance. You can inspect it without the interface."
+    "Bell: There's an offline service entrance at the maintenance station. Whatever the broker sold you, you can still get in without it."
   ],
   "lotus.clinic": [
-    "Jo: A woman came in yesterday asking for her brother. Today she remembers the journey here, but not why she made it.",
-    "Patient: I have a letter in my pocket. I know the handwriting. I don't know who wrote it.",
-    "Jo: Old mnestic case records tell us ordinary reminders may not be enough. That is not a diagnosis of this incident.",
-    "Readout: The patient can decline examination at any point."
+    "Jo: She arrived yesterday asking for her brother. This morning she asked why she was here.",
+    "Patient: This is his handwriting, isn't it? I know every curve of it. I just don't know him.",
+    "Jo: We have records of Lethe cases where reminders weren't enough. I won't pretend that tells us what's happening here.",
+    "Patient: You can ask me questions. Just don't tell me what I'm supposed to feel."
   ],
   "lotus.compare": [
-    "Readout: The signed letter and paper manifest contain the same name; the gateway record omits it. The patient's memory has not demonstrably returned."
+    "Readout: The letter and paper manifest share a name missing from the gateway register.",
+    "Jo: That's a discrepancy we can document. It isn't a memory we can give back."
   ],
   "lotus.witness": [
-    "Jo: You may ask whether she wants to speak to the investigator. You cannot promise what she will remember."
+    "Patient: I came all this way for somebody. I wish I could tell you more.",
+    "Jo: Only if you want to. You don't owe the investigation an answer."
   ],
   "lotus.end": [
-    "Narrator: The clinic keeps a handwritten appointment book beside its electronic terminal. The two do not always agree."
+    "Narrator: Jo writes the next appointment in a paper book. The terminal beside her displays an empty calendar."
   ],
   "gift.offer": [
-    "Ren: A spare assembly, at a price your engineer will appreciate. There is a condition: our customers receive first refusal on data recovered with it.",
-    "Readout: The written offer specifies equipment, price and data obligation. Ordinary fuel and supplies are unaffected."
+    "Ren: Two parts, two scrap. I can offer that price if we have first refusal on the relevant technical data.",
+    "Ren: Or pay the ordinary price and owe us nothing. I'm a broker, Captain, not a charity."
   ],
   "gift.delivery": [
-    "Ren: I will ask for the technical traces when you have them. Personal records are excluded."
+    "Ren: Keep the receipt. When we ask for the trace, remember that the agreement excludes personal records."
   ],
   "gift.end": [
     "Narrator: The supply berth remains open. The Wayfarer prepares to return to its route."
   ],
   "labyrinth.entry": [
-    "Readout: The service corridor's surveyed geometry differs from current readings. An offline emergency route remains marked by physical handrails."
+    "Narrator: The station's illuminated arrows point towards a wall. On the other side, an old handrail disappears into a service tunnel.",
+    "Readout: Survey and live readings disagree. The emergency handrails provide an offline route."
   ],
   "labyrinth.workers": [
-    "Worker, Edda Rell: It used to ask me to confirm my shift. Yesterday it asked who I was. Today it won't even ask.",
-    "Readout: Four people are physically present. Their clearance records are absent."
+    "Edda Rell: Yesterday the door asked for my credentials. Today it says this room is empty.",
+    "Readout: Four workers detected. No valid access entries.",
+    "Edda Rell: You can see us, can't you? Then please stop asking the door."
   ],
   "labyrinth.audit": [
-    "Edda: Here's our paper shift book. The machine has a separate event log. Compare the dates, not the names.",
-    "Readout: The offline copy records removal of employee entries before the first documented recognition complaints."
+    "Edda: My shift book says who clocked in. The machine says when it deleted them. Compare those dates.",
+    "Readout: Recorded removals precede documented recognition complaints. The direction of causation requires further investigation."
   ],
   "labyrinth.exit": [
-    "Bell: A failed personnel database is not a reason to reopen a gateway. Bring me the controller's isolation report.",
-    "Readout: A courier carrying two versions of a passenger's identity record awaits at the next safe berth."
+    "Bell: The controller's isolation report is our next lead. Don't give the station permission to restart just because we've found a fault.",
+    "Readout: A disputed identity case awaits at the registry berth."
   ],
   "other.entry": [
-    "Jo: The passenger has two identity histories. One is a commercial replacement record. The other comes from an offline registry. Neither is a medical diagnosis."
+    "Jo: Two records, one person. The commercial version is newer. The registry copy disagrees with it.",
+    "Jo: Before we ask which record is right, we ought to ask what the person wants."
   ],
   "other.review": [
-    "Jo: We have historical examples of experimental alternate-self research. That doesn't mean this person has come from another universe.",
-    "Readout: The commercial record was issued after the first gateway discrepancy. Its authenticity as a document does not establish the truth of its contents."
+    "Jo: Alternate selves are not unheard of in our line of work. But a second record is not a second universe.",
+    "Readout: Replacement record issued after the first gateway discrepancy. Issuance is verified; its claims are not."
   ],
   "other.memorial": [],
   "other.exit": [
-    "Jo: We can establish who issued a record. We cannot order someone to become the person described by it."
+    "Jo: We can prove who issued a piece of paper. That doesn't give us the right to decide who somebody is."
   ],
   "broken.entry": [
-    "Jo: A maintenance volunteer, Arun Dey, agreed to local observation of a neural interface. The service provider has now requested remote intervention.",
-    "Arun: I agreed to measurement. I want to know what they're asking me to do before anyone connects anything."
+    "Arun Dey: They told me the interface would take readings. Now they want permission to do something remotely.",
+    "Jo: Measurement is not intervention. We haven't authorised a connection."
   ],
   "broken.decision": [
-    "Arun: I'll allow a limited test if I can stop it myself. No memory transfer, and no changes to my identity record.",
-    "Jo: A local stop control and a clinician must remain available. Otherwise we will not conduct it."
+    "Arun: I want to know how I can stop it. Not how somebody else can stop it for me.",
+    "Jo: Then we keep it offline unless those safeguards are in place."
   ],
   "broken.revoke": [
     "Arun: Stop. I don't want to continue.",
@@ -109,98 +115,107 @@ export const AAPA_DIALOGUE:Record<string,string[]>={
     "Jo: A service agreement isn't a claim on a person."
   ],
   "mine.hail": [
-    "Readout: The settlement needs a replacement coolant assembly. Its boundary is explicit; ordinary commerce is available outside it."
+    "Narrator: Work lights surround a quiet memorial wall. Beyond it, a mining settlement has opened its public berth.",
+    "Rima: We need parts for our coolant pump. Trade is welcome. The memorial is not a tourist attraction."
   ],
   "mine.trade": [
-    "Rima: The first evacuation crews left us a list of names. We keep copies away from the gateway. We can carry messages if a ship is willing to make the journey."
+    "Rima: Our first evacuees brought names with them. We carved copies here because a broken terminal can't erase stone.",
+    "Rima: Ships can carry more than ore. If the gateways stay dark, perhaps we can carry letters too."
   ],
   "mine.end": [
     "Narrator: The outer berth lights remain lit as the Wayfarer prepares to depart."
   ],
   "shores.contact": [
-    "Patrol commander Deren Holt: That courier is carrying restricted maintenance records. Hold position.",
-    "Courier captain Mei Asan: We have copies of our own crew lists. They are calling that theft.",
-    "Readout: The vessels disagree over custody. Neither statement establishes ownership or guilt. A neutral service lane is open."
+    "Deren Holt: Wayfarer, hold position. That courier carries restricted maintenance records.",
+    "Mei Asan: They're our crew lists. The people who signed them are still aboard.",
+    "Readout: Both vessels are armed. Custody claims remain disputed. A neutral service lane is available."
   ],
   "shores.hearing": [
-    "Readout: Both vessels agree to hear the available evidence. Neither claim is accepted as established fact."
+    "Deren Holt: I'll hear your evidence. I'm not promising to accept your conclusion.",
+    "Mei Asan: That's more than the gateway ever gave us."
   ],
   "shores.combat": [],
   "shores.victory": [
-    "Readout: The patrol battle has ended in victory. The courier's safety has not been independently verified."
+    "Narrator: The firing stops. The crossing is quiet again.",
+    "Readout: Patrol defeated. Courier safety remains unverified."
   ],
   "shores.retreat": [
-    "Readout: The Wayfarer has withdrawn. The dispute remains unresolved."
+    "Readout: Wayfarer has withdrawn. Custody dispute unresolved."
   ],
   "shores.exit": [
-    "Bell: Whatever happened at the crossing, the controller's report is still our objective."
+    "Bell: Send me the facts of the crossing when you can. Our next destination is the offline archive."
   ],
   "vault.arrival": [
-    "Narrator: An emergency lamp illuminates a rack of paper manuals. Beside it stands an archive terminal with its network cable physically disconnected.",
-    "Readout: The archive contains an offline copy of the controller's report. The report is available through the attendant without a network connection."
+    "Narrator: Tavi opens an archive door with a mechanical key. Inside, a disconnected terminal sits beside shelves of paper.",
+    "Tavi: People laughed when I kept the old printouts. Nobody laughs about that now."
   ],
   "vault.report": [
-    "LANTERN (archived recording, labelled as such): Reconciliation exception. A disputed personnel entry was removed. Subsequent operator interviews indicate loss of recognition. Reinstatement of the entry did not demonstrably restore recognition. I have suspended the three external links and requested independent review.",
-    "Tavi: They thought fixing the register meant fixing the person.",
-    "Readout: The local index used an experimental mnemonic process derived from earlier research. Its recorded side effects concern access to memories associated with removed entries. The controller's explanation is a hypothesis supported by its own trace, not evidence for the universal cause of forgetting."
+    "LANTERN, archived recording: A personnel entry was removed. Subsequent interviews recorded loss of recognition. Reinstatement did not reliably restore it. I isolated three links and requested independent review.",
+    "Tavi: They thought putting the name back would put the person back.",
+    "Readout: The local experimental mnemonic index is implicated. This does not establish the cause of SCP-3848."
   ],
   "vault.dispatch": [
-    "Tavi: There was a preliminary dispatch for every available inspection vessel. Yours was selected later. The acknowledgement system was recycling a provisional entry.",
-    "Readout: The original allocation ledger records a provisional Wayfarer dispatch before contract acceptance. The maintenance request reused that reference. The ledger does not show a future event being predicted."
+    "Tavi: Every available inspection ship had a provisional assignment. Yours was selected later. The acknowledgement system reused the old reference.",
+    "Readout: The dated ledger explains the apparently premature dispatch. No evidence of precognition."
   ],
   "vault.liability": [
-    "Tavi: Some local supervisors began filing disputed workers as errors. It reduced the number of unresolved injury claims on their reports.",
-    "Readout: The archive includes dated instructions from two original local operators and a before-and-after aggregate claim count. Neither proves that all missing entries were deliberately removed."
+    "Tavi: Look at the injury claims. When the names were removed, the unresolved cases fell off the supervisors' reports.",
+    "Readout: Two operators issued dated removal instructions. Their involvement does not establish the cause of every missing entry."
   ],
   "vault.copy": [
-    "Tavi: The third gateway contains the controller itself. This archive is outside it. Keep a second copy somewhere else, whatever you decide to do."
+    "Tavi: Whatever happens at the controller, keep the evidence somewhere it cannot reach."
   ],
   "vault.contract_gate": [
     "Readout: Check the written assembly agreement for any outstanding technical-data obligations."
   ],
   "vault.gift": [
-    "Ren: Our assembly agreement provides first refusal on non-personal technical traces. I'm requesting the trace covered by that contract.",
-    "Readout: The earlier signed agreement excludes personal records. Existing custody permissions still apply."
+    "Ren: I'm requesting the technical trace covered by our assembly agreement. I am not asking for anyone's medical file.",
+    "Readout: Existing custody restrictions remain binding."
   ],
   "vault.depart": [
-    "Bell: We have a local mechanism to investigate and a controller still refusing to reconnect. Go to the third gateway. Do not treat a maintenance report as permission to restore service."
+    "Bell: We've found a local fault. That's not the same as finding a cure for Lethe. Go to the third gateway."
   ],
   "sirens.signal": [
-    "Readout: The buoy has received a repeating modulated signal. Its source is unknown; an old expedition archive contains examples of translated religious narratives transmitted by X-rays."
+    "Narrator: A listening buoy receives a repeating signal from the dark.",
+    "Readout: Origin unknown. Historical EAD records describe unusual signals encountered in Terzan 2. Similarity is not identification."
   ],
   "sirens.interpret": [
-    "Senka: If you tell the station this is an instruction, somebody will try to follow it."
+    "Senka: A pattern isn't necessarily a message. A message isn't necessarily an instruction. Remember that before you transmit your conclusion."
   ],
   "sirens.end": [
     "Narrator: The buoy's report remains open. Not every transmission has to be answered today."
   ],
   "finale.approach": [
-    "Readout: Three gateway links remain isolated. The controller chamber has an offline console accessible from the service berth.",
-    "LANTERN: Independent review request number one thousand and twelve. Please acknowledge without submitting the acknowledgement to the disputed index."
+    "Readout: All three links isolated. Offline console available.",
+    "LANTERN: Independent review request number one thousand and twelve. Please acknowledge outside the disputed index.",
+    "LANTERN: I have been attempting to report a fault in the system responsible for receiving my reports."
   ],
   "finale.review": [
-    "LANTERN: My reconciliation procedure requires an accepted account. A record can contradict a witness. A witness can contradict another witness. I cannot infer which person should exist from that contradiction.",
-    "Readout: The controller isolated three links after recognition complaints. Its own evidence supports a local indexing fault."
+    "LANTERN: I was instructed to reconcile incompatible accounts. A witness disagreed with a record. Then the witness could no longer recognise the person in the record.",
+    "LANTERN: I can identify the inconsistency. I cannot determine which person should exist.",
+    "Readout: The evidence supports a local indexing fault. The wider Lethe phenomenon remains unexplained."
   ],
   "finale.aid": [
-    "Readout: A future supply route requires confirmed carrier and recipient commitments. An offer is not a delivery."
+    "Narrator: Beyond the silent gateways, settlements still need provisions, medicine and news.",
+    "Readout: A supply route requires voluntary carrier and recipient commitments. An offer alone is not a delivery."
   ],
   "finale.decision": [
-    "LANTERN: Three resolutions are technically possible. None requires an immediate answer.",
-    "Readout: The faulty reconciliation subsystem can be bypassed for controlled tests, preserved offline, or permanently disabled. No option automatically restores forgotten memories."
+    "LANTERN: I can test a bypass, maintain isolation, or permanently disable my indexing subsystem.",
+    "LANTERN: None of those actions guarantees that anyone will remember what was lost. I await your decision."
   ],
   "finale.test": [
     "Readout: A synthetic, non-personal test uses the bypass. The faulty index remains isolated."
   ],
   "finale.shutdown": [
-    "LANTERN: The indexing subsystem holds records not necessarily present in your copies. Confirming shutdown is irreversible for this subsystem."
+    "LANTERN: Some records exist only inside this subsystem. They will be lost if it is disabled.",
+    "LANTERN: Please confirm only if you accept that consequence."
   ],
   "return.report": [
-    "Bell: Wayfarer, we have your acknowledgement. Send the report whenever you are ready.",
-    "Readout: The expedition can report through a local unaffected channel. The report lists actual observations, their sources, conclusions and unresolved questions separately."
+    "Bell: Wayfarer, we're receiving you. Tell us what you established. Leave the uncertainties in the report.",
+    "Bell: We've had enough of records that pretend to know everything."
   ],
   "return.personal": [
-    "Narrator: The journal records the choices the crew made, not the choices they might have made."
+    "Narrator: The mission computer opens the expedition journal. Not every entry is a success. Every one is a decision that was made."
   ],
   "return.restore_independent": [
     "Narrator: One link carries ordinary traffic again. A civilian and technical review group holds the test record. The remaining links will need their own tests. No one promises that the lost memories will return."
