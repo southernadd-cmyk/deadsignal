@@ -2,7 +2,8 @@
  * No game mutations, animation loop, external requests or object URL allocations.
  */
 import {paintEnvironment} from './environment-art';
-import {composeCinematic} from '../engine/cinematicComposition';
+import {portraitLayers} from '../engine/cinematicComposition';
+import {paintCharacterMontage} from './character-montage';
 import type {CinematicDescriptor} from '../engine/cinematic';
 export interface StillOptions {width?:number;height?:number;highContrast?:boolean}
 export interface CinematicStill {blob:Blob;alt:string;width:number;height:number;missingPortraits:string[]}
@@ -14,7 +15,7 @@ export function stillDimensions(options:StillOptions={}){
 }
 export function stillKey(d:CinematicDescriptor,options:StillOptions={}){
  const {width,height}=stillDimensions(options);
- return JSON.stringify(['CA09-v1',d.key,width,height,!!options.highContrast]);
+ return JSON.stringify(['CA10-v1',d.key,width,height,!!options.highContrast]);
 }
 export function portraitAsset(base:string,path:string):string|null{
  // Only packaged portrait PNGs, never arbitrary save-provided URLs.
@@ -61,42 +62,17 @@ async function loadPortrait(doc:Document,url:string):Promise<HTMLImageElement|nu
  });
 }
 export async function renderCinematicStill(doc:Document,base:string,d:CinematicDescriptor,options:StillOptions={}):Promise<CinematicStill>{
- const {width,height}=stillDimensions(options),composition=composeCinematic(d);
+ const {width,height}=stillDimensions(options),portraits=portraitLayers(d);
  const canvas=doc.createElement('canvas');
  Object.defineProperties(canvas,{clientWidth:{value:width},clientHeight:{value:height}});
  canvas.width=width;canvas.height=height;
  try{
   const ctx=canvas.getContext('2d');if(!ctx)throw Error('Still canvas unavailable');
   paintEnvironment(ctx,d,width,height);
-  const images=await Promise.all(composition.portraits.map(p=>{
+  const images=await Promise.all(portraits.map(p=>{
    const url=portraitAsset(base,p.portrait);return url?loadPortrait(doc,url):Promise.resolve(null);
   }));
-  const missingPortraits:string[]=[];
-  const shade=ctx.createLinearGradient(0,height*.42,0,height);
-  shade.addColorStop(0,'rgba(5,10,17,0)');shade.addColorStop(1,'rgba(5,10,17,.94)');
-  ctx.fillStyle=shade;ctx.fillRect(0,height*.42,width,height*.58);
-  composition.portraits.forEach((p,i)=>{
-   const x=p.x*width,y=p.y*height,w=p.width*width,h=p.height*height,img=images[i];
-   ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
-   ctx.fillStyle='#111e29';ctx.fillRect(x,y,w,h);
-   if(img){
-    const scale=Math.max(w/img.naturalWidth,h/img.naturalHeight);
-    ctx.globalAlpha=p.opacity;
-    ctx.drawImage(img,x+(w-img.naturalWidth*scale)/2,y,img.naturalWidth*scale,img.naturalHeight*scale);
-    ctx.globalAlpha=1;
-   }else missingPortraits.push(p.id);
-   const fade=ctx.createLinearGradient(0,y+h*.48,0,y+h);
-   fade.addColorStop(0,'rgba(0,0,0,0)');fade.addColorStop(1,'rgba(0,0,0,.95)');
-   ctx.fillStyle=fade;ctx.fillRect(x,y,w,h);
-   const font=Math.max(9,Math.round(height*.025));
-   ctx.fillStyle='#fff';ctx.font='600 '+font+'px sans-serif';
-   ctx.fillText(p.name,x+5,y+h-font*1.4,w-10);
-   if(p.injured||p.status==='down'){
-    ctx.font=font*.85+'px sans-serif';ctx.fillText(p.status==='down'?'Incapacitated':'Injured',x+5,y+h-font*.35,w-10);
-   }
-   ctx.restore();
-   ctx.strokeStyle=options.highContrast?'#fff':composition.accent;ctx.lineWidth=options.highContrast?2:1;ctx.strokeRect(x,y,w,h);
-  });
+  const missingPortraits=paintCharacterMontage(ctx,doc,portraits,images,width,height,d.art.palette,!!options.highContrast);
   const blob=await new Promise<Blob>((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Still PNG export failed')),'image/png'));
   return {blob,alt:stillAlt(d),width,height,missingPortraits};
  }finally{canvas.width=1;canvas.height=1;}
