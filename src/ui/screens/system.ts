@@ -17,11 +17,13 @@ import {
 } from '../../storage/settings';
 import type { App, ScreenFn, ScreenView } from '../app';
 import { asset, esc } from '../html';
+import { createTitleStage } from '../../presentation3d/index.mjs';
 import { TITLE_HOOK } from '../../content/narrativeCrew';
 
 /** Hooks the game layer registers so system screens can start/continue runs. */
 export interface GameHooks {
   continueRun?: () => { enabled: boolean; reason?: string; label?: string; run: () => void };
+  expeditionSummary?: () => { status: string; location: string; event: string };
   newRun?: (app: App) => void;
   tutorial?: (app: App) => void;
   /** Called by Settings "Back" when settings were opened from inside a game. */
@@ -156,19 +158,25 @@ function adjustScan(app: App, delta: number): void {
 
 // ------------------------------------------------------------------ title
 
+let titleStage: ReturnType<typeof createTitleStage> | undefined;
 export const titleScreen: ScreenFn = (app) => {
   const c = hooks.continueRun?.();
+  const summary = hooks.expeditionSummary?.();
+  const cinematic = app.settings.graphicsEnabled && window.innerWidth >= 1151 && window.innerHeight >= 650;
+  if (cinematic) titleStage ??= createTitleStage({seed:2187});
   const notYet = 'Not available in this build yet.';
   return {
     id: 'title',
     title: 'DEAD SIGNAL',
     backdrop: 'title',
+    ...(cinematic && titleStage ? {presentation3d:{scene:titleStage,heading:'WAYFARER',subtitle:'Extrasolar Activities Division · Dead relay'}} : {}),
     focus: c?.enabled ? 'title-continue' : 'title-new',
     body: `
       <div class="title-art" aria-hidden="true"><img class="title-logo" src="${asset('branding/logo.png')}" alt="" onerror="this.remove()"><div class="title-identity">SCP FOUNDATION · AD ASTRA PER ASPERA</div></div>
       <p class="tagline">The universe went quiet. Your ship didn't.</p>
       <p>${esc(TITLE_HOOK)}</p>
-      <p>2187. The interstellar relay network has collapsed. Captain the salvage ship <strong>Wayfarer</strong>, follow an impossible transmission, and decide what to do with its source.</p>`,
+      <p>2187. The interstellar relay network has collapsed. Captain the salvage ship <strong>Wayfarer</strong>, follow an impossible transmission, and decide what to do with its source.</p>
+      ${cinematic && summary ? `<section class="expedition-summary" aria-label="Expedition status"><h2>Expedition status</h2><p>${esc(summary.status)}</p><p>${esc(summary.location)}</p><h2>Current event</h2><p>${esc(summary.event)}</p></section>` : ''}`,
     menu: [
       action('title-continue', c?.label ?? 'Continue', () => c?.run(), {
         enabled: !!c?.enabled,
