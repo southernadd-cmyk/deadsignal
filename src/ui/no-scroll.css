@@ -403,3 +403,56 @@ html.reduce-motion .panel .act{transition:none}
     grid-column:1/-1;
   }
 }
+
+/* DSUI02: title controls have an independent, content-sized command deck.
+   Reader mode intentionally retains its established page geometry. */
+@media (max-width:760px) and (min-height:561px) {
+  .layout[data-screen='title'][data-reader='false'][data-display='log'] {
+    grid-template-rows:minmax(0,1fr) auto!important;
+  }
+  .layout[data-screen='title'][data-reader='false'] .panel .menu {
+    flex:none; grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-template-rows:none!important; grid-auto-rows:minmax(64px,auto);
+    padding:4px; gap:4px;
+  }
+  .layout[data-screen='title'][data-reader='false'] .panel .menu .act {
+    height:auto; max-height:none; min-height:64px; padding:6px 8px;
+    overflow:visible;
+  }
+  .layout[data-screen='title'][data-reader='false'] .panel .menu .act-text {
+    overflow:visible;
+  }
+  .layout[data-screen='title'][data-reader='false'] .panel .menu .act-label {
+    font-size:1rem; line-height:1.15; white-space:normal;
+  }
+  .layout[data-screen='title'][data-reader='false'] .panel .menu .act-reason {
+    font-size:14px; line-height:1.2; overflow-wrap:anywhere;
+  }
+  .layout[data-screen='title'][data-reader='false'] .panel .act-marker,
+  .layout[data-screen='title'][data-reader='false'] .panel .act-arrow {
+    display:none!important;
+  }
+  .layout[data-screen='title'][data-reader='false'] .panel .scanbar {
+    min-height:0; max-height:none; flex-wrap:wrap; gap:4px;
+    margin:0 4px 4px; padding:4px 0 0;
+  }
+  .layout[data-screen='title'][data-reader='false'] .panel .scanbar .act {
+    flex:1 1 0; min-width:0; max-width:none; min-height:64px; max-height:none;
+    height:auto; padding:6px 8px;
+  }
+  .layout[data-screen='title'][data-reader='false'] .panel .scanbar .act-label {
+    font-size:1rem; line-height:1.15; white-space:normal;
+  }
+  .layout[data-screen='title'][data-reader='false'] .panel .mode-line {
+    flex:1 0 100%; margin:0;
+  }
+  .layout[data-screen='title'][data-reader='false'] #screen-body {
+    grid-template-rows:minmax(0,1fr) auto auto;
+  }
+  .layout[data-screen='title'][data-reader='false'] .title-logo {
+    max-height:100%; min-height:0;
+  }
+  .layout[data-screen='title'][data-reader='false'] #screen-body::after {
+    font-size:.75rem; line-height:1.2;
+  }
+}
