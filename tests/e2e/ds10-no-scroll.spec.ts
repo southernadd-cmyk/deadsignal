@@ -58,6 +58,16 @@ async function assertNoScroll(page:Page) {
   expect(positions.bodyScroll).toBe(0);
   expect(positions.overflow).toBe('hidden');
   expect(positions.visibleActions.length).toBeGreaterThan(0);
+  if (!positions.visibleActions.every(a=>a.within)) {
+    const geometry=await page.evaluate(()=>{
+      const ids=['layout','panel','menu','scanbar'];
+      return Object.fromEntries(ids.map(id=>{
+        const el=document.getElementById(id)!;const r=el.getBoundingClientRect();
+        return [id,{x:r.x,y:r.y,width:r.width,height:r.height,scrollHeight:el.scrollHeight,clientHeight:el.clientHeight}];
+      }));
+    });
+    console.log('DS10 out-of-bounds command geometry:',JSON.stringify(geometry));
+  }
   expect(positions.visibleActions.every(a=>a.within),JSON.stringify(positions.visibleActions)).toBe(true);
 }
 
@@ -73,7 +83,7 @@ for(const v of [
     page.on('pageerror',e=>errors.push(e.message));
     await open(page,{textSize:v.textSize});
     await expect(page.locator('#screen-title')).toHaveText('Combat — round 1');
-    const actionsOnly=v.width<=600||v.height<=590;
+    const actionsOnly=v.height<=560;
     if(actionsOnly) await expect(page.locator('#scene-zone')).toBeHidden();
     else await expect(page.locator('#scene-zone')).toBeVisible();
     await assertNoScroll(page);
@@ -91,8 +101,15 @@ for(const v of [
     await assertNoScroll(page);
     await twoSwitch(page,'__reader-status');
     await expect(page.locator('#screen-title')).toHaveText('Ship resources and condition');
-    await expect(page.locator('#screen-body .status-details .st-l')).toContainText(['Hull','Shield','Oxygen','Fuel','Supplies','Scrap','Parts','Crew']);
-    await assertNoScroll(page);
+    const fullStatus:string[]=[];
+    const statusPages=Number(await page.locator('#screen-body').getAttribute('data-total-pages'));
+    expect(statusPages).toBeGreaterThan(0);
+    for(let n=0;n<statusPages;n++){
+      fullStatus.push(...await page.locator('#screen-body .status-details .st-l').allTextContents());
+      await assertNoScroll(page);
+      if(n<statusPages-1) await twoSwitch(page,'__reader-next');
+    }
+    expect(fullStatus).toEqual(['Hull','Shield','Oxygen','Fuel','Supplies','Scrap','Parts','Crew']);
     await twoSwitch(page,'__reader-scene');
     await expect(page.locator('#scene-zone')).toBeVisible();
     await twoSwitch(page,'__reader-close');
@@ -150,10 +167,11 @@ test('DS10-1 rotating or zooming a live game changes fixed views without clippin
   await assertNoScroll(page);
   const save=await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'));
   await page.setViewportSize({width:390,height:844});
-  await expect(page.locator('#layout')).toHaveAttribute('data-display','actions');
-  await expect(page.locator('#scene-zone')).toBeHidden();
+  await expect(page.locator('#layout')).toHaveAttribute('data-display','scene');
+  await expect(page.locator('#scene-zone')).toBeVisible();
   await expect(page.locator('[data-id="c-commit"]')).toBeVisible();
   await assertNoScroll(page);
+  await expect(page.locator('[data-id="c-attack"]')).toHaveAttribute('aria-label',/Pulse Laser/);
   await twoSwitch(page,'__reader-open');
   await twoSwitch(page,'__reader-scene');
   await expect(page.locator('#scene-zone')).toBeVisible();
@@ -166,4 +184,31 @@ test('DS10-1 rotating or zooming a live game changes fixed views without clippin
   await expect(page.locator('[data-id="c-commit"]')).toBeVisible();
   await assertNoScroll(page);
   expect(await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'))).toBe(save);
+});
+
+// Benny: enlarged type is a real full-screen decision interface, not
+// smaller text or a hidden-scrolling command deck.
+test('Benny: 360px 26px decision labels are fully readable and 64px+ by switch', async ({page})=>{
+  await page.setViewportSize({width:360,height:740});
+  await open(page,{textSize:26});
+  await expect(page.locator('#layout')).toHaveAttribute('data-display','scene');
+  await expect(page.locator('#scene-zone')).toBeVisible();
+  await assertNoScroll(page);
+  const labels=await page.locator('#menu .act').evaluateAll(nodes=>nodes.map(el=>{
+    const b=el.getBoundingClientRect();
+    const text=el.querySelector<HTMLElement>('.act-text')!;
+    const label=el.querySelector<HTMLElement>('.act-label')!;
+    const box=label.getBoundingClientRect();
+    return {name:label.textContent,height:b.height,within:b.top>=0&&b.bottom<=innerHeight+1,
+      labelFits:box.bottom<=b.bottom-3&&box.top>=b.top+3,
+      textFits:text.scrollHeight<=text.clientHeight+2,
+      font:parseFloat(getComputedStyle(label).fontSize)};
+  }));
+  expect(labels.length).toBeGreaterThan(0);
+  expect(labels.every(l=>l.height>=64&&l.within&&l.labelFits&&l.textFits&&l.font>=26),JSON.stringify(labels)).toBe(true);
+  await twoSwitch(page,'__reader-open');
+  await twoSwitch(page,'__reader-scene');
+  await expect(page.locator('#scene-zone')).toBeVisible();
+  await twoSwitch(page,'__reader-close');
+  await expect(page.locator('#layout')).toHaveAttribute('data-display','scene');
 });

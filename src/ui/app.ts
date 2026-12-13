@@ -23,6 +23,7 @@ import { esc } from './html';
 import type { Sfx } from './sfx';
 import { ArtAudio } from './audio';
 import { PresentationHost } from './presentation3d-host';
+import { buildReadingPages, showReadingPage } from './layout-pages';
 import type { Presentation3D } from './presentation3d';
 
 export interface ScreenView {
@@ -78,10 +79,15 @@ export class App {
   private busy = false;
   private lastBody = '';
   private lastMenuHtml = '';
+  private lastScanbarHtml = '';
   /** View-only page state: never part of the expedition save or action reducer. */
   private displayMode: 'scene' | 'log' | 'status' | 'actions' = 'scene';
   private textPage = 0;
   private textPages = 1;
+  private bodyPages: string[] = [];
+  private bodyPageKey = '';
+  private modalContentPages: string[] = [];
+  private modalPageKey = '';
   private readerActive = false;
   private readerReturnFocus: string | null = null;
   private currentView: ScreenView | null = null;
@@ -136,6 +142,7 @@ export class App {
     );
     this.input = new InputController(() => this.settings, {
       onCommand: (cmd, code) => this.onCommand(cmd, code),
+      onInputHold: (holding) => holding ? this.scanner.hold('input') : this.scanner.release('input'),
       onRaw: (code, r) => this.rawListeners.forEach((fn) => fn(code, r)),
       onOptional: (k) => this.onOptional(k),
     });
@@ -297,6 +304,7 @@ export class App {
     this.currentView = view;
     const entering = view.id !== this.screenId;
     if (entering) {
+      if (view.id !== 'game-pause') delete this.ui.helpNotice;
       this.screenId = view.id;
       this.menuPath = [];
       this.menuPage = 0;
@@ -304,6 +312,7 @@ export class App {
       this.displayMode = this.defaultDisplay(view);
       this.textPage = 0;
       this.lastBody = '';
+      this.bodyPageKey = '';
     } else if (!this.readerActive) {
       const preferred = this.defaultDisplay(view);
       if (this.displayMode !== preferred) {
@@ -316,6 +325,7 @@ export class App {
     this.root.dataset.screen = view.id;
     this.els.layout.dataset.screen = view.id;
     this.els.layout.dataset.display = this.displayMode;
+    this.els.layout.dataset.reader = String(this.readerActive);
     document.title = view.title === 'DEAD SIGNAL' ? 'DEAD SIGNAL' : `${view.title} — DEAD SIGNAL`;
     this.els.status.innerHTML = view.status ?? '';
     this.els.status.hidden = !view.status;
@@ -329,17 +339,35 @@ export class App {
         ? `<p class="reader-hint"><strong>Hint:</strong> ${esc(view.hint)}</p>${view.body}`
         : view.body;
     if (bodyHtml !== this.lastBody) {
-      this.els.body.innerHTML = bodyHtml;
       this.lastBody = bodyHtml;
-      this.textPage = 0;
+      this.bodyPageKey = '';
+      // Reading navigation must not silently jump back to page one when a
+      // presentation-only screen refresh changes the backing markup.
+      if (!this.readerActive) this.textPage = 0;
     }
     this.els.body.setAttribute('aria-label', this.displayMode === 'status' ? 'Ship resources and condition' : 'Mission text');
-    this.paginateBody();
+    if (this.readerActive) {
+      // The reading station is the authoritative paginated, fully navigable
+      // text view. Gameplay retains its complete semantic source DOM so live
+      // goal/result/plan state remains available even when the 3D scene is
+      // the primary visual. Never paginate or destroy source markup while
+      // actions are being selected.
+      this.paginateBody();
+    } else {
+      if (this.els.body.innerHTML !== bodyHtml) this.els.body.innerHTML = bodyHtml;
+      this.bodyPageKey = '';
+      this.textPage = 0;
+      this.textPages = 1;
+      this.root.querySelector<HTMLElement>('#reader-page-count')!.textContent = '';
+    }
     this.els.backdrop.dataset.backdrop = view.backdrop ?? 'deep_space';
     this.stage?.show(presentation, this.settings.reducedMotion);
-    const hintOn = !!view.hint;
+    const helpNotice = view.id === 'game-pause' && this.ui.helpNotice === true;
+    const hintOn = !!view.hint || helpNotice;
     this.els.hint.hidden = !hintOn;
-    if (hintOn) this.els.hint.innerHTML = `<span class="hint-tag">Hint</span> ${esc(view.hint)}`;
+    if (hintOn) this.els.hint.innerHTML = helpNotice
+      ? '<strong>I need help, please!</strong>'
+      : `<span class="hint-tag">Hint</span> ${esc(view.hint ?? '')}`;
 
     // The global 'Pause scanning' control is not part of any group, so it does not count here.
     const cap = MAX_SCAN_GROUP;
@@ -371,27 +399,27 @@ export class App {
   private defaultDisplay(view: ScreenView): 'scene' | 'log' | 'status' | 'actions' {
     // At phone width or very short viewports, the gameplay action keys occupy
     // their own screen. The 3D stage stays available through the reader station.
-    if (view.body.includes('class="result"')) return 'log';
-    if (window.innerHeight <= 590 ||
-        (window.innerWidth <= 600 && (view.status || this.settings.textSize >= 26))) return 'actions';
-    return 'scene';
+    if (window.innerHeight <= 560) return 'actions';
+    // A real redesigned cockpit keeps the ship view and the choice keys
+    // simultaneously visible on phones. Reading opens a separate report page.
+    return view.presentation3d && this.settings.graphicsEnabled ? 'scene' : 'log';
   }
 
   private readerControls(view: ScreenView): MenuNode[] {
     return [
-      action('__reader-previous', 'Previous text page', () => this.changeTextPage(-1), {
+      action('__reader-previous', 'Previous page', () => this.changeTextPage(-1), {
         enabled: this.displayMode !== 'scene' && this.textPage > 0,
         disabledReason: 'First page.',
       }),
-      action('__reader-next', `Next text page (${this.textPage + 1}/${this.textPages})`,
+      action('__reader-next', `Next page (${this.textPage + 1}/${this.textPages})`,
         () => this.changeTextPage(1), {
           enabled: this.displayMode !== 'scene' && this.textPage < this.textPages - 1,
           disabledReason: 'Last page.',
         }),
       action('__reader-log', 'Mission text', () => this.changeDisplay('log')),
-      ...(view.status ? [action('__reader-status', 'Ship resources and condition', () => this.changeDisplay('status'))] : []),
+      ...(view.status ? [action('__reader-status', 'Ship status', () => this.changeDisplay('status'))] : []),
       ...(view.presentation3d ? [action('__reader-scene', '3D view', () => this.changeDisplay('scene'))] : []),
-      action('__reader-close', 'Return to game actions', () => this.closeReader()),
+      action('__reader-close', 'Back to actions', () => this.closeReader()),
     ];
   }
 
@@ -438,25 +466,29 @@ export class App {
     this.announce(`Mission text, page ${this.textPage + 1} of ${this.textPages}.`);
   }
 
-  /** Browser CSS columns wrap at line breaks; the only movement is an immediate,
-   * explicitly selected page jump. There is no user-scrollable text panel.
+  /** Each view is a real DOM page. No scrollbar position is used to move text.
+   * Cache source-derived pages until the size, content or font actually changes.
    */
   private paginateBody(): void {
     const body = this.els.body;
-    const width = body.clientWidth;
     const indicator = this.root.querySelector<HTMLElement>('#reader-page-count');
-    if (!width || !body.clientHeight) {
+    if (!body.clientWidth || !body.clientHeight) {
       if (indicator) indicator.textContent = '';
-      return; // inactive content panel on narrow display
+      return;
     }
-    body.style.columnWidth = `${width}px`;
-    const pages = Math.max(1, Math.ceil((body.scrollWidth - 1) / width));
-    this.textPages = Math.min(100, pages);
+    const key = [this.lastBody, body.clientWidth, body.clientHeight,
+      this.settings.textSize, this.settings.highContrast].join('\u001f');
+    if (key !== this.bodyPageKey) {
+      this.bodyPages = buildReadingPages(body, this.lastBody);
+      this.bodyPageKey = key;
+    }
+    this.textPages = this.bodyPages.length;
     this.textPage = Math.max(0, Math.min(this.textPage, this.textPages - 1));
-    body.scrollLeft = this.textPage * width;
-    body.scrollTop = 0;
-    if (indicator) indicator.textContent = this.textPages > 1
-      ? `PAGE ${this.textPage + 1} / ${this.textPages}` : '';
+    showReadingPage(body, this.bodyPages[this.textPage], this.textPage, this.textPages);
+    body.setAttribute('data-current-page', String(this.textPage + 1));
+    body.setAttribute('data-total-pages', String(this.textPages));
+    if (indicator) indicator.textContent =
+      this.textPages > 1 ? `PAGE ${this.textPage + 1} / ${this.textPages}` : '';
   }
 
   private menuHtml(entries: MenuEntry[], prefix: string, map: Map<string, MenuEntry>): string {
@@ -469,15 +501,25 @@ export class App {
         const reason = e.kind === 'system' ? undefined : disabledReasonOf(e);
         const danger = e.kind === 'action' && e.danger;
         const desc = e.description ?? '';
+        // Visible commands stay brief at Benny's largest font; the full
+        // label remains available to both switch speech and screen readers.
+        const compactCombat: Record<string,string> = {
+          'c-attack':'Attack', 'c-defend':'Defend', 'c-ops':'Ship',
+          'c-tactics':'Tactics', 'c-commit':'Commit', 'c-plan':'Plan / Pause'
+        };
+        const compact = window.innerWidth <= 400 && this.settings.textSize >= 26 && e.id in compactCombat;
+        const visibleLabel = compact ? compactCombat[e.id] : e.label;
+        const accessibleLabel = e.label + (e.kind === 'group' ? ', opens list' : '') +
+          (!enabled && reason ? ', unavailable: ' + reason : '');
         const descId = `${prefix}-d-${e.id}`;
         const cls = ['act', e.kind === 'group' ? 'act-group' : '', e.kind === 'system' ? 'act-system' : '', danger ? 'act-danger' : '']
           .filter(Boolean)
           .join(' ');
-        const extra = !enabled && reason ? `<span class="act-reason">Unavailable: ${esc(reason)}</span>` : '';
+        const extra = !enabled && reason ? `<span class="act-reason" title="${esc(reason)}">${compact ? 'Unavailable' : `Unavailable: ${esc(reason)}`}</span>` : '';
         const descHtml = desc ? `<span class="act-desc" id="${descId}">${esc(desc)}</span>` : '';
         const arrow = e.kind === 'group' ? '<span class="act-arrow" aria-hidden="true">›</span>' : '';
-        return `<button type="button" class="${cls}" data-id="${esc(e.id)}" ${enabled ? 'data-scan' : 'aria-disabled="true"'}
-          ${desc ? `aria-describedby="${descId}"` : ''}><span class="act-marker" aria-hidden="true">▶</span><span class="act-text"><span class="act-label">${esc(e.label)}${e.kind === 'group' ? '<span class="sr-only"> (opens list)</span>' : ''}</span>${descHtml}${extra}</span>${arrow}</button>`;
+        return `<button type="button" class="${cls}" data-id="${esc(e.id)}" aria-label="${esc(accessibleLabel)}" data-speech-label="${esc(accessibleLabel)}" ${enabled ? 'data-scan' : 'aria-disabled="true"'}
+          ${desc ? `aria-describedby="${descId}"` : ''}><span class="act-marker" aria-hidden="true">▶</span><span class="act-text"><span class="act-label">${esc(visibleLabel)}</span>${descHtml}${extra}</span>${arrow}</button>`;
       })
       .join('');
   }
@@ -500,7 +542,11 @@ export class App {
     } else {
       html += `<p class="mode-line">Two switches: ${esc(describeKeys(s.nextKeys))} = Next, ${esc(describeKeys(s.selectKeys))} = Select.</p>`;
     }
-    if (this.els.scanbar.innerHTML !== html) {
+    // Do not compare browser-serialized innerHTML to source markup: boolean
+    // attributes serialize differently, recreating the focused reading key on
+    // every switch press and making it impossible to reach by scanning.
+    if (this.lastScanbarHtml !== html) {
+      this.lastScanbarHtml = html;
       const hadFocus = this.scanner.currentId === '__pausescan';
       this.els.scanbar.innerHTML = html;
       if (hadFocus) this.scanner.refresh();
@@ -534,7 +580,7 @@ export class App {
   }
 
   private speakTextFor(el: HTMLElement): string {
-    const label = el.querySelector('.act-label')?.textContent ?? el.textContent ?? '';
+    const label = el.dataset.speechLabel ?? el.querySelector('.act-label')?.textContent ?? el.textContent ?? '';
     const desc = el.querySelector('.act-desc')?.textContent ?? '';
     const prefix = this.announceQueue.length ? this.announceQueue.splice(0).join(' ') + '. ' : '';
     return prefix + label + (desc && this.settings.speakDescriptions ? '. ' + desc : '');
@@ -639,6 +685,24 @@ export class App {
     this.scanner.replay();
   }
 
+  /** A deliberate communication request, independent of ordinary TTS/mute.
+   * Keep the message visible as well as speaking it, and park the scan until
+   * the help call finishes. No secondary input is required.
+   */
+  async callForHelp(): Promise<void> {
+    const message = 'I need help, please! I need help, please!';
+    this.ui.helpNotice = true;
+    this.els.hint.hidden = false;
+    this.els.hint.textContent = message;
+    this.els.live.textContent = message;
+    this.scanner.hold('speech');
+    try {
+      await this.speech.speak(message, true);
+    } finally {
+      this.scanner.release('speech');
+    }
+  }
+
   // ---------------------------------------------------------------- dialogs
 
   private modalEntries = new Map<string, MenuEntry>();
@@ -651,6 +715,7 @@ export class App {
     this.modals.push(m);
     this.modalPage = 0;
     this.modalChoicePage = 0;
+    this.modalPageKey = '';
     const el = document.createElement('div');
     el.className = 'modal-backdrop';
     el.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt-${esc(m.id)}" aria-describedby="mb-${esc(m.id)}">
@@ -696,14 +761,38 @@ export class App {
   private paginateModal(): void {
     const el = this.els.modalRoot.lastElementChild as HTMLElement | null;
     const body = el?.querySelector<HTMLElement>('.modal-body');
-    if (!body || !body.clientWidth || !body.clientHeight) return;
-    const width=body.clientWidth;
-    body.style.columnWidth=`${width}px`;
-    this.modalPages=Math.max(1,Math.min(100,Math.ceil((body.scrollWidth-1)/width)));
-    this.modalPage=Math.max(0,Math.min(this.modalPage,this.modalPages-1));
-    body.scrollLeft=this.modalPage*width;
-    body.scrollTop=0;
+    const m = this.modals[this.modals.length - 1];
+    if (!body || !m || !body.clientWidth || !body.clientHeight) return;
+    const key = [m.id, m.body, body.clientWidth, body.clientHeight,
+      this.settings.textSize, this.settings.highContrast].join('\u001f');
+    if (this.modalPageKey !== key) {
+      this.modalContentPages = buildReadingPages(body, m.body);
+      this.modalPageKey = key;
+    }
+    this.modalPages = this.modalContentPages.length;
+    this.modalPage = Math.max(0, Math.min(this.modalPage, this.modalPages - 1));
+    showReadingPage(body, this.modalContentPages[this.modalPage],
+      this.modalPage, this.modalPages);
     body.setAttribute('aria-label', `Message page ${this.modalPage+1} of ${this.modalPages}`);
+    body.dataset.currentPage = String(this.modalPage + 1);
+    body.dataset.totalPages = String(this.modalPages);
+    // Preserve a non-scrolling, read-only backing value for damaged-save
+    // recovery and copy/export inspection. The player reads the separate
+    // semantic pages; the full source field is hidden from focus and speech.
+    // Do not throw away an exact recovery payload while paginating its view.
+    if (m.body.includes('textarea') && !el?.querySelector('.modal-raw-source')) {
+      const source = document.createElement('template');
+      source.innerHTML = m.body;
+      const input = source.content.querySelector('textarea[readonly]');
+      if (input) {
+        const backing = document.createElement('div');
+        backing.className = 'modal-raw-source';
+        backing.hidden = true;
+        backing.setAttribute('aria-hidden', 'true');
+        backing.append(input.cloneNode(true));
+        el?.querySelector('.modal')?.append(backing);
+      }
+    }
   }
 
   updateModalBody(id: string, html: string): void {
@@ -712,7 +801,8 @@ export class App {
     if (!el || !m || m.id !== id) return;
     const b = el.querySelector('.modal-body');
     if (b) {
-      b.innerHTML = html;
+      m.body = html;
+      this.modalPageKey = '';
       this.modalPage=0;
       this.paginateModal();
       this.paintModal();
@@ -731,9 +821,11 @@ export class App {
     this.els.modalRoot.lastElementChild?.remove();
     this.modalPage=0;
     this.modalChoicePage=0;
+    this.modalPageKey = '';
     if (!this.modals.length) this.els.layout.inert = false;
     else {
       (this.els.modalRoot.lastElementChild as HTMLElement).inert = false;
+      this.paginateModal();
       this.paintModal();
     }
     this.scanner.popScope();
@@ -791,6 +883,8 @@ export class App {
     saveSettings(this.storage, this.settings);
     this.sfx.refresh();
     this.applyDisplay();
+    this.bodyPageKey = '';
+    this.modalPageKey = '';
     if (!this.settings.speechEnabled) this.speech.cancel();
     if (prevMode !== this.settings.inputMode) this.scanner.setPaused(false);
     this.scanner.restartTimer();

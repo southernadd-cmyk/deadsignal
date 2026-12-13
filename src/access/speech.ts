@@ -52,8 +52,8 @@ export class SpeechController {
    * Speak text, interrupting anything stale. Resolves when finished (or abandoned).
    * Identical text repeated within 400 ms is ignored to avoid duplicate announcements.
    */
-  speak(text: string): Promise<void> {
-    if (!this.active || !text.trim()) return Promise.resolve();
+  speak(text: string, force = false): Promise<void> {
+    if (!(force ? this.usable : this.active) || !text.trim()) return Promise.resolve();
     const now = Date.now();
     if (text === this.last && now - this.lastAt < 400) return Promise.resolve();
     this.last = text;
@@ -72,7 +72,7 @@ export class SpeechController {
       try {
         const u = new SpeechSynthesisUtterance(text);
         u.rate = rate;
-        u.volume = volume;
+        u.volume = force ? Math.max(.85, volume) : volume;
         u.onend = () => gen === this.generation && done();
         u.onerror = () => done();
         window.speechSynthesis.speak(u);

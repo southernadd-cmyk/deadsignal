@@ -1,488 +1,256 @@
-/* DS10-1 · Fixed, paginated cockpit. NO scrollbars, swipe-only information
-   or pointer-only controls. Long mission text uses discrete switch-scannable pages. */
-html,body,#app {
-  height:100%;
-  max-height:100%;
-  overflow:hidden !important;
-  overscroll-behavior:none;
+/* DS10 accessible screen compositor.
+   One viewport. One action surface. Report and status are deliberate switch
+   screens, never scroll containers. All rules here replace the old patch stack. */
+html,body,#app{height:100%;max-height:100%;overflow:hidden;overscroll-behavior:none}
+html{scroll-behavior:auto}
+*,*::before,*::after{box-sizing:border-box}
+.layout,.layout.has-3d,.layout.no-hud{
+  width:100%;height:100dvh;max-height:100dvh;min-height:0;
+  display:grid;overflow:hidden;gap:6px;padding:6px;align-content:stretch;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr) 310px;
+  grid-template-areas:'top top' 'scene main' 'panel panel';
 }
-html {scroll-behavior:auto!important;}
-#app {position:relative;}
-.layout,
-.layout.has-3d,
-.layout.no-hud {
-  height:100dvh!important;
-  min-height:0!important;
-  max-height:100dvh!important;
-  overflow:hidden!important;
-  align-content:stretch;
+.layout:not(.has-3d){
+  grid-template-areas:'top top' 'main main' 'panel panel';
 }
-.layout > * {min-height:0;min-width:0;}
-.topbar,.status {max-height:none!important;overflow:hidden!important;}
-.main,.panel {min-height:0!important;max-height:none!important;overflow:hidden!important;}
-.screen-body {
-  min-width:0!important;
-  min-height:0!important;
-  width:100%;
-  flex:1;
-  overflow:hidden!important;
-  overscroll-behavior:none;
-  scrollbar-width:none!important;
-  padding:0!important;
-  column-count:auto;
-  column-width:var(--reader-column-width,32rem);
-  column-gap:0;
-  column-fill:auto;
+.layout.no-hud:not(.has-3d){
+  grid-template-rows:minmax(0,1fr) 310px;
+  grid-template-areas:'main main' 'panel panel';
 }
-.screen-body::-webkit-scrollbar,.menu::-webkit-scrollbar,
-.modal-body::-webkit-scrollbar {display:none!important;}
-.screen-body > * {
-  max-width:calc(100% - 1.4rem)!important;
-  margin-left:.7rem!important;
-  margin-right:.7rem!important;
-  box-sizing:border-box;
+.layout>*{min-width:0;min-height:0}
+.topbar{grid-area:top;display:grid;grid-template-columns:minmax(125px,170px) minmax(0,1fr);
+  gap:10px;padding:8px;min-height:0;max-height:none;overflow:hidden;align-items:center}
+.no-hud>.topbar{display:none!important}
+.topbar .brand{min-width:0;align-self:center}
+.topbar .status{min-width:0;width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:5px;
+  max-height:none;overflow:hidden}
+.topbar .vitals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.topbar .counters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.topbar .gauge,.topbar .counter{min-width:0!important;max-width:100%;margin:0;padding:5px 7px;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px;align-items:center}
+.topbar .gauge .st-l,.topbar .counter .st-l{min-width:0;font-size:1rem;line-height:1.12;overflow-wrap:anywhere}
+.topbar .gauge strong,.topbar .counter strong{font-size:1.35rem;line-height:1.1;white-space:nowrap}
+.topbar .gauge .segs{grid-column:1/-1;height:6px;min-width:0}
+.main{grid-area:main;min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding:0}
+.vs-head{flex:none;min-width:0;min-height:0;max-height:110px;display:flex;align-items:center;
+  flex-wrap:wrap;gap:3px 12px;padding:8px 12px;overflow:hidden}
+.vs-head #screen-title{min-width:0;margin:0;line-height:1.15;overflow-wrap:anywhere}
+#reader-page-count{display:block;min-height:1.3em;line-height:1.3;margin-left:auto;
+  color:#f0d1a0;font-weight:800;font-size:.81rem;white-space:nowrap}
+.screen-body{position:relative;flex:1;min-width:0;min-height:0;width:100%;display:block;
+  padding:0!important;overflow:hidden!important;column-count:1!important;column-width:auto!important}
+.reader-sheet{display:flow-root;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden;
+  padding:8px 12px;line-height:1.35;overflow-wrap:anywhere}
+.reader-sheet.reader-measure{visibility:hidden;pointer-events:none}
+.reader-sheet :where(p,h2,h3,ul,ol,dl){margin:.22em 0 .45em}
+.reader-sheet :where(img,svg,canvas){max-width:100%!important;max-height:35dvh!important;object-fit:contain}
+.reader-sheet :where(pre,code,td,th){white-space:pre-wrap;overflow-wrap:anywhere}
+.reader-sheet .reader-raw-text{font:500 .8rem/1.25 var(--mono);white-space:pre-wrap;word-break:break-all}
+.reader-sheet :where(.logbox,.logbox ol,.viewport,.combat-grid,.battlefield,.sys-table){max-height:none!important;overflow:visible!important}
+.reader-sheet .status-details,.reader-sheet .status-details .vitals,.reader-sheet .status-details .counters{
+  display:block!important;max-width:100%!important}
+.reader-sheet .status-details .gauge,.reader-sheet .status-details .counter{
+  width:100%;min-height:55px;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+  grid-template-rows:auto auto;gap:4px;margin:5px 0;padding:8px 10px;break-inside:avoid}
+.reader-sheet .status-details .segs{grid-column:1/-1;height:6px}
+.reader-sheet .status-details .st-l{font-size:1rem!important;font-weight:800}
+.reader-sheet .status-details strong{font-size:1.35rem!important;justify-self:end}
+.reader-hint{border-left:4px solid var(--amber);padding:8px;background:#282115;color:#ffe9bc}
+.scene-zone{grid-area:scene;min-width:0;min-height:0;overflow:hidden}
+.scene-frame{width:100%;height:100%;min-height:0;overflow:hidden}
+.scene-zone #scene-dialogue{max-height:22%;overflow:hidden}
+.panel{grid-area:panel;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+.panel .console-head{flex:none;min-height:0;max-height:48px;padding:5px 9px;overflow:hidden}
+.panel .console-head-end{display:none}
+.panel .hint{flex:none;max-height:36px;overflow:hidden}
+.panel .menu,.layout.has-3d .panel .menu,.layout:not(.has-3d) .panel .menu{
+  display:grid!important;flex:1;min-height:0;min-width:0;overflow:hidden!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-template-rows:repeat(2,minmax(0,1fr))!important;
+  gap:5px;padding:4px 8px;align-content:stretch}
+.panel .menu .act{min-width:0;min-height:0;height:100%;max-height:100%;
+  overflow:hidden;padding:5px 8px;display:flex;align-items:center;justify-content:flex-start;gap:7px}
+.panel .menu .act-text{min-width:0;overflow:hidden}
+.panel .menu .act-label{font-size:clamp(16px,1.4vw,20px);line-height:1.12;overflow-wrap:anywhere}
+.panel .menu .act-desc{font-size:12px;line-height:1.1}
+.panel .scanbar{flex:none;min-height:64px;max-height:66px;margin:0 8px 3px;
+  padding:2px 0;display:flex;align-items:center;gap:8px;overflow:hidden}
+.panel .scanbar .act{min-height:58px;max-height:62px;max-width:70%;padding:5px 9px}
+.panel .scanbar .act-label{font-size:16px;line-height:1.13;overflow-wrap:anywhere}
+.panel .mode-line{min-width:0;font-size:12px;line-height:1.1}
+.panel .act.is-scan-focus,.panel .act:focus-visible{outline:4px solid #ffdd7d;outline-offset:-4px}
+html.hc .reader-sheet{background:#000;color:#fff}
+html.reduce-motion .panel .act{transition:none}
+.layout[data-display='log']>.scene-zone,.layout[data-display='status']>.scene-zone{display:none!important}
+.layout[data-display='actions']>.main{display:none!important}
+.layout[data-display='scene']{grid-template-areas:'top top' 'scene main' 'panel panel'}
+.layout[data-display='log'],.layout[data-display='status']{
+  grid-template-areas:'top top' 'main main' 'panel panel'}
+/* Modal choices have the same >=64px target contract as ordinary choices. */
+.modal-backdrop{max-height:100dvh;overflow:hidden!important}
+.modal{width:min(39rem,100%);height:min(90dvh,36rem);max-height:90dvh!important;
+  min-height:0;display:flex;flex-direction:column;overflow:hidden!important}
+.modal-body{flex:1;min-height:0;overflow:hidden!important;padding:0!important;column-count:1!important}
+.modal-menu{display:grid;flex:none;min-height:130px;max-height:45%;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;overflow:hidden}
+.modal-menu .act{min-height:64px;padding:5px 8px}
+/* Desktop keeps camera and mission computer together; small devices use
+   separate, full-width scene/reading stations with the same action bar. */
+@media(max-width:1100px){
+  .layout,.layout.has-3d{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto minmax(0,1fr) 310px;
+    grid-template-areas:'top' 'scene' 'panel'}
+  .layout:not(.has-3d){
+    grid-template-areas:'top' 'main' 'panel'}
+  .layout.no-hud:not(.has-3d){
+    grid-template-rows:minmax(0,1fr) 310px;
+    grid-template-areas:'main' 'panel'}
+  .layout[data-display='scene']{grid-template-areas:'top' 'scene' 'panel'}
+  .layout[data-display='log'],.layout[data-display='status']{grid-template-areas:'top' 'main' 'panel'}
+  .layout.has-3d[data-display='scene']>.main{display:none!important}
+  .layout.has-3d[data-display='log']>.main,.layout.has-3d[data-display='status']>.main{display:flex!important}
+  .topbar{grid-template-columns:minmax(0,1fr)}
+  .topbar .brand{display:none}
+  .topbar .status{width:100%}
+  .layout:not(.has-3d) .main{display:flex}
+  .layout:not(.has-3d)[data-display='actions']>.main{display:none}
+  .panel .menu .act-label{font-size:16px}
 }
-.screen-body :where(p,li,dd,dt,td,th,.dialogue-text,.act-desc) {
-  overflow-wrap:anywhere;
-  hyphens:auto;
+@media(max-width:600px){
+  .layout,.layout.has-3d,.layout.no-hud{gap:4px;padding:4px}
+  .layout,.layout.has-3d{grid-template-rows:auto minmax(0,1fr) 315px}
+  .layout.no-hud:not(.has-3d){grid-template-rows:minmax(0,1fr) 315px}
+  .topbar{padding:3px 5px;gap:2px}
+  .topbar .vitals{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .topbar .counters{display:none!important}
+  .topbar .gauge{padding:3px 4px}
+  .topbar .gauge .st-l{font-size:14px}
+  .topbar .gauge strong{font-size:18px}
+  .panel .console-head{max-height:38px;padding:3px 7px}
+  .panel .hint,.panel .mode-line{display:none}
+  .panel .menu,.layout.has-3d .panel .menu,.layout:not(.has-3d) .panel .menu{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-template-rows:repeat(3,minmax(0,1fr))!important;
+    padding:3px;gap:4px}
+  .panel .menu .act{padding:4px 6px}
+  .panel .menu .act-desc{display:none}
+  .panel .scanbar{margin:0 4px 2px}
+  .panel .scanbar .act{max-width:66%}
+  .vs-head{max-height:78px;padding:5px 8px}
+  .vs-head .view-kicker{display:none}
+  .reader-sheet{padding:5px 8px;line-height:1.25}
+  .layout.has-3d[data-display='log'],.layout.has-3d[data-display='status']{
+    grid-template-rows:auto minmax(0,1fr) 305px}
+  .layout.has-3d[data-display='scene'] .scene-overlay{max-width:50%}
+  .layout.has-3d[data-display='scene'] .combat-hud{top:8px;right:6px;width:min(48%,180px);gap:3px}
+  .combat-readout{padding:2px 4px}
+  .combat-readout-top{flex-wrap:wrap}
 }
-.screen-body :where(table,pre,img,figure,.battlefield,.combat-grid,.crew-card,.logbox,.viewport) {
-  max-width:100%!important;
-}
-.screen-body :where(table) {
-  width:100%;
-  table-layout:fixed;
-  overflow:hidden!important;
-}
-.screen-body :where(.logbox,.battlefield,.combat-grid,ol,ul,dl,section) {
-  break-inside:auto;
-}
-.screen-body .logbox ol {
-  max-height:none!important;
-  overflow:visible!important;
-  scrollbar-width:none!important;
-}
-.screen-body table,.screen-body .sys-table {
-  overflow:visible!important;
-  max-height:none!important;
-}
-.screen-body .combat-grid,.screen-body .viewport {
-  overflow:visible!important;
-  max-height:none!important;
-}
-.screen-body :where(img,svg) {object-fit:contain;}
-/* No vertical menu scroll. Existing MAX_SCAN_GROUP pagination handles choices. */
-.panel .menu,
-.layout.has-3d .panel .menu,
-.layout:not(.has-3d) .panel .menu {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  grid-template-rows:repeat(2,minmax(0,1fr));
-  grid-auto-flow:row;
-  gap:.32rem;
-  overflow:hidden!important;
-  overscroll-behavior:none;
-  scrollbar-width:none!important;
-  padding:.3rem .55rem;
-  flex:1;
-  min-height:0;
-  align-content:stretch;
-}
-.panel .menu .act {
-  min-width:0;
-  min-height:48px;
-  height:100%;
-  max-height:100%;
-  overflow:hidden;
-  padding:.33rem .5rem;
-  align-items:center;
-}
-.panel .menu .act-text {min-height:0;overflow:hidden;}
-.panel .menu .act-label {font-size:clamp(.92rem,1.1vw,1.08rem);line-height:1.2;}
-.panel .menu .act-desc {font-size:.72rem;line-height:1.15;}
-.panel .hint {overflow:hidden;max-height:3.1rem;min-height:0;}
-.scanbar {max-height:4rem;min-height:0;overflow:hidden;}
-.mode-line {line-height:1.25;}
-/* Reading is a dedicated display page, not a nested scrolling window. */
-#reader-page-count {margin-left:auto;color:#e2d3ad;font-weight:800;font-size:.78rem;}
-.layout.has-3d[data-display='status'] .main,
-.layout.has-3d[data-display='log'] .main {display:flex;}
-.screen-body .status-details {
-  display:grid;
-  grid-template-columns:minmax(0,1fr);
-  gap:.5rem;
-  padding:.65rem;
-  max-width:calc(100% - 1.4rem);
-  break-inside:auto;
-}
-.screen-body .status-details .vitals {display:grid;}
-.screen-body .status-details .counters {display:grid;}
-.screen-body .status-details .gauge,
-.screen-body .status-details .counter {
-  min-width:0;
-  font-size:1rem;
-}
-/* Fixed-size dialogs: content fragments into explicit pages instead of scrolling. */
-.modal-backdrop {max-height:100dvh;overflow:hidden!important;}
-.modal {
-  display:flex;
-  flex-direction:column;
-  width:min(40rem,100%);
-  height:min(90dvh,36rem);
-  max-height:90dvh!important;
-  min-height:0;
-  overflow:hidden!important;
-}
-.modal-body {
-  flex:1;
-  min-height:0;
-  overflow:hidden!important;
-  scrollbar-width:none;
-  column-fill:auto;
-  column-count:auto;
-  column-width:var(--dialog-column-width,20rem);
-  column-gap:0;
-}
-.modal-menu {
-  flex:none;
-  flex:none;
-  height:clamp(7.5rem,24dvh,12rem);
-  max-height:45%;
-  min-height:0;
-  overflow:hidden!important;
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:.4rem;
-}
-.modal-menu .act {height:100%;min-height:2.75rem;padding:.4rem .5rem;}
-/* Tablets, height-limited screens and phones show one content panel at a time;
-   the available switch menu opens text and status pages without touching gameplay. */
-@media (max-width:1150px), (max-height:590px) {
-  .layout.has-3d {
+@media(max-height:560px){
+  .layout,.layout.has-3d,.layout.no-hud,.layout:not(.has-3d){
     grid-template-columns:minmax(0,1fr)!important;
-    grid-template-rows:auto minmax(0,1fr) minmax(0,47dvh)!important;
+    grid-template-rows:minmax(0,1fr)!important;
+    grid-template-areas:'panel'!important}
+  .layout>.topbar,.layout>.scene-zone,.layout>.main{display:none!important}
+  .layout>.panel{grid-area:panel!important;display:flex!important}
+  .layout[data-display='log'],.layout[data-display='status']{
+    grid-template-rows:minmax(0,1fr) minmax(180px,55dvh)!important;
+    grid-template-areas:'main' 'panel'!important}
+  .layout[data-display='log']>.main,.layout[data-display='status']>.main{display:flex!important}
+  .panel .menu,.layout.has-3d .panel .menu,.layout:not(.has-3d) .panel .menu{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    grid-template-rows:repeat(2,minmax(0,1fr))!important}
+}
+
+/* Reader is a deliberately narrow column: readable line lengths and real page turns,
+   including on wide screens where full-width prose otherwise forms a single page. */
+@media (min-width:1101px) {
+  .layout[data-display='log']>.main,.layout[data-display='status']>.main{
+    width:min(760px,100%);justify-self:center
+  }
+}
+@media (min-height:561px){
+  .layout .panel .menu .act{min-height:64px}
+}
+@media(max-width:1100px){
+  .layout[data-display='log']>.main,.layout[data-display='status']>.main{
+    align-self:start;height:calc(100% - 8px);max-height:calc(100% - 8px)
+  }
+}
+
+/* At the largest text setting the optional scene subtitle obstructs the
+   combat viewport; the full event text remains in the switch reading station. */
+@media(max-width:370px){html.text-large .scene-zone #scene-dialogue{display:none!important}}
+
+/* Benny's 26px reading option is a different screen composition, not
+   a smaller font crammed into the 3D split view. Six keys get the full
+   available height; the visual scene is accessed via Read mission / status. */
+@media(max-width:400px) and (min-height:561px){
+ html.text-large .layout[data-display='actions']{
+   grid-template-columns:minmax(0,1fr)!important;
+   grid-template-rows:minmax(0,1fr)!important;
+   grid-template-areas:'panel'!important;
+ }
+ html.text-large .layout[data-display='actions']>.topbar,
+ html.text-large .layout[data-display='actions']>.scene-zone,
+ html.text-large .layout[data-display='actions']>.main{display:none!important}
+ html.text-large .layout[data-display='actions']>.panel{grid-area:panel!important;display:flex!important}
+ html.text-large .layout[data-display='actions'] .panel .menu .act-label{
+   font-size:26px;line-height:1.15;overflow-wrap:anywhere;
+ }
+ html.text-large .layout[data-display='actions'] .panel .menu .act-desc{display:none}
+ html.text-large .layout[data-display='actions'] .panel .menu{
+   grid-template-columns:repeat(2,minmax(0,1fr))!important;
+   grid-template-rows:repeat(3,minmax(0,1fr))!important;
+ }
+}
+
+/* The 26px action board uses text, not decorative chevrons or bullets.
+   The reclaimed width keeps 'operations' intact on a 360px screen. */
+@media(max-width:400px) and (min-height:561px){
+ html.text-large .layout[data-display='actions'] .act-marker,
+ html.text-large .layout[data-display='actions'] .act-arrow{display:none!important}
+ html.text-large .layout[data-display='actions'] .panel .menu .act-text{width:100%;overflow:visible}
+ html.text-large .layout[data-display='actions'] .panel .menu .act-label{
+   word-break:normal;overflow-wrap:normal;hyphens:auto}
+}
+
+/* Large-text mobile cockpit: the visual scene and command deck coexist.
+   Full descriptive labels are available through speech and aria-label. */
+@media (max-width:400px) and (min-height:561px){
+  html.text-large .layout.has-3d[data-display='scene']{
     grid-template-areas:'top' 'scene' 'panel'!important;
+    grid-template-rows:auto minmax(0,1fr) 320px!important;
   }
-  .layout.has-3d>.main {display:none;}
-  .layout.has-3d[data-display='log'],
-  .layout.has-3d[data-display='status'] {
-    grid-template-areas:'top' 'main' 'panel'!important;
-  }
-  .layout.has-3d[data-display='log']>.scene-zone,
-  .layout.has-3d[data-display='status']>.scene-zone {display:none!important;}
-  .layout.has-3d[data-display='log']>.main,
-  .layout.has-3d[data-display='status']>.main {display:flex;}
-  .layout:not(.has-3d),
-  .layout.no-hud:not(.has-3d) {
-    grid-template-columns:minmax(0,1fr)!important;
-    grid-template-rows:auto minmax(0,1fr) minmax(0,39dvh)!important;
-    grid-template-areas:'top' 'main' 'panel'!important;
-  }
-  .layout.no-hud:not(.has-3d) {
-    grid-template-rows:minmax(0,1fr) minmax(0,42dvh)!important;
-    grid-template-areas:'main' 'panel'!important;
-  }
-  .layout .screen-body {overflow:hidden!important;max-height:none!important;}
-  .layout .panel {min-height:0!important;overflow:hidden!important;}
-  .layout .panel .menu,
-  .layout.has-3d .panel .menu,
-  .layout:not(.has-3d) .panel .menu {
+  html.text-large .layout.has-3d[data-display='scene']>.scene-zone{display:block!important}
+  html.text-large .layout.has-3d[data-display='scene']>.panel{display:flex!important}
+  html.text-large .layout.has-3d[data-display='scene'] .panel .menu{
     grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    grid-template-rows:repeat(3,minmax(0,1fr));
-    overflow:hidden!important;
+    grid-template-rows:repeat(3,minmax(0,1fr))!important;
   }
-  .layout .scene-zone,.layout .scene-frame {min-height:0!important;}
-  .layout .topbar {min-height:0;overflow:hidden!important;}
-}
-@media (max-width:600px) {
-  .layout.has-3d {
-    grid-template-rows:auto minmax(0,1fr) minmax(0,54dvh)!important;
+  html.text-large .layout.has-3d[data-display='scene'] .panel .menu .act-label{
+    font-size:26px;line-height:1.12;overflow-wrap:normal;word-break:normal;
   }
-  .layout .topbar {
-    gap:.25rem;
-    padding:.25rem .4rem;
+  html.text-large .layout.has-3d[data-display='scene'] .panel .act-marker,
+  html.text-large .layout.has-3d[data-display='scene'] .panel .act-arrow{display:none!important}
+  html.text-large .layout.has-3d[data-display='scene'] .panel .menu .act-text{overflow:visible}
+  html.text-large .layout.has-3d[data-display='scene'] .panel .menu .act-desc{display:none!important}
+  /* Disabled combat groups have a 29.12px label and a single 15px
+     availability line, fitting a 64px key with its border and padding. */
+  html.text-large .layout.has-3d[data-display='scene'] .panel .menu .act-reason{
+    font-size:13px;line-height:15px;margin:0;white-space:nowrap;
   }
-  .layout .brand {
-    padding:0;
-    gap:.35rem;
-    border-bottom:0;
-  }
-  .layout .brand b {font-size:.94rem;}
-  .layout .brand span {font-size:.76rem;}
-  .layout .vitals {
-    display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:.25rem;
-  }
-  .layout .gauge {
-    grid-column:auto!important;
-    min-width:0;
-    display:flex;
-    flex-direction:column;
-    align-items:flex-start;
-    gap:.15rem;
-    padding:.22rem .3rem;
-  }
-  .layout .gauge .st-l {font-size:1.04rem;line-height:1;}
-  .layout .gauge strong {font-size:1.45rem;line-height:1.1;}
-  .layout .gauge .segs {width:100%;height:.3rem;}
-  .layout .status > .counters {display:none!important;}
-  .layout[data-display='status'] .status-details .counters {display:grid!important;}
-  .layout .panel .menu .act-label {font-size:1rem;line-height:1.12;}
-  .layout .panel .menu .act-desc {font-size:.77rem;line-height:1.13;}
-  .layout .panel .menu {padding:.22rem .35rem;gap:.27rem;}
-  .scene-zone .combat-hud {top:2.55rem;max-height:calc(100% - 2.7rem);}
-  .scene-zone .combat-readout {padding:.2rem .28rem;}
-  .scene-zone .scene-dialogue {overflow:hidden!important;}
-  .layout .panel .console-head {padding:.25rem .4rem;}
-  .layout .panel .menu-title {font-size:.82rem;}
-  .layout .panel .scanbar {padding:.1rem .25rem 0;margin:0 .25rem .15rem;}
-  .layout .panel .mode-line {font-size:.65rem;}
-  .modal {width:100%;height:93dvh;max-height:93dvh!important;}
-  .modal-menu .act-label {font-size:.86rem;}
-}
-
-/* The command deck is a primary game input surface. It gets a real 48px
-   minimum key target instead of being squeezed to a 20px menu row. */
-.layout.has-3d {
-  grid-template-rows:auto minmax(0,1fr) clamp(17rem,35vh,23rem)!important;
-}
-@media (max-width:1150px), (max-height:590px) {
-  .layout.has-3d {
-    grid-template-rows:auto minmax(0,1fr) minmax(0,47dvh)!important;
-  }
-}
-@media (max-width:600px) {
-  .layout.has-3d {
-    grid-template-rows:auto minmax(0,1fr) minmax(0,54dvh)!important;
-  }
-  .layout.has-3d .panel .menu .act {
-    min-height:48px;
+  html.text-large .layout.has-3d[data-display='scene'] .panel .menu .act-text{
+    justify-content:center;gap:0;
   }
 }
 
-/* Reader status is one complete labelled value per row, not three microscopic
-   columns. Each row stays together while the dedicated reader paginates. */
-.screen-body .status-details {
-  display:block!important;
-  min-width:0;
-  max-width:calc(100% - 1.4rem)!important;
-  padding:.35rem .5rem!important;
-}
-.screen-body .status-details .vitals,
-.screen-body .status-details .counters {
-  display:block!important;
-  width:100%;
-  min-width:0;
-  break-inside:auto;
-}
-.screen-body .status-details .gauge,
-.screen-body .status-details .counter {
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr) auto!important;
-  grid-template-rows:auto auto!important;
-  align-items:center!important;
-  width:100%!important;
-  min-width:0!important;
-  padding:.3rem .45rem!important;
-  margin:0 0 .3rem!important;
-  gap:.2rem .35rem!important;
-  break-inside:avoid-column!important;
-  white-space:normal;
-}
-.screen-body .status-details .gauge .st-l,
-.screen-body .status-details .counter .st-l {
-  font-size:1rem!important;
-  line-height:1.15!important;
-  min-width:0;
-}
-.screen-body .status-details .gauge strong,
-.screen-body .status-details .counter strong {
-  font-size:1.5rem!important;
-  line-height:1!important;
-  grid-column:2!important;
-  grid-row:1!important;
-  justify-self:end;
-}
-.screen-body .status-details .gauge .segs {
-  grid-column:1/-1!important;
-  grid-row:2!important;
-  height:.4rem;
-  width:100%;
-}
-.reader-hint {
-  border-left:3px solid var(--amber);
-  background:#252014;
-  color:#ffe6ad;
-  padding:.45rem .6rem;
-  break-inside:auto;
-}
-/* Short viewports reserve the command deck for commands. Hints remain readable
-   as the first page in the switch-accessible mission reader. */
-@media(max-width:600px) {
-  .layout .panel .hint {display:none!important;}
-  .layout .panel .scanbar .mode-line {display:none!important;}
-  .layout .panel .scanbar {
-    display:flex;
-    flex-direction:row;
-    align-items:stretch;
-    gap:.25rem;
-    max-height:none;
-    min-height:2.7rem;
-    padding:.15rem .2rem;
-  }
-  .layout .panel .scanbar .act {
-    flex:1 1 0;
-    min-width:0;
-    min-height:48px;
-    height:auto;
-    padding:.28rem .45rem;
-    overflow:hidden;
-  }
-  .layout .panel .scanbar .act-label {
-    font-size:.98rem;
-    line-height:1.12;
-  }
-  .layout .topbar .gauge .st-l {
-    font-size:.90rem;
-    letter-spacing:-.025em;
-    white-space:nowrap;
-  }
-  .layout .topbar .gauge strong {font-size:1.26rem;}
-}
-
-/* Final fixed-layout composition: on small/short screens, action keys deserve
-   an entire screen. The 3D feed, log and resources are selectable other views. */
-@media(max-width:1150px), (max-height:590px) {
-  .layout.has-3d:not([data-display='actions']) {
-    grid-template-rows:auto minmax(0,1fr) minmax(0,41dvh)!important;
-  }
-  .layout .panel .hint {
-    display:none!important;
-  }
-}
-@media(max-width:600px), (max-height:590px) {
-  .layout.has-3d[data-display='actions'] {
-    grid-template-columns:minmax(0,1fr)!important;
-    grid-template-rows:auto minmax(0,1fr)!important;
-    grid-template-areas:'top' 'panel'!important;
-  }
-  .layout.has-3d[data-display='actions']>.scene-zone,
-  .layout.has-3d[data-display='actions']>.main {
-    display:none!important;
-  }
-  .layout.has-3d[data-display='actions']>.panel {
-    display:flex!important;
-    grid-area:panel;
-    height:100%;
-    min-height:0!important;
-    max-height:none!important;
-  }
-  .layout.has-3d[data-display='actions'] .panel .menu {
-    grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    grid-template-rows:repeat(3,minmax(48px,1fr))!important;
-  }
-  .layout:not(.has-3d):not(.no-hud)[data-display='actions'] {
-    grid-template-columns:minmax(0,1fr)!important;
-    grid-template-rows:auto minmax(0,1fr)!important;
-    grid-template-areas:'top' 'panel'!important;
-  }
-  .layout:not(.has-3d):not(.no-hud)[data-display='actions']>.main {
-    display:none!important;
-  }
-  .layout:not(.has-3d):not(.no-hud)[data-display='actions']>.panel {
-    display:flex!important;
-  }
-}
-@media(max-width:600px) {
-  .layout.has-3d:not([data-display='actions']) {
-    grid-template-rows:auto minmax(0,1fr) minmax(0,42dvh)!important;
-  }
-  .layout.no-hud:not(.has-3d) {
-    grid-template-rows:minmax(0,1fr) minmax(0,50dvh)!important;
-  }
-}
-
-/* Zoomed screens require a genuine full-screen command deck, even on title or
-   settings pages. Reserve a slim heading so identity is not lost. */
-@media (max-height:590px), (max-width:600px) {
-  .layout.no-hud:not(.has-3d)[data-display='actions'] {
-    grid-template-columns:minmax(0,1fr)!important;
-    grid-template-rows:minmax(0,19dvh) minmax(0,1fr)!important;
-    grid-template-areas:'main' 'panel'!important;
-  }
-  .layout.no-hud:not(.has-3d)[data-display='actions']>.main {
-    display:flex!important;
-    overflow:hidden!important;
-    min-height:0!important;
-  }
-  .layout.no-hud:not(.has-3d)[data-display='actions']>.main .screen-body {display:none!important;}
-  .layout.no-hud:not(.has-3d)[data-display='actions']>.panel {
-    grid-area:panel;
-    display:flex!important;
-    height:100%;
-    min-height:0!important;
-  }
-  .layout.no-hud:not(.has-3d)[data-display='actions'] .panel .menu {
-    grid-template-rows:repeat(3,minmax(48px,1fr))!important;
-    grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  }
-}
-/* Compact the ship's header at heavily zoomed, short heights. All hidden
-   resources remain in the switch-accessible ship-status reader. */
-@media (max-height:590px) {
-  .layout .status>.counters {display:none!important;}
-  .layout .topbar {padding:.18rem .32rem;gap:.25rem;}
-  .layout .brand {
-    flex-direction:row;
-    align-items:center;
-    gap:.5rem;
-    padding:0;
-    border:0;
-  }
-  .layout .brand b {font-size:.89rem;line-height:1.05;}
-  .layout .brand span {font-size:.8rem;line-height:1.05;}
-  .layout .vitals {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.2rem;}
-  .layout .gauge {
-    grid-column:auto!important;
-    display:flex!important;
-    flex-direction:column!important;
-    align-items:flex-start!important;
-    padding:.16rem .25rem;
-    gap:.1rem;
-  }
-  .layout .gauge .st-l {font-size:.86rem;line-height:1;}
-  .layout .gauge strong {font-size:1.05rem;line-height:1.05;}
-  .layout .gauge .segs {width:100%;height:.2rem;}
-  .layout .panel .scanbar .mode-line {display:none!important;}
-  .layout .panel .scanbar {
-    display:flex;
-    flex-direction:row;
-    align-items:stretch;
-    gap:.25rem;
-    padding:.1rem .2rem;
-    max-height:none!important;
-    min-height:2.4rem;
-  }
-  .layout .panel .scanbar .act {
-    flex:1;
-    min-width:0;
-    min-height:48px;
-    height:auto;
-    padding:.2rem .4rem;
-  }
-}
-/* Each separate 3D viewing page needs a visible seam above the command deck. */
-@media (max-width:1150px), (max-height:590px) {
-  .layout.has-3d[data-display='scene']>.scene-zone {margin-bottom:.5rem!important;}
-}
-
-/* On large-print phones the combat subtitles are already in the mission reader.
-   An overlay caption duplicates them and covers the ships. It never contains
-   a game action or the only copy of any narration. */
-@media (max-width:600px) {
-  html.text-large .scene-zone #scene-dialogue,
-  html.text-large .scene-zone #scene-subtitle {
-    display:none!important;
+/* A report page stays within its own grid row, entirely clear of the
+   persistent command deck even at 360px and enlarged text. */
+@media(max-width:600px) and (min-height:561px){
+  .layout[data-display='log']>.main,.layout[data-display='status']>.main{
+    align-self:start!important;height:calc(100% - 16px)!important;
+    max-height:calc(100% - 16px)!important;
   }
 }

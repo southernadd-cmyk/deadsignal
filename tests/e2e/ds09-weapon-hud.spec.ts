@@ -43,11 +43,7 @@ for (const viewport of [{ width: 1366, height: 768 }, { width: 360, height: 740 
     await expect(page.locator('[data-id="c-commit"]')).toBeVisible();
     await twoSwitch(page, 'c-commit');
     await expect(page.locator('h1')).toHaveText('Combat — round 2');
-    if(viewport.width===360){
-      await expect(page.locator('#combat-hud')).toBeHidden();
-      await twoSwitch(page,'__reader-open');
-      await twoSwitch(page,'__reader-scene');
-    }
+    // The compact cockpit retains both the camera and 26px commands.
     await expect(page.locator('#combat-hud')).toBeVisible();
     await expect(page.locator('#combat-player-value')).toContainText('H');
     await expect(page.locator('#combat-enemy-value')).toContainText('S');
@@ -65,7 +61,6 @@ for (const viewport of [{ width: 1366, height: 768 }, { width: 360, height: 740 
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
     expect(errors).toEqual([]);
     await test.info().attach(`combat-${viewport.width}`, {body: await page.screenshot(), contentType:'image/png'});
-    if(viewport.width===360) await twoSwitch(page,'__reader-close');
     await expect(page.locator('[data-id="c-commit"]')).toBeVisible();
 
     // Skip remains a scanned command under the existing Plan submenu.
