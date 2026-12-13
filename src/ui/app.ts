@@ -597,6 +597,13 @@ export class App {
   }
 
   private highlightNavigationRoute(): void {
+    if (this.els.layout.matches('.engineering-theatre')) {
+      const active = this.scanner.currentId ?? '';
+      this.els.body.querySelectorAll<HTMLElement>('[data-system]').forEach(room => {
+        const id = room.dataset.system;
+        room.classList.toggle('engineering-focused', active === 'pw-' + id || active.startsWith('pw-' + id + '-') || active === 'rp-' + id || active === 'hz-fire-' + id || active === 'hz-breach-' + id);
+      });
+    }
     if (!this.els.layout.matches('.navigation-theatre')) return;
     const active = this.scanner.currentId ?? '';
     this.els.body.querySelectorAll<HTMLElement>('[data-route-node]').forEach(node => {
