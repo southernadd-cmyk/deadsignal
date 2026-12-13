@@ -97,6 +97,7 @@ function continueRun(app: App, slot: SlotKind): void {
   if (res.state) {
     session = new Session(res.state, slot, store, app);
     app.ui.view = 'main';
+    for(const k of Object.keys(app.ui))if(k.startsWith('mission:'))delete app.ui[k];
     app.announce('Expedition loaded.');
     app.ui.openingIndex = 0;
     app.go(!res.state.director && !res.state.tutorial && res.state.stats.jumps === 0 && res.state.visited.length <= 1 && !res.state.narrative.includes('opening') ? openingScreen : playScreen);
@@ -109,6 +110,7 @@ function startRun(app: App, slot: SlotKind, difficulty: Difficulty, tutorial: bo
   const seed = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0;
   session = Session.start(app, store, slot, { seed, difficulty, tutorial, mode });
   app.ui.view = 'main';
+  for(const k of Object.keys(app.ui))if(k.startsWith('mission:'))delete app.ui[k];
   app.ui.openingIndex = 0;
   app.go(tutorial ? controlsPracticeScreen : mode==='aapa' ? playScreen : openingScreen);
 }
@@ -167,15 +169,18 @@ const DIFFS: { id: Difficulty; label: string; text: string }[] = [
   { id: 'hard', label: 'Hard', text: '2 fewer supplies. Enemy attacks deal 1 more.' },
 ];
 
-const MODES: { id: 'campaign' | 'slice'; label: string; text: string }[] = [
+const MODES: { id: 'campaign' | 'slice' | 'aapa'; label: string; text: string }[] = [
+  { id: 'aapa', label: 'The Names We Carry (preview)', text: 'An original Ad Astra Per Aspera narrative expedition. Investigate three isolated gateways across eight stops. Experimental campaign; existing modes remain available.' },
   { id: 'campaign', label: 'Full campaign', text: 'Three sectors: the Drift, the Shattered Relay and the Quiet Beyond, with a dock and a guardian in each. Roughly 45 to 75 minutes; save and leave at any time.' },
   { id: 'slice', label: 'Short expedition', text: 'One sector, the Drift: about 10 to 15 minutes.' },
 ];
 
 export const launchScreen: ScreenFn = (app) => {
   const diff = (app.ui.difficulty as Difficulty) ?? 'standard';
-  const mode = (app.ui.mode as 'campaign' | 'slice') ?? 'campaign';
-  const m = MODES.find((x) => x.id === mode)!;
+  const preview = new URLSearchParams(window.location.search).get('aapaPreview') === '1';
+  const modes = MODES.filter(x => preview || x.id !== 'aapa');
+  const mode = modes.find(x=>x.id===app.ui.mode)?.id ?? 'campaign';
+  const m = modes.find((x) => x.id === mode)!;
   const exists = store.has('expedition');
   const d = DIFFS.find((x) => x.id === diff)!;
   return {
@@ -189,7 +194,7 @@ export const launchScreen: ScreenFn = (app) => {
         <dt>Crew</dt><dd>Mara Venn (pilot), Ivo Chen (engineer), Nia Okafor (gunner).</dd>
         <dt>Difficulty</dt><dd>${esc(d.label)} — ${esc(d.text)}</dd>
         <dt>Length</dt><dd>${esc(m.label)} — ${esc(m.text)}</dd>
-        <dt>Goal</dt><dd>${esc(mode === 'campaign' ? 'Follow the surviving transmission across three sectors to its source, and decide what happens to the relay network.' : SECTORS.drift.goal)}</dd>
+        <dt>Goal</dt><dd>${esc(mode === 'aapa' ? SECTORS.aapa_corridor.goal : mode === 'campaign' ? 'Follow the surviving transmission across three sectors to its source, and decide what happens to the relay network.' : SECTORS.drift.goal)}</dd>
       </dl>
       <p class="note">Difficulty and input mode are independent. You can save and leave at any time from the Pause menu.${exists ? ' Starting will replace your current expedition save.' : ''}</p>`,
     focus: 'launch-start',
@@ -206,7 +211,7 @@ export const launchScreen: ScreenFn = (app) => {
           app.go(launchScreen, { focus: 'launch-start' });
         }, { description: x.text }),
       ), 'Story, Standard or Hard.'),
-      group('launch-mode', `Length: ${m.label}`, MODES.map((x) =>
+      group('launch-mode', `Length: ${m.label}`, modes.map((x) =>
         action(`launch-m-${x.id}`, `${x.label}${x.id === mode ? ' (selected)' : ''}`, () => {
           app.ui.mode = x.id;
           app.announce(`${x.label} selected.`);
