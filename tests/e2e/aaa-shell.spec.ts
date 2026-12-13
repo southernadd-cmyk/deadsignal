@@ -71,7 +71,13 @@ for (const v of [{width:1366,height:620},{width:1757,height:763}]) {
  await test.info().attach('zoomed-title',{body:await page.screenshot(),contentType:'image/png'});
  await twoSwitch(page,'title-continue');
  await expect(page.locator('#layout')).toHaveClass(/aaa-shell/);
- await expect(page.locator('#screen-body .dialogue')).toBeVisible();
+ await expect(page.locator('#screen-body .dialogue').first()).toBeVisible();
+ // Tamsin's arrival is an unidentified radio distress call, not a named crew member.
+ await expect(page.locator('#screen-body .dialogue .speaker').first()).toHaveText('Distress beacon');
+ await expect(page.locator('#screen-body .dialogue .portrait img')).toHaveCount(0);
+ await expect(page.locator('#menu-title')).toHaveText("Captain's orders");
+ await expect(page.locator('.scene-topline')).toBeHidden();
+ await expect(page.locator('.scene-bottomline')).toBeHidden();
  const g=await page.evaluate(()=>{
    const b=(s:string)=>document.querySelector(s)!.getBoundingClientRect();
    const scene=b('#scene-zone'),panel=b('#panel'),body=b('#screen-body'),dialogue=b('.dialogue-text'),menu=b('#menu'),bar=b('#scanbar');
@@ -101,4 +107,21 @@ test('AAA desktop title and bridge composition with graphics disabled retains re
  await expect(page.locator('.expedition-summary')).toBeVisible();
  await expect(page.locator('#scene-zone')).toBeHidden();
  await test.info().attach('graphics-off-title',{body:await page.screenshot(),contentType:'image/png'});
+});
+
+test('Named encounter speaker uses the original crew portrait',async({page})=>{
+ await page.setViewportSize({width:1757,height:763});
+ await seedSettings(page,{textSize:22,graphicsEnabled:true});
+ const state=newGame({seed:42,difficulty:'standard'});
+ state.narrative.push('opening');
+ const result=resolve(state,{type:'JUMP',to:'kestrel'});
+ if(result.error)throw Error(result.error);
+ await page.addInitScript(raw=>localStorage.setItem('deadsignal.save.expedition.current',raw),wrap(result.state));
+ await page.goto('./');
+ await twoSwitch(page,'title-continue');
+ await expect(page.locator('#screen-body .dialogue .speaker').first()).toContainText('Ivo Chen');
+ const portrait=page.locator('#screen-body .dialogue .portrait img').first();
+ await expect(portrait).toBeVisible();
+ await expect.poll(()=>portrait.evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBe(true);
+ await test.info().attach('named-speaker',{body:await page.screenshot(),contentType:'image/png'});
 });
