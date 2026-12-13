@@ -1,0 +1,7 @@
+# H3B — accessible mock-up layout
+
+This is a noninteractive presentation fixture, not the live game DOM or its scanner. It provides readable resource labels and numerical gauges, a two-band HUD on narrow screens, dedicated context row rather than an overlay, command cards with content-sized rows, and narrow-only vertical command-list scrolling. No page scrolling. The 32px fixture retains 32px body text and full-size summaries; no shrink-to-fit. Focus chips are placed in an edge band and connected to the target by a dashed leader. Focus, brake, parked and high-contrast treatments remain.
+
+Capture now checks card content clipping, overlap, minimum card height, deck/detail separation, horizontal overflow, stage space and chip containment in addition to the existing image count. These are geometry assertions, not accessibility certification. The precise HUD height is content-driven to avoid clipping rather than fixed at 7% when the viewport is constrained. All displayed resource numbers and placeholder labels are fixtures. Actual contrast, visual readability, screen reader behaviour and physical switch operation still require review and live integration. No gameplay changes.
+
+Visual acceptance: compare new evidence to H3A. Confirm that the larger text and HUD do not consume excessive stage space; refine if needed.
