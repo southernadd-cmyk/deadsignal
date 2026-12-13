@@ -42,7 +42,8 @@ for(const [i,c] of cards.entries()){const el=document.createElement('div');el.cl
 document.querySelector('#detail').textContent=focused?'[Focused action description]':'[No selected action]';
 const leader=document.querySelector('#focus-leader'),line=leader.querySelector('line');
 function placeFocus(f){
- chip.hidden=leader.hidden=!f?.position;
+ chip.hidden=!f?.position;
+ leader.toggleAttribute('hidden',!f?.position);
  if(!f?.position)return;
  chip.textContent=f.label;
  const w=zone.clientWidth,h=zone.clientHeight,px=f.position.x*w,py=f.position.y*h;
@@ -55,6 +56,6 @@ function placeFocus(f){
  line.setAttribute('x2',String(x+chip.offsetWidth/2));line.setAttribute('y2',String(y>py?y:y+chip.offsetHeight));
 }
 const stage=P.createStage(zone.querySelector('canvas'),null,{reducedMotion:true,highContrast:hc,safeArea:{left:.06,right:.94,top:.15,bottom:.85},onFocus:placeFocus});
-stage.setBreakpoint(bp);stage.resize(zone.clientWidth,zone.clientHeight);stage.setScene(descriptor);stage.setFocus(focused);
+stage.setBreakpoint(bp);stage.resize(Math.max(1,zone.clientWidth),Math.max(1,zone.clientHeight));stage.setScene(descriptor);stage.setFocus(focused);
 if(bp==='narrow')row.querySelector('.focus')?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
 window.review={backend:stage.backend,scene,focused,exportPNG:async()=>{const b=await stage.renderStatic();return await new Promise((resolve,reject)=>{const f=new FileReader();f.onload=()=>resolve(f.result);f.onerror=reject;f.readAsDataURL(b);});}};
