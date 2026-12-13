@@ -918,3 +918,11 @@ html:not(.hc) .scene-zone[data-scene-mode='navigation'] .scene-corner-bl {border
  html.text-large .modal-menu .act-label{font-size:1rem;line-height:1.15;white-space:normal;overflow-wrap:anywhere}
  html.text-large .modal-menu .act-desc,html.text-large .modal-menu .act-reason{display:none}
 }
+
+/* Reader text is the primary content, not small cockpit metadata. */
+.layout[data-reader='true'] .reader-sheet :is(.reader-narrative-line,.reader-text-fragment){
+ font-size:1rem;line-height:1.35;letter-spacing:0;white-space:pre-wrap;overflow-wrap:anywhere
+}
+@media(max-width:600px){
+ .layout[data-reader='true'] .reader-sheet :is(.reader-narrative-line,.reader-text-fragment){line-height:1.25}
+}
