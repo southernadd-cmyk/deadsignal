@@ -3,7 +3,9 @@ import type { AiMemory } from './ai';
 
 import type { NarrativeState } from './storyHistory';
 
-export const SCHEMA_VERSION = 14;
+import type { StoryDispatch } from './storyDispatch';
+
+export const SCHEMA_VERSION = 15;
 
 export type SystemId = 'bridge' | 'reactor' | 'weapons' | 'shields' | 'engines' | 'life_support' | 'medbay' | 'cargo';
 export const SYSTEM_IDS: SystemId[] = ['bridge', 'reactor', 'weapons', 'shields', 'engines', 'life_support', 'medbay', 'cargo'];
@@ -282,6 +284,8 @@ export interface GameState {
   narrative: string[];
   /** SG03: history recorded from committed transitions, not reconstructed from legacy saves. */
   storyHistory: NarrativeState;
+  /** SG04: cursor and deferred narrative opportunities. */
+  storyDispatch: StoryDispatch;
 }
 
 export interface StoryProgress {
