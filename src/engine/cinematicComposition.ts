@@ -2,6 +2,7 @@
  * Portraits are explicitly a roster montage, not evidence of physical attendance.
  */
 import {createNarrativeScene,type SceneDescriptor,type Vec3} from '../presentation3d/index.mjs';
+import {storyArtObjects,expeditionDetailObjects} from '../presentation3d/story-art.mjs';
 import type {CinematicDescriptor,SetKind,ShotKind,ArtDirection} from './cinematic';
 
 export interface PortraitLayer {
@@ -57,7 +58,7 @@ export function composeCinematic(d:CinematicDescriptor){
  const camera=cameraFor(scene,d.art.shot,outer.has(safeStage),d.seed);
  // Bake colour grading into detached vertex colours, consistently across all backends.
  // This is a palette treatment, not a new physically based lighting shader.
- const objects=scene.objects.map(o=>({...o,geometry:{...o.geometry,
+ const objects=[...scene.objects,...storyArtObjects(d),...expeditionDetailObjects(d)].map(o=>({...o,geometry:{...o.geometry,
   colors:o.geometry.colors.map((v,i)=>clamp(v*grade.tint[i%3]))}}));
  const graded:SceneDescriptor={...scene,objects,camera,composition:d.art.shot};
  return {scene:{...graded,background:[...grade.background] as Vec3},
