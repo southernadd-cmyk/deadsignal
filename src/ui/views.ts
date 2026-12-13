@@ -88,7 +88,7 @@ export function cutaway(s: GameState, highlight?: SystemId | null): string {
     const fire = s.ship.fires.includes(id);
     const breach = s.ship.breaches.includes(id);
     const fx = `${fire ? `<img class="room-fx fx-fire" src="${asset('fx/fire_static.png')}" alt="">` : ''}${breach ? `<img class="room-fx fx-breach" src="${asset('fx/hull_breach_static.png')}" alt="">` : ''}`;
-    return `<div class="room room-${state}${highlight === id ? ' room-hl' : ''}" style="left:${r.x * 100}%;top:${r.y * 100}%;width:${r.w * 100}%;height:${r.h * 100}%">
+    return `<div data-system="${esc(id)}" class="room room-${state}${highlight === id ? ' room-hl' : ''}" style="left:${r.x * 100}%;top:${r.y * 100}%;width:${r.w * 100}%;height:${r.h * 100}%">
       ${fx}<span class="room-name">${esc(SYSTEM_NAMES[id])}${fire ? ' FIRE' : ''}${breach ? ' BREACH' : ''}</span>
       <span class="room-int">${'■'.repeat(sys.integrity)}${'□'.repeat(3 - sys.integrity)}</span>
       ${pips ? `<span class="room-pips">${pips}</span>` : ''}
