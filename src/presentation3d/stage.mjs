@@ -7,6 +7,7 @@ import {combatEffectGeometry} from './geometry.mjs';
 import {sampleCombat} from './combat-replay.mjs';
 import {sampleJump} from './navigation.mjs';
 import {sampleTitleIdle} from './title-bridge.mjs';
+import {highContrastGeometry} from './stage-contrast.mjs';
 import {fitStageCamera,stageFov} from './stage-framing.mjs';
 const qualities=['Auto','High','Standard','Low'],breakpoints=['wide','medium','narrow'];
 const copy=x=>structuredClone(x);
@@ -27,10 +28,7 @@ function stylize(s,q,hc){
  if(q==='Low')delete result.nebula;
  if(hc){
   delete result.nebula;result.background=[0,0,0];
-  for(const o of result.objects){const g=o.geometry;
-   for(let i=0;i<g.colors.length;i+=3){const lum=.2126*g.colors[i]+.7152*g.colors[i+1]+.0722*g.colors[i+2];const v=lum>.38?1:.60;g.colors[i]=g.colors[i+1]=g.colors[i+2]=v;}
-   g.emission=g.emission.map(()=>1);
-  }
+  for(const o of result.objects)highContrastGeometry(o.geometry);
   result.stars.colors=result.stars.colors.map(()=>1);
  }
  return result;
