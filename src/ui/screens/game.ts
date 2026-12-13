@@ -29,6 +29,7 @@ import { combatScreen } from './combat';
 import { hintFor } from './hints';
 import { hooks, settingsScreen, titleScreen } from './system';
 import { crewFates, openStory, relationships, storiesScreen, storyHistory, storyNotice, storyScreen } from './stories';
+import {cinematicDescriptor} from '../../engine/cinematic';
 import { AAPA_DIALOGUE } from '../../content/aapaDialogue';
 import { AAPA_EPISODES, episodeScene } from '../../engine/episodeGraph';
 import { availableDirectorChoices, availableOptionalEpisodes, directorTravelChoice } from '../../engine/storyDirector';
@@ -1297,7 +1298,9 @@ function missionScreen(app:App):ScreenView {
   action('mission-journal','Journal',()=>setView(app,'journal')),
   action('mission-pause','Pause menu',()=>setView(app,'pause'))
  ]));
+ const cinematic=cinematicDescriptor(s);
  return {id:'game-mission-'+scene.id,title:ep.title,...common(s),backdrop:'deep_space',
+  theatre:cinematic?{art:asset('ships/wayfarer.png'),cinematic,speaker:'Expedition illustration',alerts:alerts(s).join(' · ')}:undefined,
   body:'<p class="opening-progress">Transmission '+(i+1)+' of '+lines.length+'</p><p class="opening-narrative">'+esc(lines[i])+'</p>',
   intro:lines[i],menu,menuTitle:'Mission computer',focus:menu[0]?.id};
 }
