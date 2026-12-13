@@ -100,7 +100,7 @@ export function createCombatPlaybackClock():{sample(now:number,visible?:boolean)
 
 export type StageQuality='Auto'|'High'|'Standard'|'Low';
 export type StageBreakpoint='wide'|'medium'|'narrow';
-export interface StageScene extends SceneDescriptor {focusTargets?:Record<string,{object:string;label:string}>;framing?:Partial<Record<StageBreakpoint,CameraPose>>;staticFallback?:string;background?:Vec3}
+export interface StageScene extends SceneDescriptor {focusTargets?:Record<string,{object:string;label:string;relatedObjects?:string[]}>;framing?:Partial<Record<StageBreakpoint,CameraPose>>;staticFallback?:string;background?:Vec3}
 export interface StageFocus {cardId:string;object:string;label:string;position:{x:number;y:number}|null}
 export interface Stage {setScene(s:StageScene):void;setFocus(id:string|null):void;setBreakpoint(b:StageBreakpoint):void;setQuality(q:StageQuality):void;setReducedMotion(b:boolean):void;setHighContrast(b:boolean):void;resize(w:number,h:number):void;renderStatic():Promise<Blob>;dispose():void;readonly backend:string;readonly canvas:HTMLCanvasElement;readonly focus:StageFocus|null;readonly elapsed:number}
 export function createStage(canvas:HTMLCanvasElement,THREE:unknown,options?:{quality?:StageQuality;reducedMotion?:boolean;highContrast?:boolean;onFocus?:(focus:StageFocus|null)=>void;onStatus?:(status:{backend:string;canvas:HTMLCanvasElement;errors:string[];generation:number})=>void}):Stage;
@@ -108,3 +108,7 @@ export function createStage(canvas:HTMLCanvasElement,THREE:unknown,options?:{qua
 export function createTitleStage(options?:{seed?:number|string}):StageScene & {idleMotion:'title'};
 export function sampleTitleIdle(scene:StageScene,elapsed:number,options?:{reducedMotion?:boolean}):Transform[];
 export function createBridgeStage(options:{seed?:number|string;state:InteriorState;roomCards?:Record<string,string>;labels?:Record<string,string>}):StageScene & {interior:InteriorDescriptor};
+
+export function createNavigationStage(options:{seed?:number|string;sector:SectorChart;routeCards?:Record<string,string>;labels?:Record<string,string>}):StageScene & {navigation:NavigationDescriptor};
+export function createJumpStage(options:{seed?:number|string;sector:SectorChart;to:string}):StageScene & {jump:JumpDescriptor};
+export function createEncounterStage(options:{seed?:number|string;stage?:string;encounterId?:string;sceneId?:string;title:string;text:string;cast?:NarrativeCast[];choiceTargets?:Record<string,string>;labels?:Record<string,string>}):StageScene;
