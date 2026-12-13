@@ -214,3 +214,20 @@
  #layout.aaa-shell[data-screen^='game-enc-'] .encounter-view>.dialogue {padding:6px 8px}
  #layout.aaa-shell[data-screen^='game-enc-'] .dialogue-text p {margin:3px 0}
 }
+
+/* Reading station on short desktop: reserve the report rectangle before
+   pagination. Status remains accessible through its own reader command. */
+@media (min-width:1101px) and (min-height:561px) and (max-height:649px) {
+ #layout[data-reader='true']:is([data-display='log'],[data-display='status']) {
+   grid-template-columns:minmax(0,1fr)!important;
+   grid-template-rows:minmax(0,1fr) 220px!important;
+   grid-template-areas:"main" "panel"!important;
+   gap:6px;padding:6px;
+ }
+ #layout[data-reader='true']:is([data-display='log'],[data-display='status'])>.topbar,
+ #layout[data-reader='true']:is([data-display='log'],[data-display='status'])>.scene-zone {display:none!important}
+ #layout[data-reader='true']:is([data-display='log'],[data-display='status'])>.main {display:flex!important;min-height:0;height:100%;max-height:none}
+ #layout[data-reader='true']:is([data-display='log'],[data-display='status']) .panel .console-head {display:none}
+ #layout[data-reader='true']:is([data-display='log'],[data-display='status']) .panel .menu {grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(64px,1fr))!important}
+ #layout[data-reader='true']:is([data-display='log'],[data-display='status']) .panel .menu .act {min-height:64px}
+}
