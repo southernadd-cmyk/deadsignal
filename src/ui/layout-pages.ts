@@ -34,7 +34,7 @@ export function buildReadingPages(host: HTMLElement, html: string): string[] {
         }
       }
       if (node.nodeType === Node.TEXT_NODE) {
-        const text = node.textContent?.replace(/\\s+/g, ' ').trim();
+        const text = node.textContent?.replace(/\s+/g, ' ').trim();
         if (text) texts.push(text);
         return;
       }
@@ -152,9 +152,13 @@ export function buildReadingPages(host: HTMLElement, html: string): string[] {
         finish();
         throw new Error('Reader viewport too small for even one character');
       }
-      if (best < rest.length && best > 8) {
-        const boundary = rest.lastIndexOf(' ', best);
+      if (best < rest.length) {
+        // The boundary must be inside the measured prefix, not one character
+        // beyond it. A long unbroken token may still need a character split.
+        const boundary = rest.lastIndexOf(' ', best - 1);
         if (boundary > best * .55) best = boundary + 1;
+        // Never divide a UTF-16 surrogate pair between two reading pages.
+        if (best > 1 && /[\uD800-\uDBFF]/.test(rest[best - 1])) best--;
       }
       const fragment = document.createElement('p');
       fragment.className = 'reader-text-fragment';
