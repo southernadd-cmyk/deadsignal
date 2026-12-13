@@ -5,6 +5,8 @@ for(const v of [{width:1757,height:782,textSize:22},{width:1440,height:900,textS
   await page.setViewportSize({width:v.width,height:v.height});
   await seedSettings(page,{textSize:v.textSize});
   await page.goto('./');
+  await expect(page.locator('#layout')).toHaveClass(/title-theatre/);
+  await expect(page.locator('.topbar,.panel,.vs-head')).toHaveCount(0);
   await expect(page.locator('.title-logo')).toBeVisible();
   await expect.poll(()=>page.locator('.title-logo').evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBe(true);
   const geometry=await page.locator('#screen-body').evaluate(body=>{
@@ -34,6 +36,7 @@ for(const v of [{width:1757,height:782,textSize:22},{width:1440,height:900,textS
   expect(full).toContain('2187.');
   expect(full).toContain('Wayfarer');
   await twoSwitch(page,'__reader-close');
+  await expect(page.locator('#layout')).toHaveClass(/title-theatre/);
   await expect(page.locator('.title-logo')).toBeVisible();
  });
 }
