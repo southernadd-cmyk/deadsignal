@@ -1,4 +1,5 @@
 /** Handcrafted vertical-slice sector (The Drift) plus the CONTENT06 campaign sectors. */
+import { AAPA_ROUTE } from './aapaRoute';
 import { CAMPAIGN_SECTORS } from './campaign';
 
 export type Hazard = 'low' | 'medium' | 'high';
@@ -140,7 +141,7 @@ const SLICE: Record<string, Sector> = {
 };
 
 /** Every sector: the slice's `drift` and the three campaign sectors. */
-export const SECTORS: Record<string, Sector> = { ...SLICE, ...CAMPAIGN_SECTORS };
+export const SECTORS: Record<string, Sector> = { ...SLICE, ...CAMPAIGN_SECTORS, [AAPA_ROUTE.id]: AAPA_ROUTE };
 
 /** A node's name in any sector (debrief routes cross sectors). */
 export function nodeName(id: string): string {
