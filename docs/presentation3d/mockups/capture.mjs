@@ -1,0 +1,41 @@
+// Run from repository root after npm ci and npx playwright install chromium.
+// Uses a local static HTTP server; no live game deployment or scanner.
+import {createServer} from 'node:http';
+import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import {resolve,extname,sep} from 'node:path';
+import {chromium} from '@playwright/test';
+const root=process.cwd(),out=resolve(process.argv[2]??'ui3d-review-output');
+const server=createServer(async(req,res)=>{
+ try{const path=resolve(root,'.'+new URL(req.url,'http://localhost').pathname);if(!path.startsWith(root+sep))throw Error('Invalid path');
+ const data=await readFile(path);res.setHeader('Content-Type',({'.html':'text/html','.css':'text/css','.mjs':'text/javascript','.json':'application/json'})[extname(path)]??'application/octet-stream');res.end(data);
+ }catch{res.statusCode=404;res.end('Not found');}
+});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+let browser;const manifest=[];
+try{
+ browser=await chromium.launch({headless:true});await mkdir(out,{recursive:true});await mkdir(resolve(out,'fallbacks'),{recursive:true});
+ const scenes=['title','bridge','navigation','jump','encounter','dock','combat','resolution','crew','debrief'];
+ const modes=[['wide',1920,1080,18,0],['medium',1280,800,18,0],['narrow',390,844,18,0],['large-text',1280,800,32,0],['high-contrast',1280,800,18,1]];
+ const tasks=scenes.flatMap(scene=>modes.map(mode=>({scene,mode,state:'focus'})));
+ tasks.push(...['brake','park'].map(state=>({scene:'combat',mode:modes[0],state})));
+ for(const {scene,mode,state} of tasks){
+  const [name,width,height,font,hc]=mode,bp=name==='large-text'?'narrow':name==='high-contrast'?'medium':name;
+  const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const url='http://127.0.0.1:'+server.address().port+'/docs/presentation3d/mockups/review.html?'+new URLSearchParams({scene,bp,font:String(font),hc:String(hc),state});
+  try{await page.goto(url);await page.waitForFunction(()=>window.review,{timeout:30000});
+   const result=await page.evaluate(()=>({backend:window.review.backend,focus:window.review.focused,overflow:document.documentElement.scrollWidth>innerWidth||document.documentElement.scrollHeight>innerHeight,cardCount:document.querySelectorAll('.card').length}));
+   if(errors.length||result.backend==='Graphics offline'||result.overflow||result.cardCount>6)throw Error(JSON.stringify({errors,result}));
+   const file=scene+'-'+name+(state==='focus'?'':'-'+state)+'.png';
+   await page.screenshot({path:resolve(out,file),animations:'disabled'});
+   if(name==='wide'&&state==='focus'){
+    const png=await page.evaluate(()=>window.review.exportPNG());
+    const data=Buffer.from(png.split(',')[1],'base64');
+    if(data.readUInt32BE(16)<1600)throw Error('Fallback width below 1600');
+    await writeFile(resolve(out,'fallbacks',scene+'.png'),data);
+   }
+   manifest.push({file,scene,state,width,height,font,hc,...result});
+  }finally{await page.close();}
+ }
+ await writeFile(resolve(out,'manifest.json'),JSON.stringify(manifest,null,2));
+ console.log('Generated '+manifest.length+' screenshots and '+scenes.length+' fallback PNGs.');
+}finally{await browser?.close();await new Promise(r=>server.close(r));}
