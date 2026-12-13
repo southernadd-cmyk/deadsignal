@@ -1,0 +1,71 @@
+/* Independent desktop compositor. Compact screens and reading station retain
+   the existing accessible layout. No generated UI images or fake controls. */
+#aaa-briefing {display:none}
+@media(min-width:1151px) and (min-height:591px) {
+ #layout.aaa-shell:not(.aaa-title) {
+  display:grid!important;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)!important;
+  grid-template-rows:auto minmax(0,1fr) auto!important;
+  grid-template-areas:"top top" "scene main" "panel panel"!important;
+  gap:10px;padding:10px;background:#050d13;
+ }
+ #layout.aaa-shell:not(.aaa-title):not(.has-3d) {grid-template-areas:"top top" "main main" "panel panel"!important}
+ #layout.aaa-shell:not(.aaa-title)>.topbar {
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  padding:8px 12px;gap:6px;background:#09171e;border:1px solid #43656d;
+ }
+ #layout.aaa-shell:not(.aaa-title) .brand {
+  display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;
+  align-items:center;gap:14px;border:0;border-bottom:1px solid #42636b;padding:0 0 6px;
+ }
+ #layout.aaa-shell:not(.aaa-title) .brand b {font-size:1.15rem;white-space:nowrap;color:var(--text)}
+ #layout.aaa-shell:not(.aaa-title) .brand .brand-signal {color:#ff866f}
+ #layout.aaa-shell:not(.aaa-title) .brand .brand-division {display:block;font-size:.8rem;line-height:1.2}
+ #layout.aaa-shell:not(.aaa-title) .brand .brand-vessel {display:block;font-size:.85rem;white-space:nowrap}
+ #layout.aaa-shell:not(.aaa-title) .topbar .status {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:6px}
+ #layout.aaa-shell:not(.aaa-title) .topbar :is(.gauge,.counter) {padding:5px 8px;gap:4px;background:#09171e}
+ #layout.aaa-shell:not(.aaa-title) .topbar .gauge {grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto}
+ #layout.aaa-shell:not(.aaa-title) .topbar .counter {grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;justify-items:center}
+ #layout.aaa-shell:not(.aaa-title) .topbar .counter strong {justify-self:center}
+ #layout.aaa-shell:not(.aaa-title) .topbar .st-l {font-size:.92rem;line-height:1.15}
+ #layout.aaa-shell:not(.aaa-title) .topbar strong {font-size:1.3rem}
+ #layout.aaa-shell:not(.aaa-title) .topbar .st-hz {grid-column:1/-1}
+ #layout.aaa-shell:not(.aaa-title) .scene-frame {height:100%;min-height:0}
+ #layout.aaa-shell:not(.aaa-title) .scene-zone {min-height:0;background:#040b13;border:1px solid #47737c}
+ #layout.aaa-shell:not(.aaa-title) .scene-overlay {top:auto;bottom:1.6rem;width:80%;background:linear-gradient(90deg,#06141eea,transparent)}
+ #layout.aaa-shell:not(.aaa-title) .main {display:flex!important;background:#09171e;border:1px solid #47737c}
+ #layout.aaa-shell:not(.aaa-title) .vs-head {padding:12px 16px;border-bottom:1px solid #47737c}
+ #layout.aaa-shell:not(.aaa-title) .vs-head h1 {font-size:1.35rem;text-transform:uppercase;letter-spacing:.08em}
+ #layout.aaa-shell:not(.aaa-title) .vs-head .view-kicker {display:block;color:var(--teal);font-size:.8rem}
+ #layout.aaa-shell.has-3d:not(.aaa-title) #screen-body {position:absolute!important;width:1px!important;height:1px!important;clip-path:inset(50%);overflow:hidden!important}
+ #layout.aaa-shell.has-3d:not(.aaa-title) #aaa-briefing:not([hidden]) {display:block;flex:1;min-height:0;padding:12px 16px;overflow:hidden;line-height:1.45}
+ #aaa-briefing .goal {font-size:1.15rem;font-weight:700}
+ #aaa-briefing .tag {color:var(--teal);background:none;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+ #aaa-briefing .where,#aaa-briefing .scan {border-top:1px solid #35535c;padding-top:12px}
+ #aaa-briefing table {width:100%;font-size:.8rem}
+ #layout.aaa-shell .panel {background:transparent;border:0;box-shadow:none;gap:4px}
+ #layout.aaa-shell .panel .console-head {display:none}
+ #layout.aaa-shell .panel .hint {max-height:none;margin:0;padding:5px 10px}
+ #layout.aaa-shell .panel .menu {display:grid!important;flex:none;grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-rows:minmax(76px,auto);gap:8px;padding:4px 0;overflow:visible!important}
+ #layout.aaa-shell .panel .menu>.act {grid-column:span 2;min-height:76px;height:auto;max-height:none;padding:10px 12px;overflow:visible;border-radius:5px}
+ #layout.aaa-shell .panel .menu:has(>.act:nth-child(2):last-child)>.act {grid-column:span 3}
+ #layout.aaa-shell .panel .menu:has(>.act:only-child)>.act {grid-column:1/-1}
+ #layout.aaa-shell .panel .menu:has(>.act:nth-child(5):last-child)>.act:nth-child(n+4) {grid-column:span 3}
+ #layout.aaa-shell .panel .act-label {font-size:1rem;line-height:1.15;letter-spacing:.025em;text-transform:uppercase}
+ #layout.aaa-shell .panel .act-desc {font-size:.75rem;line-height:1.2}
+ #layout.aaa-shell .panel .act-text {overflow:visible}
+ #layout.aaa-shell .panel .scanbar {min-height:66px;max-height:none;margin:0;padding:2px 0}
+ #layout.aaa-shell .panel .scanbar .act {min-height:64px;max-height:none}
+ #layout.aaa-title {grid-template-areas:"main" "panel"!important;grid-template-rows:minmax(0,1fr) auto!important;gap:12px;padding:12px}
+ #layout.aaa-title>.main {background:linear-gradient(90deg,#06131beb,#06131b66),url('../../public/assets/branding/title_background.png') center/cover;border:1px solid #49757e}
+ #layout.aaa-title #screen-body {background:transparent;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:repeat(3,auto);align-content:center;padding:24px!important}
+ #layout.aaa-title .title-art {height:auto;max-height:100%;margin:0}
+ #layout.aaa-title .title-logo {max-height:220px;max-width:100%;height:auto}
+ #layout.aaa-title .title-identity {font-size:.9rem;letter-spacing:.07em}
+ #layout.aaa-title #screen-body>p {background:#07151dd9;border-left:2px solid #62b9bc;padding:10px 14px;line-height:1.4}
+ html.hc #layout.aaa-shell :is(.topbar,.main,.panel,.gauge,.counter) {background:#000;border-color:#fff}
+ html.hc #layout.aaa-shell .brand .brand-signal {color:#fff}
+}
+@media(min-width:1400px) and (min-height:591px) {
+ #layout.aaa-shell:not(.aaa-title) .panel .menu:has(>.act:nth-child(5):last-child) {grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ #layout.aaa-shell:not(.aaa-title) .panel .menu:has(>.act:nth-child(5):last-child)>.act {grid-column:span 1}
+}
