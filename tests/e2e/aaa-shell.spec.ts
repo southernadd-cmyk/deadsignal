@@ -71,7 +71,12 @@ for (const v of [{width:1366,height:620},{width:1757,height:763}]) {
  await test.info().attach('zoomed-title',{body:await page.screenshot(),contentType:'image/png'});
  await twoSwitch(page,'title-continue');
  await expect(page.locator('#layout')).toHaveClass(/aaa-shell/);
- await expect(page.locator('#screen-body .dialogue')).toBeVisible();
+ await expect(page.locator('#screen-body .dialogue').first()).toBeVisible();
+ await expect(page.locator('#screen-body .dialogue .portrait img').first()).toBeVisible();
+ await expect.poll(()=>page.locator('#screen-body .dialogue .portrait img').first().evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBe(true);
+ await expect(page.locator('#menu-title')).toHaveText("Captain's orders");
+ await expect(page.locator('.scene-topline')).toBeHidden();
+ await expect(page.locator('.scene-bottomline')).toBeHidden();
  const g=await page.evaluate(()=>{
    const b=(s:string)=>document.querySelector(s)!.getBoundingClientRect();
    const scene=b('#scene-zone'),panel=b('#panel'),body=b('#screen-body'),dialogue=b('.dialogue-text'),menu=b('#menu'),bar=b('#scanbar');
