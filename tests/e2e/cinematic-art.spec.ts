@@ -19,13 +19,16 @@ test('CA08 actual cinematic PNGs for all episodes and state variants',async({pag
  await page.goto('./cinematic-fixture.html');
  await page.waitForFunction(()=>!!(window as unknown as {cinematicFixture?:Fixture}).cinematicFixture);
  const ids=await page.evaluate(()=>(window as unknown as {cinematicFixture:Fixture}).cinematicFixture.ids);
- expect(ids).toHaveLength(23);
+ expect(ids).toHaveLength(26);
  const shots=new Set<string>();
  const endingHashes=new Set<string>();
+ const shipHashes=new Set<string>();
  const summary:Omit<Evidence,'bytes'>[]=[];
  for(const id of ids){
   const {bytes,...r}=await page.evaluate(id=>(window as unknown as {cinematicFixture:Fixture}).cinematicFixture.render(id),id);
   const png=Buffer.from(bytes);
+  if(id.startsWith('ship-'))shipHashes.add(createHash('sha256').update(png).digest('hex'));
+  if(id==='ship-damaged'){expect(r.alt).toContain('Fires: bridge');expect(r.alt).toContain('Breaches: cargo');}
   if(id.startsWith('ending-'))endingHashes.add(createHash('sha256').update(png).digest('hex'));
   await info.attach(id,{body:png,contentType:'image/png'});
   summary.push(r);shots.add(r.shot);
@@ -42,6 +45,7 @@ test('CA08 actual cinematic PNGs for all episodes and state variants',async({pag
  }
  expect(shots.size).toBe(4);
  expect(endingHashes.size).toBe(5);
+ expect(shipHashes.size).toBe(3);
  await writeFile(info.outputPath('cinematic-summary.json'),JSON.stringify(summary,null,2));
  await info.attach('cinematic-summary',{body:JSON.stringify(summary,null,2),contentType:'application/json'});
  expect(errors).toEqual([]);
