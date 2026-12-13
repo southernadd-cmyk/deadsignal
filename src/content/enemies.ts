@@ -105,6 +105,14 @@ ENEMIES.quarantine_eye = {
   pattern: PACK_ENEMIES.quarantine_eye.pattern.map((p) => (p.name === 'Isolation discharge' ? { ...p, damage: 7 } : p)),
 };
 
+/** Original local patrol, not a canonical SCP vessel. No random spawn or escape. */
+ENEMIES.aapa_patrol = {
+  ...PACK_ENEMIES.raider,
+  id:'aapa_patrol',name:'Local patrol vessel',description:'A patrol vessel contesting the courier crossing.',
+  hull:12,shield:3,canFlee:false,fleeHullThreshold:0,boss:false,sectorIds:['aapa_corridor'],randomWeight:0,
+  reward:{scrap:[2,2],fuel:[0,0],parts:[0,0]}
+};
+
 export const SECTOR_BOSSES: Record<string, string> = pack.sectorBosses;
 
 /** Runtime sector ids mapped to CONTENT05 canonical sector keys. */
