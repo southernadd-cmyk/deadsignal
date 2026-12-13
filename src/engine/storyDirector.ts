@@ -2,6 +2,7 @@
  * Not enabled by any live game mode. Travel, combat, custody and external NPC adapters
  * must be implemented before their choices are registered. No generic success fallback. */
 import { AAPA_EPISODES as pack, advanceEpisode, enterOptionalEpisode, episodeScene, initialEpisodeCursor, resolveEpisodeRoute } from './episodeGraph';
+import { AAPA_SECTOR_ID, STORY_TRAVEL_LEGS } from '../content/aapaRoute';
 import type { EpisodeCursor } from './episodeGraph';
 import { narrativeSafeStop, predicatesMet } from './storyDispatch';
 import type { NarrativePredicate } from './storyDispatch';
@@ -12,6 +13,7 @@ export interface DirectorState {
   cursor:EpisodeCursor;
   facts:string[];
   picks:{scene:string;choice:string}[];
+  pendingTravel?:{choice:string;afterSequence:number};
 }
 export function freshDirector():DirectorState {
   return {version:1,cursor:initialEpisodeCursor(pack),facts:[],picks:[]};
@@ -64,7 +66,7 @@ const optionalWindows:Record<string,readonly string[]>={
 };
 export function availableDirectorChoices(s:GameState):{id:string;label:string;preview:string}[]{
   const d=s.director;
-  if(!d||!narrativeSafeStop(s))return [];
+  if(!d||d.pendingTravel||!narrativeSafeStop(s))return [];
   return episodeScene(pack,d.cursor.node).choices.flatMap(c=>{
     const a=Object.hasOwn(adapters,c.id)?adapters[c.id]:undefined;
     if(!a||!predicatesMet(s,a.requires??[])||!(a.needsFacts??[]).every(f=>d.facts.includes(f)))return [];
@@ -74,7 +76,7 @@ export function availableDirectorChoices(s:GameState):{id:string;label:string;pr
 }
 export function availableOptionalEpisodes(s:GameState):string[]{
  const d=s.director;
- if(!d||!narrativeSafeStop(s)||d.cursor.resume)return [];
+ if(!d||d.pendingTravel||!narrativeSafeStop(s)||d.cursor.resume)return [];
  return Object.entries(optionalWindows).filter(([id,nodes])=>nodes.includes(d.cursor.node)&&!d.cursor.completed.includes(id)).map(([id])=>id);
 }
 /** Atomic on a detached reducer copy. Caller must use returned state, never mutate input. */
@@ -111,8 +113,48 @@ export function directorProblem(d:DirectorState):string|null{
  if(ep.optional!==(d.cursor.resume!==null))return 'Invalid optional return context';
  if(d.cursor.resume!==null&&pack.episodes.find(e=>e.id===episodeScene(pack,d.cursor.resume!).episode)?.optional)return 'Nested optional context';
  if(new Set(d.cursor.completed).size!==d.cursor.completed.length||d.cursor.completed.some(id=>!eps.has(id)))return 'Invalid completed episodes';
- const knownFacts=new Set(Object.values(adapters).flatMap(a=>a.facts??[]));
+ const knownFacts=new Set([...Object.values(adapters).flatMap(a=>a.facts??[]),...STORY_TRAVEL_LEGS.flatMap(l=>l.fact?[l.fact]:[])]);
  if(new Set(d.facts).size!==d.facts.length||d.facts.some(f=>!knownFacts.has(f)))return 'Unknown director fact';
- if(d.picks.some(p=>!p||!nodes.has(p.scene)||!episodeScene(pack,p.scene).choices.some(c=>c.id===p.choice)||!Object.hasOwn(adapters,p.choice)))return 'Invalid director pick';
+ if(d.picks.some(p=>!p||!nodes.has(p.scene)||!episodeScene(pack,p.scene).choices.some(c=>c.id===p.choice)||!Object.hasOwn(adapters,p.choice)&&!STORY_TRAVEL_LEGS.some(l=>l.choice===p.choice)))return 'Invalid director pick';
+ if(d.pendingTravel){
+  const leg=STORY_TRAVEL_LEGS.find(l=>l.choice===d.pendingTravel!.choice);
+  if(!leg||!episodeScene(pack,d.cursor.node).choices.some(c=>c.id===leg.choice)||d.cursor.resume||!Number.isInteger(d.pendingTravel.afterSequence)||d.pendingTravel.afterSequence<0)return 'Invalid pending travel';
+ }
  return null;
+}
+
+/** A departure choice authorises the existing Navigate screen; it does not move the ship. */
+export function directorTravelChoice(s:GameState):{id:string;destination:string}|null{
+ const d=s.director;
+ if(!d||s.sectorId!==AAPA_SECTOR_ID||d.pendingTravel||d.cursor.resume||!narrativeSafeStop(s))return null;
+ const leg=STORY_TRAVEL_LEGS.find(l=>l.from===s.nodeId&&episodeScene(pack,d.cursor.node).choices.some(c=>c.id===l.choice));
+ return leg?{id:leg.choice,destination:leg.to}:null;
+}
+export function directorDepart(s:GameState,id:string):GameState{
+ if(directorTravelChoice(s)?.id!==id)throw Error('Departure unavailable');
+ const next=structuredClone(s);
+ next.director!.pendingTravel={choice:id,afterSequence:s.storyHistory.events.length};
+ return next;
+}
+/** Only an authorised destination is reachable while this campaign is active. */
+export function directorJumpProblem(s:GameState,to:string):string|null{
+ if(s.sectorId!==AAPA_SECTOR_ID)return null;
+ const pending=s.director?.pendingTravel;
+ const leg=STORY_TRAVEL_LEGS.find(l=>l.choice===pending?.choice);
+ return leg&&leg.from===s.nodeId&&leg.to===to?null:'Complete the current story and authorise departure first.';
+}
+/** Reducer-only: safe arrival after a new recorded travel event. Dock encounters can
+ * delay arrival until LEAVE; the saved pending leg survives that interruption. */
+export function directorArrive(s:GameState):void{
+ const d=s.director,pending=d?.pendingTravel;
+ if(!d||!pending||s.sectorId!==AAPA_SECTOR_ID||!narrativeSafeStop(s))return;
+ const leg=STORY_TRAVEL_LEGS.find(l=>l.choice===pending.choice);
+ if(!leg||s.nodeId!==leg.to)return;
+ const arrived=s.storyHistory.events.some(e=>e.sequence>pending.afterSequence&&e.kind==='travel'&&e.subject===leg.to&&e.detail===AAPA_SECTOR_ID);
+ if(!arrived)return;
+ const scene=d.cursor.node;
+ d.cursor=advanceEpisode(pack,d.cursor,leg.choice,()=>true);
+ d.picks.push({scene,choice:leg.choice});
+ if(leg.fact)d.facts=[...new Set([...d.facts,leg.fact])].sort();
+ delete d.pendingTravel;
 }
