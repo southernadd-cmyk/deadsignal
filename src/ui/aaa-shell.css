@@ -107,3 +107,15 @@
  #layout.aaa-title.has-3d .panel .menu>.act:nth-child(-n+3) {grid-column:span 2}
  #layout.aaa-title.has-3d .panel .menu>.act:nth-child(n+4) {grid-column:span 3}
 }
+
+/* Wide title uses one command row, freeing the vertical space needed by
+   the complete introduction and save summary at 22px text. */
+@media(min-width:1400px) and (min-height:650px) {
+ #layout.aaa-title.has-3d .panel .menu {
+   grid-template-columns:repeat(5,minmax(0,1fr))!important;
+   grid-auto-rows:minmax(76px,auto);
+ }
+ #layout.aaa-title.has-3d .panel .menu>.act:nth-child(n) {grid-column:span 1}
+ #layout.aaa-title.has-3d #screen-body {justify-content:flex-start}
+ #layout.aaa-title.has-3d .title-art {flex:0 1 100px;max-height:100px}
+}
