@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "id": "silent-odyssey-prototype",
+  "start": "signal",
+  "facts": [
+    "scientist_ally",
+    "authority_ally",
+    "sun_saved",
+    "evacuation",
+    "vault_evidence"
+  ],
+  "nodes": [
+    {
+      "id": "signal",
+      "title": "The first signal",
+      "act": 1,
+      "episode": "departure",
+      "text": "A voice breaks through the dead relay. A research ship and an Authority patrol both demand your help.",
+      "choices": [
+        {
+          "id": "research",
+          "label": "Answer the research ship",
+          "preview": "Hear the scientist's request.",
+          "result": "The researcher sends coordinates.",
+          "next": "fire"
+        },
+        {
+          "id": "patrol",
+          "label": "Answer the patrol",
+          "preview": "Hear the Authority's account.",
+          "result": "The patrol directs you to the same researcher.",
+          "next": "fire"
+        }
+      ]
+    },
+    {
+      "id": "fire",
+      "title": "The Stolen Fire",
+      "act": 2,
+      "episode": "prometheus",
+      "text": "Dr Ione has discovered a way to sustain a failing star using prohibited relay technology. The Authority wants her research confiscated.",
+      "choices": [
+        {
+          "id": "help",
+          "label": "Protect Ione",
+          "preview": "Gain her help, but refuse the patrol.",
+          "result": "Ione entrusts you with her prototype.",
+          "next": "sun",
+          "set": [
+            "scientist_ally"
+          ]
+        },
+        {
+          "id": "report",
+          "label": "Report the research",
+          "preview": "Gain Authority evacuation support.",
+          "result": "The patrol takes custody of the prototype.",
+          "next": "sun",
+          "set": [
+            "authority_ally"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sun",
+      "title": "The Second Sun",
+      "act": 3,
+      "episode": "ra",
+      "text": "The artificial sun of Aster is failing. Its inhabitants have hours of power left, but the Wayfarer has no obligation to take sides.",
+      "choices": [
+        {
+          "id": "repair",
+          "label": "Use Ione's prototype",
+          "preview": "Attempt to stabilise the sun.",
+          "result": "The sun stabilises. Aster sends its thanks.",
+          "next": "vault",
+          "requires": {
+            "all": [
+              "scientist_ally"
+            ]
+          },
+          "set": [
+            "sun_saved"
+          ]
+        },
+        {
+          "id": "evacuate",
+          "label": "Request Authority evacuation",
+          "preview": "Ask the patrol to evacuate the colony.",
+          "result": "The patrol evacuates the inhabitants.",
+          "next": "vault",
+          "requires": {
+            "all": [
+              "authority_ally"
+            ]
+          },
+          "set": [
+            "evacuation"
+          ]
+        },
+        {
+          "id": "leave",
+          "label": "Continue the mission",
+          "preview": "Leave without intervening.",
+          "result": "Aster's fate remains unknown.",
+          "next": "vault"
+        }
+      ]
+    },
+    {
+      "id": "vault",
+      "title": "The Sealed Vault",
+      "act": 4,
+      "episode": "pandora",
+      "text": "A sealed archive records the relay builders' last decision. The archive may contain the cause of the silence.",
+      "choices": [
+        {
+          "id": "read",
+          "label": "Open the archive",
+          "preview": "Learn the recorded warning.",
+          "result": "The archive reveals that the relays carried commands as well as messages.",
+          "next": "source",
+          "set": [
+            "vault_evidence"
+          ]
+        },
+        {
+          "id": "seal",
+          "label": "Leave the archive sealed",
+          "preview": "Avoid disturbing its contents.",
+          "result": "You proceed without the builders' warning.",
+          "next": "source"
+        }
+      ]
+    },
+    {
+      "id": "source",
+      "title": "The Source",
+      "act": 6,
+      "episode": "revelation",
+      "text": "The relay core offers to reconnect the network. Its purpose remains contested. You must choose what to do with it.",
+      "choices": [
+        {
+          "id": "restore",
+          "label": "Restore the network",
+          "preview": "Reconnect the isolated systems.",
+          "result": "The network returns to life.",
+          "next": "restore"
+        },
+        {
+          "id": "isolate",
+          "label": "Isolate the core",
+          "preview": "Keep local systems separate.",
+          "result": "The core is isolated.",
+          "next": "isolate"
+        },
+        {
+          "id": "destroy",
+          "label": "Destroy the core",
+          "preview": "End the network permanently.",
+          "result": "The core falls silent.",
+          "next": "destroy"
+        },
+        {
+          "id": "supervise",
+          "label": "Restore with independent safeguards",
+          "preview": "Use the archive evidence to disable the command channel.",
+          "result": "The network resumes under independent supervision.",
+          "next": "supervised",
+          "requires": {
+            "all": [
+              "vault_evidence"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "restore",
+      "title": "Voices Return",
+      "act": 8,
+      "episode": "epilogue",
+      "text": "The colonies speak again, but the future of the network remains uncertain.",
+      "choices": [],
+      "ending": "restore"
+    },
+    {
+      "id": "isolate",
+      "title": "Separate Stars",
+      "act": 8,
+      "episode": "epilogue",
+      "text": "The colonies begin building independent communications.",
+      "choices": [],
+      "ending": "isolate"
+    },
+    {
+      "id": "destroy",
+      "title": "The Last Silence",
+      "act": 8,
+      "episode": "epilogue",
+      "text": "The ancient network is gone. A new generation must find another way to connect.",
+      "choices": [],
+      "ending": "destroy"
+    },
+    {
+      "id": "supervised",
+      "title": "A Shared Dawn",
+      "act": 8,
+      "episode": "epilogue",
+      "text": "Independent observers watch over the restored network. The builders' warning is not forgotten.",
+      "choices": [],
+      "ending": "restore_supervised"
+    }
+  ]
+}
