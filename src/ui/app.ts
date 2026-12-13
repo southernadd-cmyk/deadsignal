@@ -167,7 +167,7 @@ export class App {
       // When a window is zoomed or a phone rotates, select the appropriate
       // fixed-screen composition without requiring a gameplay action or reload.
       if (!this.readerActive && !this.modals.length && this.currentView &&
-          this.defaultDisplay(this.currentView) !== this.displayMode) this.render();
+          (this.currentView.id === 'title' || this.defaultDisplay(this.currentView) !== this.displayMode)) this.render();
       else if (this.readerActive) this.paginateBody();
       if (this.modals.length) this.paginateModal();
     });

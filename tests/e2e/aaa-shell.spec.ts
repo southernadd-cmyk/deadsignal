@@ -1,6 +1,6 @@
 import {expect,test} from '@playwright/test';
 import {seedSettings,twoSwitch} from './helpers';
-import {newGame} from '../../src/engine/game';
+import {newGame,resolve} from '../../src/engine/game';
 import {wrap} from '../../src/storage/save';
 
 for (const v of [{width:1757,height:782,textSize:22},{width:1440,height:900,textSize:18}]) {
@@ -43,3 +43,46 @@ for (const v of [{width:1757,height:782,textSize:22},{width:1440,height:900,text
   await expect(page.locator('.reader-sheet')).toBeVisible();
  });
 }
+
+test('AAA desktop title and bridge composition at zoomed desktop and encounter',async({page})=>{
+ await page.setViewportSize({width:1366,height:620});
+ await seedSettings(page,{textSize:22,graphicsEnabled:true});
+ let state=newGame({seed:42,difficulty:'standard'});
+ state.narrative.push('opening');
+ for(const action of [{type:'JUMP',to:'kestrel'},{type:'CHOOSE',choiceId:'leave'},{type:'LEAVE'},{type:'JUMP',to:'tamsin'}] as const){
+   const result=resolve(state,action);
+   if(result.error)throw Error(result.error);
+   state=result.state;
+ }
+ await page.addInitScript(raw=>localStorage.setItem('deadsignal.save.expedition.current',raw),wrap(state));
+ await page.goto('./');
+ await expect(page.locator('#scene-zone')).toBeVisible();
+ await expect(page.locator('.expedition-summary')).toBeVisible();
+ await test.info().attach('zoomed-title',{body:await page.screenshot(),contentType:'image/png'});
+ await twoSwitch(page,'title-continue');
+ await expect(page.locator('#layout')).toHaveClass(/aaa-shell/);
+ await expect(page.locator('#screen-body .dialogue')).toBeVisible();
+ const g=await page.evaluate(()=>{
+   const b=(s:string)=>document.querySelector(s)!.getBoundingClientRect();
+   const scene=b('#scene-zone'),panel=b('#panel'),body=b('#screen-body'),dialogue=b('.dialogue-text');
+   return {scene:scene.height,panel:panel.height,viewport:innerHeight,dialogueTop:dialogue.top,dialogueBottom:dialogue.bottom,bodyTop:body.top,bodyBottom:body.bottom,targets:[...document.querySelectorAll('#menu .act')].map(e=>e.getBoundingClientRect().height)};
+ });
+ expect(g.scene).toBeGreaterThan(g.viewport*.30);
+ expect(g.panel).toBeLessThan(g.viewport*.45);
+ expect(g.dialogueTop).toBeGreaterThanOrEqual(g.bodyTop-1);
+ expect(g.dialogueBottom).toBeLessThanOrEqual(g.bodyBottom+1);
+ expect(g.targets.every(h=>h>=64)).toBe(true);
+ await test.info().attach('zoomed-encounter',{body:await page.screenshot(),contentType:'image/png'});
+ await twoSwitch(page,'__reader-open');
+ await expect(page.locator('.reader-sheet')).toBeVisible();
+});
+
+test('AAA desktop title and bridge composition with graphics disabled retains real save information',async({page})=>{
+ await page.setViewportSize({width:1440,height:900});
+ await seedSettings(page,{graphicsEnabled:false,textSize:22});
+ await page.goto('./');
+ await expect(page.locator('.expedition-summary')).toContainText('No saved expedition');
+ await expect(page.locator('.expedition-summary')).toBeVisible();
+ await expect(page.locator('#scene-zone')).toBeHidden();
+ await test.info().attach('graphics-off-title',{body:await page.screenshot(),contentType:'image/png'});
+});

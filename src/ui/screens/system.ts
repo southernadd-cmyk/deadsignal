@@ -162,7 +162,7 @@ let titleStage: ReturnType<typeof createTitleStage> | undefined;
 export const titleScreen: ScreenFn = (app) => {
   const c = hooks.continueRun?.();
   const summary = hooks.expeditionSummary?.();
-  const cinematic = app.settings.graphicsEnabled && window.innerWidth >= 1151 && window.innerHeight >= 650;
+  const cinematic = app.settings.graphicsEnabled && window.innerWidth >= 1101 && window.innerHeight >= 561;
   if (cinematic) titleStage ??= createTitleStage({seed:2187});
   const notYet = 'Not available in this build yet.';
   return {
@@ -176,7 +176,7 @@ export const titleScreen: ScreenFn = (app) => {
       <p class="tagline">The universe went quiet. Your ship didn't.</p>
       <p>${esc(TITLE_HOOK)}</p>
       <p>2187. The interstellar relay network has collapsed. Captain the salvage ship <strong>Wayfarer</strong>, follow an impossible transmission, and decide what to do with its source.</p>
-      ${cinematic && summary ? `<section class="expedition-summary" aria-label="Expedition status"><h2>Expedition status</h2><p>${esc(summary.status)}</p><p>${esc(summary.location)}</p><h2>Current event</h2><p>${esc(summary.event)}</p></section>` : ''}`,
+      ${summary ? `<section class="expedition-summary" aria-label="Expedition status"><h2>Expedition status</h2><p>${esc(summary.status)}</p><p>${esc(summary.location)}</p><h2>Current event</h2><p>${esc(summary.event)}</p></section>` : ''}`,
     menu: [
       action('title-continue', c?.label ?? 'Continue', () => c?.run(), {
         enabled: !!c?.enabled,
