@@ -148,6 +148,16 @@ for(const size of [
     const overlay=(await rect(page,'.scene-overlay'))!;
     const combat=(await rect(page,'#combat-hud'))!;
     expect(separated(overlay,combat)).toBe(true);
+    const camera=(await rect(page,'#scene-canvas'))!;
+    expect(separated(camera,overlay)).toBe(true);
+    expect(separated(camera,combat)).toBe(true);
+    const caption=page.locator('#scene-dialogue');
+    if(await caption.isVisible()){
+      const captionBox=(await caption.boundingBox())!;
+      expect(separated(camera,captionBox)).toBe(true);
+      expect(await caption.evaluate(el=>el.scrollHeight<=el.clientHeight+2)).toBe(true);
+    }
+
     if(actionsOnly){
       await twoSwitch(page,'__reader-close');
       await expect(page.locator('#combat-hud')).toBeHidden();

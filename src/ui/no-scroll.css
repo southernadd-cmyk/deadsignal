@@ -456,3 +456,55 @@ html.reduce-motion .panel .act{transition:none}
     font-size:.75rem; line-height:1.2;
   }
 }
+
+/* DSUI03: replay telemetry and captions sit outside the camera's drawing
+   rectangle. The full authoritative round report remains in the reader. */
+.scene-frame:has(.combat-hud:not([hidden])) {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr) auto;
+  grid-template-areas:'heading telemetry' 'camera camera' 'caption caption';
+}
+.scene-frame:has(.combat-hud:not([hidden])) #scene-canvas {
+  grid-area:camera; min-width:0; min-height:0; width:100%; height:100%;
+}
+.scene-frame:has(.combat-hud:not([hidden])) .scene-overlay {
+  grid-area:heading; position:static; width:auto; max-width:none;
+  min-width:0; padding:5px 8px; background:#07141a;
+}
+.scene-frame:has(.combat-hud:not([hidden])) .scene-overlay strong {
+  font-size:1rem; line-height:1.15; letter-spacing:0;
+}
+.scene-frame:has(.combat-hud:not([hidden])) .scene-label,
+.scene-frame:has(.combat-hud:not([hidden])) #scene-subtitle,
+.scene-frame:has(.combat-hud:not([hidden])) .scene-topline,
+.scene-frame:has(.combat-hud:not([hidden])) .scene-bottomline,
+.scene-frame:has(.combat-hud:not([hidden])) .scene-corner-tr,
+.scene-frame:has(.combat-hud:not([hidden])) .scene-corner-bl,
+.scene-frame:has(.combat-hud:not([hidden]))::before {display:none!important}
+.scene-frame:has(.combat-hud:not([hidden])) .combat-hud {
+  grid-area:telemetry; position:static; width:auto; min-width:0;
+  max-width:none; padding:4px; gap:3px;
+}
+.scene-frame:has(.combat-hud:not([hidden])) .combat-readout {
+  padding:3px 5px;
+}
+.scene-frame:has(.combat-hud:not([hidden])) .combat-readout-top {
+  display:flex; flex-wrap:wrap; gap:2px 6px;
+}
+.scene-frame:has(.combat-hud:not([hidden])) .combat-readout-top b,
+.scene-frame:has(.combat-hud:not([hidden])) .combat-readout-top span {
+  font-size:clamp(13px,.75rem,20px); line-height:1.1; width:auto;
+}
+.scene-frame:has(.combat-hud:not([hidden])) #scene-dialogue {
+  grid-area:caption; position:static; margin:0; max-height:none;
+  padding:5px 8px; font-size:.9rem; line-height:1.2;
+  overflow-wrap:anywhere; overflow:hidden;
+}
+/* At the narrowest large-text setting the full report is the reading
+   station, as before; avoid covering the camera with a duplicate caption. */
+@media(max-width:370px) {
+  html.text-large .scene-frame:has(.combat-hud:not([hidden])) {
+    grid-template-rows:auto minmax(0,1fr);
+    grid-template-areas:'heading telemetry' 'camera camera';
+  }
+}
