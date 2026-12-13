@@ -375,6 +375,7 @@ function bridgeScreen(app: App): ScreenView {
   return {
     id: 'game-bridge',
     title: 'Bridge',
+    menuTitle: "Captain's orders",
     ...common(s),
     backdrop: 'deep_space',
     body: `<div class="bridge-view">
