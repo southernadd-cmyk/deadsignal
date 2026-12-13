@@ -46,6 +46,8 @@ async function collectReaderPages(page:Page) {
     const sheet=page.locator('#screen-body .reader-sheet');
     await expect(sheet).toHaveCount(1);
     const text=(await sheet.innerText()).trim();
+    await expect(sheet).toHaveAttribute('aria-label',`Page ${n+1} of ${count}`);
+    await expect(page.locator('#screen-body')).toHaveAttribute('data-current-page',String(n+1));
     strings.push(text);
     expect(await page.locator('#screen-body').evaluate(el=>[el.scrollLeft,el.scrollTop])).toEqual([0,0]);
     const layout=await sheet.boundingBox(),frame=await page.locator('#screen-body').boundingBox();
@@ -83,7 +85,11 @@ for(const v of [
     expect(all).toContain('FIRST-ARCHIVE-MESSAGE-REACHED');
     expect(all).toContain(LAST_LINE);
     for(let i=1;i<=42;i++)expect(all).toContain('Mission archive entry '+i+'.');
-    expect(new Set(pages).size).toBe(pages.length);
+    // Identical prose can legitimately occupy different pages in this repeated
+    // fixture. Assert sequential page identity above, and every numbered entry
+    // exactly once and in order here, rather than requiring unique prose.
+    const entries = [...all.matchAll(/Mission archive entry (\d+)\./g)].map(m=>Number(m[1]));
+    expect(entries).toEqual(Array.from({length:42},(_,i)=>i+1));
     await test.info().attach('real-page-'+v.width+'-'+v.size,{
       body:await page.screenshot(),contentType:'image/png',
     });
