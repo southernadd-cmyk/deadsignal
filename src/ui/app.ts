@@ -20,6 +20,7 @@ import { ScanController } from '../access/scanner';
 import { SpeechController } from '../access/speech';
 import { type Settings, loadSettings, saveSettings, sanitizeSettings, describeKeys } from '../storage/settings';
 import { esc } from './html';
+import { syncAaaShell } from './aaa-shell';
 import type { Sfx } from './sfx';
 import { ArtAudio } from './audio';
 import { PresentationHost } from './presentation3d-host';
@@ -214,6 +215,7 @@ export class App {
         <main class="main bezel" id="main" tabindex="-1">
           <div class="vs-head"><span class="view-kicker" aria-hidden="true">SCP FOUNDATION / MISSION COMPUTER</span><h1 id="screen-title"></h1><span id="reader-page-count" aria-hidden="true"></span></div>
           <div id="screen-body" class="screen-body"></div>
+          <section id="aaa-briefing" class="aaa-briefing" hidden aria-label="Mission briefing"></section>
         </main>
         <section class="panel bezel" id="panel" aria-labelledby="menu-title">
           <div class="console-head">
@@ -361,6 +363,7 @@ export class App {
       this.textPages = 1;
       this.root.querySelector<HTMLElement>('#reader-page-count')!.textContent = '';
     }
+    syncAaaShell(this.els.layout, view.id, this.readerActive);
     this.els.backdrop.dataset.backdrop = view.backdrop ?? 'deep_space';
     this.stage?.show(presentation, this.settings.reducedMotion);
     const helpNotice = view.id === 'game-pause' && this.ui.helpNotice === true;
