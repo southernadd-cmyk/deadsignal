@@ -170,7 +170,7 @@ export const titleScreen: ScreenFn = (app) => {
     title: 'DEAD SIGNAL',
     backdrop: 'title',
     ...(cinematic && titleStage ? {presentation3d:{scene:titleStage,heading:'WAYFARER',subtitle:'Extrasolar Activities Division · Dead relay'}} : {}),
-    focus: c?.enabled ? 'title-continue' : hooks.tutorial ? 'title-tutorial' : 'title-new',
+    focus: c?.enabled ? 'title-continue' : 'title-new',
     body: `
       <div class="title-art" aria-hidden="true"><img class="title-logo" src="${asset('branding/logo.png')}" alt="" onerror="this.remove()"><div class="title-identity">SCP FOUNDATION · AD ASTRA PER ASPERA</div></div>
       <p class="tagline">The universe went quiet. Your ship didn't.</p>
