@@ -791,8 +791,8 @@ html:not(.hc) .brand .brand-signal {color:#ff947a}
     gap:3px;
   }
   html:not(.text-large) #layout .topbar :is(.gauge,.counter) .st-l {
-    font-size:.85rem;line-height:1.12;white-space:normal;
-    overflow-wrap:normal;
+    font-size:1rem;line-height:1.12;white-space:normal;
+    overflow-wrap:anywhere;
   }
   html:not(.text-large) #layout .topbar :is(.gauge,.counter) strong {
     justify-self:start;font-size:1.35rem;line-height:1.1;
@@ -808,3 +808,5 @@ html:not(.hc) .brand .brand-signal {color:#ff947a}
 @media (min-width:1101px) {
   #layout .brand .brand-vessel {display:block}
 }
+
+html:not(.hc) .brand .brand-division {color:#89d5ce}
