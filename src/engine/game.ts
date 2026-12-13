@@ -148,6 +148,7 @@ export function newGame(opts: NewGameOptions): GameState {
     narrative: [],
     storyHistory: freshNarrativeState(),
     storyDispatch: freshStoryDispatch(),
+    director: null,
     campaign: campaign ? { assigned: {}, used: [] } : null,
   };
   if (campaign) {
