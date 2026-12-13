@@ -83,7 +83,7 @@ for(const v of [
     page.on('pageerror',e=>errors.push(e.message));
     await open(page,{textSize:v.textSize});
     await expect(page.locator('#screen-title')).toHaveText('Combat — round 1');
-    const actionsOnly=v.height<=560;
+    const actionsOnly=v.height<=560||(v.width<=400&&v.textSize>=26);
     if(actionsOnly) await expect(page.locator('#scene-zone')).toBeHidden();
     else await expect(page.locator('#scene-zone')).toBeVisible();
     await assertNoScroll(page);
