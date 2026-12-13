@@ -106,7 +106,7 @@ const openingScreen: ScreenFn = (app) => {
     title: 'Opening transmission',
     backdrop: 'deep_space',
     presentation3d: openingPresentation(s, lineText(s, lines[i])),
-    body: `<p>Transmission ${i + 1} of ${lines.length}</p>${boxes(s, [lines[i]])}`,
+    body: `<p class="opening-progress">Transmission ${i + 1} of ${lines.length}</p><p class="opening-narrative">${esc(lineText(s, lines[i]))}</p>`,
     intro: lineText(s, lines[i]),
     focus: 'opening-next',
     menu: [
