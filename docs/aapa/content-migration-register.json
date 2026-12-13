@@ -1,0 +1,2631 @@
+{
+  "version": 1,
+  "scope": "Structural inventory of six existing JSON packs; lexical flags are not a semantic continuity clearance.",
+  "entries": [
+    {
+      "source": "crew.content02.json",
+      "category": "crew",
+      "id": "mara",
+      "title": "Mara Venn",
+      "legacyTerms": [],
+      "disposition": "review-biography-and-cast",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "crew",
+      "id": "ivo",
+      "title": "Ivo Chen",
+      "legacyTerms": [],
+      "disposition": "review-biography-and-cast",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "crew",
+      "id": "nia",
+      "title": "Nia Okafor",
+      "legacyTerms": [],
+      "disposition": "review-biography-and-cast",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "crew",
+      "id": "elias",
+      "title": "Elias Rook",
+      "legacyTerms": [],
+      "disposition": "review-biography-and-cast",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "crew",
+      "id": "sana",
+      "title": "Sana Mori",
+      "legacyTerms": [
+        "Free Haulers"
+      ],
+      "disposition": "review-biography-and-cast",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "crew",
+      "id": "tomas",
+      "title": "Tomas Vale",
+      "legacyTerms": [],
+      "disposition": "review-biography-and-cast",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "crew",
+      "id": "vesper",
+      "title": "Vesper Sato",
+      "legacyTerms": [],
+      "disposition": "review-biography-and-cast",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "crew",
+      "id": "rafi",
+      "title": "Rafi Dalen",
+      "legacyTerms": [],
+      "disposition": "review-biography-and-cast",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "crew",
+      "id": "amara",
+      "title": "Amara Sol",
+      "legacyTerms": [],
+      "disposition": "review-biography-and-cast",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "crew",
+      "id": "dax",
+      "title": "Dax Mercer",
+      "legacyTerms": [],
+      "disposition": "review-biography-and-cast",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "crew",
+      "id": "lyra",
+      "title": "Lyra Keene",
+      "legacyTerms": [
+        "relay collapse"
+      ],
+      "disposition": "review-biography-and-cast",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "crew",
+      "id": "kit",
+      "title": "Kit Arden",
+      "legacyTerms": [],
+      "disposition": "review-biography-and-cast",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "personalQuests",
+      "id": "quest_mara",
+      "title": "The Unanswered Bearing",
+      "legacyTerms": [
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "personalQuests",
+      "id": "quest_ivo",
+      "title": "The Fault Ledger",
+      "legacyTerms": [
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "personalQuests",
+      "id": "quest_nia",
+      "title": "Terms of Surrender",
+      "legacyTerms": [
+        "relay authority"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "personalQuests",
+      "id": "quest_elias",
+      "title": "A Clinic in a Crate",
+      "legacyTerms": [
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "personalQuests",
+      "id": "quest_sana",
+      "title": "The Map Nobody Owned",
+      "legacyTerms": [
+        "free haulers",
+        "relay authority"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "personalQuests",
+      "id": "quest_tomas",
+      "title": "The Last Debt Slip",
+      "legacyTerms": [
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "personalQuests",
+      "id": "quest_vesper",
+      "title": "The Missing Clause",
+      "legacyTerms": [
+        "free haulers",
+        "relay authority"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "personalQuests",
+      "id": "quest_rafi",
+      "title": "The Second Pair of Eyes",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "personalQuests",
+      "id": "quest_amara",
+      "title": "The Captain Without a Ship",
+      "legacyTerms": [
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "personalQuests",
+      "id": "quest_dax",
+      "title": "The Empty Watch",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "personalQuests",
+      "id": "quest_lyra",
+      "title": "The Unfinished Paper",
+      "legacyTerms": [
+        "free haulers",
+        "relay authority"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "personalQuests",
+      "id": "quest_kit",
+      "title": "The Names Between the Static",
+      "legacyTerms": [
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "relationshipEvents",
+      "id": "pair_ivo__mara",
+      "title": "The Departure Window",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "relationshipEvents",
+      "id": "pair_mara__nia",
+      "title": "The Last Warning",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "relationshipEvents",
+      "id": "pair_ivo__rafi",
+      "title": "Not a Stupid Question",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "relationshipEvents",
+      "id": "pair_ivo__tomas",
+      "title": "The Spare Assembly",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "relationshipEvents",
+      "id": "pair_dax__nia",
+      "title": "What Counts as a Win",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "relationshipEvents",
+      "id": "pair_nia__vesper",
+      "title": "The Open Channel",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "relationshipEvents",
+      "id": "pair_dax__elias",
+      "title": "The Quiet Watch",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "relationshipEvents",
+      "id": "pair_elias__lyra",
+      "title": "Data and Patients",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "relationshipEvents",
+      "id": "pair_mara__sana",
+      "title": "A Chart With Two Captains",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "relationshipEvents",
+      "id": "pair_amara__mara",
+      "title": "Whose Bridge Is It",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "relationshipEvents",
+      "id": "pair_kit__vesper",
+      "title": "A Voice on the Record",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "relationshipEvents",
+      "id": "pair_kit__lyra",
+      "title": "Noise or Message",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "relationshipEvents",
+      "id": "pair_ivo__mara_followup",
+      "title": "A Departure Worth Signing",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "relationshipEvents",
+      "id": "pair_mara__nia_followup",
+      "title": "After the Warning",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "relationshipEvents",
+      "id": "pair_ivo__rafi_followup",
+      "title": "The Apprentice’s Correction",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "relationshipEvents",
+      "id": "pair_ivo__tomas_followup",
+      "title": "The Right Part",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "relationshipEvents",
+      "id": "pair_dax__nia_followup",
+      "title": "The Rescue Route",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "relationshipEvents",
+      "id": "pair_nia__vesper_followup",
+      "title": "A Promise With Limits",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "relationshipEvents",
+      "id": "pair_dax__elias_followup",
+      "title": "Off Duty",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "relationshipEvents",
+      "id": "pair_elias__lyra_followup",
+      "title": "A Useful Result",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "relationshipEvents",
+      "id": "pair_mara__sana_followup",
+      "title": "Two Sets of Coordinates",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "relationshipEvents",
+      "id": "pair_amara__mara_followup",
+      "title": "Advice Requested",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "relationshipEvents",
+      "id": "pair_kit__vesper_followup",
+      "title": "Permission to Speak",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "relationshipEvents",
+      "id": "pair_kit__lyra_followup",
+      "title": "Listen Again",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "crew.content02.json",
+      "category": "recruitEncounters",
+      "id": "c02_recruit_rafi",
+      "title": "The Auxiliary Bus",
+      "legacyTerms": [
+        "Free Haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_001",
+      "title": "The Last Cargo",
+      "legacyTerms": [
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_002",
+      "title": "Cold Iron",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_003",
+      "title": "The Auction That Never Was",
+      "legacyTerms": [
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_004",
+      "title": "Graveyard of Antennas",
+      "legacyTerms": [
+        "relay shutdown"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_005",
+      "title": "A Ship Within a Ship",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_006",
+      "title": "The Quiet Refrigerator",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_007",
+      "title": "Warning Painted in Red",
+      "legacyTerms": [
+        "relay authority"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_008",
+      "title": "The Unfinished Bridge",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_009",
+      "title": "Chain of Custody",
+      "legacyTerms": [
+        "Relay Authority",
+        "relay authority"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_010",
+      "title": "The Tether",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_011",
+      "title": "Three Knocks",
+      "legacyTerms": [
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_012",
+      "title": "The Empty Suit",
+      "legacyTerms": [
+        "relay authority"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_013",
+      "title": "One Bed Left",
+      "legacyTerms": [
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_014",
+      "title": "The Pilot's Debt",
+      "legacyTerms": [
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_015",
+      "title": "Pressure on the Glass",
+      "legacyTerms": [
+        "relay authority"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_016",
+      "title": "The Lifeboat Register",
+      "legacyTerms": [
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_017",
+      "title": "The Mechanic in the Mine",
+      "legacyTerms": [
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_018",
+      "title": "Distress in Stereo",
+      "legacyTerms": [
+        "relay authority"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_019",
+      "title": "A Doctor's Fare",
+      "legacyTerms": [
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_020",
+      "title": "The Last Shift",
+      "legacyTerms": [
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_021",
+      "title": "A Price for Tomorrow",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_022",
+      "title": "The Dented Toolbox",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_023",
+      "title": "Bread on Credit",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_024",
+      "title": "A Quiet Drydock",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_025",
+      "title": "The Missing Invoice",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_026",
+      "title": "Exchange at Periapsis",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_027",
+      "title": "The Spare Seat",
+      "legacyTerms": [
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_028",
+      "title": "Toolmaker's Bargain",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_029",
+      "title": "Outside the Tariff Ring",
+      "legacyTerms": [
+        "relay authority"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_030",
+      "title": "Last Market Before the Dark",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_031",
+      "title": "A Light With No Star",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_032",
+      "title": "The Wrong Clock",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_033",
+      "title": "Frozen Lightning",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_034",
+      "title": "A Voice in Reverse",
+      "legacyTerms": [
+        "choir of silence"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_035",
+      "title": "The Invisible Moon",
+      "legacyTerms": [
+        "relay authority"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_036",
+      "title": "Echo Chamber",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_037",
+      "title": "Blue Snow",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_038",
+      "title": "The Silent Beacon",
+      "legacyTerms": [
+        "choir of silence"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_039",
+      "title": "The Ghost Wake",
+      "legacyTerms": [
+        "relay authority"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_040",
+      "title": "The Ring Beneath the Ring",
+      "legacyTerms": [
+        "relay network",
+        "choir of silence"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_041",
+      "title": "A Flag in the Airlock",
+      "legacyTerms": [
+        "relay authority"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_042",
+      "title": "The Price of Neutrality",
+      "legacyTerms": [
+        "free haulers",
+        "choir of silence"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_043",
+      "title": "The Missing Captain",
+      "legacyTerms": [
+        "relay authority",
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_044",
+      "title": "The Toll Dispute",
+      "legacyTerms": [
+        "free haulers",
+        "relay authority"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_045",
+      "title": "A Seat at the Table",
+      "legacyTerms": [
+        "choir of silence",
+        "relay authority"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_046",
+      "title": "A Debt in Metal",
+      "legacyTerms": [
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_047",
+      "title": "The Black Box Trial",
+      "legacyTerms": [
+        "relay authority"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_048",
+      "title": "The Prisoner Exchange",
+      "legacyTerms": [
+        "relay authority",
+        "choir of silence",
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_049",
+      "title": "A Signal for Sale",
+      "legacyTerms": [
+        "relay authority",
+        "choir of silence"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_050",
+      "title": "The Open Channel",
+      "legacyTerms": [
+        "free haulers",
+        "relay authority"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_051",
+      "title": "Salvage Rights",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_052",
+      "title": "The Drone That Waited",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_053",
+      "title": "The Fastest Ship in the Drift",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_054",
+      "title": "An Escort Gone Rogue",
+      "legacyTerms": [
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_055",
+      "title": "A Broken Guard Dog",
+      "legacyTerms": [
+        "relay authority"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_056",
+      "title": "The Boarding Tax",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_057",
+      "title": "Checkpoint Without Orders",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_058",
+      "title": "The Convoy's Shadow",
+      "legacyTerms": [
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_059",
+      "title": "Sentinel at the Gate",
+      "legacyTerms": [
+        "choir of silence"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_060",
+      "title": "The False Surrender",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_061",
+      "title": "The Uneaten Meal",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_062",
+      "title": "A Voice from Home",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_063",
+      "title": "Two Arguments, One Ship",
+      "legacyTerms": [
+        "relay authority"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_064",
+      "title": "An Extra Bunk",
+      "legacyTerms": [
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_065",
+      "title": "The Sleepless Watch",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_066",
+      "title": "A Quiet Memorial",
+      "legacyTerms": [
+        "choir of silence"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_067",
+      "title": "Lessons in the Cargo Bay",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_068",
+      "title": "The Shared Locker",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_069",
+      "title": "A Scientist's Question",
+      "legacyTerms": [
+        "choir of silence"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_070",
+      "title": "No One Left Behind",
+      "legacyTerms": [
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_071",
+      "title": "The Warm Bulkhead",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_072",
+      "title": "The Fading Screen",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_073",
+      "title": "A Breath of Metal",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_074",
+      "title": "A Shudder at Thrust",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_075",
+      "title": "The Unwanted Charge",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_076",
+      "title": "The Sticking Breech",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_077",
+      "title": "The Broken Stretcher",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_078",
+      "title": "The Loose Crate",
+      "legacyTerms": [
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_079",
+      "title": "The Spare Reactor",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_080",
+      "title": "A Night in the Workshop",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_081",
+      "title": "Fever in the Mess",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_082",
+      "title": "The Old Clinic",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_083",
+      "title": "A Strain on the Watch",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_084",
+      "title": "The Distress Physician",
+      "legacyTerms": [
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_085",
+      "title": "The Damaged Cryopod",
+      "legacyTerms": [
+        "relay authority"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_086",
+      "title": "Clean Water",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_087",
+      "title": "A Doctor's Log",
+      "legacyTerms": [
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_088",
+      "title": "The Long Recovery",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_089",
+      "title": "The Counterfeit Kit",
+      "legacyTerms": [
+        "relay authority"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_090",
+      "title": "The Isolation Ward",
+      "legacyTerms": [
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_091",
+      "title": "The First Silence",
+      "legacyTerms": [
+        "relay authority"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_092",
+      "title": "The Missing Names",
+      "legacyTerms": [
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_093",
+      "title": "The Route That Closed",
+      "legacyTerms": [
+        "choir of silence"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_094",
+      "title": "A Key in the Noise",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_095",
+      "title": "The Operator's Testimony",
+      "legacyTerms": [
+        "relay shutdown",
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_096",
+      "title": "The Failsafe Diagram",
+      "legacyTerms": [
+        "relay network",
+        "choir of silence"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_097",
+      "title": "The Fault Was Real",
+      "legacyTerms": [
+        "relay authority",
+        "choir of silence"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_098",
+      "title": "The Maintenance Window",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_099",
+      "title": "The Unsent Request",
+      "legacyTerms": [
+        "free haulers",
+        "relay authority"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "encounters.content01.json",
+      "category": "encounters",
+      "id": "c01_100",
+      "title": "The Choice Ahead",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "factions.content03.json",
+      "category": "encounters",
+      "id": "c03_001",
+      "title": "The Emergency Charter",
+      "legacyTerms": [
+        "relay authority",
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "factions.content03.json",
+      "category": "encounters",
+      "id": "c03_002",
+      "title": "The Unpaid Beacon",
+      "legacyTerms": [
+        "relay authority",
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "factions.content03.json",
+      "category": "encounters",
+      "id": "c03_003",
+      "title": "A Hearing Without Walls",
+      "legacyTerms": [
+        "relay authority",
+        "free haulers",
+        "choir of silence"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "factions.content03.json",
+      "category": "encounters",
+      "id": "c03_004",
+      "title": "The Empty Berth",
+      "legacyTerms": [
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "factions.content03.json",
+      "category": "encounters",
+      "id": "c03_005",
+      "title": "The Price Board",
+      "legacyTerms": [
+        "free haulers",
+        "relay authority"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "factions.content03.json",
+      "category": "encounters",
+      "id": "c03_006",
+      "title": "The Route Commons",
+      "legacyTerms": [
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "factions.content03.json",
+      "category": "encounters",
+      "id": "c03_007",
+      "title": "The Quiet Bell",
+      "legacyTerms": [
+        "choir of silence",
+        "relay authority"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "factions.content03.json",
+      "category": "encounters",
+      "id": "c03_008",
+      "title": "The Clinic Beyond Reach",
+      "legacyTerms": [
+        "choir of silence",
+        "free haulers",
+        "relay authority"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "factions.content03.json",
+      "category": "encounters",
+      "id": "c03_009",
+      "title": "A Local Voice",
+      "legacyTerms": [
+        "choir of silence",
+        "relay authority"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "factions.content03.json",
+      "category": "encounters",
+      "id": "c03_010",
+      "title": "A Beacon Out of Place",
+      "legacyTerms": [
+        "relay authority"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "factions.content03.json",
+      "category": "encounters",
+      "id": "c03_011",
+      "title": "The Second Signature",
+      "legacyTerms": [
+        "relay authority",
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "factions.content03.json",
+      "category": "encounters",
+      "id": "c03_012",
+      "title": "The Test Nobody Passed",
+      "legacyTerms": [
+        "relay authority",
+        "choir of silence"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "factions.content03.json",
+      "category": "encounters",
+      "id": "c03_013",
+      "title": "Tools on Credit",
+      "legacyTerms": [
+        "free haulers",
+        "relay authority"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "factions.content03.json",
+      "category": "encounters",
+      "id": "c03_014",
+      "title": "A Shift Too Long",
+      "legacyTerms": [
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "factions.content03.json",
+      "category": "encounters",
+      "id": "c03_015",
+      "title": "The Ration Ledger",
+      "legacyTerms": [
+        "free haulers",
+        "relay authority"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "factions.content03.json",
+      "category": "encounters",
+      "id": "c03_016",
+      "title": "Names on Cold Storage",
+      "legacyTerms": [
+        "choir of silence"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "factions.content03.json",
+      "category": "encounters",
+      "id": "c03_017",
+      "title": "The Unnamed Witness",
+      "legacyTerms": [
+        "choir of silence",
+        "relay authority"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "factions.content03.json",
+      "category": "encounters",
+      "id": "c03_018",
+      "title": "Two Copies of the Truth",
+      "legacyTerms": [
+        "choir of silence",
+        "relay authority",
+        "free haulers"
+      ],
+      "disposition": "review-legacy-references",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "factions.content03.json",
+      "category": "organisations",
+      "id": "relay_authority",
+      "title": "Relay Authority",
+      "legacyTerms": [
+        "Relay Authority"
+      ],
+      "disposition": "rewrite-context",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "factions.content03.json",
+      "category": "organisations",
+      "id": "free_haulers",
+      "title": "Free Haulers",
+      "legacyTerms": [
+        "Free Haulers"
+      ],
+      "disposition": "rewrite-context",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "factions.content03.json",
+      "category": "organisations",
+      "id": "choir_of_silence",
+      "title": "Choir of Silence",
+      "legacyTerms": [
+        "Choir of Silence"
+      ],
+      "disposition": "rewrite-context",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "factions.content03.json",
+      "category": "organisations",
+      "id": "survey_corps",
+      "title": "Independent Survey Corps",
+      "legacyTerms": [],
+      "disposition": "rewrite-context",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "factions.content03.json",
+      "category": "organisations",
+      "id": "dockworkers_union",
+      "title": "Dockworkers Mutual",
+      "legacyTerms": [],
+      "disposition": "rewrite-context",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "factions.content03.json",
+      "category": "organisations",
+      "id": "quiet_archive",
+      "title": "Quiet Archive",
+      "legacyTerms": [],
+      "disposition": "rewrite-context",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "pulse_laser",
+      "title": "Pulse Laser",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "needle_laser",
+      "title": "Needle Laser",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "scatter_laser",
+      "title": "Scatter Laser",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "ion_disruptor",
+      "title": "Ion Disruptor",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "piercing_rail",
+      "title": "Piercing Rail",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "salvage_cannon",
+      "title": "Salvage Cannon",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "heavy_torpedo",
+      "title": "Heavy Torpedo",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "arc_cutter",
+      "title": "Arc Cutter",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "burst_driver",
+      "title": "Burst Driver",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "phase_lance",
+      "title": "Phase Lance",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "breaker_beam",
+      "title": "Breaker Beam",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "cold_spike",
+      "title": "Cold Spike",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "repair_drone",
+      "title": "Repair Drone",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "shield_pulse",
+      "title": "Shield Pulse",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "decoy_projector",
+      "title": "Decoy Projector",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "wideband_scanner",
+      "title": "Wideband Scanner",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "oxygen_injector",
+      "title": "Oxygen Injector",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "medic_drone",
+      "title": "Medic Drone",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "targeting_array",
+      "title": "Targeting Array",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "foam_dispenser",
+      "title": "Foam Dispenser",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "sealant_launcher",
+      "title": "Sealant Launcher",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "auxiliary_bus",
+      "title": "Auxiliary Bus",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "emergency_plating",
+      "title": "Emergency Plating",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "field_fabricator",
+      "title": "Field Fabricator",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "reinforced_hull",
+      "title": "Reinforced Hull",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "ablative_hull",
+      "title": "Ablative Hull",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "deep_space_hull",
+      "title": "Deep Space Hull",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "capacitor_bank",
+      "title": "Capacitor Bank",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "fast_recharge",
+      "title": "Fast Recharge Coil",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "reserve_cell",
+      "title": "Reserve Cell",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "efficient_thrusters",
+      "title": "Efficient Thrusters",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "vector_nozzles",
+      "title": "Vector Nozzles",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "oxygen_reservoir",
+      "title": "Oxygen Reservoir",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "closed_loop_scrubber",
+      "title": "Closed-loop Scrubber",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "reactor_coil",
+      "title": "Reactor Coil",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "sterile_medbay",
+      "title": "Sterile Medbay",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "field_patch",
+      "title": "Field Patch",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "nanoseal_kit",
+      "title": "Nanoseal Kit",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "emergency_oxygen",
+      "title": "Emergency Oxygen",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "reserve_canister",
+      "title": "Reserve Canister",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "trauma_pack",
+      "title": "Trauma Pack",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "resuscitation_kit",
+      "title": "Resuscitation Kit",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "comfort_ration",
+      "title": "Comfort Ration",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "rest_pack",
+      "title": "Rest Pack",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "integrity_kit",
+      "title": "Integrity Kit",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "fire_capsule",
+      "title": "Fire Capsule",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "breach_capsule",
+      "title": "Breach Capsule",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "shield_charge",
+      "title": "Shield Charge",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "pilot_harness",
+      "title": "Pilot Harness",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "gunnery_sight",
+      "title": "Gunnery Sight",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "engineer_toolkit",
+      "title": "Engineer Toolkit",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "medical_satchel",
+      "title": "Medical Satchel",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "nav_chart",
+      "title": "Navigation Slate",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "diplomat_badge",
+      "title": "Envoy Credentials",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "lab_analyser",
+      "title": "Lab Analyser",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "triage_reader",
+      "title": "Triage Reader",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "armoured_suit",
+      "title": "Armoured Suit",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "fatigue_monitor",
+      "title": "Fatigue Monitor",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "morale_recorder",
+      "title": "Personal Recorder",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "equipment.content04.json",
+      "category": "items",
+      "id": "signal_decoder",
+      "title": "Signal Decoder",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "enemies.content05.json",
+      "category": "enemies",
+      "id": "raider",
+      "title": "Raider cutter \"Gnash\"",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "enemies.content05.json",
+      "category": "enemies",
+      "id": "drone",
+      "title": "Maintenance drone 17",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "enemies.content05.json",
+      "category": "enemies",
+      "id": "interceptor",
+      "title": "Needle-class interceptor",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "enemies.content05.json",
+      "category": "enemies",
+      "id": "salvager",
+      "title": "Claim-jumper barge",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "enemies.content05.json",
+      "category": "enemies",
+      "id": "sentinel",
+      "title": "Relay sentinel",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "enemies.content05.json",
+      "category": "enemies",
+      "id": "rust_jackal",
+      "title": "Rust Jackal skiff",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "enemies.content05.json",
+      "category": "enemies",
+      "id": "tollkeeper",
+      "title": "Tollkeeper customs cutter",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "enemies.content05.json",
+      "category": "enemies",
+      "id": "scrap_mantis",
+      "title": "Scrap Mantis recycler",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "enemies.content05.json",
+      "category": "enemies",
+      "id": "glass_wasp",
+      "title": "Glass Wasp scout",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "enemies.content05.json",
+      "category": "enemies",
+      "id": "drift_warden",
+      "title": "Drift Warden blockade ship",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "enemies.content05.json",
+      "category": "enemies",
+      "id": "red_switch",
+      "title": "Red Switch sabotage cutter",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "enemies.content05.json",
+      "category": "enemies",
+      "id": "suture",
+      "title": "Suture repair drone",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "enemies.content05.json",
+      "category": "enemies",
+      "id": "ghost_lancer",
+      "title": "Ghost Lancer pursuit frigate",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "enemies.content05.json",
+      "category": "enemies",
+      "id": "ledger",
+      "title": "Ledger armoured transport",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "enemies.content05.json",
+      "category": "enemies",
+      "id": "quarantine_eye",
+      "title": "Quarantine Eye",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "enemies.content05.json",
+      "category": "enemies",
+      "id": "hollow_voice",
+      "title": "Hollow Voice relay drone",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "enemies.content05.json",
+      "category": "enemies",
+      "id": "oathbreaker",
+      "title": "Oathbreaker corsair",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "enemies.content05.json",
+      "category": "enemies",
+      "id": "last_courier",
+      "title": "Last Courier escort",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "enemies.content05.json",
+      "category": "enemies",
+      "id": "quiet_vault",
+      "title": "Quiet Vault recovery ship",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "enemies.content05.json",
+      "category": "enemies",
+      "id": "last_gate",
+      "title": "Last Gate sentinel",
+      "legacyTerms": [],
+      "disposition": "review-for-compatibility",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "campaign.content06.json",
+      "category": "encounters",
+      "id": "c06_s1_arrival",
+      "title": "A Broadcast Without a Sender",
+      "legacyTerms": [],
+      "disposition": "rewrite-context",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "campaign.content06.json",
+      "category": "encounters",
+      "id": "c06_s1_archive",
+      "title": "Kestrel: The Shutdown Order",
+      "legacyTerms": [
+        "Kestrel"
+      ],
+      "disposition": "rewrite-context",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "campaign.content06.json",
+      "category": "encounters",
+      "id": "c06_s1_gate",
+      "title": "The Warden at the Crossing",
+      "legacyTerms": [],
+      "disposition": "rewrite-context",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "campaign.content06.json",
+      "category": "encounters",
+      "id": "c06_s1_exit",
+      "title": "Beyond Kestrel",
+      "legacyTerms": [
+        "Kestrel"
+      ],
+      "disposition": "rewrite-context",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "campaign.content06.json",
+      "category": "encounters",
+      "id": "c06_s2_arrival",
+      "title": "The Empty Shift",
+      "legacyTerms": [],
+      "disposition": "rewrite-context",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "campaign.content06.json",
+      "category": "encounters",
+      "id": "c06_s2_archive",
+      "title": "The Last Human Shift",
+      "legacyTerms": [],
+      "disposition": "rewrite-context",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "campaign.content06.json",
+      "category": "encounters",
+      "id": "c06_s2_gate",
+      "title": "The Quarantine Eye",
+      "legacyTerms": [],
+      "disposition": "rewrite-context",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "campaign.content06.json",
+      "category": "encounters",
+      "id": "c06_s2_exit",
+      "title": "The Waiting Machine",
+      "legacyTerms": [],
+      "disposition": "rewrite-context",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "campaign.content06.json",
+      "category": "encounters",
+      "id": "c06_s3_arrival",
+      "title": "The Signal Has a Name",
+      "legacyTerms": [
+        "LANTERN",
+        "lantern"
+      ],
+      "disposition": "rewrite-context",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "campaign.content06.json",
+      "category": "encounters",
+      "id": "c06_s3_archive",
+      "title": "The Restart Procedure",
+      "legacyTerms": [],
+      "disposition": "rewrite-context",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "campaign.content06.json",
+      "category": "encounters",
+      "id": "c06_s3_gate",
+      "title": "The Last Gate",
+      "legacyTerms": [
+        "LANTERN"
+      ],
+      "disposition": "rewrite-context",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "campaign.content06.json",
+      "category": "sectors",
+      "id": "the_drift",
+      "title": "The Drift",
+      "legacyTerms": [
+        "Kestrel"
+      ],
+      "disposition": "rewrite-context",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "campaign.content06.json",
+      "category": "sectors",
+      "id": "the_shattered_relay",
+      "title": "The Shattered Relay",
+      "legacyTerms": [],
+      "disposition": "rewrite-context",
+      "reviewStatus": "indexed-not-cleared"
+    },
+    {
+      "source": "campaign.content06.json",
+      "category": "sectors",
+      "id": "the_quiet_beyond",
+      "title": "The Quiet Beyond",
+      "legacyTerms": [
+        "relay network"
+      ],
+      "disposition": "rewrite-context",
+      "reviewStatus": "indexed-not-cleared"
+    }
+  ]
+}
