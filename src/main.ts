@@ -10,6 +10,7 @@ import './ui/crew-theatre.css';
 import './ui/engineering-theatre.css';
 import './ui/journal-theatre.css';
 import './ui/combat-theatre.css';
+import './ui/dock-theatre.css';
 import { App } from './ui/app';
 import { setupScreen, titleScreen } from './ui/screens/system';
 import { registerGame } from './ui/screens/game';
