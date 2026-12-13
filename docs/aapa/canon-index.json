@@ -1,0 +1,273 @@
+{
+  "version": 1,
+  "setting": "Ad Astra Per Aspera",
+  "campaignYear": null,
+  "sources": [
+    {
+      "id": "hub",
+      "title": "Ad Astra Per Aspera Hub",
+      "author": "NatVoltaic",
+      "url": "https://scp-wiki.wikidot.com/ad-astra-per-aspera-hub",
+      "status": "reviewed sections"
+    },
+    {
+      "id": "prelude",
+      "title": "Faster-Than-Light Prelude",
+      "author": "NatVoltaic",
+      "url": "https://scp-wiki.wikidot.com/faster-than-light-prelude",
+      "status": "reviewed"
+    },
+    {
+      "id": "sailors",
+      "title": "The First Sailors",
+      "author": "NatVoltaic",
+      "url": "https://scp-wiki.wikidot.com/the-first-sailors",
+      "status": "reviewed excerpt"
+    },
+    {
+      "id": "lethe",
+      "title": "SCP-3848",
+      "author": "Cyantreuse",
+      "url": "https://scp-wiki.wikidot.com/scp-3848",
+      "status": "catalogued"
+    },
+    {
+      "id": "autonomy1",
+      "title": "Autonomy, Part I",
+      "author": "Cyantreuse and WrongJohnSilver (series credit; individual credit pending)",
+      "url": "https://scp-wiki.wikidot.com/autonomy-part-i",
+      "status": "catalogued"
+    },
+    {
+      "id": "luyten",
+      "title": "SCP-3841",
+      "author": "NatVoltaic",
+      "url": "https://scp-wiki.wikidot.com/scp-3841",
+      "status": "catalogued"
+    },
+    {
+      "id": "labyrinth",
+      "title": "SCP-8538",
+      "author": "Azerzia",
+      "url": "https://scp-wiki.wikidot.com/scp-8538",
+      "status": "catalogued"
+    },
+    {
+      "id": "phantom",
+      "title": "SCP-8200",
+      "author": "MontagueETC",
+      "url": "https://scp-wiki.wikidot.com/scp-8200",
+      "status": "catalogued"
+    },
+    {
+      "id": "belt",
+      "title": "SCP-8754",
+      "author": "GeminidStrix",
+      "url": "https://scp-wiki.wikidot.com/scp-8754",
+      "status": "catalogued"
+    }
+  ],
+  "timeline": [
+    {
+      "period": "1980–2019",
+      "note": "Early space research",
+      "source": "hub"
+    },
+    {
+      "period": "2020–2029",
+      "note": "Colonisation and Lang drive development",
+      "source": "hub"
+    },
+    {
+      "period": "2030–2039",
+      "note": "Expansion and stagnation",
+      "source": "hub"
+    },
+    {
+      "period": "2041",
+      "note": "Earth evacuation",
+      "source": "hub"
+    },
+    {
+      "period": "2040–2170",
+      "note": "Post-Earth era; Bifrost introduced",
+      "source": "hub"
+    }
+  ],
+  "characters": [
+    {
+      "id": "nj-watts",
+      "name": "N.J. Watts",
+      "pronouns": "she/her",
+      "note": "Project Aster Jumper researcher; Bifrost design knowledge restricted.",
+      "sources": [
+        "prelude",
+        "sailors"
+      ]
+    },
+    {
+      "id": "hyeon-3mun",
+      "name": "Hyeon 3Mun",
+      "pronouns": "he/him",
+      "note": "Research colleague of Watts.",
+      "sources": [
+        "prelude",
+        "sailors"
+      ]
+    },
+    {
+      "id": "hyperborean",
+      "name": "Hyperborean.aic",
+      "note": "Ehlers-001 pilot.",
+      "sources": [
+        "prelude"
+      ]
+    },
+    {
+      "id": "alex-maxwell",
+      "name": "Alexandra Maxwell",
+      "pronouns": "xe/xyr (source usage)",
+      "note": "Expedition colleague; perceptual anomaly.",
+      "sources": [
+        "sailors"
+      ]
+    },
+    {
+      "id": "micha-maina",
+      "name": "Micha Maina",
+      "pronouns": "they/them",
+      "note": "Expedition colleague.",
+      "sources": [
+        "sailors"
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "kind": "organisation",
+      "name": "SCP Foundation",
+      "source": "hub"
+    },
+    {
+      "kind": "organisation",
+      "name": "Extrasolar Activities Division",
+      "source": "hub"
+    },
+    {
+      "kind": "organisation",
+      "name": "Marshall, Carter & Dark",
+      "source": "hub"
+    },
+    {
+      "kind": "organisation",
+      "name": "Tìhawnum",
+      "source": "hub"
+    },
+    {
+      "kind": "organisation",
+      "name": "Terzan 2 Ortothan Coalition",
+      "source": "hub"
+    },
+    {
+      "kind": "organisation",
+      "name": "Twelve Stars",
+      "source": "hub"
+    },
+    {
+      "kind": "location",
+      "name": "Neptune",
+      "source": "hub"
+    },
+    {
+      "kind": "location",
+      "name": "Orbital Area-11",
+      "source": "hub"
+    },
+    {
+      "kind": "location",
+      "name": "Zeta-01",
+      "source": "hub"
+    },
+    {
+      "kind": "location",
+      "name": "Callisto",
+      "source": "hub"
+    },
+    {
+      "kind": "location",
+      "name": "Mo'ara",
+      "source": "hub"
+    },
+    {
+      "kind": "location",
+      "name": "Luyten b",
+      "source": "hub"
+    },
+    {
+      "kind": "location",
+      "name": "Terzan 2",
+      "source": "hub"
+    },
+    {
+      "kind": "location",
+      "name": "The Bubble",
+      "source": "hub"
+    },
+    {
+      "kind": "species",
+      "name": "taronyu",
+      "source": "hub"
+    },
+    {
+      "kind": "species",
+      "name": "Luytenians",
+      "source": "hub"
+    },
+    {
+      "kind": "technology",
+      "name": "Lang Distortion Drive",
+      "source": "hub"
+    },
+    {
+      "kind": "technology",
+      "name": "Bifrost Engine",
+      "source": "hub"
+    },
+    {
+      "kind": "technology",
+      "name": "Thaumic Communication Gateways",
+      "source": "hub"
+    },
+    {
+      "kind": "technology",
+      "name": "AIC",
+      "source": "hub"
+    },
+    {
+      "kind": "technology",
+      "name": "Kant Counters",
+      "source": "hub"
+    },
+    {
+      "kind": "technology",
+      "name": "Personnel Identification Implant",
+      "source": "hub"
+    },
+    {
+      "kind": "technology",
+      "name": "Schulman-NY Programmable Mnestic Device",
+      "source": "hub"
+    },
+    {
+      "kind": "technology",
+      "name": "Scranton Reality Anchors",
+      "source": "hub"
+    }
+  ],
+  "constraints": [
+    "No campaign year approved yet.",
+    "Do not conflate simulation deaths in The First Sailors with actual deaths.",
+    "Established characters require chronology and fate review before recruitment or playable appearances.",
+    "Game-specific events are adaptations, not official canon."
+  ]
+}
