@@ -41,12 +41,13 @@ export function buildReadingPages(host: HTMLElement, html: string): string[] {
       for (const child of Array.from(node.childNodes)) walk(child);
     };
     walk(template.content);
-    template.content.replaceChildren(...texts.map(text => {
-      const p = document.createElement('p');
-      p.className = 'reader-narrative-line';
-      p.textContent = text;
-      return p;
-    }));
+    // One continuous semantic paragraph avoids charging every nested label
+    // a separate paragraph margin and potentially a separate page at 26px.
+    // The binary text splitter below divides only at fitting word boundaries.
+    const narrative = document.createElement('p');
+    narrative.className = 'reader-narrative-line';
+    narrative.textContent = texts.join(' ');
+    template.content.replaceChildren(narrative);
   }
   // The 3D scene already carries the decorative ship schematics. Reproduce
   // their *text* (ship names, hull, shield and system room labels) in the
