@@ -373,3 +373,8 @@ html.reduce-motion .panel .act {transition:none}
   .panel .console-head {min-height:0!important;max-height:48px!important;overflow:hidden!important}
   .panel .scanbar {min-height:64px!important;max-height:66px!important}
 }
+
+/* Reserve the page counter's line *before* the first pagination measurement.
+   Otherwise adding PAGE 1 / N shrinks the reader after pages have been counted,
+   and the collection grows from 22 to 29 while the player turns pages. */
+#reader-page-count {display:block;min-height:1.3em;line-height:1.3;box-sizing:border-box}
