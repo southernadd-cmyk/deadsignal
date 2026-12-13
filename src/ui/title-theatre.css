@@ -1,0 +1,45 @@
+/* Independent opening sequence. No dashboard container or AAA shell. */
+#layout.title-theatre{--title-amber:#ffc780;--title-violet:#b8adee;position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:48px minmax(0,1fr) auto;width:100%;height:100dvh;overflow:hidden;padding:0 14px 8px;background:#080911;color:#f4effa}
+.title-theatre>*{min-width:0;min-height:0}
+.title-masthead{grid-row:1;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:3px solid var(--title-amber);color:var(--title-violet);font-size:.65rem;letter-spacing:.08em;z-index:3}
+.title-visual{grid-row:2;grid-column:1;position:relative;overflow:hidden;background:#101325 url('../../public/assets/branding/title_background.png') center/cover no-repeat}
+.title-visual #scene-zone{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;background:transparent;box-shadow:none;min-height:0;max-height:none;display:block}
+.title-visual #scene-zone[hidden]{display:none!important}
+.title-visual .scene-frame{width:100%;height:100%;min-height:0;border:0;box-shadow:none}
+.title-visual .scene-frame::before,.title-visual .scene-frame::after,.title-visual :is(.scene-topline,.scene-bottomline,.scene-overlay,.scene-corner-tr,.scene-corner-bl,#scene-dialogue){display:none!important}
+.title-vignette{position:absolute;inset:0;background:linear-gradient(90deg,#080911f5 0%,#080911bd 34%,#08091112 65%),linear-gradient(0deg,#080911d9,transparent 40%);pointer-events:none}
+.title-caption{position:absolute;right:3%;bottom:12px;color:var(--title-amber);font-size:.75rem;font-weight:700;letter-spacing:.12em;border-bottom:3px solid var(--title-violet);padding:5px 0}
+.title-caption span{color:var(--title-violet)}
+.title-story{grid-row:2;grid-column:1;z-index:2;align-self:center;justify-self:start;width:56%;max-height:100%;min-height:0;overflow:hidden;padding:10px 24px}
+.title-story #screen-body{display:flex;flex-direction:column;gap:7px;min-height:0}
+.title-theatre .title-art{display:block;margin:0!important;height:clamp(74px,16vh,160px);flex:none;text-align:left}
+.title-theatre .title-logo{display:block;width:100%;height:100%;object-fit:contain;object-position:left center}
+.title-theatre .title-identity{display:none}
+.title-theatre .tagline{font-size:1.12rem;font-weight:700;font-style:normal;color:var(--title-amber);margin:0}
+.title-story #screen-body>p{font-size:.85rem;line-height:1.25;margin:0;color:#eee8f8}
+.title-story #screen-body>p.tagline{font-size:1.12rem;color:var(--title-amber)}
+.title-theatre .expedition-summary{margin-top:6px;padding:6px 12px;border-left:5px solid var(--title-violet);border-radius:0 16px 16px 0;background:#101020d9}
+.title-theatre .expedition-summary h2{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--title-violet);margin:0 0 3px}
+.title-theatre .expedition-summary p{font-size:.8rem;line-height:1.2;margin:2px 0 5px;color:#f4effa}
+.title-navigation{grid-row:3;display:flex;flex-direction:column;min-height:0;gap:4px;padding:5px 0 0;border-top:4px solid var(--title-violet);background:#080911}
+.title-navigation #menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) repeat(2,minmax(0,.8fr));gap:5px}
+.title-navigation #menu>.act{min-height:64px;min-width:0;height:auto;max-height:none;display:flex;align-items:center;padding:8px 12px;gap:5px;background:#201b35;border:1px solid #8877b9;border-radius:4px 20px 20px 4px;color:#f4effa;box-shadow:none;text-align:left}
+.title-navigation #menu>.act:nth-child(n+4){background:#12101d;border-color:#61557c}
+.title-navigation .act-marker{display:none}
+.title-navigation .act-label{font-size:.85rem;line-height:1.15;color:inherit}
+.title-navigation .act-desc,.title-navigation .act-reason{font-size:.65rem;line-height:1.15;color:#e0d5ef}
+.title-navigation #menu>.act[aria-disabled=true]{opacity:.75;border-style:dashed}
+.title-footer #status{display:none!important}
+.title-footer #scanbar{display:flex;gap:8px;align-items:center;min-height:64px;margin:0;padding:0;flex-wrap:nowrap}
+.title-footer #scanbar .act{min-height:64px;min-width:0;max-width:none;flex:1;border:1px solid #776a9a;border-radius:24px;background:#151223;color:#f4effa;box-shadow:none;padding:6px 10px}
+.title-footer .mode-line{flex:1;min-width:0;font-size:.65rem;line-height:1.15;color:#c9c2dc;margin:0}
+.title-theatre .act:is(.is-scan-focus,:focus-visible){background:var(--title-amber)!important;color:#18101d!important;outline:3px solid #fff3c7;outline-offset:-4px}
+.title-theatre .act:is(.is-scan-focus,:focus-visible) :is(.act-label,.act-desc,.act-reason){color:#18101d!important}
+html.hc .title-theatre{--title-amber:#ff0;--title-violet:#fff;background:#000}
+html.hc .title-theatre :is(.title-story,.expedition-summary,.title-navigation){background:#000}
+html.hc .title-theatre .act{background:#000!important;color:#fff;border:2px solid #fff}
+html.hc .title-theatre .act:is(.is-scan-focus,:focus-visible){background:#ff0!important;color:#000!important}
+@media(max-height:800px){.title-story{width:63%;padding:6px 16px}.title-theatre .title-art{height:88px}.title-story #screen-body{gap:4px}.title-theatre .expedition-summary{margin-top:2px;padding:4px 10px}}
+@media(max-width:1100px){.title-story{width:75%}.title-navigation #menu{grid-template-columns:repeat(3,minmax(0,1fr))}.title-masthead span:last-child{display:none}}
+@media(max-width:600px){#layout.title-theatre{padding:0 6px 4px;grid-template-rows:30px minmax(0,1fr) auto}.title-masthead{font-size:10px;letter-spacing:0}.title-story{width:100%;padding:6px 8px;align-self:center}.title-vignette{background:#08091188}.title-caption{display:none}.title-theatre .title-art{height:70px}.title-story #screen-body>p:not(.tagline),.title-theatre .expedition-summary{display:none}.title-story #screen-body>p.tagline{font-size:.85rem}.title-navigation #menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.title-navigation #menu>.act{padding:4px 8px}.title-navigation .act-label{font-size:16px}.title-navigation .act-desc,.title-navigation .act-reason{display:none}.title-footer #scanbar .act-label{font-size:16px}.title-footer .mode-line{font-size:11px}.title-footer #scanbar{gap:4px}}
+@media(max-height:560px){.title-story #screen-body>p:not(.tagline),.title-theatre .expedition-summary{display:none}.title-theatre .title-art{height:64px}.title-story{padding:4px 8px}.title-navigation .act-desc{display:none}}

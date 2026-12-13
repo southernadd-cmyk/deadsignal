@@ -11,14 +11,14 @@ for (const v of [{width:1757,height:782,textSize:22},{width:1440,height:900,text
   s.narrative.push('opening');
   await page.addInitScript(raw=>localStorage.setItem('deadsignal.save.expedition.current',raw),wrap(s));
   await page.goto('./');
-  await expect(page.locator('#layout')).toHaveClass(/aaa-title/);
+  await expect(page.locator('#layout')).toHaveClass(/title-theatre/);
   await expect(page.locator('.title-logo')).toBeVisible();
   await expect(page.locator('#scene-zone')).toBeVisible();
   await expect(page.locator('#scene-heading')).toHaveText('WAYFARER');
   await expect(page.locator('.scene-overlay')).toBeHidden();
-  await expect(page.locator('.topbar .brand b')).toBeHidden();
+  await expect(page.locator('.topbar,.panel,.vs-head')).toHaveCount(0);
   await expect(page.locator('.expedition-summary h2').last()).toHaveText('Current event');
-  const titleGeometry=await page.evaluate(()=>{const b=(s:string)=>document.querySelector(s)!.getBoundingClientRect();return {header:b('.topbar').height,scene:b('#scene-zone').height,summary:b('.expedition-summary').bottom,body:b('#screen-body').bottom,gap:b('#scanbar').top-b('#menu').bottom,bottom:innerHeight-b('#scanbar').bottom,height:innerHeight};});
+  const titleGeometry=await page.evaluate(()=>{const b=(s:string)=>document.querySelector(s)!.getBoundingClientRect();return {header:b('.title-masthead').height,scene:b('#scene-zone').height,summary:b('.expedition-summary').bottom,body:b('#screen-body').bottom,gap:b('#scanbar').top-b('#menu').bottom,bottom:innerHeight-b('#scanbar').bottom,height:innerHeight};});
   expect(titleGeometry.header).toBeLessThan(80);
   expect(titleGeometry.scene).toBeGreaterThan(titleGeometry.height*.45);
   expect(titleGeometry.summary).toBeLessThanOrEqual(titleGeometry.body+1);
