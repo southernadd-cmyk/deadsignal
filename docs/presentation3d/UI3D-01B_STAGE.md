@@ -1,0 +1,7 @@
+# UI3D-01B — shared stage foundation
+
+The presentation-only `createStage` API wraps existing 3D15 renderers. The game supplies descriptors and focus IDs. No engine/DOM card/scanner modifications. Existing renderers remain usable independently.
+
+Implemented: defensive descriptor copy, breakpoint camera selection, focus ring and projected label coordinates (the game owns the DOM chip), immediate focus clearing, reduced-motion final jump/combat frame, frame-limited playback of those existing sequences, visibility suspension, high-contrast unlit geometry, low-quality nebula removal, backend failover and idempotent disposal, detached software PNG export. The supplied staticFallback path is used on renderer exhaustion; actual PNG assets are stage H.
+
+Not complete: WebGL1 is not supported by the existing backend chain; actual context restoration to the original GPU backend, complete quality-specific LOD, idle title motion, camera easing/safe-area framing and scene-specific focus maps remain future work. Three.js namespace is injected by the host; the existing package manifest does not contain the npm dependency and changing it is outside the brief's file scope. The static export and actual browser rendering still require browser verification. Unit tests use fake renderer factories and check lifecycle behavior, not GPU or heap measurements. Physical switches and screen readers have not been tested. The 100-transition test is a disposal/failover exercise, not evidence of stable heap. Do not certify this stage against the complete brief yet.
