@@ -7,6 +7,7 @@ import {combatEffectGeometry} from './geometry.mjs';
 import {sampleCombat} from './combat-replay.mjs';
 import {sampleJump} from './navigation.mjs';
 import {sampleTitleIdle} from './title-bridge.mjs';
+import {fitStageCamera,stageFov} from './stage-framing.mjs';
 const qualities=['Auto','High','Standard','Low'],breakpoints=['wide','medium','narrow'];
 const copy=x=>structuredClone(x);
 const pose=o=>({position:o.position.slice(),rotation:o.rotation.slice(),scale:o.scale});
@@ -38,7 +39,7 @@ function project(position,camera,w,h){
  const sub=(a,b)=>a.map((x,i)=>x-b[i]),norm=a=>a.map(x=>x/(Math.hypot(...a)||1)),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
  const back=norm(sub(camera.eye,camera.target)),right=norm(cross([0,1,0],back)),up=cross(back,right),v=sub(position,camera.eye),d=-dot(v,back);
  if(d<=.1||!w||!h)return null;
- const aspect=w/h,fov=aspect<1.4?Math.min(65,33*1.6/aspect):33,f=h/2/Math.tan(fov*Math.PI/360);
+ const aspect=w/h,fov=stageFov(aspect),f=h/2/Math.tan(fov*Math.PI/360);
  return {x:.5+dot(v,right)*f/d/w,y:.5-dot(v,up)*f/d/h};
 }
 export function createStage(canvas,THREE,options={}){
@@ -63,7 +64,16 @@ export function createStageCore(canvas,options={},factories=[]){
   c.style.backgroundSize='contain';c.style.backgroundRepeat='no-repeat';c.style.backgroundPosition='center';
  }
  renderer=createManagedRenderer(canvas,factories,{onStatus:s=>{options.onStatus?.(s);}});
- const camera=()=>source?.framing?.[bp]??source?.camera;
+ let fitted=null;
+ const camera=()=>fitted??source?.framing?.[bp]??source?.camera;
+ function reframe(){
+  if(!source)return;
+  const base=source.framing?.[bp]??source.camera;
+  // Stable framing across replay: sample bounded endpoints, not every animation frame.
+  const times=source.jump?[0,source.jump.duration/2,source.jump.duration]:source.combat?.compiled?[0,source.combat.compiled.duration]:source.idleMotion==='title'?[0,10000,30000]:[];
+  const frames=times.map(t=>frame(source,t)?.transforms).filter(Boolean);
+  fitted=fitStageCamera(source,base,width,height,frames,options.safeArea);
+ }
  function focusInfo(){
   const target=focus&&source?.focusTargets?.[focus];if(!target||!shown)return null;
   const index=source.objects.findIndex(o=>o.name===target.object);
@@ -102,14 +112,14 @@ export function createStageCore(canvas,options={},factories=[]){
  }
  function visibility(){stop();if(!doc?.hidden){transforms();schedule();}}
  doc?.addEventListener('visibilitychange',visibility);
- function setScene(s){if(disposed)return;stop();source=copy(s);focus=null;elapsed=reduced?finalTime(source):0;rebuild();schedule();}
+ function setScene(s){if(disposed)return;stop();source=copy(s);focus=null;reframe();elapsed=reduced?finalTime(source):0;rebuild();schedule();}
  function setFocus(id){if(disposed)return;const next=typeof id==='string'&&source&&Object.hasOwn(source.focusTargets??{},id)&&source.objects.some(o=>o.name===source.focusTargets[id].object)?id:null;
   if(next===focus)return;focus=next;rebuild();}
- function setBreakpoint(v){if(!breakpoints.includes(v))throw Error('Invalid breakpoint');if(disposed)return;bp=v;if(source){renderer.setCamera(camera(),false);transforms();}}
+ function setBreakpoint(v){if(!breakpoints.includes(v))throw Error('Invalid breakpoint');if(disposed)return;bp=v;if(source){reframe();renderer.setCamera(camera(),false);transforms();}}
  function setQuality(v){if(!qualities.includes(v))throw Error('Invalid quality');if(disposed||v===quality)return;quality=v;rebuild();}
  function setReducedMotion(v){if(disposed)return;reduced=!!v;stop();if(reduced)elapsed=finalTime(source);transforms();schedule();}
  function setHighContrast(v){if(disposed||hc===!!v)return;hc=!!v;rebuild();}
- function resize(w,h){if(!Number.isFinite(w)||!Number.isFinite(h)||w<1||h<1)throw Error('Invalid stage size');if(disposed)return;width=w;height=h;const c=renderer.canvas;if(c.style){c.style.width=w+'px';c.style.height=h+'px';}transforms();}
+ function resize(w,h){if(!Number.isFinite(w)||!Number.isFinite(h)||w<1||h<1)throw Error('Invalid stage size');if(disposed)return;width=w;height=h;const c=renderer.canvas;if(c.style){c.style.width=w+'px';c.style.height=h+'px';}if(source){reframe();renderer.setCamera(camera(),false);}transforms();}
  async function renderStatic(){
   if(disposed||!shown||!doc)throw Error('No stage to export');
   // Detached software canvas renders the same descriptor at 1600px, regardless
@@ -117,7 +127,7 @@ export function createStageCore(canvas,options={},factories=[]){
   const c=doc.createElement('canvas'),h=Math.max(1,Math.round(1600*(height||900)/(width||1600)));
   Object.defineProperties(c,{clientWidth:{value:1600},clientHeight:{value:h}});
   const r=createSoftwareRenderer(c);
-  try{r.setScene(shown);r.setCamera(camera(),false);const f=frame(source,finalTime(source));if(f){const ts=f.transforms;if(ring!==null)ts.push(pose(shown.objects[ring]));r.setTransforms(ts);}else r.draw();
+  try{const still=stylize(source,quality,hc);const f=frame(source,finalTime(source));r.setScene(still);r.setCamera(camera(),false);if(f)r.setTransforms(f.transforms);else r.draw();
    return await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('PNG export failed')),'image/png'));
   }finally{r.dispose();}
  }
