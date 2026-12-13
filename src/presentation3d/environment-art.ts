@@ -1,3 +1,4 @@
+import {ITEMS} from '../content/equipment';
 import type {CinematicDescriptor,SetKind} from '../engine/cinematic';
 type Point=[number,number];
 /** Independent, seeded 2D set painting. Coordinates are normalized to a 1600x900 film frame.
@@ -284,6 +285,39 @@ export function paintEnvironment(ctx:CanvasRenderingContext2D,d:CinematicDescrip
   }
   break;
  }
+ }
+ // Only views aboard Wayfarer receive its condition display. Never paint
+ // Wayfarer's fires or breaches onto the courier, settlement or another ship.
+ if((d.art.set==='bridge'||d.art.set==='crossing'||d.art.set==='buoy')&&d.art.shot!=='detail'){
+  const hullFraction=Math.max(0,Math.min(1,d.ship.hull/Math.max(1,d.ship.hullMax)));
+  const label=(t:string,x:number,y:number,size=18,color=light,maxWidth=460)=>{
+   ctx.save();ctx.font='600 '+size+'px sans-serif';ctx.textAlign='left';ctx.fillStyle=color;ctx.fillText(t,x,y,maxWidth);ctx.restore();
+  };
+  // An in-world engineering readout, deliberately separate from the narrative
+  // outcome display above it. All labels describe actual fitted state.
+  panel(570,610,460,250);rect(581,621,438,228,'#09141e');
+  label('WAYFARER · CONDITION',597,648,18);
+  rect(597,663,300,12,'#263743');
+  const hullColor=hullFraction<.34?'#e38c78':hullFraction<.67?'#dfbb78':light;
+  rect(597,663,300*hullFraction,12,hullColor);
+  label(d.ship.hull+'/'+d.ship.hullMax,910,675,16,hullColor,94);
+  label('SHIELD '+d.ship.shield,597,700,15);
+  const name=(id:string|null)=>id?(ITEMS[id]?.name??id):'None';
+  label('WEAPON · '+name(d.ship.weapon),597,727,15,light,410);
+  label('UTILITY · '+name(d.ship.utility),597,750,15,light,410);
+  label('UPGRADES · '+d.ship.upgrades.length,597,773,15);
+  const systems=['bridge','reactor','weapons','shields','engines','life_support','medbay','cargo'] as const;
+  systems.forEach((id,i)=>{
+   const x=597+i*51,sys=d.ship.systems[id],fire=d.ship.fires.includes(id),breach=d.ship.breaches.includes(id);
+   const c=fire?'#e38c78':breach?'#dfbb78':sys.integrity<3?'#bdaf83':light;
+   rect(x,786,44,32,'#263743');
+   for(let j=0;j<3;j++)rect(x+4+j*12,790,9,8,j<sys.integrity?c:'#101820');
+   if(fire)label('F',x+4,815,13,c,16);
+   if(breach)label('B',x+23,815,13,'#dfbb78',16);
+  });
+  label('FIRE '+d.ship.fires.length+'   BREACH '+d.ship.breaches.length,597,839,15,d.ship.fires.length||d.ship.breaches.length?'#e4ad80':light,410);
+  // Static warning lighting only, no animated flash or fabricated room damage.
+  if(d.ship.fires.length||d.ship.breaches.length){glow(215,190,180,'#c8683840');glow(1385,190,180,'#c8683840');}
  }
  // Distinct editorial inserts. Marks and displays are illustrative, never invented evidence.
  if(d.art.shot==='detail'){
