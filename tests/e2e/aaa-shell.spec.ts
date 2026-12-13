@@ -56,7 +56,7 @@ for (const v of [{width:1757,height:782,textSize:22},{width:1440,height:900,text
 for (const v of [{width:1366,height:620},{width:1757,height:763}]) {
  test('AAA desktop encounter theatre and title '+v.width,async({page})=>{
  await page.setViewportSize(v);
- await seedSettings(page,{textSize:22,graphicsEnabled:true});
+ await seedSettings(page,{textSize:26,graphicsEnabled:true});
  let state=newGame({seed:42,difficulty:'standard'});
  state.narrative.push('opening');
  for(const action of [{type:'JUMP',to:'kestrel'},{type:'CHOOSE',choiceId:'leave'},{type:'LEAVE'},{type:'JUMP',to:'tamsin'}] as const){
@@ -70,7 +70,7 @@ for (const v of [{width:1366,height:620},{width:1757,height:763}]) {
  await expect(page.locator('.expedition-summary')).toBeVisible();
  await test.info().attach('zoomed-title',{body:await page.screenshot(),contentType:'image/png'});
  await twoSwitch(page,'title-continue');
- if(v.height>=650){
+ if(v.height>=561){
    await expect(page.locator('#layout')).toHaveClass(/\bencounter-theatre\b/);
    await expect(page.locator('.topbar,.panel,.vs-head')).toHaveCount(0);
    await expect(page.locator('.theatre-visual')).toBeVisible();
@@ -128,7 +128,7 @@ test('AAA desktop title and bridge composition with graphics disabled retains re
 
 test('Named encounter speaker uses the original crew portrait',async({page})=>{
  await page.setViewportSize({width:1757,height:763});
- await seedSettings(page,{textSize:22,graphicsEnabled:true});
+ await seedSettings(page,{textSize:26,graphicsEnabled:true});
  const state=newGame({seed:42,difficulty:'standard'});
  state.narrative.push('opening');
  const result=resolve(state,{type:'JUMP',to:'kestrel'});
