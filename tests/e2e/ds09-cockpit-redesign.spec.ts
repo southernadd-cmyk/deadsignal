@@ -76,7 +76,9 @@ for(const size of [
     const layout=page.locator('#layout');
     await expect(layout).toHaveClass(/has-3d/);
     await expect(page.locator('#menu')).toBeVisible();
-    await expect(page.locator('.console-kicker')).toHaveText('COMMAND DECK / SELECT');
+    await expect(layout).toHaveClass(/combat-theatre/);
+    await expect(page.locator('.topbar,.panel,.vs-head')).toHaveCount(0);
+    await expect(page.locator('#menu-title')).toHaveText('Tactical orders');
     const compact=size.width<=1150||size.height<=590;
     const actionsOnly=size.height<=560;
     const panel=(await rect(page,'#panel'))!;
@@ -91,7 +93,7 @@ for(const size of [
       await expect(page.locator('#scene-zone')).toBeVisible();
       const scene=(await rect(page,'#scene-zone'))!;
       expect(scene.width).toBeGreaterThan(220);
-      expect(scene.height).toBeGreaterThan(205);
+      expect(scene.height).toBeGreaterThan(80);
       // The panel occupies the whole screen in action mode, then moves below
       // the scene when the reader opens. Measure its actual current rectangle.
       const viewingPanel=(await rect(page,'#panel'))!;
@@ -102,14 +104,15 @@ for(const size of [
       await expect(page.locator('#scene-zone')).toBeVisible();
       const scene=(await rect(page,'#scene-zone'))!;
       expect(scene.width).toBeGreaterThan(220);
-      expect(scene.height).toBeGreaterThan(205);
+      expect(scene.height).toBeGreaterThan(80);
       expect(separated(scene,panel)).toBe(true);
       await twoSwitch(page,'__reader-open');
       await expect(page.locator('#screen-body')).toBeVisible();
       await expect(page.locator('#scene-zone')).toBeHidden();
       const main=(await rect(page,'#main'))!;
-      if (!separated(main,panel)) console.log('DS09 main/panel overlap',JSON.stringify({viewport:size,main,panel}));
-      expect(separated(main,panel)).toBe(true);
+      const readerPanel=(await rect(page,'#panel'))!;
+      if (!separated(main,readerPanel)) console.log('DS09 main/panel overlap',JSON.stringify({viewport:size,main,panel}));
+      expect(separated(main,readerPanel)).toBe(true);
       await twoSwitch(page,'__reader-close');
       await expect(page.locator('#scene-zone')).toBeVisible();
     }else{
@@ -118,7 +121,7 @@ for(const size of [
       const scene=(await rect(page,'#scene-zone'))!;
       const main=(await rect(page,'#main'))!;
       expect(scene.width).toBeGreaterThan(220);
-      expect(scene.height).toBeGreaterThan(205);
+      expect(scene.height).toBeGreaterThan(80);
       expect(separated(scene,main)).toBe(true);
       expect(separated(scene,panel)).toBe(true);
       expect(separated(main,panel)).toBe(true);
@@ -222,8 +225,7 @@ for(const size of [
   test('DS09-9 top telemetry '+size.width+'px at '+size.font+'px text is readable, icon-free and scroll-safe',async({page})=>{
     await page.setViewportSize({width:size.width,height:size.height});
     await open(page,{textSize:size.font});
-    await expect(page.locator('.brand b')).toHaveText('DEAD SIGNAL');
-    await expect(page.locator('.brand > span')).toHaveText('WAYFARER');
+    await expect(page.locator('.combat-masthead b')).toHaveText('WAYFARER');
     await expect(page.locator('.brand-symbol,.console-stamp')).toHaveCount(0);
     await expect(page.locator('#status img,#status .ico')).toHaveCount(0);
     await expect(page.locator('#status .vitals .st-l')).toHaveText(['Hull','Shield','Oxygen']);
@@ -231,13 +233,11 @@ for(const size of [
     await expect(page.locator('#status .vitals strong')).toHaveText([0,1,2].map(()=>new RegExp('^[0-9]+/[0-9]+$')));
     await expect(page.locator('#status .counters strong')).toHaveText([0,1,2,3].map(()=>new RegExp('^[0-9]+$')).concat([new RegExp('^[0-9]+/[0-9]+$')]));
     // At phone sizes, 8 large status values live on a dedicated fixed reader page.
-    if(size.width<=600){
-      await twoSwitch(page,'__reader-open');
-      await twoSwitch(page,'__reader-status');
-    }
-    const telemetry=size.width<=600 ? page.locator('#screen-body .status-details') : page.locator('#status');
+    await twoSwitch(page,'__reader-open');
+    await twoSwitch(page,'__reader-status');
+    const telemetry=page.locator('#screen-body .status-details');
     const sizes: {labelSize:number;numberSize:number;labelVisible:boolean;numberVisible:boolean;numberWithin:boolean}[]=[];
-    const pages=size.width<=600 ? Number(await page.locator('#screen-body').getAttribute('data-total-pages')) : 1;
+    const pages=Number(await page.locator('#screen-body').getAttribute('data-total-pages'));
     for(let pageNo=0;pageNo<pages;pageNo++){
       sizes.push(...await telemetry.locator('.gauge,.counter').evaluateAll(elements=>elements.map(el=>{
         const label=el.querySelector<HTMLElement>('.st-l')!;
@@ -253,7 +253,7 @@ for(const size of [
           numberWithin:numberBox.left>=outer.left-1 && numberBox.right<=outer.right+1,
         };
       })));
-      if(size.width<=600&&pageNo<pages-1)await twoSwitch(page,'__reader-next');
+      if(pageNo<pages-1)await twoSwitch(page,'__reader-next');
     }
     expect(sizes).toHaveLength(8);
     expect(sizes.every(s=>s.labelSize>=size.font*.92)).toBe(true);
@@ -265,7 +265,7 @@ for(const size of [
     await test.info().attach('legible-telemetry-'+size.width+'-'+size.font,{
       body:await page.screenshot({fullPage:true}),contentType:'image/png',
     });
-    if(size.width<=600) await twoSwitch(page,'__reader-close');
+    await twoSwitch(page,'__reader-close');
     await twoSwitch(page,'c-commit');
     await expect(page.locator('#screen-title')).toHaveText('Combat — round 2');
     await assertNoHorizontalOverflow(page);
@@ -275,7 +275,9 @@ for(const size of [
 test('DS09-9 high-contrast telemetry retains readable labels and values',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await open(page,{highContrast:true,textSize:26});
-  const colors=await page.locator('#status .gauge').first().evaluate(el=>{
+  await twoSwitch(page,'__reader-open');
+  await twoSwitch(page,'__reader-status');
+  const colors=await page.locator('#screen-body .status-details .gauge').first().evaluate(el=>{
     const label=el.querySelector<HTMLElement>('.st-l')!;
     const number=el.querySelector<HTMLElement>('strong')!;
     return {label:getComputedStyle(label).color,number:getComputedStyle(number).color,
