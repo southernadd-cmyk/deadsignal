@@ -294,7 +294,7 @@ export class App {
     const journal = view.id === 'game-journal' && !this.readerActive;
     const engineering = view.id === 'game-ship' && !this.readerActive;
     const crew = (view.id === 'game-crew' || view.id === 'crew-talk') && !this.readerActive;
-    const use = !!view.theatre && !this.readerActive && window.innerWidth >= 1101 && window.innerHeight >= 561;
+    const use = !!view.theatre && !this.readerActive && ((window.innerWidth >= 1101 && window.innerHeight >= 561) || (!!view.theatre.cinematic && this.settings.graphicsEnabled && window.innerWidth >= 900 && window.innerHeight >= 700));
     if (!this.legacyLayout || !this.stageElement) return false;
     if (use && !this.theatreLayout) this.theatreLayout = createEncounterTheatre();
     if (title && !this.titleLayout) this.titleLayout = createTitleTheatre();
