@@ -36,10 +36,25 @@ const builders={
 const descriptor=builders[scene](),focused=state==='park'?null:cards.find(c=>!c.disabled)?.id??null;
 document.querySelector('h1').textContent=scene==='debrief'?ending.title:'['+scene[0].toUpperCase()+scene.slice(1)+']';
 document.querySelector('#context p').textContent=scene==='combat'?'[Enemy intent: reactor]':'[Presentation fixture — not live game text]';
-document.querySelector('#status').textContent=state==='park'?'Parked':state==='brake'?'Paused':'';
+const status=document.querySelector('#status');status.textContent=state==='park'?'Parked':state==='brake'?'Paused':'';status.hidden=!status.textContent;
 const row=document.querySelector('#cards');row.style.setProperty('--count',cards.length);
 for(const [i,c] of cards.entries()){const el=document.createElement('div');el.className='card'+(c.disabled?' disabled':'')+(c.id===focused?' focus'+(state==='brake'?' brake':''):'');const strong=document.createElement('strong');strong.textContent=(c.id===focused?'▶ ':'')+(i+1)+'. '+c.label;const small=document.createElement('small');small.textContent=c.disabled?'[Unavailable reason]':'[Summary]';el.append(strong,small);row.append(el);}
 document.querySelector('#detail').textContent=focused?'[Focused action description]':'[No selected action]';
-const stage=P.createStage(zone.querySelector('canvas'),null,{reducedMotion:true,highContrast:hc,safeArea:bp==='narrow'?{left:.06,right:.94,top:.09,bottom:.91}:{left:.08,right:.92,top:.23,bottom:.93},onFocus(f){chip.hidden=!f?.position;if(f?.position){chip.textContent=f.label;chip.style.left=f.position.x*100+'%';chip.style.top=f.position.y*100+'%';}}});
+const leader=document.querySelector('#focus-leader'),line=leader.querySelector('line');
+function placeFocus(f){
+ chip.hidden=leader.hidden=!f?.position;
+ if(!f?.position)return;
+ chip.textContent=f.label;
+ const w=zone.clientWidth,h=zone.clientHeight,px=f.position.x*w,py=f.position.y*h;
+ // Use an empty edge band, not the mesh center. The leader preserves the connection.
+ const x=Math.max(8,Math.min(w-chip.offsetWidth-8,px-chip.offsetWidth/2));
+ const y=py<h*.5?Math.max(0,h-chip.offsetHeight-6):6;
+ chip.style.left=x+'px';chip.style.top=y+'px';
+ leader.setAttribute('viewBox','0 0 '+w+' '+h);
+ line.setAttribute('x1',String(px));line.setAttribute('y1',String(py));
+ line.setAttribute('x2',String(x+chip.offsetWidth/2));line.setAttribute('y2',String(y>py?y:y+chip.offsetHeight));
+}
+const stage=P.createStage(zone.querySelector('canvas'),null,{reducedMotion:true,highContrast:hc,safeArea:{left:.06,right:.94,top:.15,bottom:.85},onFocus:placeFocus});
 stage.setBreakpoint(bp);stage.resize(zone.clientWidth,zone.clientHeight);stage.setScene(descriptor);stage.setFocus(focused);
+if(bp==='narrow')row.querySelector('.focus')?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
 window.review={backend:stage.backend,scene,focused,exportPNG:async()=>{const b=await stage.renderStatic();return await new Promise((resolve,reject)=>{const f=new FileReader();f.onload=()=>resolve(f.result);f.onerror=reject;f.readAsDataURL(b);});}};
