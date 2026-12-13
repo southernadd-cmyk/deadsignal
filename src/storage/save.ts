@@ -3,6 +3,7 @@
  * `last known good`. Every write validates first; a corrupt current save is never
  * wiped silently — the player is offered the last good copy or an export.
  */
+import { freshNarrativeState } from '../engine/storyHistory';
 import { freshEquipment } from '../engine/equipment';
 import { SCHEMA_VERSION, type GameState } from '../engine/types';
 import { deepValidate } from './validate';
@@ -120,6 +121,10 @@ export function migrate(s: GameState): GameState {
     // 12 → 13 (DS08-4): no narrative01 lines played yet.
     s.narrative ??= [];
     s.schemaVersion = 13;
+  }
+  if (s.schemaVersion < 14) {
+    s.storyHistory = freshNarrativeState('migrated');
+    s.schemaVersion = 14;
   }
   return s;
 }
