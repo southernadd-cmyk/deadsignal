@@ -83,8 +83,8 @@ html{scroll-behavior:auto}
 html.hc .reader-sheet{background:#000;color:#fff}
 html.reduce-motion .panel .act{transition:none}
 .layout[data-display='log']>.scene-zone,.layout[data-display='status']>.scene-zone{display:none!important}
-.layout[data-display='scene']>.main,.layout[data-display='actions']>.main{display:none!important}
-.layout[data-display='scene']{grid-template-areas:'top top' 'scene scene' 'panel panel'}
+.layout[data-display='actions']>.main{display:none!important}
+.layout[data-display='scene']{grid-template-areas:'top top' 'scene main' 'panel panel'}
 .layout[data-display='log'],.layout[data-display='status']{
   grid-template-areas:'top top' 'main main' 'panel panel'}
 /* Modal choices have the same >=64px target contract as ordinary choices. */
