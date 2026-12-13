@@ -41,12 +41,18 @@ export function paintCharacterMontage(ctx:CanvasRenderingContext2D,doc:Document,
   const scale=Math.max(w/img.naturalWidth,h/img.naturalHeight);
   // Preserve original identity and facial proportions, no generated replacement face.
   g.drawImage(img,(w-img.naturalWidth*scale)/2,0,img.naturalWidth*scale,img.naturalHeight*scale);
-  g.globalCompositeOperation='source-atop';g.globalAlpha=highContrast?0:.14;g.fillStyle=tints[palette];g.fillRect(0,0,w,h);
+  // Match local palette and directional light while retaining the packaged face.
+  g.globalCompositeOperation='source-atop';g.globalAlpha=highContrast?0:.22;g.fillStyle=tints[palette];g.fillRect(0,0,w,h);
+  if(!highContrast){
+   const lighting=g.createLinearGradient(0,0,w,h*.7);
+   lighting.addColorStop(0,'rgba(190,215,225,.18)');lighting.addColorStop(.48,'transparent');lighting.addColorStop(1,'rgba(4,9,17,.48)');
+   g.globalAlpha=1;g.fillStyle=lighting;g.fillRect(0,0,w,h);
+  }
   g.globalAlpha=1;g.globalCompositeOperation='destination-in';
-  const feather=g.createRadialGradient(w*.5,h*.38,w*.18,w*.5,h*.43,w*.66);
-  feather.addColorStop(0,'#fff');feather.addColorStop(.48,'#fff');feather.addColorStop(1,'transparent');
+  const feather=g.createRadialGradient(w*.5,h*.37,w*.13,w*.5,h*.40,w*.62);
+  feather.addColorStop(0,'#fff');feather.addColorStop(.42,'#fff');feather.addColorStop(.78,'rgba(255,255,255,.48)');feather.addColorStop(1,'transparent');
   g.fillStyle=feather;g.fillRect(0,0,w,h);
-  const bottom=g.createLinearGradient(0,0,0,h);bottom.addColorStop(0,'#fff');bottom.addColorStop(.68,'#fff');bottom.addColorStop(1,'transparent');
+  const bottom=g.createLinearGradient(0,0,0,h);bottom.addColorStop(0,'#fff');bottom.addColorStop(.56,'#fff');bottom.addColorStop(.83,'rgba(255,255,255,.36)');bottom.addColorStop(1,'transparent');
   g.fillStyle=bottom;g.fillRect(0,0,w,h);
   ctx.save();ctx.globalAlpha=p.status==='down'?.72:p.opacity;ctx.drawImage(layer,r.x,r.y,r.width,r.height);ctx.restore();
   layer.width=1;layer.height=1;
