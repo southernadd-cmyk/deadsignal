@@ -108,6 +108,36 @@ export function paintEnvironment(ctx:CanvasRenderingContext2D,d:CinematicDescrip
   break;
  }
  }
+ // Insert shots: a physical object fills the frame instead of a row of faces.
+ if(d.art.shot==='detail'){
+  const motif=d.art.motif;
+  ctx.fillStyle='#071019b8';ctx.fillRect(0,0,1600,900);
+  poly([[150,790],[400,310],[1200,310],[1450,790],[1450,900],[150,900]],gradient(0,310,0,900,mid,dark));
+  const paper=/letter|manifest|book|ledger|instructions|contract|records/.test(motif);
+  if(paper){
+   ctx.save();ctx.translate(800,530);ctx.rotate(-.09);
+   rect(-265,-192,550,380,'#080a10');
+   poly([[-280,-205],[240,-205],[280,-165],[280,175],[-280,175]],gradient(0,-205,0,175,'#e9dbc0','#a79576'));
+   poly([[240,-205],[240,-165],[280,-165]],'#9b8869');
+   for(let i=0;i<10;i++)line([[-218,-130+i*26],[180-(i%3)*45,-130+i*26]],'#655e50',i===0?5:3);
+   // Abstract marks only: no invented names, count, signature or evidence.
+   ctx.restore();
+  }else if(/assembly|mount|hardware/.test(motif)){
+   panel(440,310,720,300);
+   for(let i=0;i<6;i++){const x=485+i*110;rect(x,360,90,200,dark);for(let j=0;j<8;j++)line([[x+8,375+j*21],[x+82,375+j*21]],mid,4);}
+   line([[480,335],[1120,335]],light,7);
+  }else{
+   panel(420,285,760,370);rect(450,315,700,225,'#07151e');
+   const isController=d.art.set==='controller';
+   if(isController){
+    for(let i=0;i<3;i++){const x=570+i*230;const c=d.indexDisabled?'#9b7774':i<d.links?light:'#8c826f';rect(x-70,380,140,65,c);glow(x,410,100,c+'38');}
+   }else{
+    for(let i=0;i<6;i++)line([[490,345+i*29],[730+(i%3)*100,345+i*29]],mid,4);
+   }
+   for(let i=0;i<5;i++)rect(475+i*140,575,100,34,i===4&&motif.includes('stop')?'#ab7969':metal);
+  }
+  glow(800,350,520,light+'25');
+ }
  // Shot-dependent optical emphasis, without cropping away the story props.
  const focal=d.art.shot==='detail'?[800,345,360]:d.art.shot==='portrait'?[800,420,480]:[850,300,650];
  glow(focal[0],focal[1],focal[2],light+'18');
