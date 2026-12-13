@@ -20,6 +20,7 @@ import { ScanController } from '../access/scanner';
 import { SpeechController } from '../access/speech';
 import { type Settings, loadSettings, saveSettings, sanitizeSettings, describeKeys } from '../storage/settings';
 import { esc } from './html';
+import { syncAaaShell } from './aaa-shell';
 import type { Sfx } from './sfx';
 import { ArtAudio } from './audio';
 import { PresentationHost } from './presentation3d-host';
@@ -346,6 +347,7 @@ export class App {
       // presentation-only screen refresh changes the backing markup.
       if (!this.readerActive) this.textPage = 0;
     }
+    syncAaaShell(this.els.layout, view.id, this.readerActive);
     this.els.body.setAttribute('aria-label', this.displayMode === 'status' ? 'Ship resources and condition' : 'Mission text');
     if (this.readerActive) {
       // The reading station is the authoritative paginated, fully navigable

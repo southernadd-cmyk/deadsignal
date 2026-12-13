@@ -1,0 +1,41 @@
+import {expect,test} from '@playwright/test';
+import {seedSettings,twoSwitch} from './helpers';
+import {newGame} from '../../src/engine/game';
+import {wrap} from '../../src/storage/save';
+
+for (const v of [{width:1757,height:782,textSize:22},{width:1440,height:900,textSize:18}]) {
+ test('AAA desktop title and bridge composition '+v.width,async({page})=>{
+  await page.setViewportSize({width:v.width,height:v.height});
+  await seedSettings(page,{textSize:v.textSize,graphicsEnabled:true});
+  const s=newGame({seed:42,difficulty:'standard'});
+  s.narrative.push('opening');
+  await page.addInitScript(raw=>localStorage.setItem('deadsignal.save.expedition.current',raw),wrap(s));
+  await page.goto('./');
+  await expect(page.locator('#layout')).toHaveClass(/aaa-title/);
+  await expect(page.locator('.title-logo')).toBeVisible();
+  await test.info().attach('AAA-title-'+v.width,{body:await page.screenshot(),contentType:'image/png'});
+  await twoSwitch(page,'title-continue');
+  await expect(page.locator('#layout')).toHaveClass(/aaa-shell/);
+  await expect(page.locator('#screen-body .goal')).toBeVisible();
+  await expect(page.locator('.goal')).toHaveCount(1);
+  const g=await page.evaluate(()=>{
+   const box=(s:string)=>document.querySelector(s)!.getBoundingClientRect();
+   const top=box('.topbar'),scene=box('#scene-zone'),panel=box('#panel'),brand=box('.brand');
+   return {top:top.height,scene:scene.height,panel:panel.height,brand:brand.width,viewport:innerHeight,width:innerWidth,
+    targets:[...document.querySelectorAll('#menu .act')].map(x=>x.getBoundingClientRect().height)};
+  });
+  expect(g.brand).toBeGreaterThan(g.width*.8);
+  expect(g.top).toBeLessThan(g.viewport*.26);
+  expect(g.scene).toBeGreaterThan(g.viewport*.38);
+  expect(g.panel).toBeLessThan(g.viewport*.36);
+  expect(g.targets.every(h=>h>=64)).toBe(true);
+  await test.info().attach('AAA-bridge-'+v.width,{body:await page.screenshot(),contentType:'image/png'});
+  await twoSwitch(page,'br-nav');
+  await expect(page.locator('#screen-body .where')).toBeVisible();
+  await expect(page.locator('.where')).toHaveCount(1);
+  await test.info().attach('AAA-navigation-'+v.width,{body:await page.screenshot(),contentType:'image/png'});
+  await twoSwitch(page,'__reader-open');
+  await expect(page.locator('#layout')).not.toHaveClass(/aaa-shell/);
+  await expect(page.locator('.reader-sheet')).toBeVisible();
+ });
+}
