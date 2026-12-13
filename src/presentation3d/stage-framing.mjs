@@ -7,6 +7,8 @@ function rotate(v,[x,y,z]){
  return [c*e*v[0]-c*f*v[1]+d*v[2],(a*f+b*e*d)*v[0]+(a*e-b*f*d)*v[1]-b*c*v[2],(b*f-a*e*d)*v[0]+(b*e+a*f*d)*v[1]+a*c*v[2]];
 }
 export function framingObject(scene,o){
+ if(scene.composition==='crew')return o.name.startsWith('crew:');
+ if(scene.composition==='dock'&&o.name==='station-berth')return false;
  if(scene.jump)return o.name==='Wayfarer';
  if(scene.combat?.compiled)return o.name==='player'||o.name==='enemy';
  return !/^(distant planet|charted routes|streak |ui3d-focus-ring)/.test(o.name);

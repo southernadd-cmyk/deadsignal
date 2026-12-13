@@ -1,0 +1,5 @@
+# H3C scene clarity
+
+Presentation-only improvements: enlarge known chart contacts and add a crossed-bar shape to actually unavailable offered routes; fit crew framing to living figures rather than a fixed oversized deck, and size the deck to the supplied roster; prioritise the actionable dock berth instead of the large background station, with enlarged cargo props. High contrast uses four grayscale material classes and flat face distinctions baked from local normals; emission is flat, no glow or texture is added. Focus remains independently amber/yellow. No game text, cost, crew membership or route availability changed.
+
+These are candidate improvements, not visual acceptance. Capture the full matrix and inspect for clipping of background geometry, oversized marker overlaps, and readable crew silhouettes. Navigation labels and other semantic descriptions remain host-owned.
