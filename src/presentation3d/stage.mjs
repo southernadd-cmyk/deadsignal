@@ -6,11 +6,13 @@ import {createSoftwareRenderer} from './software-renderer.mjs';
 import {combatEffectGeometry} from './geometry.mjs';
 import {sampleCombat} from './combat-replay.mjs';
 import {sampleJump} from './navigation.mjs';
+import {sampleTitleIdle} from './title-bridge.mjs';
 const qualities=['Auto','High','Standard','Low'],breakpoints=['wide','medium','narrow'];
 const copy=x=>structuredClone(x);
 const pose=o=>({position:o.position.slice(),rotation:o.rotation.slice(),scale:o.scale});
-const duration=s=>s?.jump?.duration??s?.combat?.compiled?.duration??0;
-const frame=(s,t)=>s.jump?sampleJump(s,t):s.combat?.compiled?.beats?.length?sampleCombat(s,t):null;
+const duration=s=>s?.idleMotion==='title'?Infinity:s?.jump?.duration??s?.combat?.compiled?.duration??0;
+const finalTime=s=>s?.idleMotion==='title'?0:duration(s);
+const frame=(s,t)=>s.idleMotion==='title'?{transforms:sampleTitleIdle(s,t)}:s.jump?sampleJump(s,t):s.combat?.compiled?.beats?.length?sampleCombat(s,t):null;
 const hostOf=c=>c.ownerDocument;
 function ringFor(object,highContrast){
  let radius=0;
@@ -94,12 +96,12 @@ export function createStageCore(canvas,options={},factories=[]){
  }
  function visibility(){stop();if(!doc?.hidden){transforms();schedule();}}
  doc?.addEventListener('visibilitychange',visibility);
- function setScene(s){if(disposed)return;stop();source=copy(s);focus=null;elapsed=reduced?duration(source):0;rebuild();schedule();}
+ function setScene(s){if(disposed)return;stop();source=copy(s);focus=null;elapsed=reduced?finalTime(source):0;rebuild();schedule();}
  function setFocus(id){if(disposed)return;const next=typeof id==='string'&&source&&Object.hasOwn(source.focusTargets??{},id)&&source.objects.some(o=>o.name===source.focusTargets[id].object)?id:null;
   if(next===focus)return;focus=next;rebuild();}
  function setBreakpoint(v){if(!breakpoints.includes(v))throw Error('Invalid breakpoint');if(disposed)return;bp=v;if(source){renderer.setCamera(camera(),false);transforms();}}
  function setQuality(v){if(!qualities.includes(v))throw Error('Invalid quality');if(disposed||v===quality)return;quality=v;rebuild();}
- function setReducedMotion(v){if(disposed)return;reduced=!!v;stop();if(reduced)elapsed=duration(source);transforms();schedule();}
+ function setReducedMotion(v){if(disposed)return;reduced=!!v;stop();if(reduced)elapsed=finalTime(source);transforms();schedule();}
  function setHighContrast(v){if(disposed||hc===!!v)return;hc=!!v;rebuild();}
  function resize(w,h){if(!Number.isFinite(w)||!Number.isFinite(h)||w<1||h<1)throw Error('Invalid stage size');if(disposed)return;width=w;height=h;const c=renderer.canvas;if(c.style){c.style.width=w+'px';c.style.height=h+'px';}transforms();}
  async function renderStatic(){
@@ -109,7 +111,7 @@ export function createStageCore(canvas,options={},factories=[]){
   const c=doc.createElement('canvas'),h=Math.max(1,Math.round(1600*(height||900)/(width||1600)));
   Object.defineProperties(c,{clientWidth:{value:1600},clientHeight:{value:h}});
   const r=createSoftwareRenderer(c);
-  try{r.setScene(shown);r.setCamera(camera(),false);const f=frame(source,duration(source));if(f){const ts=f.transforms;if(ring!==null)ts.push(pose(shown.objects[ring]));r.setTransforms(ts);}else r.draw();
+  try{r.setScene(shown);r.setCamera(camera(),false);const f=frame(source,finalTime(source));if(f){const ts=f.transforms;if(ring!==null)ts.push(pose(shown.objects[ring]));r.setTransforms(ts);}else r.draw();
    return await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('PNG export failed')),'image/png'));
   }finally{r.dispose();}
  }

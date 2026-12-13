@@ -20,3 +20,5 @@ export {WEAPON_STYLES,buildWeaponEffect,buildWearEffect,wearLevel,impactRecoil} 
 export {createCombatPlaybackClock,combatFrameIntervalMs,MAX_REPLAY_FRAME_DELTA_MS} from './replay-timing.mjs';
 
 export {createStage} from './stage.mjs';
+
+export {createTitleStage,createBridgeStage,sampleTitleIdle} from './title-bridge.mjs';
