@@ -1,0 +1,65 @@
+import { expect, test, type Page } from '@playwright/test';
+import { newGame } from '../../src/engine/game';
+import { wrap } from '../../src/storage/save';
+import { seedSettings, twoSwitch } from './helpers';
+
+async function inspect(page: Page, name: string) {
+  const result = await page.evaluate(() => {
+    const panel = document.querySelector('#panel')!.getBoundingClientRect();
+    const commands = [...document.querySelectorAll<HTMLElement>('#menu [data-scan], #scanbar [data-scan]')].map(el => {
+      const r = el.getBoundingClientRect();
+      const label = el.querySelector('.act-label')!.getBoundingClientRect();
+      return { id: el.dataset.id, inPanel: r.width > 0 && r.height > 0 &&
+        r.left >= panel.left-2 && r.right <= panel.right+2 &&
+        r.top >= panel.top-2 && r.bottom <= Math.min(panel.bottom,innerHeight)+2,
+        labelFits: label.left >= r.left-2 && label.right <= r.right+2 &&
+          label.top >= r.top-2 && label.bottom <= r.bottom+2 };
+    });
+    return { commands, rootWidth:document.documentElement.scrollWidth,
+      rootHeight:document.documentElement.scrollHeight,
+      viewportWidth:innerWidth, viewportHeight:innerHeight };
+  });
+  await test.info().attach(name,{body:await page.screenshot(),contentType:'image/png'});
+  expect(result.rootWidth).toBeLessThanOrEqual(result.viewportWidth+2);
+  expect(result.rootHeight).toBeLessThanOrEqual(result.viewportHeight+2);
+  expect(result.commands.length).toBeGreaterThan(0);
+  expect(result.commands.every(c=>c.inPanel && c.labelFits),JSON.stringify({name,...result})).toBe(true);
+}
+
+for (const v of [{width:1440,height:900,textSize:18},{width:1024,height:768,textSize:22},{width:390,height:844,textSize:18},{width:360,height:740,textSize:26}]) {
+  test('DSUI08 operational screens '+v.width+' / '+v.textSize,async({page})=>{
+    await page.setViewportSize({width:v.width,height:v.height});
+    await seedSettings(page,{textSize:v.textSize,graphicsEnabled:true});
+    await page.addInitScript(save=>localStorage.setItem('deadsignal.save.expedition.current',save),wrap(newGame({seed:42,difficulty:'standard'})));
+    const errors:string[]=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    await page.goto('./');
+    await twoSwitch(page,'title-continue');
+    await expect(page.locator('#layout')).toHaveAttribute('data-screen','game-bridge');
+    const save=await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'));
+    await inspect(page,'bridge');
+    for(const [id,screen] of [['br-nav','game-nav'],['br-ship','game-ship'],['br-crew','game-crew'],['br-journal','game-journal']]){
+      await twoSwitch(page,id);
+      await expect(page.locator('#layout')).toHaveAttribute('data-screen',screen);
+      await inspect(page,screen);
+      await twoSwitch(page,'__reader-open');
+      await expect(page.locator('.reader-sheet')).toBeVisible();
+      expect(await page.locator('.reader-sheet').evaluate(el=>el.scrollHeight<=el.clientHeight+2)).toBe(true);
+      await inspect(page,screen+'-reader');
+      await twoSwitch(page,'__reader-close');
+      await twoSwitch(page,'back-main');
+    }
+    await twoSwitch(page,'br-pause');
+    await twoSwitch(page,'pa-settings');
+    await inspect(page,'settings');
+    await twoSwitch(page,'set-g-controls');
+    await twoSwitch(page,'set-test');
+    await inspect(page,'switch-test');
+    await twoSwitch(page,'test-back');
+    await twoSwitch(page,'set-back');
+    await twoSwitch(page,'pa-resume');
+    await expect(page.locator('#layout')).toHaveAttribute('data-screen','game-bridge');
+    expect(await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'))).toBe(save);
+    expect(errors).toEqual([]);
+  });
+}
