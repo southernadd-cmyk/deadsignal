@@ -147,16 +147,53 @@ export function paintEnvironment(ctx:CanvasRenderingContext2D,d:CinematicDescrip
   ctx.restore();break;
  }
  case 'crossing':
- case 'buoy':
-  stars();windowFrame();
-  if(d.art.set==='buoy'){line([[800,230],[800,570]],mid,22);poly([[660,265],[940,265],[880,350],[720,350]],metal);line([[670,265],[930,265]],light,6);glow(800,235,90,light+'55');}
-  if(d.combat){poly([[910,310],[1100,390],[910,438],[950,390]],mid);line([[950,390],[1070,390]],light,5);}
+ case 'buoy': {
+  stars();
+  // Distant, non-interactive astronomical background, not a claimed destination.
+  glow(1120,340,490,mid+'38');
+  if(d.art.set==='buoy'){
+   ctx.save();ctx.translate(800,350);ctx.rotate(-.19);
+   hull(-175,-58,350,116);
+   line([[0,-58],[0,-195]],mid,14);
+   ctx.beginPath();ctx.ellipse(0,-195,98,28,0,0,Math.PI*2);ctx.fillStyle=metal;ctx.fill();ctx.strokeStyle=light;ctx.lineWidth=3;ctx.stroke();
+   line([[0,-195],[0,-245]],light,4);
+   for(const side of [-1,1]){
+    const x=side*220;truss(Math.min(x,side*160),-17,60,34);
+    rect(x-48,-105,96,210,'#10233c');
+    for(let i=0;i<6;i++){line([[x-48,-105+i*42],[x+48,-105+i*42]],mid,2);}
+    line([[x,-105],[x,105]],mid,2);
+   }
+   rect(-9,45,18,9,light);glow(0,50,72,light+'55');ctx.restore();
+  }else if(d.combat){
+   ctx.save();ctx.translate(945,350);ctx.rotate(-.15);hull(-130,-38,310,76);
+   poly([[-80,0],[20,-95],[90,-95],[40,0]],metal);
+   poly([[-80,0],[20,95],[90,95],[40,0]],dark);ctx.restore();
+  }
+  windowFrame();console(190,645,330,155);console(1080,645,330,155);
   break;
- case 'mine':
-  stars();planet(420,710,530);
-  poly([[0,550],[160,480],[380,560],[600,420],[780,530],[1020,440],[1300,530],[1600,390],[1600,900],[0,900]],metal);
-  for(let i=0;i<8;i++){const x=150+i*170,y=590+(i%3)*24;rect(x,y,120,100,dark);poly([[x-10,y],[x+60,y-35],[x+130,y]],mid);rect(x+18,y+22,36,12,light);glow(x+36,y+28,70,light+'40');}
+ }
+ case 'mine': {
+  stars();
+  // Airless terrain, layered silhouettes and industrial surface structures.
+  planet(370,380,300);
+  const ridge=(base:number,amp:number,c:string|CanvasGradient)=>{
+   const p:Point[]=[[0,900],[0,base]];
+   for(let x=0;x<=1600;x+=32)p.push([x,base+Math.sin(x*.006)*amp+Math.sin(x*.023)*amp*.24+(rand()-.5)*amp*.34]);
+   p.push([1600,900]);poly(p,c);
+  };
+  ridge(450,92,'#292424');ridge(540,72,gradient(0,440,0,770,mid,dark));ridge(700,35,'#17191e');
+  // Settlement modules and connecting pressure tunnels.
+  for(let i=0;i<6;i++){
+   const x=155+i*230,y=570+(i%3)*33;
+   if(i<5){rect(x+158,y+45,80,20,metal);line([[x+158,y+45],[x+238,y+45]],mid,2);}
+   hull(x,y,185,106);
+   poly([[x+14,y+106],[x+168,y+106],[x+205,y+130],[x-22,y+130]],'#0c1017');
+   for(let j=0;j<3;j++){rect(x+35+j*37,y+39,22,12,light);glow(x+46+j*37,y+45,45,light+'40');}
+  }
+  for(const x of [410,1100]){line([[x,585],[x,415]],mid,9);line([[x-42,585],[x,415],[x+42,585]],metal,6);rect(x-8,408,16,8,light);glow(x,412,55,light+'55');}
+  for(let i=0;i<420;i++){const x=rand()*1600,y=765+rand()*135;rect(x,y,1+rand()*7,1+rand()*3,i%3?metal:mid);}
   break;
+ }
  case 'archive':
   room();
   // Deep rows of physical records; no readable invented evidence.
@@ -219,7 +256,12 @@ export function paintEnvironment(ctx:CanvasRenderingContext2D,d:CinematicDescrip
   }
   console(585,600,430,155);break;
  case 'bridge': {
-  stars();windowFrame();console(210,560,440,220);console(950,560,440,220);
+  stars();windowFrame();
+  // Recessed bridge stations and practical perimeter lighting.
+  for(const side of [0,1]){const x=side?1420:180,k=side?-1:1;poly([[x,165],[x+k*75,200],[x+k*40,605],[x,655]],gradient(x,0,x+k*75,0,dark,metal));line([[x+k*65,205],[x+k*32,595]],mid,5);}
+  console(210,560,440,220);console(950,560,440,220);
+  chair(440,748,105,125);chair(1060,748,105,125);
+  line([[660,805],[940,805]],mid,3);
   // Symbolic, committed outcome only; no invented ships or completed rescue.
   const ending=d.sceneId.startsWith('return.')?d.sceneId.slice(7):'';
   const outcomes:Record<string,[string,string,number]>={
