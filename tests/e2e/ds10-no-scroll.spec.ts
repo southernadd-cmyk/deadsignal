@@ -184,3 +184,30 @@ test('DS10-1 rotating or zooming a live game changes fixed views without clippin
   await assertNoScroll(page);
   expect(await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'))).toBe(save);
 });
+
+// Benny: enlarged type is a real full-screen decision interface, not
+// smaller text or a hidden-scrolling command deck.
+test('Benny: 360px 26px decision labels are fully readable and 64px+ by switch', async ({page})=>{
+  await page.setViewportSize({width:360,height:740});
+  await open(page,{textSize:26});
+  await expect(page.locator('#layout')).toHaveAttribute('data-display','actions');
+  await expect(page.locator('#scene-zone')).toBeHidden();
+  await assertNoScroll(page);
+  const labels=await page.locator('#menu .act').evaluateAll(nodes=>nodes.map(el=>{
+    const b=el.getBoundingClientRect();
+    const text=el.querySelector<HTMLElement>('.act-text')!;
+    const label=el.querySelector<HTMLElement>('.act-label')!;
+    const box=label.getBoundingClientRect();
+    return {name:label.textContent,height:b.height,within:b.top>=0&&b.bottom<=innerHeight+1,
+      labelFits:box.bottom<=b.bottom-3&&box.top>=b.top+3,
+      textFits:text.scrollHeight<=text.clientHeight+2,
+      font:parseFloat(getComputedStyle(label).fontSize)};
+  }));
+  expect(labels.length).toBeGreaterThan(0);
+  expect(labels.every(l=>l.height>=64&&l.within&&l.labelFits&&l.textFits&&l.font>=26),JSON.stringify(labels)).toBe(true);
+  await twoSwitch(page,'__reader-open');
+  await twoSwitch(page,'__reader-scene');
+  await expect(page.locator('#scene-zone')).toBeVisible();
+  await twoSwitch(page,'__reader-close');
+  await expect(page.locator('#layout')).toHaveAttribute('data-display','actions');
+});
