@@ -705,7 +705,7 @@ export class App {
     }
     if (!this.readerActive && this.currentView?.body) {
       html += '<button type="button" class="act act-system act-small" data-id="__reader-open" data-scan>' +
-        '<span class="act-text"><span class="act-label">Read mission / status</span></span></button>';
+        '<span class="act-text"><span class="act-label">' + (this.currentView?.id === 'game-journal' ? 'Read full journal' : 'Read mission / status') + '</span></span></button>';
     }
     if (s.inputMode === 'one') {
       if (sc.paused) {
