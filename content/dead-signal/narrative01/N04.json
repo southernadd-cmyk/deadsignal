@@ -25,22 +25,22 @@
         {
           "speakerId": "mara",
           "visualDirection": "Pilot at helm glancing toward engineering",
-          "text": "Ivo, how is the drive cooling holding if I stretch this next burn by five minutes?"
+          "text": "Ivo, how's the drive cooling if I stretch this next burn by five minutes?"
         },
         {
           "speakerId": "ivo",
           "visualDirection": "Engineer checking manifold gauge",
-          "text": "Warm, not boiling. Give me a clean cooldown window after and I will sign off on it."
+          "text": "Warm, not boiling. Give me five, then a proper cooldown, and I'll sign it off."
         },
         {
           "speakerId": "mara",
           "visualDirection": "Pilot nodding at gauge",
-          "text": "Fair trade. I will cut thrust right on schedule and keep the loop easy on you."
+          "text": "I'll give you three and a cooldown."
         },
         {
           "speakerId": "ivo",
           "visualDirection": "Engineer tapping a wrench",
-          "text": "That is all I ask—clear limits instead of surprises at the last second."
+          "text": "Then you'll get a cooldown and a lecture. Your choice."
         }
       ]
     },
@@ -66,22 +66,22 @@
         {
           "speakerId": "nia",
           "visualDirection": "Gunner watching sensor range",
-          "text": "You keep the outer hatch clear, Dax, and I will keep our firing window tight so nobody panics."
+          "text": "If anyone boards, I hold the corridor and you get the crew to the lifeboats. No arguments."
         },
         {
           "speakerId": "dax",
           "visualDirection": "Security operator checking sightline",
-          "text": "Works for me. People move faster when they do not have to duck our own stray fire."
+          "text": "My call's the opposite. I hold, you get them out. You're better with the guns."
         },
         {
           "speakerId": "nia",
           "visualDirection": "Gunner adjusting target lock",
-          "text": "Agreed. Warning shots first when a haul is just trying to clear the lane."
+          "text": "That's exactly why I should be the one holding."
         },
         {
           "speakerId": "dax",
           "visualDirection": "Security operator nodding",
-          "text": "Good discipline. Nobody needs a hero turn when everyone gets out whole."
+          "text": "We'll argue about it when it happens, then. Which is the worst time. Fine."
         }
       ]
     },
@@ -107,22 +107,22 @@
         {
           "speakerId": "elias",
           "visualDirection": "Medic passing a rest log to comms",
-          "text": "Kit, if you hear any isolated outposts asking for basic medical notes, keep the wording plain."
+          "text": "Kit, if a relay crew calls in asking for medical notes, send them to me. Not the Authority clinic."
         },
         {
           "speakerId": "kit",
           "visualDirection": "Comms operator jotting notes",
-          "text": "Plain words carry farther over noisy air than big clinic jargon. I will read it straight."
+          "text": "You think the clinics are still using the protocol?"
         },
         {
           "speakerId": "elias",
           "visualDirection": "Medic half-smiling",
-          "text": "Good. Half the battle out here is letting people know someone actually answered."
+          "text": "I think I'd still be using it if nobody had stopped me."
         },
         {
           "speakerId": "kit",
           "visualDirection": "Comms operator adjusting gain",
-          "text": "Even a short reply keeps a watch from feeling forgotten."
+          "text": "Then I'll route every one of those calls to you. And I'll tell them who's asking."
         }
       ]
     },
@@ -148,22 +148,22 @@
         {
           "speakerId": "sana",
           "visualDirection": "Navigator marking a drift eddy",
-          "text": "Tomas, that debris eddy ahead looks messy, though the heavier chunks are drifting clear of the middle."
+          "text": "Look at that eddy, Tomas. The heavy pieces are all drifting clear of the middle. That's gorgeous."
         },
         {
           "speakerId": "tomas",
           "visualDirection": "Salvager squinting at the plot",
-          "text": "Means the good housings might sit right in the calm pocket if we do not rush the approach."
+          "text": "That's a relay housing in the middle of it. Foundation build. I'm not cutting into that."
         },
         {
           "speakerId": "sana",
           "visualDirection": "Navigator pencilling a line",
-          "text": "I can thread us into the pocket and give you a clean window—just do not linger past your mark."
+          "text": "It's scrap, not a ghost."
         },
         {
           "speakerId": "tomas",
           "visualDirection": "Salvager lifting his spanner",
-          "text": "You map the safe line, I will cut the clean metal and get out before the drift shifts."
+          "text": "Where I grew up, it's both. Find me a different wreck."
         }
       ]
     },
@@ -189,22 +189,22 @@
         {
           "speakerId": "lyra",
           "visualDirection": "Analyst showing a pulse trace",
-          "text": "Rafi, this interval dip lines up with a tiny bus ripple—could be sensor draw or something real in the carrier."
+          "text": "Rafi, this timing dip lines up with a ripple on our bus. Could be us, could be the carrier."
         },
         {
           "speakerId": "rafi",
           "visualDirection": "Systems operator checking breaker load",
-          "text": "Let me check the bus load first so we do not blame a real signal on a noisy relay."
+          "text": "Let me check our load first. I don't want us blaming a real signal on our own noise."
         },
         {
           "speakerId": "lyra",
           "visualDirection": "Analyst marking the log",
-          "text": "That is smart. Rule out our own ripple first, then look at what is left."
+          "text": "Thank you. Rule out ourselves first, then look at what's left."
         },
         {
           "speakerId": "rafi",
           "visualDirection": "Systems operator reading meter",
-          "text": "Steady on our end just now—so that dip is genuinely coming from outside."
+          "text": "Our end's clean. So it's out there. And Lyra, I've seen this dip before. I was there when it started."
         }
       ]
     },
@@ -230,22 +230,22 @@
         {
           "speakerId": "amara",
           "visualDirection": "Former captain speaking quietly with negotiator",
-          "text": "You keep a sharp eye on berth terms, Vesper—just make sure we do not trade away goodwill for a slightly softer fee."
+          "text": "You write very good terms, Vesper. I find myself wondering who taught you."
         },
         {
           "speakerId": "vesper",
           "visualDirection": "Negotiator folding a slate",
-          "text": "A fair deal should still let both sides walk back to the dock with their pride intact."
+          "text": "The Relay Authority did. I expect you were trained by the same institution, under a different name."
         },
         {
           "speakerId": "amara",
           "visualDirection": "Former captain nodding",
-          "text": "People remember how you treated them when the relays were down far longer than the numbers on a slip."
+          "text": "The Division. Yes. We were both taught to say a great deal while telling very little."
         },
         {
           "speakerId": "vesper",
           "visualDirection": "Negotiator agreeing",
-          "text": "Agreed. Keep the terms plain, honest and easy to live with."
+          "text": "Then let us both try saying less, and meaning all of it."
         }
       ]
     },
@@ -271,22 +271,22 @@
         {
           "speakerId": "mara",
           "visualDirection": "Pilot comparing chart notes with navigator",
-          "text": "Your drift markings caught a shift I would have had to feel through the stick, Sana."
+          "text": "Your drift markings caught a shift I'd have had to feel through the stick."
         },
         {
           "speakerId": "sana",
           "visualDirection": "Navigator smiling faintly",
-          "text": "You still fly the hull smoother than anyone I have ridden with, Mara—I just help spot the bumps early."
+          "text": "And you flew it smoother than anyone I've ridden with. Can we go closer to the edge next time?"
         },
         {
           "speakerId": "mara",
           "visualDirection": "Pilot checking bearing",
-          "text": "Good pairing. Two sets of eyes keep a small crew from taking blind turns."
+          "text": "No."
         },
         {
           "speakerId": "sana",
           "visualDirection": "Navigator nodding",
-          "text": "And honest charts stay honest when we share what we find."
+          "text": "Slightly closer?"
         }
       ]
     },
@@ -312,22 +312,22 @@
         {
           "speakerId": "ivo",
           "visualDirection": "Engineer inspecting a salvaged valve",
-          "text": "This housing has good threads, Tomas, though the seat is scored. Where did you pull it from?"
+          "text": "Good threads on this housing, but the seat's scored. Where'd you pull it from?"
         },
         {
           "speakerId": "tomas",
           "visualDirection": "Salvager leaning on his bench",
-          "text": "Old mining tender out in the drift. Knew you could lap that seat if you had the patience."
+          "text": "Old mining tender out in the drift. Figured you could lap the seat if you had the patience."
         },
         {
           "speakerId": "ivo",
           "visualDirection": "Engineer setting the part aside",
-          "text": "I do, and it beats buying overpriced scrap from a dock broker."
+          "text": "I do. Better than paying a dock broker for overpriced scrap."
         },
         {
           "speakerId": "tomas",
           "visualDirection": "Salvager nodding",
-          "text": "Good metal deserves a second shift when someone knows how to work it."
+          "text": "Good metal deserves a second shift. So do we, now I think about it."
         }
       ]
     },
@@ -353,22 +353,22 @@
         {
           "speakerId": "nia",
           "visualDirection": "Gunner speaking to former captain",
-          "text": "You gave up a whole research ship to save people once, Amara—did you ever second-guess that call?"
+          "text": "You gave up a whole research ship once. Did you ever second-guess it?"
         },
         {
           "speakerId": "amara",
           "visualDirection": "Former captain answering quietly",
-          "text": "I missed the ship for a long time, Nia, never the people who walked off it alive."
+          "text": "I missed the ship for a long time, Nia. I never missed it more than the people who walked off it alive."
         },
         {
           "speakerId": "nia",
           "visualDirection": "Gunner nodding at weapons console",
-          "text": "Same reason I walked off a contract that told us to fire on a yielding hull. Some lines are worth keeping."
+          "text": "I walked out on a contract rather than fire on a ship that was trying to surrender. People told me I was soft."
         },
         {
           "speakerId": "amara",
           "visualDirection": "Former captain offering a steady look",
-          "text": "Keep that edge focused on protecting the crew, and you will sleep fine."
+          "text": "Then we are both soft. I find I can live with the company."
         }
       ]
     },
@@ -394,22 +394,22 @@
         {
           "speakerId": "elias",
           "visualDirection": "Medic looking over Dax's shoulder",
-          "text": "You patched that scrape yourself again, Dax. Let me put a proper dressing on it before it catches."
+          "text": "You patched that scrape yourself again. Sit down. Let me dress it properly."
         },
         {
           "speakerId": "dax",
           "visualDirection": "Security operator rolling down his sleeve",
-          "text": "It is minor, Elias—others have had rougher shifts today."
+          "text": "It's nothing. Others had rougher shifts today."
         },
         {
           "speakerId": "elias",
           "visualDirection": "Medic holding out a dressing",
-          "text": "Small cuts slow down the best watch hands if they go ignored. Sit for two minutes."
+          "text": "Dax, how many of those Authority evacuations did you cover? Where did they take the crews afterwards?"
         },
         {
           "speakerId": "dax",
           "visualDirection": "Security operator giving in",
-          "text": "Alright, doc. Two minutes, then back to the perimeter."
+          "text": "Recovery stations. I never asked what that meant. You're going to tell me, aren't you."
         }
       ]
     },
@@ -435,22 +435,22 @@
         {
           "speakerId": "lyra",
           "visualDirection": "Analyst turning from waveform screen",
-          "text": "Kit, when we share what the trace actually shows, keep the notes clear of guesswork—people out here need facts they can trust."
+          "text": "It's not a message, Kit. It's a timing structure. Messages have senders."
         },
         {
           "speakerId": "kit",
           "visualDirection": "Comms operator checking broadcast log",
-          "text": "Agreed. Plain facts with no drama help stations make sensible choices."
+          "text": "Listen to it at three in the morning with the gain all the way up, then tell me nobody's sending."
         },
         {
           "speakerId": "lyra",
           "visualDirection": "Analyst nodding",
-          "text": "And where we do not know yet, we say so plainly."
+          "text": "Then I'd be telling you what I felt. That's not the same as what's there."
         },
         {
           "speakerId": "kit",
           "visualDirection": "Comms operator smiling",
-          "text": "Honest air is rare enough out here—let us keep it that way."
+          "text": "No. But it's not nothing, either."
         }
       ]
     },
@@ -476,22 +476,22 @@
         {
           "speakerId": "rafi",
           "visualDirection": "Systems operator checking a log sheet",
-          "text": "You keep backup copies of every dock slip, Vesper—does that ever feel like extra work for nothing?"
+          "text": "You keep backup copies of every dock slip. Doesn't it feel like extra work for nothing?"
         },
         {
           "speakerId": "vesper",
           "visualDirection": "Negotiator filing a copy",
-          "text": "Until a ledger goes missing at gate closure, then that extra slip is the whole reason you get fuel."
+          "text": "Until a ledger goes missing at gate closure. Then that copy is the whole reason you get fuel."
         },
         {
           "speakerId": "rafi",
           "visualDirection": "Systems operator nodding",
-          "text": "Makes sense. Checking twice now saves a mess when pressure is on."
+          "text": "Do you think anyone kept copies of the recovery station rosters?"
         },
         {
           "speakerId": "vesper",
           "visualDirection": "Negotiator encouraging",
-          "text": "Same way you check a bus before flipping the breaker, Rafi—good habit."
+          "text": "I think someone always does, Rafi. Usually the person who was told not to."
         }
       ]
     }

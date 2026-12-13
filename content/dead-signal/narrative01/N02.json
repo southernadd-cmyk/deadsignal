@@ -21,7 +21,7 @@
         {
           "speakerId": "mara",
           "visualDirection": "Portrait: Mara Venn at the helm",
-          "text": "Mara Venn, pilot, Captain. Tell me the destination, fuel margin and risk tolerance, and I will plot the cleanest course available."
+          "text": "Mara Venn, pilot. Tell me where we're going, how much fuel we can spare and how much risk you'll take. I'll find the cleanest line there is."
         }
       ]
     },
@@ -43,12 +43,12 @@
         {
           "speakerId": "mara",
           "visualDirection": "Portrait: Mara Venn reviewing course logs",
-          "text": "I flew convoy lines before the relays went down. When the reroute order came through that night, I took the lead and lost contact with the civilian hulls behind me."
+          "text": "I flew convoy lines before the silence. That night the Authority sent a reroute order. I took the lead, like I was told, and the civilian hulls behind me just stopped answering."
         },
         {
           "speakerId": "mara",
           "visualDirection": "Portrait: Mara Venn looking toward the starfield",
-          "text": "I signed on here to keep people together and make sure a change of course never costs a ship its way home."
+          "text": "I've spent a year thinking I lost them. Lately I've started wondering if I was sent the wrong way on purpose."
         }
       ]
     },
@@ -70,7 +70,7 @@
         {
           "speakerId": "mara",
           "visualDirection": "Portrait: Mara Venn rechecking a bearing",
-          "text": "I run the same bearing twice because once is never enough when I picture that empty scope. Letting go of a search still feels like leaving someone behind."
+          "text": "I run every bearing twice. Once is never enough when I can still picture that empty scope. Calling off a search feels like leaving someone behind."
         }
       ]
     },
@@ -92,7 +92,7 @@
         {
           "speakerId": "mara",
           "visualDirection": "Portrait: Mara Venn",
-          "text": "Once this voyage ends, I want charts that ordinary captains can trust without second-guessing every turn, and a quiet berth to sleep through."
+          "text": "When this is over I want charts ordinary captains can trust without second-guessing, and a quiet berth to sleep through a whole night."
         }
       ]
     },
@@ -116,7 +116,7 @@
         {
           "speakerId": "mara",
           "visualDirection": "Portrait: Mara Venn beside her chart slate",
-          "text": "That bearing is settled, Captain. Whatever comes next, I know what I did and what I am flying for now."
+          "text": "I know what happened to that convoy now. I didn't lose them. I'm the one who went back for them."
         }
       ]
     },
@@ -138,7 +138,7 @@
         {
           "speakerId": "ivo",
           "visualDirection": "Portrait: Ivo Chen wiping grease from his hands",
-          "text": "Ivo Chen, engineering, Captain. Give me spare parts, sensible power limits and five minutes before the coolant boils."
+          "text": "Ivo Chen, engineering. Give me spare parts, sensible power limits and five minutes before anything boils."
         }
       ]
     },
@@ -160,12 +160,12 @@
         {
           "speakerId": "ivo",
           "visualDirection": "Portrait: Ivo Chen holding a worn notebook",
-          "text": "I spent years keeping relay cooling loops alive for a contractor that paid in IOUs. Every fault I logged got waved off until the bill came due."
+          "text": "I kept relay cooling loops alive on an Authority contract that paid in IOUs. Six weeks before the silence, my timing readings started drifting. I filed it. Twice."
         },
         {
           "speakerId": "ivo",
           "visualDirection": "Portrait: Ivo Chen",
-          "text": "Out here, practical wrench work keeps people breathing. I want machines that hold together when nobody is fudging the maintenance sheet."
+          "text": "The reports were lost. The drift wasn't. I've still got the notebook, and I'd quite like someone to read it."
         }
       ]
     },
@@ -187,7 +187,7 @@
         {
           "speakerId": "ivo",
           "visualDirection": "Portrait: Ivo Chen rubbing his eyes",
-          "text": "I keep telling myself sleep is just another load-shedding option, right up until my hands shake on a live terminal."
+          "text": "I keep telling myself sleep is just another load I can shed. Right up until my hands shake on a live terminal."
         }
       ]
     },
@@ -209,7 +209,7 @@
         {
           "speakerId": "ivo",
           "visualDirection": "Portrait: Ivo Chen",
-          "text": "After this, I want a workshop with proper gauges, honest wages and a pump that does not rattle every third cycle."
+          "text": "Afterwards? A workshop with proper gauges, honest wages and a pump that doesn't rattle every third cycle. Is that too much to ask? Don't answer."
         }
       ]
     },
@@ -233,7 +233,7 @@
         {
           "speakerId": "ivo",
           "visualDirection": "Portrait: Ivo Chen closing his ledger",
-          "text": "The ledger is down on paper, Captain. Nobody can file those faults away under neat excuses anymore."
+          "text": "It's on the record now, with dates. Nobody gets to file my faults under 'lost' ever again."
         }
       ]
     },
@@ -255,7 +255,7 @@
         {
           "speakerId": "nia",
           "visualDirection": "Portrait: Nia Okafor at weapons control",
-          "text": "Nia Okafor, gunnery, Captain. Keep your orders clear, call targets early, and I will cover the hull."
+          "text": "Nia Okafor, gunnery. Keep your orders clear, call targets early and I'll cover the hull."
         }
       ]
     },
@@ -277,12 +277,12 @@
         {
           "speakerId": "nia",
           "visualDirection": "Portrait: Nia Okafor checking capacitor charge",
-          "text": "I ran security on freight lanes until a firm told us to fire on a transport trying to yield. I walked out rather than take that pay."
+          "text": "I ran security on freight lanes until the firm told us to fire on a transport that was trying to surrender. I walked out rather than take that pay."
         },
         {
           "speakerId": "nia",
           "visualDirection": "Portrait: Nia Okafor",
-          "text": "I stay aboard to protect this crew and keep discipline sharp without turning cruel in the process."
+          "text": "I'm here to protect this crew. I'll be hard when I have to be. I won't be cruel."
         }
       ]
     },
@@ -304,7 +304,7 @@
         {
           "speakerId": "nia",
           "visualDirection": "Portrait: Nia Okafor watching the sensor screen",
-          "text": "When a hail sounds too calm, my finger goes to the trigger anyway. I still hear trouble coming before it arrives."
+          "text": "When a hail sounds too calm my finger goes to the trigger anyway. I hear trouble coming before it's there. Sometimes it isn't there."
         }
       ]
     },
@@ -326,7 +326,7 @@
         {
           "speakerId": "nia",
           "visualDirection": "Portrait: Nia Okafor",
-          "text": "I want a stretch of space where nobody needs an armed escort just to haul food and parts between neighbours."
+          "text": "I want one stretch of space where nobody needs an armed escort to carry food to their neighbours."
         }
       ]
     },
@@ -350,7 +350,7 @@
         {
           "speakerId": "nia",
           "visualDirection": "Portrait: Nia Okafor standing down from alert",
-          "text": "That score is settled, Captain. My hands are still steady, and they belong to the ship."
+          "text": "That's settled. My hands are steady, and they belong to this ship."
         }
       ]
     },
@@ -370,7 +370,7 @@
         {
           "speakerId": "elias",
           "visualDirection": "Portrait: Elias Rook beside a medical kit",
-          "text": "I am Elias Rook. My patients have moved on, and my clinic packs light; if you have space and need steady hands, I am listening."
+          "text": "Elias Rook. I used to run a clinic. I'm trying to work out if I should be allowed to again. If you need a medic, I'm listening."
         }
       ]
     },
@@ -392,7 +392,7 @@
         {
           "speakerId": "elias",
           "visualDirection": "Portrait: Elias Rook",
-          "text": "Elias Rook aboard, Captain. Show me where the bandages and trauma packs are kept, and tell me who looks tired."
+          "text": "Elias Rook, medic. Show me where you keep the dressings, and tell me who looks tired."
         }
       ]
     },
@@ -414,12 +414,12 @@
         {
           "speakerId": "elias",
           "visualDirection": "Portrait: Elias Rook checking supply labels",
-          "text": "I ran a habitat clinic until supply ships stopped coming. Rationing medicine teaches you quickly that every person on the table has a name, not a quota."
+          "text": "After the silence the Authority sent my clinic relay crews: shaking, sleepless, saying the clocks were wrong. They gave us a treatment protocol. It worked beautifully."
         },
         {
           "speakerId": "elias",
           "visualDirection": "Portrait: Elias Rook",
-          "text": "I came with you to set up something lasting that keeps working after this run is over."
+          "text": "They stopped shaking. They stopped remembering what they'd seen. I'd like someone to tell me that was medicine. I don't think anyone can."
         }
       ]
     },
@@ -441,7 +441,7 @@
         {
           "speakerId": "elias",
           "visualDirection": "Portrait: Elias Rook looking down",
-          "text": "When a treatment falls short, I go over every step like I could have pulled more hours out of the day. That weight never quite sets down."
+          "text": "When a patient asks me what happened to them, I still tell them I don't know. That used to be true."
         }
       ]
     },
@@ -463,7 +463,7 @@
         {
           "speakerId": "elias",
           "visualDirection": "Portrait: Elias Rook",
-          "text": "I want a proper clinic room anchored somewhere real, stocked well enough that nobody has to choose who gets cared for."
+          "text": "I want a proper clinic somewhere real, where the first thing every patient gets is the truth."
         }
       ]
     },
@@ -487,7 +487,7 @@
         {
           "speakerId": "elias",
           "visualDirection": "Portrait: Elias Rook",
-          "text": "We have built something real out of crates and care, Captain. Whatever comes next, that work can stand on its own."
+          "text": "Some of them have decided what they want to remember. It was their choice this time. That's all I wanted to give back."
         }
       ]
     },
@@ -507,7 +507,7 @@
         {
           "speakerId": "sana",
           "visualDirection": "Portrait: Sana Mori holding a route slate",
-          "text": "Sana Mori. My launch is banged up, my charts are sharp, and I am looking for a berth with a captain who reads the weather."
+          "text": "Sana Mori. My launch is banged up and my charts are sharp. I hear you're going somewhere nobody's mapped. Can I come?"
         }
       ]
     },
@@ -529,7 +529,7 @@
         {
           "speakerId": "sana",
           "visualDirection": "Portrait: Sana Mori",
-          "text": "Sana Mori reporting, Captain. Point me at the drift lanes and I will read the currents before we commit a drop."
+          "text": "Sana Mori, navigator. Point me at the drift lanes and I'll read the currents before we commit."
         }
       ]
     },
@@ -551,12 +551,12 @@
         {
           "speakerId": "sana",
           "visualDirection": "Portrait: Sana Mori tracing a drift line",
-          "text": "I charted freight corridors for the Free Haulers until a broker sold a lane I had marked unsafe. Pilots paid for that markup."
+          "text": "I charted freight corridors for the Haulers for six years. Good work. Honest work. Every lane on every chart, somebody'd already flown."
         },
         {
           "speakerId": "sana",
           "visualDirection": "Portrait: Sana Mori",
-          "text": "I want open, honest charts that any ship can follow safely without paying a secret toll in hull or fuel."
+          "text": "Do you know what's past the Quiet Beyond? Nobody does. Sorry, I'm supposed to be worried about that. I am worried. I'm also delighted."
         }
       ]
     },
@@ -578,7 +578,7 @@
         {
           "speakerId": "sana",
           "visualDirection": "Portrait: Sana Mori frowning at an official beacon",
-          "text": "When an official chart looks clean, my first instinct is to doubt the stamp. Sometimes I waste good time proving a map is straight."
+          "text": "I get so excited about what's round the next bend that I forget to ask what's waiting there. Mara's very patient with me."
         }
       ]
     },
@@ -600,7 +600,7 @@
         {
           "speakerId": "sana",
           "visualDirection": "Portrait: Sana Mori",
-          "text": "I want a public set of tested lanes out there so small crews can travel in daylight without guessing what is waiting around the bend."
+          "text": "I want a public atlas of everything we found out here, tested and free, so the next small crew doesn't have to guess."
         }
       ]
     },
@@ -624,7 +624,7 @@
         {
           "speakerId": "sana",
           "visualDirection": "Portrait: Sana Mori",
-          "text": "Those lines are finally set down on my terms, Captain. No broker owns that water anymore."
+          "text": "That closed lane is charted now, reason and all. First new line on the map in a year. It's mine and it's everyone's."
         }
       ]
     },
@@ -644,7 +644,7 @@
         {
           "speakerId": "tomas",
           "visualDirection": "Portrait: Tomas Vale holding a heavy spanner",
-          "text": "Tomas Vale. Pull me out of this bind and I will earn my keep on your salvage deck, one stubborn bolt at a time."
+          "text": "Tomas Vale. Get me out of this mess and I'll earn my keep on your salvage deck, one stubborn bolt at a time."
         }
       ]
     },
@@ -666,7 +666,7 @@
         {
           "speakerId": "tomas",
           "visualDirection": "Portrait: Tomas Vale",
-          "text": "Tomas Vale aboard, Captain. Let me read the serial plates and scratches on whatever we haul in; old iron tells stories."
+          "text": "Tomas Vale, salvage. Let me read the serial plates and scratches on whatever we haul in. Old iron tells stories."
         }
       ]
     },
@@ -688,12 +688,12 @@
         {
           "speakerId": "tomas",
           "visualDirection": "Portrait: Tomas Vale testing a tool edge",
-          "text": "I worked reclamation decks on a lunar mine, learning every part by its wear marks and stamp. Most of my pay went straight into old gang debts."
+          "text": "I grew up on the reclamation decks of a Luna Korea mine. Back home, working for the Foundation's a crime. My mother taught me to spot their buildings: no name on the door."
         },
         {
           "speakerId": "tomas",
           "visualDirection": "Portrait: Tomas Vale",
-          "text": "Good salvage is my way out of that hole, so I can work for myself instead of owing tomorrow to a ledger."
+          "text": "The Relay Authority's got a very nice name. Just saying. Meanwhile, most of my pay still goes on old work-gang debts."
         }
       ]
     },
@@ -715,7 +715,7 @@
         {
           "speakerId": "tomas",
           "visualDirection": "Portrait: Tomas Vale eyeing a stack of scrap",
-          "text": "I swear a valve or housing might still come in handy long after it is eating space and patience. Letting good metal go takes practice."
+          "text": "I swear every valve might come in handy one day, long after it's eating space and patience. Letting good metal go takes practice."
         }
       ]
     },
@@ -737,7 +737,7 @@
         {
           "speakerId": "tomas",
           "visualDirection": "Portrait: Tomas Vale",
-          "text": "I want my debt cleared clean, my own bench of trusted tools, and a job where the metal I cut belongs to the work I did."
+          "text": "Debt cleared, my own bench of tools I trust, and work where the metal I cut belongs to the job I did."
         }
       ]
     },
@@ -761,7 +761,7 @@
         {
           "speakerId": "tomas",
           "visualDirection": "Portrait: Tomas Vale",
-          "text": "That old slip is settled, Captain. For the first time in years, the tools in my hand are just tools."
+          "text": "That old slip's settled. For the first time in years, the tools in my hand are just tools."
         }
       ]
     },
@@ -781,7 +781,7 @@
         {
           "speakerId": "vesper",
           "visualDirection": "Portrait: Vesper Sato holding a folded agreement",
-          "text": "Vesper Sato. Small crews need someone who reads the fine print before a dock closes its gates; if you have a berth, we can talk."
+          "text": "Vesper Sato. I read the fine print before anyone else is awake. If you have a berth, I would like to discuss it."
         }
       ]
     },
@@ -803,7 +803,7 @@
         {
           "speakerId": "vesper",
           "visualDirection": "Portrait: Vesper Sato",
-          "text": "Vesper Sato aboard, Captain. Let me hear the exact terms on the table before anyone signs away berth rights or cargo."
+          "text": "Vesper Sato, aboard. I would like to hear the exact terms before anyone signs away berth rights or cargo."
         }
       ]
     },
@@ -825,12 +825,12 @@
         {
           "speakerId": "vesper",
           "visualDirection": "Portrait: Vesper Sato checking copy logs",
-          "text": "I negotiated dock access for small shipping cooperatives until official ledgers started going missing. Private copies saved more than one crew."
+          "text": "For eight years I was the Relay Authority's liaison to small cooperatives. I wrote the statements that explained whatever they did. I was very good at it."
         },
         {
           "speakerId": "vesper",
           "visualDirection": "Portrait: Vesper Sato",
-          "text": "I am here to help make agreements stick for people who do not fly a fleet behind them."
+          "text": "When the Lattice went silent, the bulletin said fault under review. I recognised every word. I had written that phrasing myself, for other silences."
         }
       ]
     },
@@ -852,7 +852,7 @@
         {
           "speakerId": "vesper",
           "visualDirection": "Portrait: Vesper Sato pausing over a clause",
-          "text": "I have spent so long building compromises that keep a berth open that I sometimes call a truce fair when it is only expedient."
+          "text": "I have spent so long making compromises that keep a berth open that I sometimes call a truce fair when it is only convenient."
         }
       ]
     },
@@ -874,7 +874,7 @@
         {
           "speakerId": "vesper",
           "visualDirection": "Portrait: Vesper Sato",
-          "text": "I want working rules that independent captains and dock crews can rely on in plain sight, without needing a private lawyer in every hold."
+          "text": "I want rules that independent captains can rely on in plain sight. No liaisons. No statements. Just the words, meaning what they say."
         }
       ]
     },
@@ -898,7 +898,7 @@
         {
           "speakerId": "vesper",
           "visualDirection": "Portrait: Vesper Sato",
-          "text": "That missing wording is accounted for, Captain. A small crew has a firmer footing now than it did before."
+          "text": "The clause is restored, and this time I wrote it to be understood. That is a first for me."
         }
       ]
     },
@@ -918,7 +918,7 @@
         {
           "speakerId": "rafi",
           "visualDirection": "Portrait: Rafi Dalen beside a power bus panel",
-          "text": "Rafi Dalen. I kept an emergency bus running on a maintenance tender until the relief came; if you need another operator, I can help."
+          "text": "Rafi Dalen. I kept an emergency bus running on a relay tender until relief came. If you need another operator, I can help. Please check my work, though."
         }
       ]
     },
@@ -940,7 +940,7 @@
         {
           "speakerId": "rafi",
           "visualDirection": "Portrait: Rafi Dalen",
-          "text": "Rafi Dalen ready, Captain. Tell me what you want on the bus and I will check the draw before I flip a breaker."
+          "text": "Rafi Dalen, systems. Tell me what you want on the bus and I'll check the draw before I flip anything."
         }
       ]
     },
@@ -962,12 +962,12 @@
         {
           "speakerId": "rafi",
           "visualDirection": "Portrait: Rafi Dalen checking circuit loads",
-          "text": "I was junior on a relay tender when senior officers evacuated and left the emergency bus to hold. Keeping power steady taught me how fast small faults compound."
+          "text": "When the silence hit, the senior officers on my tender evacuated to a recovery station. They left me holding the emergency bus. When relief came, they walked straight past me."
         },
         {
           "speakerId": "rafi",
           "visualDirection": "Portrait: Rafi Dalen",
-          "text": "I want to earn real responsibility honestly, without bluffing when I need a second set of eyes."
+          "text": "I was just the kid on the floor with a multimeter. Everyone else who was there that night has a blank where it should be. I've still got mine. I don't know why that scares me."
         }
       ]
     },
@@ -989,7 +989,7 @@
         {
           "speakerId": "rafi",
           "visualDirection": "Portrait: Rafi Dalen looking at a schematic",
-          "text": "When I am not sure of a reading, I still catch myself trying to solve it quietly first instead of asking for a check right away."
+          "text": "When I'm not sure of a reading, I still try to fix it quietly before I ask for a check. Old habit. Nobody was there to ask."
         }
       ]
     },
@@ -1011,7 +1011,7 @@
         {
           "speakerId": "rafi",
           "visualDirection": "Portrait: Rafi Dalen",
-          "text": "I want to stand watch on a ship where careful checks are valued over guesswork, and where nobody gets abandoned on an emergency bus."
+          "text": "I want to stand watch on a ship where careful checks matter more than guesses, and where nobody gets left behind on an emergency bus."
         }
       ]
     },
@@ -1035,7 +1035,7 @@
         {
           "speakerId": "rafi",
           "visualDirection": "Portrait: Rafi Dalen",
-          "text": "We checked that through together, Captain. Knowing when to ask is part of holding the line."
+          "text": "We checked it through together. Knowing when to ask is part of holding the line. I didn't know that before."
         }
       ]
     },
@@ -1055,7 +1055,7 @@
         {
           "speakerId": "amara",
           "visualDirection": "Portrait: Amara Sol holding a log slate",
-          "text": "Amara Sol. I know what a ship and a reprimand cost; if you have a spare berth, I can offer steady counsel."
+          "text": "Amara Sol. I know what a ship costs, and what a reprimand costs. If you have a spare berth, I can offer steady counsel."
         }
       ]
     },
@@ -1077,7 +1077,7 @@
         {
           "speakerId": "amara",
           "visualDirection": "Portrait: Amara Sol",
-          "text": "Amara Sol aboard, Captain. You hold the command; I am here to help keep the people and the hull clear-eyed."
+          "text": "Amara Sol, aboard. The command is yours, Captain. I am here to help keep the people and the hull clear-eyed."
         }
       ]
     },
@@ -1099,12 +1099,12 @@
         {
           "speakerId": "amara",
           "visualDirection": "Portrait: Amara Sol",
-          "text": "I commanded a deep-range research ship until I surrendered it to save the passengers aboard. The reprimand stayed on my file long after the hull was gone."
+          "text": "I commanded a research vessel for the Extrasolar Activities Division. Something that was not human surrounded us, very politely, and asked for the ship. I gave it to them, and they let every passenger go."
         },
         {
           "speakerId": "amara",
           "visualDirection": "Portrait: Amara Sol",
-          "text": "I join you so another captain can remember that command is service to people, never ownership of a vessel."
+          "text": "The reprimand is in my file. The reason is classified. I am told I may not discuss it, so I will only say this: command is service to people, never ownership of a hull."
         }
       ]
     },
@@ -1126,7 +1126,7 @@
         {
           "speakerId": "amara",
           "visualDirection": "Portrait: Amara Sol",
-          "text": "Old habit slips into my voice before I catch it. I mean to offer a thought, and it comes out sounding like a standing order."
+          "text": "Old habit slips into my voice before I can catch it. I mean to offer a thought, and it comes out as an order."
         }
       ]
     },
@@ -1148,7 +1148,7 @@
         {
           "speakerId": "amara",
           "visualDirection": "Portrait: Amara Sol",
-          "text": "I want to see the crew come home whole, with the record set straight enough that doing right by passengers is not treated as a crime."
+          "text": "I want to see this crew come home whole, and the record set straight enough that doing right by passengers is not treated as a crime."
         }
       ]
     },
@@ -1172,7 +1172,7 @@
         {
           "speakerId": "amara",
           "visualDirection": "Portrait: Amara Sol",
-          "text": "I no longer need a ship's title to know why I stood there, Captain. Thank you for the space to set it down."
+          "text": "I no longer need a ship's title to know why I stood where I stood. Thank you for the room to set it down."
         }
       ]
     },
@@ -1192,7 +1192,7 @@
         {
           "speakerId": "dax",
           "visualDirection": "Portrait: Dax Mercer watching the approach",
-          "text": "Dax Mercer. I know how to keep an evacuation moving without picking needless fights; if you have got a berth open, count me in."
+          "text": "Dax Mercer. I keep evacuations moving without starting fights nobody needs. If you've got a berth, count me in."
         }
       ]
     },
@@ -1214,7 +1214,7 @@
         {
           "speakerId": "dax",
           "visualDirection": "Portrait: Dax Mercer",
-          "text": "Dax Mercer aboard, Captain. Point me at the perimeter and tell me who needs to get out in one piece."
+          "text": "Dax Mercer, security. Point me at the perimeter and tell me who needs to get out in one piece."
         }
       ]
     },
@@ -1236,12 +1236,12 @@
         {
           "speakerId": "dax",
           "visualDirection": "Portrait: Dax Mercer checking a strap",
-          "text": "I covered evacuations at remote industrial sites where gunfire never fixed a broken shuttle. A good run is measured by who walks back through the hatch."
+          "text": "I covered evacuations at remote industrial sites. Plenty of them were Authority jobs: clear the site, load the shuttles, don't ask what the readings mean. I never asked."
         },
         {
           "speakerId": "dax",
           "visualDirection": "Portrait: Dax Mercer",
-          "text": "I want to find ground where keeping people safe does not mean staying on a hair trigger forever."
+          "text": "A good run's measured by who walks back through the hatch. I'm starting to wonder about the ones we walked out to recovery stations."
         }
       ]
     },
@@ -1263,7 +1263,7 @@
         {
           "speakerId": "dax",
           "visualDirection": "Portrait: Dax Mercer",
-          "text": "I am quick to take the watch for everyone else and slow to let anyone patch me up or cover my end when I am running on fumes."
+          "text": "I'm quick to take everyone else's watch and slow to let anyone patch me up or cover me when I'm running on fumes."
         }
       ]
     },
@@ -1285,7 +1285,7 @@
         {
           "speakerId": "dax",
           "visualDirection": "Portrait: Dax Mercer",
-          "text": "I want a quiet settlement with no alarms ringing, where the crew can lower their guard because the shift is genuinely over."
+          "text": "A quiet settlement with no alarms, where the crew can put their guard down because the shift's actually over."
         }
       ]
     },
@@ -1309,7 +1309,7 @@
         {
           "speakerId": "dax",
           "visualDirection": "Portrait: Dax Mercer",
-          "text": "That watch is finally clear, Captain. Good to have everyone accounted for."
+          "text": "Watch is clear. Everyone's accounted for. Good to say that and mean it."
         }
       ]
     },
@@ -1329,7 +1329,7 @@
         {
           "speakerId": "lyra",
           "visualDirection": "Portrait: Lyra Keene holding a signal analyser",
-          "text": "Lyra Keene. I have clean trace data from the collapse and no lab left to fund it; if you need an analyst, I can work."
+          "text": "Lyra Keene. I have clean timing data from the collapse and no lab left to fund it. If you need an analyst, I can work."
         }
       ]
     },
@@ -1351,7 +1351,7 @@
         {
           "speakerId": "lyra",
           "visualDirection": "Portrait: Lyra Keene",
-          "text": "Lyra Keene aboard, Captain. Bring me raw logs and I will tell you what the trace shows and where the gaps still sit."
+          "text": "Lyra Keene, science. Bring me raw logs and I'll tell you what the trace shows, and where the gaps are."
         }
       ]
     },
@@ -1373,12 +1373,12 @@
         {
           "speakerId": "lyra",
           "visualDirection": "Portrait: Lyra Keene examining a waveform",
-          "text": "I studied unusual signal propagation before my lab lost funding. The timing patterns in the relay failure look like real structure, not plain static."
+          "text": "I studied anomalous signal propagation. I published one paper on Lattice timing. A month later my funding went away and my lab had a new Foundation tenant."
         },
         {
           "speakerId": "lyra",
           "visualDirection": "Portrait: Lyra Keene",
-          "text": "I want the record made public cleanly, with every claim matched to what the data actually proves."
+          "text": "The relay collapse has structure, real structure, not static. I want to know what's making it. I want that more than I probably should."
         }
       ]
     },
@@ -1400,7 +1400,7 @@
         {
           "speakerId": "lyra",
           "visualDirection": "Portrait: Lyra Keene lingering at a scope",
-          "text": "Once a trace starts answering questions, I get pulled into chasing finer detail long after the ship already has what it needs to act."
+          "text": "Once a trace starts answering questions I keep chasing it long after the ship has what it needs. I'd stand next to it and take notes while it ate me."
         }
       ]
     },
@@ -1422,7 +1422,7 @@
         {
           "speakerId": "lyra",
           "visualDirection": "Portrait: Lyra Keene",
-          "text": "I want open, verifiable records shared across stations so communities can decide their next steps from facts rather than rumour."
+          "text": "I want open, verifiable records across every station, so people decide from facts and not from bulletins."
         }
       ]
     },
@@ -1446,7 +1446,7 @@
         {
           "speakerId": "lyra",
           "visualDirection": "Portrait: Lyra Keene",
-          "text": "The notes are set down straight, Captain. Every observation is marked clearly, with no extra spin added."
+          "text": "The corrected notes are out, every claim marked observation or inference. Nothing added. That's all a result is."
         }
       ]
     },
@@ -1466,7 +1466,7 @@
         {
           "speakerId": "kit",
           "visualDirection": "Portrait: Kit Arden beside a comms deck",
-          "text": "Kit Arden. I keep public channels clear so ordinary people can reach one another; if you have got a berth, I can help."
+          "text": "Kit Arden. I keep public channels clear so ordinary people can reach each other. If you've got a berth, I can help."
         }
       ]
     },
@@ -1488,7 +1488,7 @@
         {
           "speakerId": "kit",
           "visualDirection": "Portrait: Kit Arden",
-          "text": "Kit Arden aboard, Captain. Tell me who we are hailing or listening for, and I will keep the line plain."
+          "text": "Kit Arden, comms. Tell me who we're hailing or listening for, and I'll keep the line plain."
         }
       ]
     },
@@ -1510,12 +1510,12 @@
         {
           "speakerId": "kit",
           "visualDirection": "Portrait: Kit Arden at the radio log",
-          "text": "I worked public emergency bands on a station where private traffic always came first. My last broadcast read out names for families trying to find one another."
+          "text": "I ran the public emergency band on a station where private traffic always came first. My last broadcast before the silence was a list of names, families looking for each other."
         },
         {
           "speakerId": "kit",
           "visualDirection": "Portrait: Kit Arden",
-          "text": "I am here to make sure everyday voices stay audible through the quiet."
+          "text": "Now I sit up at night with the gain all the way up, listening to dead relays. There's something under the static, keeping time. I think it's beautiful. I don't know if that's allowed."
         }
       ]
     },
@@ -1537,7 +1537,7 @@
         {
           "speakerId": "kit",
           "visualDirection": "Portrait: Kit Arden",
-          "text": "Every unanswered call on an open band feels like a name I missed by a second. I carry more of those quiet lines than I should."
+          "text": "Every unanswered call on an open band feels like a name I missed by a second. I carry more of those than I should."
         }
       ]
     },
@@ -1559,7 +1559,7 @@
         {
           "speakerId": "kit",
           "visualDirection": "Portrait: Kit Arden",
-          "text": "I want working public lines that anyone can reach in plain words, so isolated neighbours can check in on one another."
+          "text": "Working public lines anyone can reach in plain words, so neighbours out here can check on each other."
         }
       ]
     },
@@ -1583,7 +1583,7 @@
         {
           "speakerId": "kit",
           "visualDirection": "Portrait: Kit Arden",
-          "text": "Those names are out there where people can hear them, Captain. That is a good day's work."
+          "text": "Those names are out where people can hear them. Some of them have already answered. That's a good day's work."
         }
       ]
     }

@@ -18,12 +18,12 @@
         {
           "speakerId": "lyra",
           "visualDirection": "Bridge signal scope locking onto recurring pulse",
-          "text": "That pulse is no random drift noise, Captain—the spacing holds steady across every pass."
+          "text": "That's no drift noise. The spacing holds on every pass, to the microsecond. Something out there is very, very good at counting."
         },
         {
           "speakerId": "mara",
           "visualDirection": "Pilot plotting first bearing toward signal",
-          "text": "Bearing is clean from here. Tell me when you want us to push past the familiar lanes."
+          "text": "Bearing's clean. Say the word and we leave the familiar lanes behind."
         }
       ]
     },
@@ -66,7 +66,7 @@
         {
           "speakerId": "lyra",
           "visualDirection": "Analyst reading recovered log header",
-          "text": "Look at the header stamp on this trace, Captain—the shutdown command came from inside the relay grid itself."
+          "text": "Look at the header. The shutdown didn't come from outside. The network's own containment system did it. And somebody's put a Foundation stamp on the trace."
         }
       ]
     },
@@ -85,12 +85,12 @@
         {
           "speakerId": "vesper",
           "visualDirection": "Negotiator checking faction comm traffic",
-          "text": "Every faction out here is reading the silence differently—some want the corridors locked down, others want open lanes."
+          "text": "Everyone out here reads the silence differently. The Authority wants it managed, the Choir wants it left alone, and the Haulers just want it over."
         },
         {
           "speakerId": "amara",
           "visualDirection": "Former captain watching the plot",
-          "text": "Keep our crew steady in the middle of it, Captain. Pressure makes people hasty."
+          "text": "Then let's be the ones who look before we decide. Pressure makes people hasty."
         }
       ]
     },
@@ -109,7 +109,7 @@
         {
           "speakerId": "kit",
           "visualDirection": "Comms station filtering carrier hum",
-          "text": "Under the carrier hum, there is a layered cadence repeating every cycle—like a message trying to get past heavy static."
+          "text": "There's something under the carrier. Not a voice. A rhythm, keeping time against it, like someone tapping on the other side of a wall."
         }
       ]
     },
@@ -147,12 +147,12 @@
         {
           "speakerId": "sana",
           "visualDirection": "Navigator marking dense debris and drift eddies",
-          "text": "The drift gets thick ahead, Captain. We can thread it if we read the currents and watch our fuel burn."
+          "text": "Drift's thick ahead, but I can see the currents. We can thread it if we watch the fuel."
         },
         {
           "speakerId": "dax",
           "visualDirection": "Security operator checking restraint posture",
-          "text": "Keep eyes on the approach and save our fight for what actually threatens the hull."
+          "text": "Eyes on the approach. Save the fighting for whatever's actually worth it."
         }
       ]
     },
@@ -171,12 +171,12 @@
         {
           "speakerId": "lyra",
           "visualDirection": "Analyst presenting verified trace synthesis",
-          "text": "Here is the picture, Captain: the relay collapse was triggered deliberately to isolate a runaway signal loop before it spread across the network."
+          "text": "Here's what the archive proves. The Lattice synchronised to a clock that was running ahead of ours, and LANTERN cut it off before it finished. The operators who saw it were given amnestics. That's observation. What was on the other end is inference."
         },
         {
           "speakerId": "elias",
           "visualDirection": "Medic listening quietly",
-          "text": "So isolating the grid spared immediate chaos, even as it left every station out here on its own."
+          "text": "They gave the crews something to forget with. I know that protocol. I've administered it."
         }
       ]
     },
@@ -195,7 +195,7 @@
         {
           "speakerId": "mara",
           "visualDirection": "Helm locking onto converging source vector",
-          "text": "All bearings converge on the source node ahead. Fuel, rations and hull status are right in front of us."
+          "text": "Every bearing we've logged meets up ahead. That's LANTERN. Check fuel, rations and hull now, while we still can turn around."
         }
       ]
     },
@@ -214,7 +214,7 @@
         {
           "speakerId": "nia",
           "visualDirection": "Gunner tracking automated guardian hulls",
-          "text": "Automated defenders holding the approach, Captain. They are guarding the node—call your shot or hold fire."
+          "text": "Containment defences holding the approach. They're protecting LANTERN, not attacking us. Your call: talk, or fight."
         }
       ]
     },
@@ -233,7 +233,7 @@
         {
           "speakerId": "narrator",
           "visualDirection": "Wide shot: Wayfarer holding station before the signal source node",
-          "text": "The repeating signal stands clear ahead—a quiet, active node holding the thread of the collapse and the choice of what to do next."
+          "text": "LANTERN hangs in the dark ahead: a small, patient machine at the centre of a silent network, still asking its question."
         }
       ]
     },
@@ -252,7 +252,7 @@
         {
           "speakerId": "guardian_unit",
           "visualDirection": "Guardian hull holding perimeter stance; steady sensor beam",
-          "text": "Perimeter threshold active. State intent or clear the approach corridor."
+          "text": "Wayfarer, this is the blockade. I've got orders and I'd rather not use them. Say what you're here for."
         }
       ]
     },
@@ -271,7 +271,7 @@
         {
           "speakerId": "guardian_unit",
           "visualDirection": "Guardian weapons capacitors charging",
-          "text": "Weapons lock detected. Unauthorized intrusion will be met with defensive fire."
+          "text": "Weapons lock confirmed. I'm sorry, Wayfarer. Blockade engaging."
         }
       ]
     },
@@ -290,7 +290,7 @@
         {
           "speakerId": "guardian_unit",
           "visualDirection": "Guardian hull drifting with dimming core light",
-          "text": "Perimeter unit offline. Corridor access uncontested."
+          "text": "Blockade disabled. Go on, then. I hope you find what you're looking for. I hope it's worth it."
         }
       ]
     },
@@ -309,7 +309,7 @@
         {
           "speakerId": "guardian_unit",
           "visualDirection": "Second guardian hull holding inner relay ring",
-          "text": "Inner relay ring monitored. Unlogged vessels hold position outside the containment line."
+          "text": "QUARANTINE LINE MONITORED. UNREGISTERED VESSELS WILL HOLD POSITION OUTSIDE CONTAINMENT."
         }
       ]
     },
@@ -328,7 +328,7 @@
         {
           "speakerId": "guardian_unit",
           "visualDirection": "Guardian hull aligning targeting array",
-          "text": "Containment breach protocol engaged. Hostile action authorized against approaching hull."
+          "text": "CONTAINMENT BREACH. NON-COMPLIANT VESSEL WILL BE CONTAINED."
         }
       ]
     },
@@ -347,7 +347,7 @@
         {
           "speakerId": "guardian_unit",
           "visualDirection": "Guardian thruster plume fading to dark",
-          "text": "Inner ward disabled. Forward path clear."
+          "text": "QUARANTINE PLATFORM OFFLINE. CONTAINMENT LINE OPEN. CONTAINMENT LINE OPEN."
         }
       ]
     },
@@ -366,7 +366,7 @@
         {
           "speakerId": "guardian_unit",
           "visualDirection": "Final guardian hull positioned before source core",
-          "text": "Final threshold before the signal source. Only verified commands pass unchallenged."
+          "text": "This is the last threshold before LANTERN. I would rather you arrived intact. Please let me verify you."
         }
       ]
     },
@@ -385,7 +385,7 @@
         {
           "speakerId": "guardian_unit",
           "visualDirection": "Guardian hull locking full output on Wayfarer",
-          "text": "Unverified approach confirmed. Engaging full defensive output to protect the core."
+          "text": "You have chosen force. I understand. I will defend the core, and I am sorry."
         }
       ]
     },
@@ -404,7 +404,7 @@
         {
           "speakerId": "guardian_unit",
           "visualDirection": "Final guardian hull going quiet",
-          "text": "Threshold guard deactivated. Source node open."
+          "text": "Gate disabled. Go to it. It has waited a long time for someone."
         }
       ]
     },
@@ -423,27 +423,27 @@
         {
           "speakerId": "narrator",
           "visualDirection": "Bridge console displaying the signal source core",
-          "text": "The source node hums before Wayfarer. Every system, clue and crew voice from the voyage leads to this moment."
+          "text": "LANTERN waits. Every clue, every argument on the bridge, every name on the roster has led here."
         },
         {
           "speakerId": "lyra",
           "visualDirection": "Analyst at the trace display",
-          "text": "We have the full record here—what we release or hold back will shape how every station reads the collapse."
+          "text": "We have the full record. Whatever we do with it decides what every station gets to know, and who gets to remember."
         },
         {
           "speakerId": "ivo",
           "visualDirection": "Engineer watching the core bus",
-          "text": "The hardware can be routed to carry a clean signal across local links or locked down tight—it will not run both ways at once."
+          "text": "I can route the hardware to restart the links behind a filter, or lock the quarantine down for good. It won't do both."
         },
         {
           "speakerId": "amara",
           "visualDirection": "Former captain looking to the crew and Captain",
-          "text": "Think of the people waiting on quiet docks and outposts, Captain. Make the call that holds up in daylight."
+          "text": "The people who should be making this choice can't remember why. That leaves you. Make the call you could explain to them."
         },
         {
           "speakerId": "narrator",
           "visualDirection": "Bridge command view; choice options ready",
-          "text": "The core awaits your command, Captain."
+          "text": "LANTERN is waiting for your answer, Captain."
         }
       ]
     },
@@ -462,7 +462,7 @@
         {
           "speakerId": "kit",
           "visualDirection": "Comms console highlighting open broadcast path",
-          "text": "Broadcasting the trace openly puts the full record onto reachable frequencies so settlements and crews hear it directly."
+          "text": "Restoring puts the whole record on open frequencies, the Cadence and the amnestics included. Every station hears it directly. No more bulletins."
         }
       ]
     },
@@ -481,7 +481,7 @@
         {
           "speakerId": "ivo",
           "visualDirection": "Engineering console highlighting containment seal",
-          "text": "Sealing the source locks the loop down completely, preventing any further spread at the cost of keeping the archive closed."
+          "text": "Maintaining the quarantine keeps whatever's behind the clock locked out for good. It also keeps the secret. We'd be choosing that for everyone."
         }
       ]
     },

@@ -18,7 +18,7 @@
         {
           "speakerId": "nia",
           "visualDirection": "Tactical alert on bridge; weapons armed",
-          "text": "Hostile contact locked in range! Call your target, Captain."
+          "text": "Hostile contact locked in range! Call your target."
         }
       ]
     },
@@ -75,7 +75,7 @@
         {
           "speakerId": "nia",
           "visualDirection": "Target sensor highlighting charged enemy weapon",
-          "text": "Enemy weapons charging up—brace for a heavy hit if we do not break their lock."
+          "text": "Enemy weapons charging up—brace for a heavy hit if we don't break their lock."
         }
       ]
     },
@@ -94,7 +94,7 @@
         {
           "speakerId": "mara",
           "visualDirection": "Helm tracking incoming enemy vector",
-          "text": "They are lining up a shot! Watch the facing and angle shields if you can."
+          "text": "They're lining up a shot! Watch the facing and angle shields if you can."
         }
       ]
     },
@@ -170,7 +170,7 @@
         {
           "speakerId": "tomas",
           "visualDirection": "Salvage view of damaged target frame",
-          "text": "Good shot! That is going to leave some useful parts if they drop."
+          "text": "Good shot! That's going to leave some useful parts if they drop."
         }
       ]
     },
@@ -208,7 +208,7 @@
         {
           "speakerId": "nia",
           "visualDirection": "Weapons console noting shield collapse",
-          "text": "Shields collapsed! Keep moving and hit their weapons hard so we do not eat a clean volley."
+          "text": "Shields collapsed! Keep moving and hit their weapons hard so we don't eat a clean volley."
         }
       ]
     },
@@ -284,7 +284,7 @@
         {
           "speakerId": "mara",
           "visualDirection": "Bridge status alert on damaged system",
-          "text": "We lost a step on that system—adjusting our handling until it is patched."
+          "text": "We lost a step on that system—adjusting our handling until it's patched."
         }
       ]
     },
@@ -341,7 +341,7 @@
         {
           "speakerId": "amara",
           "visualDirection": "Steady nod on tactical withdrawal",
-          "text": "A smart pull-back keeps the crew alive to fight on better ground, Captain."
+          "text": "A smart pull-back keeps the crew alive to fight on better ground."
         }
       ]
     },
@@ -398,7 +398,7 @@
         {
           "speakerId": "sana",
           "visualDirection": "Charting salvage pocket",
-          "text": "Nice find out here in the drift—let us scoop the clean stuff without lingering too long."
+          "text": "Nice find out here in the drift—let's scoop the clean stuff without lingering too long."
         }
       ]
     },
@@ -626,7 +626,7 @@
         {
           "speakerId": "vesper",
           "visualDirection": "Filing dock clearance slip",
-          "text": "Berth settled cleanly and our slip is filed—onward, Captain."
+          "text": "Berth settled cleanly and our slip is filed—onward."
         }
       ]
     }

@@ -20,7 +20,7 @@
         {
           "speakerId": "archon_director",
           "visualDirection": "Formal station broadcast; director seated behind command desk",
-          "text": "Wayfarer, you are speaking with Directorate command. Keep your beacons active, respect regulated corridors, and report any unlogged relay activity immediately."
+          "text": "Wayfarer, this is the Relay Authority directorate. Keep your beacons on, stay in regulated corridors, and report any relay that seems to be keeping time. Don't try to listen to it."
         }
       ]
     },
@@ -43,7 +43,7 @@
         {
           "speakerId": "archon_director",
           "visualDirection": "Directorate comm terminal; measured, guarded tone",
-          "text": "So the trace reached your deck, Wayfarer. What the relay network did was meant to contain a worse cascade—do not turn raw telemetry into panic across the lanes."
+          "text": "So you've seen the trace. Then you know the isolation was deliberate, and that it worked. We didn't lie to anyone, Wayfarer. We chose which truths would keep them alive. Please don't undo that over an open band."
         }
       ]
     },
@@ -64,7 +64,7 @@
         {
           "speakerId": "archon_director",
           "visualDirection": "Directorate comm ack",
-          "text": "Wayfarer, your record is in good order. Berth clearance and standard fuel support remain open to you."
+          "text": "Wayfarer, your record's in good order. Berth clearance and fuel support are open to you. The director sends her regards."
         }
       ]
     },
@@ -85,7 +85,7 @@
         {
           "speakerId": "archon_director",
           "visualDirection": "Directorate comm neutral response",
-          "text": "Wayfarer, maintain lane discipline and state your business plainly. Routine transit is permitted while conditions hold."
+          "text": "Wayfarer, keep to lane discipline and state your business. Routine transit is permitted while conditions hold."
         }
       ]
     },
@@ -106,7 +106,7 @@
         {
           "speakerId": "archon_director",
           "visualDirection": "Directorate comm warning",
-          "text": "Wayfarer, you have crossed our standing terms. Hold clear of Directorate perimeters or expect a patrol response."
+          "text": "Wayfarer, you've breached standing terms. Stay clear of Authority perimeters. Our patrols are authorised to contain, not just to warn."
         }
       ]
     },
@@ -127,7 +127,7 @@
         {
           "speakerId": "hauler_marshal",
           "visualDirection": "Convoy deck comm; pragmatic, welcoming voice",
-          "text": "Good to hear a steady hull on the band, Wayfarer. Out here we share fuel tips, watch each other's backs, and keep trade moving without paying a toll to nobody."
+          "text": "Good to hear a steady hull on the band, Wayfarer. Out here we share fuel tips, watch each other's backs and don't pay tolls to anybody with a badge."
         }
       ]
     },
@@ -150,7 +150,7 @@
         {
           "speakerId": "hauler_marshal",
           "visualDirection": "Convoy deck comm; serious tone",
-          "text": "If the big relays went dark because of what you found, Wayfarer, the crews flying the lanes deserve the plain truth—not a closed door."
+          "text": "You're telling me the Authority shut the relays off on purpose and called it a fault? Then the crews flying these lanes deserve the whole story, Wayfarer, not another bulletin."
         }
       ]
     },
@@ -171,7 +171,7 @@
         {
           "speakerId": "hauler_marshal",
           "visualDirection": "Convoy comm friendly check-in",
-          "text": "Wayfarer, you are welcome at our anchors anytime. Fair trade, straight fuel, and a warm berth if you need it."
+          "text": "Wayfarer, you're welcome at our anchors any time. Fair trade, straight fuel and a warm berth if you need one."
         }
       ]
     },
@@ -192,7 +192,7 @@
         {
           "speakerId": "hauler_marshal",
           "visualDirection": "Convoy comm neutral check-in",
-          "text": "Wayfarer, keep your running lights clear and do not crowd our tow lines. We can talk trade if you have got spare gear."
+          "text": "Wayfarer, keep your running lights clear and don't crowd our tow lines. We'll talk trade if you've got spare gear."
         }
       ]
     },
@@ -213,7 +213,7 @@
         {
           "speakerId": "hauler_marshal",
           "visualDirection": "Convoy comm guarded alert",
-          "text": "Wayfarer, our crews do not trust your wake right now. Stay clear of our convoys and keep your weapons cold."
+          "text": "Wayfarer, our crews don't trust your wake right now. Stay clear of the convoys and keep your weapons cold."
         }
       ]
     },
@@ -234,7 +234,7 @@
         {
           "speakerId": "scrap_boss",
           "visualDirection": "Salvage yard comm; sharp, transactional cadence",
-          "text": "Wayfarer, if you are cutting hulls in our drift, mind the claim markers. Everything out here was left behind for whoever can haul it."
+          "text": "Wayfarer, if you're cutting hulls in our drift, mind the claim markers. Everything out here was left behind for whoever can haul it."
         }
       ]
     },
@@ -257,7 +257,7 @@
         {
           "speakerId": "scrap_boss",
           "visualDirection": "Salvage yard comm; calculating tone",
-          "text": "So the signal ties straight into old relay hardware, Wayfarer. Good iron is one thing—strange gear that bites back is another."
+          "text": "Foundation relay gear, eh? Good iron's one thing. Iron that remembers what time it is somewhere else, you can keep."
         }
       ]
     },
@@ -278,7 +278,7 @@
         {
           "speakerId": "scrap_boss",
           "visualDirection": "Salvage comm friendly ping",
-          "text": "Wayfarer, you cut clean and keep your word. We have got spares and salvage leads if you are looking to deal."
+          "text": "Wayfarer, you cut clean and keep your word. We've got spares and salvage leads if you want to deal."
         }
       ]
     },
@@ -299,7 +299,7 @@
         {
           "speakerId": "scrap_boss",
           "visualDirection": "Salvage comm neutral check",
-          "text": "Wayfarer, look before you pry and keep your distance from active cutters. Fair trade gets fair answers."
+          "text": "Wayfarer, look before you pry and keep clear of live cutters. Fair trade gets fair answers."
         }
       ]
     },
@@ -320,7 +320,7 @@
         {
           "speakerId": "scrap_boss",
           "visualDirection": "Salvage comm hostile warning",
-          "text": "Wayfarer, you burned your welcome on our yards. Keep off our wrecks or you will be treated like a hull on the block."
+          "text": "Wayfarer, you burned your welcome on our yards. Stay off our wrecks or you'll be treated like one."
         }
       ]
     },
@@ -341,7 +341,7 @@
         {
           "speakerId": "solaris_warden",
           "visualDirection": "Relay tower comm; calm, resolute voice",
-          "text": "Wayfarer, you have reached the Solaris watch. Keep your sensors disciplined and do not disturb unsealed relay nodes without care."
+          "text": "Wayfarer, this is the Solaris watch. Keep your sensors quiet near the sealed relays. They're not as dead as the Authority says."
         }
       ]
     },
@@ -364,7 +364,7 @@
         {
           "speakerId": "solaris_warden",
           "visualDirection": "Relay tower comm; earnest tone",
-          "text": "You see what the signal carries now, Wayfarer. We keep watch over these nodes so people are not caught blind by what is sleeping inside them."
+          "text": "Now you've heard it too. We've kept watch on these nodes for months, Wayfarer. Whatever's on the other side of that clock, it has never once been in a hurry. Don't you be either."
         }
       ]
     },
@@ -385,7 +385,7 @@
         {
           "speakerId": "solaris_warden",
           "visualDirection": "Relay comm friendly response",
-          "text": "Wayfarer, your restraint has earned our trust. Our beacons and shelter bays are open when you need them."
+          "text": "Wayfarer, your restraint has earned our trust. Our beacons and shelter bays are open to you."
         }
       ]
     },
@@ -406,7 +406,7 @@
         {
           "speakerId": "solaris_warden",
           "visualDirection": "Relay comm neutral response",
-          "text": "Wayfarer, proceed carefully around relay structures. Watch your emissions and tread lightly."
+          "text": "Wayfarer, go carefully around relay structures. Watch your emissions and tread lightly."
         }
       ]
     },
@@ -427,7 +427,7 @@
         {
           "speakerId": "solaris_warden",
           "visualDirection": "Relay comm stern warning",
-          "text": "Wayfarer, you have endangered our watch lines. Pull back from our nodes before we treat your hull as a threat."
+          "text": "Wayfarer, you've put our watch lines at risk. Pull back from our nodes or we'll treat your hull as a threat."
         }
       ]
     },
@@ -448,7 +448,7 @@
         {
           "speakerId": "echo_speaker",
           "visualDirection": "Static-laced comm; quiet, deliberate cadence",
-          "text": "Wayfarer, you hear the pulse too. Most look at a dead relay and see silence; we listen for what stayed behind in the quiet."
+          "text": "You hear the pulse too, Wayfarer. Most people look at a dead relay and see silence. We listen for what's still keeping time in it."
         }
       ]
     },
@@ -471,7 +471,7 @@
         {
           "speakerId": "echo_speaker",
           "visualDirection": "Static-laced comm; solemn tone",
-          "text": "Now you know what was written into the collapse, Wayfarer. Do not rush to silence it—understand what it is asking before you answer."
+          "text": "So the Foundation had a name for it all along. Names are how they put things in boxes, Wayfarer. Understand what it's asking before you answer."
         }
       ]
     },
@@ -492,7 +492,7 @@
         {
           "speakerId": "echo_speaker",
           "visualDirection": "Echo comm friendly reply",
-          "text": "Wayfarer, you have listened without breaking the thread. Our quiet bands will share what we trace."
+          "text": "Wayfarer, you've listened without breaking the thread. Our quiet bands will share what we trace."
         }
       ]
     },
@@ -513,7 +513,7 @@
         {
           "speakerId": "echo_speaker",
           "visualDirection": "Echo comm neutral reply",
-          "text": "Wayfarer, keep your receiver tuned and your pace unhurried. The quiet here holds more than it shows."
+          "text": "Wayfarer, keep your receiver tuned and your pace slow. The quiet here holds more than it shows."
         }
       ]
     },
@@ -534,7 +534,7 @@
         {
           "speakerId": "echo_speaker",
           "visualDirection": "Echo comm sharp warning",
-          "text": "Wayfarer, you have torn up what we were trying to preserve. Step out of our shadow before we answer in kind."
+          "text": "Wayfarer, you've torn up what we were trying to keep. Step out of our shadow before we answer in kind."
         }
       ]
     },
@@ -555,7 +555,7 @@
         {
           "speakerId": "cinder_boss",
           "visualDirection": "Gritty tactical comm; blunt, hard-edged voice",
-          "text": "Wayfarer, out here the strong take the margin and everyone else scrambles. Keep your guard up—nobody hands out charity for free."
+          "text": "Wayfarer, out here the strong take the margin and everyone else scrambles. Keep your guard up. Nobody gives anything away for free."
         }
       ]
     },
@@ -578,7 +578,7 @@
         {
           "speakerId": "cinder_boss",
           "visualDirection": "Gritty tactical comm; cold edge",
-          "text": "So the big relays went down over something real, Wayfarer. Whoever holds the lever on that signal holds the leverage out here."
+          "text": "So the Foundation shut the stars off over something real. Whoever holds the switch to that holds everyone, Wayfarer. Think about who you sell it to."
         }
       ]
     },
@@ -599,7 +599,7 @@
         {
           "speakerId": "cinder_boss",
           "visualDirection": "Cinder comm gruff nod",
-          "text": "Wayfarer, you hit hard and pay straight. We can do business without trouble while you keep your edge."
+          "text": "Wayfarer, you hit hard and pay straight. We can do business while you keep your edge."
         }
       ]
     },
@@ -620,7 +620,7 @@
         {
           "speakerId": "cinder_boss",
           "visualDirection": "Cinder comm flat warning",
-          "text": "Wayfarer, mind your own hull and stay out of our way. Cross lines and you will pay for the lesson."
+          "text": "Wayfarer, mind your own hull and stay out of our way. Cross our lines and you'll pay for the lesson."
         }
       ]
     },
@@ -641,7 +641,7 @@
         {
           "speakerId": "cinder_boss",
           "visualDirection": "Cinder comm threat",
-          "text": "Wayfarer, you made an enemy out here. Next time we cross paths, we do not talk first."
+          "text": "Wayfarer, you've made an enemy out here. Next time we meet, we don't talk first."
         }
       ]
     },
@@ -662,7 +662,7 @@
         {
           "speakerId": "archon_dispatch",
           "visualDirection": "Looping harbour bulletin on local band",
-          "text": "Directorate harbour advisory: long-range relay link remains offline. Local docking slots are allocated by fuel and safety manifest."
+          "text": "Authority harbour advisory: interstellar links remain offline pending fault review. Docking slots are allocated by fuel and safety manifest."
         }
       ]
     },
@@ -683,7 +683,7 @@
         {
           "speakerId": "archon_dispatch",
           "visualDirection": "Looping patrol notice",
-          "text": "Patrol notice: avoid unanchored salvage near active relay pylons until structural sweeps conclude."
+          "text": "Patrol notice: do not salvage, board or power up relay hardware. Report any relay displaying an incorrect time. Do not attempt to correct it."
         }
       ]
     },
@@ -704,7 +704,7 @@
         {
           "speakerId": "hauler_convoy_radio",
           "visualDirection": "Open convoy voice note",
-          "text": "Free Hauler line open: spare water and patch plates available at Waystation Three for fair cargo or cash."
+          "text": "Free Hauler line open: spare water and patch plates at Waystation Three, for fair cargo or cash."
         }
       ]
     },
@@ -725,7 +725,7 @@
         {
           "speakerId": "hauler_convoy_radio",
           "visualDirection": "Convoy weather call",
-          "text": "Convoy call: heavy drift shift reported along the outer lane—pilots, trim speed early and watch your wake."
+          "text": "Convoy call: heavy drift shift on the outer lane. Pilots, trim speed early and watch your wake."
         }
       ]
     },
@@ -746,7 +746,7 @@
         {
           "speakerId": "yard_beacon_radio",
           "visualDirection": "Crackle-edged salvage frequency",
-          "text": "Yard frequency: clean reactor housings and hull plates moving fast today. Bring parts or walk away."
+          "text": "Yard frequency: clean reactor housings and hull plates moving fast today. Relay boards, no. Don't ask."
         }
       ]
     },
@@ -788,7 +788,7 @@
         {
           "speakerId": "solaris_beacon_radio",
           "visualDirection": "Steady watch broadcast",
-          "text": "Solaris watch: beacon seven is holding steady. Report any strange telemetry spikes without crowding the node."
+          "text": "Solaris watch: beacon seven holding steady. The sealed node near it ran eleven seconds fast again last night. Logged."
         }
       ]
     },
@@ -809,7 +809,7 @@
         {
           "speakerId": "solaris_beacon_radio",
           "visualDirection": "Watch shelter reminder",
-          "text": "Watch reminder: emergency shelter beacons stay lit for stranded crews regardless of faction flag."
+          "text": "Watch reminder: emergency shelter beacons stay lit for stranded crews, whatever flag they fly."
         }
       ]
     },
@@ -830,7 +830,7 @@
         {
           "speakerId": "echo_loop_radio",
           "visualDirection": "Quiet carrier loop with faint chime",
-          "text": "Echo loop: six seconds of quiet, then a clean pulse. If you log the gap, keep the timestamp exact."
+          "text": "Echo loop: six seconds of quiet, then a clean pulse. If you log the gap, keep the timestamp exact. It's never the same twice."
         }
       ]
     },
@@ -851,7 +851,7 @@
         {
           "speakerId": "echo_loop_radio",
           "visualDirection": "Low-gain listening note",
-          "text": "Listening post note: not every signal out here is calling for rescue. Some are still finishing an old message."
+          "text": "Listening post note: not every signal out here is calling for rescue. Some of them are still finishing a sentence."
         }
       ]
     },
@@ -872,7 +872,7 @@
         {
           "speakerId": "cinder_band_radio",
           "visualDirection": "Sharp short-range broadcast",
-          "text": "Cinder line: fuel is dear and promises are cheap. Keep your thrusters warm if you fly this stretch."
+          "text": "Cinder line: fuel is dear and promises are cheap. Keep your thrusters warm on this stretch."
         }
       ]
     },
@@ -893,7 +893,7 @@
         {
           "speakerId": "cinder_band_radio",
           "visualDirection": "Short warning loop",
-          "text": "Band warning: raided hulls do not get second chances out here. Watch your blind spot."
+          "text": "Band warning: raided hulls don't get second chances out here. Watch your blind spot."
         }
       ]
     }

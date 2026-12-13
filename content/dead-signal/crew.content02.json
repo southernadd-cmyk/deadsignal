@@ -27,10 +27,10 @@
       },
       "preferredStation": "bridge",
       "primarySkill": "navigation",
-      "biography": "Former convoy pilot. On the night the network failed, she obeyed a reroute order and lost contact with the civilian convoy behind her.",
+      "biography": "Former convoy pilot. On the night the Lattice went silent she obeyed a Relay Authority reroute order and lost contact with the civilian convoy behind her. She has never found out where they were sent, or why.",
       "motivation": "Bring people home without repeating that decision.",
       "flaw": "Overchecks routes and struggles to abandon a search.",
-      "voiceDirection": "Measured, concrete, uses bearings and distances.",
+      "voiceDirection": "Measured, concrete, uses bearings and distances. Short sentences, dry humour.",
       "trait": {
         "id": "hazard_detail",
         "name": "Cautious",
@@ -65,7 +65,7 @@
         },
         {
           "trigger": "allyIncapacitated",
-          "text": "Give me their location. I will keep us steady."
+          "text": "Give me their location. I'll keep us steady."
         },
         {
           "trigger": "highFatigue",
@@ -73,7 +73,7 @@
         },
         {
           "trigger": "levelUp",
-          "text": "I have learned to leave myself a way out."
+          "text": "I've learned to leave myself a way out."
         },
         {
           "trigger": "clueDiscovered",
@@ -82,7 +82,7 @@
       ],
       "questId": "quest_mara",
       "debrief": {
-        "survivedQuestCompleted": "Mara charts the return route, leaving space for every name still missing.",
+        "survivedQuestCompleted": "Mara charts the route home and leaves a space on it for every name still missing.",
         "survivedQuestIncomplete": "Mara keeps the convoy recorder beside the helm, its last bearing unresolved.",
         "died": "Her last chart remains on the bridge."
       }
@@ -112,10 +112,10 @@
       },
       "preferredStation": "reactor",
       "primarySkill": "engineering",
-      "biography": "Maintained relay cooling systems on a contract that paid in overdue wages. He kept a pocket notebook of faults the contractor refused to fix.",
+      "biography": "Maintained relay cooling systems on an Authority contract that paid in overdue wages. Weeks before the silence, his pocket notebook logged a timing drift nobody wanted to hear about. His reports were lost. The notebook wasn't.",
       "motivation": "Make machines dependable and prove practical knowledge matters.",
       "flaw": "Treats his own exhaustion as an acceptable spare part.",
-      "voiceDirection": "Dry, technical, short jokes about machinery.",
+      "voiceDirection": "Dry, technical, short jokes about machinery and never about people.",
       "trait": {
         "id": "salvage_scrap",
         "name": "Improviser",
@@ -134,19 +134,19 @@
       "dialogue": [
         {
           "trigger": "joined",
-          "text": "Show me the reactor. I will introduce myself to the rest later."
+          "text": "Show me the reactor. I'll introduce myself to everyone else later."
         },
         {
           "trigger": "lowHull",
-          "text": "That noise is not a new feature."
+          "text": "That noise isn't a new feature."
         },
         {
           "trigger": "lowOxygen",
-          "text": "Oxygen is a system, not a wish. Give it power."
+          "text": "Oxygen's a system, not a wish. Give it power."
         },
         {
           "trigger": "combatVictory",
-          "text": "Nothing rattling that was not rattling before. Probably."
+          "text": "Nothing's rattling that wasn't rattling before. Probably."
         },
         {
           "trigger": "allyIncapacitated",
@@ -158,16 +158,16 @@
         },
         {
           "trigger": "levelUp",
-          "text": "Next time I will bring the right tool first."
+          "text": "Next time I'll bring the right tool first."
         },
         {
           "trigger": "clueDiscovered",
-          "text": "That fault signature looks horribly familiar."
+          "text": "That timing signature. I've seen it before. In my own handwriting."
         }
       ],
       "questId": "quest_ivo",
       "debrief": {
-        "survivedQuestCompleted": "Ivo leaves the next crew a maintenance ledger with nothing concealed.",
+        "survivedQuestCompleted": "Ivo leaves the next crew a maintenance ledger with nothing left out, including the pages the Authority lost.",
         "survivedQuestIncomplete": "Ivo carries his unfinished fault notebook into the next job.",
         "died": "His tools remain labelled in the engineering locker."
       }
@@ -219,11 +219,11 @@
       "dialogue": [
         {
           "trigger": "joined",
-          "text": "I will cover the ship. You decide where we point it."
+          "text": "I'll cover the ship. You decide where we point it."
         },
         {
           "trigger": "lowHull",
-          "text": "We are exposed. Do not give them another clean shot."
+          "text": "We're exposed. Don't give them another clean shot."
         },
         {
           "trigger": "lowOxygen",
@@ -235,7 +235,7 @@
         },
         {
           "trigger": "allyIncapacitated",
-          "text": "I have their back. Get the medbay ready."
+          "text": "I've got their back. Get the medbay ready."
         },
         {
           "trigger": "highFatigue",
@@ -243,7 +243,7 @@
         },
         {
           "trigger": "levelUp",
-          "text": "A better shot is sometimes the one you do not take."
+          "text": "Sometimes the better shot is the one you don't take."
         },
         {
           "trigger": "clueDiscovered",
@@ -282,10 +282,10 @@
       },
       "preferredStation": "medbay",
       "primarySkill": "medicine",
-      "biography": "Ran a clinic in a cargo habitat. When supply deliveries stopped, he learned to ration treatment without reducing people to numbers.",
-      "motivation": "Build a clinic that will outlast this expedition.",
-      "flaw": "Takes personal responsibility for patients he cannot save.",
-      "voiceDirection": "Gentle but firm; speaks in observations, not diagnoses of strangers.",
+      "biography": "Ran a clinic on a cargo habitat. After the silence, the Authority sent him relay crews who couldn't sleep and said the clocks were wrong, along with a treatment protocol. It worked. They stopped shaking. They also stopped remembering. He has only just understood what he was giving them.",
+      "motivation": "Help the people he made forget, if they want his help, and never erase anyone again.",
+      "flaw": "Takes personal responsibility for patients he cannot save, and avoids talking about the ones he treated for the Authority.",
+      "voiceDirection": "Gentle but firm. Speaks in observations, not diagnoses. Goes quiet around one subject.",
       "trait": {
         "id": "treatment_bonus",
         "name": "Triage",
@@ -316,11 +316,11 @@
         },
         {
           "trigger": "combatVictory",
-          "text": "I will check the crew before the cargo."
+          "text": "I'll check the crew before the cargo."
         },
         {
           "trigger": "allyIncapacitated",
-          "text": "Do not move them until I know what is injured."
+          "text": "Don't move them until I know what's injured."
         },
         {
           "trigger": "highFatigue",
@@ -332,13 +332,13 @@
         },
         {
           "trigger": "clueDiscovered",
-          "text": "A record of a death is not the same as an explanation."
+          "text": "A record of what happened isn't the same as someone remembering it."
         }
       ],
       "questId": "quest_elias",
       "debrief": {
-        "survivedQuestCompleted": "Elias starts planning a portable clinic with the surviving supplies.",
-        "survivedQuestIncomplete": "Elias keeps the list of clinics still waiting for help.",
+        "survivedQuestCompleted": "Elias starts planning a portable clinic for relay crews who want their memories back.",
+        "survivedQuestIncomplete": "Elias keeps the list of clinics that took the Authority's contract, and the patients still waiting for the truth.",
         "died": "His medical bag is returned to the people he treated."
       }
     },
@@ -367,10 +367,10 @@
       },
       "preferredStation": "engines",
       "primarySkill": "navigation",
-      "biography": "Mapped unstable freight corridors for the Free Haulers. Her employer sold a route she had explicitly marked unsafe.",
-      "motivation": "Publish routes that anyone can use safely.",
-      "flaw": "Distrusts official navigation data even when it is useful.",
-      "voiceDirection": "Quick, curious, compares routes to knots and currents.",
+      "biography": "Charted unstable freight corridors for the Free Haulers, and loved every minute of it. She signed on with the Wayfarer for the simplest reason there is: it's going somewhere nobody has mapped.",
+      "motivation": "Chart the unknown and bring the maps home for anyone to use.",
+      "flaw": "Gets so delighted by the unknown that she forgets to be afraid of it.",
+      "voiceDirection": "Quick, curious, openly delighted. Compares routes to knots and currents.",
       "trait": {
         "id": "route_fuel_discount",
         "name": "Pathfinder",
@@ -397,7 +397,7 @@
         },
         {
           "trigger": "lowOxygen",
-          "text": "There is no shortcut through a vacuum."
+          "text": "There's no shortcut through a vacuum."
         },
         {
           "trigger": "combatVictory",
@@ -413,17 +413,17 @@
         },
         {
           "trigger": "levelUp",
-          "text": "I see a way around the old assumptions now."
+          "text": "I can see a way round the old assumptions now."
         },
         {
           "trigger": "clueDiscovered",
-          "text": "That is a route marker, not a destination. Interesting."
+          "text": "That's a route marker, not a destination. Oh, that's interesting."
         }
       ],
       "questId": "quest_sana",
       "debrief": {
         "survivedQuestCompleted": "Sana prepares a corrected chart for the next generation of pilots.",
-        "survivedQuestIncomplete": "Sana’s map still contains routes marked provisional.",
+        "survivedQuestIncomplete": "Sana's map still has one lane marked CLOSED, reason unknown. She means to find out.",
         "died": "Her unfinished chart stays in the navigation archive."
       }
     },
@@ -452,10 +452,10 @@
       },
       "preferredStation": "cargo",
       "primarySkill": "engineering",
-      "biography": "Worked the reclamation decks of a lunar mine. He can identify the origin of a component from its scratches and serial plate.",
-      "motivation": "Buy freedom from the debts of his old work gang.",
+      "biography": "Grew up on the reclamation decks of a Luna Korea mine, where working for the Foundation is a crime and children learn to spot its buildings by their lack of names. He can identify any component from its scratches and serial plate, and he still owes debts to an old work gang.",
+      "motivation": "Buy his freedom from old debts, and never work for anyone who hides what they are.",
       "flaw": "Holds on to valuable junk long after it becomes a burden.",
-      "voiceDirection": "Earthy, practical, talks about tools as old friends.",
+      "voiceDirection": "Earthy, practical, suspicious of anything official. Talks about tools as old friends.",
       "trait": {
         "id": "repair_part_refund",
         "name": "Reclaimer",
@@ -474,11 +474,11 @@
       "dialogue": [
         {
           "trigger": "joined",
-          "text": "If you are throwing something away, ask me first."
+          "text": "If you're throwing something away, ask me first."
         },
         {
           "trigger": "lowHull",
-          "text": "I have patched worse. That is not permission to hit us again."
+          "text": "I've patched worse. That's not permission to hit us again."
         },
         {
           "trigger": "lowOxygen",
@@ -486,7 +486,7 @@
         },
         {
           "trigger": "combatVictory",
-          "text": "Lets see what can be salvaged without taking stupid risks."
+          "text": "Let's see what's worth salvaging, without doing anything stupid."
         },
         {
           "trigger": "allyIncapacitated",
@@ -502,7 +502,7 @@
         },
         {
           "trigger": "clueDiscovered",
-          "text": "Someone spent good metal building that thing. Why?"
+          "text": "Foundation work. You can always tell. Nobody else wastes this much good metal on a secret."
         }
       ],
       "questId": "quest_tomas",
@@ -537,10 +537,10 @@
       },
       "preferredStation": "bridge",
       "primarySkill": "diplomacy",
-      "biography": "Negotiated station access for small shipping cooperatives. She kept private copies of agreements because official records kept disappearing.",
-      "motivation": "Make agreements enforceable for people without fleets.",
+      "biography": "Spent eight years as a Relay Authority liaison to small shipping cooperatives, writing the statements that explained away whatever the Authority did. She kept private copies of everything, because official records kept disappearing. She recognises the Authority's phrasing anywhere. She used to write it.",
+      "motivation": "Make agreements enforceable for people without fleets, and stop writing other people's silences.",
       "flaw": "Can mistake a workable compromise for a just outcome.",
-      "voiceDirection": "Precise, courteous, notices wording and omissions.",
+      "voiceDirection": "Precise, courteous and formal. Never uses contractions. Notices wording and omissions.",
       "trait": {
         "id": "purchase_discount",
         "name": "Broker",
@@ -587,7 +587,7 @@
         },
         {
           "trigger": "clueDiscovered",
-          "text": "Keep a copy. Records have a habit of vanishing."
+          "text": "Keep a copy. I know exactly how records like this one disappear."
         }
       ],
       "questId": "quest_vesper",
@@ -622,7 +622,7 @@
       },
       "preferredStation": "shields",
       "primarySkill": "engineering",
-      "biography": "A junior systems operator on a relay maintenance tender. He kept the emergency power bus alive after the senior officers evacuated.",
+      "biography": "A junior systems operator on a relay maintenance tender. When the silence came, the senior officers evacuated to the recovery station and left him holding the emergency bus. When relief arrived, they walked straight past the kid on the floor with the multimeter. He was never processed, and he doesn't yet know that matters.",
       "motivation": "Earn responsibility without having to pretend he knows everything.",
       "flaw": "Hides uncertainty until a second opinion becomes urgent.",
       "voiceDirection": "Thoughtful, asks clear questions, grows more assured.",
@@ -660,11 +660,11 @@
         },
         {
           "trigger": "allyIncapacitated",
-          "text": "I will keep the lights on in the passage."
+          "text": "I'll keep the lights on in the passage."
         },
         {
           "trigger": "highFatigue",
-          "text": "I am making the same calculation twice and getting different answers."
+          "text": "I'm doing the same calculation twice and getting different answers."
         },
         {
           "trigger": "levelUp",
@@ -672,7 +672,7 @@
         },
         {
           "trigger": "clueDiscovered",
-          "text": "This looks like a protective shutdown, not ordinary signal loss."
+          "text": "I know this shutdown. I was there. I think I was there."
         }
       ],
       "questId": "quest_rafi",
@@ -707,10 +707,10 @@
       },
       "preferredStation": "bridge",
       "primarySkill": "diplomacy",
-      "biography": "Once commanded a deep-range research ship. She surrendered it to save the passengers and has carried the official reprimand ever since.",
+      "biography": "Once commanded a deep-range research vessel for the Extrasolar Activities Division. When something not human surrounded her ship and asked for it, she surrendered the hull to save the passengers. The reprimand is in her file. The reason is classified.",
       "motivation": "Help another captain avoid confusing command with ownership.",
       "flaw": "Offers orders when she means to offer advice.",
-      "voiceDirection": "Calm, formal, uses names rather than ranks.",
+      "voiceDirection": "Calm, formal, uses names rather than ranks. Never uses contractions; old command habit.",
       "trait": {
         "id": "shared_morale",
         "name": "Steady Command",
@@ -792,7 +792,7 @@
       },
       "preferredStation": "weapons",
       "primarySkill": "gunnery",
-      "biography": "Protected evacuation teams on remote industrial settlements. He learned to measure a successful mission by who returned, not what was destroyed.",
+      "biography": "Protected evacuation teams on remote industrial settlements, many of them Authority evacuations he never asked about. He learned to measure a successful mission by who came back, not what was destroyed.",
       "motivation": "Find a place where protection does not mean permanent combat.",
       "flaw": "Finds it difficult to accept help or stand down.",
       "voiceDirection": "Blunt, observant, understated warmth.",
@@ -814,7 +814,7 @@
       "dialogue": [
         {
           "trigger": "joined",
-          "text": "Point me towards the people who need protecting."
+          "text": "Point me at the people who need protecting."
         },
         {
           "trigger": "lowHull",
@@ -830,11 +830,11 @@
         },
         {
           "trigger": "allyIncapacitated",
-          "text": "I will get them out. Tell me where to go."
+          "text": "I'll get them out. Tell me where to go."
         },
         {
           "trigger": "highFatigue",
-          "text": "I need to stop acting like I am made of armour."
+          "text": "I need to stop acting like I'm made of armour."
         },
         {
           "trigger": "levelUp",
@@ -842,7 +842,7 @@
         },
         {
           "trigger": "clueDiscovered",
-          "text": "Someone expected trouble. Look at the evacuation marks."
+          "text": "Look at the evacuation marks. I've seen this pattern before. I was the one holding the door."
         }
       ],
       "questId": "quest_dax",
@@ -877,9 +877,9 @@
       },
       "preferredStation": "reactor",
       "primarySkill": "engineering",
-      "biography": "Studied unusual signal propagation before her research laboratory lost its funding. She recognises patterns in the relay collapse that others dismiss as noise.",
+      "biography": "Studied anomalous signal propagation until her laboratory lost its funding, shortly after she asked the wrong questions about Lattice timing. She recognises the structure in the relay collapse that everyone else dismisses as noise, and she badly wants to know what's making it.",
       "motivation": "Make the evidence public without overstating what it proves.",
-      "flaw": "Chases an interesting result after the practical question is answered.",
+      "flaw": "Would rather understand the anomaly than survive it, and sometimes forgets that's a choice.",
       "voiceDirection": "Analytical, distinguishes observation from inference.",
       "trait": {
         "id": "anomaly_detail",
@@ -899,11 +899,11 @@
       "dialogue": [
         {
           "trigger": "joined",
-          "text": "I brought a notebook and a very unreasonable number of questions."
+          "text": "I brought a notebook and an unreasonable number of questions."
         },
         {
           "trigger": "lowHull",
-          "text": "Our hull is a useful instrument, but I would rather not test it further."
+          "text": "Our hull's a useful instrument, but I'd rather not test it any further."
         },
         {
           "trigger": "lowOxygen",
@@ -919,11 +919,11 @@
         },
         {
           "trigger": "highFatigue",
-          "text": "I am confusing the evidence with what I expected to see."
+          "text": "I'm confusing the evidence with what I expected to see."
         },
         {
           "trigger": "levelUp",
-          "text": "I have a better question than the one I started with."
+          "text": "I've got a better question than the one I started with."
         },
         {
           "trigger": "clueDiscovered",
@@ -962,7 +962,7 @@
       },
       "preferredStation": "bridge",
       "primarySkill": "diplomacy",
-      "biography": "Maintained public emergency frequencies aboard a station where private channels took priority. Their last broadcast was a list of missing families.",
+      "biography": "Kept the public emergency bands running on a station where private traffic always came first. Their last broadcast before the silence was a list of missing families. Kit was also the first person on the Wayfarer to hear something under the dead relays, keeping time.",
       "motivation": "Ensure ordinary voices survive the blackout.",
       "flaw": "Feels responsible for every unanswered call.",
       "voiceDirection": "Warm, vivid, translates jargon into ordinary language.",
@@ -984,7 +984,7 @@
       "dialogue": [
         {
           "trigger": "joined",
-          "text": "I will listen to the open channels. You never know who is out there."
+          "text": "I'll listen to the open channels. You never know who's out there."
         },
         {
           "trigger": "lowHull",
@@ -992,23 +992,23 @@
         },
         {
           "trigger": "lowOxygen",
-          "text": "I will keep the announcements clear. No panic broadcasts."
+          "text": "I'll keep the announcements clear. No panic on the band."
         },
         {
           "trigger": "combatVictory",
-          "text": "Let the crew know it is over. Not everyone saw the fight."
+          "text": "Let the crew know it's over. Not everyone saw the fight."
         },
         {
           "trigger": "allyIncapacitated",
-          "text": "Tell them we are coming. Even if they cannot answer."
+          "text": "Tell them we're coming. Even if they can't answer."
         },
         {
           "trigger": "highFatigue",
-          "text": "I keep hearing a call sign that is not there. I need sleep."
+          "text": "I keep hearing a call sign that isn't there. Or a rhythm. I need sleep."
         },
         {
           "trigger": "levelUp",
-          "text": "I have learned when silence means listen, not stop."
+          "text": "I've learned when silence means listen, not stop."
         },
         {
           "trigger": "clueDiscovered",
@@ -1114,7 +1114,7 @@
       "scenes": [
         {
           "id": "stage1",
-          "text": "Mara recognises the convoy call sign in a damaged recorder. Its final position is uncertain.",
+          "text": "Mara recognises her old convoy's call sign on a damaged recorder. The Authority's reroute order is attached, and the destination field is blank.",
           "choices": [
             {
               "id": "a",
@@ -1130,7 +1130,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "The search finds an empty lifeboat and a corrected bearing.",
+                  "text": "The search finds an empty lifeboat, a corrected bearing, and an Authority quarantine tag on the hatch.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -1160,7 +1160,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "The logs identify the likely diversion, but not the passengers.",
+                  "text": "The logs show the convoy was diverted away from a relay that had started keeping the wrong time. They don't show where the passengers went.",
                   "effects": [],
                   "next": {
                     "type": "scene",
@@ -1173,7 +1173,7 @@
         },
         {
           "id": "stage2",
-          "text": "The record proves that Mara followed a valid reroute order. She asks what should happen to the names of the missing.",
+          "text": "The record proves Mara followed a valid order. She didn't abandon the convoy. She was used to quarantine it. She asks what should happen to the names of the missing.",
           "choices": [
             {
               "id": "a",
@@ -1183,7 +1183,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "The names join the public emergency register.",
+                  "text": "The names go out on the public emergency register. Two of them answer within a day.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -1206,7 +1206,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "Mara stores the names and a private account of the decision.",
+                  "text": "Mara stores the names, and her own account of that night, where nobody can lose them.",
                   "effects": [
                     {
                       "type": "crewDelta",
@@ -1248,7 +1248,7 @@
       "scenes": [
         {
           "id": "stage1",
-          "text": "Ivo finds a familiar maintenance code stamped on a coolant valve. He has the original complaint in his notebook.",
+          "text": "Ivo finds his own maintenance code stamped on a relay timing valve. The complaint he filed about it, weeks before the silence, is still in his notebook.",
           "choices": [
             {
               "id": "a",
@@ -1264,7 +1264,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "The old valve goes into a sealed evidence bag.",
+                  "text": "The old valve goes into a sealed evidence bag, with the date on it.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -1292,7 +1292,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "Ivo photographs the valve and its service record.",
+                  "text": "Ivo photographs the valve and its service record, then the page in his notebook beside it.",
                   "effects": [],
                   "next": {
                     "type": "scene",
@@ -1305,7 +1305,7 @@
         },
         {
           "id": "stage2",
-          "text": "The evidence identifies a contractor, but not the cause of the entire blackout. Ivo wants the lesson preserved.",
+          "text": "The evidence proves the Authority knew about the drift early. It doesn't explain the drift. Ivo wants the lesson kept somewhere it can't be lost.",
           "choices": [
             {
               "id": "a",
@@ -1315,7 +1315,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "The independent maintenance crews circulate his notes.",
+                  "text": "Independent maintenance crews pass his notes from hand to hand. Several of them recognise the fault.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -1344,7 +1344,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "Ivo uses a spare component to demonstrate the failure.",
+                  "text": "Ivo builds a training rig from a spare part and shows the crew exactly what the drift looked like.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -1485,7 +1485,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "Nia accepts the captain must judge each situation.",
+                  "text": "Nia accepts that the captain has to judge each situation, and says so out loud.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -1510,7 +1510,7 @@
     },
     {
       "id": "quest_elias",
-      "title": "A Clinic in a Crate",
+      "title": "The Recovery Protocol",
       "crewId": "elias",
       "eligibility": {
         "minLevel": 2,
@@ -1525,11 +1525,11 @@
       "scenes": [
         {
           "id": "stage1",
-          "text": "Elias has found a list of clinics without medical supplies. He proposes making a portable first-aid station.",
+          "text": "Elias has found a list of habitat clinics that took Authority recovery contracts. Some are still treating relay crews who can't sleep and don't know why. He wants to help them, properly this time.",
           "choices": [
             {
               "id": "a",
-              "label": "Donate a supply crate",
+              "label": "Send a supply crate",
               "requirements": [
                 {
                   "type": "minResource",
@@ -1541,7 +1541,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "A field clinic receives basic dressings and disinfectant.",
+                  "text": "A clinic receives dressings and sedatives, and a note from Elias explaining what its patients went through.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -1571,7 +1571,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "The clinics receive a practical guide without physical supplies.",
+                  "text": "Elias sends a plain care guide, and a warning about the protocol he used to follow.",
                   "effects": [],
                   "next": {
                     "type": "scene",
@@ -1584,11 +1584,11 @@
         },
         {
           "id": "stage2",
-          "text": "A station medic replies with an inventory of reusable instruments and asks how to distribute them.",
+          "text": "One clinic replies. Its patients want to know what was taken from them. The medic asks how to help without doing more harm.",
           "choices": [
             {
               "id": "a",
-              "label": "Fund a second kit",
+              "label": "Fund a quiet room for relay crews",
               "requirements": [
                 {
                   "type": "minResource",
@@ -1600,7 +1600,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "The station sets aside instruments for remote settlements.",
+                  "text": "The clinic opens a room for relay crews, run outside the Authority's contract.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -1622,13 +1622,13 @@
             },
             {
               "id": "b",
-              "label": "Request a shared inventory",
+              "label": "Ask the clinics to share notes",
               "requirements": [],
               "preview": "+1 Elias Rook morale; completes personal quest",
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "The clinics agree to exchange stock information.",
+                  "text": "The clinics agree to compare notes on every processed patient, with consent.",
                   "effects": [
                     {
                       "type": "crewDelta",
@@ -1655,7 +1655,7 @@
     },
     {
       "id": "quest_sana",
-      "title": "The Map Nobody Owned",
+      "title": "The Closed Lane",
       "crewId": "sana",
       "eligibility": {
         "minLevel": 2,
@@ -1670,7 +1670,7 @@
       "scenes": [
         {
           "id": "stage1",
-          "text": "Sana discovers the route data she was ordered to keep private. It includes a hazardous lane and safer detours.",
+          "text": "Sana finds survey data for a lane the Authority marked CLOSED, with no reason given. It's the shortest route past the Quiet Beyond, and nobody has flown it since the silence.",
           "choices": [
             {
               "id": "a",
@@ -1686,7 +1686,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "A local beacon operator verifies the route markers.",
+                  "text": "A local beacon operator confirms the markers. She also confirms the closure order came the same day the Lattice went silent.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -1716,7 +1716,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "The chart is marked provisional, with its uncertainty visible.",
+                  "text": "The chart is marked provisional, with its uncertainty visible. Sana is practically glowing.",
                   "effects": [],
                   "next": {
                     "type": "scene",
@@ -1729,7 +1729,7 @@
         },
         {
           "id": "stage2",
-          "text": "The map is ready for distribution, with the hazardous lane explicitly marked.",
+          "text": "The map is ready to share, with the closed lane and the reason for closing it clearly marked: relay timing hazard.",
           "choices": [
             {
               "id": "a",
@@ -1756,13 +1756,13 @@
             },
             {
               "id": "b",
-              "label": "Give it to the relay survey team",
+              "label": "Give it to the Survey Corps",
               "requirements": [],
               "preview": "+1 relay authority standing; completes personal quest",
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "The survey team agrees to maintain the map and publish corrections.",
+                  "text": "The Survey Corps agrees to maintain the map and publish corrections, even ones the Authority dislikes.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -1802,7 +1802,7 @@
       "scenes": [
         {
           "id": "stage1",
-          "text": "Tomas receives a debt notice for tools destroyed when his old mine lost pressure. The former work gang is still being charged.",
+          "text": "Tomas receives a debt notice from his old Luna Korea work gang, for tools lost when the mine lost pressure. The gang is still charging everyone who survived.",
           "choices": [
             {
               "id": "a",
@@ -1947,7 +1947,7 @@
       "scenes": [
         {
           "id": "stage1",
-          "text": "Vesper finds a station agreement from which the emergency refuge clause has been removed.",
+          "text": "Vesper finds a station agreement with the emergency refuge clause removed. She recognises the edit. It is in the house style she used to write.",
           "choices": [
             {
               "id": "a",
@@ -1993,7 +1993,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "The discrepancy is recorded without declaring either copy definitive.",
+                  "text": "The discrepancy is recorded without declaring either copy definitive. Vesper notes, without comment, who made the edit.",
                   "effects": [],
                   "next": {
                     "type": "scene",
@@ -2079,7 +2079,7 @@
       "scenes": [
         {
           "id": "stage1",
-          "text": "Rafi notices an uneven load on an auxiliary bus and admits he does not know whether his calculation is correct.",
+          "text": "Rafi notices an uneven load on an auxiliary bus. He admits he doesn't know whether his calculation is right, and that the last time he got it wrong, nobody came back to check.",
           "choices": [
             {
               "id": "a",
@@ -2232,7 +2232,7 @@
       "scenes": [
         {
           "id": "stage1",
-          "text": "A message from Amara’s former passengers offers to challenge the reprimand she received for surrendering the research vessel.",
+          "text": "A message from Amara's former passengers offers to challenge the reprimand she received for surrendering her EAD research vessel. They remember what surrounded the ship. The Division says they don't.",
           "choices": [
             {
               "id": "a",
@@ -2278,7 +2278,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "Amara thanks them and preserves their account.",
+                  "text": "Amara thanks them and preserves their account. She does not say whether it matches her own.",
                   "effects": [],
                   "next": {
                     "type": "scene",
@@ -2324,7 +2324,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "Amara accepts that saving the passengers was a defensible decision.",
+                  "text": "Amara writes it down at last, and accepts that saving the passengers was a defensible decision.",
                   "effects": [
                     {
                       "type": "crewDelta",
@@ -2521,7 +2521,7 @@
       "scenes": [
         {
           "id": "stage1",
-          "text": "Lyra discovers a reference to her old propagation study. Some of her results were correct, but a key prediction was wrong.",
+          "text": "Lyra finds a citation of her old study in Kestrel's archive, filed under a Foundation document number. Some of her results were right. One key prediction was wrong, and she wants to know which.",
           "choices": [
             {
               "id": "a",
@@ -2580,7 +2580,7 @@
         },
         {
           "id": "stage2",
-          "text": "Lyra can now circulate a corrected report without claiming to have solved the whole blackout.",
+          "text": "Lyra can now circulate a corrected report on Lattice timing, without claiming to know what the Cadence is.",
           "choices": [
             {
               "id": "a",
@@ -2607,7 +2607,7 @@
             },
             {
               "id": "b",
-              "label": "Send the report to the relay engineers",
+              "label": "Send the report to the Authority's engineers",
               "requirements": [],
               "preview": "+1 relay authority standing; completes personal quest",
               "confirm": false,
@@ -2653,7 +2653,7 @@
       "scenes": [
         {
           "id": "stage1",
-          "text": "Kit recognises fragments of a missing-person broadcast. They want to rebuild the register without exposing private details.",
+          "text": "Kit recognises fragments of a missing-person broadcast in the static. Some of the names belong to relay crews who were processed. Kit wants to rebuild the register without exposing anyone who didn't consent.",
           "choices": [
             {
               "id": "a",
@@ -3180,7 +3180,7 @@
         "lyra"
       ],
       "title": "Data and Patients",
-      "text": "Lyra wants to retain medical observations. Elias wants patient permission first.",
+      "text": "Lyra wants to keep medical observations of the processed relay crews. Elias wants their permission first. They have the right to know they're being studied.",
       "oncePerRun": true,
       "eligibility": {
         "bothConscious": true,
@@ -3413,7 +3413,7 @@
         "lyra"
       ],
       "title": "Noise or Message",
-      "text": "Lyra sees a repeating pattern in a recording. Kit hears a human call sign in the same static.",
+      "text": "Lyra sees a timing structure in a recording of the dead relays. Kit hears something closer to a voice in the same static.",
       "oncePerRun": true,
       "eligibility": {
         "bothConscious": true,
@@ -4134,7 +4134,7 @@
         "lyra"
       ],
       "title": "Listen Again",
-      "text": "A second receiver records the same static. The pattern and the voice may both be present.",
+      "text": "A second receiver records the same static. The timing structure and the voice may both be there.",
       "oncePerRun": true,
       "eligibility": {
         "bothConscious": true,

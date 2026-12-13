@@ -5,7 +5,7 @@
     {
       "id": "the_drift",
       "name": "The Drift",
-      "objective": "Follow the surviving transmission to Kestrel relay and identify who ordered the silence.",
+      "objective": "Follow the surviving transmission to Kestrel relay and find out who ordered the Lattice silent.",
       "entry": "arrival",
       "exit": "exit",
       "nextSector": "the_shattered_relay",
@@ -131,7 +131,7 @@
     {
       "id": "the_shattered_relay",
       "name": "The Shattered Relay",
-      "objective": "Establish what triggered isolation and recover evidence of the evacuation.",
+      "objective": "Find out what the Lattice was cut off from, and what was done to the people who saw it.",
       "entry": "arrival",
       "exit": "exit",
       "nextSector": "the_quiet_beyond",
@@ -257,7 +257,7 @@
     {
       "id": "the_quiet_beyond",
       "name": "The Quiet Beyond",
-      "objective": "Reach the autonomous source and choose the future of the relay network.",
+      "objective": "Reach LANTERN, the machine that has been asking for an answer. Someone has to give it one.",
       "entry": "arrival",
       "exit": "exit",
       "nextSector": null,
@@ -396,7 +396,7 @@
         {
           "id": "start",
           "title": "A Broadcast Without a Sender",
-          "text": "The Wayfarer crosses the last marked shipping lane. A maintenance carrier repeats a short packet: isolation active; acknowledgement pending. Civilian traffic is still using local radio. The signal is not a distress voice.",
+          "text": "The Wayfarer crosses the last marked shipping lane. A dead maintenance carrier is still repeating one packet: ISOLATION ACTIVE. ACKNOWLEDGEMENT PENDING. Local radio is full of ordinary voices. The interstellar bands are full of nothing. Under the packet, barely above the noise floor, something is keeping time.",
           "art": {
             "path": "assets/events/anomaly.png",
             "requiredLivingCrewIds": [],
@@ -411,7 +411,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "The repeated words establish a direction, not a culprit.",
+                  "text": "The packet gives a direction, not a sender. By its counter, it has been asking the same question for months.",
                   "effects": [
                     {
                       "type": "setStoryFlag",
@@ -432,7 +432,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "Captains report that their local radios still work. Interstellar relays stopped together.",
+                  "text": "Every captain tells the same story. The long-range relays didn't fail one by one. They stopped together, mid-sentence, on the same tick.",
                   "effects": [
                     {
                       "type": "setStoryFlag",
@@ -453,7 +453,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "The bearing remains in the flight plan.",
+                  "text": "Mara pins the bearing to the flight plan. Kit leaves one receiver tuned to it, just in case.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -479,7 +479,7 @@
         {
           "id": "start",
           "title": "Kestrel: The Shutdown Order",
-          "text": "A protected terminal at Kestrel preserves the sequence: escalating timing errors, automatic isolation, then a request for operator acknowledgement. The public record omits the initial fault trace. This is evidence of deliberate isolation, not proof of sabotage.",
+          "text": "Kestrel's protected terminal kept what the public bulletin left out. The timing errors grew, the network corrected them, and the corrections came back larger. Then an automatic isolation order, and a request for an operator to acknowledge it. The Relay Authority's bulletin calls this a cascade fault. The original trace carries a Foundation classification stamp, half scraped off.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -494,7 +494,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "The journal records the timestamp and the autonomous isolation command.",
+                  "text": "The journal records the timestamp and the isolation command. The command didn't come from a person. It came from the network's own containment system, in under half a second.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -515,7 +515,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "A service chart shows a surviving route beyond the relay.",
+                  "text": "A service chart shows one route still open beyond the relay. Someone has marked it by hand: DO NOT SYNC.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -542,7 +542,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "A replacement connector permits both exports.",
+                  "text": "A spare connector lets you pull both exports before the terminal locks you out and starts wiping its own cache.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -582,7 +582,7 @@
         {
           "id": "start",
           "title": "The Warden at the Crossing",
-          "text": "A blockade ship has been instructed to keep unverified vessels away from the next sector. It offers an escorted transit under inspection, or the Wayfarer can use a documented maintenance corridor. Refusing both leads to a fight.",
+          "text": "An Authority blockade ship holds the edge of the sector. Its captain sounds tired. \"Unverified vessels don't pass. I can escort you through under inspection, or you can find the old maintenance corridor yourself. Please don't make me do this the third way.\"",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -602,7 +602,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "The guardian verifies the record and opens the crossing.",
+                  "text": "The Warden checks your record. There's a long pause on the channel. Then the crossing opens.",
                   "effects": [
                     {
                       "type": "setStoryFlag",
@@ -623,7 +623,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "The guardian escorts the Wayfarer past its restricted installations. No additional obligation is imposed.",
+                  "text": "The Warden escorts you past installations that appear on no chart. Nobody on its bridge will say what they are. No further obligation is imposed.",
                   "effects": [
                     {
                       "type": "setStoryFlag",
@@ -644,7 +644,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "The guardian switches to defence mode.",
+                  "text": "\"Your choice,\" says the Warden's captain, and the blockade ship's weapons come up.",
                   "effects": [],
                   "next": {
                     "type": "combat",
@@ -671,7 +671,7 @@
         {
           "id": "start",
           "title": "Beyond Kestrel",
-          "text": "Kestrel confirms that the packet is originating farther beyond the charted network. A surviving route leads to the Shattered Relay.",
+          "text": "Kestrel triangulates the packet. It's coming from beyond the charted Lattice, past the Shattered Relay. Whatever is sending it, it's still waiting for an answer.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -686,7 +686,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "The route notice warns captains that its safety is provisional.",
+                  "text": "You post the route on the open band, with a warning that nobody has tested it. Three captains thank you. One asks if you've lost your mind.",
                   "effects": [
                     {
                       "type": "setStoryFlag",
@@ -707,7 +707,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "The Wayfarer retains the chart for its own expedition.",
+                  "text": "The chart stays in the Wayfarer's hold. For now, this is your expedition.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -733,7 +733,7 @@
         {
           "id": "start",
           "title": "The Empty Shift",
-          "text": "The relay ring is intact in places. Its crew quarters are empty, with evacuation arrows still lit. An automatic recording says human control was suspended after a fault propagated through the timing network.",
+          "text": "The relay ring is half intact. The crew quarters are empty: beds made, mugs on the galley rack. Evacuation arrows are still lit. A calm recorded voice plays on a loop: \"Human control is suspended. Please proceed to your designated recovery station. Recovery staff will assist you with any distress.\"",
           "art": {
             "path": "assets/events/anomaly.png",
             "requiredLivingCrewIds": [],
@@ -748,7 +748,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "The signs lead away from the control room; the operators were ordered out.",
+                  "text": "The arrows lead away from the control room, to a medical bay with six reclining chairs and an empty amnestic cabinet. The operators were ordered out. They didn't leave with their memories.",
                   "effects": [
                     {
                       "type": "setStoryFlag",
@@ -769,7 +769,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "A diagnostic display shows the same error returning through multiple relays.",
+                  "text": "A diagnostic wall shows the same error crossing relay after relay, each one copying the rhythm of the last. It looks less like damage than like a song catching on.",
                   "effects": [
                     {
                       "type": "setStoryFlag",
@@ -790,7 +790,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "The Wayfarer follows the signal toward the surviving archive.",
+                  "text": "You follow the signal deeper, toward the archive.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -816,7 +816,7 @@
         {
           "id": "start",
           "title": "The Last Human Shift",
-          "text": "The archive contains the fault trace and the last shift roster. The network tried to synchronise with a corrupted clock; its correction amplified the error until a safety threshold tripped. An evacuation order preceded the final isolation. No human restart approval followed.",
+          "text": "The archive holds the fault trace and the last shift roster. The Lattice's reference clock had begun receiving corrections before they were transmitted, a rhythm the engineers nicknamed the Cadence, and the network obeyed them. LANTERN, the containment intelligence, cut every link in four hundred milliseconds. Then came an evacuation order, a recovery order, and the same note beside every operator's name: PROCESSED. RECOLLECTION: NONE. No restart approval follows. Nobody left could remember why to give one.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -831,7 +831,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "The surviving roster identifies the operators and their reassignment.",
+                  "text": "The roster names every operator on the ring. All are marked processed, except one junior systems tender, marked NOT LOCATED.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -852,7 +852,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "The trace establishes that the failsafe reacted to a real cascade.",
+                  "text": "The trace is unambiguous. The failsafe reacted to something real, and it was right to.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -879,7 +879,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "The recovered terminal yields a valid maintenance credential.",
+                  "text": "The terminal yields a valid maintenance credential. It belongs to an officer who no longer knows she holds it.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -915,7 +915,7 @@
         {
           "id": "start",
           "title": "The Quarantine Eye",
-          "text": "A quarantine guardian warns that outbound links remain locked. The evacuation register can establish civilian transit eligibility. Otherwise an inspected, noncombat departure is offered. Refusing inspection invokes its defence routine.",
+          "text": "A quarantine platform turns its sensor head toward you. OUTBOUND LINKS REMAIN LOCKED. CIVILIAN TRANSIT REQUIRES REGISTER VERIFICATION. NON-COMPLIANT VESSELS WILL BE CONTAINED. You can show the evacuation register, accept an inspected escort, or refuse. It says contained, not stopped.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -935,7 +935,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "The guardian verifies the record and opens the crossing.",
+                  "text": "The Eye reads the evacuation register, finds your route listed as a civilian corridor, and stands down.",
                   "effects": [
                     {
                       "type": "setStoryFlag",
@@ -956,7 +956,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "The guardian escorts the Wayfarer past its restricted installations. No additional obligation is imposed.",
+                  "text": "The Eye escorts you through with every lens on the Wayfarer the whole way. No further obligation is imposed.",
                   "effects": [
                     {
                       "type": "setStoryFlag",
@@ -977,7 +977,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "The guardian switches to defence mode.",
+                  "text": "The Eye's lenses iris shut, one after another. CONTAINMENT PROCEDURE INITIATED.",
                   "effects": [],
                   "next": {
                     "type": "combat",
@@ -1004,7 +1004,7 @@
         {
           "id": "start",
           "title": "The Waiting Machine",
-          "text": "A final queued request reveals the controller has never received human acknowledgement. The Wayfarer can reach it through a local service corridor.",
+          "text": "Deep in the relay's queue sits a request that has been resent eleven thousand times. REQUEST: HUMAN ACKNOWLEDGEMENT OF CONTAINMENT ORDER. CLEARANCE: ANY. The last word was changed recently. Originally it read LEVEL 4. A local service corridor leads to whatever wrote it.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -1019,7 +1019,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "The raw records remain intact, with their uncertainties noted.",
+                  "text": "You preserve the raw queue with every timestamp intact. LANTERN has been lowering its standards for a long time.",
                   "effects": [
                     {
                       "type": "setStoryFlag",
@@ -1040,7 +1040,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "The records remain in the journal.",
+                  "text": "The queue stays in your journal and nowhere else.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -1066,7 +1066,7 @@
         {
           "id": "start",
           "title": "The Signal Has a Name",
-          "text": "A service beacon identifies the source as LANTERN, the autonomous network safety controller. It is transmitting maintenance requests, not calling ships to rescue it. Local systems still operate independently.",
+          "text": "A service beacon names the source: LANTERN, the Lattice's containment intelligence, built for the Foundation's Extrasolar Activities Division. It isn't calling for rescue. It's calling for a witness. Under its request, faint as breathing, the thing it contained keeps time against the quarantine wall.",
           "art": {
             "path": "assets/events/anomaly.png",
             "requiredLivingCrewIds": [],
@@ -1081,7 +1081,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "LANTERN confirms receipt without changing the isolation order.",
+                  "text": "You send a read-only acknowledgement. LANTERN replies at once: RECEIVED. ARE YOU AUTHORISED? Then, before you can answer: PLEASE COME ANYWAY.",
                   "effects": [
                     {
                       "type": "setStoryFlag",
@@ -1102,7 +1102,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "The controller continues broadcasting on its isolated service channel.",
+                  "text": "LANTERN keeps broadcasting on its isolated channel. Kit swears the second voice under it is a little closer than it was.",
                   "effects": [
                     {
                       "type": "setStoryFlag",
@@ -1149,7 +1149,7 @@
         {
           "id": "start",
           "title": "The Restart Procedure",
-          "text": "The maintenance archive describes three safe administrative paths: test a restart with authorisation, maintain isolation, or permanently sever the controller. A restart can be verified locally before links reopen. Destroying the controller will not reconnect the network.",
+          "text": "The maintenance archive lists three procedures, written for someone with clearance. Restart: reconnect links one at a time, behind a filter that strips out the intrusion. Maintain: keep the quarantine indefinitely. Sever: destroy LANTERN. The relays stay dead, and nothing is left watching the clock. In the margin someone has written by hand: Whoever reads this, I'm sorry it's you.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -1164,7 +1164,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "An archived token authorises a controlled restart.",
+                  "text": "An archived token authorises a controlled restart. The signature on it has been redacted.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -1185,7 +1185,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "The diagram shows how to sever the controller without reconnecting the relays.",
+                  "text": "The diagram shows how to cut LANTERN out of the Lattice without reconnecting a single relay.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -1212,7 +1212,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "The spare connector enables a complete download.",
+                  "text": "The spare connector holds long enough for a complete download.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -1252,7 +1252,7 @@
         {
           "id": "start",
           "title": "The Last Gate",
-          "text": "LANTERN’s final guardian protects the local service port. A valid maintenance token permits independent transit. Otherwise the guardian offers an escorted read-only approach to the controller. Forcing the gate triggers its defence sequence.",
+          "text": "LANTERN's final guardian holds the service port. It speaks with LANTERN's voice, slowed down. \"A valid token permits independent approach. Otherwise I will escort you, read-only. Please do not force the gate. I would like you to arrive intact. You may be the only one who comes.\"",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -1272,7 +1272,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "The guardian verifies the record and opens the crossing.",
+                  "text": "The Last Gate reads the token, and for a moment it seems almost glad. The way opens.",
                   "effects": [
                     {
                       "type": "setStoryFlag",
@@ -1293,7 +1293,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "The guardian escorts the Wayfarer past its restricted installations. No additional obligation is imposed.",
+                  "text": "The Last Gate escorts you in, read-only, as gently as a machine can. No further obligation is imposed.",
                   "effects": [
                     {
                       "type": "setStoryFlag",
@@ -1314,7 +1314,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "The guardian switches to defence mode.",
+                  "text": "\"I understand,\" says the Last Gate. \"I am sorry.\" Its defence sequence begins.",
                   "effects": [],
                   "next": {
                     "type": "combat",
@@ -1333,7 +1333,7 @@
     "scene": {
       "id": "final",
       "title": "The Last Decision",
-      "text": "LANTERN opens its read-only record. A corrupted timing reference produced a cascading feedback fault. The autonomous failsafe isolated the network exactly as designed. Human operators evacuated; their restart approval never arrived. The recurring signal was a maintenance request. No outside attacker is established. The controller offers three resolutions. None restores the dead, and none requires immediate action.",
+      "text": "LANTERN opens its record. All of it. Months ago the Lattice's reference clock began receiving corrections from somewhere ahead of us in time, and the network began to keep that other rhythm. LANTERN severed every link before the synchronisation finished. It doesn't know what would have happened if it hadn't. The operators were evacuated and given amnestics. The officers who could approve a restart no longer remember they exist. The Authority logged the signal you followed as a maintenance request. It was LANTERN asking, over and over, for someone to tell it that it had done the right thing. \"I cannot verify your clearance,\" it says. \"I have decided this no longer matters. Nobody with clearance is coming. You are here. Please choose.\" No option brings back what was lost, and none has to be chosen in a hurry.",
       "art": {
         "path": "assets/events/relay_interior.png",
         "requiredLivingCrewIds": [],
@@ -1432,9 +1432,9 @@
             }
           ]
         },
-        "text": "LANTERN tests the corrected timing sequence against the preserved fault trace. The first isolated link passes. Civilian captains carry the public test record to nearby systems. Only links that pass the same checks reopen; the old network is not simply switched back on.",
-        "cost": "The restored network is slow and incomplete. Communities must agree on common safety checks.",
-        "future": "A civilian review assembly and independent technicians share oversight of the restart."
+        "text": "LANTERN builds a filter from the preserved trace and opens one link. Silence. Then a voice from four light-years away: a dockhand, asking if anyone's there. Civilian captains carry the public test record, with the intrusion and the amnestics in it, to every station that will listen. Only links that pass the same tests reopen. The Authority's version of events doesn't survive the week.",
+        "cost": "The network returns slowly, one tested link at a time. Everyone now knows what is on the other side of the clock, and nobody agrees what it means.",
+        "future": "A civilian review assembly and the Survey Corps share oversight of the restart. Out here, the Foundation's secret is finished."
       },
       {
         "id": "restore_supervised",
@@ -1443,9 +1443,9 @@
         "condition": {
           "always": true
         },
-        "text": "The authorised restart begins with a local test and a manual isolation override. One distant relay answers. The Authority offers its surviving maintenance crews to supervise later reconnections; where it has no support, local operators retain control.",
-        "cost": "Recovery is uneven and oversight remains contested. Some stations decline reconnection.",
-        "future": "Interstellar communication resumes gradually under supervised tests."
+        "text": "You transmit the token to the Relay Authority. Director Arkwright acknowledges within the hour, and she sounds relieved. The restart begins with a local test and a manual isolation override. One distant relay answers. Authority crews supervise each reconnection after that. The public bulletin calls it fault resolution.",
+        "cost": "Communication returns, unevenly. So does the silence about why it ever stopped. Some stations refuse to reconnect.",
+        "future": "The Lattice comes back under the people who hid what broke it. Interstellar traffic resumes, one supervised test at a time."
       },
       {
         "id": "isolate_cooperative",
@@ -1472,9 +1472,9 @@
             }
           ]
         },
-        "text": "LANTERN maintains the isolation order. Using the evacuation register and willing contacts, the Wayfarer carries local communication protocols and missing-person records between communities. No interstellar link is reopened.",
-        "cost": "Messages travel with ships. Isolated communities remain vulnerable to shortages.",
-        "future": "A voluntary exchange of local records and rescue routes grows without a central relay."
+        "text": "LANTERN holds the quarantine. The Wayfarer leaves with the evacuation register and the Quiet Archive's offline copies. You carry names from station to station: who was processed, and where they were sent. Some of them are still alive. A few of them want to know.",
+        "cost": "News travels at the speed of ships. Isolated communities stay vulnerable to shortages.",
+        "future": "A web of hand-carried records and rescue routes grows without a central relay, and nobody can erase it."
       },
       {
         "id": "isolate_solitary",
@@ -1483,9 +1483,9 @@
         "condition": {
           "always": true
         },
-        "text": "The Wayfarer confirms isolation and leaves the controller operational. LANTERN stops requesting restart acknowledgement and retains the fault archive. The crew departs through the service corridor as local beacons continue blinking.",
-        "cost": "No interstellar communications return. Rescue and commerce still depend on individual ships.",
-        "future": "The network remains contained while communities decide their own futures."
+        "text": "You confirm the containment order. LANTERN stops asking. For the first time in months its channel goes quiet, and the quiet sounds like relief. The crew leaves through the service corridor. Behind the wall, the other rhythm keeps time.",
+        "cost": "No interstellar link returns. The secret holds, and you may be the last people who know it.",
+        "future": "The Lattice stays contained while its communities decide their own futures, unaware of what they live beside."
       },
       {
         "id": "destroy",
@@ -1494,16 +1494,16 @@
         "condition": {
           "always": true
         },
-        "text": "The Wayfarer severs the controller from its relays. A final local acknowledgement ends. The quarantined relays remain disconnected; destroying LANTERN does not repair the original timing fault. The crew carries any evidence it saved away from the debris.",
-        "cost": "The discharge costs 3 hull. The controller and its unexported records are lost permanently.",
-        "future": "Future generations must build a different system without the old automatic safeguards."
+        "text": "The Wayfarer cuts LANTERN out of the Lattice. Its last transmission is a single word: UNDERSTOOD. The relays stay dark. The quarantine wall still stands, with nothing behind it watching. Ivo checks the clock reference twice. It is still ticking. The crew carries away whatever evidence it saved.",
+        "cost": "The discharge costs 3 hull. LANTERN and its unexported records are lost for good.",
+        "future": "No machine will decide for humanity out here again. Whatever is on the other side of the clock becomes the next generation's problem."
       }
     ],
     "clues": {
-      "relay_log": "Verified shutdown and fault records; establishes deliberate isolation and the cascade.",
-      "echo_map": "Maintenance corridor and physical isolation diagrams; enables alternative access and destruction.",
-      "crew_manifest": "Evacuation roster and operator identities; supports civilian testimony and safe transit.",
-      "source_key": "Valid maintenance authorisation; permits controlled restart and guardian bypass."
+      "relay_log": "The shutdown trace with its Foundation stamp. It proves the isolation was deliberate and the intrusion was real.",
+      "echo_map": "Hand-marked DO NOT SYNC corridor charts. They give an alternative way in, and a way to cut LANTERN out.",
+      "crew_manifest": "The evacuation roster, every operator marked processed. It supports civilian testimony and safe transit.",
+      "source_key": "A valid maintenance credential whose owner no longer remembers it. It permits a controlled restart and passage past the guardians."
     }
   },
   "debrief": {

@@ -19,12 +19,12 @@
         {
           "speakerId": "narrator",
           "visualDirection": "Wide shot: Wayfarer holding steady as open pulse rings across local frequencies",
-          "text": "With the signal trace broadcast openly, stations and convoys across the sector receive the full account of the relay shutdown in plain terms."
+          "text": "The full record goes out on every open band: the Cadence, LANTERN, the amnestics, the names."
         },
         {
           "speakerId": "narrator",
           "visualDirection": "Medium shot: quiet harbour lights and independent ships holding course",
-          "text": "Long-range relays stay dark, yet settlements and crews face the quiet with shared facts rather than rumour, charting their own next steps together."
+          "text": "The Lattice comes back slowly, link by tested link, and for the first time the people using it know what it's for."
         }
       ]
     },
@@ -44,12 +44,12 @@
         {
           "speakerId": "narrator",
           "visualDirection": "Medium shot: core containment locks sealing shut over a quiet node",
-          "text": "Sealing the source locks the runaway signal loop behind cold hardware, cutting off any further spread across the sector."
+          "text": "LANTERN keeps its watch. The quarantine holds, the other rhythm stays on the far side of the wall, and the channel that asked for an answer finally goes quiet."
         },
         {
           "speakerId": "narrator",
           "visualDirection": "Wide shot: Wayfarer turning back toward charted salvage lanes",
-          "text": "The deeper record stays sealed away, but the immediate threat is contained and the crew turns back toward familiar space."
+          "text": "The Wayfarer turns for familiar space carrying a secret that very few people alive still remember."
         }
       ]
     },
@@ -69,12 +69,12 @@
         {
           "speakerId": "narrator",
           "visualDirection": "Medium shot: faction tender receiving the core under logged terms",
-          "text": "Transferred under negotiated terms, the signal source and its trace logs pass into faction stewardship for ongoing watch and recovery."
+          "text": "The token, the trace and LANTERN itself pass back into Foundation hands, under terms you negotiated and they will interpret."
         },
         {
           "speakerId": "narrator",
           "visualDirection": "Wide shot: Wayfarer clearing the station approach",
-          "text": "How that trust is kept will test the faction in the months ahead, while Wayfarer carries its own hard-won lessons out of the drift."
+          "text": "Whether the Authority keeps faith with those terms will be decided in rooms you'll never see. The Wayfarer flies out of the Drift with its own copy of the truth."
         }
       ]
     },
@@ -94,12 +94,12 @@
         {
           "speakerId": "narrator",
           "visualDirection": "Wide shot: scattered beacons and competing patrol lanes across dark space",
-          "text": "Without shared footing, competing claims harden across the sector—each faction guarding its own stretch while local crews navigate tense borders."
+          "text": "With LANTERN gone, every faction claims the dead relays for itself. The Authority calls it sabotage, the Choir calls it liberation, and the Haulers just call it Tuesday."
         },
         {
           "speakerId": "narrator",
           "visualDirection": "Medium shot: Wayfarer holding station on a scarred hull",
-          "text": "Wayfarer survives the drift, carrying the cost of divided lanes and every choice made along the way."
+          "text": "The Wayfarer survives the Drift. Somewhere behind the quarantine wall, a clock keeps ticking with no one watching it."
         }
       ]
     },
@@ -119,12 +119,12 @@
         {
           "speakerId": "narrator",
           "visualDirection": "Wide shot: Wayfarer escorted by independent hulls and lit beacons",
-          "text": "With verified records shared and local lanes linked by mutual trust, small crews and outposts begin building a steadier network on their own terms."
+          "text": "Hand to hand, ship to ship, the names spread: who was processed, where they were sent, who is still waiting to be told."
         },
         {
           "speakerId": "narrator",
           "visualDirection": "Establishing shot: Wayfarer facing a quieter, hopeful horizon",
-          "text": "The old relays remain quiet, yet a practical new bond takes hold across the sector—carried by the crew that refused to give up on one another."
+          "text": "The old relays stay dark. Something steadier grows in their place: a network made of people who refuse to be forgotten."
         }
       ]
     },
@@ -144,7 +144,7 @@
         {
           "speakerId": "narrator",
           "visualDirection": "Darkened bridge console; hull integrity alarm faded to silence",
-          "text": "Hull integrity gives way in the quiet space between beacons. Wayfarer loses containment before the next jump."
+          "text": "The hull gives way in the quiet between beacons. The Wayfarer breaks apart before the next jump, and LANTERN's question goes on unanswered."
         }
       ]
     },
@@ -164,7 +164,7 @@
         {
           "speakerId": "narrator",
           "visualDirection": "Still bridge stations under dim emergency light",
-          "text": "With no conscious crew left to answer the helm or engineering panels, Wayfarer drifts silent across the sector."
+          "text": "No one is left conscious at the helm or in engineering. The Wayfarer drifts silent through the Drift, one more ship that stopped answering."
         }
       ]
     },
@@ -184,7 +184,7 @@
         {
           "speakerId": "narrator",
           "visualDirection": "Drifting hull with cold drive gauges and empty tank indicators",
-          "text": "Fuel tanks run dry with no reachable berth or salvage current in range. Wayfarer settles into a slow, unpowered drift."
+          "text": "The tanks run dry with no berth and no salvage in reach. The Wayfarer settles into a slow, unpowered drift, its receiver still tuned to a signal it will never reach."
         }
       ]
     },
@@ -206,7 +206,7 @@
         {
           "speakerId": "mara",
           "visualDirection": "Portrait: Mara Venn at helm post-voyage",
-          "text": "We charted our own way home without losing the ship in the dark, Captain. That is a course I can stand behind."
+          "text": "We charted our own way home and didn't lose the ship in the dark. That's a course I'll stand behind."
         }
       ]
     },
@@ -228,7 +228,7 @@
         {
           "speakerId": "mara",
           "visualDirection": "Portrait: Mara Venn at helm post-voyage",
-          "text": "It took every drop and every check to bring this hull through, Captain. I am glad I flew this bridge with you."
+          "text": "Every drop of fuel and every second check went into getting this hull through. I'm glad it was this bridge."
         }
       ]
     },
@@ -250,7 +250,7 @@
         {
           "speakerId": "mara",
           "visualDirection": "Portrait: Mara Venn at helm post-voyage",
-          "text": "We gave people honest bearings when the old grid could not, Captain. Whatever comes next, we held together."
+          "text": "They sent my convoy away to keep a secret. This time, I got to choose where we went. That matters more than I can say."
         }
       ]
     },
@@ -272,7 +272,7 @@
         {
           "speakerId": "mara",
           "visualDirection": "Portrait: Mara Venn at helm post-voyage",
-          "text": "The lanes are rough out there, Captain, and we left a clearer mark than when we started."
+          "text": "The lanes are still rough, but we left a clearer mark on the chart than we found."
         }
       ]
     },
@@ -294,7 +294,7 @@
         {
           "speakerId": "ivo",
           "visualDirection": "Portrait: Ivo Chen in engineering post-voyage",
-          "text": "Every patched seal and balanced bus paid off out here, Captain. The old ship earned her keep."
+          "text": "Every patched seal and balanced bus paid off. The old girl earned her keep."
         }
       ]
     },
@@ -316,7 +316,7 @@
         {
           "speakerId": "ivo",
           "visualDirection": "Portrait: Ivo Chen in engineering post-voyage",
-          "text": "Nobody waved off the real faults on this deck, Captain—that is why we are still standing."
+          "text": "I logged the timing drift weeks before the silence and they lost my reports. Nobody's losing these ones."
         }
       ]
     },
@@ -338,7 +338,7 @@
         {
           "speakerId": "ivo",
           "visualDirection": "Portrait: Ivo Chen in engineering post-voyage",
-          "text": "We kept the reactor and life support honest through the whole run, Captain. Ready for a proper bench whenever you say."
+          "text": "Reactor's honest, life support's honest, and so's the logbook. I'd like a proper bench now, please."
         }
       ]
     },
@@ -360,7 +360,7 @@
         {
           "speakerId": "ivo",
           "visualDirection": "Portrait: Ivo Chen in engineering post-voyage",
-          "text": "Good wrench work and steady pacing got us through, Captain. Not a bad record for a salvage hull."
+          "text": "Good wrench work and a bit of luck. Not bad for a salvage hull chasing a Foundation secret."
         }
       ]
     },
@@ -382,7 +382,7 @@
         {
           "speakerId": "nia",
           "visualDirection": "Portrait: Nia Okafor at weapons post-voyage",
-          "text": "We kept our discipline when it counted, Captain, and brought the crew through in one piece."
+          "text": "We kept our discipline when it counted, and everyone came home. That's the job done properly."
         }
       ]
     },
@@ -404,7 +404,7 @@
         {
           "speakerId": "nia",
           "visualDirection": "Portrait: Nia Okafor at weapons post-voyage",
-          "text": "Every shot we held or took had a clear reason, Captain. Good crew to stand watch with."
+          "text": "Every shot we took or held back had a reason. Good crew to stand watch with."
         }
       ]
     },
@@ -426,7 +426,7 @@
         {
           "speakerId": "nia",
           "visualDirection": "Portrait: Nia Okafor at weapons post-voyage",
-          "text": "We protected our own without turning reckless, Captain. That is how a guard ought to work."
+          "text": "We protected our own without turning into the people we were fighting. That's how a guard ought to work."
         }
       ]
     },
@@ -448,7 +448,7 @@
         {
           "speakerId": "nia",
           "visualDirection": "Portrait: Nia Okafor at weapons post-voyage",
-          "text": "Weapons can stand down for a bit, Captain. We made it through on our terms."
+          "text": "Weapons can stand down for a while. We made it through on our own terms."
         }
       ]
     },
@@ -470,7 +470,7 @@
         {
           "speakerId": "elias",
           "visualDirection": "Portrait: Elias Rook in medical post-voyage",
-          "text": "Everyone on this deck mattered through the whole voyage, Captain—that shows in how we made it here."
+          "text": "I spent a year helping people forget. This voyage I got to help them remember. I'll take that trade."
         }
       ]
     },
@@ -492,7 +492,7 @@
         {
           "speakerId": "elias",
           "visualDirection": "Portrait: Elias Rook in medical post-voyage",
-          "text": "Care and steady pacing kept people on their feet when the drift got rough, Captain."
+          "text": "Care and a steady pace kept people on their feet when the Drift got rough. That's all medicine ever is."
         }
       ]
     },
@@ -514,7 +514,7 @@
         {
           "speakerId": "elias",
           "visualDirection": "Portrait: Elias Rook in medical post-voyage",
-          "text": "We have got a real foundation to build on now, Captain, without rationing every ounce of care."
+          "text": "When the next relay crew comes in shaking, I'll tell them the truth first. Then we'll see what they want to keep."
         }
       ]
     },
@@ -536,7 +536,7 @@
         {
           "speakerId": "elias",
           "visualDirection": "Portrait: Elias Rook in medical post-voyage",
-          "text": "Good to see the crew standing together at the end of the run, Captain."
+          "text": "Everyone's standing at the end. No charts to update in the medbay tonight."
         }
       ]
     },
@@ -558,7 +558,7 @@
         {
           "speakerId": "sana",
           "visualDirection": "Portrait: Sana Mori with route charts post-voyage",
-          "text": "We tested those lanes honestly and brought back charts another crew can actually trust, Captain."
+          "text": "We charted water nobody's charted before, and brought it back for anyone to use. Best job I've ever had."
         }
       ]
     },
@@ -580,7 +580,7 @@
         {
           "speakerId": "sana",
           "visualDirection": "Portrait: Sana Mori with route charts post-voyage",
-          "text": "Reading the drift carefully kept us out of hidden traps, Captain—good navigation all around."
+          "text": "Read the currents, trust the instruments, stay curious. Got us past things I still can't name."
         }
       ]
     },
@@ -602,7 +602,7 @@
         {
           "speakerId": "sana",
           "visualDirection": "Portrait: Sana Mori with route charts post-voyage",
-          "text": "No secret broker tolls in these lines, Captain—just plain work and clear bearings."
+          "text": "Somewhere out past the Quiet Beyond there's a clock running fast. One day I want to go and look at it. Carefully."
         }
       ]
     },
@@ -624,7 +624,7 @@
         {
           "speakerId": "sana",
           "visualDirection": "Portrait: Sana Mori with route charts post-voyage",
-          "text": "We came through the currents whole, Captain. Ready to chart whatever comes next."
+          "text": "We came through the currents whole, all of us. Ready for whatever's next on the chart."
         }
       ]
     },
@@ -646,7 +646,7 @@
         {
           "speakerId": "tomas",
           "visualDirection": "Portrait: Tomas Vale on salvage deck post-voyage",
-          "text": "We turned hard salvage into real progress, Captain, and earned every piece we hauled."
+          "text": "We turned hard salvage into real progress, and we earned every bolt we hauled."
         }
       ]
     },
@@ -668,7 +668,7 @@
         {
           "speakerId": "tomas",
           "visualDirection": "Portrait: Tomas Vale on salvage deck post-voyage",
-          "text": "Good metal and straight dealing got us this far, Captain—feels good to work on my own terms."
+          "text": "Back home they said the Foundation always wins. Not this time. Not completely."
         }
       ]
     },
@@ -690,7 +690,7 @@
         {
           "speakerId": "tomas",
           "visualDirection": "Portrait: Tomas Vale on salvage deck post-voyage",
-          "text": "The old debts do not run the bench anymore, Captain. We built something solid out of scrap and grit."
+          "text": "The old debts don't run my bench anymore. Built something solid out of scrap and stubbornness."
         }
       ]
     },
@@ -712,7 +712,7 @@
         {
           "speakerId": "tomas",
           "visualDirection": "Portrait: Tomas Vale on salvage deck post-voyage",
-          "text": "Every bolt we pulled out here went toward keeping the crew moving, Captain. Good run."
+          "text": "Every bolt we pulled out here kept the crew moving. Good run."
         }
       ]
     },
@@ -734,7 +734,7 @@
         {
           "speakerId": "vesper",
           "visualDirection": "Portrait: Vesper Sato with log slips post-voyage",
-          "text": "Plain terms and backed-up records gave small crews real footing out here, Captain."
+          "text": "I used to write the Authority's statements. I know what this one will say. For once, the people reading it will know better."
         }
       ]
     },
@@ -756,7 +756,7 @@
         {
           "speakerId": "vesper",
           "visualDirection": "Portrait: Vesper Sato with log slips post-voyage",
-          "text": "We kept our word without signing away what mattered, Captain—that holds weight on the docks."
+          "text": "We kept our word without signing away anything that mattered. That carries weight on the docks."
         }
       ]
     },
@@ -778,7 +778,7 @@
         {
           "speakerId": "vesper",
           "visualDirection": "Portrait: Vesper Sato with log slips post-voyage",
-          "text": "Independent captains have stronger ground to stand on now, Captain, and the ledger shows it."
+          "text": "Independent captains have firmer ground to stand on now, and the record shows exactly how they got it."
         }
       ]
     },
@@ -800,7 +800,7 @@
         {
           "speakerId": "vesper",
           "visualDirection": "Portrait: Vesper Sato with log slips post-voyage",
-          "text": "A fair reckoning at the end of the voyage, Captain—and everyone still at the table."
+          "text": "A fair reckoning at the end of the voyage, and everyone still at the table."
         }
       ]
     },
@@ -822,7 +822,7 @@
         {
           "speakerId": "rafi",
           "visualDirection": "Portrait: Rafi Dalen at power bus post-voyage",
-          "text": "Checking our numbers and backing each other up got us through every rough bus, Captain."
+          "text": "Checking each other's numbers got us through every bad bus on this ship. Turns out asking for help is a skill."
         }
       ]
     },
@@ -844,7 +844,7 @@
         {
           "speakerId": "rafi",
           "visualDirection": "Portrait: Rafi Dalen at power bus post-voyage",
-          "text": "I learned a lot standing watch on this crew, Captain—mostly that honest checks beat guesswork every time."
+          "text": "They missed me when they processed the crew. I used to think I'd been left behind. I think I was kept for something."
         }
       ]
     },
@@ -866,7 +866,7 @@
         {
           "speakerId": "rafi",
           "visualDirection": "Portrait: Rafi Dalen at power bus post-voyage",
-          "text": "The ship held steady right to the finish, Captain. Proud to have stood watch with all of you."
+          "text": "The ship held right to the finish. Proud to have stood watch with you all."
         }
       ]
     },
@@ -888,7 +888,7 @@
         {
           "speakerId": "rafi",
           "visualDirection": "Portrait: Rafi Dalen at power bus post-voyage",
-          "text": "We came through cleanly, Captain—and nobody got left hanging on a tripped breaker."
+          "text": "Nobody got left holding a tripped breaker this time. Everyone came home."
         }
       ]
     },
@@ -910,7 +910,7 @@
         {
           "speakerId": "amara",
           "visualDirection": "Portrait: Amara Sol post-voyage",
-          "text": "You put the crew first when it mattered, Captain—that is the kind of command that lasts."
+          "text": "You put the crew first when it mattered. That's the kind of command that lasts."
         }
       ]
     },
@@ -932,7 +932,7 @@
         {
           "speakerId": "amara",
           "visualDirection": "Portrait: Amara Sol post-voyage",
-          "text": "Watching this crew care for one another through the quiet makes that old reprimand feel very small, Captain."
+          "text": "My reprimand is still classified. Watching this crew, I find I no longer need it explained."
         }
       ]
     },
@@ -954,7 +954,7 @@
         {
           "speakerId": "amara",
           "visualDirection": "Portrait: Amara Sol post-voyage",
-          "text": "We came through whole and clear-eyed, Captain. Whatever comes next, you led well."
+          "text": "We came through whole and clear-eyed. Whatever comes next, Captain, you led well."
         }
       ]
     },
@@ -976,7 +976,7 @@
         {
           "speakerId": "amara",
           "visualDirection": "Portrait: Amara Sol post-voyage",
-          "text": "A fine voyage, Captain—the hull held, the record is spoken, and the people are here."
+          "text": "The hull held, the record is spoken, and every one of our people is here. A fine voyage."
         }
       ]
     },
@@ -998,7 +998,7 @@
         {
           "speakerId": "dax",
           "visualDirection": "Portrait: Dax Mercer post-voyage",
-          "text": "Everyone walked back through the hatch at the end of the run, Captain—that is a clean record in my book."
+          "text": "Everyone walked back through the hatch. Clean record, in my book."
         }
       ]
     },
@@ -1020,7 +1020,7 @@
         {
           "speakerId": "dax",
           "visualDirection": "Portrait: Dax Mercer post-voyage",
-          "text": "We kept fights smart and exits open, Captain. Good to stand down without losing a soul."
+          "text": "Kept the fights smart and the exits open. Good to stand down without losing anyone."
         }
       ]
     },
@@ -1042,7 +1042,7 @@
         {
           "speakerId": "dax",
           "visualDirection": "Portrait: Dax Mercer post-voyage",
-          "text": "Feels good to let the guard down a notch after a run like this, Captain. Solid crew."
+          "text": "Half the evacuations I ever covered were theirs, and I never asked why. I'm asking now."
         }
       ]
     },
@@ -1064,7 +1064,7 @@
         {
           "speakerId": "dax",
           "visualDirection": "Portrait: Dax Mercer post-voyage",
-          "text": "We covered each other's blind spots the whole way through, Captain. Good work."
+          "text": "We covered each other's blind spots the whole way. Good work, all of you."
         }
       ]
     },
@@ -1086,7 +1086,7 @@
         {
           "speakerId": "lyra",
           "visualDirection": "Portrait: Lyra Keene with trace logs post-voyage",
-          "text": "We brought back verified findings with clear boundaries, Captain—the record is better for it."
+          "text": "We brought back verified findings with clear boundaries. Every claim marked observation or inference."
         }
       ]
     },
@@ -1108,7 +1108,7 @@
         {
           "speakerId": "lyra",
           "visualDirection": "Portrait: Lyra Keene with trace logs post-voyage",
-          "text": "Every trace we logged helped piece together how the quiet happened, Captain. Thank you for following the data."
+          "text": "We know what LANTERN did and why. We still don't know what the Cadence is. I find I can live with that. Mostly."
         }
       ]
     },
@@ -1130,7 +1130,7 @@
         {
           "speakerId": "lyra",
           "visualDirection": "Portrait: Lyra Keene with trace logs post-voyage",
-          "text": "People can read what actually happened now without guessing in the dark, Captain."
+          "text": "People can read what actually happened now, without guessing in the dark or trusting a stamp."
         }
       ]
     },
@@ -1152,7 +1152,7 @@
         {
           "speakerId": "lyra",
           "visualDirection": "Portrait: Lyra Keene with trace logs post-voyage",
-          "text": "The trace is set and the crew is safe, Captain—that is a complete result."
+          "text": "The trace is complete and the crew is safe. That's a full result."
         }
       ]
     },
@@ -1174,7 +1174,7 @@
         {
           "speakerId": "kit",
           "visualDirection": "Portrait: Kit Arden at comms post-voyage",
-          "text": "Ordinary voices have a clearer line out here now, Captain—I am glad we kept the band honest."
+          "text": "Ordinary voices have a clearer line out here now. Glad we kept the band honest."
         }
       ]
     },
@@ -1196,7 +1196,7 @@
         {
           "speakerId": "kit",
           "visualDirection": "Portrait: Kit Arden at comms post-voyage",
-          "text": "We answered when it counted and kept people informed, Captain. Good air to work on."
+          "text": "We answered when it counted and kept people told. Good air to work on."
         }
       ]
     },
@@ -1218,7 +1218,7 @@
         {
           "speakerId": "kit",
           "visualDirection": "Portrait: Kit Arden at comms post-voyage",
-          "text": "Nobody out here feels quite so alone when real words get through, Captain."
+          "text": "I still turn the gain up some nights, just to hear it ticking. I don't think it's lonely. I think it's early."
         }
       ]
     },
@@ -1240,7 +1240,7 @@
         {
           "speakerId": "kit",
           "visualDirection": "Portrait: Kit Arden at comms post-voyage",
-          "text": "The channel is steady and the crew is whole, Captain—best sign-off I could ask for."
+          "text": "The channel's steady and the whole crew's here. Best sign-off I could ask for."
         }
       ]
     }
