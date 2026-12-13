@@ -46,6 +46,9 @@ for (const v of [{width:1440,height:900,textSize:18},{width:1024,height:768,text
     await expect(page.locator('#layout')).toHaveAttribute('data-screen','game-bridge');
     await expect(page.locator('#layout')).toHaveClass(/bridge-theatre/);
     const save=await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'));
+    await expect(page.locator('.bridge-condition')).toBeVisible();
+    await expect(page.locator('.bridge-condition')).toContainText('Oxygen:');
+    await expect(page.locator('.bridge-condition')).toContainText('Supplies:');
     await inspect(page,'bridge');
     for(const [id,screen] of [['br-nav','game-nav'],['br-ship','game-ship'],['br-crew','game-crew'],['br-journal','game-journal']]){
       await twoSwitch(page,id);
