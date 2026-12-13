@@ -79,3 +79,46 @@ test('CA20 tablet mission artwork survives resize and returns from safe compact 
  expect(await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'))).toBe(saved);
  expect(errors).toEqual([]);
 });
+
+test('CA21 graphics disabled leaves mission narrative and repeat available',async({page})=>{
+ await page.setViewportSize({width:1440,height:900});
+ await seedSettings(page,{graphicsEnabled:false,textSize:26,highContrast:true,reducedMotion:true});
+ await page.addInitScript(save=>localStorage.setItem('deadsignal.save.expedition.current',save),wrap(newGame({seed:42,difficulty:'story',mode:'aapa'})));
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('./?aapaPreview=1');
+ await twoSwitch(page,'title-continue');
+ await expect(page.locator('#layout')).toHaveAttribute('data-mission-art','true');
+ await expect(page.locator('.theatre-art')).toBeHidden();
+ await expect(page.locator('.theatre-visual')).toBeHidden();
+ await expect(page.locator('#screen-body')).toBeVisible();
+ const saved=await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'));
+ const passage=await page.locator('#screen-body').textContent();
+ await twoSwitch(page,'mission-repeat');
+ expect(await page.locator('#screen-body').textContent()).toBe(passage);
+ await twoSwitch(page,'__reader-open');
+ await expect(page.locator('.reader-sheet')).toBeVisible();
+ await twoSwitch(page,'__reader-close');
+ await expect(page.locator('#screen-body')).toBeVisible();
+ expect(await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'))).toBe(saved);
+ expect(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+2)).toBe(true);
+ expect(errors).toEqual([]);
+});
+
+test('CA21 high contrast still is decorative and repeat never changes save or art',async({page})=>{
+ await page.setViewportSize({width:1440,height:900});
+ await seedSettings(page,{graphicsEnabled:true,textSize:22,highContrast:true,reducedMotion:true});
+ await page.addInitScript(save=>localStorage.setItem('deadsignal.save.expedition.current',save),wrap(newGame({seed:42,difficulty:'story',mode:'aapa'})));
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('./?aapaPreview=1');
+ await twoSwitch(page,'title-continue');
+ const art=page.locator('.theatre-art');
+ await expect(art).toHaveAttribute('data-cinematic','ready');
+ await expect(page.locator('.theatre-visual')).toHaveAttribute('aria-hidden','true');
+ expect(await page.locator('.theatre-visual [data-scan]').count()).toBe(0);
+ const src=await art.getAttribute('src');
+ const saved=await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'));
+ await twoSwitch(page,'mission-repeat');
+ await expect(art).toHaveAttribute('src',src!);
+ expect(await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'))).toBe(saved);
+ expect(errors).toEqual([]);
+});
