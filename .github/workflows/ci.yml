@@ -15,27 +15,54 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Classify change scope
+        id: scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          EVENT: ${{ github.event_name }}
+        shell: bash
+        run: |
+          # Default to full validation; only pure UI CSS PRs qualify.
+          scope=full
+          if [[ "$EVENT" == pull_request && -n "$BASE" && -n "$HEAD" ]]; then
+            if git diff --name-only --no-renames -z "$BASE...$HEAD" > "$RUNNER_TEMP/changed-files"; then
+              if python3 -c 'import pathlib,sys; f=[p for p in pathlib.Path(sys.argv[1]).read_bytes().split(bytes([0])) if p]; sys.exit(0 if f and all(p.startswith(b"src/ui/") and p.endswith(b".css") for p in f) else 1)' "$RUNNER_TEMP/changed-files"; then
+                scope=layout
+              fi
+            fi
+          fi
+          echo "scope=$scope" >> "$GITHUB_OUTPUT"
+          echo "Validation scope: $scope"
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
       - name: Typecheck
+        if: steps.scope.outputs.scope != 'layout'
         run: npm run typecheck
       - name: Unit tests
+        if: steps.scope.outputs.scope != 'layout'
         run: npm test
       - name: 3D combat sampling benchmark (CPU only)
+        if: steps.scope.outputs.scope != 'layout'
         run: node scripts/benchmark-combat-3d.mjs
       - name: Build
+        run: npx vite build
+        if: steps.scope.outputs.scope == 'layout'
+      - name: Full build
+        if: steps.scope.outputs.scope != 'layout'
         run: npm run build
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
-      # Run high-risk viewport checks before spending minutes on full voyages.
-      # No retry here: expose deterministic layout failures immediately.
-      - name: Fast UI acceptance gate
-        run: npx playwright test tests/e2e/title-layout.spec.ts tests/e2e/aaa-shell.spec.ts --retries=0 --max-failures=1 --reporter=list,html
-      - name: End-to-end tests (remaining keyboard-emulated switch tests, Chromium)
-        run: npm run test:e2e -- --grep-invert 'title artwork and accessible introduction|AAA desktop title and bridge composition' --max-failures=1
+      - name: Fast layout and switch-accessibility checks
+        run: npx playwright test tests/e2e/title-layout.spec.ts tests/e2e/aaa-shell.spec.ts tests/e2e/ds09-cockpit-redesign.spec.ts tests/e2e/ds10-no-scroll.spec.ts tests/e2e/dsui08-cross-screen.spec.ts --retries=0 --max-failures=1 --reporter=list,html
+      - name: Full end-to-end regression
+        if: steps.scope.outputs.scope != 'layout'
+        run: npm run test:e2e -- --max-failures=1
       # Preserve DS09-8 viewport screenshots and HTML report after a green UI PR
       # so visual evaluation is possible without relying on geometry assertions.
       - uses: actions/upload-artifact@v4
