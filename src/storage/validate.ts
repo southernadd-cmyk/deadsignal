@@ -14,6 +14,8 @@ import { SECTORS } from '../content/sectors';
 import { CAMPAIGN, CAMPAIGN_ORDER, ENDING_VARIANTS } from '../content/campaign';
 import { MAX_POWER, POWERED, SKILLS, STATIONS, SYSTEM_IDS, type GameState } from '../engine/types';
 
+import { HISTORY_KINDS } from '../engine/storyHistory';
+
 class Bad extends Error {}
 
 type Obj = Record<string, unknown>;
@@ -322,6 +324,17 @@ export function deepValidate(x: unknown): string | null {
       int(v, `trust.${k}`, -2, 2);
     }
     strList(s.narrative, 'narrative');
+    const history = obj(s.storyHistory, 'storyHistory');
+    int(history.version, 'storyHistory.version', 1, 1);
+    oneOf(history.origin, ['new', 'migrated'] as const, 'storyHistory.origin');
+    arr(history.events, 'storyHistory.events').forEach((raw,i)=>{
+      const p = 'storyHistory.events['+i+']';
+      const e = obj(raw,p);
+      int(e.sequence,p+'.sequence',i+1,i+1);
+      oneOf(e.kind,HISTORY_KINDS,p+'.kind');
+      for(const k of ['subject','detail','node']) str(e[k],p+'.'+k);
+      int(e.turn,p+'.turn',0,s.turn as number);
+    });
     const voice = obj(s.voice, 'voice');
     for (const part of ['n', 'at'] as const) {
       for (const [k, v] of Object.entries(obj(voice[part], `voice.${part}`))) {
