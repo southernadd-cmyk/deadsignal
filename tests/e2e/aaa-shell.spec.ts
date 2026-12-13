@@ -15,6 +15,15 @@ for (const v of [{width:1757,height:782,textSize:22},{width:1440,height:900,text
   await expect(page.locator('.title-logo')).toBeVisible();
   await expect(page.locator('#scene-zone')).toBeVisible();
   await expect(page.locator('#scene-heading')).toHaveText('WAYFARER');
+  await expect(page.locator('.scene-overlay')).toBeHidden();
+  await expect(page.locator('.topbar .brand b')).toBeHidden();
+  await expect(page.locator('.expedition-summary h2').last()).toHaveText('Current event');
+  const titleGeometry=await page.evaluate(()=>{const b=(s:string)=>document.querySelector(s)!.getBoundingClientRect();return {header:b('.topbar').height,scene:b('#scene-zone').height,summary:b('.expedition-summary').bottom,body:b('#screen-body').bottom,gap:b('#scanbar').top-b('#menu').bottom,bottom:innerHeight-b('#scanbar').bottom,height:innerHeight};});
+  expect(titleGeometry.header).toBeLessThan(80);
+  expect(titleGeometry.scene).toBeGreaterThan(titleGeometry.height*.45);
+  expect(titleGeometry.summary).toBeLessThanOrEqual(titleGeometry.body+1);
+  expect(titleGeometry.gap).toBeLessThan(20);
+  expect(titleGeometry.bottom).toBeLessThan(24);
   await expect(page.locator('.expedition-summary')).toContainText('Expedition in progress');
   await expect(page.locator('.expedition-summary')).toContainText('0 jumps');
   await test.info().attach('AAA-title-'+v.width,{body:await page.screenshot(),contentType:'image/png'});
