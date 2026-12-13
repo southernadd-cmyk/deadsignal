@@ -63,3 +63,14 @@ html.hc .encounter-theatre .act:is(.is-scan-focus,:focus-visible){background:#ff
  .encounter-theatre .theatre-orders h2 {margin-bottom:3px}
  .encounter-theatre .theatre-hint {margin-bottom:3px}
 }
+
+/* The shared controller populates the status source for the reader; it is
+   not a visual footer child and must never create an implicit grid row. */
+.encounter-theatre .theatre-status-source {display:none!important}
+.encounter-theatre .theatre-footer {grid-template-rows:minmax(64px,auto)}
+.encounter-theatre .theatre-script {min-height:0;max-height:100%}
+@media (min-width:1101px) and (max-height:800px) {
+ .encounter-theatre #menu>.act {padding:5px 8px;gap:5px}
+ .encounter-theatre .theatre-script {width:64%}
+ .encounter-theatre .theatre-dialogue p {margin:3px 0 5px}
+}
