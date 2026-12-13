@@ -638,9 +638,12 @@ function levelUpGroup(app: App, crewId: string): MenuNode {
 
 function journalScreen(app: App): ScreenView {
   const s = session!.state;
+  const latest = s.log.at(-1);
+  const feature = (heading: string, text: string) => `<section class="journal-feature"><p class="journal-kicker">CAPTAIN'S LOG / JUMP ${s.turn}</p><h2>${esc(heading)}</h2><p>${esc(text)}</p></section>`;
+  const log = feature('Latest recorded event', latest?.text ?? 'The expedition has begun. No events recorded yet.');
   if(s.director)return {id:'game-journal',title:'Expedition journal',...common(s),backdrop:'plain',
-    body: '<h2 class="h-small">The Names We Carry</h2>'+s.director.picks.map(p=>'<p>'+esc(episodeScene(AAPA_EPISODES,p.scene).choices.find(c=>c.id===p.choice)?.label??p.choice)+'</p>').join('')+
-    '<h2 class="h-small">Recorded events</h2>'+s.log.slice().reverse().map(l=>'<p>'+esc(l.text)+'</p>').join(''),
+    menuTitle: 'Log archive', body: log+'<section class="journal-archive"><h2 class="h-small">The Names We Carry</h2>'+s.director.picks.map(p=>'<p>'+esc(episodeScene(AAPA_EPISODES,p.scene).choices.find(c=>c.id===p.choice)?.label??p.choice)+'</p>').join('')+
+    '<h2 class="h-small">Recorded events</h2>'+s.log.slice().reverse().map(l=>'<p>'+esc(l.text)+'</p>').join('')+'</section>',
     menu:[action('back-main','Back',()=>setView(app,'main'))]};
   const clueText: Record<string, string> = {
     relay_log: 'Relay log (from the Kestrel): relay traffic stopped all at once, as if on command. It holds restart codes.',
@@ -654,10 +657,13 @@ function journalScreen(app: App): ScreenView {
   return {
     id: 'game-journal',
     title: 'Journal',
+    menuTitle: 'Log archive',
     ...common(s),
     backdrop: 'plain',
     body: `
-      ${goalLine(s)}
+      <div class="journal-objective">${goalLine(s)}</div>
+      ${log}
+      <section class="journal-archive">
       <h2 class="h-small">Clues (${s.clues.length})</h2>
       ${s.clues.length ? `<ul>${s.clues.map((c) => `<li>${esc(clueText[c])}</li>`).join('')}</ul>` : '<p>No clues yet. Clues unlock options at the end of the voyage.</p>'}
       ${s.campaign ? `<h2 class="h-small">Radio names</h2><dl class="kv">${RADIO_GLOSSARY.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
@@ -670,7 +676,7 @@ function journalScreen(app: App): ScreenView {
       <ul>${(Object.keys(fac) as (keyof typeof fac)[]).map((k) => `<li>${fac[k]}: ${s.factionStanding[k] > 0 ? '+' : ''}${s.factionStanding[k]} (range −3 to +3; at +2 or more, prices drop)</li>`).join('')}</ul>
       <h2 class="h-small">Run</h2>
       <p>Difficulty ${esc(s.difficulty)}. Seed ${s.seed}. Jumps ${s.turn}. Enemies defeated ${s.stats.enemiesDefeated}.</p>
-      <section class="logbox"><h2 class="h-small">Full log</h2><ol>${s.log.slice().reverse().map((l) => `<li class="tone-${l.tone}">${esc(l.text)}</li>`).join('')}</ol></section>`,
+      <section class="logbox"><h2 class="h-small">Full log</h2><ol>${s.log.slice().reverse().map((l) => `<li class="tone-${l.tone}">${esc(l.text)}</li>`).join('')}</ol></section></section>`,
     menu: [action('back-main', 'Back', () => setView(app, 'main'))],
   };
 }
