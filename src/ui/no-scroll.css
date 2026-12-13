@@ -178,3 +178,7 @@ html.reduce-motion .panel .act{transition:none}
     align-self:start;height:calc(100% - 8px);max-height:calc(100% - 8px)
   }
 }
+
+/* At the largest text setting the optional scene subtitle obstructs the
+   combat viewport; the full event text remains in the switch reading station. */
+@media(max-width:370px){html.text-large .scene-zone #scene-dialogue{display:none!important}}
