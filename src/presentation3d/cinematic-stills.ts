@@ -15,7 +15,7 @@ export function stillDimensions(options:StillOptions={}){
 }
 export function stillKey(d:CinematicDescriptor,options:StillOptions={}){
  const {width,height}=stillDimensions(options);
- return JSON.stringify(['CA17-v1',d.key,width,height,!!options.highContrast]);
+ return JSON.stringify(['CA18-v1',d.key,width,height,!!options.highContrast]);
 }
 export function portraitAsset(base:string,path:string):string|null{
  // Only packaged portrait PNGs, never arbitrary save-provided URLs.
