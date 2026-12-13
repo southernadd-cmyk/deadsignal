@@ -507,16 +507,18 @@ export class App {
           'c-attack':'Attack', 'c-defend':'Defend', 'c-ops':'Ship',
           'c-tactics':'Tactics', 'c-commit':'Commit', 'c-plan':'Plan / Pause'
         };
-        const visibleLabel = window.innerWidth <= 400 && this.settings.textSize >= 26
-          ? compactCombat[e.id] ?? e.label : e.label;
+        const compact = window.innerWidth <= 400 && this.settings.textSize >= 26 && e.id in compactCombat;
+        const visibleLabel = compact ? compactCombat[e.id] : e.label;
+        const accessibleLabel = e.label + (e.kind === 'group' ? ', opens list' : '') +
+          (!enabled && reason ? ', unavailable: ' + reason : '');
         const descId = `${prefix}-d-${e.id}`;
         const cls = ['act', e.kind === 'group' ? 'act-group' : '', e.kind === 'system' ? 'act-system' : '', danger ? 'act-danger' : '']
           .filter(Boolean)
           .join(' ');
-        const extra = !enabled && reason ? `<span class="act-reason">Unavailable: ${esc(reason)}</span>` : '';
+        const extra = !enabled && reason ? `<span class="act-reason" title="${esc(reason)}">${compact ? 'Unavailable' : `Unavailable: ${esc(reason)}`}</span>` : '';
         const descHtml = desc ? `<span class="act-desc" id="${descId}">${esc(desc)}</span>` : '';
         const arrow = e.kind === 'group' ? '<span class="act-arrow" aria-hidden="true">›</span>' : '';
-        return `<button type="button" class="${cls}" data-id="${esc(e.id)}" aria-label="${esc(e.label + (e.kind === 'group' ? ', opens list' : ''))}" data-speech-label="${esc(e.label + (e.kind === 'group' ? ', opens list' : ''))}" ${enabled ? 'data-scan' : 'aria-disabled="true"'}
+        return `<button type="button" class="${cls}" data-id="${esc(e.id)}" aria-label="${esc(accessibleLabel)}" data-speech-label="${esc(accessibleLabel)}" ${enabled ? 'data-scan' : 'aria-disabled="true"'}
           ${desc ? `aria-describedby="${descId}"` : ''}><span class="act-marker" aria-hidden="true">▶</span><span class="act-text"><span class="act-label">${esc(visibleLabel)}</span>${descHtml}${extra}</span>${arrow}</button>`;
       })
       .join('');

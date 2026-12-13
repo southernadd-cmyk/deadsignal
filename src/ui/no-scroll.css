@@ -236,6 +236,14 @@ html.reduce-motion .panel .act{transition:none}
   html.text-large .layout.has-3d[data-display='scene'] .panel .act-arrow{display:none!important}
   html.text-large .layout.has-3d[data-display='scene'] .panel .menu .act-text{overflow:visible}
   html.text-large .layout.has-3d[data-display='scene'] .panel .menu .act-desc{display:none!important}
+  /* Disabled combat groups have a 29.12px label and a single 15px
+     availability line, fitting a 64px key with its border and padding. */
+  html.text-large .layout.has-3d[data-display='scene'] .panel .menu .act-reason{
+    font-size:13px;line-height:15px;margin:0;white-space:nowrap;
+  }
+  html.text-large .layout.has-3d[data-display='scene'] .panel .menu .act-text{
+    justify-content:center;gap:0;
+  }
 }
 
 /* A report page stays within its own grid row, entirely clear of the
