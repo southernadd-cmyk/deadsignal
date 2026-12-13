@@ -13,6 +13,10 @@ for (const v of [{width:1757,height:782,textSize:22},{width:1440,height:900,text
   await page.goto('./');
   await expect(page.locator('#layout')).toHaveClass(/aaa-title/);
   await expect(page.locator('.title-logo')).toBeVisible();
+  await expect(page.locator('#scene-zone')).toBeVisible();
+  await expect(page.locator('#scene-heading')).toHaveText('WAYFARER');
+  await expect(page.locator('.expedition-summary')).toContainText('Expedition in progress');
+  await expect(page.locator('.expedition-summary')).toContainText('0 jumps');
   await test.info().attach('AAA-title-'+v.width,{body:await page.screenshot(),contentType:'image/png'});
   await twoSwitch(page,'title-continue');
   await expect(page.locator('#layout')).toHaveClass(/aaa-shell/);
