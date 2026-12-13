@@ -39,3 +39,22 @@ html.hc .journal-theatre .act:is(.is-scan-focus,:focus-visible){background:#ff0!
 .journal-orders #menu{grid-template-columns:minmax(0,1fr)}
 @media(max-width:600px){#layout.journal-theatre{padding:0 6px 4px;grid-template-rows:30px minmax(0,1fr) auto}.journal-masthead{font-size:11px}.journal-masthead b{font-size:16px}.journal-masthead span:last-child{display:none}.journal-brief{padding:12px 10px}.journal-feature>p:last-child{font-size:18px;line-height:1.35}.journal-feature h2{font-size:24px}.journal-orders .act-label,.journal-footer #scanbar .act-label{font-size:16px}.journal-footer .mode-line{font-size:11px}.journal-footer #scanbar{gap:4px}}
 @media(max-height:560px){.journal-brief{padding:4px 8px}.journal-brief .journal-objective{display:none}.journal-feature h2{font-size:20px;margin:0 0 4px}}
+
+/* Logbook composition: mission first, then the captain's latest entry.
+   Long records remain complete in the paginated archive. */
+.journal-brief{width:min(100%,1200px);padding:clamp(8px,2vh,24px) clamp(10px,3vw,36px);display:flex;flex-direction:column}
+.journal-brief #screen-body{flex:1;min-height:0}
+.journal-brief .journal-objective{border-left:4px solid var(--journal-violet);padding:6px 12px;margin:0 0 10px;background:#161528;font-size:1rem}
+.journal-brief .journal-objective .goal{margin:0}
+.journal-brief .journal-feature{padding:10px 0}
+.journal-brief .journal-feature>p:last-child{line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.journal-brief .journal-reading-hint{color:var(--journal-violet);font-size:.8rem;margin:6px 0}
+html.hc .journal-brief .journal-objective{background:#000;border-color:#fff}
+@media(max-width:600px){
+ .journal-brief #screen-title{margin-bottom:6px}
+ .journal-brief .journal-objective{font-size:.85rem;padding:4px 6px;margin-bottom:6px}
+ .journal-brief .journal-feature h2{font-size:1.05rem;margin-bottom:6px}
+ .journal-brief .journal-feature>p:last-child{font-size:.9rem;-webkit-line-clamp:3}
+ .journal-brief .journal-feature .journal-kicker{margin-bottom:4px}
+ .journal-brief .journal-reading-hint{font-size:.7rem}
+}
