@@ -2,7 +2,7 @@ import {stageFov} from './stage-framing.mjs';
 // Pass the npm three namespace into this factory; no global, no engine import.
 import {threeVertex,threeFragment} from './shaders.mjs';
 export function createThreeRenderer(THREE,canvas){
- const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'low-power'});renderer.setPixelRatio(1);renderer.setClearColor(0x050b17);
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'low-power'});renderer.debug.onShaderError=(gl,program,vertex,fragment)=>{throw Error('Three.js shader: '+[gl.getProgramInfoLog(program),gl.getShaderInfoLog(vertex),gl.getShaderInfoLog(fragment)].filter(Boolean).join(' | '))};renderer.setPixelRatio(1);renderer.setClearColor(0x050b17);
  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(33,1,.1,260);let cameraOverride=null;let data=null,angle=0,disposed=false,meshes=[];
  const material=new THREE.ShaderMaterial({vertexShader:threeVertex,fragmentShader:threeFragment,side:THREE.DoubleSide});
  const starMaterial=new THREE.ShaderMaterial({vertexShader:`attribute vec3 color;attribute float size;varying vec3 vColor;void main(){vColor=color;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_PointSize=size;}`,fragmentShader:`varying vec3 vColor;void main(){gl_FragColor=vec4(vColor,1.);}`,depthWrite:false});
