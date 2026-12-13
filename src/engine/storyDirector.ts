@@ -4,7 +4,7 @@
 import { AAPA_EPISODES as pack, advanceEpisode, enterOptionalEpisode, episodeScene, initialEpisodeCursor, resolveEpisodeRoute } from './episodeGraph';
 import { AAPA_SECTOR_ID, STORY_TRAVEL_LEGS } from '../content/aapaRoute';
 import type { EpisodeCursor } from './episodeGraph';
-import { narrativeSafeStop, predicatesMet } from './storyDispatch';
+import { narrativeSafeStop, predicatesMet, predicateMet, dispatchNarrative } from './storyDispatch';
 import type { NarrativePredicate } from './storyDispatch';
 import type { GameState, Inventory } from './types';
 
@@ -13,6 +13,7 @@ export interface DirectorState {
   cursor:EpisodeCursor;
   facts:string[];
   picks:{scene:string;choice:string}[];
+  passengers?:{count:7;status:'aboard'|'transferred'|'unconfirmed'};
   pendingTravel?:{choice:string;afterSequence:number};
 }
 export function freshDirector():DirectorState {
@@ -23,10 +24,51 @@ interface Adapter {
   facts?:string[];
   needsFacts?:string[];
   cost?:Partial<Inventory>;
+  gain?:Partial<Inventory>;
+  anyFacts?:string[];
+  anyRequires?:NarrativePredicate[];
+  passengers?:'embark';
   result:string;
   preview:string;
 }
 const adapters:Record<string,Adapter>={
+  'ferryman.contact.1':{cost:{supplies:2,parts:1},passengers:'embark',facts:['ferryman.rescue_committed'],preview:'Spend two supplies and one part. Seven passengers occupy the emergency berth, not crew slots.',result:'The last passenger crosses carrying a folded paper manifest.'},
+  'ferryman.contact.2':{facts:['ferryman.tug_requested'],preview:'Free. Request a tug; rescue is not confirmed.',result:'The tug asks for the courier coordinates and begins its approach.'},
+  'ferryman.contact.3':{gain:{scrap:2},facts:['ferryman.salvage_taken'],preview:'Gain two scrap. No passenger rescue.',result:'A loose cargo rack is secured. The courier continues transmitting.'},
+  'ferryman.contact.4':{facts:['ferryman.report_sent'],preview:'Free. Send coordinates; outcome unknown.',result:'The emergency frequency acknowledges the position.'},
+  'ferryman.passenger.1':{needsFacts:['ferryman.rescue_committed'],facts:['evidence.asha_statement','evidence.paper_manifest'],preview:'Copy only the permitted manifest entry, not medical records.',result:'Asha: Copy the entry. Not my medical record.'},
+  'ferryman.passenger.2':{needsFacts:['ferryman.rescue_committed'],facts:['asha.privacy_respected'],preview:'No additional evidence or obligation to testify.',result:'Asha: Thank you. I would like somewhere quiet.'},
+  'ferryman.tug.1':{preview:'Continue; no confirmed rescue.',result:'The tug will report when the hatch is secure.'},
+  'golden.offer.2':{anyRequires:[{kind:'skill',skill:'diplomacy',minimum:2}],anyFacts:['ferryman.transfer_confirmed'],facts:['evidence.broker_trace'],preview:'Requires diplomacy skill two or a confirmed rescue transfer. No purchase.',result:'Ren releases a redacted technical trace with provenance attached.'},
+  'golden.contract.1':{facts:['contract.diagnostics_only'],preview:'Diagnostic equipment traces only; no personal memory or remote intervention consent.',result:'Ren signs the restricted agreement.'},
+  'lotus.clinic.2':{facts:['lotus.comparison_consented'],preview:'Voluntary comparison only; do not read the private letter aloud.',result:'Patient: You can compare them. Please do not read the letter aloud.'},
+  'lotus.compare.1':{needsFacts:['lotus.comparison_consented'],facts:['evidence.lotus_discrepancy'],preview:'Keep only the anonymised discrepancy.',result:'Jo signs the comparison report.'},
+  'lotus.compare.2':{preview:'Retain no comparison record.',result:'The letter returns to its envelope.'},
+  'lotus.witness.1':{facts:['evidence.lotus_limited_testimony'],preview:'Voluntary testimony limited to the letter.',result:'Patient: I can tell you about the letter. I cannot tell you about the man.'},
+  'gift.offer.1':{cost:{scrap:2},gain:{parts:2},facts:['gift.accepted'],preview:'Spend two scrap for two parts and accept first refusal on non-personal technical traces.',result:'Ren issues a receipt and separate signed agreement.'},
+  'gift.delivery.1':{needsFacts:['gift.accepted'],preview:'Acknowledge terms without adding permissions.',result:'Personal records are excluded.'},
+  'labyrinth.entry.1':{requires:[{kind:'module',id:'wideband_scanner'}],facts:['evidence.route_trace','provenance.wideband_scanner'],preview:'Requires a currently functioning installed Wideband Scanner.',result:'A scanner survey identifies the route mismatch.'},
+  'labyrinth.workers.1':{cost:{parts:1},facts:['labyrinth.release_repaired'],preview:'Spend one part to open the offline exit, not the gateway.',result:'The workers leave through the repaired hatch.'},
+  'labyrinth.workers.2':{facts:['labyrinth.tug_requested'],preview:'Free evacuation request; no confirmed evacuation.',result:'The tug confirms a rendezvous.'},
+  'labyrinth.audit.1':{facts:['evidence.station_audit'],preview:'Retain redacted records with workers permission.',result:'Edda signs a redacted copy.'},
+  'labyrinth.audit.2':{needsFacts:['evidence.lotus_discrepancy'],facts:['evidence.cross_site_correlation','evidence.station_audit'],preview:'Compare anonymised clinic evidence with the station audit.',result:'The timings show a similar pattern, not proof of the same cause.'},
+  'other.entry.1':{facts:['evidence.identity_dispute'],preview:'Retain only the subject-authorised discrepancy report.',result:'They authorise a restricted discrepancy report, not a determination of identity.'},
+  'other.entry.2':{anyFacts:['evidence.convoy_manifest','evidence.station_audit'],facts:['evidence.identity_provenance'],preview:'Requires independent manifest or signed station audit.',result:'The registry confirms the dates of the source records.'},
+  'other.review.1':{facts:['evidence.replacement_issuance'],preview:'Retain the transaction date, not a name.',result:'The provider returns the non-personal receipt.'},
+  'mine.hail.1':{cost:{parts:2},facts:['mine.materials_delivered'],preview:'Spend two parts; no permission to enter memorial area.',result:'The assembly is delivered.'},
+  'mine.hail.2':{requires:[{kind:'skill',skill:'engineering',minimum:2}],facts:['mine.repair_completed'],preview:'Requires a conscious available engineer; settlement supplies parts.',result:'The crew helps restore the outer berth coolant pump.'},
+  'mine.hail.3':{preview:'Open public trade discussion without obligation.',result:'Rima opens the public trade terminal.'},
+  'mine.trade.2':{anyFacts:['mine.materials_delivered','mine.repair_completed','ferryman.transfer_confirmed'],facts:['contact.mine_aid_offer'],preview:'Requires confirmed assistance. No delivery or carrier commitment.',result:'Rima offers a conditional cargo berth for future aid.'},
+  'mine.trade.3':{facts:['evidence.mine_traffic'],preview:'Free non-personal traffic summary.',result:'Rima sends the outbound traffic counts, without memorial names.'},
+  'vault.arrival.2':{needsFacts:['evidence.station_audit'],facts:['evidence.isolation_report','evidence.audit_comparison'],preview:'Compare signed station audit with archive timestamps.',result:'The records agree about the order of events.'},
+  'vault.liability.1':{facts:['evidence.liability_instructions'],preview:'Keep signed documents, not a finding of guilt.',result:'Tavi exports the signed instructions.'},
+  'vault.liability.2':{needsFacts:['evidence.replacement_issuance'],facts:['evidence.liability_instructions','evidence.issuer_link'],preview:'Compare non-personal issuer and date.',result:'The original provider appears in the distribution list. The link remains subject to review.'},
+  'vault.gift.2':{needsFacts:['gift.accepted'],cost:{scrap:2},facts:['gift.released'],preview:'Pay two scrap for the broker’s explicit written release.',result:'Ren accepts payment and cancels the obligation in writing.'},
+  'vault.gift.3':{needsFacts:['gift.accepted'],facts:['gift.disputed'],preview:'No payment. Obligation disputed, not fulfilled.',result:'Ren registers a dispute, not a criminal judgement.'},
+  'sirens.signal.2':{facts:['evidence.sirens_reference'],preview:'Historical catalogue reference, not a new translation.',result:'Senka supplies a reference to SCP-3417 and the uncertainty of its interpretation.'},
+  'sirens.interpret.1':{facts:['sirens.uncertainty_preserved'],preview:'Retain competing hypotheses as disputed.',result:'The listening station files both readings as disputed.'},
+  'sirens.interpret.3':{preview:'No interpretation circulated.',result:'No instruction is circulated.'},
+
   'call.berth.1':{facts:['evidence.dispatch_receipt'],preview:'Free. Retain the provisional dispatch receipt.',result:'Bell: Here is the original allocation. Someone has already marked the inspection complete.'},
   'call.berth.2':{facts:['evidence.convoy_manifest','contact.voss'],preview:'Free. Request independent civilian records.',result:'Voss: There are seven passengers on my signed manifest. The gateway lists six. I am sending the paper copy.'},
   'call.berth.3':{preview:'Free. No additional evidence.',result:'Bell: Keep the transmission. We can argue about its timestamp after you reach the gateway.'},
@@ -70,6 +112,8 @@ export function availableDirectorChoices(s:GameState):{id:string;label:string;pr
   return episodeScene(pack,d.cursor.node).choices.flatMap(c=>{
     const a=Object.hasOwn(adapters,c.id)?adapters[c.id]:undefined;
     if(!a||!predicatesMet(s,a.requires??[])||!(a.needsFacts??[]).every(f=>d.facts.includes(f)))return [];
+    if((a.anyFacts||a.anyRequires)&&!(a.anyFacts??[]).some(f=>d.facts.includes(f))&&!(a.anyRequires??[]).some(p=>predicateMet(s,p)))return [];
+    if(a.passengers&&(d.passengers||s.ship.hull<10||s.ship.oxygen<5||s.ship.systems.life_support.integrity<=0||s.ship.systems.life_support.power<=0||s.ship.systems.cargo.integrity<=0))return [];
     if(Object.entries(a.cost??{}).some(([k,v])=>s.inventory[k as keyof Inventory]<v))return [];
     return [{id:c.id,label:c.label,preview:a.preview}];
   });
@@ -85,9 +129,14 @@ export function directorChoose(s:GameState,id:string):{state:GameState;result:st
  const next=structuredClone(s),d=next.director!,a=adapters[id];
  const scene=d.cursor.node;
  d.cursor=advanceEpisode(pack,d.cursor,id,()=>true);
- for(const [k,v] of Object.entries(a.cost??{}))next.inventory[k as keyof Inventory]-=v;
+ for(const [k,v] of Object.entries(a.cost??{})){next.inventory[k as keyof Inventory]-=v;if(k==='supplies')next.stats.suppliesUsed+=v;}
+ for(const [k,v] of Object.entries(a.gain??{})){next.inventory[k as keyof Inventory]+=v;if(k==='scrap')next.stats.scrapEarned+=v;}
+ if(a.passengers)d.passengers={count:7,status:'aboard'};
  d.facts=[...new Set([...d.facts,...(a.facts??[])])].sort();
  d.picks.push({scene,choice:id});
+ next.storyHistory.events.push({sequence:next.storyHistory.events.length+1,kind:'choice',subject:scene,detail:id,turn:next.turn,node:next.nodeId});
+ if(id==='gift.offer.1'||id==='vault.gift.2')next.storyHistory.events.push({sequence:next.storyHistory.events.length+1,kind:'trade',subject:id,detail:id==='gift.offer.1'?'scrap:-2,parts:2':'scrap:-2,release',turn:next.turn,node:next.nodeId});
+ dispatchNarrative(next);
  return {state:next,result:a.result,error:null};
 }
 export function directorEnterOptional(s:GameState,id:string):GameState{
@@ -113,9 +162,11 @@ export function directorProblem(d:DirectorState):string|null{
  if(ep.optional!==(d.cursor.resume!==null))return 'Invalid optional return context';
  if(d.cursor.resume!==null&&pack.episodes.find(e=>e.id===episodeScene(pack,d.cursor.resume!).episode)?.optional)return 'Nested optional context';
  if(new Set(d.cursor.completed).size!==d.cursor.completed.length||d.cursor.completed.some(id=>!eps.has(id)))return 'Invalid completed episodes';
- const knownFacts=new Set([...Object.values(adapters).flatMap(a=>a.facts??[]),...STORY_TRAVEL_LEGS.flatMap(l=>l.fact?[l.fact]:[])]);
+ const knownFacts=new Set([...Object.values(adapters).flatMap(a=>a.facts??[]),...STORY_TRAVEL_LEGS.flatMap(l=>l.fact?[l.fact]:[]),'ferryman.transfer_confirmed']);
  if(new Set(d.facts).size!==d.facts.length||d.facts.some(f=>!knownFacts.has(f)))return 'Unknown director fact';
  if(d.picks.some(p=>!p||!nodes.has(p.scene)||!episodeScene(pack,p.scene).choices.some(c=>c.id===p.choice)||!Object.hasOwn(adapters,p.choice)&&!STORY_TRAVEL_LEGS.some(l=>l.choice===p.choice)))return 'Invalid director pick';
+ if(d.passengers!==undefined&&(!d.passengers||d.passengers.count!==7||!['aboard','transferred','unconfirmed'].includes(d.passengers.status)||!d.facts.includes('ferryman.rescue_committed')))return 'Invalid passenger status';
+ if(d.facts.includes('ferryman.transfer_confirmed')&&d.passengers?.status!=='transferred')return 'Invalid transfer confirmation';
  if(d.pendingTravel){
   const leg=STORY_TRAVEL_LEGS.find(l=>l.choice===d.pendingTravel!.choice);
   if(!leg||!episodeScene(pack,d.cursor.node).choices.some(c=>c.id===leg.choice)||d.cursor.resume||!Number.isInteger(d.pendingTravel.afterSequence)||d.pendingTravel.afterSequence<0)return 'Invalid pending travel';
@@ -156,5 +207,10 @@ export function directorArrive(s:GameState):void{
  d.cursor=advanceEpisode(pack,d.cursor,leg.choice,()=>true);
  d.picks.push({scene,choice:leg.choice});
  if(leg.fact)d.facts=[...new Set([...d.facts,leg.fact])].sort();
+ if(leg.to==='aapa:supply'&&d.passengers?.status==='aboard'){
+  const safe=s.ship.hull>=10&&s.ship.oxygen>=5&&s.ship.systems.life_support.integrity>0&&s.ship.systems.life_support.power>0&&s.ship.systems.cargo.integrity>0;
+  d.passengers.status=safe?'transferred':'unconfirmed';
+  if(safe)d.facts=[...new Set([...d.facts,'ferryman.transfer_confirmed'])].sort();
+ }
  delete d.pendingTravel;
 }
