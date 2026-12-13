@@ -76,8 +76,47 @@ export function paintEnvironment(ctx:CanvasRenderingContext2D,d:CinematicDescrip
   for(const side of [0,1]){const x=side?1600:0,k=side?-1:1;poly([[x,0],[x+k*110,0],[x+k*180,900],[x,900]],dark);line([[x+k*110,0],[x+k*180,900]],mid,7);}
   poly([[680,210],[920,210],[1280,900],[320,900]],gradient(0,210,0,900,light+'19','transparent'));
  };
- const console=(x:number,y:number,a:number,b:number)=>{poly([[x,y],[x+a,y],[x+a+40,y+b],[x-40,y+b]],dark);panel(x+12,y+12,a-24,b*.52);for(let i=0;i<10;i++)rect(x+25+i*(a-50)/10,y+b*.74,8,4,i%3?mid:light);};
- const shelf=(x:number,y:number,a:number,b:number,books:boolean)=>{panel(x,y,a,b);for(let k=0;k<4;k++){const yy=y+10+k*(b-20)/4;rect(x+9,yy,a-18,(b-20)/4-7,dark);for(let j=0;j<8;j++){const xx=x+14+j*(a-28)/8;rect(xx,yy+8,(a-35)/8-2,(b-20)/4-19,books?(j%3===0?light:mid):metal);}rect(x+8,yy+(b-20)/4-6,a-16,4,mid);}};
+ // Interior surfaces have bevels, recessed seams and local illumination.
+ const cabinet=(x:number,y:number,a:number,b:number)=>{
+  poly([[x,y],[x+a,y],[x+a+24,y+18],[x+a+24,y+b],[x+a,y+b+12],[x,y+b+12]],dark);
+  poly([[x+a,y],[x+a+24,y+18],[x+a+24,y+b],[x+a,y+b+12]],gradient(x+a,y,x+a+24,y,mid,dark));
+  rect(x,y,a,b,metal);line([[x,y+b],[x,y],[x+a,y]],mid,3);
+  rect(x+7,y+7,a-14,b-14,dark);
+ };
+ const console=(x:number,y:number,a:number,b:number)=>{
+  poly([[x,y],[x+a,y],[x+a+40,y+b*.65],[x-40,y+b*.65]],gradient(0,y,0,y+b*.65,mid,metal));
+  poly([[x-40,y+b*.65],[x+a+40,y+b*.65],[x+a+24,y+b],[x-24,y+b]],gradient(0,y+b*.65,0,y+b,metal,dark));
+  const sw=a*.62;
+  panel(x+12,y+12,sw,b*.36);rect(x+20,y+20,sw-16,b*.36-16,'#101e29');
+  for(let i=0;i<5;i++)line([[x+28,y+27+i*b*.047],[x+sw*(.55+i%3*.1),y+27+i*b*.047]],mid,2);
+  for(let i=0;i<6;i++){rect(x+sw+30,y+15+i*b*.065,a*.22,5,i%3?dark:light);}
+  for(let i=0;i<10;i++)rect(x+25+i*(a-50)/10,y+b*.48,10,5,i%3?dark:light);
+  line([[x-40,y+b*.65],[x+a+40,y+b*.65]],mid,3);
+ };
+ const shelf=(x:number,y:number,a:number,b:number,books:boolean)=>{
+  cabinet(x,y,a,b);
+  for(let k=0;k<4;k++){
+   const yy=y+12+k*(b-24)/4,h=(b-24)/4-10;
+   rect(x+9,yy,a-18,h,dark);glow(x+a*.5,yy+3,a*.37,light+'13');
+   let xx=x+14;
+   while(xx<x+a-25){
+    const bw=Math.min(books?12+rand()*25:35+rand()*30,x+a-15-xx);
+    const bh=h*(.55+rand()*.37);
+    rect(xx,yy+h-bh,bw-2,bh,books?(rand()>.7?light:mid):metal);
+    rect(xx+2,yy+h-bh+5,bw-6,4,dark);
+    if(books)line([[xx+2,yy+h-bh+13],[xx+2,yy+h-4]],light+'75',1);
+    else for(let t=0;t<3;t++)rect(xx+5,yy+h-bh+14+t*6,bw-12,2,dark);
+    xx+=bw+3;
+   }
+   rect(x+8,yy+h,a-16,5,mid);rect(x+8,yy+h+5,a-16,4,dark);
+  }
+ };
+ const chair=(x:number,y:number,a:number,b:number)=>{
+  poly([[x,y],[x+a*.8,y],[x+a,y+b*.53],[x+a*.15,y+b*.53]],gradient(x,y,x+a,y,mid,dark));
+  poly([[x+a*.15,y+b*.53],[x+a,y+b*.53],[x+a*.87,y+b*.68],[x,y+b*.68]],metal);
+  line([[x+a*.5,y+b*.68],[x+a*.5,y+b*.94],[x+a*.12,y+b]],mid,10);
+  line([[x+a*.5,y+b*.94],[x+a*.9,y+b]],mid,10);
+ };
  switch(d.art.set){
  case 'departure': {
   // Exterior establishing view of the orbital berth. No invented crew or event outcome.
@@ -119,18 +158,66 @@ export function paintEnvironment(ctx:CanvasRenderingContext2D,d:CinematicDescrip
   for(let i=0;i<8;i++){const x=150+i*170,y=590+(i%3)*24;rect(x,y,120,100,dark);poly([[x-10,y],[x+60,y-35],[x+130,y]],mid);rect(x+18,y+22,36,12,light);glow(x+36,y+28,70,light+'40');}
   break;
  case 'archive':
+  room();
+  // Deep rows of physical records; no readable invented evidence.
+  shelf(375,212,165,380,true);shelf(1060,212,165,380,true);
+  shelf(48,116,320,625,true);shelf(1220,116,320,625,true);
+  shelf(580,228,440,284,true);
+  poly([[460,580],[1040,580],[1220,748],[380,748]],gradient(0,580,0,748,mid,metal));
+  poly([[380,748],[1220,748],[1220,776],[380,776]],dark);
+  rect(580,625,215,87,'#a99a7c');line([[587,635],[787,635]],'#d7c8a3',2);
+  glow(800,470,390,light+'22');break;
  case 'registry':
-  room();shelf(65,150,340,490,true);shelf(1195,150,340,490,true);shelf(570,235,460,300,true);console(550,540,500,190);break;
+  room();
+  // Administrative records terminal, distinct from the offline paper archive.
+  for(const x of [95,1195]){cabinet(x,172,300,450);for(let i=0;i<5;i++){rect(x+20,195+i*78,260,64,metal);rect(x+115,215+i*78,70,8,mid);}}
+  panel(565,242,470,240);rect(578,255,444,214,'#0d1d25');
+  for(let i=0;i<8;i++){line([[604,278+i*21],[765,278+i*21]],mid,4);line([[820,278+i*21],[990,278+i*21]],i%3?mid:light,3);}
+  console(480,535,640,205);chair(760,685,140,175);break;
  case 'clinic':
-  room();panel(580,250,440,250);rect(620,295,360,140,'#12252d');line([[640,366],[715,366],[740,320],[760,408],[790,366],[960,366]],light,3);
-  poly([[300,530],[660,490],[850,680],[260,720]],mid);poly([[260,720],[850,680],[850,750],[260,790]],metal);console(1100,460,240,200);break;
+  room();
+  // Medical bay: equipment boom, privacy curtain, padded treatment couch.
+  for(let i=0;i<12;i++){const x=105+i*24;poly([[x,180],[x+21,180],[x+25,580],[x+3,590]],gradient(x,0,x+24,0,mid,metal));}
+  line([[96,175],[405,175]],light,6);
+  panel(650,235,360,240);rect(664,249,332,212,'#0b2228');
+  for(let i=0;i<8;i++)line([[675,265+i*24],[982,265+i*24]],'#24454c',1);
+  line([[680,350],[733,350],[748,315],[768,395],[785,350],[980,350]],light,3);
+  line([[1150,160],[1150,320],[1025,320]],mid,18);
+  poly([[310,530],[695,484],[930,659],[280,709]],gradient(0,484,0,709,'#aec7c5',mid));
+  poly([[280,709],[930,659],[930,700],[280,752]],metal);
+  poly([[360,515],[505,500],[580,550],[420,571]],light+'bb');
+  line([[350,745],[350,850]],mid,18);line([[810,710],[810,815]],mid,18);
+  console(1150,475,235,190);break;
  case 'maintenance':
-  room();for(let i=0;i<5;i++){const x=85+i*62;line([[x,120],[x,550],[x+90,665]],i%2?mid:metal,20);}
-  panel(630,240,340,360);line([[800,260],[800,590]],dark,5);line([[80,730],[600,560]],light,10);line([[1520,730],[1000,560]],light,10);break;
+  room();
+  // Service corridor: deep bulkhead, conduit runs, floor grating and handrails.
+  for(const side of [0,1]){
+   for(let i=0;i<5;i++){const x=side?1515-i*62:85+i*62,k=side?-1:1;line([[x,65],[x,510],[x+k*90,650]],dark,27);line([[x,65],[x,510],[x+k*90,650]],i%2?mid:metal,17);for(let j=0;j<5;j++)rect(x-12,120+j*73,24,10,mid);}
+  }
+  cabinet(595,208,410,404);rect(625,235,350,363,metal);line([[800,235],[800,598]],dark,8);
+  poly([[637,251],[786,251],[786,580],[637,580]],gradient(637,0,786,0,mid,metal));
+  for(let i=0;i<8;i++)line([[646,260+i*40],[766,260+i*40]],dark,2);
+  for(let i=0;i<8;i++){const t=i/8,y=640+t*t*250;line([[520-250*t,y],[1080+250*t,y]],dark,5);}
+  for(const side of [0,1]){const x=side?1510:90,z=side?1000:600;line([[x,700],[z,550]],dark,18);line([[x,695],[z,545]],light,8);line([[x,750],[x,695]],mid,9);line([[z,608],[z,545]],mid,8);}
+  break;
  case 'market':
-  room();shelf(80,180,350,440,false);shelf(1170,180,350,440,false);console(580,440,440,240);for(let i=0;i<6;i++)rect(630+i*55,455,40,70,mid);break;
+  room();shelf(54,140,365,545,false);shelf(1180,140,365,545,false);
+  // Workbench with modular spare hardware and an articulated service lamp.
+  poly([[480,480],[1090,480],[1240,675],[360,675]],gradient(0,480,0,675,mid,metal));
+  poly([[360,675],[1240,675],[1210,755],[390,755]],dark);
+  for(let i=0;i<4;i++){const x=510+i*140;hull(x,520,105,82);}
+  line([[1020,480],[1020,280],[855,225]],mid,14);rect(795,220,120,25,light);glow(850,375,250,light+'35');
+  break;
  case 'controller':
-  room();for(let i=0;i<3;i++){const x=545+i*173;panel(x,250,160,300);const c=i<d.links?light:'#a77c46';rect(x+16,280,128,14,c);glow(x+80,287,68,c+'60');for(let j=0;j<5;j++)rect(x+22,340+j*30,116,5,mid);}console(580,570,440,160);break;
+  room();
+  // Three separate gateway cabinets; indicators reflect the committed state.
+  for(let i=0;i<3;i++){
+   const x=380+i*290,c=d.indexDisabled?'#9b7774':i<d.links?light:'#a77c46';
+   cabinet(x,180,252,410);rect(x+20,204,212,116,'#081720');
+   rect(x+38,228,176,12,c);glow(x+126,234,90,c+'55');
+   for(let j=0;j<7;j++){rect(x+24,340+j*29,204,19,metal);line([[x+32,349+j*29],[x+213,349+j*29]],mid,2);}
+  }
+  console(585,600,430,155);break;
  case 'bridge': {
   stars();windowFrame();console(210,560,440,220);console(950,560,440,220);
   // Symbolic, committed outcome only; no invented ships or completed rescue.
