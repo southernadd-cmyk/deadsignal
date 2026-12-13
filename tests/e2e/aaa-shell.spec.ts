@@ -28,20 +28,25 @@ for (const v of [{width:1757,height:782,textSize:22},{width:1440,height:900,text
   await expect(page.locator('.expedition-summary')).toContainText('0 jumps');
   await test.info().attach('AAA-title-'+v.width,{body:await page.screenshot(),contentType:'image/png'});
   await twoSwitch(page,'title-continue');
-  await expect(page.locator('#layout')).toHaveClass(/aaa-shell/);
+  await expect(page.locator('#layout')).toHaveClass(/bridge-theatre/);
+  await expect(page.locator('.topbar,.panel,.vs-head')).toHaveCount(0);
   await expect(page.locator('#screen-body .goal')).toBeVisible();
   await expect(page.locator('.goal')).toHaveCount(1);
   const g=await page.evaluate(()=>{
    const box=(s:string)=>document.querySelector(s)!.getBoundingClientRect();
-   const top=box('.topbar'),scene=box('#scene-zone'),panel=box('#panel'),brand=box('.brand');
-   return {top:top.height,scene:scene.height,panel:panel.height,brand:brand.width,viewport:innerHeight,width:innerWidth,
-    targets:[...document.querySelectorAll('#menu .act')].map(x=>x.getBoundingClientRect().height)};
+   return {scene:box('.bridge-visual').height,stageWidth:box('.bridge-visual').width,viewport:innerHeight,width:innerWidth,
+    bottom:box('#scanbar').bottom,targets:[...document.querySelectorAll('#menu .act,#scanbar .act')].map(x=>x.getBoundingClientRect().height)};
   });
-  expect(g.brand).toBeGreaterThan(g.width*.8);
-  expect(g.top).toBeLessThan(g.viewport*.26);
+  expect(g.stageWidth).toBeGreaterThan(g.width*.95);
   expect(g.scene).toBeGreaterThan(g.viewport*.38);
-  expect(g.panel).toBeLessThan(g.viewport*.36);
+  expect(g.bottom).toBeLessThanOrEqual(g.viewport);
   expect(g.targets.every(h=>h>=64)).toBe(true);
+  await twoSwitch(page,'__reader-open');
+  await expect(page.locator('.reader-sheet')).toBeVisible();
+  await twoSwitch(page,'__reader-status');
+  await expect(page.locator('.status-details')).toBeVisible();
+  await twoSwitch(page,'__reader-close');
+  await expect(page.locator('#layout')).toHaveClass(/bridge-theatre/);
   await test.info().attach('AAA-bridge-'+v.width,{body:await page.screenshot(),contentType:'image/png'});
   await twoSwitch(page,'br-nav');
   await expect(page.locator('#screen-body .where')).toBeVisible();
