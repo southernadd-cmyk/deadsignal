@@ -8,6 +8,7 @@ import './ui/bridge-theatre.css';
 import './ui/navigation-theatre.css';
 import './ui/crew-theatre.css';
 import './ui/engineering-theatre.css';
+import './ui/journal-theatre.css';
 import { App } from './ui/app';
 import { setupScreen, titleScreen } from './ui/screens/system';
 import { registerGame } from './ui/screens/game';
