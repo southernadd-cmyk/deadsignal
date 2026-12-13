@@ -17,6 +17,7 @@ import { MAX_POWER, POWERED, SKILLS, STATIONS, SYSTEM_IDS, type GameState } from
 import { OPPORTUNITY_KINDS, opportunityRule } from '../engine/storyDispatch';
 import { HISTORY_KINDS } from '../engine/storyHistory';
 
+import { AAPA_SECTOR_ID, STORY_TRAVEL_LEGS } from '../content/aapaRoute';
 import { directorProblem } from '../engine/storyDirector';
 
 class Bad extends Error {}
@@ -358,7 +359,13 @@ export function deepValidate(x: unknown): string | null {
     if(s.director!==null){
       const problem=directorProblem(s.director as NonNullable<GameState['director']>);
       if(problem)fail('director',problem);
+      const pending=(x as GameState).director?.pendingTravel;
+      if(pending){
+        const leg=STORY_TRAVEL_LEGS.find(l=>l.choice===pending.choice);
+        if(sectorId!==AAPA_SECTOR_ID||!leg||![leg.from,leg.to].includes(nodeId)||pending.afterSequence>historyEvents.length)fail('director','Invalid travel context');
+      }
     }
+    if(sectorId===AAPA_SECTOR_ID&&s.director===null)fail('director','Missing corridor director');
     const voice = obj(s.voice, 'voice');
     for (const part of ['n', 'at'] as const) {
       for (const [k, v] of Object.entries(obj(voice[part], `voice.${part}`))) {
