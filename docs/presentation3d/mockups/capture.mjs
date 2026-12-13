@@ -13,7 +13,7 @@ const server=createServer(async(req,res)=>{
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 let browser;const manifest=[];
 try{
- browser=await chromium.launch({headless:true});await mkdir(out,{recursive:true});await mkdir(resolve(out,'fallbacks'),{recursive:true});
+ browser=await chromium.launch({headless:true,args:['--enable-unsafe-swiftshader']});await mkdir(out,{recursive:true});await mkdir(resolve(out,'fallbacks'),{recursive:true});
  const scenes=['title','bridge','navigation','jump','encounter','dock','combat','resolution','crew','debrief'];
  const modes=[['wide',1920,1080,18,0],['medium',1280,800,18,0],['narrow',390,844,18,0],['large-text',1280,800,32,0],['high-contrast',1280,800,18,1]];
  const tasks=scenes.flatMap(scene=>modes.map(mode=>({scene,mode,state:'focus'})));
@@ -22,7 +22,7 @@ try{
   const [name,width,height,font,hc]=mode,bp=name==='large-text'?'narrow':name==='high-contrast'?'medium':name;
   const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});const errors=[];page.on('pageerror',e=>errors.push(e.message));
   const url='http://127.0.0.1:'+server.address().port+'/docs/presentation3d/mockups/review.html?'+new URLSearchParams({scene,bp,font:String(font),hc:String(hc),state});
-  try{await page.goto(url);await page.waitForFunction(()=>window.review,{timeout:30000});
+  try{await page.goto(url);await page.waitForFunction(()=>window.review,undefined,{timeout:30000});
    const result=await page.evaluate(()=>({backend:window.review.backend,focus:window.review.focused,overflow:document.documentElement.scrollWidth>innerWidth||document.documentElement.scrollHeight>innerHeight,cardCount:document.querySelectorAll('.card').length}));
    if(errors.length||result.backend==='Graphics offline'||result.overflow||result.cardCount>6)throw Error(JSON.stringify({errors,result}));
    const file=scene+'-'+name+(state==='focus'?'':'-'+state)+'.png';
@@ -34,6 +34,8 @@ try{
     await writeFile(resolve(out,'fallbacks',scene+'.png'),data);
    }
    manifest.push({file,scene,state,width,height,font,hc,...result});
+   await writeFile(resolve(out,'manifest.json'),JSON.stringify(manifest,null,2));
+   console.log('Captured '+file+' ('+result.backend+')');
   }finally{await page.close();}
  }
  await writeFile(resolve(out,'manifest.json'),JSON.stringify(manifest,null,2));
