@@ -70,6 +70,23 @@ for (const v of [{width:1366,height:620},{width:1757,height:763}]) {
  await expect(page.locator('.expedition-summary')).toBeVisible();
  await test.info().attach('zoomed-title',{body:await page.screenshot(),contentType:'image/png'});
  await twoSwitch(page,'title-continue');
+ if(v.height>=650){
+   await expect(page.locator('#layout')).toHaveClass(/\bencounter-theatre\b/);
+   await expect(page.locator('.topbar,.panel,.vs-head')).toHaveCount(0);
+   await expect(page.locator('.theatre-visual')).toBeVisible();
+   await expect(page.locator('.theatre-person')).toBeHidden();
+   const g=await page.evaluate(()=>{const b=(q:string)=>document.querySelector(q)!.getBoundingClientRect();return {stage:b('.theatre-visual').width,viewport:innerWidth,body:b('#screen-body').height,scroll:document.querySelector('#screen-body')!.scrollHeight,footer:b('.theatre-footer').bottom,height:innerHeight,targets:[...document.querySelectorAll('#menu button,#scanbar button')].map(e=>e.getBoundingClientRect().height)};});
+   expect(g.stage).toBeGreaterThan(g.viewport*.95);
+   expect(g.scroll).toBeLessThanOrEqual(g.body+2);
+   expect(g.footer).toBeLessThanOrEqual(g.height);
+   expect(g.targets.every(h=>h>=64)).toBe(true);
+   await test.info().attach('independent-theatre',{body:await page.screenshot(),contentType:'image/png'});
+   await twoSwitch(page,'__reader-open');
+   await expect(page.locator('.reader-sheet')).toBeVisible();
+   await twoSwitch(page,'__reader-close');
+   await expect(page.locator('#layout')).toHaveClass(/\bencounter-theatre\b/);
+   return;
+ }
  await expect(page.locator('#layout')).toHaveClass(/aaa-shell/);
  await expect(page.locator('#screen-body .dialogue').first()).toBeVisible();
  // Tamsin's arrival is an unidentified radio distress call, not a named crew member.
@@ -120,7 +137,7 @@ test('Named encounter speaker uses the original crew portrait',async({page})=>{
  await page.goto('./');
  await twoSwitch(page,'title-continue');
  await expect(page.locator('#screen-body .dialogue .speaker').first()).toContainText('Ivo Chen');
- const portrait=page.locator('#screen-body .dialogue .portrait img').first();
+ const portrait=page.locator('.theatre-person');
  await expect(portrait).toBeVisible();
  await expect.poll(()=>portrait.evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBe(true);
  await test.info().attach('named-speaker',{body:await page.screenshot(),contentType:'image/png'});

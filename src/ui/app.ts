@@ -21,6 +21,7 @@ import { SpeechController } from '../access/speech';
 import { type Settings, loadSettings, saveSettings, sanitizeSettings, describeKeys } from '../storage/settings';
 import { esc } from './html';
 import { syncAaaShell } from './aaa-shell';
+import { createEncounterTheatre, type TheatreScene } from './encounter-theatre';
 import type { Sfx } from './sfx';
 import { ArtAudio } from './audio';
 import { PresentationHost } from './presentation3d-host';
@@ -47,6 +48,7 @@ export interface ScreenView {
   presentation3d?: Presentation3D;
   /** Text spoken when the screen is entered (speech only). */
   intro?: string;
+  theatre?: TheatreScene;
 }
 
 export type ScreenFn = (app: App) => ScreenView;
@@ -70,6 +72,9 @@ export class App {
   readonly storage: Storage | undefined;
 
   private stage: PresentationHost | null = null;
+  private legacyLayout: HTMLElement | null = null;
+  private theatreLayout: HTMLElement | null = null;
+  private stageElement: HTMLElement | null = null;
   private screen: ScreenFn;
   private screenId = '';
   private menuPath: string[] = [];
@@ -149,7 +154,9 @@ export class App {
     });
     this.screen = initial;
     this.buildShell();
-    this.stage = new PresentationHost(this.root.querySelector<HTMLElement>('#scene-zone')!);
+    this.legacyLayout = this.els.layout;
+    this.stageElement = this.root.querySelector<HTMLElement>('#scene-zone')!;
+    this.stage = new PresentationHost(this.stageElement);
     this.applyDisplay();
     window.addEventListener('blur', () => {
       this.speech.cancel();
@@ -167,7 +174,7 @@ export class App {
       // When a window is zoomed or a phone rotates, select the appropriate
       // fixed-screen composition without requiring a gameplay action or reload.
       if (!this.readerActive && !this.modals.length && this.currentView &&
-          (this.currentView.id === 'title' || this.defaultDisplay(this.currentView) !== this.displayMode)) this.render();
+          (this.currentView.id === 'title' || !!this.currentView.theatre || this.defaultDisplay(this.currentView) !== this.displayMode)) this.render();
       else if (this.readerActive) this.paginateBody();
       if (this.modals.length) this.paginateModal();
     });
@@ -259,6 +266,28 @@ export class App {
     });
   }
 
+  /** Switch complete presentation roots; only the renderer's canvas host is shared. */
+  private selectPresentation(view: ScreenView): boolean {
+    const use = !!view.theatre && !this.readerActive && window.innerWidth >= 1101 &&
+      window.innerHeight >= 650 && this.settings.textSize <= 22;
+    if (!this.legacyLayout || !this.stageElement) return false;
+    if (use && !this.theatreLayout) this.theatreLayout = createEncounterTheatre();
+    const next = use ? this.theatreLayout! : this.legacyLayout;
+    if (next !== this.els.layout) {
+      if (use) next.querySelector('.theatre-visual')!.prepend(this.stageElement);
+      else next.querySelector('#main')!.before(this.stageElement);
+      this.els.layout.replaceWith(next);
+      const get = (id: string) => next.querySelector<HTMLElement>('#' + id)!;
+      Object.assign(this.els, { layout: next, status: get('status'), title: get('screen-title'),
+        body: get('screen-body'), main: get('main'), hint: get('hint'), menuTitle: get('menu-title'),
+        menu: get('menu'), scanbar: get('scanbar') });
+      this.lastMenuHtml = '';
+      this.lastScanbarHtml = '';
+      this.bodyPageKey = '';
+    }
+    return use;
+  }
+
   applyDisplay(): void {
     const html = document.documentElement;
     html.style.fontSize = `${this.settings.textSize}px`;
@@ -323,6 +352,7 @@ export class App {
         this.lastBody = '';
       }
     }
+    const theatre = this.selectPresentation(view);
     this.els.title.textContent = this.displayMode === 'status' ? 'Ship resources and condition' : view.title;
     this.root.dataset.screen = view.id;
     this.els.layout.dataset.screen = view.id;
@@ -347,7 +377,18 @@ export class App {
       // presentation-only screen refresh changes the backing markup.
       if (!this.readerActive) this.textPage = 0;
     }
-    syncAaaShell(this.els.layout, view.id, this.readerActive);
+    if (!theatre) syncAaaShell(this.els.layout, view.id, this.readerActive);
+    else {
+      const art = this.els.layout.querySelector<HTMLImageElement>('.theatre-art')!;
+      const portrait = this.els.layout.querySelector<HTMLImageElement>('.theatre-person')!;
+      const scene = view.theatre!;
+      if (art.getAttribute('src') !== scene.art) art.src = scene.art;
+      if (scene.portrait && portrait.getAttribute('src') !== scene.portrait) portrait.src = scene.portrait;
+      portrait.hidden = !scene.portrait;
+      this.els.layout.dataset.portrait = String(!!scene.portrait);
+      this.els.layout.querySelector<HTMLElement>('.theatre-contact')!.textContent = scene.speaker ?? 'External transmission';
+      this.els.layout.querySelector<HTMLElement>('.theatre-alerts')!.textContent = scene.alerts || 'Wayfarer · no critical alerts';
+    }
     this.els.body.setAttribute('aria-label', this.displayMode === 'status' ? 'Ship resources and condition' : 'Mission text');
     if (this.readerActive) {
       // The reading station is the authoritative paginated, fully navigable

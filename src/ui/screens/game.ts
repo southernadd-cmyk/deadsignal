@@ -21,7 +21,7 @@ import { type Difficulty, type GameState, type PerkId, type SkillId, type System
 import { CREW_DEFS } from '../../content/crew';
 import { SaveStore, type SlotKind } from '../../storage/save';
 import type { App, ScreenFn, ScreenView } from '../app';
-import { esc, paras } from '../html';
+import { asset, esc, paras } from '../html';
 import { Session } from '../session';
 import { livePresentation, openingPresentation, combatReplayPresentation } from '../presentation3d';
 import { crewCard, cutaway, goalLine, img, recentLog, routeMap, statusBar, systemsTable } from '../views';
@@ -723,6 +723,16 @@ function encounterScreen(app: App): ScreenView {
     title: def.title,
     ...common(s),
     menuTitle: "Captain's orders",
+    theatre: {
+      art: asset(sceneArt(s, def.art, scene)),
+      speaker: scene.speaker ?? Object.values(CREW_DEFS).find(c => scene.text.includes(c.name))?.name,
+      portrait: (() => {
+        const named = Object.values(CREW_DEFS).find(c =>
+          scene.speaker ? scene.speaker.includes(c.name) : scene.text.includes(c.name));
+        return named ? asset(named.portrait) : undefined;
+      })(),
+      alerts: alerts(s).join(' · '),
+    },
     backdrop: def.backdrop,
     body: `<div class="encounter-view">
       ${img(sceneArt(s, def.art, scene), scene.title ?? def.title, 'scene')}
