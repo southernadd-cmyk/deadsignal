@@ -79,6 +79,11 @@ for(const size of [
     await expect(layout).toHaveClass(/combat-theatre/);
     await expect(page.locator('.topbar,.panel,.vs-head')).toHaveCount(0);
     await expect(page.locator('#menu-title')).toHaveText('Tactical orders');
+    const summary=page.locator('.combat-essentials');
+    await expect(summary).toBeVisible();
+    await expect(summary).toContainText('CP: 0 left');
+    await expect(summary).toContainText('Enemy:');
+    expect(await summary.evaluate(el=>el.getBoundingClientRect().bottom<=document.querySelector('#menu')!.getBoundingClientRect().top+1)).toBe(true);
     const compact=size.width<=1150||size.height<=590;
     const actionsOnly=size.height<=560;
     const panel=(await rect(page,'#panel'))!;
@@ -138,6 +143,7 @@ for(const size of [
     // Switch functionality remains the only way to advance the real game here.
     await twoSwitch(page,'c-commit');
     await expect(page.locator('h1')).toHaveText('Combat — round 2');
+    await expect(summary).toContainText('CP: 2 left');
     if(actionsOnly){
       await expect(page.locator('#combat-hud')).toBeHidden();
       await twoSwitch(page,'__reader-open');

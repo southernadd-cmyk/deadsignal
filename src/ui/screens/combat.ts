@@ -181,6 +181,7 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
     status: statusBar(s),
     backdrop: 'nebula',
     body: `
+      <p class="combat-essential-source"><strong>CP:</strong> ${left} left · <strong>Enemy:</strong> ${esc(c.intent.name)}</p>
       <section class="combat-contact"><h2>${esc(e.name)}</h2><p>Enemy hull ${e.hull}/${e.hullMax} · Shield ${e.shield}/${e.shieldMax}</p><p>Wayfarer hull ${sh.hull}/${sh.hullMax} · Shield ${sh.shield}/${shieldCap(s)} · Oxygen ${sh.oxygen}/${sh.oxygenMax}</p></section>
       <div class="battlefield">
         <section class="plan" aria-label="Your plan"><h2 class="h-small">Your plan: ${cpUsed(c)}/${CP_PER_ROUND} command points</h2><ol class="slots">${slots.join('')}</ol></section>

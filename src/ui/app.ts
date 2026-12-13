@@ -511,6 +511,12 @@ export class App {
       this.els.menu.innerHTML = html;
       this.lastMenuHtml = html;
     }
+    const combatSummary = this.els.layout.querySelector<HTMLElement>('.combat-essentials');
+    if (combatSummary) {
+      const source = this.els.body.querySelector('.combat-essential-source');
+      const summary = source?.innerHTML ?? '';
+      if (combatSummary.innerHTML !== summary) combatSummary.innerHTML = summary;
+    }
     this.paintScanbar();
     if (this.modals.length) return;
     const prefer = this.preferFocus ?? (entering ? view.focus ?? null : null);
