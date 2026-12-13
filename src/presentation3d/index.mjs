@@ -28,3 +28,5 @@ export {createNavigationStage,createJumpStage,createEncounterStage} from './navi
 export {createDockStage,createCrewStage} from './dock-crew-stage.mjs';
 
 export {createCombatPlanningStage,createCombatResolutionStage} from './combat-stage.mjs';
+
+export {createEndingStage} from './ending-stage.mjs';
