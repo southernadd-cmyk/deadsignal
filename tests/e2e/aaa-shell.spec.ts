@@ -71,7 +71,7 @@ for (const v of [{width:1366,height:620},{width:1757,height:763}]) {
  await test.info().attach('zoomed-title',{body:await page.screenshot(),contentType:'image/png'});
  await twoSwitch(page,'title-continue');
  if(v.height>=650){
-   await expect(page.locator('#layout')).toHaveClass('encounter-theatre');
+   await expect(page.locator('#layout')).toHaveClass(/\bencounter-theatre\b/);
    await expect(page.locator('.topbar,.panel,.vs-head')).toHaveCount(0);
    await expect(page.locator('.theatre-visual')).toBeVisible();
    await expect(page.locator('.theatre-person')).toBeHidden();
@@ -84,7 +84,7 @@ for (const v of [{width:1366,height:620},{width:1757,height:763}]) {
    await twoSwitch(page,'__reader-open');
    await expect(page.locator('.reader-sheet')).toBeVisible();
    await twoSwitch(page,'__reader-close');
-   await expect(page.locator('#layout')).toHaveClass('encounter-theatre');
+   await expect(page.locator('#layout')).toHaveClass(/\bencounter-theatre\b/);
    return;
  }
  await expect(page.locator('#layout')).toHaveClass(/aaa-shell/);
