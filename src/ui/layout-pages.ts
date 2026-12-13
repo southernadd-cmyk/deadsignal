@@ -156,7 +156,7 @@ export function buildReadingPages(host: HTMLElement, html: string): string[] {
         // The boundary must be inside the measured prefix, not one character
         // beyond it. A long unbroken token may still need a character split.
         const boundary = rest.lastIndexOf(' ', best - 1);
-        if (boundary > 0) best = boundary + 1;
+        if (boundary > best * .55) best = boundary + 1;
         // Never divide a UTF-16 surrogate pair between two reading pages.
         if (best > 1 && /[\uD800-\uDBFF]/.test(rest[best - 1])) best--;
       }
