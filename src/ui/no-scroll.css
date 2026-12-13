@@ -237,3 +237,12 @@ html.reduce-motion .panel .act{transition:none}
   html.text-large .layout.has-3d[data-display='scene'] .panel .menu .act-text{overflow:visible}
   html.text-large .layout.has-3d[data-display='scene'] .panel .menu .act-desc{display:none!important}
 }
+
+/* A report page stays within its own grid row, entirely clear of the
+   persistent command deck even at 360px and enlarged text. */
+@media(max-width:600px) and (min-height:561px){
+  .layout[data-display='log']>.main,.layout[data-display='status']>.main{
+    align-self:start!important;height:calc(100% - 16px)!important;
+    max-height:calc(100% - 16px)!important;
+  }
+}

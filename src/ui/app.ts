@@ -516,8 +516,8 @@ export class App {
         const extra = !enabled && reason ? `<span class="act-reason">Unavailable: ${esc(reason)}</span>` : '';
         const descHtml = desc ? `<span class="act-desc" id="${descId}">${esc(desc)}</span>` : '';
         const arrow = e.kind === 'group' ? '<span class="act-arrow" aria-hidden="true">›</span>' : '';
-        return `<button type="button" class="${cls}" data-id="${esc(e.id)}" aria-label="${esc(e.label)}" data-speech-label="${esc(e.label)}" ${enabled ? 'data-scan' : 'aria-disabled="true"'}
-          ${desc ? `aria-describedby="${descId}"` : ''}><span class="act-marker" aria-hidden="true">▶</span><span class="act-text"><span class="act-label">${esc(visibleLabel)}${e.kind === 'group' ? '<span class="sr-only"> (opens list)</span>' : ''}</span>${descHtml}${extra}</span>${arrow}</button>`;
+        return `<button type="button" class="${cls}" data-id="${esc(e.id)}" aria-label="${esc(e.label + (e.kind === 'group' ? ', opens list' : ''))}" data-speech-label="${esc(e.label + (e.kind === 'group' ? ', opens list' : ''))}" ${enabled ? 'data-scan' : 'aria-disabled="true"'}
+          ${desc ? `aria-describedby="${descId}"` : ''}><span class="act-marker" aria-hidden="true">▶</span><span class="act-text"><span class="act-label">${esc(visibleLabel)}</span>${descHtml}${extra}</span>${arrow}</button>`;
       })
       .join('');
   }
