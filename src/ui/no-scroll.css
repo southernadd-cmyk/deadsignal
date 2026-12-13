@@ -619,3 +619,43 @@ html.hc .layout[data-reader='false'] #screen-body .station-brief {
     grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
   }
 }
+
+/* DSUI07: setup and switch testing use the same bounded command deck as
+   gameplay. The complete settings report remains in the paginated reader. */
+.layout[data-reader='false']:is([data-screen='settings'],[data-screen='inputtest']) #screen-body {
+  padding:6px 12px!important; font-size:1rem; line-height:1.3;
+}
+.layout[data-reader='false']:is([data-screen='settings'],[data-screen='inputtest']) .view-kicker {
+  display:none;
+}
+.layout[data-reader='false'][data-screen='settings'] .settings-brief {
+  border-left:3px solid var(--teal); padding:6px 10px; margin:0 0 6px;
+  background:#10262e;
+}
+.layout[data-reader='false'][data-screen='settings'] .settings-brief h2 {
+  font-size:1rem; margin:0 0 4px;
+}
+.layout[data-reader='false'][data-screen='settings'] .settings-brief p {
+  margin:3px 0;
+}
+html.hc .layout[data-reader='false'][data-screen='settings'] .settings-brief {
+  background:#000;color:#fff;border-color:#fff;
+}
+.layout[data-reader='false']:is([data-screen='settings'],[data-screen='inputtest']) .panel .menu .act-label {
+  font-size:1rem; line-height:1.12; letter-spacing:0; white-space:normal;
+}
+.layout[data-reader='false']:is([data-screen='settings'],[data-screen='inputtest']) .panel .menu .act-marker,
+.layout[data-reader='false']:is([data-screen='settings'],[data-screen='inputtest']) .panel .menu .act-arrow {
+  display:none!important;
+}
+.layout[data-reader='false']:is([data-screen='settings'],[data-screen='inputtest']) .panel .menu .act-text {
+  min-width:0; width:100%;
+}
+@media(max-width:600px) and (min-height:561px) {
+  .layout[data-reader='false']:is([data-screen='settings'],[data-screen='inputtest']) .panel .menu .act-label {
+    font-size:clamp(18px,.85rem,26px);
+  }
+  .layout[data-reader='false'][data-screen='settings'] .settings-brief {
+    padding:5px 7px;
+  }
+}
