@@ -99,3 +99,11 @@ html.hc .encounter-theatre .act:is(.is-scan-focus,:focus-visible){background:#ff
 /* Graphics off: dedicate the entire narrative row to text. */
 #layout.encounter-theatre[data-mission-art=true]:has(.theatre-art[hidden]) .theatre-visual{display:none}
 #layout.encounter-theatre[data-mission-art=true]:has(.theatre-art[hidden]) .theatre-script{grid-column:1/-1;max-width:100%;border-radius:0}
+
+/* Full choice details belong in the paginated reader, not the scene preview. */
+#layout:not([data-reader='true']) .encounter-choice-brief{display:none}
+.encounter-theatre .theatre-dialogue .speaker{font-size:1rem;line-height:1.2;font-weight:700}
+.encounter-theatre #menu>.act .act-text{min-width:0;overflow-wrap:anywhere}
+.encounter-theatre #menu>.act .act-label{white-space:normal}
+html.text-large .encounter-theatre #menu>.act .act-label{font-size:1rem}
+html.hc .encounter-theatre .theatre-dialogue .speaker{color:#ff0}
