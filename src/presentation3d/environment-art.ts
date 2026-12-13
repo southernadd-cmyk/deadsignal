@@ -41,7 +41,10 @@ export function paintEnvironment(ctx:CanvasRenderingContext2D,d:CinematicDescrip
   for(let i=0;i<7;i++){const t=(i/7)**1.8;line([[530*(1-t),620+280*t],[1070+530*t,620+280*t]],dark,3);}
   for(let i=0;i<4;i++){const t=i/4,xx=530*t,yy=205*t;line([[xx,yy],[xx,900-280*t]],mid,12*(1-t)+3);line([[1600-xx,yy],[1600-xx,900-280*t]],mid,12*(1-t)+3);}
   for(let i=0;i<5;i++){const t=i/5;line([[250+400*t,30+175*t],[1350-400*t,30+175*t]],metal,22*(1-t)+4);line([[400+260*t,38+175*t],[1200-260*t,38+175*t]],light,4);}
-  glow(800,260,420,light+'20');
+  glow(800,260,420,light+'30');
+  // Grazing light and foreground structural ribs establish depth.
+  for(const side of [0,1]){const x=side?1600:0,k=side?-1:1;poly([[x,0],[x+k*110,0],[x+k*180,900],[x,900]],dark);line([[x+k*110,0],[x+k*180,900]],mid,7);}
+  poly([[680,210],[920,210],[1280,900],[320,900]],gradient(0,210,0,900,light+'19','transparent'));
  };
  const console=(x:number,y:number,a:number,b:number)=>{poly([[x,y],[x+a,y],[x+a+40,y+b],[x-40,y+b]],dark);panel(x+12,y+12,a-24,b*.52);for(let i=0;i<10;i++)rect(x+25+i*(a-50)/10,y+b*.74,8,4,i%3?mid:light);};
  const shelf=(x:number,y:number,a:number,b:number,books:boolean)=>{panel(x,y,a,b);for(let k=0;k<4;k++){const yy=y+10+k*(b-20)/4;rect(x+9,yy,a-18,(b-20)/4-7,dark);for(let j=0;j<8;j++){const xx=x+14+j*(a-28)/8;rect(xx,yy+8,(a-35)/8-2,(b-20)/4-19,books?(j%3===0?light:mid):metal);}rect(x+8,yy+(b-20)/4-6,a-16,4,mid);}};
@@ -80,9 +83,34 @@ export function paintEnvironment(ctx:CanvasRenderingContext2D,d:CinematicDescrip
   room();shelf(80,180,350,440,false);shelf(1170,180,350,440,false);console(580,440,440,240);for(let i=0;i<6;i++)rect(630+i*55,455,40,70,mid);break;
  case 'controller':
   room();for(let i=0;i<3;i++){const x=545+i*173;panel(x,250,160,300);const c=i<d.links?light:'#a77c46';rect(x+16,280,128,14,c);glow(x+80,287,68,c+'60');for(let j=0;j<5;j++)rect(x+22,340+j*30,116,5,mid);}console(580,570,440,160);break;
- case 'bridge':
-  stars();windowFrame();console(210,560,440,220);console(950,560,440,220);break;
+ case 'bridge': {
+  stars();windowFrame();console(210,560,440,220);console(950,560,440,220);
+  // Symbolic, committed outcome only; no invented ships or completed rescue.
+  const ending=d.sceneId.startsWith('return.')?d.sceneId.slice(7):'';
+  const outcomes:Record<string,[string,string,number]>={
+   restore_independent:['#83ddce','INDEPENDENT OVERSIGHT',1],
+   restore_limited:['#e6bc76','LIMITED RESTORATION',1],
+   isolate_cooperative:['#93c7dc','COOPERATIVE ISOLATION',0],
+   isolate_solitary:['#b7a3c3','LOCAL ISOLATION',0],
+   disable:['#d18b80','INDEX DISABLED',0],
+  };
+  const outcome=outcomes[ending];
+  if(outcome&&d.resolution){
+   const [color,label,links]=outcome;
+   // A symbolic bridge display, not a claim about the physical gateway view.
+   panel(540,190,520,218);rect(554,204,492,190,'#09151e');
+   glow(800,295,210,color+'35');
+   for(let i=0;i<3;i++){const x=650+i*150;ctx.beginPath();ctx.arc(x,270,30,0,Math.PI*2);ctx.strokeStyle=color;ctx.lineWidth=5;ctx.stroke();if(i<Math.min(links,d.links)){ctx.fillStyle=color;ctx.fill();}else line([[x-13,270],[x+13,270]],color,4);}
+   if(ending==='disable')line([[630,239],[970,300]],color,5);
+   if(ending==='restore_independent'||ending==='isolate_cooperative'){line([[650,310],[800,335],[950,310]],color,3);}
+   ctx.save();ctx.textAlign='center';ctx.fillStyle=color;ctx.font='600 20px sans-serif';ctx.fillText(label,800,375);ctx.restore();
+  }
+  break;
  }
+ }
+ // Shot-dependent optical emphasis, without cropping away the story props.
+ const focal=d.art.shot==='detail'?[800,345,360]:d.art.shot==='portrait'?[800,420,480]:[850,300,650];
+ glow(focal[0],focal[1],focal[2],light+'18');
  // Fine film texture, edge falloff. All local, deterministic and nonanimated.
  ctx.globalAlpha=.055;for(let i=0;i<6500;i++){rect(rand()*1600,rand()*900,1+rand()*2,1,rand()>.5?'#ffffff':'#000000');}ctx.globalAlpha=1;
  const edge=ctx.createRadialGradient(800,420,280,800,420,940);edge.addColorStop(0,'transparent');edge.addColorStop(1,'#03070eb0');ctx.fillStyle=edge;ctx.fillRect(0,0,1600,900);
