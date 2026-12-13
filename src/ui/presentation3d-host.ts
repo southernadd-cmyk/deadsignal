@@ -1,5 +1,6 @@
 /** Mounts the 3D15 renderer onto a decorative canvas; never owns game actions. */
-import { createManagedRenderer, createWebGLRenderer, createSoftwareRenderer,
+import THREE from '../presentation3d/three-runtime.mjs';
+import { createManagedRenderer, createThreeRenderer, createWebGLRenderer, createSoftwareRenderer,
   narrativeCameraTrack, sampleCamera, sampleCombat, sampleCombatCamera, type Renderer, type SceneDescriptor, type CombatDescriptor, type CombatFrame } from '../presentation3d/index.mjs';
 import type { Presentation3D } from './presentation3d';
 import { createCombatPlaybackClock, combatFrameIntervalMs } from '../presentation3d/index.mjs';
@@ -122,6 +123,7 @@ export class PresentationHost {
     const canvas = this.root.querySelector<HTMLCanvasElement>('#scene-canvas')!;
     const fallback = this.root.querySelector<HTMLElement>('#scene-fallback')!;
     this.renderer = createManagedRenderer(canvas, [
+      { name: 'Three.js', create: (target) => createThreeRenderer(THREE, target) },
       { name: 'WebGL2', create: createWebGLRenderer },
       { name: 'Canvas3D', create: createSoftwareRenderer },
     ], { onStatus: ({ backend, errors }) => {
