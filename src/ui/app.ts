@@ -215,7 +215,6 @@ export class App {
         <main class="main bezel" id="main" tabindex="-1">
           <div class="vs-head"><span class="view-kicker" aria-hidden="true">SCP FOUNDATION / MISSION COMPUTER</span><h1 id="screen-title"></h1><span id="reader-page-count" aria-hidden="true"></span></div>
           <div id="screen-body" class="screen-body"></div>
-          <section id="aaa-briefing" class="aaa-briefing" hidden aria-label="Mission briefing"></section>
         </main>
         <section class="panel bezel" id="panel" aria-labelledby="menu-title">
           <div class="console-head">
@@ -348,6 +347,7 @@ export class App {
       // presentation-only screen refresh changes the backing markup.
       if (!this.readerActive) this.textPage = 0;
     }
+    syncAaaShell(this.els.layout, view.id, this.readerActive);
     this.els.body.setAttribute('aria-label', this.displayMode === 'status' ? 'Ship resources and condition' : 'Mission text');
     if (this.readerActive) {
       // The reading station is the authoritative paginated, fully navigable
@@ -363,7 +363,6 @@ export class App {
       this.textPages = 1;
       this.root.querySelector<HTMLElement>('#reader-page-count')!.textContent = '';
     }
-    syncAaaShell(this.els.layout, view.id, this.readerActive);
     this.els.backdrop.dataset.backdrop = view.backdrop ?? 'deep_space';
     this.stage?.show(presentation, this.settings.reducedMotion);
     const helpNotice = view.id === 'game-pause' && this.ui.helpNotice === true;
