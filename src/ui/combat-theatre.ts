@@ -10,7 +10,7 @@ export function createCombatTheatre(): HTMLElement {
       <h1 id="screen-title"></h1><span id="reader-page-count" hidden></span><div id="screen-body"></div>
     </main>
     <section id="panel" class="combat-orders" aria-labelledby="menu-title">
-      <h2 id="menu-title"></h2><div id="hint" hidden></div><div id="menu" role="group" aria-labelledby="menu-title"></div>
+      <p class="combat-essentials"></p><h2 id="menu-title"></h2><div id="hint" hidden></div><div id="menu" role="group" aria-labelledby="menu-title"></div>
       <footer class="combat-footer"><div id="scanbar" class="scanbar"></div><div id="status" hidden></div></footer>
     </section>`;
   return root;
