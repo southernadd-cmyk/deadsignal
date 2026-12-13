@@ -53,3 +53,13 @@ html.hc .encounter-theatre{--story-ink:#fff;--story-amber:#ff0;--story-violet:#f
 html.hc .encounter-theatre :is(.theatre-script,.theatre-orders,.theatre-footer,.theatre-masthead,.theatre-contact){background:#000;color:#fff}
 html.hc .encounter-theatre .act{background:#000!important;border:2px solid #fff;color:#fff}
 html.hc .encounter-theatre .act:is(.is-scan-focus,:focus-visible){background:#ff0!important;color:#000!important}
+
+/* Compact desktop: keep the new composition, not the legacy dashboard. */
+@media (min-width:1101px) and (max-height:800px) {
+ .encounter-theatre #menu {grid-template-columns:repeat(5,minmax(0,1fr))}
+ .encounter-theatre #menu:has(>.act:nth-child(6)) {grid-template-columns:repeat(3,minmax(0,1fr))}
+ .encounter-theatre .theatre-script {padding:8px 16px;width:59%}
+ .encounter-theatre .theatre-orders {padding:4px 0}
+ .encounter-theatre .theatre-orders h2 {margin-bottom:3px}
+ .encounter-theatre .theatre-hint {margin-bottom:3px}
+}
