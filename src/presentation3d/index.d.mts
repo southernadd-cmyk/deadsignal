@@ -118,3 +118,8 @@ export function createCrewStage(options:{seed?:number|string;crew:NarrativeCast[
 
 export function createCombatPlanningStage(options:{seed?:number|string;enemy:ShipDescriptor;health:CombatSnapshot;playerSystems?:string[];enemySystems?:string[];intent?:{targetSystem:string;text:string}|null;cards?:Record<string,string>;labels?:Record<string,string>}):StageScene;
 export function createCombatResolutionStage(options:{seed?:number|string;enemy?:ShipDescriptor;replay:CombatReplay}):StageScene & {combat:CombatDescriptor};
+
+export type EndingTableauId='restore'|'isolate'|'destroy';
+export type EndingTableauVariant='restore_verified'|'restore_supervised'|'isolate_cooperative'|'isolate_solitary'|'destroy';
+export interface EndingTableau {endingId:EndingTableauId;variantId:EndingTableauVariant;title:string;text:string;cost:string;future:string}
+export function createEndingStage(options:EndingTableau & {seed?:number|string}):StageScene & {ending:EndingTableau};
