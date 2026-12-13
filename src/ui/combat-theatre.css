@@ -101,3 +101,16 @@ html.hc .combat-theatre .act:is(.is-scan-focus,:focus-visible){background:#ff0!i
  #layout.combat-theatre.has-3d:has(#combat-hud:not([hidden])){grid-template-rows:30px minmax(180px,1fr) 32px auto}
  #layout.combat-theatre .scene-frame:has(#combat-hud:not([hidden])){grid-template-rows:auto minmax(0,1fr);grid-template-areas:"heading telemetry" "camera camera"}
 }
+
+/* Fixed decision deck: preserve the user's large-text preference and let
+   grid rows grow with wrapped labels instead of creating a scrolling menu. */
+#layout.combat-theatre #menu{overflow:hidden;min-height:0}
+#layout.combat-theatre #menu .act-text{min-width:0;max-width:100%;overflow-wrap:anywhere}
+html.text-large #layout.combat-theatre #menu .act-label,
+html.text-large #layout.combat-theatre #scanbar .act-label{font-size:1rem;line-height:1.12}
+@media(max-width:600px) and (min-height:561px){
+ html.text-large #layout.combat-theatre.has-3d{grid-template-rows:30px minmax(100px,1fr) 32px auto}
+ html.text-large #layout.combat-theatre.has-3d:has(#combat-hud:not([hidden])){grid-template-rows:30px minmax(180px,1fr) 32px auto}
+ html.text-large #layout.combat-theatre.has-3d .combat-brief #screen-body{display:none}
+ html.text-large #layout.combat-theatre #menu>.act{padding:5px 8px}
+}
