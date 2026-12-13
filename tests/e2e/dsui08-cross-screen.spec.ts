@@ -99,6 +99,17 @@ for (const v of [{width:1440,height:900,textSize:18},{width:1024,height:768,text
       await expect(page.locator('.reader-sheet')).toBeVisible();
       expect(await page.locator('.reader-sheet').evaluate(el=>el.scrollHeight<=el.clientHeight+2)).toBe(true);
       await inspect(page,screen+'-reader');
+      if(screen==='game-journal') {
+        const total=Number(await page.locator('#screen-body').getAttribute('data-total-pages'));
+        expect(total).toBeGreaterThan(0);
+        if(total>1){
+          await twoSwitch(page,'__reader-next');
+          await expect(page.locator('.reader-sheet')).toHaveAttribute('aria-label',`Page 2 of ${total}`);
+          expect(await page.locator('.reader-sheet').evaluate(el=>el.scrollHeight<=el.clientHeight+2)).toBe(true);
+          await twoSwitch(page,'__reader-previous');
+          await expect(page.locator('.reader-sheet')).toHaveAttribute('aria-label',`Page 1 of ${total}`);
+        }
+      }
       await twoSwitch(page,'__reader-close');
       await twoSwitch(page,'back-main');
     }
