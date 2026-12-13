@@ -118,6 +118,9 @@ export class App {
   private modalPageKey = '';
   private readerActive = false;
   private readerReturnFocus: string | null = null;
+  private readerReturnPath: string[] = [];
+  private readerReturnPage = 0;
+  private dockReaderDetail = '';
   private currentView: ScreenView | null = null;
   private modalPage = 0;
   private modalPages = 1;
@@ -438,7 +441,7 @@ export class App {
     const presentation = this.settings.graphicsEnabled && !(theatre && view.theatre?.cinematic) ? view.presentation3d : undefined;
     this.els.layout.classList.toggle('no-hud', !view.status && !presentation);
     this.els.layout.classList.toggle('has-3d', !!presentation);
-    const bodyHtml = this.displayMode === 'status' && view.status
+    const bodyHtml = this.readerActive && this.displayMode === 'log' && this.dockReaderDetail ? this.dockReaderDetail : this.displayMode === 'status' && view.status
       ? `<section class="status-details" aria-label="Ship status">${view.status}</section>`
       : this.readerActive && this.displayMode === 'log' && view.hint
         ? `<p class="reader-hint"><strong>Hint:</strong> ${esc(view.hint)}</p>${view.body}`
@@ -552,6 +555,8 @@ export class App {
 
   private openReader(): void {
     this.readerReturnFocus = this.scanner.currentId;
+    this.readerReturnPath = [...this.menuPath];
+    this.readerReturnPage = this.menuPage;
     this.readerActive = true;
     this.displayMode = 'log';
     this.menuPath = [];
@@ -565,8 +570,9 @@ export class App {
   private closeReader(): void {
     this.readerActive = false;
     this.displayMode = this.currentView ? this.defaultDisplay(this.currentView) : 'scene';
-    this.menuPath = [];
-    this.menuPage = 0;
+    this.menuPath = this.readerReturnPath;
+    this.menuPage = this.readerReturnPage;
+    this.dockReaderDetail = '';
     this.preferFocus = this.readerReturnFocus;
     this.readerReturnFocus = null;
     this.lastBody = '';
@@ -651,9 +657,12 @@ export class App {
       .join('');
   }
 
+  private dockDetailTarget = '';
   private updateDockSelection(): void {
     if(!this.els.layout.matches('.dock-theatre'))return;
     const entry=this.entryMap.get(this.scanner.currentId??'');
+    if(entry)this.dockDetailTarget=entry.id;
+    if(!entry&&this.scanner.currentId==='__dock-details')return;
     const heading=this.els.layout.querySelector<HTMLElement>('.dock-selection-title')!;
     const text=this.els.layout.querySelector<HTMLElement>('.dock-selection-text')!;
     heading.textContent=entry?.label??'Choose a service';
@@ -680,6 +689,9 @@ export class App {
     const s = this.settings;
     const sc = this.scanner;
     let html = '';
+    if (!this.readerActive && this.els.layout.matches('.dock-theatre')) {
+      html += '<button type="button" class="act act-system act-small" data-id="__dock-details" data-scan><span class="act-text"><span class="act-label">Read selection</span></span></button>';
+    }
     if (!this.readerActive && this.currentView?.body) {
       html += '<button type="button" class="act act-system act-small" data-id="__reader-open" data-scan>' +
         '<span class="act-text"><span class="act-label">Read mission / status</span></span></button>';
@@ -764,6 +776,13 @@ export class App {
       this.paintModal();
       this.scanner.refresh({prefer:id,reset:true});
       this.announce(`Message page ${this.modalPage + 1} of ${this.modalPages}.`);
+      return;
+    }
+    if(id==='__dock-details'&&!inModal&&this.els.layout.matches('.dock-theatre')){
+      const target=this.entryMap.get(this.dockDetailTarget);
+      if(!target)return;
+      this.dockReaderDetail='<h2>'+esc(target.label)+'</h2><p>'+esc(target.description??'')+'</p>';
+      this.openReader();
       return;
     }
     const entry = inModal ? this.modalEntries.get(id) : this.entryMap.get(id);
