@@ -26,3 +26,5 @@ export {createTitleStage,createBridgeStage,sampleTitleIdle} from './title-bridge
 export {createNavigationStage,createJumpStage,createEncounterStage} from './navigation-encounter-stage.mjs';
 
 export {createDockStage,createCrewStage} from './dock-crew-stage.mjs';
+
+export {createCombatPlanningStage,createCombatResolutionStage} from './combat-stage.mjs';

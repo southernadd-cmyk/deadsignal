@@ -100,7 +100,7 @@ export function createCombatPlaybackClock():{sample(now:number,visible?:boolean)
 
 export type StageQuality='Auto'|'High'|'Standard'|'Low';
 export type StageBreakpoint='wide'|'medium'|'narrow';
-export interface StageScene extends SceneDescriptor {focusTargets?:Record<string,{object:string;label:string;relatedObjects?:string[];offset?:Vec3}>;framing?:Partial<Record<StageBreakpoint,CameraPose>>;staticFallback?:string;background?:Vec3}
+export interface StageScene extends SceneDescriptor {focusTargets?:Record<string,{object:string;label:string;relatedObjects?:string[];offset?:Vec3;ringScale?:number}>;framing?:Partial<Record<StageBreakpoint,CameraPose>>;staticFallback?:string;background?:Vec3}
 export interface StageFocus {cardId:string;object:string;label:string;position:{x:number;y:number}|null}
 export interface Stage {setScene(s:StageScene):void;setFocus(id:string|null):void;setBreakpoint(b:StageBreakpoint):void;setQuality(q:StageQuality):void;setReducedMotion(b:boolean):void;setHighContrast(b:boolean):void;resize(w:number,h:number):void;renderStatic():Promise<Blob>;dispose():void;readonly backend:string;readonly canvas:HTMLCanvasElement;readonly focus:StageFocus|null;readonly elapsed:number}
 export function createStage(canvas:HTMLCanvasElement,THREE:unknown,options?:{quality?:StageQuality;reducedMotion?:boolean;highContrast?:boolean;onFocus?:(focus:StageFocus|null)=>void;onStatus?:(status:{backend:string;canvas:HTMLCanvasElement;errors:string[];generation:number})=>void}):Stage;
@@ -115,3 +115,6 @@ export function createEncounterStage(options:{seed?:number|string;stage?:string;
 
 export function createDockStage(options?:{seed?:number|string;cards?:Record<string,string>;labels?:Record<string,string>;hireCandidate?:NarrativeCast|null}):StageScene;
 export function createCrewStage(options:{seed?:number|string;crew:NarrativeCast[];cards?:Record<string,string>;labels?:Record<string,string>}):StageScene;
+
+export function createCombatPlanningStage(options:{seed?:number|string;enemy:ShipDescriptor;health:CombatSnapshot;playerSystems?:string[];enemySystems?:string[];intent?:{targetSystem:string;text:string}|null;cards?:Record<string,string>;labels?:Record<string,string>}):StageScene;
+export function createCombatResolutionStage(options:{seed?:number|string;enemy?:ShipDescriptor;replay:CombatReplay}):StageScene & {combat:CombatDescriptor};
