@@ -1,6 +1,6 @@
-/** Desktop presentation only. Existing action DOM and semantic report remain authoritative. */
+/** Presentation-only adapter. No engine state, input or save mutations. */
 export function syncAaaShell(layout: HTMLElement, screen: string, reader: boolean): void {
-  const active = !reader && (screen === 'title' || screen === 'game-bridge' || screen === 'game-nav');
+  const active = !reader && ['title','game-bridge','game-nav'].includes(screen);
   layout.classList.toggle('aaa-shell', active);
   layout.classList.toggle('aaa-title', active && screen === 'title');
   const briefing = layout.querySelector<HTMLElement>('#aaa-briefing')!;
@@ -8,13 +8,14 @@ export function syncAaaShell(layout: HTMLElement, screen: string, reader: boolea
   briefing.replaceChildren();
   if (!briefing.hidden) {
     const source = layout.querySelector('#screen-body');
-    const objective = source?.querySelector('[aria-label="Objective and location"]');
-    if (objective) briefing.append(objective.cloneNode(true));
-    else {
-      const goal = source?.querySelector('.goal');
-      if (goal) briefing.append(goal.cloneNode(true));
+    for (const selector of ['.goal','.where','.scan','.alerts']) {
+      const item = source?.querySelector(selector);
+      if (item) briefing.append(item.cloneNode(true));
     }
-    // The authoritative source stays in the full report. Avoid duplicated ids.
+    if (screen === 'game-nav') {
+      const table = source?.querySelector('.sys-table');
+      if (table) briefing.append(table.cloneNode(true));
+    }
     briefing.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
   }
 }
