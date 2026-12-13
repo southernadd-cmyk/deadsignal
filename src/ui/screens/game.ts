@@ -380,6 +380,8 @@ function bridgeScreen(app: App): ScreenView {
     ...common(s),
     backdrop: 'deep_space',
     body: `<div class="bridge-view">
+      <p class="bridge-condition"><strong>Hull:</strong> ${s.ship.hull}/${s.ship.hullMax} · <strong>Oxygen:</strong> ${s.ship.oxygen}/${s.ship.oxygenMax} · <strong>Fuel:</strong> ${s.inventory.fuel} · <strong>Supplies:</strong> ${s.inventory.supplies}</p>
+      ${al.length ? `<p class="bridge-alert-summary">${al.length} active alert${al.length === 1 ? '' : 's'} — see ship status.</p>` : ''}
       ${s.narrative.includes('departure') && s.visited.length <= 1 ? boxes(s, DEPARTURE) : ''}
       ${al.length ? `<div class="alerts" role="group" aria-label="Alerts"><h2 class="h-small">Alerts</h2><ul>${al.map((a) => `<li>⚠ ${esc(a)}</li>`).join('')}</ul></div>` : ''}
       <div class="viewport">${cutaway(s)}
