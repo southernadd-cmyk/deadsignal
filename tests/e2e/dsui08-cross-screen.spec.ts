@@ -67,6 +67,12 @@ for (const v of [{width:1440,height:900,textSize:18},{width:1024,height:768,text
         const portrait = page.locator('.crew-feature .portrait');
         expect(await portrait.evaluate(e => e.getBoundingClientRect().width)).toBeGreaterThan(64);
       }
+      if(screen==='game-journal') {
+        await expect(page.locator('#layout')).toHaveClass(/journal-theatre/);
+        await expect(page.locator('.journal-feature')).toBeVisible();
+        await expect(page.locator('.journal-feature')).toContainText('Latest recorded event');
+        await expect(page.locator('.topbar,.panel,.vs-head')).toHaveCount(0);
+      }
       await inspect(page,screen);
       await twoSwitch(page,'__reader-open');
       await expect(page.locator('.reader-sheet')).toBeVisible();

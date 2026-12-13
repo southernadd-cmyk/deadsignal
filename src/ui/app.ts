@@ -28,6 +28,7 @@ import { createBridgeTheatre } from './bridge-theatre';
 import { createNavigationTheatre } from './navigation-theatre';
 import { createCrewTheatre } from './crew-theatre';
 import { createEngineeringTheatre } from './engineering-theatre';
+import { createJournalTheatre } from './journal-theatre';
 import type { Sfx } from './sfx';
 import { ArtAudio } from './audio';
 import { PresentationHost } from './presentation3d-host';
@@ -89,6 +90,7 @@ export class App {
   private navigationLayout: HTMLElement | null = null;
   private crewLayout: HTMLElement | null = null;
   private engineeringLayout: HTMLElement | null = null;
+  private journalLayout: HTMLElement | null = null;
   private stageElement: HTMLElement | null = null;
   private screen: ScreenFn;
   private screenId = '';
@@ -289,6 +291,7 @@ export class App {
     const title = view.id === 'title' && !this.readerActive;
     const bridge = view.id === 'game-bridge' && !this.readerActive;
     const navigation = view.id === 'game-nav' && !this.readerActive;
+    const journal = view.id === 'game-journal' && !this.readerActive;
     const engineering = view.id === 'game-ship' && !this.readerActive;
     const crew = (view.id === 'game-crew' || view.id === 'crew-talk') && !this.readerActive;
     const use = !!view.theatre && !this.readerActive && window.innerWidth >= 1101 && window.innerHeight >= 561;
@@ -299,9 +302,11 @@ export class App {
     if (navigation && !this.navigationLayout) this.navigationLayout = createNavigationTheatre();
     if (crew && !this.crewLayout) this.crewLayout = createCrewTheatre();
     if (engineering && !this.engineeringLayout) this.engineeringLayout = createEngineeringTheatre();
-    const next = engineering ? this.engineeringLayout! : crew ? this.crewLayout! : title ? this.titleLayout! : bridge ? this.bridgeLayout! : navigation ? this.navigationLayout! : use ? this.theatreLayout! : this.legacyLayout;
+    if (journal && !this.journalLayout) this.journalLayout = createJournalTheatre();
+    const next = journal ? this.journalLayout! : engineering ? this.engineeringLayout! : crew ? this.crewLayout! : title ? this.titleLayout! : bridge ? this.bridgeLayout! : navigation ? this.navigationLayout! : use ? this.theatreLayout! : this.legacyLayout;
     if (next !== this.els.layout) {
-      if (engineering) next.querySelector('.engineering-visual')!.prepend(this.stageElement);
+      if (journal) next.querySelector('.journal-visual')!.prepend(this.stageElement);
+      else if (engineering) next.querySelector('.engineering-visual')!.prepend(this.stageElement);
       else if (crew) next.querySelector('.crew-visual')!.prepend(this.stageElement);
       else if (title) next.querySelector('.title-visual')!.prepend(this.stageElement);
       else if (bridge) next.querySelector('.bridge-visual')!.prepend(this.stageElement);
@@ -433,7 +438,7 @@ export class App {
       // presentation-only screen refresh changes the backing markup.
       if (!this.readerActive) this.textPage = 0;
     }
-    if (!theatre && !this.els.layout.matches('.title-theatre,.bridge-theatre,.navigation-theatre,.crew-theatre,.engineering-theatre')) syncAaaShell(this.els.layout, view.id, this.readerActive);
+    if (!theatre && !this.els.layout.matches('.title-theatre,.bridge-theatre,.navigation-theatre,.crew-theatre,.engineering-theatre,.journal-theatre')) syncAaaShell(this.els.layout, view.id, this.readerActive);
     else if (theatre) {
       const art = this.els.layout.querySelector<HTMLImageElement>('.theatre-art')!;
       const portrait = this.els.layout.querySelector<HTMLImageElement>('.theatre-person')!;
