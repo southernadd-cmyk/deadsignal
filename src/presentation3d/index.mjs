@@ -18,3 +18,5 @@ export {createAmbientScene,sampleAmbient,sampleCharacter} from './ambient-motion
 export {WEAPON_STYLES,buildWeaponEffect,buildWearEffect,wearLevel,impactRecoil} from './weapon-fx.mjs';
 
 export {createCombatPlaybackClock,combatFrameIntervalMs,MAX_REPLAY_FRAME_DELTA_MS} from './replay-timing.mjs';
+
+export {createStage} from './stage.mjs';

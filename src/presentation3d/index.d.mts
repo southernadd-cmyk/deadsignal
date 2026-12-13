@@ -97,3 +97,10 @@ export function createManagedRenderer(canvas:HTMLCanvasElement,factories:{name:s
 export const MAX_REPLAY_FRAME_DELTA_MS:number;
 export function combatFrameIntervalMs(backend?:string):number;
 export function createCombatPlaybackClock():{sample(now:number,visible?:boolean):number;reset():void};
+
+export type StageQuality='Auto'|'High'|'Standard'|'Low';
+export type StageBreakpoint='wide'|'medium'|'narrow';
+export interface StageScene extends SceneDescriptor {focusTargets?:Record<string,{object:string;label:string}>;framing?:Partial<Record<StageBreakpoint,CameraPose>>;staticFallback?:string;background?:Vec3}
+export interface StageFocus {cardId:string;object:string;label:string;position:{x:number;y:number}|null}
+export interface Stage {setScene(s:StageScene):void;setFocus(id:string|null):void;setBreakpoint(b:StageBreakpoint):void;setQuality(q:StageQuality):void;setReducedMotion(b:boolean):void;setHighContrast(b:boolean):void;resize(w:number,h:number):void;renderStatic():Promise<Blob>;dispose():void;readonly backend:string;readonly canvas:HTMLCanvasElement;readonly focus:StageFocus|null;readonly elapsed:number}
+export function createStage(canvas:HTMLCanvasElement,THREE:unknown,options?:{quality?:StageQuality;reducedMotion?:boolean;highContrast?:boolean;onFocus?:(focus:StageFocus|null)=>void;onStatus?:(status:{backend:string;canvas:HTMLCanvasElement;errors:string[];generation:number})=>void}):Stage;
