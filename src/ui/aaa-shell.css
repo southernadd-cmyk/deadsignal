@@ -115,7 +115,13 @@
    grid-template-columns:repeat(5,minmax(0,1fr))!important;
    grid-auto-rows:minmax(76px,auto);
  }
- #layout.aaa-title.has-3d .panel .menu>.act:nth-child(n) {grid-column:span 1}
+ #layout.aaa-title.has-3d .panel .menu:has(>.act:nth-child(5):last-child)>.act:nth-child(n) {grid-column:span 1!important}
  #layout.aaa-title.has-3d #screen-body {justify-content:flex-start}
- #layout.aaa-title.has-3d .title-art {flex:0 1 100px;max-height:100px}
+ #layout.aaa-title.has-3d .title-art {flex:0 0 70px;height:70px;max-height:70px}
+ #layout.aaa-title.has-3d .panel .menu {height:auto;min-height:0;max-height:none}
+ #layout.aaa-title.has-3d .panel {height:auto;min-height:0;max-height:none}
+ #layout.aaa-title.has-3d .expedition-summary {flex:none}
+ #layout.aaa-title.has-3d #screen-body {gap:4px;padding:8px 12px!important}
+ #layout.aaa-title.has-3d .expedition-summary h2 {margin:3px 0}
+ #layout.aaa-title.has-3d .expedition-summary p {margin:2px 0}
 }
