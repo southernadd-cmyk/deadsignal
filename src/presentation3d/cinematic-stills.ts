@@ -1,6 +1,7 @@
 /** Local still-image service; caller owns display and cancellation on screen changes.
  * No game mutations, animation loop, external requests or object URL allocations.
  */
+import {ITEMS} from '../content/equipment';
 import {paintEnvironment} from './environment-art';
 import {portraitLayers} from '../engine/cinematicComposition';
 import {paintCharacterMontage,shotPortraitCount} from './character-montage';
@@ -15,7 +16,7 @@ export function stillDimensions(options:StillOptions={}){
 }
 export function stillKey(d:CinematicDescriptor,options:StillOptions={}){
  const {width,height}=stillDimensions(options);
- return JSON.stringify(['CA19-v1',d.key,width,height,!!options.highContrast]);
+ return JSON.stringify(['CA22-v1',d.key,width,height,!!options.highContrast]);
 }
 export function portraitAsset(base:string,path:string):string|null{
  // Only packaged portrait PNGs, never arbitrary save-provided URLs.
@@ -24,7 +25,7 @@ export function portraitAsset(base:string,path:string):string|null{
 }
 export function stillAlt(d:CinematicDescriptor):string{
  const roster=d.cast.map(c=>c.name+(c.status==='down'?' (incapacitated)':c.injured?' (injured)':'')).join(', ');
- return d.art.motif+'. Expedition roster: '+(roster||'no surviving crew')+'. Hull '+d.ship.hull+' of '+d.ship.hullMax+'.';
+ return d.art.motif+'. Expedition roster: '+(roster||'no surviving crew')+'. Hull '+d.ship.hull+' of '+d.ship.hullMax+'. Shield '+d.ship.shield+'. Fires: '+(d.ship.fires.join(', ')||'none')+'. Breaches: '+(d.ship.breaches.join(', ')||'none')+'. Weapon: '+(ITEMS[d.ship.weapon]?.name??d.ship.weapon)+'. Utility: '+(d.ship.utility?(ITEMS[d.ship.utility]?.name??d.ship.utility):'none')+'. Upgrades: '+(d.ship.upgrades.map(id=>ITEMS[id]?.name??id).join(', ')||'none')+'.';
 }
 type RenderStill=(d:CinematicDescriptor,options:StillOptions)=>Promise<CinematicStill>;
 /** Bounded LRU, with in-flight deduplication. Failed renders never enter the cache.
