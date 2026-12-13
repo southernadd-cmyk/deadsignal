@@ -3,7 +3,7 @@ import {build} from 'vite';
 import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {writeFile} from 'node:fs/promises';
-interface Evidence {id:string;bytes:number[];alt:string;width:number;height:number;missing:string[];duration:number;colours:number;cacheHit:boolean;unchanged:boolean;cacheSize:number;cacheBytes:number}
+interface Evidence {id:string;shot:string;portraitCount:number;bytes:number[];alt:string;width:number;height:number;missing:string[];duration:number;colours:number;cacheHit:boolean;unchanged:boolean;cacheSize:number;cacheBytes:number}
 interface Fixture {ids:string[];render(id:string):Promise<Evidence>}
 test('CA08 actual cinematic PNGs for all episodes and state variants',async({page},info)=>{
  test.setTimeout(180_000);
@@ -20,6 +20,7 @@ test('CA08 actual cinematic PNGs for all episodes and state variants',async({pag
  await page.waitForFunction(()=>!!(window as unknown as {cinematicFixture?:Fixture}).cinematicFixture);
  const ids=await page.evaluate(()=>(window as unknown as {cinematicFixture:Fixture}).cinematicFixture.ids);
  expect(ids).toHaveLength(23);
+ const shots=new Set<string>();
  const endingHashes=new Set<string>();
  const summary:Omit<Evidence,'bytes'>[]=[];
  for(const id of ids){
@@ -27,7 +28,9 @@ test('CA08 actual cinematic PNGs for all episodes and state variants',async({pag
   const png=Buffer.from(bytes);
   if(id.startsWith('ending-'))endingHashes.add(createHash('sha256').update(png).digest('hex'));
   await info.attach(id,{body:png,contentType:'image/png'});
-  summary.push(r);
+  summary.push(r);shots.add(r.shot);
+  if(r.shot==='wide'||r.shot==='detail')expect(r.portraitCount,id).toBe(0);
+  if(r.shot==='portrait')expect(r.portraitCount,id).toBeLessThanOrEqual(1);
   expect(png.subarray(0,8).toString('hex'),id).toBe('89504e470d0a1a0a');
   expect(r.width,id).toBe(1280);expect(r.height,id).toBe(720);
   expect(r.colours,id).toBeGreaterThan(32);
@@ -37,6 +40,7 @@ test('CA08 actual cinematic PNGs for all episodes and state variants',async({pag
   if(id==='changed-roster'){expect(r.alt).not.toContain('Mara Venn');expect(r.alt).toContain('incapacitated');expect(r.alt).toContain('injured');}
   if(id==='no-survivors')expect(r.alt).toContain('no surviving crew');
  }
+ expect(shots.size).toBe(4);
  expect(endingHashes.size).toBe(5);
  await writeFile(info.outputPath('cinematic-summary.json'),JSON.stringify(summary,null,2));
  await info.attach('cinematic-summary',{body:JSON.stringify(summary,null,2),contentType:'application/json'});
