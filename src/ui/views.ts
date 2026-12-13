@@ -149,9 +149,12 @@ export function voiceLine(s: GameState): string {
 /** Decorative route map; the route list in the menu and table is the real interface. */
 export function routeMap(s: GameState): string {
   const sec = SECTORS[s.sectorId];
-  const nodes = Object.values(sec.nodes);
+  const known = new Set(s.visited.filter(id => !!sec.nodes[id]));
+  known.add(s.nodeId);
+  for (const id of [...known]) for (const e of sec.nodes[id].edges) known.add(e.to);
+  const nodes = Object.values(sec.nodes).filter(n => known.has(n.id));
   const lines = nodes.flatMap((n) =>
-    n.edges.map((e) => {
+    n.edges.filter(e => known.has(e.to)).map((e) => {
       const t = sec.nodes[e.to];
       const reach = n.id === s.nodeId;
       return `<line x1="${n.x * 100}" y1="${n.y * 60}" x2="${t.x * 100}" y2="${t.y * 60}" class="${reach ? 'reach' : ''}"/>`;
@@ -159,7 +162,7 @@ export function routeMap(s: GameState): string {
   );
   const dots = nodes.map((n) => {
     const cls = n.id === s.nodeId ? 'here' : s.visited.includes(n.id) ? 'seen' : '';
-    return `<g class="${cls}"><circle cx="${n.x * 100}" cy="${n.y * 60}" r="${n.id === s.nodeId ? 2.6 : 1.8}"/><text x="${n.x * 100}" y="${n.y * 60 - 3.5}">${esc(n.label ?? n.name)}</text></g>`;
+    return `<g data-route-node="${esc(n.id)}" class="${cls}"><circle cx="${n.x * 100}" cy="${n.y * 60}" r="${n.id === s.nodeId ? 2.6 : 1.8}"/><text x="${n.x * 100}" y="${n.y * 60 - 3.5}">${esc(n.label ?? n.name)}</text></g>`;
   });
   return `<svg class="routemap" viewBox="-6 -6 112 72" aria-hidden="true">${lines.join('')}${dots.join('')}</svg>`;
 }
