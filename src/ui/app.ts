@@ -399,7 +399,7 @@ export class App {
   private defaultDisplay(view: ScreenView): 'scene' | 'log' | 'status' | 'actions' {
     // At phone width or very short viewports, the gameplay action keys occupy
     // their own screen. The 3D stage stays available through the reader station.
-    if (window.innerHeight <= 560 || (window.innerWidth <= 400 && this.settings.textSize >= 26)) return 'actions';
+    if (window.innerHeight <= 560) return 'actions';
     // A real redesigned cockpit keeps the ship view and the choice keys
     // simultaneously visible on phones. Reading opens a separate report page.
     return view.presentation3d && this.settings.graphicsEnabled ? 'scene' : 'log';
@@ -501,6 +501,14 @@ export class App {
         const reason = e.kind === 'system' ? undefined : disabledReasonOf(e);
         const danger = e.kind === 'action' && e.danger;
         const desc = e.description ?? '';
+        // Visible commands stay brief at Benny's largest font; the full
+        // label remains available to both switch speech and screen readers.
+        const compactCombat: Record<string,string> = {
+          'c-attack':'Attack', 'c-defend':'Defend', 'c-ops':'Ship',
+          'c-tactics':'Tactics', 'c-commit':'Commit', 'c-plan':'Plan / Pause'
+        };
+        const visibleLabel = window.innerWidth <= 400 && this.settings.textSize >= 26
+          ? compactCombat[e.id] ?? e.label : e.label;
         const descId = `${prefix}-d-${e.id}`;
         const cls = ['act', e.kind === 'group' ? 'act-group' : '', e.kind === 'system' ? 'act-system' : '', danger ? 'act-danger' : '']
           .filter(Boolean)
@@ -508,8 +516,8 @@ export class App {
         const extra = !enabled && reason ? `<span class="act-reason">Unavailable: ${esc(reason)}</span>` : '';
         const descHtml = desc ? `<span class="act-desc" id="${descId}">${esc(desc)}</span>` : '';
         const arrow = e.kind === 'group' ? '<span class="act-arrow" aria-hidden="true">›</span>' : '';
-        return `<button type="button" class="${cls}" data-id="${esc(e.id)}" ${enabled ? 'data-scan' : 'aria-disabled="true"'}
-          ${desc ? `aria-describedby="${descId}"` : ''}><span class="act-marker" aria-hidden="true">▶</span><span class="act-text"><span class="act-label">${esc(e.label)}${e.kind === 'group' ? '<span class="sr-only"> (opens list)</span>' : ''}</span>${descHtml}${extra}</span>${arrow}</button>`;
+        return `<button type="button" class="${cls}" data-id="${esc(e.id)}" aria-label="${esc(e.label)}" data-speech-label="${esc(e.label)}" ${enabled ? 'data-scan' : 'aria-disabled="true"'}
+          ${desc ? `aria-describedby="${descId}"` : ''}><span class="act-marker" aria-hidden="true">▶</span><span class="act-text"><span class="act-label">${esc(visibleLabel)}${e.kind === 'group' ? '<span class="sr-only"> (opens list)</span>' : ''}</span>${descHtml}${extra}</span>${arrow}</button>`;
       })
       .join('');
   }
@@ -570,7 +578,7 @@ export class App {
   }
 
   private speakTextFor(el: HTMLElement): string {
-    const label = el.querySelector('.act-label')?.textContent ?? el.textContent ?? '';
+    const label = el.dataset.speechLabel ?? el.querySelector('.act-label')?.textContent ?? el.textContent ?? '';
     const desc = el.querySelector('.act-desc')?.textContent ?? '';
     const prefix = this.announceQueue.length ? this.announceQueue.splice(0).join(' ') + '. ' : '';
     return prefix + label + (desc && this.settings.speakDescriptions ? '. ' + desc : '');

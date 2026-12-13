@@ -83,7 +83,7 @@ for(const v of [
     page.on('pageerror',e=>errors.push(e.message));
     await open(page,{textSize:v.textSize});
     await expect(page.locator('#screen-title')).toHaveText('Combat — round 1');
-    const actionsOnly=v.height<=560||(v.width<=400&&v.textSize>=26);
+    const actionsOnly=v.height<=560;
     if(actionsOnly) await expect(page.locator('#scene-zone')).toBeHidden();
     else await expect(page.locator('#scene-zone')).toBeVisible();
     await assertNoScroll(page);
@@ -171,6 +171,7 @@ test('DS10-1 rotating or zooming a live game changes fixed views without clippin
   await expect(page.locator('#scene-zone')).toBeVisible();
   await expect(page.locator('[data-id="c-commit"]')).toBeVisible();
   await assertNoScroll(page);
+  await expect(page.locator('[data-id="c-attack"]')).toHaveAttribute('aria-label',/Pulse Laser/);
   await twoSwitch(page,'__reader-open');
   await twoSwitch(page,'__reader-scene');
   await expect(page.locator('#scene-zone')).toBeVisible();
@@ -190,8 +191,8 @@ test('DS10-1 rotating or zooming a live game changes fixed views without clippin
 test('Benny: 360px 26px decision labels are fully readable and 64px+ by switch', async ({page})=>{
   await page.setViewportSize({width:360,height:740});
   await open(page,{textSize:26});
-  await expect(page.locator('#layout')).toHaveAttribute('data-display','actions');
-  await expect(page.locator('#scene-zone')).toBeHidden();
+  await expect(page.locator('#layout')).toHaveAttribute('data-display','scene');
+  await expect(page.locator('#scene-zone')).toBeVisible();
   await assertNoScroll(page);
   const labels=await page.locator('#menu .act').evaluateAll(nodes=>nodes.map(el=>{
     const b=el.getBoundingClientRect();
@@ -209,5 +210,5 @@ test('Benny: 360px 26px decision labels are fully readable and 64px+ by switch',
   await twoSwitch(page,'__reader-scene');
   await expect(page.locator('#scene-zone')).toBeVisible();
   await twoSwitch(page,'__reader-close');
-  await expect(page.locator('#layout')).toHaveAttribute('data-display','actions');
+  await expect(page.locator('#layout')).toHaveAttribute('data-display','scene');
 });

@@ -43,13 +43,7 @@ for (const viewport of [{ width: 1366, height: 768 }, { width: 360, height: 740 
     await expect(page.locator('[data-id="c-commit"]')).toBeVisible();
     await twoSwitch(page, 'c-commit');
     await expect(page.locator('h1')).toHaveText('Combat — round 2');
-    // Enlarged 26px text gives controls a full screen. The 3D replay
-    // remains reachable by the same two switches through the reader.
-    if(viewport.width===360){
-      await expect(page.locator('#combat-hud')).toBeHidden();
-      await twoSwitch(page,'__reader-open');
-      await twoSwitch(page,'__reader-scene');
-    }
+    // The compact cockpit retains both the camera and 26px commands.
     await expect(page.locator('#combat-hud')).toBeVisible();
     await expect(page.locator('#combat-player-value')).toContainText('H');
     await expect(page.locator('#combat-enemy-value')).toContainText('S');

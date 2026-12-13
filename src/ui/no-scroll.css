@@ -215,3 +215,25 @@ html.reduce-motion .panel .act{transition:none}
  html.text-large .layout[data-display='actions'] .panel .menu .act-label{
    word-break:normal;overflow-wrap:normal;hyphens:auto}
 }
+
+/* Large-text mobile cockpit: the visual scene and command deck coexist.
+   Full descriptive labels are available through speech and aria-label. */
+@media (max-width:400px) and (min-height:561px){
+  html.text-large .layout.has-3d[data-display='scene']{
+    grid-template-areas:'top' 'scene' 'panel'!important;
+    grid-template-rows:auto minmax(0,1fr) 320px!important;
+  }
+  html.text-large .layout.has-3d[data-display='scene']>.scene-zone{display:block!important}
+  html.text-large .layout.has-3d[data-display='scene']>.panel{display:flex!important}
+  html.text-large .layout.has-3d[data-display='scene'] .panel .menu{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-template-rows:repeat(3,minmax(0,1fr))!important;
+  }
+  html.text-large .layout.has-3d[data-display='scene'] .panel .menu .act-label{
+    font-size:26px;line-height:1.12;overflow-wrap:normal;word-break:normal;
+  }
+  html.text-large .layout.has-3d[data-display='scene'] .panel .act-marker,
+  html.text-large .layout.has-3d[data-display='scene'] .panel .act-arrow{display:none!important}
+  html.text-large .layout.has-3d[data-display='scene'] .panel .menu .act-text{overflow:visible}
+  html.text-large .layout.has-3d[data-display='scene'] .panel .menu .act-desc{display:none!important}
+}
