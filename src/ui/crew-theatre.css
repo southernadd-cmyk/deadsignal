@@ -48,3 +48,23 @@ html.hc .crew-theatre .act:is(.is-scan-focus,:focus-visible){background:#ff0!imp
 @media(max-width:1100px){.crew-masthead span:last-child{display:none}.crew-feature .crew-bio{display:none}}
 @media(max-width:600px){#layout.crew-theatre{padding:0 6px 4px;grid-template-rows:30px minmax(0,1fr) auto}.crew-masthead{font-size:11px}.crew-masthead b{font-size:16px}.crew-brief{padding:4px}.crew-brief #screen-title{font-size:18px}.crew-brief .station-brief{font-size:14px}.crew-feature .crew-card,.crew-conversation{grid-template-columns:minmax(0,32%) minmax(0,1fr);gap:6px}.crew-feature .crew-info,.crew-words{padding:5px 6px;border-left-width:3px}.crew-feature h3{font-size:18px;margin:0}.crew-feature .crew-role,.crew-feature .crew-line,.crew-words p{font-size:16px;line-height:1.15}.crew-feature .crew-line{margin:3px 0}.crew-feature .meter{display:none}.crew-orders #menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.crew-orders #menu>.act{padding:4px 8px}.crew-orders .act-label{font-size:16px}.crew-orders .act-desc,.crew-orders .act-reason{display:none}.crew-footer #scanbar .act-label{font-size:16px}.crew-footer .mode-line{font-size:11px}.crew-footer #scanbar{gap:4px}}
 @media(max-height:560px){.crew-feature .crew-bio,.crew-brief .station-brief,.crew-orders .act-desc{display:none}}
+
+/* Crew quarters is a character scene, with a full-height portrait and
+   a concise personnel record. The complete dossier stays in the reader. */
+.crew-feature .crew-card,.crew-conversation{grid-template-columns:minmax(0,48%) minmax(0,1fr);align-items:stretch;gap:12px}
+.crew-feature .crew-card>.portrait,.crew-conversation>.crew-conversation-portrait{object-fit:contain;align-self:stretch;min-width:0}
+.crew-feature .crew-info,.crew-words{align-self:center;min-width:0;background:#101020eb;border-left:3px solid var(--crew-violet);border-radius:0;padding:12px 18px}
+.crew-feature .crew-info h3{font-size:1.45rem}
+.crew-feature .crew-role{font-size:.9rem}
+.crew-feature .crew-line,.crew-words p{font-size:1rem;line-height:1.25}
+.crew-feature .crew-bio{display:none}
+.crew-feature .crew-info .meter{display:none}
+.crew-brief .crew-words .dialogue-text{min-width:0;width:100%}
+html.hc .crew-theatre :is(.crew-info,.crew-words){background:#000;border-color:#fff}
+@media(max-width:600px){
+ .crew-feature .crew-card,.crew-conversation{grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:6px}
+ .crew-feature .crew-info,.crew-words{padding:5px 6px}
+ .crew-feature .crew-info h3{font-size:1rem;overflow-wrap:anywhere}
+ .crew-feature .crew-role,.crew-feature .crew-line,.crew-words p{font-size:.85rem;line-height:1.15}
+ .crew-feature .crew-line:nth-of-type(n+2){display:none}
+}

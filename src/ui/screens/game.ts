@@ -556,7 +556,7 @@ function crewScreen(app: App): ScreenView {
   const open = members.find(c => app.openGroups[0] === `cr-${c.id}`)?.id ?? null;
   if (open) app.ui.crewSel = open;
   const sel = open ?? (app.ui.crewSel as string) ?? members[0]?.id;
-  const cur = s.crew.find((c) => c.id === sel) ?? members[0];
+  const cur = members.find((c) => c.id === sel) ?? members[0];
   const menu: MenuNode[] = members.map((c) => {
     const assign = STATIONS.map((st) => {
       const p = session!.problem({ type: 'ASSIGN', crewId: c.id, station: st });
@@ -594,7 +594,7 @@ function crewScreen(app: App): ScreenView {
       if (session!.dispatch({ type: 'TALK', crewId: c.id })) {
         app.go(() => ({
           id: 'crew-talk', title: c.name, backdrop: 'deep_space',
-          body: `<section class="crew-conversation">${img(c.portrait, c.name, 'crew-conversation-portrait')}<div class="crew-words">${boxes(session!.state, talk.lines)}</div></section>`,
+          body: `<section class="crew-conversation">${img(c.portrait, c.name, 'crew-conversation-portrait')}<div class="crew-words">${boxes(session!.state, talk.lines)}</div></section><p class="crew-reading-hint">Read mission / status for the complete conversation.</p>`,
           menu: [action('talk-continue', 'Continue', () => setView(app, 'crew'))],
         }));
       }

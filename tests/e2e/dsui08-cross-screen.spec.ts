@@ -74,7 +74,10 @@ for (const v of [{width:1440,height:900,textSize:18},{width:1024,height:768,text
         await expect(page.locator('.crew-feature .portrait')).toBeVisible();
         await expect(page.locator('.topbar,.panel,.vs-head')).toHaveCount(0);
         const portrait = page.locator('.crew-feature .portrait');
-        expect(await portrait.evaluate(e => e.getBoundingClientRect().width)).toBeGreaterThan(64);
+        const geometry=await portrait.evaluate(e=>({portrait:e.getBoundingClientRect().toJSON(),stage:document.querySelector('.crew-feature')!.getBoundingClientRect().toJSON()}));
+        expect(geometry.portrait.width).toBeGreaterThan(geometry.stage.width*.34);
+        expect(geometry.portrait.height).toBeGreaterThan(64);
+        expect(geometry.portrait.bottom).toBeLessThanOrEqual(geometry.stage.bottom+2);
       }
       if(screen==='game-journal') {
         await expect(page.locator('#layout')).toHaveClass(/journal-theatre/);
