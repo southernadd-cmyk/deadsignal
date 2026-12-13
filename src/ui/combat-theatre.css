@@ -21,10 +21,10 @@
 .combat-brief .battlefield h2{font-size:.85rem;color:var(--combat-amber);margin:0 0 3px}
 .combat-brief .battlefield :is(ul,ol){margin:0;padding-left:1.25em;font-size:.83rem;line-height:1.2}
 .combat-brief .battlefield li{margin:2px 0}
-.combat-brief .battlefield .telegraph li:not(.now){display:none}
+.combat-brief .battlefield .telegraph li:not(.now){color:#d4c9ec}
 .combat-brief .battlefield .projection{font-size:.8rem;margin:4px 0;color:#f4effa}
 .combat-brief .bf-ships,.combat-brief .combat-grid,.combat-brief .viewport,.combat-brief #screen-body>.dialogue{display:none}
-.combat-brief #screen-body>:not(.combat-contact):not(.battlefield){display:none}
+.combat-brief #screen-body>:not(.combat-contact):not(.battlefield):not(.doctrine){display:none}
 .combat-theatre:not(.has-3d) .combat-visual{display:none}
 .combat-theatre:not(.has-3d) .combat-brief{grid-column:1/-1}
 .combat-theatre:not(.has-3d) .combat-brief .bf-ships{display:flex;max-height:160px;overflow:hidden}
@@ -54,3 +54,10 @@ html.hc .combat-theatre .act:is(.is-scan-focus,:focus-visible){background:#ff0!i
 @media(max-width:1100px){#layout.combat-theatre{grid-template-columns:minmax(0,1fr);grid-template-rows:38px minmax(0,1fr) auto auto}.combat-masthead span:last-child{display:none}.combat-visual{grid-row:2;grid-column:1/-1}.combat-brief{grid-row:3;grid-column:1/-1;border-left:0;padding:5px 10px}.combat-orders{grid-row:4}.combat-brief #screen-body{display:grid;grid-template-columns:1fr 1fr;gap:6px}.combat-brief .battlefield{margin:0}.combat-brief .projection{display:none}.combat-theatre:not(.has-3d) .combat-brief{grid-row:2/4}.combat-theatre:not(.has-3d) .combat-brief #screen-body{display:block}}
 @media(max-width:600px){#layout.combat-theatre{padding:0 6px 4px;grid-template-rows:30px minmax(0,1fr) auto auto}.combat-masthead{font-size:11px}.combat-masthead b{font-size:16px}.combat-brief{padding:3px 5px}.combat-brief #screen-title,.combat-contact h2{font-size:16px}.combat-contact p,.combat-brief .battlefield :is(ul,ol,h2){font-size:14px;line-height:1.15}.combat-brief .battlefield .slots li{padding:0}.combat-brief .battlefield :is(.plan,.telegraph){padding:0}.combat-orders #menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.combat-orders #menu>.act{padding:4px 8px}.combat-orders .act-label,.combat-footer #scanbar .act-label{font-size:16px}.combat-orders .act-desc,.combat-orders .act-reason{display:none}.combat-footer .mode-line{font-size:11px}.combat-footer #scanbar{gap:4px}.combat-visual #scene-dialogue{display:none!important}}
 @media(max-height:560px){.combat-visual,.combat-brief{display:none!important}.combat-orders{grid-row:2/-1;align-self:center}.combat-orders .act-desc{display:none}}
+
+/* Enemy intelligence belongs on the tactical briefing, not in a hidden card. */
+.combat-brief .doctrine{display:block;border-top:1px solid #8877b9;padding:6px 0;margin:4px 0;font-size:.76rem;line-height:1.2;color:#f4effa}
+.combat-brief .doctrine p{margin:3px 0}
+.combat-brief .doctrine strong{color:var(--combat-amber)}
+@media(max-width:1100px){.combat-brief .doctrine{grid-column:1/-1}.combat-brief .doctrine p:not(:has(strong)){display:none}}
+@media(max-width:600px){.combat-brief .doctrine{font-size:14px}.combat-brief .doctrine p:first-child,.combat-brief .doctrine p:nth-child(2){display:none}.combat-brief .battlefield .telegraph li:not(.now){display:none}}
