@@ -1,0 +1,5 @@
+# UI3D-01E — Dock and crew
+
+createDockStage consumes caller-provided card-to-target mappings (fuel, supplies, parts, hull-plating, hire-candidate), exact labels and optional actual hire candidate. Dock geometry is decorative; no stock, prices, eligibility or economy is calculated. Hire figure is absent without a supplied conscious canonical candidate. createCrewStage consumes up to 12 supplied canonical members, card-to-crew IDs and exact labels. Existing narrative character meshes are reused, including limbs. Dead members are not rendered; down members use a lying pose. The focused figure advances by a fixed .65 world-unit offset, immediately including reduced motion. No timer or input gate. Full roster facts remain in the host DOM. Initial camera poses for each breakpoint require visual testing.
+
+Tests cover supplied mappings, absent candidates, 12-member roster, immutability, deterministic geometry and status handling. Actual browser screenshots, static PNGs, visual fit, GPU and switch checks remain outstanding. No changes outside presentation3d and its documentation. Claude owns the integration.

@@ -68,13 +68,16 @@ export function createStageCore(canvas,options={},factories=[]){
   const target=focus&&source?.focusTargets?.[focus];if(!target||!shown)return null;
   const index=source.objects.findIndex(o=>o.name===target.object);
   if(index<0)return null;
-  const p=frame(source,elapsed)?.transforms?.[index]?.position??source.objects[index].position;
+  const base=frame(source,elapsed)?.transforms?.[index]?.position??source.objects[index].position;
+  const p=base.map((v,i)=>v+(target.offset?.[i]??0));
   return {cardId:focus,object:target.object,label:target.label,position:project(p,camera(),width,height)};
  }
  function transforms(){
   if(!source||!shown)return;
   const f=frame(source,elapsed);
   const ts=f?.transforms??source.objects.map(pose);
+  const selected=focus&&source.focusTargets?.[focus];
+  if(selected?.offset){const i=source.objects.findIndex(o=>o.name===selected.object);if(i>=0)ts[i]={...ts[i],position:ts[i].position.map((v,j)=>v+selected.offset[j])};}
   if(ring!==null){const i=source.objects.findIndex(o=>o.name===source.focusTargets[focus].object);const p=ts[i];ts.push({...pose(shown.objects[ring]),position:p.position.slice(),scale:p.scale>0?shown.objects[ring].scale*p.scale/(Math.abs(source.objects[i].scale)||1):0});}
   renderer.setTransforms(ts);
   fallback();notify();

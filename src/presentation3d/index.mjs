@@ -24,3 +24,5 @@ export {createStage} from './stage.mjs';
 export {createTitleStage,createBridgeStage,sampleTitleIdle} from './title-bridge.mjs';
 
 export {createNavigationStage,createJumpStage,createEncounterStage} from './navigation-encounter-stage.mjs';
+
+export {createDockStage,createCrewStage} from './dock-crew-stage.mjs';
