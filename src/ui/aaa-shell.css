@@ -1,6 +1,5 @@
 /* Independent desktop compositor. Compact screens and reading station retain
    the existing accessible layout. No generated UI images or fake controls. */
-#aaa-briefing {display:none}
 @media(min-width:1151px) and (min-height:591px) {
  #layout.aaa-shell:not(.aaa-title) {
   display:grid!important;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)!important;
@@ -36,12 +35,14 @@
  #layout.aaa-shell:not(.aaa-title) .vs-head {padding:12px 16px;border-bottom:1px solid #47737c}
  #layout.aaa-shell:not(.aaa-title) .vs-head h1 {font-size:1.35rem;text-transform:uppercase;letter-spacing:.08em}
  #layout.aaa-shell:not(.aaa-title) .vs-head .view-kicker {display:block;color:var(--teal);font-size:.8rem}
- #layout.aaa-shell.has-3d:not(.aaa-title) #screen-body {position:absolute!important;width:1px!important;height:1px!important;clip-path:inset(50%);overflow:hidden!important}
- #layout.aaa-shell.has-3d:not(.aaa-title) #aaa-briefing:not([hidden]) {display:block;flex:1;min-height:0;padding:12px 16px;overflow:hidden;line-height:1.45}
- #aaa-briefing .goal {font-size:1.15rem;font-weight:700}
- #aaa-briefing .tag {color:var(--teal);background:none;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
- #aaa-briefing .where,#aaa-briefing .scan {border-top:1px solid #35535c;padding-top:12px}
- #aaa-briefing table {width:100%;font-size:.8rem}
+ #layout.aaa-shell.has-3d:not(.aaa-title) #screen-body {position:relative;flex:1;min-height:0;padding:12px 16px!important;overflow:hidden;line-height:1.45}
+ #layout.aaa-shell:not(.aaa-title) #screen-body .goal {font-size:1.15rem;font-weight:700}
+ #layout.aaa-shell:not(.aaa-title) #screen-body .tag {color:var(--teal);background:none;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+ #layout.aaa-shell:not(.aaa-title) #screen-body .where,#layout.aaa-shell:not(.aaa-title) #screen-body .scan {border-top:1px solid #35535c;padding-top:12px}
+ #layout.aaa-shell:not(.aaa-title) #screen-body table {width:100%;font-size:.8rem}
+ #layout.aaa-shell[data-screen='game-bridge'] .bridge-view {display:flex;flex-direction:column;gap:8px}
+ #layout.aaa-shell[data-screen='game-bridge'] .mfd-grid {order:-1;display:flex;flex-direction:column;gap:6px}
+ #layout.aaa-shell[data-screen='game-bridge'] .mfd-grid .mfd {padding:8px 12px}
  #layout.aaa-shell .panel {background:transparent;border:0;box-shadow:none;gap:4px}
  #layout.aaa-shell .panel .console-head {display:none}
  #layout.aaa-shell .panel .hint {max-height:none;margin:0;padding:5px 10px}
