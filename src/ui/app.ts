@@ -399,7 +399,6 @@ export class App {
   private defaultDisplay(view: ScreenView): 'scene' | 'log' | 'status' | 'actions' {
     // At phone width or very short viewports, the gameplay action keys occupy
     // their own screen. The 3D stage stays available through the reader station.
-    if (view.body.includes('class="result"')) return 'log';
     if (window.innerHeight <= 560) return 'actions';
     // A real redesigned cockpit keeps the ship view and the choice keys
     // simultaneously visible on phones. Reading opens a separate report page.
