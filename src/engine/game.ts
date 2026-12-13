@@ -4,7 +4,7 @@
  * touches the DOM. actionProblem() runs the same rules, so the UI can never offer an
  * action the engine would reject.
  */
-import { directorArrive, directorJumpProblem, directorBattleArrive } from './storyDirector';
+import { directorArrive, directorJumpProblem, directorBattleArrive, freshDirector, directorChoose, directorEnterOptional, directorDepart, directorRouteContract, availableOptionalEpisodes, directorTravelChoice } from './storyDirector';
 import { freshStoryDispatch, dispatchNarrative } from './storyDispatch';
 import { freshNarrativeState, recordNarrativeTransition } from './storyHistory';
 import { buyItem, equipGear, freshEquipment, removeGear, installItem, removeModule, removeUpgrade, sellItem } from './equipment';
@@ -67,7 +67,7 @@ export interface NewGameOptions {
   difficulty: Difficulty;
   tutorial?: boolean;
   /** 'campaign': the three CONTENT06 sectors. Default: the one-sector Drift expedition. */
-  mode?: 'slice' | 'campaign';
+  mode?: 'slice' | 'campaign' | 'aapa';
 }
 
 export { PRICES, STOCK, shopPrice, stockLeft, purchaseCost };
@@ -85,7 +85,8 @@ export const TOW = { fuel: 2, scrap: 4 };
 export function newGame(opts: NewGameOptions): GameState {
   const seed = typeof opts.seed === 'string' ? hashSeed(opts.seed) : opts.seed >>> 0;
   const campaign = opts.mode === 'campaign' && !opts.tutorial;
-  const sector = campaign ? SECTORS[CAMPAIGN_ORDER[0]] : SECTORS.drift;
+  const aapa=opts.mode==='aapa'&&!opts.tutorial;
+  const sector = aapa ? SECTORS.aapa_corridor : campaign ? SECTORS[CAMPAIGN_ORDER[0]] : SECTORS.drift;
   const d = opts.difficulty;
   const inv = { fuel: 8, supplies: 8, scrap: 6, parts: 3 };
   if (d === 'story') {
@@ -149,9 +150,10 @@ export function newGame(opts: NewGameOptions): GameState {
     narrative: [],
     storyHistory: freshNarrativeState(),
     storyDispatch: freshStoryDispatch(),
-    director: null,
+    director: aapa ? freshDirector() : null,
     campaign: campaign ? { assigned: {}, used: [] } : null,
   };
+  if(aapa){s.log.push({turn:0,text:'Orbital Area-11. An expedition brief awaits on the mission computer.',tone:'info'});return s;}
   if (campaign) {
     s.log.push({ turn: 0, text: `${sector.name}: ${sector.goal}`, tone: 'info' });
     assignPools(s, sector.id);
@@ -175,13 +177,12 @@ export function resolve(state: GameState, action: GameAction): ResolveResult {
   const events: GameEvent[] = [];
   const error = apply(s, action, events, rng);
   if (error) return { state, events: [], error };
-  s.rngState = rng.state;
+  if(action.type!=='DIRECTOR_CHOOSE')s.rngState = rng.state;
   clampShip(s);
   if (strandedState(s) === 'stranded') {
     endRun(s, events, 'defeat', null, 'stranded');
   }
-  if (s.phase !== 'ended') narrate(state, s, events);
-  speak(state, s, action, events);
+  if (!s.director){if (s.phase !== 'ended') narrate(state, s, events);speak(state, s, action, events);}
   recordNarrativeTransition(state, s, action);
   dispatchNarrative(s);
   directorArrive(s);
@@ -207,7 +208,26 @@ function bestCrew(s: GameState, skill: 'engineering' | 'medicine'): ReturnType<t
 
 function apply(s: GameState, a: GameAction, events: GameEvent[], rng: Rng): string | null {
   switch (a.type) {
-    case 'OPENING_DONE': {
+    case 'DIRECTOR_CHOOSE': {
+      if(s.sectorId!=='aapa_corridor')return 'Narrative campaign unavailable.';
+      const r=directorChoose(s,a.choiceId);if(r.error)return r.error;
+      Object.assign(s,r.state);if(r.result)log(s,events,r.result);return null;
+    }
+    case 'DIRECTOR_OPTIONAL': {
+      if(s.sectorId!=='aapa_corridor'||!availableOptionalEpisodes(s).includes(a.episodeId))return 'Episode unavailable.';
+      Object.assign(s,directorEnterOptional(s,a.episodeId));return null;
+    }
+    case 'DIRECTOR_DEPART': {
+      if(directorTravelChoice(s)?.id!==a.choiceId)return 'Departure unavailable.';
+      Object.assign(s,directorDepart(s,a.choiceId));return null;
+    }
+    case 'DIRECTOR_CONTRACT': {
+      if(s.sectorId!=='aapa_corridor'||s.director?.cursor.node!=='vault.contract_gate'||s.phase!=='bridge'||s.ship.fires.length||s.ship.breaches.length)return 'Contract review unavailable.';
+      Object.assign(s,directorRouteContract(s));return null;
+    }
+    case 'OPENING_DONE':
+      if(s.director)return 'Use the mission computer for the opening brief.';
+      {
       if (s.tutorial || s.stats.jumps > 0 || s.narrative.includes('opening') || s.visited.length > 1) return 'Opening is not available.';
       say(s, events, 'opening', openingLines(s));
       return null;
