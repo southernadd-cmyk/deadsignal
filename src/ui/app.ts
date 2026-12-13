@@ -212,7 +212,7 @@ export class App {
           <p id="scene-fallback" class="scene-fallback" hidden></p>
         </section>
         <main class="main bezel" id="main" tabindex="-1">
-          <div class="vs-head"><span class="view-kicker" aria-hidden="true">MISSION COMPUTER</span><h1 id="screen-title"></h1><span id="reader-page-count" aria-hidden="true"></span></div>
+          <div class="vs-head"><span class="view-kicker" aria-hidden="true">SCP FOUNDATION / MISSION COMPUTER</span><h1 id="screen-title"></h1><span id="reader-page-count" aria-hidden="true"></span></div>
           <div id="screen-body" class="screen-body"></div>
         </main>
         <section class="panel bezel" id="panel" aria-labelledby="menu-title">
