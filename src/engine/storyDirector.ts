@@ -6,6 +6,9 @@ import { AAPA_SECTOR_ID, STORY_TRAVEL_LEGS } from '../content/aapaRoute';
 import type { EpisodeCursor } from './episodeGraph';
 import { narrativeSafeStop, predicatesMet, predicateMet, dispatchNarrative } from './storyDispatch';
 import type { NarrativePredicate } from './storyDispatch';
+import { startCombat } from './combat';
+import { Rng } from './rng';
+import type { CommittedRoute } from './episodeGraph';
 import type { GameState, Inventory } from './types';
 
 export interface DirectorState {
@@ -14,6 +17,9 @@ export interface DirectorState {
   facts:string[];
   picks:{scene:string;choice:string}[];
   passengers?:{count:7;status:'aboard'|'transferred'|'unconfirmed'};
+  battle?:{key:string;afterSequence:number};
+  resolution?:{mode:'restore'|'isolate'|'disable';links:0|1;oversight:boolean;aid:boolean};
+  consoleTest?:'passed'|'failed';
   pendingTravel?:{choice:string;afterSequence:number};
 }
 export function freshDirector():DirectorState {
@@ -28,10 +34,33 @@ interface Adapter {
   anyFacts?:string[];
   anyRequires?:NarrativePredicate[];
   passengers?:'embark';
+  console?:'ack'|'test'|'restore'|'isolate'|'shutdown'|'disable'|'finish';
+  combat?:boolean;
   result:string;
   preview:string;
 }
 const adapters:Record<string,Adapter>={
+  'shores.contact.1':{requires:[{kind:'skill',skill:'diplomacy',minimum:2}],facts:['shores.escorted'],preview:'Negotiate escorted neutral passage; no claim of courier safety.',result:'The patrol agrees to escort the Wayfarer.'},
+  'shores.contact.2':{anyFacts:['evidence.station_audit','evidence.convoy_manifest'],preview:'Offer independent review of the competing accounts.',result:'Both parties agree to a hearing.'},
+  'shores.contact.3':{combat:true,preview:'Enter combat with the patrol. Victory does not establish courier safety.',result:'The Wayfarer accepts the defence request.'},
+  'shores.contact.4':{facts:['shores.neutral'],preview:'Free neutral passage; no claim of rescue.',result:'The Wayfarer takes the neutral service lane.'},
+  'shores.hearing.1':{needsFacts:['evidence.station_audit'],facts:['shores.audit_shared'],preview:'Share only the authorised non-personal audit.',result:'The patrol records the audit without ruling on identity.'},
+  'shores.hearing.2':{facts:['shores.accounts_recorded'],preview:'Record both accounts without judgement.',result:'Both accounts remain on file.'},
+  'shores.victory.1':{preview:'Request status; no confirmed courier outcome.',result:'The courier status remains unverified.'},
+  'shores.victory.2':{preview:'Continue without further contact.',result:'The Wayfarer leaves the crossing.'},
+  'shores.retreat.1':{facts:['shores.neutral'],preview:'Continue via the neutral route; no further combat.',result:'The Wayfarer disengages.'},
+  'finale.approach.1':{console:'ack',facts:['console.acknowledged'],preview:'Acknowledge through the offline console; no restart.',result:'LANTERN records the review request outside the disputed index.'},
+  'finale.review.1':{needsFacts:['evidence.isolation_report','evidence.audit_comparison','contact.voss'],facts:['finale.oversight_confirmed'],preview:'Tavi and Voss must both accept the review mandate; signed report and independent audit required.',result:'Tavi accepts technical review and Voss accepts civilian oversight. Both record their commitments on the unaffected channel.'},
+  'finale.aid.1':{needsFacts:['contact.mine_aid_offer','lotus.care_provided'],facts:['finale.aid_committed'],preview:'Ask Rima and Jo to confirm carrier capacity and receiving terms. No delivery yet.',result:'Rima confirms an available berth on the next carrier; Jo accepts the receiving schedule. Both acknowledge the voluntary route.'},
+  'finale.decision.1':{console:'test',needsFacts:['console.acknowledged','evidence.isolation_report'],preview:'Run an isolated synthetic bypass test, without opening any link.',result:'The offline console tests a non-personal synthetic record.'},
+  'finale.decision.2':{console:'isolate',facts:['resolution.isolate'],preview:'Keep all three links isolated. No resource cost.',result:'LANTERN records the isolation decision outside its index.'},
+  'finale.decision.3':{console:'shutdown',needsFacts:['console.acknowledged','evidence.isolation_report'],preview:'Review the shutdown inventory; no immediate change.',result:'The offline console presents the subsystem shutdown procedure.'},
+  'finale.test.1':{console:'restore',facts:['resolution.restore'],preview:'Authorise only the single successfully tested link.',result:'One tested connection is restored. Two remain isolated.'},
+  'finale.test.2':{console:'isolate',facts:['resolution.isolate'],preview:'Keep all links isolated after the test.',result:'The test report is retained; all links remain isolated.'},
+  'finale.shutdown.1':{console:'disable',facts:['resolution.disable'],preview:'Permanently disable the faulty index; unexported subsystem-only records are lost. No hull damage.',result:'The faulty index is disabled. The other controller functions remain available.'},
+  'return.report.3':{facts:['report.minimal'],preview:'Send only the actual resolution and its limitations.',result:'Bell acknowledges the minimal resolution notice.'},
+  'return.personal.1':{console:'finish',preview:'Conclude the expedition with its committed outcome.',result:'The Wayfarer has sent its last report.'},
+
   'ferryman.contact.1':{cost:{supplies:2,parts:1},passengers:'embark',facts:['ferryman.rescue_committed'],preview:'Spend two supplies and one part. Seven passengers occupy the emergency berth, not crew slots.',result:'The last passenger crosses carrying a folded paper manifest.'},
   'ferryman.contact.2':{facts:['ferryman.tug_requested'],preview:'Free. Request a tug; rescue is not confirmed.',result:'The tug asks for the courier coordinates and begins its approach.'},
   'ferryman.contact.3':{gain:{scrap:2},facts:['ferryman.salvage_taken'],preview:'Gain two scrap. No passenger rescue.',result:'A loose cargo rack is secured. The courier continues transmitting.'},
@@ -113,6 +142,12 @@ export function availableDirectorChoices(s:GameState):{id:string;label:string;pr
     const a=Object.hasOwn(adapters,c.id)?adapters[c.id]:undefined;
     if(!a||!predicatesMet(s,a.requires??[])||!(a.needsFacts??[]).every(f=>d.facts.includes(f)))return [];
     if((a.anyFacts||a.anyRequires)&&!(a.anyFacts??[]).some(f=>d.facts.includes(f))&&!(a.anyRequires??[]).some(p=>predicateMet(s,p)))return [];
+    if(a.combat&&(s.sectorId!==AAPA_SECTOR_ID||s.nodeId!=='aapa:crossing'||d.battle||s.ship.systems.weapons.integrity<=0))return [];
+    if(a.console&&s.sectorId!==AAPA_SECTOR_ID)return [];
+    if(a.console&&a.console!=='isolate'&&a.console!=='finish'&&(s.nodeId!=='aapa:controller'||s.ship.systems.bridge.integrity<=0))return [];
+    if(a.console==='restore'&&d.consoleTest!=='passed')return [];
+    if(a.console==='disable'&&!d.facts.includes('console.acknowledged'))return [];
+    if(a.console==='finish'&&!d.resolution)return [];
     if(a.passengers&&(d.passengers||s.ship.hull<10||s.ship.oxygen<5||s.ship.systems.life_support.integrity<=0||s.ship.systems.life_support.power<=0||s.ship.systems.cargo.integrity<=0))return [];
     if(Object.entries(a.cost??{}).some(([k,v])=>s.inventory[k as keyof Inventory]<v))return [];
     return [{id:c.id,label:c.label,preview:a.preview}];
@@ -128,7 +163,23 @@ export function directorChoose(s:GameState,id:string):{state:GameState;result:st
  if(!availableDirectorChoices(s).some(c=>c.id===id))return {state:s,result:null,error:'Narrative choice unavailable.'};
  const next=structuredClone(s),d=next.director!,a=adapters[id];
  const scene=d.cursor.node;
- d.cursor=advanceEpisode(pack,d.cursor,id,()=>true);
+ const ending=a.console==='finish'?directorEnding(d):undefined;
+ d.cursor=advanceEpisode(pack,d.cursor,id,()=>true,ending);
+ if(a.combat){
+  next.encounter=null;
+  const rng=new Rng(next.rngState);
+  startCombat(next,[],'aapa_patrol',rng);
+  next.rngState=rng.state;
+  d.battle={key:next.combat!.encounterKey,afterSequence:next.storyHistory.events.length};
+ }
+ if(a.console==='test')d.consoleTest=next.ship.systems.bridge.integrity>=2?'passed':'failed';
+ if(a.console==='restore'||a.console==='isolate'||a.console==='disable'){
+  d.resolution={mode:a.console,links:a.console==='restore'?1:0,oversight:d.facts.includes('finale.oversight_confirmed'),aid:d.facts.includes('finale.aid_committed')};
+ }
+ if(ending){
+  next.phase='ended';next.combat=null;
+  next.result={outcome:'victory',ending:null,cause:null,title:'The Names We Carry',text:endingText(ending)};
+ }
  for(const [k,v] of Object.entries(a.cost??{})){next.inventory[k as keyof Inventory]-=v;if(k==='supplies')next.stats.suppliesUsed+=v;}
  for(const [k,v] of Object.entries(a.gain??{})){next.inventory[k as keyof Inventory]+=v;if(k==='scrap')next.stats.scrapEarned+=v;}
  if(a.passengers)d.passengers={count:7,status:'aboard'};
@@ -167,6 +218,10 @@ export function directorProblem(d:DirectorState):string|null{
  if(d.picks.some(p=>!p||!nodes.has(p.scene)||!episodeScene(pack,p.scene).choices.some(c=>c.id===p.choice)||!Object.hasOwn(adapters,p.choice)&&!STORY_TRAVEL_LEGS.some(l=>l.choice===p.choice)))return 'Invalid director pick';
  if(d.passengers!==undefined&&(!d.passengers||d.passengers.count!==7||!['aboard','transferred','unconfirmed'].includes(d.passengers.status)||!d.facts.includes('ferryman.rescue_committed')))return 'Invalid passenger status';
  if(d.facts.includes('ferryman.transfer_confirmed')&&d.passengers?.status!=='transferred')return 'Invalid transfer confirmation';
+ if(d.battle&&(!d.battle.key||!Number.isInteger(d.battle.afterSequence)||d.battle.afterSequence<0||d.cursor.node!=='shores.combat'))return 'Invalid battle binding';
+ if(d.consoleTest!==undefined&&!['passed','failed'].includes(d.consoleTest))return 'Invalid console test';
+ if(d.resolution&&(!['restore','isolate','disable'].includes(d.resolution.mode)||d.resolution.links!==(d.resolution.mode==='restore'?1:0)||typeof d.resolution.oversight!=='boolean'||typeof d.resolution.aid!=='boolean'||!d.facts.includes('resolution.'+d.resolution.mode)))return 'Invalid resolution';
+ if(episodeScene(pack,d.cursor.node).ending&&(!d.resolution||episodeScene(pack,d.cursor.node).ending!==directorEnding(d)))return 'Invalid terminal outcome';
  if(d.pendingTravel){
   const leg=STORY_TRAVEL_LEGS.find(l=>l.choice===d.pendingTravel!.choice);
   if(!leg||!episodeScene(pack,d.cursor.node).choices.some(c=>c.id===leg.choice)||d.cursor.resume||!Number.isInteger(d.pendingTravel.afterSequence)||d.pendingTravel.afterSequence<0)return 'Invalid pending travel';
@@ -213,4 +268,30 @@ export function directorArrive(s:GameState):void{
   if(safe)d.facts=[...new Set([...d.facts,'ferryman.transfer_confirmed'])].sort();
  }
  delete d.pendingTravel;
+}
+
+/** Resolution is frozen at commit, not recomputed from later journal facts. */
+export function directorEnding(d:DirectorState):CommittedRoute|undefined{
+ const r=d.resolution;
+ if(!r)return undefined;
+ return r.mode==='restore'?(r.oversight?'restore_independent':'restore_limited'):r.mode==='isolate'?(r.aid?'isolate_cooperative':'isolate_solitary'):'disable';
+}
+function endingText(id:CommittedRoute):string{
+ switch(id){
+ case 'restore_independent':return 'One tested link carries traffic. Independent civilian and technical reviewers hold the test record. Two links remain isolated.';
+ case 'restore_limited':return 'One tested link is operational. Further tests and oversight are unresolved.';
+ case 'isolate_cooperative':return 'All links remain isolated. Carriers and receiving communities have agreed a future supply route; deliveries are not yet confirmed.';
+ case 'isolate_solitary':return 'The gateways remain silent. Communities must arrange their own passage. The archive remains isolated for future review.';
+ case 'disable':return 'The faulty index has stopped. The gateways remain isolated. Subsystem-only records not independently exported are lost.';
+ default:throw Error('Not an ending');
+ }
+}
+/** Match only the battle started by the authored defence choice; no unrelated victories. */
+export function directorBattleArrive(s:GameState):void{
+ const d=s.director,b=d?.battle;
+ if(!d||!b||s.combat||s.result||!narrativeSafeStop(s))return;
+ const event=s.storyHistory.events.find(e=>e.sequence>b.afterSequence&&e.kind==='battle'&&e.subject===b.key&&['victory','retreat'].includes(e.detail));
+ if(!event)return;
+ d.cursor=resolveEpisodeRoute(pack,d.cursor,event.detail==='victory'?'victory':'retreat');
+ delete d.battle;
 }
