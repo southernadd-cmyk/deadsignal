@@ -46,3 +46,8 @@ html.hc .bridge-theatre .act:is(.is-scan-focus,:focus-visible){background:#ff0!i
 @media(max-width:1100px){.bridge-script{width:66%}.bridge-masthead span:nth-child(2){display:none}}
 @media(max-width:600px){#layout.bridge-theatre{padding:0 6px 4px;grid-template-rows:30px minmax(0,1fr) auto}.bridge-masthead{font-size:11px}.bridge-masthead b{font-size:16px}.bridge-script{width:100%;padding:8px;max-height:100%;border-radius:12px 0 0 0}.bridge-script #screen-title{font-size:18px}.bridge-script .mfd p{font-size:16px;line-height:1.15}.bridge-script .dialogue,.bridge-script .scan,.bridge-script .alerts{display:none}.bridge-caption{display:none}.bridge-orders #menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.bridge-orders #menu>.act{padding:4px 8px}.bridge-orders .act-label{font-size:16px}.bridge-orders .act-desc,.bridge-orders .act-reason{display:none}.bridge-footer #scanbar .act-label{font-size:16px}.bridge-footer .mode-line{font-size:11px}.bridge-footer #scanbar{gap:4px}}
 @media(max-height:560px){.bridge-script .dialogue,.bridge-script .scan,.bridge-script .alerts{display:none}.bridge-orders .act-desc{display:none}.bridge-script{padding:4px 8px}}
+
+/* Explicit shared column: prevent auto-placement of header and controls from creating implicit tracks. */
+#layout.bridge-theatre{grid-template-areas:none;grid-auto-columns:0;grid-auto-flow:row}
+#layout.bridge-theatre>.bridge-masthead,#layout.bridge-theatre>.bridge-orders{grid-column:1/-1}
+#layout.bridge-theatre>.bridge-visual,#layout.bridge-theatre>.bridge-script{grid-column:1/-1}
