@@ -8,14 +8,14 @@ html{scroll-behavior:auto}
   width:100%;height:100dvh;max-height:100dvh;min-height:0;
   display:grid;overflow:hidden;gap:6px;padding:6px;align-content:stretch;
   grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  grid-template-rows:auto minmax(0,1fr) 310px;
+  grid-template-rows:auto minmax(0,1fr) auto;
   grid-template-areas:'top top' 'scene main' 'panel panel';
 }
 .layout:not(.has-3d){
   grid-template-areas:'top top' 'main main' 'panel panel';
 }
 .layout.no-hud:not(.has-3d){
-  grid-template-rows:minmax(0,1fr) 310px;
+  grid-template-rows:minmax(0,1fr) auto;
   grid-template-areas:'main main' 'panel panel';
 }
 .layout>*{min-width:0;min-height:0}
@@ -99,12 +99,12 @@ html.reduce-motion .panel .act{transition:none}
 @media(max-width:1100px){
   .layout,.layout.has-3d{
     grid-template-columns:minmax(0,1fr);
-    grid-template-rows:auto minmax(0,1fr) 310px;
+    grid-template-rows:auto minmax(0,1fr) auto;
     grid-template-areas:'top' 'scene' 'panel'}
   .layout:not(.has-3d){
     grid-template-areas:'top' 'main' 'panel'}
   .layout.no-hud:not(.has-3d){
-    grid-template-rows:minmax(0,1fr) 310px;
+    grid-template-rows:minmax(0,1fr) auto;
     grid-template-areas:'main' 'panel'}
   .layout[data-display='scene']{grid-template-areas:'top' 'scene' 'panel'}
   .layout[data-display='log'],.layout[data-display='status']{grid-template-areas:'top' 'main' 'panel'}
@@ -119,8 +119,8 @@ html.reduce-motion .panel .act{transition:none}
 }
 @media(max-width:600px){
   .layout,.layout.has-3d,.layout.no-hud{gap:4px;padding:4px}
-  .layout,.layout.has-3d{grid-template-rows:auto minmax(0,1fr) 315px}
-  .layout.no-hud:not(.has-3d){grid-template-rows:minmax(0,1fr) 315px}
+  .layout,.layout.has-3d{grid-template-rows:auto minmax(0,1fr) auto}
+  .layout.no-hud:not(.has-3d){grid-template-rows:minmax(0,1fr) auto}
   .topbar{padding:3px 5px;gap:2px}
   .topbar .vitals{grid-template-columns:repeat(3,minmax(0,1fr))}
   .topbar .counters{display:none!important}
@@ -141,7 +141,7 @@ html.reduce-motion .panel .act{transition:none}
   .vs-head .view-kicker{display:none}
   .reader-sheet{padding:5px 8px;line-height:1.25}
   .layout.has-3d[data-display='log'],.layout.has-3d[data-display='status']{
-    grid-template-rows:auto minmax(0,1fr) 305px}
+    grid-template-rows:auto minmax(0,1fr) auto}
   .layout.has-3d[data-display='scene'] .scene-overlay{max-width:50%}
   .layout.has-3d[data-display='scene'] .combat-hud{top:8px;right:6px;width:min(48%,180px);gap:3px}
   .combat-readout{padding:2px 4px}
@@ -155,7 +155,7 @@ html.reduce-motion .panel .act{transition:none}
   .layout>.topbar,.layout>.scene-zone,.layout>.main{display:none!important}
   .layout>.panel{grid-area:panel!important;display:flex!important}
   .layout[data-display='log'],.layout[data-display='status']{
-    grid-template-rows:minmax(0,1fr) minmax(180px,55dvh)!important;
+    grid-template-rows:minmax(0,1fr) auto!important;
     grid-template-areas:'main' 'panel'!important}
   .layout[data-display='log']>.main,.layout[data-display='status']>.main{display:flex!important}
   .panel .menu,.layout.has-3d .panel .menu,.layout:not(.has-3d) .panel .menu{
@@ -221,7 +221,7 @@ html.reduce-motion .panel .act{transition:none}
 @media (max-width:400px) and (min-height:561px){
   html.text-large .layout.has-3d[data-display='scene']{
     grid-template-areas:'top' 'scene' 'panel'!important;
-    grid-template-rows:auto minmax(0,1fr) 320px!important;
+    grid-template-rows:auto minmax(0,1fr) auto!important;
   }
   html.text-large .layout.has-3d[data-display='scene']>.scene-zone{display:block!important}
   html.text-large .layout.has-3d[data-display='scene']>.panel{display:flex!important}
@@ -259,7 +259,7 @@ html.reduce-motion .panel .act{transition:none}
    original artwork and intro in a dedicated, bounded composition. */
 .layout[data-screen='title'][data-reader='false'][data-display='log']{
   grid-template-columns:minmax(0,1fr)!important;
-  grid-template-rows:minmax(0,1fr) 240px!important;
+  grid-template-rows:minmax(0,1fr) auto!important;
   grid-template-areas:'main' 'panel'!important;
 }
 .layout[data-screen='title'][data-reader='false'][data-display='log']>.main{
@@ -284,7 +284,7 @@ html.reduce-motion .panel .act{transition:none}
 .layout[data-screen='title'][data-reader='false'] .panel .menu .act{min-height:64px}
 @media(max-width:760px){
   .layout[data-screen='title'][data-reader='false'][data-display='log']{
-    grid-template-rows:minmax(0,1fr) 280px!important;
+    grid-template-rows:minmax(0,1fr) auto!important;
   }
   .layout[data-screen='title'][data-reader='false'] #screen-body{
     grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto auto;
@@ -368,4 +368,61 @@ html.reduce-motion .panel .act{transition:none}
   .layout.has-3d[data-screen='opening'][data-reader='false'][data-display='scene']>.main {
     display:flex!important;
   }
+}
+
+/* DSUI01: intrinsic command deck. The number of visible keys determines the
+   rows, not a reserved rectangle. Flex wrapping distributes incomplete rows
+   evenly without changing DOM order or the scanner's focus sequence. */
+.layout .panel .menu {
+  display:flex!important; flex-flow:row wrap; flex:0 0 auto;
+  align-content:start; align-items:stretch;
+  gap:5px; padding:5px 8px;
+}
+.layout .panel .menu .act {
+  flex:1 1 calc((100% - 10px)/3); width:auto;
+  height:auto; max-height:none; min-height:64px;
+  overflow:visible; padding:8px 10px;
+}
+.layout .panel .menu .act-text {overflow:visible; max-width:100%}
+.layout .panel .menu .act-label {
+  font-size:1rem; line-height:1.18; white-space:normal; overflow-wrap:anywhere;
+}
+.layout .panel .menu .act-desc,.layout .panel .menu .act-reason {
+  font-size:.78rem; line-height:1.2; white-space:normal; overflow-wrap:anywhere;
+}
+.layout .panel .console-head {max-height:none; padding:4px 9px}
+.layout .panel .console-kicker {display:none}
+.layout .panel .hint {max-height:none; overflow-wrap:anywhere}
+.layout .panel .scanbar {
+  min-height:0; max-height:none; flex-wrap:wrap; align-items:stretch;
+}
+.layout .panel .scanbar .act {
+  flex:1 1 0; min-width:0; max-width:none; min-height:64px;
+  max-height:none; height:auto; padding:6px 8px;
+}
+.layout .panel .scanbar .act-label {
+  font-size:1rem; line-height:1.15; white-space:normal;
+}
+.layout .panel .mode-line {flex:1 0 100%; margin:0}
+.layout .panel .act-marker,.layout .panel .act-arrow {display:none}
+.layout[data-display='actions'] .panel .menu {flex:1 1 auto; align-content:start}
+@media(max-width:600px) {
+  .layout .panel .menu .act {flex-basis:calc((100% - 5px)/2); padding:5px 7px}
+  .layout .panel .scanbar {gap:5px}
+  .layout .panel .scanbar .act {padding:5px 6px}
+}
+@media(max-height:560px) {
+  .layout .panel .menu .act {flex-basis:calc((100% - 10px)/3)}
+}
+@media(max-width:400px) and (min-height:561px) {
+  html.text-large .layout.has-3d[data-display='scene'] .panel .menu,
+  html.text-large .layout[data-display='actions'] .panel .menu {
+    display:flex!important;
+  }
+}
+.layout[data-screen='opening'][data-reader='false'] .panel .menu {
+  display:flex!important;
+}
+.layout[data-screen='opening'][data-reader='false'] .panel .menu .act {
+  flex-basis:calc((100% - 5px)/2);
 }
