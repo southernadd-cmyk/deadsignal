@@ -177,9 +177,11 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
   return {
     id: 'game-combat',
     title: `Combat — round ${c.round}`,
+    menuTitle: 'Tactical orders',
     status: statusBar(s),
     backdrop: 'nebula',
     body: `
+      <section class="combat-contact"><h2>${esc(e.name)}</h2><p>Enemy hull ${e.hull}/${e.hullMax} · Shield ${e.shield}/${e.shieldMax}</p><p>Wayfarer hull ${sh.hull}/${sh.hullMax} · Shield ${sh.shield}/${shieldCap(s)} · Oxygen ${sh.oxygen}/${sh.oxygenMax}</p></section>
       <div class="battlefield">
         <section class="plan" aria-label="Your plan"><h2 class="h-small">Your plan: ${cpUsed(c)}/${CP_PER_ROUND} command points</h2><ol class="slots">${slots.join('')}</ol></section>
         <section class="telegraph intent" aria-label="Enemy intent"><h2 class="h-small">Enemy intent</h2><ul>${intentHtml}</ul></section>
