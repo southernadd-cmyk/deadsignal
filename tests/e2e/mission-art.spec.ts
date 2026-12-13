@@ -43,3 +43,39 @@ test('CA14 mission art is local, noninteractive and stable across transmission a
  expect(await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'))).toBe(saved);
  expect(errors).toEqual([]);
 });
+
+test('CA20 tablet mission artwork survives resize and returns from safe compact fallback',async({page},info)=>{
+ await page.setViewportSize({width:1024,height:768});
+ await seedSettings(page,{graphicsEnabled:true,textSize:18});
+ await page.addInitScript(save=>localStorage.setItem('deadsignal.save.expedition.current',save),wrap(newGame({seed:42,difficulty:'story',mode:'aapa'})));
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('./?aapaPreview=1');
+ await twoSwitch(page,'title-continue');
+ const layout=page.locator('#layout'),art=page.locator('.theatre-art');
+ await expect(layout).toHaveAttribute('data-mission-art','true');
+ await expect(art).toHaveAttribute('data-cinematic','ready');
+ const saved=await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'));
+ const geometry=await page.evaluate(()=>{
+  const visual=document.querySelector('.theatre-visual')!.getBoundingClientRect();
+  const script=document.querySelector('.theatre-script')!.getBoundingClientRect();
+  const footer=document.querySelector('.theatre-footer')!.getBoundingClientRect();
+  return {visualWidth:visual.width,visualHeight:visual.height,nonoverlap:visual.right<=script.left,footerFits:footer.bottom<=innerHeight+1,rootFits:document.documentElement.scrollHeight<=innerHeight+2};
+ });
+ expect(geometry.visualWidth).toBeGreaterThan(400);
+ expect(geometry.visualHeight).toBeGreaterThan(150);
+ expect(geometry.nonoverlap&&geometry.footerFits&&geometry.rootFits).toBe(true);
+ await info.attach('mission-art-tablet',{body:await page.screenshot(),contentType:'image/png'});
+ await page.setViewportSize({width:800,height:600});
+ await expect(layout).not.toHaveClass(/encounter-theatre/);
+ await expect(page.locator('#menu')).toBeVisible();
+ await page.setViewportSize({width:1024,height:768});
+ await expect(layout).toHaveClass(/encounter-theatre/);
+ await expect(art).toHaveAttribute('data-cinematic','ready');
+ await expect.poll(()=>art.evaluate((e:HTMLImageElement)=>e.complete&&e.naturalWidth===1280)).toBe(true);
+ await twoSwitch(page,'__reader-open');
+ await expect(page.locator('.reader-sheet')).toBeVisible();
+ await twoSwitch(page,'__reader-close');
+ await expect(art).toHaveAttribute('data-cinematic','ready');
+ expect(await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'))).toBe(saved);
+ expect(errors).toEqual([]);
+});
