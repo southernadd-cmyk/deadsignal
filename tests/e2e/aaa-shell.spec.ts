@@ -44,8 +44,9 @@ for (const v of [{width:1757,height:782,textSize:22},{width:1440,height:900,text
  });
 }
 
-test('AAA desktop title and bridge composition at zoomed desktop and encounter',async({page})=>{
- await page.setViewportSize({width:1366,height:620});
+for (const v of [{width:1366,height:620},{width:1757,height:763}]) {
+ test('AAA desktop encounter theatre and title '+v.width,async({page})=>{
+ await page.setViewportSize(v);
  await seedSettings(page,{textSize:22,graphicsEnabled:true});
  let state=newGame({seed:42,difficulty:'standard'});
  state.narrative.push('opening');
@@ -64,10 +65,15 @@ test('AAA desktop title and bridge composition at zoomed desktop and encounter',
  await expect(page.locator('#screen-body .dialogue')).toBeVisible();
  const g=await page.evaluate(()=>{
    const b=(s:string)=>document.querySelector(s)!.getBoundingClientRect();
-   const scene=b('#scene-zone'),panel=b('#panel'),body=b('#screen-body'),dialogue=b('.dialogue-text');
-   return {scene:scene.height,panel:panel.height,viewport:innerHeight,dialogueTop:dialogue.top,dialogueBottom:dialogue.bottom,bodyTop:body.top,bodyBottom:body.bottom,targets:[...document.querySelectorAll('#menu .act')].map(e=>e.getBoundingClientRect().height)};
+   const scene=b('#scene-zone'),panel=b('#panel'),body=b('#screen-body'),dialogue=b('.dialogue-text'),menu=b('#menu'),bar=b('#scanbar');
+   const buttons=[...document.querySelectorAll('#scanbar button')].map(e=>e.getBoundingClientRect());
+   return {utilityGap:bar.top-menu.bottom,utilityHeight:bar.height,utilityBottom:bar.bottom,bottomGap:innerHeight-bar.bottom,utilityTargets:buttons.map(b=>b.height),scene:scene.height,panel:panel.height,viewport:innerHeight,dialogueTop:dialogue.top,dialogueBottom:dialogue.bottom,bodyTop:body.top,bodyBottom:body.bottom,targets:[...document.querySelectorAll('#menu .act')].map(e=>e.getBoundingClientRect().height)};
  });
- expect(g.scene).toBeGreaterThan(g.viewport*.30);
+ expect(g.scene).toBeGreaterThan(g.viewport*.38);
+ expect(g.utilityGap).toBeLessThan(20);
+ expect(g.bottomGap).toBeLessThan(24);
+ expect(g.utilityTargets.every(h=>h>=64)).toBe(true);
+ await expect(page.locator('.scene-overlay')).toBeHidden();
  expect(g.panel).toBeLessThan(g.viewport*.45);
  expect(g.dialogueTop).toBeGreaterThanOrEqual(g.bodyTop-1);
  expect(g.dialogueBottom).toBeLessThanOrEqual(g.bodyBottom+1);
@@ -75,7 +81,8 @@ test('AAA desktop title and bridge composition at zoomed desktop and encounter',
  await test.info().attach('zoomed-encounter',{body:await page.screenshot(),contentType:'image/png'});
  await twoSwitch(page,'__reader-open');
  await expect(page.locator('.reader-sheet')).toBeVisible();
-});
+ });
+}
 
 test('AAA desktop title and bridge composition with graphics disabled retains real save information',async({page})=>{
  await page.setViewportSize({width:1440,height:900});
