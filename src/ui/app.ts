@@ -146,7 +146,10 @@ export class App {
         scope: () => this.scopeEl(),
         activate: (el) => this.activateEl(el),
         speakText: (el) => this.speakTextFor(el),
-        onStateChange: () => this.paintScanbar(),
+        onStateChange: () => {
+          this.paintScanbar();
+          this.highlightNavigationRoute();
+        },
         tick: (k) => this.sfx.play(k),
       },
       () => this.settings,
@@ -446,6 +449,7 @@ export class App {
     const prefer = this.preferFocus ?? (entering ? view.focus ?? null : null);
     this.preferFocus = null;
     this.scanner.refresh({ prefer, reset: entering || pathChanged });
+    this.highlightNavigationRoute();
     this.flushAnnouncements(entering ? view.intro : undefined);
   }
 
@@ -580,6 +584,15 @@ export class App {
           ${desc ? `aria-describedby="${descId}"` : ''}><span class="act-marker" aria-hidden="true">▶</span><span class="act-text"><span class="act-label">${esc(visibleLabel)}</span>${descHtml}${extra}</span>${arrow}</button>`;
       })
       .join('');
+  }
+
+  private highlightNavigationRoute(): void {
+    if (!this.els.layout.matches('.navigation-theatre')) return;
+    const active = this.scanner.currentId ?? '';
+    this.els.body.querySelectorAll<HTMLElement>('[data-route-node]').forEach(node => {
+      const id = node.dataset.routeNode;
+      node.classList.toggle('route-focused', active === 'nav-' + id || active === 'nav-' + id + '-thrust');
+    });
   }
 
   private paintScanbar(): void {
