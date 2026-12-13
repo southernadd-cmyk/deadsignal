@@ -918,3 +918,18 @@ html:not(.hc) .scene-zone[data-scene-mode='navigation'] .scene-corner-bl {border
  html.text-large .modal-menu .act-label{font-size:1rem;line-height:1.15;white-space:normal;overflow-wrap:anywhere}
  html.text-large .modal-menu .act-desc,html.text-large .modal-menu .act-reason{display:none}
 }
+
+/* Settings: keep the active mapping and test feedback above the fold.
+   Complete reports remain available through the shared reader. */
+#layout[data-screen='settings'][data-reader='false'] .settings-details,
+#layout[data-screen='settings'][data-reader='false'] #screen-body>.note,
+#layout[data-screen='inputtest'][data-reader='false'] .press-log{display:none}
+#layout[data-screen='settings'][data-reader='false'] .settings-key-summary{font-weight:700;overflow-wrap:anywhere}
+#layout[data-screen='inputtest'][data-reader='false'] .switch-test-results{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px 8px;margin:5px 0;line-height:1.15}
+#layout[data-screen='inputtest'][data-reader='false'] .switch-test-results :is(dt,dd){margin:0;padding:2px 0;overflow-wrap:anywhere}
+#layout[data-screen='inputtest'][data-reader='false'] .switch-test-results dd{font-weight:700}
+#layout[data-screen='inputtest'][data-reader='false'] .switch-test-instructions{margin:0 0 4px}
+@media(max-width:600px){
+ #layout[data-screen='inputtest'][data-reader='false'] .switch-test-results{font-size:.8rem}
+ #layout[data-screen='inputtest'][data-reader='false'] #screen-body>p{font-size:.8rem;margin:3px 0}
+}

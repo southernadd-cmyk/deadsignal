@@ -266,7 +266,7 @@ export function settingsScreen(back: ScreenFn, backLabel = 'Back'): ScreenFn {
       title: 'Accessibility and settings',
       backdrop: 'plain',
       body: `
-        <section class="settings-brief" aria-label="Current accessibility settings"><h2>Current setup</h2><p>${s.inputMode === "one" ? "One switch" : "Two switches"} · ${s.textSize}px text · ${s.highContrast ? "High contrast" : "Standard contrast"}</p><p>Choose a category below to change settings. Read mission / status opens the complete settings report.</p></section>
+        <section class="settings-brief" aria-label="Current accessibility settings"><h2>Current setup</h2><p>${s.inputMode === "one" ? "One switch" : "Two switches"} · ${s.textSize}px text · ${s.highContrast ? "High contrast" : "Standard contrast"}</p><p class="settings-key-summary">${s.inputMode === 'one' ? `Select: ${esc(describeKeys(s.oneSwitchKeys))} · Scan: ${secs(s.scanIntervalMs)}` : `Next: ${esc(describeKeys(s.nextKeys))} · Select: ${esc(describeKeys(s.selectKeys))}`}</p><p>Choose a category below to change settings. Read all settings opens the complete settings report.</p></section>
         <dl class="kv settings-details">
           <dt>Input mode</dt><dd>${s.inputMode === 'one' ? 'One switch (automatic scanning)' : 'Two switches (Next and Select)'}</dd>
           <dt>One-switch keys</dt><dd>${esc(describeKeys(s.oneSwitchKeys))}</dd>
@@ -388,6 +388,8 @@ export function inputTestScreen(back: ScreenFn): ScreenFn {
       if (fn) app.rawListeners.delete(fn);
       delete app.ui.inputTestBound;
       delete app.ui.inputTest;
+      delete app.ui.hitA;
+      delete app.ui.hitB;
       app.go(back);
     };
     const s = app.settings;
@@ -396,11 +398,11 @@ export function inputTestScreen(back: ScreenFn): ScreenFn {
       title: 'Test your switches',
       backdrop: 'plain',
       body: `
-        <p>Press your switches here. Nothing in the game changes. Each press is listed below so you can check it registers once, and adjust the repeat filter if a single press counts twice.</p>
+        <p class="switch-test-instructions">Press your switches to check they register once. This does not change your expedition.</p>
         <p>${s.inputMode === 'one'
           ? `One-switch mode: ${esc(describeKeys(s.oneSwitchKeys))} selects the highlighted target.`
           : `Two-switch mode: ${esc(describeKeys(s.nextKeys))} = Next, ${esc(describeKeys(s.selectKeys))} = Select.`}</p>
-        <dl class="kv">
+        <dl class="kv switch-test-results">
           <dt>Accepted presses</dt><dd data-test="accepted">${log.accepted}</dd>
           <dt>Ignored presses</dt><dd data-test="ignored">${log.ignored}</dd>
           <dt>Last press</dt><dd data-test="last">${esc(log.last)}</dd>
