@@ -752,3 +752,59 @@ html:not(.hc) .panel .act[aria-disabled="true"] {background:#111d23;border-color
 html:not(.hc) .panel .act[aria-disabled="true"] .act-label {color:#aebdc0}
 html:not(.hc) .panel .act.is-scan-focus,html:not(.hc) .panel .act:focus-visible {background:linear-gradient(135deg,#ffe7a4,#ffc966);border-color:#fff0b5;outline:4px solid #ffdf85;outline-offset:-4px;box-shadow:inset 0 0 0 6px #5a401b,0 0 10px #e8ad4640;color:#11160e}
 html:not(.hc) .panel .act.is-scan-focus :is(.act-label,.act-desc),html:not(.hc) .panel .act:focus-visible :is(.act-label,.act-desc) {color:#182016}
+
+
+/* UI02: wide bridge masthead and live telemetry, retaining compact/large-text
+   compositor and the full switch-selectable status report. */
+.brand .brand-division,.brand .brand-vessel {display:none}
+.brand .brand-signal {font:inherit;letter-spacing:inherit}
+html:not(.hc) .brand .brand-signal {color:#ff947a}
+@media (min-width:1280px) and (min-height:720px) {
+  html:not(.text-large) #layout .topbar {
+    grid-template-columns:minmax(0,1fr);
+    gap:6px;padding:7px 12px;
+  }
+  html:not(.text-large) #layout .topbar .brand {
+    display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+    align-items:center;gap:12px;
+    padding:0 0 6px;border-right:0;border-bottom:1px solid #526871;
+  }
+  html:not(.text-large) #layout .brand b {
+    font-size:1.45rem;white-space:nowrap;line-height:1.1;
+  }
+  html:not(.text-large) #layout .brand .brand-division,
+  html:not(.text-large) #layout .brand .brand-vessel {
+    display:block;font-size:.78rem;line-height:1.2;letter-spacing:.04em;
+    overflow-wrap:normal;
+  }
+  html:not(.text-large) #layout .brand .brand-vessel {text-align:right}
+  html:not(.text-large) #layout .brand .brand-divider {font:inherit;margin:0 .2em}
+  html:not(.hc):not(.text-large) #layout .brand .brand-divider {color:#79a4a8}
+  html:not(.text-large) #layout .topbar .status {
+    grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);
+    gap:7px;align-items:stretch;
+  }
+  html:not(.text-large) #layout .topbar :is(.vitals,.counters) {gap:5px}
+  html:not(.text-large) #layout .topbar :is(.gauge,.counter) {
+    grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;
+    align-content:center;justify-items:start;padding:5px 8px;
+    gap:3px;
+  }
+  html:not(.text-large) #layout .topbar :is(.gauge,.counter) .st-l {
+    font-size:.85rem;line-height:1.12;white-space:normal;
+    overflow-wrap:normal;
+  }
+  html:not(.text-large) #layout .topbar :is(.gauge,.counter) strong {
+    justify-self:start;font-size:1.35rem;line-height:1.1;
+  }
+  html:not(.text-large) #layout .topbar .gauge .segs {
+    grid-column:1/-1;height:7px;
+  }
+  html:not(.text-large) #layout .topbar .status .st-hz {
+    grid-column:1/-1;
+  }
+}
+/* At smaller widths retain the original two-row telemetry and vessel label. */
+@media (min-width:1101px) {
+  #layout .brand .brand-vessel {display:block}
+}
