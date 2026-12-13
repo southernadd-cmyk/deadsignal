@@ -505,15 +505,16 @@ function shipScreen(app: App): ScreenView {
   return {
     id: 'game-ship',
     title: 'Ship: Wayfarer',
+    menuTitle: 'Engineering orders',
     ...common(s),
     backdrop: 'deep_space',
     body: `
       <p class="station-brief"><strong>Reactor:</strong> ${powerUsed(s)}/${reactorCapacity(s)} power used, ${freePower(s)} free. <strong>Spare parts:</strong> ${s.inventory.parts}. ${hazards.length ? `<strong>Hazards:</strong> ${hazards.length}.` : "No active fires or breaches."}</p>
       <p class="station-guide">Power comes from the reactor (capacity ${reactorCapacity(s)}: 6 when intact, 4/2/0 when damaged${reactorBonus(s) || upgradeOf(s, 'reactor_cap') ? `, +1 from ${upgradeOf(s, 'reactor_cap')!.name} only at full integrity` : ''}). Systems only work with power. Changing power outside combat is free. Repairs restore system integrity; hull is repaired at docks.</p>
-      ${cutaway(s)}
-      ${systemsTable(s)}
+      <section class="engineering-cutaway">${cutaway(s)}</section>
+      <section class="engineering-dossier">${systemsTable(s)}
       <p>Spare parts: ${s.inventory.parts}. Free reactor power: ${freePower(s)}.</p>
-      ${loadoutPanel(s)}`,
+      ${loadoutPanel(s)}</section>`,
     menu: [
       ...(hazards.length ? [group('ship-hazard', `Fires and breaches (${hazards.length})`, hazardItems, 'Deal with them before jumping.')] : []),
       group('ship-power', `Power (${powerUsed(s)}/${reactorCapacity(s)} used)`, power, 'Move reactor power between systems.'),
