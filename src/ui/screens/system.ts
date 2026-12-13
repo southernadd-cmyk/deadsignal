@@ -434,6 +434,7 @@ export const creditsScreen: ScreenFn = (app) => ({
   body: `
     <p><strong>DEAD SIGNAL</strong> — an accessible turn-based space survival game.</p>
     <p>Design specification: the DEAD SIGNAL build plan. Implementation: Claude (Anthropic), working from that plan. Starter art, portraits and ship interiors: original project art packs ART01–ART03.</p>
+    <p>Setting: Dead Signal is set in <em>Ad Astra Per Aspera</em>, a shared canon of the SCP Foundation wiki (scp-wiki.wikidot.com/ad-astra-per-aspera-hub). The SCP Foundation, its Extrasolar Activities Division and the AAPA setting are the work of the SCP wiki's authors and are licensed under CC BY-SA 3.0. Dead Signal's story text builds on that canon and is shared under the same licence (CC BY-SA 3.0). This is an unofficial fan work.</p>
     <p>No third-party game art, no tracking, no accounts. Everything runs in your browser and saves on this device.</p>
     <p class="note">Built to be played with one or two switches. Physical switch testing by real players is still a required release step.</p>`,
   menu: [action('credits-back', 'Back to title', () => app.go(titleScreen))],

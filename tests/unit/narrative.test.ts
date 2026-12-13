@@ -44,7 +44,7 @@ describe('in play', () => {
   it('the campaign opening beat plays once: Mara speaks, absent Lyra does not', () => {
     const s = campaign();
     expect(s.narrative).toContain('beat:c06_s1_arrival');
-    expect(texts(s).some((t) => t.startsWith('Mara Venn: "Bearing is clean'))).toBe(true);
+    expect(texts(s).some((t) => t.startsWith('Mara Venn: "Bearing\'s clean'))).toBe(true);
     expect(texts(s).some((t) => t.startsWith('Lyra'))).toBe(false);
     const n = s.log.length;
     startEncounter(s, [], 'c06_s1_arrival', new Rng(1));
@@ -60,8 +60,8 @@ describe('in play', () => {
     const s = campaign();
     startEncounter(s, [], CAMPAIGN_DOCK, new Rng(1));
     expect(texts(s).slice(-2)).toEqual([
-      expect.stringMatching(/^Relay Authority, emergency directorate: "Wayfarer, you are speaking with Directorate command/),
-      expect.stringMatching(/^Relay Authority, emergency directorate: "Wayfarer, maintain lane discipline/),
+      expect.stringMatching(/^Relay Authority, emergency directorate: "Wayfarer, this is the Relay Authority directorate/),
+      expect.stringMatching(/^Relay Authority, emergency directorate: "Wayfarer, keep to lane discipline/),
     ]);
     const n = s.log.length;
     startEncounter(s, [], CAMPAIGN_DOCK, new Rng(1));
@@ -72,8 +72,8 @@ describe('in play', () => {
     t.factionStanding.haulers = 2;
     startEncounter(t, [], CAMPAIGN_DOCK, new Rng(1));
     expect(texts(t).slice(-2)).toEqual([
-      expect.stringMatching(/^Free Haulers, convoy marshal: "If the big relays went dark/),
-      expect.stringMatching(/^Free Haulers, convoy marshal: "Wayfarer, you are welcome/),
+      expect.stringMatching(/^Free Haulers, convoy marshal: "You're telling me the Authority shut the relays off/),
+      expect.stringMatching(/^Free Haulers, convoy marshal: "Wayfarer, you're welcome/),
     ]);
   });
 
@@ -92,19 +92,19 @@ describe('in play', () => {
     s.encounter!.done = true;
     s.crew.push(makeCrew('vesper'));
     startEncounter(s, [], 'c06_s1_gate', new Rng(1));
-    expect(texts(s).some((t) => t.startsWith('The Warden at the Crossing: "Perimeter threshold active'))).toBe(true);
+    expect(texts(s).some((t) => t.startsWith('The Warden at the Crossing: "Wayfarer, this is the blockade'))).toBe(true);
     expect(texts(s).some((t) => t.startsWith('Vesper'))).toBe(true);
     const r = resolve(s, { type: 'CHOOSE', choiceId: 'fight' });
     expect(r.error).toBeNull();
     s = r.state;
     expect(s.combat).not.toBeNull();
-    expect(texts(s).some((t) => t.startsWith('The Warden at the Crossing: "Weapons lock detected'))).toBe(true);
+    expect(texts(s).some((t) => t.startsWith('The Warden at the Crossing: "Weapons lock confirmed'))).toBe(true);
     s.combat!.enemy.hull = 1;
     s.combat!.enemy.shield = 0;
     s = resolve(s, { type: 'QUEUE', order: { kind: 'fire', target: 'hull' } }).state;
     s = resolve(s, { type: 'COMMIT' }).state;
     expect(s.combat).toBeNull();
-    expect(texts(s).some((t) => t.startsWith('The Warden at the Crossing: "Perimeter unit offline'))).toBe(true);
+    expect(texts(s).some((t) => t.startsWith('The Warden at the Crossing: "Blockade disabled'))).toBe(true);
     expect(validateState(s)).toBeNull();
   });
 });

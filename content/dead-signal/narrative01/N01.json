@@ -18,32 +18,32 @@
         {
           "speakerId": "narrator",
           "visualDirection": "Medium shot: dormant relay console with dead status lamps",
-          "text": "In 2187, the interstellar relay console went dark mid-log. Long-range traffic stopped at once, while short-range ship radios kept humming on local frequencies."
+          "text": "2187. A century and a half after humanity left Earth, the stars had finally started to feel close."
         },
         {
           "speakerId": "narrator",
           "visualDirection": "Wide shot: distant orbital stations and scattered hulls",
-          "text": "Settlements still stand and crews still fly, but every harbour now works out its own fuel, rations and repairs without help from across the dark."
+          "text": "Then, on one ordinary shift, the Lattice went silent: every interstellar relay, at the same instant, mid-word. Local radios still work. Ships still fly. But every station in the Drift is on its own now."
         },
         {
           "speakerId": "narrator",
           "visualDirection": "Establishing shot: salvage ship Wayfarer in open space",
-          "text": "Aboard the salvage ship Wayfarer, ordinary workers keep patched machinery running between wrecks, rationing every tank and spare part."
+          "text": "The Relay Authority's bulletins all say the same thing: fault under review. Aboard the salvage ship Wayfarer, nobody believes them."
         },
         {
           "speakerId": "narrator",
           "visualDirection": "Close shot: signal scope showing a recurring pulse",
-          "text": "Then a faint, repeating signal cuts through the quiet, pointing beyond familiar salvage lanes toward an unanswered source."
+          "text": "Then a pulse comes in from past the edge of the chart. It's patient. It repeats. It's asking for an answer."
         },
         {
           "speakerId": "ivo",
           "visualDirection": "Cut to crew portrait: engineer at a diagnostic bench",
-          "text": "Relay boards are cold across the sector, Captain, yet this carrier keeps knocking on the receiver as if someone left the latch unbolted."
+          "text": "Every relay board in the sector's stone cold, and this thing's still knocking. Something out there has power and nothing to say except hello."
         },
         {
           "speakerId": "mara",
           "visualDirection": "Cut to crew portrait: pilot checking star charts",
-          "text": "Fuel and supplies set the limit on how far we reach. Chart the first bearing when you are ready, Captain."
+          "text": "Four jumps of fuel and five of stubbornness. Give me a bearing, Captain."
         }
       ]
     },
@@ -62,7 +62,7 @@
         {
           "speakerId": "narrator",
           "visualDirection": "Wide shot: Wayfarer holding station near salvage debris",
-          "text": "In 2187, long-range relays failed while local radios survived. Command the salvage ship Wayfarer, manage fuel, supplies, power and crew, and follow a repeating signal past familiar lanes. Check route costs before you jump, and take your time on every order."
+          "text": "2187. The interstellar relays went silent and only local radio survived. Command the salvage ship Wayfarer: manage fuel, supplies, power and crew, and follow a signal nobody else will answer. Check the route costs before you jump, and take your time over every order."
         }
       ]
     },
@@ -81,7 +81,7 @@
         {
           "speakerId": "narrator",
           "visualDirection": "Title card over quiet starfield",
-          "text": "Chart a salvage hull through quiet space, ration every spark, and answer a signal nobody claimed."
+          "text": "The Lattice went silent. Something past the edge of the chart is still asking for an answer."
         }
       ]
     },
@@ -104,37 +104,37 @@
         {
           "speakerId": "mara",
           "visualDirection": "Cut to pilot station",
-          "text": "Helm trimmed and rangefinders clear. Short-range beacons answer fine; long-range relays stay dead ahead."
+          "text": "Helm's trimmed, rangefinders clear. Local beacons answer fine. Long range is still a wall of nothing."
         },
         {
           "speakerId": "ivo",
           "visualDirection": "Cut to engineering readout",
-          "text": "Reactor holds steady capacity. Weapons and engines have priority power, life support is fed, and spare parts are racked."
+          "text": "Reactor's steady. Weapons and engines get first call on power, life support's fed, spares are racked. Mostly racked."
         },
         {
           "speakerId": "nia",
           "visualDirection": "Cut to weapons console",
-          "text": "Pulse laser is armed on low draw and shields are up. Tell us what to expect before we open fire."
+          "text": "Pulse laser's armed on low draw and the shields are up. Tell me what we're expecting before you ask me to fire."
         },
         {
           "speakerId": "mara",
           "visualDirection": "Cut to navigation plot",
-          "text": "Every jump burns fuel and crew rations add up. Let us check the nearest bearings before committing."
+          "text": "Every jump costs fuel and every day costs rations. Let's look at the nearest bearings before we commit."
         },
         {
           "speakerId": "ivo",
           "visualDirection": "Cut to engineer",
-          "text": "Keep an eye on hull and oxygen when salvage gets rough. I can patch rooms if you give me parts."
+          "text": "Watch the hull and the oxygen when the salvage gets rough. Give me parts and I'll patch whatever breaks."
         },
         {
           "speakerId": "nia",
           "visualDirection": "Cut to gunner",
-          "text": "If we run into trouble out there, we can fight smart or pull back early."
+          "text": "If it goes bad out there, we fight smart or we leave early. No heroics."
         },
         {
           "speakerId": "mara",
           "visualDirection": "Wide shot: bridge view looking outward",
-          "text": "The repeating signal is logged and the berth is clear. Pick our first route when you are ready, Captain."
+          "text": "Signal's logged, berth's clear. Your call where we go first."
         }
       ]
     },
@@ -153,7 +153,7 @@
         {
           "speakerId": "dockmaster",
           "visualDirection": "Bridge comm panel with amber indicator",
-          "text": "Wayfarer, berth line is clear. Local harbour traffic is running on schedule, though nobody has heard from the outer relays."
+          "text": "Wayfarer, berth line's clear. Harbour traffic's on schedule. Still nothing from the outer relays. Authority says they're working on it."
         }
       ]
     },
@@ -172,7 +172,7 @@
         {
           "speakerId": "civilian_radio",
           "visualDirection": "Bridge comm panel; light background interference noted in cue",
-          "text": "Any independent hull on local band: keep your ration count honest and log your own bearings. Nobody is dispatching sweepers today."
+          "text": "Any independent hull on local band: keep your ration count honest and log your own bearings. Nobody's coming to sweep for you today."
         }
       ]
     },
@@ -191,7 +191,7 @@
         {
           "speakerId": "automated_beacon",
           "visualDirection": "Bridge comm panel displaying a timestamped loop",
-          "text": "Automated buoy on local frequency: relay link offline. Carry your own fuel, water and spares before leaving charted approach."
+          "text": "Automated buoy, local frequency. Interstellar link offline. Carry your own fuel, water and spares beyond charted approach. Do not attempt to contact relay hardware."
         }
       ]
     }

@@ -62,8 +62,9 @@ export const RADIO_LABELS: Record<string, string> = {
 
 /** Journal glossary for the N05 local names (decision 1: kept as local call signs). */
 export const RADIO_GLOSSARY: [string, string][] = [
-  ['Directorate', "The Relay Authority's emergency directorate, under Director Selene Arkwright."],
-  ['Solaris watch', 'A Choir of Silence watch post that keeps shelter beacons lit near sealed relay nodes.'],
+  ['Directorate', "The Relay Authority's emergency directorate, under Director Selene Arkwright. The Authority is a civil charter of the SCP Foundation's Extrasolar Activities Division."],
+  ['Solaris watch', 'A Choir of Silence watch post that keeps shelter beacons lit near sealed relay nodes, and listens to them.'],
+  ['The Lattice', 'The interstellar relay network, built by the Foundation and silent since 2187.'],
   ['Waystation Three', 'A Free Hauler supply waystation.'],
   ['Echo listening post', 'Unaffiliated listeners who record the relay pulse.'],
   ['Cinder band', 'Unaffiliated raiders on the outer lanes.'],

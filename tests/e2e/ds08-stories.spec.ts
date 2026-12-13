@@ -48,7 +48,7 @@ test.describe('DS08 side stories, switch only', () => {
     await twoSwitch(page, 'br-story');
     await expect(title(page)).toHaveText('The Unanswered Bearing');
     await twoSwitch(page, 'sc-b');
-    await expect(page.locator('.result')).toContainText('likely diversion');
+    await expect(page.locator('.result')).toContainText('diverted away from a relay');
     await twoSwitch(page, 'story-continue');
     await expect(page.locator('main')).toContainText('names of the missing');
     await twoSwitch(page, 'story-later');

@@ -10,6 +10,10 @@ The game is designed to be fully playable with **one or two physical switches**:
 - Design specification: [docs/DEAD_SIGNAL_BUILD_PLAN.md](docs/DEAD_SIGNAL_BUILD_PLAN.md)
 - Implementation decisions and deviations: [docs/DECISIONS.md](docs/DECISIONS.md)
 
+## Setting and licence
+
+Dead Signal is an unofficial fan game set in **Ad Astra Per Aspera** (AAPA), a shared canon of the [SCP Foundation wiki](https://scp-wiki.wikidot.com/ad-astra-per-aspera-hub). The SCP Foundation, its Extrasolar Activities Division and the AAPA setting are the work of the SCP wiki's authors, licensed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The game's story and dialogue text (`content/dead-signal/`) builds on that canon and is shared under **CC BY-SA 3.0** too. The story bible and editorial notes are in [docs/narrative-editorial/EDITORIAL_REVIEW.md](docs/narrative-editorial/EDITORIAL_REVIEW.md).
+
 ## Controls
 
 | Mode | Move | Select |

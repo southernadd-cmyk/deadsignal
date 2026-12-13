@@ -9,20 +9,20 @@
       "parentId": null,
       "leader": {
         "name": "Director Selene Arkwright",
-        "office": "Emergency director",
+        "office": "Emergency director, Relay Authority (EAD civil charter)",
         "portraitPath": null
       },
-      "history": "The pre-blackout network regulator inherited the surviving relay maintenance crews. Its emergency charter became a government when civilian coordination collapsed.",
-      "agenda": "Restore interstellar communications under auditable central control.",
-      "internalTension": "It saves lives through coordination, but its emergency powers can suppress inconvenient testimony.",
-      "sourcePolicy": "Restore only after independent tests; retain a manual isolation override.",
+      "history": "Publicly, the regulator of the Lattice. In fact a civil charter of the SCP Foundation's Extrasolar Activities Division, which built the relays and still holds their secrets. When the Lattice went silent, its emergency powers quietly became a government.",
+      "agenda": "Restore interstellar communication under Foundation control, and keep the reason it stopped contained.",
+      "internalTension": "Its people genuinely save lives, and many of them believe the cover-up does too. Some of them are starting to doubt it.",
+      "sourcePolicy": "Restart only under Authority supervision, behind a filter, with a manual isolation override and no public disclosure.",
       "artPath": "assets/events/relay_interior.png",
       "dialogueByTier": {
-        "hostile": "Your record requires scrutiny. Basic emergency services remain open.",
-        "wary": "We will hear your request, but we need independent confirmation.",
-        "neutral": "State your destination and the purpose of your visit.",
-        "receptive": "Your reports have been useful. We can work with that.",
-        "trusted": "You have earned our confidence. Let us discuss a verified restart."
+        "hostile": "Your record is under review. Emergency services remain available. We are not monsters.",
+        "wary": "We'll hear your request. We'll also want to know where you've been.",
+        "neutral": "State your destination and purpose. Keep your receivers off unlisted frequencies.",
+        "receptive": "Your reports have been useful. More useful than you know.",
+        "trusted": "You've earned a conversation most people never get. Sit down. Let's talk about a verified restart."
       }
     },
     {
@@ -35,17 +35,17 @@
         "office": "Elected convoy speaker",
         "portraitPath": null
       },
-      "history": "Independent captains formed a mutual-aid network when insurer and freight databases vanished. Its voting assemblies follow the surviving trade lanes.",
-      "agenda": "Keep supplies moving, protect independent navigation and prevent monopoly tolls.",
-      "internalTension": "Open markets can keep remote settlements alive, but some members profit from scarcity.",
+      "history": "Independent captains formed a mutual-aid network when the Lattice's freight and insurance records went dark. Their assemblies meet wherever the surviving trade lanes cross. Most of them have never heard the word Foundation said seriously.",
+      "agenda": "Keep supplies moving, keep navigation in civilian hands and stop anyone charging tolls on survival.",
+      "internalTension": "Open markets keep remote stations alive, but some members are doing very well out of the shortage.",
       "sourcePolicy": "Prefer interoperable local relays with open route data; will accept any final resolution that preserves civilian access.",
       "artPath": "assets/events/dock.png",
       "dialogueByTier": {
-        "hostile": "Your dealings have cost our captains. Essential supplies remain on sale.",
-        "wary": "We will trade, but our members remember the disagreement.",
-        "neutral": "A fair price and a clear manifest. That is all we ask.",
-        "receptive": "Your name has come up favourably at the assembly.",
-        "trusted": "We trust your word. Keep the lanes open for everyone."
+        "hostile": "Our captains remember what you cost them. Essentials are still on sale. Nothing else is.",
+        "wary": "We'll trade. The assembly remembers the disagreement, though.",
+        "neutral": "Fair price, clear manifest. That's all we ask.",
+        "receptive": "Your name came up at the assembly. In a good way, for once.",
+        "trusted": "We trust your word. Keep the lanes open for everyone, not just the people with badges."
       }
     },
     {
@@ -58,17 +58,17 @@
         "office": "Custodian of the quiet stations",
         "portraitPath": null
       },
-      "history": "Communities cut off from relay traffic discovered that local communications still worked. A voluntary isolation movement grew around their survival.",
-      "agenda": "Prevent an uncontrolled return of the network and protect local autonomy.",
-      "internalTension": "Isolation reduces systemic risk, but can leave vulnerable colonies beyond help.",
-      "sourcePolicy": "Prefer permanent isolation of the interstellar network; preserve local communications.",
+      "history": "Stations cut off from the Lattice found their local radios still worked, and some found they were happier that way. A few of them listened to the dead relays at night and heard something keeping time. The Choir grew around both groups.",
+      "agenda": "Keep the Lattice dark, protect the right of stations to stay unconnected, and keep listening.",
+      "internalTension": "Isolation protects them from whatever is in the relays, but it leaves vulnerable colonies beyond help. Some members no longer believe the thing in the relays is dangerous at all.",
+      "sourcePolicy": "Keep the Lattice permanently isolated. Local communication is a right; interstellar connection is a choice.",
       "artPath": "assets/events/anomaly.png",
       "dialogueByTier": {
-        "hostile": "We dispute your actions, not your right to emergency aid.",
-        "wary": "We will listen. Do not mistake that for consent.",
-        "neutral": "Local channels are open. Long-range relays remain quiet.",
-        "receptive": "You have respected the right to remain disconnected.",
-        "trusted": "We trust you to hear our warning before touching the source."
+        "hostile": "We dispute what you've done, not your right to air and water.",
+        "wary": "We'll listen. Don't mistake listening for agreement.",
+        "neutral": "Local channels are open. The long dark is quiet. Some of us like it that way.",
+        "receptive": "You've let people stay unconnected. That's rarer than you'd think.",
+        "trusted": "Come and listen to the dead relays with us one night. Then tell us it's only noise."
       }
     },
     {
@@ -81,17 +81,17 @@
         "office": "Field survey coordinator",
         "portraitPath": null
       },
-      "history": "Former beacon technicians negotiated a separate field charter within the Authority after the first rescue routes failed.",
-      "agenda": "Publish reliable safety surveys and preserve independent engineering evidence.",
-      "internalTension": "Their funding comes from the same administration whose decisions they audit.",
+      "history": "Former beacon technicians who won a field charter inside the Authority after the first rescue routes failed. They're Foundation-funded, and many of them have begun to suspect what the Foundation isn't telling them.",
+      "agenda": "Publish reliable safety surveys and keep the engineering evidence out of anyone's filing cabinet.",
+      "internalTension": "Their funding comes from the administration whose decisions they audit, and their clearances can be revoked overnight.",
       "sourcePolicy": "Restore only after a reproducible safety review; publish dissenting findings.",
       "artPath": "assets/events/relay_interior.png",
       "dialogueByTier": {
-        "hostile": "We will not certify an unsupported claim.",
-        "wary": "We need your evidence independently verified.",
+        "hostile": "We won't certify an unsupported claim. Not even a true one.",
+        "wary": "Bring us evidence someone else can verify.",
         "neutral": "Give us the bearing, the uncertainty and the original record.",
-        "receptive": "Your observations have held up under review.",
-        "trusted": "We can work from your records. The test results still decide."
+        "receptive": "Your observations have held up under review. Some of them have held up better than ours.",
+        "trusted": "We can work from your records. Between us, we've stopped trusting the stamped ones."
       }
     },
     {
@@ -104,17 +104,17 @@
         "office": "Mutual-aid convenor",
         "portraitPath": null
       },
-      "history": "Cargo handlers, machinists and medics pooled equipment after contractors abandoned isolated ports. The Mutual joined the Haulers for distribution.",
+      "history": "Cargo handlers, machinists and medics pooled their tools after contractors abandoned isolated ports. The Mutual joined the Haulers to share the work of distribution.",
       "agenda": "Protect repair workers and ensure civilian access to fuel and supplies.",
       "internalTension": "Emergency rationing can conflict with the Haulers’ commercial freedom.",
       "sourcePolicy": "Keep any restored or local network available for public distress calls.",
       "artPath": "assets/events/mining_outpost.png",
       "dialogueByTier": {
-        "hostile": "Our crews remember the last dispute. Emergency stock is still available.",
-        "wary": "We will discuss work on the posted terms.",
+        "hostile": "Our crews remember the last dispute. Emergency stock is still on the shelf.",
+        "wary": "We'll talk work on the posted terms.",
         "neutral": "Ask the shift foreman. Nothing gets fixed without people.",
-        "receptive": "The crews appreciate what you have done for the port.",
-        "trusted": "You have stood by the people who keep these ships moving."
+        "receptive": "The crews noticed what you did for the port.",
+        "trusted": "You've stood by the people who keep these ships moving. That gets remembered."
       }
     },
     {
@@ -127,44 +127,44 @@
         "office": "Keeper of the records",
         "portraitPath": null
       },
-      "history": "A group of teachers and signal technicians began preserving testimony on physically isolated storage. The Choir provides refuge and transport.",
-      "agenda": "Preserve evidence without reconnecting unverified systems.",
-      "internalTension": "Its confidentiality safeguards can conflict with public accountability.",
-      "sourcePolicy": "Keep the source isolated while retaining offline copies of the evidence.",
+      "history": "Teachers and signal technicians who began keeping testimony on physically isolated storage after relay crews started coming home with no memory of where they'd been. The Choir gives them refuge and transport. Their founding rule is simple: nobody gets erased again.",
+      "agenda": "Preserve every testimony offline, where no network and no amnestic can reach it.",
+      "internalTension": "Their confidentiality protects witnesses, but it can also hide the truth from the people it belongs to.",
+      "sourcePolicy": "Keep the source isolated, and keep offline copies of everything it knows.",
       "artPath": "assets/events/derelict.png",
       "dialogueByTier": {
-        "hostile": "We will safeguard testimony, but we cannot grant you special access.",
-        "wary": "We will need consent before sharing any private record.",
-        "neutral": "We preserve records offline. What can you authenticate?",
-        "receptive": "You have handled our records with care.",
-        "trusted": "We trust you with the custody rules, never with someone else’s consent."
+        "hostile": "We'll protect testimony. We won't protect it for you.",
+        "wary": "We'll need the witness's consent before we share a word.",
+        "neutral": "We keep records offline. What can you authenticate?",
+        "receptive": "You've handled our records with care. People notice that here.",
+        "trusted": "We trust you with the custody rules. Never with someone else's consent."
       }
     }
   ],
   "history": [
     {
       "period": "Before the blackout",
-      "text": "The Authority regulates the interstellar relay network. Freight carriers, local stations and contractors operate under a common communications infrastructure.",
+      "text": "The Relay Authority runs the Lattice, the interstellar relay network the Foundation's Extrasolar Activities Division built. Freight carriers, stations and contractors all depend on it, and few ask who really owns it.",
       "visibility": "public"
     },
     {
-      "period": "The blackout, 2187",
-      "text": "A cascading fault activates an autonomous relay failsafe that isolates the interstellar network. Local communication still functions where intact. Early witnesses have incomplete evidence.",
+      "period": "The silence, 2187",
+      "text": "The Lattice's reference clock begins receiving corrections before they are sent. LANTERN, its containment intelligence, isolates the whole network in under half a second. Relay operators are evacuated and given amnestics. The public is told it was a cascade fault.",
       "visibility": "developer_only"
     },
     {
       "period": "Immediate aftermath",
-      "text": "Emergency maintenance crews coordinate rescue attempts; independent captains pool fuel and charts. Isolated stations develop local emergency procedures.",
+      "text": "Authority maintenance crews coordinate rescues while independent captains pool fuel and charts. Isolated stations write their own emergency procedures. Some relay crews come home unable to remember their last shift.",
       "visibility": "public"
     },
     {
       "period": "Formation of blocs",
-      "text": "The Authority asserts an emergency charter, the Haulers form assemblies, and isolation advocates consolidate as the Choir. The Survey Corps, Dockworkers Mutual and Quiet Archive establish their affiliated charters.",
+      "text": "The Authority's emergency charter hardens into government, the Haulers form assemblies, and the isolationists gather as the Choir. The Survey Corps, Dockworkers Mutual and Quiet Archive take out charters of their own.",
       "visibility": "public"
     },
     {
       "period": "Campaign present",
-      "text": "The Wayfarer follows a surviving transmission toward the source. Factions disagree over what should happen next, but none has complete evidence at the start.",
+      "text": "The Wayfarer follows a surviving transmission toward its source. The factions disagree about what should happen next, and only one of them knows more than it says.",
       "visibility": "public"
     }
   ],
@@ -179,7 +179,7 @@
       "groupA": "relay_authority",
       "groupB": "choir_of_silence",
       "type": "opposed",
-      "description": "The director seeks a verified restart; the Choir disputes the legitimacy of a compulsory network."
+      "description": "The director wants a supervised restart; the Choir disputes anyone's right to force a network on them, least of all the Foundation's."
     },
     {
       "groupA": "relay_authority",
@@ -197,7 +197,7 @@
       "groupA": "relay_authority",
       "groupB": "quiet_archive",
       "type": "strained",
-      "description": "Investigators want evidence access; archivists insist on witness consent and offline custody."
+      "description": "Authority investigators want access to testimony; archivists insist on consent and offline custody, and they know why."
     },
     {
       "groupA": "free_haulers",
@@ -251,7 +251,7 @@
       "groupA": "survey_corps",
       "groupB": "quiet_archive",
       "type": "cooperative",
-      "description": "Both want evidence preserved; they disagree over public release of sensitive records."
+      "description": "Both want the evidence preserved; they disagree over how much of it the public should see."
     },
     {
       "groupA": "dockworkers_union",
@@ -348,7 +348,7 @@
         {
           "id": "start",
           "title": "The Emergency Charter",
-          "text": "Director Arkwright requests civilian feedback before renewing a decree that gives patrols access to ship manifests. A convoy is waiting for clearance.",
+          "text": "Director Arkwright wants civilian feedback before renewing a decree that gives patrols access to ship manifests. Patrols, she says, are looking for relay hardware that should not be in private hands. A convoy is waiting for clearance.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -581,7 +581,7 @@
         {
           "id": "start",
           "title": "A Hearing Without Walls",
-          "text": "Surviving operators want an open hearing about a relay’s automatic shutdown. Arkwright asks you to help preserve the proceedings.",
+          "text": "Relay operators who survived the evacuation want an open hearing about the shutdown. Most of them can't remember it, and that's the point of the hearing. Arkwright, unexpectedly, asks you to help preserve the proceedings.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -601,7 +601,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "The hearing admits your authenticated record.",
+                  "text": "The hearing admits your authenticated record. Several operators hear the timeline of their own last shift for the first time.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -629,7 +629,7 @@
               "confirm": true,
               "outcomes": {
                 "fixed": {
-                  "text": "Independent clerks distribute the testimony to nearby settlements.",
+                  "text": "Independent clerks carry the testimony to nearby stations, including the parts nobody could remember.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -661,7 +661,7 @@
               "confirm": true,
               "outcomes": {
                 "success": {
-                  "text": "The hearing protects witness names while preserving its findings.",
+                  "text": "The hearing protects witness names while preserving its findings. Arkwright signs off without reading the last page.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -1133,7 +1133,7 @@
         {
           "id": "start",
           "title": "The Quiet Bell",
-          "text": "Custodian Voss asks arriving captains to switch off long-range relay equipment while local distress receivers remain active. An impatient convoy protests.",
+          "text": "Custodian Voss asks arriving captains to switch off long-range relay equipment while local distress receivers stay on. \"Dead relays aren't as dead as you'd think,\" she says. An impatient convoy protests.",
           "art": {
             "path": "assets/events/anomaly.png",
             "requiredLivingCrewIds": [],
@@ -1387,7 +1387,7 @@
         {
           "id": "start",
           "title": "A Local Voice",
-          "text": "A settlement’s local network is failing. Its residents fear repair will reconnect them to the dangerous interstellar system.",
+          "text": "A station's local network is failing. Its residents are afraid a repair will reconnect them to the Lattice, and to whatever the Lattice was cut off from.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -1663,7 +1663,7 @@
         {
           "id": "start",
           "title": "The Second Signature",
-          "text": "A senior relay official signed off a test without the second engineer’s approval. Bell asks you to carry the discrepancy to a review board.",
+          "text": "A senior Authority official signed off a relay test without the second engineer's approval. The second engineer has since been \"reassigned\" and doesn't remember the test. Bell asks you to carry the discrepancy to a review board.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -1787,7 +1787,7 @@
         {
           "id": "start",
           "title": "The Test Nobody Passed",
-          "text": "The Corps has a proposed restart procedure but one documented stress test failed. Bell requests a recommendation, not a restart order.",
+          "text": "The Corps has a proposed restart procedure, but one stress test failed: a relay synchronised to a clock reading eleven seconds ahead. Bell wants a recommendation, not a restart order.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -1867,7 +1867,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "Bell associates the test with your shutdown evidence.",
+                  "text": "Bell matches the failed test against your shutdown evidence and goes very pale.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -2314,7 +2314,7 @@
         {
           "id": "start",
           "title": "Names on Cold Storage",
-          "text": "Archivist Pell has a damaged offline archive containing passenger names. Its records may duplicate data you have already recovered.",
+          "text": "Archivist Pell has a damaged offline archive full of passenger and operator names. Some of the people listed were later processed by the Authority. Its records may overlap with what you've already recovered.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -2346,7 +2346,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The damaged storage cannot be read; no record is invented.",
+                  "text": "The damaged storage can't be read. The Archive won't guess at names, so no record is invented.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -2458,7 +2458,7 @@
         {
           "id": "start",
           "title": "The Unnamed Witness",
-          "text": "A former relay operator offers testimony about the shutdown but fears retaliation. Pell will preserve the testimony only with consent.",
+          "text": "A former relay operator wants to give testimony about the shutdown. She skipped her recovery appointment, so she still remembers it, and she's afraid of what happens if the Authority finds out. Pell will preserve the testimony only with her consent.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -2582,7 +2582,7 @@
         {
           "id": "start",
           "title": "Two Copies of the Truth",
-          "text": "Pell wants to preserve evidence beyond the lifespan of any one station. A civilian archive and the Authority both offer storage.",
+          "text": "Pell wants the evidence to outlive any one station, or any one amnestic. A civilian archive and the Authority both offer storage.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],

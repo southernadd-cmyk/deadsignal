@@ -350,3 +350,15 @@ The owner made four decisions: full 3D with the 3D15 demo layout (plan §14 amen
   Most of the gain comes from the relief. The softer Eye barely changes Standard; it matters on Story, where Aggressive goes from 0% to 39%. Aggressive still loses on Standard because it never defends against the telegraphed discharge, which is the counterplay the guardian is built to teach.
 - **Result:** the Standard campaign win rate is 71% over the scripted policies, above the plan's 30–60% target for an experienced player. These bots do not stand in for players (plan §11), so the target should be checked in human playtests before any further tuning.
 - **Campaign by default.** "New expedition" launches the three-sector campaign; the one-sector Drift run is the "Short expedition" option. The end-to-end tests that play the Drift run now select it explicitly.
+
+## Narrative: Ad Astra Per Aspera canon (NARR-AAPA)
+
+The owner chose to set the game fully in the SCP wiki's *Ad Astra Per Aspera* canon, naming the Foundation and the EAD directly. The full editorial review and story bible are in `docs/narrative-editorial/EDITORIAL_REVIEW.md`.
+
+- **Text only.** Every record id, clue, guardian, choice, effect, ending condition and variant title is unchanged. The rewrite covers CONTENT06 (campaign spine), CONTENT03 (factions), CONTENT02 (crew bios, lines, quests and debriefs) and narrative01 N01–N08.
+- **The truth.** The Lattice (the relay network) was built by the Foundation's EAD. Its reference clock began receiving corrections before they were sent (the Cadence). LANTERN, the containment AIC, severed the network. Operators were given amnestics, and the officers who could approve a restart no longer remember why. The failsafe was right, and nobody sabotaged anything. The new question is who gets to know, and who decides.
+- **Spoiler timing.** Post-truth hails fire on `relay_log` (sector 1), so they only mention what Kestrel shows: a deliberate isolation and a Foundation stamp. Amnestics are revealed in the sector 2 archive. Crew talks foreshadow (Elias's protocol, Rafi's missing memory gap) without naming the Cadence.
+- **Formal voices.** Amara and Vesper never use contractions. Everyone else does.
+- **Licence.** The story text is CC BY-SA 3.0 with credit to the AAPA authors, on the Credits screen and in the README. The code licence is unchanged.
+- **Still to do.** The 100 CONTENT01 pool encounters keep their generic text, and the `n01_n07_epilogue_truth_01` record now fits `restore_verified`. That record was left out under an earlier owner decision, so it still is.
+

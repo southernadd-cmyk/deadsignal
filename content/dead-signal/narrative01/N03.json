@@ -21,7 +21,7 @@
         {
           "speakerId": "mara",
           "visualDirection": "Helm status: fuel reserve amber",
-          "text": "Fuel reserve is thinning out, Captain. We should hold to short hops until we top off."
+          "text": "Fuel reserve is thinning out. We should hold to short hops until we top off."
         }
       ]
     },
@@ -65,7 +65,7 @@
         {
           "speakerId": "mara",
           "visualDirection": "Bridge logistics check",
-          "text": "Supplies are running low for a long transit. Let us plot near a friendly berth if we can."
+          "text": "Supplies are running low for a long transit. Let's plot near a friendly berth if we can."
         }
       ]
     },
@@ -131,7 +131,7 @@
         {
           "speakerId": "mara",
           "visualDirection": "Helm drift warning",
-          "text": "We have got a hull breach! Compensating for thrust drag—watch the bulkheads."
+          "text": "We've got a hull breach! Compensating for thrust drag—watch the bulkheads."
         }
       ]
     },
@@ -219,7 +219,7 @@
         {
           "speakerId": "mara",
           "visualDirection": "Helm updating bearings",
-          "text": "We are across the threshold. Charts are updated for this stretch of space."
+          "text": "We're across the threshold. Charts are updated for this stretch of space."
         }
       ]
     },
@@ -285,7 +285,7 @@
         {
           "speakerId": "ivo",
           "visualDirection": "Engineering gauge: fuel low",
-          "text": "Fuel tanks are running low, Captain. Keep heavy thrust bursts short until we refuel."
+          "text": "Fuel tanks are running low. Keep heavy thrust bursts short until we refuel."
         }
       ]
     },
@@ -395,7 +395,7 @@
         {
           "speakerId": "ivo",
           "visualDirection": "Engineering pressure drop",
-          "text": "We have got a hull breach! Give me spare parts and I will get a seal over it fast."
+          "text": "We've got a hull breach! Give me spare parts and I'll get a seal over it fast."
         }
       ]
     },
@@ -549,7 +549,7 @@
         {
           "speakerId": "nia",
           "visualDirection": "Weapons console: fuel low",
-          "text": "Fuel is getting low. No chasing runners into deep space if we cannot get back."
+          "text": "Fuel is getting low. No chasing runners into deep space if we can't get back."
         }
       ]
     },
@@ -615,7 +615,7 @@
         {
           "speakerId": "nia",
           "visualDirection": "Gunnery targeting posture",
-          "text": "We are short on supplies. Controlled bursts and smart timing beat blasting away blindly."
+          "text": "We're short on supplies. Controlled bursts and smart timing beat blasting away blindly."
         }
       ]
     },
@@ -637,7 +637,7 @@
         {
           "speakerId": "nia",
           "visualDirection": "Gunnery firing arc adjustment",
-          "text": "Hull breached! Keeping my firing arc clean so we do not rattle a torn frame."
+          "text": "Hull breached! Keeping my firing arc clean so we don't rattle a torn frame."
         }
       ]
     },
@@ -681,7 +681,7 @@
         {
           "speakerId": "nia",
           "visualDirection": "Gunnery covering fire posture",
-          "text": "Crew member down! I will hold the line here so someone can get to them."
+          "text": "Crew member down! I'll hold the line here so someone can get to them."
         }
       ]
     },
@@ -813,7 +813,7 @@
         {
           "speakerId": "elias",
           "visualDirection": "Medical bay check on fuel margin",
-          "text": "Fuel is running low. A long stranded drift is hard on tired bodies, so let us plan carefully."
+          "text": "Fuel is running low. A long stranded drift is hard on tired bodies, so let's plan carefully."
         }
       ]
     },
@@ -835,7 +835,7 @@
         {
           "speakerId": "elias",
           "visualDirection": "Medical note on cabin warmth",
-          "text": "We are getting low on fuel. Keep cabin temperatures steady if we have to conserve."
+          "text": "We're getting low on fuel. Keep cabin temperatures steady if we have to conserve."
         }
       ]
     },
@@ -879,7 +879,7 @@
         {
           "speakerId": "elias",
           "visualDirection": "Medical bay crew fatigue watch",
-          "text": "Running thin on supplies. I am watching who is skipping meals or losing sleep."
+          "text": "Running thin on supplies. I'm watching who is skipping meals or losing sleep."
         }
       ]
     },
@@ -945,7 +945,7 @@
         {
           "speakerId": "elias",
           "visualDirection": "Medical triage call",
-          "text": "Crew injured! Bring them to medical right away—I have got them."
+          "text": "Crew injured! Bring them to medical right away—I've got them."
         }
       ]
     },
@@ -1077,7 +1077,7 @@
         {
           "speakerId": "sana",
           "visualDirection": "Route chart: fuel low",
-          "text": "Fuel is getting thin. Let us pick currents that carry us instead of fighting them."
+          "text": "Fuel is getting thin. Let's pick currents that carry us instead of fighting them."
         }
       ]
     },
@@ -1187,7 +1187,7 @@
         {
           "speakerId": "sana",
           "visualDirection": "Hull pressure warning",
-          "text": "We have got a breach! Watch the outer skin—we cannot afford a ragged hull out here."
+          "text": "We've got a breach! Watch the outer skin—we can't afford a ragged hull out here."
         }
       ]
     },
@@ -1231,7 +1231,7 @@
         {
           "speakerId": "sana",
           "visualDirection": "Steady lane holding",
-          "text": "Crew injury on board. I will hold a clean line while they get care."
+          "text": "Crew injury on board. I'll hold a clean line while they get care."
         }
       ]
     },
@@ -1363,7 +1363,7 @@
         {
           "speakerId": "tomas",
           "visualDirection": "Spanner resting on rail",
-          "text": "We are running low on fuel. Keep the hops tight and save the burn."
+          "text": "We're running low on fuel. Keep the hops tight and save the burn."
         }
       ]
     },
@@ -1407,7 +1407,7 @@
         {
           "speakerId": "tomas",
           "visualDirection": "Tool rack check",
-          "text": "Low on supplies. I will keep the tools oiled and avoid burning extra stock."
+          "text": "Low on supplies. I'll keep the tools oiled and avoid burning extra stock."
         }
       ]
     },
@@ -1451,7 +1451,7 @@
         {
           "speakerId": "tomas",
           "visualDirection": "Hull warning on deck",
-          "text": "We have got a breach! Watch loose metal in the lane and get a seal on it."
+          "text": "We've got a breach! Watch loose metal in the lane and get a seal on it."
         }
       ]
     },
@@ -1480,7 +1480,7 @@
     {
       "id": "n01_n03_tomas_crew_injured_02",
       "speakerId": "tomas",
-          "triggerId": "crew_injured",
+      "triggerId": "crew_injured",
       "optional": true,
       "repeatPolicy": "replayable",
       "guards": {
@@ -1495,7 +1495,7 @@
         {
           "speakerId": "tomas",
           "visualDirection": "Securing heavy gear",
-          "text": "Crew injured! I am locking down heavy gear so nobody else takes a hit."
+          "text": "Crew injured! I'm locking down heavy gear so nobody else takes a hit."
         }
       ]
     },
@@ -1517,7 +1517,7 @@
         {
           "speakerId": "tomas",
           "visualDirection": "Scanning new sector debris",
-          "text": "New sector. Plenty of old hulls out here—let us see what is worth hauling."
+          "text": "New sector. Plenty of old hulls out here—let's see what's worth hauling."
         }
       ]
     },
@@ -1561,7 +1561,7 @@
         {
           "speakerId": "tomas",
           "visualDirection": "Wiping spanner clean",
-          "text": "We came out ahead! Now let us see what useful parts are left behind."
+          "text": "We came out ahead! Now let's see what useful parts are left behind."
         }
       ]
     },
@@ -1869,7 +1869,7 @@
         {
           "speakerId": "rafi",
           "visualDirection": "Power bus fuel check",
-          "text": "Fuel is getting low. I am trimming non-essential load so we do not waste a drop."
+          "text": "Fuel is getting low. I'm trimming non-essential load so we don't waste a drop."
         }
       ]
     },
@@ -1913,7 +1913,7 @@
         {
           "speakerId": "rafi",
           "visualDirection": "Breaker panel check",
-          "text": "Supplies are running low. Keep circuit cycling gentle so we do not burn extra parts."
+          "text": "Supplies are running low. Keep circuit cycling gentle so we don't burn extra parts."
         }
       ]
     },
@@ -1935,7 +1935,7 @@
         {
           "speakerId": "rafi",
           "visualDirection": "Stores check",
-          "text": "We are low on supplies. I will watch thermal draw closely so gear lasts."
+          "text": "We're low on supplies. I'll watch thermal draw closely so gear lasts."
         }
       ]
     },
@@ -1979,7 +1979,7 @@
         {
           "speakerId": "rafi",
           "visualDirection": "Rerouting emergency bus",
-          "text": "We have got a breach! Rerouting power around the damaged line."
+          "text": "We've got a breach! Rerouting power around the damaged line."
         }
       ]
     },
@@ -2133,7 +2133,7 @@
         {
           "speakerId": "amara",
           "visualDirection": "Quiet counsel on fuel reserve",
-          "text": "Fuel is running low, Captain. Best to set clear priorities before the margin narrows further."
+          "text": "Fuel is running low. Best to set clear priorities before the margin narrows further."
         }
       ]
     },
@@ -2375,7 +2375,7 @@
         {
           "speakerId": "amara",
           "visualDirection": "Steady reflection",
-          "text": "Stand down with care, Captain. Good work all around."
+          "text": "Stand down with care. Good work all around."
         }
       ]
     },
@@ -2397,7 +2397,7 @@
         {
           "speakerId": "dax",
           "visualDirection": "Checking extraction margin",
-          "text": "Fuel is running low. Do not get pinned down somewhere we cannot burn out of."
+          "text": "Fuel is running low. Don't get pinned down somewhere we can't burn out of."
         }
       ]
     },
@@ -2441,7 +2441,7 @@
         {
           "speakerId": "dax",
           "visualDirection": "Pack check on low supplies",
-          "text": "Supplies are getting low. Keep gear light and do not burn extra rounds."
+          "text": "Supplies are getting low. Keep gear light and don't burn extra rounds."
         }
       ]
     },
@@ -2507,7 +2507,7 @@
         {
           "speakerId": "dax",
           "visualDirection": "Deck brace during breach",
-          "text": "We have got a breach! Keep hands clear of venting edges and hold steady."
+          "text": "We've got a breach! Keep hands clear of venting edges and hold steady."
         }
       ]
     },
@@ -2661,7 +2661,7 @@
         {
           "speakerId": "lyra",
           "visualDirection": "Scope check on fuel reserve",
-          "text": "Fuel is getting low. We have got limited range left if we want to chase a weak trace."
+          "text": "Fuel is getting low. We've got limited range left if we want to chase a weak trace."
         }
       ]
     },
@@ -2683,7 +2683,7 @@
         {
           "speakerId": "lyra",
           "visualDirection": "Log note on fuel margin",
-          "text": "Low fuel on the board. Let us pick bearings that do not leave us stranded mid-scan."
+          "text": "Low fuel on the board. Let's pick bearings that don't leave us stranded mid-scan."
         }
       ]
     },
@@ -2705,7 +2705,7 @@
         {
           "speakerId": "lyra",
           "visualDirection": "Sensor station low supplies",
-          "text": "Supplies are running low. Keep sensor runs focused so we do not burn extra hours."
+          "text": "Supplies are running low. Keep sensor runs focused so we don't burn extra hours."
         }
       ]
     },
@@ -2771,7 +2771,7 @@
         {
           "speakerId": "lyra",
           "visualDirection": "Breach alert on monitor",
-          "text": "We have got a breach! Watch the venting section—data can wait a moment."
+          "text": "We've got a breach! Watch the venting section—data can wait a moment."
         }
       ]
     },
@@ -2925,7 +2925,7 @@
         {
           "speakerId": "kit",
           "visualDirection": "Comms check on low fuel",
-          "text": "Fuel is getting low. Let us keep our range honest so we can answer hails in person."
+          "text": "Fuel is getting low. Let's keep our range honest so we can answer hails in person."
         }
       ]
     },
@@ -2969,7 +2969,7 @@
         {
           "speakerId": "kit",
           "visualDirection": "Supply check on comms deck",
-          "text": "Supplies are getting low. Let us pass the word straight and watch what we spend."
+          "text": "Supplies are getting low. Let's pass the word straight and watch what we spend."
         }
       ]
     },
@@ -3035,7 +3035,7 @@
         {
           "speakerId": "kit",
           "visualDirection": "Breach warning",
-          "text": "We have got a breach! Watch the bulkheads and keep the line open."
+          "text": "We've got a breach! Watch the bulkheads and keep the line open."
         }
       ]
     },
@@ -3079,7 +3079,7 @@
         {
           "speakerId": "kit",
           "visualDirection": "Crew injury check",
-          "text": "Crew injury on deck. Let us make sure they get looked after right away."
+          "text": "Crew injury on deck. Let's make sure they get looked after right away."
         }
       ]
     },
