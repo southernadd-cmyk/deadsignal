@@ -21,6 +21,7 @@ import { SpeechController } from '../access/speech';
 import { type Settings, loadSettings, saveSettings, sanitizeSettings, describeKeys } from '../storage/settings';
 import { esc } from './html';
 import { syncAaaShell } from './aaa-shell';
+import {createCinematicStillService,stillKey} from '../presentation3d/cinematic-stills';
 import { createEncounterTheatre, type TheatreScene } from './encounter-theatre';
 import { createTitleTheatre } from './title-theatre';
 import { createBridgeTheatre } from './bridge-theatre';
@@ -76,6 +77,10 @@ export class App {
   readonly sfx: ArtAudio;
   readonly storage: Storage | undefined;
 
+  private stillService = createCinematicStillService(document,import.meta.env.BASE_URL);
+  private stillRequest = '';
+  private stillEpoch = 0;
+  private stillUrl: string | null = null;
   private stage: PresentationHost | null = null;
   private legacyLayout: HTMLElement | null = null;
   private theatreLayout: HTMLElement | null = null;
@@ -355,6 +360,30 @@ export class App {
     return this.screen;
   }
 
+  /** Asynchronous decoration only: never re-render the menu or change focus/speech. */
+  private syncMissionArt(scene: TheatreScene | undefined, art?: HTMLImageElement): void {
+    const descriptor = this.settings.graphicsEnabled ? scene?.cinematic : undefined;
+    const opts = {highContrast:this.settings.highContrast};
+    const key = descriptor && art ? stillKey(descriptor,opts) : '';
+    if(key === this.stillRequest && key) return;
+    this.stillRequest=key;
+    const epoch=++this.stillEpoch;
+    if(this.stillUrl){URL.revokeObjectURL(this.stillUrl);this.stillUrl=null;}
+    if(!descriptor || !art || !scene)return;
+    art.src=scene.art;
+    art.dataset.cinematic='loading';
+    void this.stillService.get(descriptor,opts).then(still=>{
+      if(epoch!==this.stillEpoch||!art.isConnected)return;
+      if(still.missingPortraits.length){art.dataset.cinematic='fallback';return;}
+      const url=URL.createObjectURL(still.blob);
+      this.stillUrl=url;
+      art.src=url;
+      art.dataset.cinematic='ready';
+    }).catch(()=>{
+      if(epoch===this.stillEpoch&&art.isConnected)art.dataset.cinematic='fallback';
+    });
+  }
+
   /** Re-render the current screen, keeping focus and menu level where possible. */
   render(): void {
     const view = this.screen(this);
@@ -389,7 +418,7 @@ export class App {
     this.els.status.innerHTML = view.status ?? '';
     this.els.status.hidden = !view.status;
     // Screens without a ship (title, settings) drop the HUD bar entirely.
-    const presentation = this.settings.graphicsEnabled ? view.presentation3d : undefined;
+    const presentation = this.settings.graphicsEnabled && !(theatre && view.theatre?.cinematic) ? view.presentation3d : undefined;
     this.els.layout.classList.toggle('no-hud', !view.status && !presentation);
     this.els.layout.classList.toggle('has-3d', !!presentation);
     const bodyHtml = this.displayMode === 'status' && view.status
@@ -409,13 +438,17 @@ export class App {
       const art = this.els.layout.querySelector<HTMLImageElement>('.theatre-art')!;
       const portrait = this.els.layout.querySelector<HTMLImageElement>('.theatre-person')!;
       const scene = view.theatre!;
-      if (art.getAttribute('src') !== scene.art) art.src = scene.art;
+      this.els.layout.dataset.missionArt=String(!!scene.cinematic);
+      if(scene.cinematic && this.settings.graphicsEnabled)this.syncMissionArt(scene,art);
+      else {this.syncMissionArt(undefined);delete art.dataset.cinematic;if (art.getAttribute('src') !== scene.art) art.src = scene.art;}
+      if(scene.cinematic && !this.settings.graphicsEnabled)art.hidden=true;else art.hidden=false;
       if (scene.portrait && portrait.getAttribute('src') !== scene.portrait) portrait.src = scene.portrait;
       portrait.hidden = !scene.portrait;
       this.els.layout.dataset.portrait = String(!!scene.portrait);
       this.els.layout.querySelector<HTMLElement>('.theatre-contact')!.textContent = scene.speaker ?? 'External transmission';
       this.els.layout.querySelector<HTMLElement>('.theatre-alerts')!.textContent = scene.alerts || 'Wayfarer · no critical alerts';
     }
+    if(!theatre)this.syncMissionArt(undefined);
     this.els.body.setAttribute('aria-label', this.displayMode === 'status' ? 'Ship resources and condition' : 'Mission text');
     if (this.readerActive) {
       // The reading station is the authoritative paginated, fully navigable
