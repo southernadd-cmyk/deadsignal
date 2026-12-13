@@ -17,6 +17,15 @@ for(const v of [{width:1757,height:782,textSize:22},{width:1440,height:900,textS
   if(v.width>600){await expect(page.locator('#screen-body>p').last()).toBeVisible();}
   const bounds=await page.locator('#menu .act').evaluateAll(nodes=>nodes.map(e=>{const b=e.getBoundingClientRect();return b.height>=64&&b.bottom<=innerHeight+1&&b.top>=0;}));
   expect(bounds.every(Boolean)).toBe(true);
+
+  if(v.width<=600){
+    const checks=await page.locator('#menu .act, .scanbar .act').evaluateAll(nodes=>nodes.map(e=>{
+      const b=e.getBoundingClientRect(), label=e.querySelector('.act-label')!.getBoundingClientRect();
+      const panel=e.closest('#panel')!.getBoundingClientRect();
+      return {id:(e as HTMLElement).dataset.id, fits:b.height>=64&&b.bottom<=Math.min(innerHeight,panel.bottom)+1&&b.top>=panel.top-1&&label.top>=b.top-1&&label.bottom<=b.bottom+1&&label.left>=b.left-1&&label.right<=b.right+1};
+    }));
+    expect(checks.every(x=>x.fits),JSON.stringify(checks)).toBe(true);
+  }
   await test.info().attach('title-'+v.width,{body:await page.screenshot(),contentType:'image/png'});
   await twoSwitch(page,'__reader-open');
   let full='';
