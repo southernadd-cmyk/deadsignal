@@ -51,3 +51,17 @@ html.hc .bridge-theatre .act:is(.is-scan-focus,:focus-visible){background:#ff0!i
 #layout.bridge-theatre{grid-template-areas:none;grid-auto-columns:0;grid-auto-flow:row}
 #layout.bridge-theatre>.bridge-masthead,#layout.bridge-theatre>.bridge-orders{grid-column:1/-1}
 #layout.bridge-theatre>.bridge-visual,#layout.bridge-theatre>.bridge-script{grid-column:1/-1}
+
+/* Essential ship condition stays visible even when the full report is paginated. */
+.bridge-script .bridge-condition{margin:0;padding:5px 8px;border-left:4px solid var(--bridge-violet);background:#17162a;font-size:.88rem;line-height:1.2;overflow-wrap:anywhere}
+.bridge-condition strong{color:var(--bridge-amber)}
+.bridge-script .bridge-alert-summary{display:none;margin:0;color:var(--bridge-amber);font-size:.85rem;line-height:1.2}
+.bridge-script .mfd{order:-1}
+.bridge-script .dialogue .portrait{flex-shrink:0}
+.bridge-script .dialogue-text{min-width:0;overflow-wrap:anywhere}
+html.hc .bridge-script .bridge-condition{background:#000;border-color:#fff}
+@media(max-width:600px),(max-height:560px){
+ .bridge-script .bridge-condition{font-size:16px;padding:4px 6px}
+ .bridge-script .bridge-alert-summary{display:block}
+ .bridge-script .bridge-view{gap:4px}
+}
