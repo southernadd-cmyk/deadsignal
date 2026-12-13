@@ -122,3 +122,11 @@ html.text-large #layout.combat-theatre #scanbar .act-label{font-size:1rem;line-h
 #layout.combat-theatre .combat-footer{flex:0 0 auto}
 #layout.combat-theatre .combat-orders #hint[hidden]{display:none!important}
 #layout.combat-theatre .combat-orders #hint:not([hidden]){flex:0 0 auto;max-height:3em;overflow:hidden}
+
+/* Keep tactical intent and command points available even when the full
+   briefing moves into the paginated reader. */
+.combat-orders .combat-essentials{flex:0 0 auto;margin:0;padding:4px 8px;background:#201723;border-left:4px solid #e47779;color:#f4effa;font-size:.8rem;line-height:1.15;overflow-wrap:anywhere}
+.combat-essentials strong{color:var(--combat-amber)}
+html.hc .combat-orders .combat-essentials{background:#000;color:#fff;border-color:#ff0}
+@media(max-width:600px){.combat-orders .combat-essentials{font-size:16px}}
+@media(max-height:560px){.combat-orders .combat-essentials{font-size:14px}}
