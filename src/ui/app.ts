@@ -411,7 +411,7 @@ export class App {
         enabled: this.displayMode !== 'scene' && this.textPage > 0,
         disabledReason: 'First page.',
       }),
-      action('__reader-next', `Next page (${this.textPage + 1}/${this.textPages})`,
+      action('__reader-next', `Next page (${Math.min(this.textPage + 2, this.textPages)}/${this.textPages})`,
         () => this.changeTextPage(1), {
           enabled: this.displayMode !== 'scene' && this.textPage < this.textPages - 1,
           disabledReason: 'Last page.',
@@ -432,7 +432,7 @@ export class App {
     this.textPage = 0;
     this.lastBody = '';
     this.render();
-    this.announce(`Reading station. Mission text page 1 of ${this.textPages}. Select Return to game actions when finished.`);
+    this.announce(`Reading station. Mission text page 1 of ${this.textPages}. Select Back to actions when finished.`);
   }
 
   private closeReader(): void {
@@ -455,7 +455,7 @@ export class App {
     }
     this.render();
     this.announce(mode === 'scene' ? 'Three dimensional view.' :
-      mode === 'status' ? 'Ship resources and condition.' :
+      mode === 'status' ? `Ship status, page ${this.textPage + 1} of ${this.textPages}.` :
         `Mission text, page ${this.textPage + 1} of ${this.textPages}.`);
   }
 
@@ -463,7 +463,7 @@ export class App {
     this.textPage = Math.max(0, Math.min(this.textPages - 1, this.textPage + direction));
     this.paginateBody();
     this.render();
-    this.announce(`Mission text, page ${this.textPage + 1} of ${this.textPages}.`);
+    this.announce(`${this.displayMode === 'status' ? 'Ship status' : 'Mission text'}, page ${this.textPage + 1} of ${this.textPages}.`);
   }
 
   /** Each view is a real DOM page. No scrollbar position is used to move text.

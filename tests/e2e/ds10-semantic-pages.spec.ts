@@ -100,6 +100,17 @@ test('DS10-2 every ship resource appears on a reachable status page at 26px text
   await load(page,{textSize:26});
   await twoSwitch(page,'__reader-open');
   await twoSwitch(page,'__reader-status');
+  const total=Number(await page.locator('#screen-body').getAttribute('data-total-pages'));
+  expect(total).toBeGreaterThan(1);
+  await expect(page.locator('[data-id="__reader-next"] .act-label')).toHaveText(`Next page (2/${total})`);
+  const first=await page.locator('.reader-sheet').innerText();
+  await twoSwitch(page,'__reader-next');
+  await expect(page.locator('#screen-body')).toHaveAttribute('data-current-page','2');
+  await expect(page.locator('#screen-body')).toHaveAttribute('data-total-pages',String(total));
+  await twoSwitch(page,'__reader-previous');
+  await expect(page.locator('#screen-body')).toHaveAttribute('data-current-page','1');
+  expect(await page.locator('.reader-sheet').innerText()).toBe(first);
+
   const pages=await collectReaderPages(page);
   const text=pages.join(' ').toUpperCase();
   for(const label of ['HULL','SHIELD','OXYGEN','FUEL','SUPPLIES','SCRAP','PARTS','CREW']){

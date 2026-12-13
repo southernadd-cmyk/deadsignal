@@ -550,3 +550,26 @@ html.reduce-motion .panel .act{transition:none}
     margin:3px 0;
   }
 }
+
+/* DSUI05: status rows prioritise text over decoration. Measurement and
+   displayed pages share these exact styles; never resize the reader deck
+   based on the number of enabled navigation commands. */
+.layout[data-reader='true'][data-display='status'] .reader-sheet .status-details :is(.gauge,.counter) {
+  min-height:48px; padding:5px 8px; margin:3px 0; gap:3px 8px;
+  align-items:center; border-radius:0;
+}
+.layout[data-reader='true'][data-display='status'] .reader-sheet .status-details .st-l {
+  line-height:1.2; letter-spacing:0;
+}
+.layout[data-reader='true'][data-display='status'] .reader-sheet .status-details strong {
+  font-size:1.35rem!important; line-height:1.2; white-space:normal;
+}
+.layout[data-reader='true'][data-display='status'] .reader-sheet .status-details .counter {
+  grid-template-rows:auto;
+}
+.layout[data-reader='true'][data-display='status'] .reader-sheet .status-details .segs {
+  margin:0; height:5px;
+}
+.layout[data-reader='true'] #reader-page-count {
+  font-size:1rem; font-variant-numeric:tabular-nums;
+}
