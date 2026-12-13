@@ -29,6 +29,7 @@ import { createNavigationTheatre } from './navigation-theatre';
 import { createCrewTheatre } from './crew-theatre';
 import { createEngineeringTheatre } from './engineering-theatre';
 import { createJournalTheatre } from './journal-theatre';
+import { createDockTheatre } from './dock-theatre';
 import { createCombatTheatre } from './combat-theatre';
 import type { Sfx } from './sfx';
 import { ArtAudio } from './audio';
@@ -57,6 +58,7 @@ export interface ScreenView {
   /** Text spoken when the screen is entered (speech only). */
   intro?: string;
   theatre?: TheatreScene;
+  dockArt?: string;
 }
 
 export type ScreenFn = (app: App) => ScreenView;
@@ -92,6 +94,7 @@ export class App {
   private crewLayout: HTMLElement | null = null;
   private engineeringLayout: HTMLElement | null = null;
   private journalLayout: HTMLElement | null = null;
+  private dockLayout: HTMLElement | null = null;
   private combatLayout: HTMLElement | null = null;
   private stageElement: HTMLElement | null = null;
   private screen: ScreenFn;
@@ -162,6 +165,7 @@ export class App {
         onStateChange: () => {
           this.paintScanbar();
           this.highlightNavigationRoute();
+          this.updateDockSelection();
         },
         tick: (k) => this.sfx.play(k),
       },
@@ -293,6 +297,7 @@ export class App {
     const title = view.id === 'title' && !this.readerActive;
     const bridge = view.id === 'game-bridge' && !this.readerActive;
     const navigation = view.id === 'game-nav' && !this.readerActive;
+    const dock = view.id === 'game-dock' && !this.readerActive;
     const combat = view.id === 'game-combat' && !this.readerActive;
     const journal = view.id === 'game-journal' && !this.readerActive;
     const engineering = view.id === 'game-ship' && !this.readerActive;
@@ -307,9 +312,11 @@ export class App {
     if (engineering && !this.engineeringLayout) this.engineeringLayout = createEngineeringTheatre();
     if (journal && !this.journalLayout) this.journalLayout = createJournalTheatre();
     if (combat && !this.combatLayout) this.combatLayout = createCombatTheatre();
-    const next = combat ? this.combatLayout! : journal ? this.journalLayout! : engineering ? this.engineeringLayout! : crew ? this.crewLayout! : title ? this.titleLayout! : bridge ? this.bridgeLayout! : navigation ? this.navigationLayout! : use ? this.theatreLayout! : this.legacyLayout;
+    if (dock && !this.dockLayout) this.dockLayout = createDockTheatre();
+    const next = dock ? this.dockLayout! : combat ? this.combatLayout! : journal ? this.journalLayout! : engineering ? this.engineeringLayout! : crew ? this.crewLayout! : title ? this.titleLayout! : bridge ? this.bridgeLayout! : navigation ? this.navigationLayout! : use ? this.theatreLayout! : this.legacyLayout;
     if (next !== this.els.layout) {
-      if (combat) next.querySelector('.combat-visual')!.prepend(this.stageElement);
+      if (dock) next.querySelector('.dock-visual')!.prepend(this.stageElement);
+      else if (combat) next.querySelector('.combat-visual')!.prepend(this.stageElement);
       else if (journal) next.querySelector('.journal-visual')!.prepend(this.stageElement);
       else if (engineering) next.querySelector('.engineering-visual')!.prepend(this.stageElement);
       else if (crew) next.querySelector('.crew-visual')!.prepend(this.stageElement);
@@ -443,7 +450,7 @@ export class App {
       // presentation-only screen refresh changes the backing markup.
       if (!this.readerActive) this.textPage = 0;
     }
-    if (!theatre && !this.els.layout.matches('.title-theatre,.bridge-theatre,.navigation-theatre,.crew-theatre,.engineering-theatre,.journal-theatre,.combat-theatre')) syncAaaShell(this.els.layout, view.id, this.readerActive);
+    if (!theatre && !this.els.layout.matches('.title-theatre,.bridge-theatre,.navigation-theatre,.crew-theatre,.engineering-theatre,.journal-theatre,.combat-theatre,.dock-theatre')) syncAaaShell(this.els.layout, view.id, this.readerActive);
     else if (theatre) {
       const art = this.els.layout.querySelector<HTMLImageElement>('.theatre-art')!;
       const portrait = this.els.layout.querySelector<HTMLImageElement>('.theatre-person')!;
@@ -457,6 +464,10 @@ export class App {
       this.els.layout.dataset.portrait = String(!!scene.portrait);
       this.els.layout.querySelector<HTMLElement>('.theatre-contact')!.textContent = scene.speaker ?? 'External transmission';
       this.els.layout.querySelector<HTMLElement>('.theatre-alerts')!.textContent = scene.alerts || 'Wayfarer · no critical alerts';
+    }
+    if(this.els.layout.matches('.dock-theatre')){
+      const art=this.els.layout.querySelector<HTMLImageElement>('.dock-art')!;
+      if(view.dockArt&&art.getAttribute('src')!==view.dockArt)art.src=view.dockArt;
     }
     if(!theatre)this.syncMissionArt(undefined);
     this.els.body.setAttribute('aria-label', this.displayMode === 'status' ? 'Ship resources and condition' : 'Mission text');
@@ -484,7 +495,7 @@ export class App {
       : `<span class="hint-tag">Hint</span> ${esc(view.hint ?? '')}`;
 
     // The global 'Pause scanning' control is not part of any group, so it does not count here.
-    const cap = MAX_SCAN_GROUP;
+    const cap = this.els.layout.matches('.dock-theatre') && (window.innerHeight<=560 || window.innerWidth<=600) ? 4 : MAX_SCAN_GROUP;
     const level = resolveLevel(this.readerActive ? this.readerControls(view) : view.menu,
       this.menuPath, this.menuPage, cap, this.readerActive ? 'READING STATION' : view.menuTitle ?? 'Actions');
     const pathChanged = level.path.length !== this.menuPath.length;
@@ -503,6 +514,7 @@ export class App {
     this.preferFocus = null;
     this.scanner.refresh({ prefer, reset: entering || pathChanged });
     this.highlightNavigationRoute();
+    this.updateDockSelection();
     this.flushAnnouncements(entering ? view.intro : undefined);
   }
 
@@ -623,7 +635,7 @@ export class App {
           'c-tactics':'Tactics', 'c-commit':'Commit', 'c-plan':'Plan / Pause'
         };
         const compact = window.innerWidth <= 400 && this.settings.textSize >= 26 && e.id in compactCombat;
-        const visibleLabel = compact ? compactCombat[e.id] : e.label;
+        const visibleLabel = compact ? compactCombat[e.id] : this.els.layout.matches('.dock-theatre') && prefix==='m' && e.kind==='action' ? e.shortLabel ?? e.label : e.label;
         const accessibleLabel = e.label + (e.kind === 'group' ? ', opens list' : '') +
           (!enabled && reason ? ', unavailable: ' + reason : '');
         const descId = `${prefix}-d-${e.id}`;
@@ -637,6 +649,15 @@ export class App {
           ${desc ? `aria-describedby="${descId}"` : ''}><span class="act-marker" aria-hidden="true">▶</span><span class="act-text"><span class="act-label">${esc(visibleLabel)}</span>${descHtml}${extra}</span>${arrow}</button>`;
       })
       .join('');
+  }
+
+  private updateDockSelection(): void {
+    if(!this.els.layout.matches('.dock-theatre'))return;
+    const entry=this.entryMap.get(this.scanner.currentId??'');
+    const heading=this.els.layout.querySelector<HTMLElement>('.dock-selection-title')!;
+    const text=this.els.layout.querySelector<HTMLElement>('.dock-selection-text')!;
+    heading.textContent=entry?.label??'Choose a service';
+    text.textContent=entry?.description??'Use the trading controls to inspect the available services.';
   }
 
   private highlightNavigationRoute(): void {

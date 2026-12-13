@@ -1,0 +1,48 @@
+/* Dedicated supply berth, not the legacy dashboard. */
+#layout.dock-theatre{--dock-amber:#ffc780;--dock-violet:#b8adee;display:grid;position:relative;isolation:isolate;width:100%;height:100dvh;overflow:hidden;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:44px minmax(0,1fr) auto auto;gap:8px;padding:0 12px 8px;background:#080911;color:#f4effa}
+.dock-theatre>*{min-width:0;min-height:0}
+.dock-header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--dock-amber);color:var(--dock-violet);font-size:.8rem}
+.dock-header b{color:var(--dock-amber);letter-spacing:.12em;font-size:1rem}
+.dock-visual{grid-row:2;grid-column:1;position:relative;overflow:hidden;background:#070a15}
+.dock-art,.dock-visual #scene-zone{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;min-height:0;max-height:none;margin:0;padding:0;border:0}
+.dock-visual #scene-zone{z-index:1;background:transparent}
+.dock-visual #scene-zone[hidden]{display:none!important}
+.dock-visual .scene-frame{height:100%;min-height:0;width:100%}
+.dock-visual :is(.scene-overlay,.scene-topline,.scene-bottomline,.scene-corner-tr,.scene-corner-bl,#scene-dialogue){display:none!important}
+.dock-brief{grid-row:2;grid-column:2;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:8px 16px;border-left:4px solid var(--dock-violet);background:#131123}
+.dock-brief h1{font-size:1.3rem;margin:0 0 6px;color:var(--dock-amber)}
+.dock-summary p{font-size:.85rem;line-height:1.25;margin:4px 0}
+.dock-summary .dock-balance{font-size:1.3rem;font-weight:700;color:var(--dock-amber)}
+.dock-brief .encounter-view{display:none}
+.dock-selection{min-height:0;overflow:hidden;border-top:1px solid #75678e;margin-top:8px;padding-top:6px}
+.dock-selection h2{font-size:.92rem;line-height:1.15;margin:0 0 4px;color:var(--dock-amber)}
+.dock-selection p{font-size:.76rem;line-height:1.25;margin:3px 0}
+.dock-selection-text{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.dock-detail-note{color:var(--dock-violet)}
+.dock-orders{grid-row:3;grid-column:1/-1;border-top:3px solid var(--dock-violet);padding-top:5px}
+.dock-orders h2{font-size:.78rem;line-height:1.15;color:var(--dock-amber);margin:0 0 5px}
+.dock-orders #hint{font-size:.75rem;margin-bottom:5px;line-height:1.2}
+.dock-orders #menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.dock-orders #menu>.act{min-height:64px;height:auto;max-height:none;padding:8px 12px;gap:6px;background:#211c35;border:1px solid #8877b9;border-radius:4px 18px 18px 4px;box-shadow:none;color:#f4effa}
+.dock-orders .act-text{overflow:visible;min-width:0}
+.dock-orders .act-label{font-size:1rem;line-height:1.2;color:inherit}
+.dock-orders .act-desc,.dock-orders .act-marker{display:none}
+.dock-orders .act-reason{font-size:.72rem;line-height:1.15;color:inherit}
+.dock-orders .act[aria-disabled=true]{opacity:.75;border-style:dashed}
+.dock-footer{grid-row:4;grid-column:1/-1}
+.dock-footer #status{display:none!important}
+.dock-footer #scanbar{display:flex;gap:8px;align-items:center;min-height:64px}
+.dock-footer #scanbar>.act{min-height:64px;flex:1;min-width:0;background:#18152b;border:1px solid #8877b9;color:#f4effa;box-shadow:none;padding:6px 10px}
+.dock-footer .mode-line{flex:1;min-width:0;font-size:.68rem;margin:0}
+.dock-theatre .act:is(.is-scan-focus,:focus-visible){background:var(--dock-amber)!important;color:#18101d!important;outline:3px solid #fff3c7;outline-offset:-4px}
+.dock-theatre .act:is(.is-scan-focus,:focus-visible) :is(.act-label,.act-reason,.act-arrow){color:#18101d!important}
+html.hc .dock-theatre{--dock-amber:#ff0;--dock-violet:#fff;background:#000}
+html.hc .dock-brief,html.hc .dock-theatre .act{background:#000;color:#fff}
+@media(max-width:600px),(max-height:560px){
+ #layout.dock-theatre{grid-template-columns:minmax(0,1fr);grid-template-rows:32px minmax(0,1fr) auto auto;gap:4px;padding:0 6px 4px}
+ .dock-visual{display:none}.dock-brief{grid-column:1;padding:4px 8px;justify-content:start}
+ .dock-brief h1{font-size:1rem}.dock-summary p{font-size:.8rem}.dock-summary .dock-balance{font-size:1rem}
+ .dock-selection{display:none}.dock-orders #menu{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dock-orders #menu>.act{padding:5px 8px;min-height:64px}.dock-orders .act-label{font-size:.9rem}
+ .dock-orders #hint{display:none}.dock-footer .mode-line{display:none}
+}
