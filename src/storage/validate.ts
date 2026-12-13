@@ -17,6 +17,8 @@ import { MAX_POWER, POWERED, SKILLS, STATIONS, SYSTEM_IDS, type GameState } from
 import { OPPORTUNITY_KINDS, opportunityRule } from '../engine/storyDispatch';
 import { HISTORY_KINDS } from '../engine/storyHistory';
 
+import { directorProblem } from '../engine/storyDirector';
+
 class Bad extends Error {}
 
 type Obj = Record<string, unknown>;
@@ -353,6 +355,10 @@ export function deepValidate(x: unknown): string | null {
       const status=oneOf(o.status,['pending','ready','consumed'] as const,p+'.status');
       if(status!=='pending'&&due>(x as GameState).stats.jumps)fail(p,'premature readiness');
     });
+    if(s.director!==null){
+      const problem=directorProblem(s.director as NonNullable<GameState['director']>);
+      if(problem)fail('director',problem);
+    }
     const voice = obj(s.voice, 'voice');
     for (const part of ['n', 'at'] as const) {
       for (const [k, v] of Object.entries(obj(voice[part], `voice.${part}`))) {

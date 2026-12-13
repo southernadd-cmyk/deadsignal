@@ -24,7 +24,7 @@ describe('SG03 narrative state', () => {
     s.schemaVersion=13;
     Reflect.deleteProperty(s,'storyHistory');
     const m=migrate(s);
-    expect(m.schemaVersion).toBe(15);
+    expect(m.schemaVersion).toBe(16);
     expect(m.storyHistory).toEqual({version:1,origin:'migrated',events:[]});
     expect(validateState(m)).toBeNull();
   });

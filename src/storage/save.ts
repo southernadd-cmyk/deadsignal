@@ -131,6 +131,10 @@ export function migrate(s: GameState): GameState {
     s.storyDispatch = freshStoryDispatch(s.storyHistory.events.length);
     s.schemaVersion = 15;
   }
+  if (s.schemaVersion < 16) {
+    s.director = null;
+    s.schemaVersion = 16;
+  }
   return s;
 }
 
