@@ -642,7 +642,7 @@ function journalScreen(app: App): ScreenView {
   const s = session!.state;
   const latest = s.log.at(-1);
   const feature = (heading: string, text: string) => `<section class="journal-feature"><p class="journal-kicker">CAPTAIN'S LOG / JUMP ${s.turn}</p><h2>${esc(heading)}</h2><p>${esc(text)}</p></section>`;
-  const log = feature('Latest recorded event', latest?.text ?? 'The expedition has begun. No events recorded yet.');
+  const log = feature('Latest recorded event', latest?.text ?? 'The expedition has begun. No events recorded yet.') + '<p class="journal-reading-hint">Open the full journal to read every entry, including the complete latest event.</p>';
   if(s.director)return {id:'game-journal',title:'Expedition journal',...common(s),backdrop:'plain',
     menuTitle: 'Log archive', body: log+'<section class="journal-archive"><h2 class="h-small">The Names We Carry</h2>'+s.director.picks.map(p=>'<p>'+esc(episodeScene(AAPA_EPISODES,p.scene).choices.find(c=>c.id===p.choice)?.label??p.choice)+'</p>').join('')+
     '<h2 class="h-small">Recorded events</h2>'+s.log.slice().reverse().map(l=>'<p>'+esc(l.text)+'</p>').join('')+'</section>',
