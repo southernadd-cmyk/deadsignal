@@ -162,3 +162,8 @@
 @media (max-width:1100px), (max-height:560px) {
  #layout.aaa-title[data-reader='false'] .expedition-summary {display:none}
 }
+
+@media (min-width:1101px) and (min-height:561px) and (max-height:649px) {
+ #layout.aaa-title:not(.has-3d) #screen-body>p:not(.tagline) {display:none}
+ #layout.aaa-title:not(.has-3d) .expedition-summary {grid-row:2/5}
+}
