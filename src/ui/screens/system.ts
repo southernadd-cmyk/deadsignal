@@ -258,7 +258,8 @@ export function settingsScreen(back: ScreenFn, backLabel = 'Back'): ScreenFn {
       title: 'Accessibility and settings',
       backdrop: 'plain',
       body: `
-        <dl class="kv">
+        <section class="settings-brief" aria-label="Current accessibility settings"><h2>Current setup</h2><p>${s.inputMode === "one" ? "One switch" : "Two switches"} · ${s.textSize}px text · ${s.highContrast ? "High contrast" : "Standard contrast"}</p><p>Choose a category below to change settings. Read mission / status opens the complete settings report.</p></section>
+        <dl class="kv settings-details">
           <dt>Input mode</dt><dd>${s.inputMode === 'one' ? 'One switch (automatic scanning)' : 'Two switches (Next and Select)'}</dd>
           <dt>One-switch keys</dt><dd>${esc(describeKeys(s.oneSwitchKeys))}</dd>
           <dt>Two-switch keys</dt><dd>Next: ${esc(describeKeys(s.nextKeys))}. Select: ${esc(describeKeys(s.selectKeys))}</dd>
@@ -278,7 +279,7 @@ export function settingsScreen(back: ScreenFn, backLabel = 'Back'): ScreenFn {
       menu: [
         action(
           'set-mode',
-          s.inputMode === 'one' ? 'Input mode: ONE switch — change to two' : 'Input mode: TWO switches — change to one',
+          s.inputMode === 'one' ? 'One switch: change to two' : 'Two switches: change to one',
           () => setInputMode(app, s.inputMode === 'one' ? 'two' : 'one'),
           { description: s.inputMode === 'one' ? 'Use one switch to move and another to select.' : 'Automatic scanning with a single switch.' },
         ),
