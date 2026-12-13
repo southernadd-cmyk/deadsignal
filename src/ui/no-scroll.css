@@ -828,3 +828,32 @@ html:not(.hc) .scene-zone[data-scene-mode='navigation'] .scene-overlay {
 }
 html:not(.hc) .scene-zone[data-scene-mode='navigation'] .scene-corner-tr,
 html:not(.hc) .scene-zone[data-scene-mode='navigation'] .scene-corner-bl {border-color:#91c3c9}
+
+
+
+/* Branding uses existing heading space on compact displays, not another
+   grid row. Reader and action-only layouts keep their tested geometry. */
+.layout[data-reader='false']:is([data-screen='game-bridge'],[data-screen='game-nav']) .view-kicker {
+  letter-spacing:.025em;
+}
+@media (min-width:1101px) and (min-height:561px) {
+  #layout:not(.no-hud)[data-reader='false'] .brand .brand-division {
+    display:block;font-size:.75rem;line-height:1.15;overflow-wrap:anywhere;
+  }
+}
+@media (min-width:601px) and (max-width:1100px) and (min-height:561px) {
+  .layout[data-reader='false']:is([data-screen='game-bridge'],[data-screen='game-nav']) .view-kicker {
+    display:block;
+  }
+}
+/* Title identity lives inside the existing logo allocation. */
+.layout[data-screen='title'][data-reader='false'] .title-art {
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  min-height:0;
+}
+.layout[data-screen='title'][data-reader='false'] .title-logo {
+  flex:0 1 auto;min-height:0;max-height:calc(100% - 2.5em);
+}
+.layout[data-screen='title'][data-reader='false'] .title-identity {
+  flex:none;color:var(--text);font-weight:800;font-size:.8rem;line-height:1.15;text-align:center;
+}

@@ -165,7 +165,7 @@ export const titleScreen: ScreenFn = (app) => {
     backdrop: 'title',
     focus: c?.enabled ? 'title-continue' : 'title-new',
     body: `
-      <div class="title-art" aria-hidden="true"><img class="title-logo" src="${asset('branding/logo.png')}" alt="" onerror="this.remove()"></div>
+      <div class="title-art" aria-hidden="true"><img class="title-logo" src="${asset('branding/logo.png')}" alt="" onerror="this.remove()"><div class="title-identity">SCP FOUNDATION · AD ASTRA PER ASPERA</div></div>
       <p class="tagline">The universe went quiet. Your ship didn't.</p>
       <p>${esc(TITLE_HOOK)}</p>
       <p>2187. The interstellar relay network has collapsed. Captain the salvage ship <strong>Wayfarer</strong>, follow an impossible transmission, and decide what to do with its source.</p>`,
