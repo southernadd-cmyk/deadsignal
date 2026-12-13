@@ -182,3 +182,26 @@ html.reduce-motion .panel .act{transition:none}
 /* At the largest text setting the optional scene subtitle obstructs the
    combat viewport; the full event text remains in the switch reading station. */
 @media(max-width:370px){html.text-large .scene-zone #scene-dialogue{display:none!important}}
+
+/* Benny's 26px reading option is a different screen composition, not
+   a smaller font crammed into the 3D split view. Six keys get the full
+   available height; the visual scene is accessed via Read mission / status. */
+@media(max-width:400px) and (min-height:561px){
+ html.text-large .layout[data-display='actions']{
+   grid-template-columns:minmax(0,1fr)!important;
+   grid-template-rows:minmax(0,1fr)!important;
+   grid-template-areas:'panel'!important;
+ }
+ html.text-large .layout[data-display='actions']>.topbar,
+ html.text-large .layout[data-display='actions']>.scene-zone,
+ html.text-large .layout[data-display='actions']>.main{display:none!important}
+ html.text-large .layout[data-display='actions']>.panel{grid-area:panel!important;display:flex!important}
+ html.text-large .layout[data-display='actions'] .panel .menu .act-label{
+   font-size:26px;line-height:1.15;overflow-wrap:anywhere;
+ }
+ html.text-large .layout[data-display='actions'] .panel .menu .act-desc{display:none}
+ html.text-large .layout[data-display='actions'] .panel .menu{
+   grid-template-columns:repeat(2,minmax(0,1fr))!important;
+   grid-template-rows:repeat(3,minmax(0,1fr))!important;
+ }
+}
