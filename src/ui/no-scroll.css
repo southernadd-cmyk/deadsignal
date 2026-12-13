@@ -857,3 +857,51 @@ html:not(.hc) .scene-zone[data-scene-mode='navigation'] .scene-corner-bl {border
 .layout[data-screen='title'][data-reader='false'] .title-identity {
   flex:none;color:var(--text);font-weight:800;font-size:.8rem;line-height:1.15;text-align:center;
 }
+
+
+/* Desktop cockpit composition: the centre is the primary theatre, not
+   leftover space after the HUD and command deck. 64px+ switch targets
+   remain mandatory. Compact and reader layouts are unchanged. */
+@media (min-width:1101px) and (min-height:650px) {
+  #layout.has-3d[data-reader='false'][data-display='scene']:is([data-screen='game-bridge'],[data-screen='game-nav']) {
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-rows:auto minmax(0,1fr) auto!important;
+    gap:8px;
+  }
+  #layout.has-3d[data-reader='false'][data-display='scene']:is([data-screen='game-bridge'],[data-screen='game-nav']) .topbar {
+    grid-template-columns:minmax(0,1fr);gap:5px;padding:6px 10px;
+  }
+  #layout.has-3d[data-reader='false'][data-display='scene']:is([data-screen='game-bridge'],[data-screen='game-nav']) .brand {
+    display:flex;flex-direction:row;align-items:center;justify-content:space-between;
+    flex-wrap:nowrap;gap:10px;border-right:0;border-bottom:1px solid currentColor;
+    padding:0 0 4px;
+  }
+  #layout.has-3d[data-reader='false'][data-display='scene']:is([data-screen='game-bridge'],[data-screen='game-nav']) .brand b {
+    flex:none;white-space:nowrap;font-size:1.1rem;line-height:1.1;
+  }
+  #layout.has-3d[data-reader='false'][data-display='scene']:is([data-screen='game-bridge'],[data-screen='game-nav']) .brand .brand-division {
+    display:block;flex:1;min-width:0;font-size:.75rem;line-height:1.1;
+  }
+  #layout.has-3d[data-reader='false'][data-display='scene']:is([data-screen='game-bridge'],[data-screen='game-nav']) .brand .brand-vessel {display:block;flex:none;font-size:.8rem}
+  #layout.has-3d[data-reader='false'][data-display='scene']:is([data-screen='game-bridge'],[data-screen='game-nav']) .panel .console-head {display:none}
+  #layout.has-3d[data-reader='false'][data-display='scene']:is([data-screen='game-bridge'],[data-screen='game-nav']) .panel .menu {
+    flex:none;grid-template-columns:repeat(6,minmax(0,1fr))!important;
+    grid-template-rows:none!important;grid-auto-rows:minmax(64px,auto);
+    gap:6px;padding:5px 8px;
+  }
+  #layout.has-3d[data-reader='false'][data-display='scene']:is([data-screen='game-bridge'],[data-screen='game-nav']) .panel .menu > .act {
+    grid-column:span 2;min-height:64px;height:auto;max-height:none;
+  }
+  #layout.has-3d[data-reader='false'][data-display='scene']:is([data-screen='game-bridge'],[data-screen='game-nav']) .panel .menu > .act:only-child {grid-column:1/-1}
+  #layout.has-3d[data-reader='false'][data-display='scene']:is([data-screen='game-bridge'],[data-screen='game-nav']) .panel .menu:has(> .act:nth-child(2):last-child) > .act {grid-column:span 3}
+  #layout.has-3d[data-reader='false'][data-display='scene']:is([data-screen='game-bridge'],[data-screen='game-nav']) .panel .menu:has(> .act:nth-child(5):last-child) > .act:nth-child(n+4) {grid-column:span 3}
+  #layout.has-3d[data-reader='false'][data-display='scene']:is([data-screen='game-bridge'],[data-screen='game-nav']) .panel .scanbar {min-height:70px;max-height:none}
+  #layout.has-3d[data-reader='false'][data-display='scene']:is([data-screen='game-bridge'],[data-screen='game-nav']) .panel .scanbar .act {min-height:64px;max-height:none}
+  #layout.has-3d[data-reader='false'][data-display='scene']:is([data-screen='game-bridge'],[data-screen='game-nav']) .panel .hint {max-height:none}
+}
+@media (min-width:1400px) and (min-height:650px) {
+  html:not(.text-large) #layout.has-3d[data-reader='false'][data-display='scene']:is([data-screen='game-bridge'],[data-screen='game-nav']) .panel .menu:has(> .act:nth-child(5):last-child) {
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  }
+  html:not(.text-large) #layout.has-3d[data-reader='false'][data-display='scene']:is([data-screen='game-bridge'],[data-screen='game-nav']) .panel .menu:has(> .act:nth-child(5):last-child) > .act {grid-column:span 1}
+}

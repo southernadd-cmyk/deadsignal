@@ -167,7 +167,7 @@ export class App {
       // fixed-screen composition without requiring a gameplay action or reload.
       if (!this.readerActive && !this.modals.length && this.currentView &&
           this.defaultDisplay(this.currentView) !== this.displayMode) this.render();
-      else this.paginateBody();
+      else if (this.readerActive) this.paginateBody();
       if (this.modals.length) this.paginateModal();
     });
     if (!document.hasFocus()) this.scanner.hold('blur');
