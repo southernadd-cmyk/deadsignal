@@ -1,0 +1,50 @@
+/* Standalone crew quarters: character portrait is the focal point. */
+#layout.crew-theatre{--crew-amber:#ffc780;--crew-violet:#b8adee;display:grid;isolation:isolate;position:relative;width:100%;height:100dvh;overflow:hidden;grid-template-columns:minmax(0,1fr);grid-template-rows:48px minmax(0,1fr) auto;grid-template-areas:none;grid-auto-columns:0;grid-auto-flow:row;gap:0;padding:0 14px 8px;background:#080911;color:#f4effa}
+.crew-theatre>*{min-width:0;min-height:0;grid-column:1/-1}
+.crew-masthead{grid-row:1;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:3px solid var(--crew-amber);color:var(--crew-violet);font-size:.65rem;letter-spacing:.08em}
+.crew-masthead b{color:var(--crew-amber);font-size:1rem;letter-spacing:.15em}
+.crew-visual{grid-row:2;position:relative;overflow:hidden;background:radial-gradient(ellipse at 24% 40%,#39324f,#080911 75%)}
+.crew-visual #scene-zone{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;box-shadow:none;background:none;min-height:0;max-height:none;opacity:.4}
+.crew-visual #scene-zone[hidden]{display:none!important}
+.crew-visual .scene-frame{width:100%;height:100%;min-height:0}
+.crew-visual :is(.scene-overlay,.scene-topline,.scene-bottomline,#scene-dialogue){display:none!important}
+.crew-brief{grid-row:2;z-index:2;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:8px 16px;background:linear-gradient(90deg,#08091124,#080911e8 60%)}
+.crew-brief #screen-title{font-size:1.2rem;color:var(--crew-amber);margin:0 0 5px}
+.crew-brief #screen-body{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.crew-brief .station-brief{margin:0 0 4px;font-size:.8rem;color:var(--crew-violet)}
+.crew-brief :is(.station-guide,.crew-dossier){display:none}
+.crew-feature,.crew-conversation{flex:1;min-height:0;overflow:hidden}
+.crew-feature .crew-card,.crew-conversation{display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);gap:20px;height:100%;min-height:0;align-items:center;background:none;border:0;box-shadow:none;padding:0;margin:0}
+.crew-feature .crew-card>.portrait,.crew-conversation>.crew-conversation-portrait{width:100%;height:100%;max-width:none;max-height:100%;min-height:0;object-fit:contain;object-position:center bottom;border:0;background:none;filter:drop-shadow(0 8px 18px #0009)}
+.crew-feature .crew-info,.crew-words{min-height:0;max-height:100%;overflow:hidden;padding:10px 20px;border-left:5px solid var(--crew-violet);border-radius:24px 0 0 0;background:#101020ed}
+.crew-feature h3{font-size:1.25rem;line-height:1.15;color:var(--crew-amber);margin:0 0 8px}
+.crew-feature .crew-role{display:block;font-size:.8rem;color:var(--crew-violet);margin-top:4px}
+.crew-feature .crew-line,.crew-feature .crew-bio,.crew-words p{font-size:.85rem;line-height:1.25;margin:5px 0;color:#f4effa}
+.crew-feature .crew-line:nth-of-type(n+3){display:none}
+.crew-words .dialogue{display:block;background:none;border:0;box-shadow:none;padding:0;margin:0 0 8px}
+.crew-words .dialogue .portrait{display:none}
+.crew-words .speaker{color:var(--crew-amber);font-weight:700}
+.crew-orders{grid-row:3;z-index:3;display:flex;flex-direction:column;gap:4px;min-height:0;background:#080911;border-top:4px solid var(--crew-violet);padding:5px 0 0}
+.crew-orders h2{font-size:.72rem;line-height:1.1;margin:0;padding-left:12px;border-left:10px solid var(--crew-amber);color:var(--crew-amber);letter-spacing:.1em;text-transform:uppercase}
+.crew-orders #menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.crew-orders #menu>.act{min-height:64px;min-width:0;height:auto;max-height:none;display:flex;align-items:center;padding:6px 12px;gap:6px;background:#201b35;border:1px solid #8877b9;border-radius:4px 20px 20px 4px;color:#f4effa;box-shadow:none}
+.crew-orders .act-marker{display:none}
+.crew-orders .act-label{font-size:.86rem;line-height:1.15;color:inherit}
+.crew-orders .act-desc,.crew-orders .act-reason{font-size:.67rem;line-height:1.15;color:#e0d5ef}
+.crew-orders #menu>.act[aria-disabled=true]{opacity:.75;border-style:dashed}
+.crew-footer #status{display:none!important}
+.crew-footer #scanbar{display:flex;align-items:center;gap:8px;min-height:64px;margin:0;padding:0}
+.crew-footer #scanbar .act{min-height:64px;min-width:0;max-width:none;flex:1;border:1px solid #776a9a;border-radius:24px;background:#151223;color:#f4effa;box-shadow:none;padding:6px 10px}
+.crew-footer .mode-line{flex:1;min-width:0;font-size:.65rem;line-height:1.15;color:#c9c2dc;margin:0}
+.crew-theatre .act:is(.is-scan-focus,:focus-visible){background:var(--crew-amber)!important;color:#18101d!important;outline:3px solid #fff3c7;outline-offset:-4px}
+.crew-theatre .act:is(.is-scan-focus,:focus-visible) :is(.act-label,.act-desc,.act-reason){color:#18101d!important}
+html.hc .crew-theatre{--crew-amber:#ff0;--crew-violet:#fff;background:#000}
+html.hc .crew-theatre :is(.crew-brief,.crew-orders){background:#000}
+html.hc .crew-theatre .act{background:#000!important;color:#fff;border:2px solid #fff}
+html.hc .crew-theatre .act:is(.is-scan-focus,:focus-visible){background:#ff0!important;color:#000!important}
+
+
+@media(min-width:1101px) and (max-height:800px){.crew-orders #menu{grid-template-columns:repeat(3,minmax(0,1fr))}.crew-feature .crew-bio{display:none}.crew-feature .crew-info,.crew-words{padding:8px 12px}}
+@media(max-width:1100px){.crew-masthead span:last-child{display:none}.crew-feature .crew-bio{display:none}}
+@media(max-width:600px){#layout.crew-theatre{padding:0 6px 4px;grid-template-rows:30px minmax(0,1fr) auto}.crew-masthead{font-size:11px}.crew-masthead b{font-size:16px}.crew-brief{padding:4px}.crew-brief #screen-title{font-size:18px}.crew-brief .station-brief{font-size:14px}.crew-feature .crew-card,.crew-conversation{grid-template-columns:minmax(0,32%) minmax(0,1fr);gap:6px}.crew-feature .crew-info,.crew-words{padding:5px 6px;border-left-width:3px}.crew-feature h3{font-size:18px;margin:0}.crew-feature .crew-role,.crew-feature .crew-line,.crew-words p{font-size:16px;line-height:1.15}.crew-feature .crew-line{margin:3px 0}.crew-feature .meter{display:none}.crew-orders #menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.crew-orders #menu>.act{padding:4px 8px}.crew-orders .act-label{font-size:16px}.crew-orders .act-desc,.crew-orders .act-reason{display:none}.crew-footer #scanbar .act-label{font-size:16px}.crew-footer .mode-line{font-size:11px}.crew-footer #scanbar{gap:4px}}
+@media(max-height:560px){.crew-feature .crew-bio,.crew-brief .station-brief,.crew-orders .act-desc{display:none}}
