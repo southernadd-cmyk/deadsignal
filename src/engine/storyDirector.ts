@@ -143,10 +143,10 @@ export function availableDirectorChoices(s:GameState):{id:string;label:string;pr
     if(!a||!predicatesMet(s,a.requires??[])||!(a.needsFacts??[]).every(f=>d.facts.includes(f)))return [];
     if((a.anyFacts||a.anyRequires)&&!(a.anyFacts??[]).some(f=>d.facts.includes(f))&&!(a.anyRequires??[]).some(p=>predicateMet(s,p)))return [];
     if(a.combat&&(s.sectorId!==AAPA_SECTOR_ID||s.nodeId!=='aapa:crossing'||d.battle||s.ship.systems.weapons.integrity<=0))return [];
-    if(a.console&&s.sectorId!==AAPA_SECTOR_ID)return [];
+    if(a.console&&(s.sectorId!==AAPA_SECTOR_ID||s.nodeId!=='aapa:controller'))return [];
     if(a.console&&a.console!=='isolate'&&a.console!=='finish'&&(s.nodeId!=='aapa:controller'||s.ship.systems.bridge.integrity<=0))return [];
     if(a.console==='restore'&&d.consoleTest!=='passed')return [];
-    if(a.console==='disable'&&!d.facts.includes('console.acknowledged'))return [];
+    if(a.console==='disable'&&(!d.facts.includes('console.acknowledged')||!d.facts.includes('evidence.isolation_report')))return [];
     if(a.console==='finish'&&!d.resolution)return [];
     if(a.passengers&&(d.passengers||s.ship.hull<10||s.ship.oxygen<5||s.ship.systems.life_support.integrity<=0||s.ship.systems.life_support.power<=0||s.ship.systems.cargo.integrity<=0))return [];
     if(Object.entries(a.cost??{}).some(([k,v])=>s.inventory[k as keyof Inventory]<v))return [];
@@ -293,5 +293,13 @@ export function directorBattleArrive(s:GameState):void{
  const event=s.storyHistory.events.find(e=>e.sequence>b.afterSequence&&e.kind==='battle'&&e.subject===b.key&&['victory','retreat'].includes(e.detail));
  if(!event)return;
  d.cursor=resolveEpisodeRoute(pack,d.cursor,event.detail==='victory'?'victory':'retreat');
+ if(event.detail==='retreat'&&s.nodeId==='aapa:vault'){
+  // Retreat uses the normal travel engine and has already paid for the onward leg.
+  d.facts=[...new Set([...d.facts,'shores.neutral'])].sort();
+  d.cursor=advanceEpisode(pack,d.cursor,'shores.retreat.1',()=>true);
+  d.picks.push({scene:'shores.retreat',choice:'shores.retreat.1'});
+  d.cursor=advanceEpisode(pack,d.cursor,'shores.exit.1',()=>true);
+  d.picks.push({scene:'shores.exit',choice:'shores.exit.1'});
+ }
  delete d.battle;
 }
