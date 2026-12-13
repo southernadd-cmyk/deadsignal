@@ -26,6 +26,7 @@ import { createTitleTheatre } from './title-theatre';
 import { createBridgeTheatre } from './bridge-theatre';
 import { createNavigationTheatre } from './navigation-theatre';
 import { createCrewTheatre } from './crew-theatre';
+import { createEngineeringTheatre } from './engineering-theatre';
 import type { Sfx } from './sfx';
 import { ArtAudio } from './audio';
 import { PresentationHost } from './presentation3d-host';
@@ -82,6 +83,7 @@ export class App {
   private bridgeLayout: HTMLElement | null = null;
   private navigationLayout: HTMLElement | null = null;
   private crewLayout: HTMLElement | null = null;
+  private engineeringLayout: HTMLElement | null = null;
   private stageElement: HTMLElement | null = null;
   private screen: ScreenFn;
   private screenId = '';
@@ -282,6 +284,7 @@ export class App {
     const title = view.id === 'title' && !this.readerActive;
     const bridge = view.id === 'game-bridge' && !this.readerActive;
     const navigation = view.id === 'game-nav' && !this.readerActive;
+    const engineering = view.id === 'game-ship' && !this.readerActive;
     const crew = (view.id === 'game-crew' || view.id === 'crew-talk') && !this.readerActive;
     const use = !!view.theatre && !this.readerActive && window.innerWidth >= 1101 && window.innerHeight >= 561;
     if (!this.legacyLayout || !this.stageElement) return false;
@@ -290,9 +293,11 @@ export class App {
     if (bridge && !this.bridgeLayout) this.bridgeLayout = createBridgeTheatre();
     if (navigation && !this.navigationLayout) this.navigationLayout = createNavigationTheatre();
     if (crew && !this.crewLayout) this.crewLayout = createCrewTheatre();
-    const next = crew ? this.crewLayout! : title ? this.titleLayout! : bridge ? this.bridgeLayout! : navigation ? this.navigationLayout! : use ? this.theatreLayout! : this.legacyLayout;
+    if (engineering && !this.engineeringLayout) this.engineeringLayout = createEngineeringTheatre();
+    const next = engineering ? this.engineeringLayout! : crew ? this.crewLayout! : title ? this.titleLayout! : bridge ? this.bridgeLayout! : navigation ? this.navigationLayout! : use ? this.theatreLayout! : this.legacyLayout;
     if (next !== this.els.layout) {
-      if (crew) next.querySelector('.crew-visual')!.prepend(this.stageElement);
+      if (engineering) next.querySelector('.engineering-visual')!.prepend(this.stageElement);
+      else if (crew) next.querySelector('.crew-visual')!.prepend(this.stageElement);
       else if (title) next.querySelector('.title-visual')!.prepend(this.stageElement);
       else if (bridge) next.querySelector('.bridge-visual')!.prepend(this.stageElement);
       else if (navigation) next.querySelector('.navigation-visual')!.prepend(this.stageElement);
@@ -399,7 +404,7 @@ export class App {
       // presentation-only screen refresh changes the backing markup.
       if (!this.readerActive) this.textPage = 0;
     }
-    if (!theatre && !this.els.layout.matches('.title-theatre,.bridge-theatre,.navigation-theatre,.crew-theatre')) syncAaaShell(this.els.layout, view.id, this.readerActive);
+    if (!theatre && !this.els.layout.matches('.title-theatre,.bridge-theatre,.navigation-theatre,.crew-theatre,.engineering-theatre')) syncAaaShell(this.els.layout, view.id, this.readerActive);
     else if (theatre) {
       const art = this.els.layout.querySelector<HTMLImageElement>('.theatre-art')!;
       const portrait = this.els.layout.querySelector<HTMLImageElement>('.theatre-person')!;
@@ -592,6 +597,13 @@ export class App {
   }
 
   private highlightNavigationRoute(): void {
+    if (this.els.layout.matches('.engineering-theatre')) {
+      const active = this.scanner.currentId ?? '';
+      this.els.body.querySelectorAll<HTMLElement>('[data-system]').forEach(room => {
+        const id = room.dataset.system;
+        room.classList.toggle('engineering-focused', active === 'pw-' + id || active.startsWith('pw-' + id + '-') || active === 'rp-' + id || active === 'hz-fire-' + id || active === 'hz-breach-' + id);
+      });
+    }
     if (!this.els.layout.matches('.navigation-theatre')) return;
     const active = this.scanner.currentId ?? '';
     this.els.body.querySelectorAll<HTMLElement>('[data-route-node]').forEach(node => {

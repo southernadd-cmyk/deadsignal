@@ -51,6 +51,15 @@ for (const v of [{width:1440,height:900,textSize:18},{width:1024,height:768,text
       await twoSwitch(page,id);
       await expect(page.locator('#layout')).toHaveAttribute('data-screen',screen);
       if(screen==='game-nav') await expect(page.locator('#layout')).toHaveClass(/navigation-theatre/);
+      if(screen==='game-ship') {
+        await expect(page.locator('#layout')).toHaveClass(/engineering-theatre/);
+        await expect(page.locator('.engineering-cutaway .cutaway')).toBeVisible();
+        await expect(page.locator('.topbar,.panel,.vs-head')).toHaveCount(0);
+        await expect(page.locator('.station-brief')).toContainText('Reactor:');
+        await expect(page.locator('.engineering-cutaway [data-system]')).not.toHaveCount(0);
+        const ship=await page.locator('.engineering-cutaway .cutaway').boundingBox();
+        expect(ship!.width).toBeGreaterThan(64);
+      }
       if(screen==='game-crew') {
         await expect(page.locator('#layout')).toHaveClass(/crew-theatre/);
         await expect(page.locator('.crew-feature .portrait')).toBeVisible();
