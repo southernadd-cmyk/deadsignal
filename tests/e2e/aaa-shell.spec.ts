@@ -18,10 +18,11 @@ for (const v of [{width:1757,height:782,textSize:22},{width:1440,height:900,text
   await expect(page.locator('.scene-overlay')).toBeHidden();
   await expect(page.locator('.topbar,.panel,.vs-head')).toHaveCount(0);
   await expect(page.locator('.expedition-summary h2').last()).toHaveText('Current event');
-  const titleGeometry=await page.evaluate(()=>{const b=(s:string)=>document.querySelector(s)!.getBoundingClientRect();return {header:b('.title-masthead').height,scene:b('#scene-zone').height,summary:b('.expedition-summary').bottom,body:b('#screen-body').bottom,gap:b('#scanbar').top-b('#menu').bottom,bottom:innerHeight-b('#scanbar').bottom,height:innerHeight};});
+  const titleGeometry=await page.evaluate(()=>{const b=(s:string)=>document.querySelector(s)!.getBoundingClientRect();return {header:b('.title-masthead').height,scene:b('#scene-zone').height,summary:b('.expedition-summary').bottom,body:b('#screen-body').bottom,menuTop:b('#menu').top,gap:b('#scanbar').top-b('#menu').bottom,bottom:innerHeight-b('#scanbar').bottom,height:innerHeight};});
   expect(titleGeometry.header).toBeLessThan(80);
   expect(titleGeometry.scene).toBeGreaterThan(titleGeometry.height*.45);
   expect(titleGeometry.summary).toBeLessThanOrEqual(titleGeometry.body+1);
+  expect(titleGeometry.summary).toBeLessThanOrEqual(titleGeometry.menuTop);
   expect(titleGeometry.gap).toBeLessThan(20);
   expect(titleGeometry.bottom).toBeLessThan(24);
   await expect(page.locator('.expedition-summary')).toContainText('Expedition in progress');
