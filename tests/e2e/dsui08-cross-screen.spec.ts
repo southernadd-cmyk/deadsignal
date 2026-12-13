@@ -118,9 +118,15 @@ for (const v of [{width:1440,height:900,textSize:18},{width:1024,height:768,text
     }
     await twoSwitch(page,'br-pause');
     await twoSwitch(page,'pa-settings');
+    await expect(page.locator('.settings-key-summary')).toContainText('Next:');
+    await expect(page.locator('[data-id="__reader-open"]')).toContainText('Read all settings');
     await inspect(page,'settings');
     await twoSwitch(page,'set-g-controls');
     await twoSwitch(page,'set-test');
+    await expect(page.locator('[data-test="accepted"]')).toBeVisible();
+    await expect(page.locator('[data-test="last"]')).toBeVisible();
+    await twoSwitch(page,'test-a');
+    await expect(page.locator('.switch-test-results')).toContainText('1 times');
     await inspect(page,'switch-test');
     await twoSwitch(page,'test-back');
     await twoSwitch(page,'set-back');
