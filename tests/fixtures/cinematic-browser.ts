@@ -1,4 +1,5 @@
 import {newGame} from '../../src/engine/game';
+import {WEAPONS,MODULES,UPGRADES} from '../../src/content/equipment';
 import {makeCrew} from '../../src/content/crew';
 import {AAPA_EPISODES} from '../../src/engine/episodeGraph';
 import {cinematicDescriptor} from '../../src/engine/cinematic';
@@ -13,6 +14,9 @@ const cases=[
  {id:'no-survivors',scene:'return.report',variant:'empty'},
  {id:'controller-restored',scene:'finale.approach',variant:'restore_independent'},
  {id:'controller-disabled',scene:'finale.approach',variant:'disable'},
+ {id:'ship-normal',scene:'shores.victory',variant:'normal'},
+ {id:'ship-damaged',scene:'shores.victory',variant:'damage'},
+ {id:'ship-equipped',scene:'shores.victory',variant:'equipped'},
 ];
 async function render(id:string){
  const c=cases.find(x=>x.id===id);if(!c)throw Error('Unknown fixture');
@@ -21,6 +25,11 @@ async function render(id:string){
  if(c.variant==='changed'){
   s.crew[0].status='dead';s.crew[1].status='down';s.crew[1].hp=0;
   s.crew[2].hp=3;s.crew.push(makeCrew('sana'));s.ship.hull=1;s.ship.fires=['bridge'];
+ }else if(c.variant==='damage'){
+  s.ship.hull=1;s.ship.shield=0;s.ship.fires=['bridge'];s.ship.breaches=['cargo'];s.ship.systems.bridge.integrity=1;
+ }else if(c.variant==='equipped'){
+  s.equipment.weapon=Object.keys(WEAPONS).find(id=>id!==s.equipment.weapon)!;
+  s.equipment.utility=Object.keys(MODULES)[0];s.equipment.upgrades=[Object.keys(UPGRADES)[0]];
  }else if(c.variant==='empty')s.crew.forEach(x=>x.status='dead');
  else if(c.variant.startsWith('restore'))s.director!.resolution={mode:'restore',links:1,oversight:c.variant==='restore_independent',aid:false};
  else if(c.variant.startsWith('isolate'))s.director!.resolution={mode:'isolate',links:0,oversight:false,aid:c.variant==='isolate_cooperative'};
