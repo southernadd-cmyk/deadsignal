@@ -5,8 +5,11 @@ import { chooseIntent, fnv1a, type AiSnapshot } from '../../src/engine/ai';
 import { ENEMIES, PACK_ENEMIES, SECTOR_BOSSES, validateEnemies } from '../../src/content/enemies';
 
 describe('CONTENT05 enemy definitions', () => {
-  it('load and validate: 20 ships, 3 bosses excluded from the random pool', () => {
-    expect(Object.keys(ENEMIES)).toHaveLength(20);
+  it('load and validate: 20 CONTENT05 ships and one explicit-only narrative patrol', () => {
+    expect(Object.keys(PACK_ENEMIES)).toHaveLength(20);
+    expect(Object.keys(ENEMIES).filter(id => !Object.hasOwn(PACK_ENEMIES,id))).toEqual(['aapa_patrol']);
+    expect(ENEMIES.aapa_patrol.randomWeight).toBe(0);
+    expect(ENEMIES.aapa_patrol.sectorIds).toEqual(['aapa_corridor']);
     expect(validateEnemies()).toEqual([]);
     for (const id of Object.values(SECTOR_BOSSES)) {
       expect(ENEMIES[id].boss).toBe(true);

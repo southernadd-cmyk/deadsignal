@@ -4,7 +4,7 @@
  * touches the DOM. actionProblem() runs the same rules, so the UI can never offer an
  * action the engine would reject.
  */
-import { directorArrive, directorJumpProblem } from './storyDirector';
+import { directorArrive, directorJumpProblem, directorBattleArrive } from './storyDirector';
 import { freshStoryDispatch, dispatchNarrative } from './storyDispatch';
 import { freshNarrativeState, recordNarrativeTransition } from './storyHistory';
 import { buyItem, equipGear, freshEquipment, removeGear, installItem, removeModule, removeUpgrade, sellItem } from './equipment';
@@ -185,6 +185,7 @@ export function resolve(state: GameState, action: GameAction): ResolveResult {
   recordNarrativeTransition(state, s, action);
   dispatchNarrative(s);
   directorArrive(s);
+  directorBattleArrive(s);
   return { state: s, events, error: null };
 }
 
