@@ -23,6 +23,7 @@ import { esc } from './html';
 import { syncAaaShell } from './aaa-shell';
 import { createEncounterTheatre, type TheatreScene } from './encounter-theatre';
 import { createTitleTheatre } from './title-theatre';
+import { createBridgeTheatre } from './bridge-theatre';
 import type { Sfx } from './sfx';
 import { ArtAudio } from './audio';
 import { PresentationHost } from './presentation3d-host';
@@ -76,6 +77,7 @@ export class App {
   private legacyLayout: HTMLElement | null = null;
   private theatreLayout: HTMLElement | null = null;
   private titleLayout: HTMLElement | null = null;
+  private bridgeLayout: HTMLElement | null = null;
   private stageElement: HTMLElement | null = null;
   private screen: ScreenFn;
   private screenId = '';
@@ -271,13 +273,16 @@ export class App {
   /** Switch complete presentation roots; only the renderer's canvas host is shared. */
   private selectPresentation(view: ScreenView): boolean {
     const title = view.id === 'title' && !this.readerActive;
+    const bridge = view.id === 'game-bridge' && !this.readerActive;
     const use = !!view.theatre && !this.readerActive && window.innerWidth >= 1101 && window.innerHeight >= 561;
     if (!this.legacyLayout || !this.stageElement) return false;
     if (use && !this.theatreLayout) this.theatreLayout = createEncounterTheatre();
     if (title && !this.titleLayout) this.titleLayout = createTitleTheatre();
-    const next = title ? this.titleLayout! : use ? this.theatreLayout! : this.legacyLayout;
+    if (bridge && !this.bridgeLayout) this.bridgeLayout = createBridgeTheatre();
+    const next = title ? this.titleLayout! : bridge ? this.bridgeLayout! : use ? this.theatreLayout! : this.legacyLayout;
     if (next !== this.els.layout) {
       if (title) next.querySelector('.title-visual')!.prepend(this.stageElement);
+      else if (bridge) next.querySelector('.bridge-visual')!.prepend(this.stageElement);
       else if (use) next.querySelector('.theatre-visual')!.prepend(this.stageElement);
       else next.querySelector('#main')!.before(this.stageElement);
       this.els.layout.replaceWith(next);
@@ -381,7 +386,7 @@ export class App {
       // presentation-only screen refresh changes the backing markup.
       if (!this.readerActive) this.textPage = 0;
     }
-    if (!theatre && !this.els.layout.classList.contains('title-theatre')) syncAaaShell(this.els.layout, view.id, this.readerActive);
+    if (!theatre && !this.els.layout.matches('.title-theatre,.bridge-theatre')) syncAaaShell(this.els.layout, view.id, this.readerActive);
     else if (theatre) {
       const art = this.els.layout.querySelector<HTMLImageElement>('.theatre-art')!;
       const portrait = this.els.layout.querySelector<HTMLImageElement>('.theatre-person')!;
