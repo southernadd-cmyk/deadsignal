@@ -1,4 +1,5 @@
 /** Non-game screens: first-launch setup, title, settings, input test, credits. */
+import { graphicsQuality } from '../../access/graphics';
 import { type MenuNode, action, group } from '../../access/menu';
 import type { PressResult } from '../../access/input';
 import {
@@ -204,6 +205,7 @@ export const titleScreen: ScreenFn = (app) => {
 export function settingsScreen(back: ScreenFn, backLabel = 'Back'): ScreenFn {
   const screen: ScreenFn = (app) => {
     const s = app.settings;
+    const quality=graphicsQuality();
     const set = (patch: Partial<Settings>, msg: string) => {
       app.updateSettings(patch);
       app.announce(msg);
@@ -352,6 +354,7 @@ export function settingsScreen(back: ScreenFn, backLabel = 'Back'): ScreenFn {
           }),
           toggle('highContrast', 'High contrast'),
           toggle('graphicsEnabled', '3D presentation'),
+          ...(quality?[action('set-graphics-quality',quality.label(),()=>{quality.cycle();app.announce(quality.label());})]:[]),
           toggle('reducedMotion', 'Reduced motion'),
           toggle('hints', 'Hints'),
         ], 'Text size, contrast, motion, hints.'),
