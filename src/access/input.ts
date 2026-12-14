@@ -57,6 +57,7 @@ export class PressFilter {
 export interface InputHandlers {
   onCommand(cmd: SwitchCommand, code: string): void;
   onBrake?(down: boolean): boolean;
+  hubSpace?(): boolean;
   /** Freeze scan on an accepted press until release (long holds must not retarget). */
   onInputHold?(holding: boolean): void;
   /** Every raw press, accepted or not (used by the input test screen). */
@@ -125,6 +126,7 @@ export class InputController {
       return;
     }
     if(code==='Space' && (this.brakeHeld || this.handlers.onBrake?.(true))){this.brakeHeld=true;e.preventDefault();e.stopPropagation();return;}
+    if(code==='Space' && this.handlers.hubSpace?.()){e.preventDefault();e.stopPropagation();this.suppressUp.add(code);return;}
     const cmd = this.filter.commandFor(code);
     if (cmd) {
       // Consume the key so the focused <button> is not also activated natively.
