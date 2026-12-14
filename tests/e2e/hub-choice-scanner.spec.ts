@@ -1,8 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 
-async function fixture(page: Page, parking: 'off'|'chosen'|'auto', brake=true) {
+async function fixture(page: Page, parking: 'off'|'chosen'|'auto', brake=true,auto=true) {
   await page.route('**/hub-fixture.html',route=>route.fulfill({contentType:'text/html',body:`<!doctype html><html><body><script src="/vendor/narbe-choice-voice.js"></script><script>
-  NarbeScanManager.updateSettings({autoScan:true,scanSpeedIndex:0,inputSensitivityIndex:0,waitForSpeech:false,spaceBrake:${brake},parking:'${parking}',loopsBeforeParking:1});
+  NarbeScanManager.updateSettings({autoScan:${auto},scanSpeedIndex:0,inputSensitivityIndex:0,waitForSpeech:false,spaceBrake:${brake},parking:'${parking}',loopsBeforeParking:1});
   NarbeVoiceManager.updateSettings({ttsEnabled:false});
   localStorage.setItem('deadsignal.settings.v1',JSON.stringify({version:1,graphicsEnabled:false}));
   </script><iframe title="Dead Signal" src="/" style="width:100%;height:90vh"></iframe></body></html>`}));
@@ -53,4 +53,30 @@ test('Hub blank step with parking and brake off never selects; Space is not a se
   await expect.poll(async()=>(await state()).id,{timeout:20000,intervals:[50]}).toBe(null);
   await page.keyboard.press('Enter');
   expect(await state()).toMatchObject({parked:false,screen:'title'});
+});
+
+test('Hub step mode reverses on held Space and consumes release',async({page})=>{
+  const {state,child}=await fixture(page,'off',false,false);
+  await expect.poll(state).toMatchObject({id:null});
+  const ids=await child.evaluate(()=> (window as any).__deadsignal.scanner.items().map((e:HTMLElement)=>e.dataset.id));
+  await page.keyboard.down('Space');
+  await expect.poll(async()=>(await state()).id).toBe(ids.at(-1));
+  await page.keyboard.up('Space');
+  expect((await state()).id).toBe(ids.at(-1));
+  await page.waitForTimeout(150);
+  await page.keyboard.press('Space');
+  await expect.poll(state).toMatchObject({id:null,screen:'title'});
+});
+test('Hub cancellation consumes pending select without activation',async({page})=>{
+  const {state,child}=await fixture(page,'off',false,false);
+  await page.keyboard.press('Space');
+  await expect.poll(async()=>!!(await state()).id).toBe(true);
+  await page.waitForTimeout(150);
+  await page.keyboard.down('Enter');
+  await child.evaluate(()=>window.dispatchEvent(new Event('narbe-input-cancelled')));
+  await page.keyboard.up('Enter');
+  expect((await state()).screen).toBe('title');
+  await page.waitForTimeout(150);
+  await page.keyboard.press('Space');
+  expect((await state()).screen).toBe('title');
 });
