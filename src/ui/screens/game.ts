@@ -5,7 +5,7 @@ import { PERKS, TRAITS } from '../../content/crew';
 import { SECTORS, nodeName } from '../../content/sectors';
 import { CAMPAIGN, CAMPAIGN_CLUES, ENDING_VARIANTS, FINALE_ID } from '../../content/campaign';
 import { RADIO_GLOSSARY } from '../../content/narrative';
-import { TUTORIAL_OPENER, DEPARTURE } from '../../content/narrativeCrew';
+import { TUTORIAL_OPENER, DEPARTURE, TALK_KINDS, TALK_TITLES } from '../../content/narrativeCrew';
 import { openingLines, lineText, nextTalk } from '../../engine/narrative';
 import { boxes, defeatLines, encounterLines, epilogue, finaleComment } from '../narrativeView';
 import { allHazards, freePower, maxPowerFor, living, reactorCapacity, powerUsed, shieldCap, systemWorking } from '../../engine/core';
@@ -347,10 +347,11 @@ function bridgeScreen(app: App): ScreenView {
   const s = session!.state;
   const node = SECTORS[s.sectorId].nodes[s.nodeId];
   const al = alerts(s);
+  const readyTalks = s.crew.filter(c => !session!.problem({ type: 'TALK', crewId: c.id }));
   const menu: MenuNode[] = [
     action('br-nav', 'Navigate', () => setView(app, 'nav'), { description: `Choose the next jump. ${node.edges.length} route${node.edges.length === 1 ? '' : 's'} from here.` }),
     action('br-ship', 'Ship', () => setView(app, 'ship'), { description: 'Power, repairs, systems.' }),
-    action('br-crew', 'Crew', () => setView(app, 'crew'), { description: 'Stations, treatment, rest, level-ups.' }),
+    action('br-crew', 'Crew', () => setView(app, 'crew'), { description: readyTalks.length ? `${readyTalks.length} crew conversation${readyTalks.length === 1 ? '' : 's'} ready. Stations, treatment and rest.` : 'Stations, treatment, rest, level-ups.' }),
     action('br-journal', 'Journal', () => setView(app, 'journal'), { description: 'Objective, clues, factions, full log.' }),
   ];
   if(s.director)menu.unshift(action('br-mission','Mission computer',()=>setView(app,'mission')));
@@ -600,13 +601,13 @@ function crewScreen(app: App): ScreenView {
       if (session!.dispatch({ type: 'TALK', crewId: c.id })) {
         app.go(() => ({
           id: 'crew-talk', title: c.name, backdrop: 'deep_space',
-          body: `<section class="crew-conversation">${img(c.portrait, c.name, 'crew-conversation-portrait')}<div class="crew-words">${boxes(session!.state, talk.lines)}</div></section><p class="crew-reading-hint">Read mission / status for the complete conversation.</p>`,
+          body: `<section class="crew-conversation">${img(c.portrait, c.name, 'crew-conversation-portrait')}<div class="crew-words"><h2 class="h-small">${esc(TALK_TITLES[TALK_KINDS[talk.index]])}</h2>${boxes(session!.state, talk.lines)}</div></section><p class="crew-reading-hint">Read mission / status for the complete conversation.</p>`,
           menu: [action('talk-continue', 'Continue', () => setView(app, 'crew'))],
         }));
       }
-    }, { enabled: !talkP, disabledReason: talkP ?? undefined }));
+    }, { enabled: !talkP, disabledReason: talkP ?? undefined, description: TALK_TITLES[TALK_KINDS[talk.index]] }));
     if (c.pendingLevelUps) items.push(levelUpGroup(app, c.id));
-    return group(`cr-${c.id}`, `${c.name} — ${c.status === 'down' ? 'INCAPACITATED' : `HP ${c.hp}/${c.hpMax}`}${c.pendingLevelUps ? ', level-up ready' : ''}`, items, `${c.role}. ${c.station ? SYSTEM_NAMES[c.station] : 'Standby'}. ${gearLine(s, c)}`);
+    return group(`cr-${c.id}`, `${c.name} — ${c.status === 'down' ? 'INCAPACITATED' : `HP ${c.hp}/${c.hpMax}`}${c.pendingLevelUps ? ', level-up ready' : ''}`, items, `${c.role}. ${c.station ? SYSTEM_NAMES[c.station] : 'Standby'}. ${gearLine(s, c)}${talk && !talkP ? ' Conversation ready.' : ''}`);
   });
   if (s.phase === 'bridge') {
     const n = availableStories(s).length;
