@@ -24,22 +24,22 @@ Dead Signal is an unofficial fan game set in **Ad Astra Per Aspera** (AAPA), a s
 
 The first launch scans automatically, and both Space and Enter select. Optional extras: arrow keys move, Escape goes back. Neither is ever required. Settings cover scan speed, first-item pause, repeat-press filter (0–1000 ms), speech, text size (18/22/26 px), high contrast and reduced motion. Settings are stored on this device.
 
-## Hub accessibility acceptance (DS-A01–A06)
+## Hub accessibility acceptance (DS-A01–A13)
 
-Reviewed [Benny's accessibility guide](https://github.com/NARBEHOUSE/Narbehouse.github.io/blob/main/bennyshub/ACCESSIBILITY.md), blob e879152ad11b56f7c6082027cd94a0e42d5645ab. The controls table above describes standalone play. In a same-origin Hub frame, the shared managers supply the access preferences: Enter selects in Auto Scan; Space is the brake when enabled. Two-switch mode uses Space/Enter. Separate-origin hosting does not inherit Hub storage.
+Reviewed [Benny's accessibility guide](https://github.com/NARBEHOUSE/Narbehouse.github.io/blob/main/bennyshub/ACCESSIBILITY.md), blob e879152ad11b56f7c6082027cd94a0e42d5645ab. The controls table above describes standalone play. In a same-origin Hub frame, shared managers supply access preferences: Enter selects in Auto Scan; Space is the brake when enabled. Two-switch mode uses Space/Enter. Separate-origin hosting does not inherit Hub storage.
 
 | Area | Evidence / remaining work |
 | --- | --- |
-| Switch input and preferences | DS-A01–02, PRs #153–154; standalone and same-origin fixture CI. Local key remapping and duplicate debounce still need review for Hub mode. |
-| Choice scanner | DS-A03, PR #155; blank, brake and parking regression. DS-A06 requests parked entry explicitly and keeps status DOM stable. Nested groups, held reverse scan and cancellation still need targeted verification. |
-| Speech | DS-A04, PR #156; simulated speech completion/interruption. Communication-speaker routing and actual output unverified. |
-| Confirmations | DS-A05, PR #157; direct journal and reversible gear assignment, resource and destructive safeguards retained. |
-| Exit | DS-A06 adds confirmed title-to-Hub message; actual host integration unverified. |
+| Switch input and preferences | DS-A01–02 and A07, PRs #153–154, #159: simulated same-origin preferences, reverse scanning, input cancellation. A13 restricts local settings to supported Hub values; standalone remapping stays separate. |
+| Choice scanner | A03, A06, A12, PRs #155, #158, #164: blank, brake, parking and parent focus regression. Exhaustive navigation and nested row-local scan policy remain to be verified. |
+| Speech | A04, A08, PRs #156, #160: simulated speech completion/interruption and emergency speaker routing. Real speaker output and manual navigation during Help need testing. |
+| Confirmations | A05, PR #157: direct journal and reversible gear assignment; resource and destructive safeguards retained. |
+| Exit | A06 adds confirmed title-to-Hub message; actual host integration unverified. |
 | Layout | Existing responsive and fixed-page browser regressions. Device-specific visual accessibility unverified. |
-| Difficulty | Relaxed difficulty adds emergency hull, crew, critical-system and fuel recovery (DS-A10); full campaign playthrough remains to be verified. |
-| Shared graphics/audio | Local graphics toggle and audio settings exist; Hub graphics-quality and communication audio integration remain outstanding. |
+| Difficulty | A10–11, PRs #162–163: emergency hull, crew, critical-system, repair and fuel recovery. Full campaign completion still needs testing. |
+| Graphics | A09, PR #161: shared quality resolver and three renderer profiles. Actual live inheritance, resize budget, first-launch readiness and target-device performance need dedicated validation. |
 
-This is a partial acceptance record, not certification. Physical switch playthrough, iOS Switch Control, actual host embedding, and full device-specific checks remain outstanding.
+This is a partial acceptance record, not certification. Physical one- and two-switch playthroughs, iOS Switch Control, actual host embedding, and full device-specific checks remain outstanding.
 
 ## Relaxed difficulty
 
