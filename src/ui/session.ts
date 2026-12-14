@@ -1,4 +1,5 @@
 /** Connects the pure engine to the app: dispatch, save after every action, announce. */
+import { SECTORS } from '../content/sectors';
 import { actionProblem, newGame, resolve, type NewGameOptions } from '../engine/game';
 import { combatVisualSnapshot } from '../engine/combat';
 import type { CombatReplayPayload } from './presentation3d';
@@ -67,6 +68,10 @@ export class Session {
     if (this.state.clues.length > before.clues.length) cue('signal_found');
     if (!before.result && this.state.result) cue(this.state.result.outcome === 'victory' ? 'victory' : 'defeat');
     else if (before.combat && !this.state.combat && this.state.stats.enemiesDefeated > before.stats.enemiesDefeated) cue('victory');
+    if (!opts.quiet && (a.type === 'JUMP' || a.type === 'NEXT_SECTOR') && !this.state.result && (before.nodeId !== this.state.nodeId || before.sectorId !== this.state.sectorId)) {
+      const destination = SECTORS[this.state.sectorId].nodes[this.state.nodeId];
+      this.app.announce(`Arriving at ${destination.name}. ${destination.scan}`);
+    }
     if (!opts.quiet && lines.length) this.app.announce(lines.join(' '));
     return true;
   }
