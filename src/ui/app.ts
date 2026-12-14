@@ -542,6 +542,7 @@ export class App {
   }
 
   private readerControls(view: ScreenView): MenuNode[] {
+    const story = view.id === 'opening' || view.id.startsWith('game-enc-');
     return [
       action('__reader-previous', 'Previous page', () => this.changeTextPage(-1), {
         enabled: this.displayMode !== 'scene' && this.textPage > 0,
@@ -552,7 +553,9 @@ export class App {
           enabled: this.displayMode !== 'scene' && this.textPage < this.textPages - 1,
           disabledReason: 'Last page.',
         }),
-      action('__reader-log', 'Mission text', () => this.changeDisplay('log')),
+      story && this.displayMode === 'log'
+        ? action('__reader-repeat', 'Read page aloud', () => this.readStoryPage())
+        : action('__reader-log', story ? 'Story text' : 'Mission text', () => this.changeDisplay('log')),
       ...(view.status ? [action('__reader-status', 'Ship status', () => this.changeDisplay('status'))] : []),
       ...(view.presentation3d ? [action('__reader-scene', '3D view', () => this.changeDisplay('scene'))] : []),
       action('__reader-close', 'Back to actions', () => this.closeReader()),
@@ -596,6 +599,12 @@ export class App {
     this.announce(mode === 'scene' ? 'Three dimensional view.' :
       mode === 'status' ? `Ship status, page ${this.textPage + 1} of ${this.textPages}.` :
         `Mission text, page ${this.textPage + 1} of ${this.textPages}.`);
+  }
+
+  private readStoryPage(): void {
+    const page = this.els.body.querySelector('.reader-sheet');
+    const text = page?.textContent?.trim();
+    if (text) this.announce(text);
   }
 
   private changeTextPage(direction: -1 | 1): void {
@@ -705,7 +714,7 @@ export class App {
     }
     if (!this.readerActive && this.currentView?.body) {
       html += '<button type="button" class="act act-system act-small" data-id="__reader-open" data-scan>' +
-        '<span class="act-text"><span class="act-label">' + (this.currentView?.id === 'settings' ? 'Read all settings' : this.currentView?.id === 'inputtest' ? 'Read switch test log' : this.currentView?.id === 'game-journal' ? 'Read full journal' : this.currentView?.id.startsWith('game-enc-') ? 'Read scene and choices' : 'Read mission / status') + '</span></span></button>';
+        '<span class="act-text"><span class="act-label">' + (this.currentView?.id === 'settings' ? 'Read all settings' : this.currentView?.id === 'inputtest' ? 'Read switch test log' : this.currentView?.id === 'game-journal' ? 'Read full journal' : this.currentView?.id === 'opening' ? 'Read opening story' : this.currentView?.id.startsWith('game-enc-') ? 'Read scene and choices' : 'Read mission / status') + '</span></span></button>';
     }
     if (s.inputMode === 'one') {
       if (sc.paused) {
