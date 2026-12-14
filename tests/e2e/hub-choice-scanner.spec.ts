@@ -98,3 +98,23 @@ test('Hub Back restores the parent group without parking again',async({page})=>{
   await activate('__back');
   await expect.poll(state).toMatchObject({id:'set-g-display',parked:false,screen:'settings'});
 });
+
+test('Hub settings expose only supported input controls',async({page})=>{
+  const {child}=await fixture(page,'off',false,false);
+  const menu=async(id:string)=>child.evaluate(id=>{
+    const a=(window as any).__deadsignal;
+    const el=a.scanner.items().find((e:HTMLElement)=>e.dataset.id===id);
+    if(!el)throw Error('Missing choice '+id);
+    a.activateEl(el);
+  },id);
+  const ids=()=>child.evaluate(()=>Array.from(document.querySelectorAll('#menu [data-id]')).map(e=>e.getAttribute('data-id')));
+  await menu('title-settings');
+  await menu('set-g-controls');
+  expect(await ids()).toContain('set-test');
+  expect(await ids()).not.toContain('set-add-one');
+  await menu('__back');
+  await menu('set-g-timing');
+  expect(await ids()).toContain('set-hub-sensitivity');
+  expect(await ids()).not.toContain('set-firstDwellMs-up');
+  expect(await ids()).not.toContain('set-twoSwitchAutoAdvance');
+});
