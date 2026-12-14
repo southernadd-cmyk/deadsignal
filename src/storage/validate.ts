@@ -66,7 +66,7 @@ function uniqueIds<T extends string>(v: unknown, allowed: readonly T[], path: st
 }
 
 const PHASES = ['bridge', 'encounter', 'combat', 'ended'] as const;
-const DIFFS = ['story', 'standard', 'hard'] as const;
+const DIFFS = ['relaxed', 'story', 'standard', 'hard'] as const;
 const TONES = ['info', 'good', 'bad', 'warn'] as const;
 const CLUES = ['relay_log', 'echo_map', 'crew_manifest', 'source_key'] as const;
 const STATUS = ['ok', 'down', 'dead'] as const;
