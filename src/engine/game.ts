@@ -339,7 +339,7 @@ function apply(s: GameState, a: GameAction, events: GameEvent[], rng: Rng): stri
         changeIntegrity(s, events, a.system, 1);
         log(s, events, critical
           ? `Emergency patch on the destroyed ${SYSTEM_NAMES[a.system]} with no spare parts (+1). Power must be restored manually.`
-          : `Field patch on ${SYSTEM_NAMES[a.system]} with no spare parts (+1, once per stop). Power must be restored manually.`, 'good');
+          : `Field patch on ${SYSTEM_NAMES[a.system]} with no spare parts (+1${s.difficulty==='relaxed'?'':', once per stop'}). Power must be restored manually.`, 'good');
         return null;
       }
       const eng = bestCrew(s, 'engineering');
