@@ -104,6 +104,7 @@ export class App {
   private screenId = '';
   private menuPath: string[] = [];
   private menuPage = 0;
+  private parentMenuPages: number[] = [];
   private preferFocus: string | null = null;
   private entryMap = new Map<string, MenuEntry>();
   private modals: Modal[] = [];
@@ -380,6 +381,7 @@ export class App {
   /** Return to the top level of the current menu (e.g. after queueing a combat order). */
   resetMenu(focus: string | null): void {
     this.menuPath = [];
+    this.parentMenuPages = [];
     this.menuPage = 0;
     this.preferFocus = focus;
   }
@@ -422,6 +424,7 @@ export class App {
       if (view.id !== 'game-pause') delete this.ui.helpNotice;
       this.screenId = view.id;
       this.menuPath = [];
+      this.parentMenuPages = [];
       this.menuPage = 0;
       this.readerActive = false;
       this.displayMode = this.defaultDisplay(view);
@@ -511,6 +514,7 @@ export class App {
       this.menuPath, this.menuPage, cap, this.readerActive ? 'READING STATION' : view.menuTitle ?? 'Actions');
     const pathChanged = level.path.length !== this.menuPath.length;
     this.menuPath = level.path;
+    this.parentMenuPages.length = Math.min(this.parentMenuPages.length,level.path.length);
     this.menuPage = level.page;
     this.els.menuTitle.textContent = level.title ?? 'Actions';
     this.entryMap = new Map();
@@ -794,7 +798,7 @@ export class App {
 
   private backLevel(): void {
     const from = this.menuPath.pop();
-    this.menuPage = 0;
+    this.menuPage = this.parentMenuPages.pop() ?? 0;
     this.preferFocus = from ?? null;
     this.render();
   }
@@ -859,6 +863,7 @@ export class App {
     }
     if (entry.kind === 'group') {
       if (inModal) return;
+      this.parentMenuPages.push(this.menuPage);
       this.menuPath.push(entry.id);
       this.menuPage = 0;
       this.render();
