@@ -418,9 +418,9 @@ function applyOrder(s: GameState, o: Order, ctx: RoundCtx, events: GameEvent[]):
         c.patchUsed = true;
         amount = 1;
         log(s, events, `${cr.name} patches ${SYSTEM_NAMES[o.system]} without parts (once per encounter).`);
-      } else if (emergency) {
+      } else if (emergency || s.difficulty==='relaxed') {
         amount = 1;
-        log(s, events, `${cr.name} makes an emergency reactor repair.`);
+        log(s, events, `${cr.name} makes an emergency ${SYSTEM_NAMES[o.system]} repair.`);
       } else return 'No spare parts left and the one patch this encounter is used.';
       ctx.usedCrew.add(cr.id);
       changeIntegrity(s, events, o.system, amount);
@@ -882,7 +882,10 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
   // checkDefeat() clears s.combat; emit the terminal visual before that happens.
   if (s.difficulty !== 'relaxed' && s.ship.hull <= 0) visual(s, events, 'destroy', 'player', 'Wayfarer destroyed.', { status: { player: 'destroyed' } });
   else if (s.difficulty !== 'relaxed' && !conscious(s).length) visual(s, events, 'message', 'player', 'Combat ended: all crew incapacitated.');
+  const hullBeforeRecovery=s.ship.hull;
   if (checkDefeat(s, events)) return null;
+  if(s.difficulty==='relaxed' && s.ship.hull>hullBeforeRecovery)
+    visual(s,events,'repair','player','Relaxed mode emergency hull repair.');
 
   if (enemyFled) {
     visual(s, events, 'retreat', 'enemy', `${c.enemy.name} escapes.`, { status: { enemy: 'retreated' } });
