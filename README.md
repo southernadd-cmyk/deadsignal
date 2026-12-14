@@ -36,10 +36,14 @@ Reviewed [Benny's accessibility guide](https://github.com/NARBEHOUSE/Narbehouse.
 | Confirmations | DS-A05, PR #157; direct journal and reversible gear assignment, resource and destructive safeguards retained. |
 | Exit | DS-A06 adds confirmed title-to-Hub message; actual host integration unverified. |
 | Layout | Existing responsive and fixed-page browser regressions. Device-specific visual accessibility unverified. |
-| Difficulty | Story mode reduces pressure but is not a no-fail mode; no-fail design remains separate work. |
+| Difficulty | Relaxed difficulty adds emergency hull, crew, critical-system and fuel recovery (DS-A10); full campaign playthrough remains to be verified. |
 | Shared graphics/audio | Local graphics toggle and audio settings exist; Hub graphics-quality and communication audio integration remain outstanding. |
 
 This is a partial acceptance record, not certification. Physical switch playthrough, iOS Switch Control, actual host embedding, and full device-specific checks remain outstanding.
+
+## Relaxed difficulty
+
+Choose Relaxed when launching an expedition. It uses Story difficulty's starting supplies and damage reduction, adds emergency treatment instead of permanent crew death, restores the hull and crew when defeat would otherwise occur, and provides critical-system repair and fuel when necessary on the bridge. Decisions, combat and story endings remain meaningful. Standard, Story and Hard retain their existing rules. Relaxed is not a guarantee of every narrative outcome; complete campaign playtesting is pending.
 
 ## What's playable
 
