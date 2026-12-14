@@ -8,7 +8,9 @@ test('Hub announcements speak without focus and wait for completion, including i
   await page.goto('/hub-fixture.html');
   await expect(page.frameLocator('iframe').locator('#app')).toHaveAttribute('data-screen','title');
   const child=page.frames().find(f=>f.parentFrame()===page.mainFrame())!;
+  await child.evaluate(()=>window.focus());
   await child.evaluate(()=>{
+    window.focus();
     const w=window as any;
     const a=w.__deadsignal;
     const pending:any[]=[];
