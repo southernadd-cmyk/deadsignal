@@ -249,7 +249,8 @@ test.describe('DS02–DS04 vertical slice, switch only', () => {
 });
 
 test('Story reader is switch accessible and does not advance the expedition', async ({page}) => {
-  await seedSettings(page,{speechEnabled:false});
+  await page.setViewportSize({width:1440,height:900});
+  await seedSettings(page,{speechEnabled:false,textSize:18});
   await page.goto('./');
   await twoSwitch(page,'title-new');
   await twoSwitch(page,'launch-mode');
@@ -270,7 +271,13 @@ test('Story reader is switch accessible and does not advance the expedition', as
   expect(storyText.length).toBeGreaterThan(0);
   await expect(page.locator('#live')).toContainText(storyText);
   await twoSwitch(page,'__reader-repeat');
+  await expect(page.locator('#live')).toContainText(storyText);
   await expect(page.locator('.reader-sheet')).toBeVisible();
+  await test.info().attach('story-reader-desktop',{body:await page.screenshot(),contentType:'image/png'});
+  await page.setViewportSize({width:390,height:844});
+  await expect(page.locator('.reader-sheet')).toBeVisible();
+  expect(await page.locator('.reader-sheet').evaluate(el=>el.scrollHeight<=el.clientHeight+2 && el.scrollWidth<=el.clientWidth+2)).toBe(true);
+  await test.info().attach('story-reader-mobile',{body:await page.screenshot(),contentType:'image/png'});
   await twoSwitch(page,'__reader-close');
   await expect(h1(page)).toHaveText('Wreck of the Kestrel');
   expect(await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'))).toBe(saved);
