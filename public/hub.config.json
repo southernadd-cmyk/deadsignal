@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "deadsignal",
+  "title": "Dead Signal",
+  "description": "Explore deep space, manage your ship and make tactical decisions in a turn-based adventure.",
+  "version": "1.0",
+  "launchPath": "./",
+  "standalone": true,
+  "hubs": {
+    "switch": true,
+    "benny": true
+  }
+}
