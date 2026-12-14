@@ -1,4 +1,5 @@
 /** Connects the pure engine to the app: dispatch, save after every action, announce. */
+import { publishAchievements } from './hub-achievements';
 import { SECTORS } from '../content/sectors';
 import { actionProblem, newGame, resolve, type NewGameOptions } from '../engine/game';
 import { combatVisualSnapshot } from '../engine/combat';
@@ -43,6 +44,7 @@ export class Session {
     }
     this.state = res.state;
     this.persist();
+    publishAchievements(before, this.state, a);
     // Capture the one committed resolution; never re-run combat to animate it.
     if (a.type === 'COMMIT' && initial && before.combat && this.app.settings.graphicsEnabled) {
       const cues = res.events.flatMap(e => e.kind === 'visual' && e.visual ? [e.visual] : []);
