@@ -54,7 +54,7 @@ export type TraitId =
 export type PerkId = 'efficient_repairs' | 'shield_specialist' | 'field_medic' | 'negotiator' | 'navigator' | 'steady_aim';
 export type FactionId = 'authority' | 'haulers' | 'choir';
 export type ClueId = 'relay_log' | 'echo_map' | 'crew_manifest' | 'source_key';
-export type Difficulty = 'story' | 'standard' | 'hard';
+export type Difficulty = 'relaxed' | 'story' | 'standard' | 'hard';
 export type EndingId = 'restore' | 'isolate' | 'destroy';
 
 export interface SystemState {
