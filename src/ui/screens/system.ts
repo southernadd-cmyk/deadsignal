@@ -296,19 +296,19 @@ export function settingsScreen(back: ScreenFn, backLabel = 'Back'): ScreenFn {
         ),
         group('set-g-controls', 'Switches and keys', [
           action('set-test', 'Test my switches', () => app.go(inputTestScreen(screen))),
-          action('set-add-one', 'Add a one-switch key', capture('one')),
+          ...(!app.hubIntegrated ? [action('set-add-one', 'Add a one-switch key', capture('one')),
           action('set-add-next', 'Add a key for Next (two-switch)', capture('next')),
           action('set-add-select', 'Add a key for Select (two-switch)', capture('select')),
           action('set-reset-keys', 'Reset keys to defaults', () => {
             app.updateSettings({ oneSwitchKeys: [...DEFAULT_ONE_KEYS], nextKeys: [...DEFAULT_NEXT_KEYS], selectKeys: [...DEFAULT_SELECT_KEYS] });
             app.announce('Keys reset: Space or Enter for one switch; Space for Next and Enter for Select.');
-          }, { confirm: { title: 'Reset keys?', body: 'All added keys will be removed. One switch: Space or Enter. Two switches: Space = Next, Enter = Select.', confirmLabel: 'Reset keys' } }),
-        ], 'Test, add or reset switch keys.'),
+          }, { confirm: { title: 'Reset keys?', body: 'All added keys will be removed. One switch: Space or Enter. Two switches: Space = Next, Enter = Select.', confirmLabel: 'Reset keys' } })] : []),
+        ], app.hubIntegrated ? 'Test your switches. Key mapping is managed by the Hub.' : 'Test, add or reset switch keys.'),
         group('set-g-timing', 'Scanning and timing', [
-          ...stepper('scanIntervalMs', 'scan', SCAN_MIN, SCAN_MAX, SCAN_STEP, secs, 'Slower scanning', 'Faster scanning'),
-          ...stepper('firstDwellMs', 'first item', SCAN_MIN, SCAN_MAX, SCAN_STEP, secs, 'Longer first-item pause', 'Shorter first-item pause'),
+          ...stepper('scanIntervalMs', 'scan', app.hubIntegrated?1000:SCAN_MIN, app.hubIntegrated?5000:SCAN_MAX, app.hubIntegrated?1000:SCAN_STEP, secs, 'Slower scanning', 'Faster scanning'),
+          ...(app.hubIntegrated ? [action('set-hub-sensitivity', `Input sensitivity: ${s.debounceMs} ms (change)`,()=>{const levels=[50,100,200,300];const next=levels[(levels.indexOf(s.debounceMs)+1)%levels.length];set({debounceMs:next},`Input sensitivity ${next} milliseconds.`);})] : [...stepper('firstDwellMs', 'first item', SCAN_MIN, SCAN_MAX, SCAN_STEP, secs, 'Longer first-item pause', 'Shorter first-item pause'),
           ...stepper('debounceMs', 'ignore window', DEBOUNCE_MIN, DEBOUNCE_MAX, DEBOUNCE_STEP, (v) => `${v} ms`, 'Ignore repeats for longer', 'Ignore repeats for less time'),
-          toggle('twoSwitchAutoAdvance', 'Two-switch auto-advance'),
+          toggle('twoSwitchAutoAdvance', 'Two-switch auto-advance')]),
         ], 'Scan speed, first-item pause, repeat filtering.'),
         group('set-g-speech', 'Speech and sound', [
           toggle('speechEnabled', 'Speech', {
@@ -316,7 +316,7 @@ export function settingsScreen(back: ScreenFn, backLabel = 'Back'): ScreenFn {
             disabledReason: 'Speech is not available in this browser.',
           }),
           toggle('speakDescriptions', 'Read costs and details aloud'),
-          toggle('holdScanForSpeech', 'Wait for speech before moving on'),
+          ...(!app.hubIntegrated?[toggle('holdScanForSpeech', 'Wait for speech before moving on')]:[]),
           toggle('crewVoice', 'Announce crew voice lines'),
           action('set-rate', `Speech rate: ${s.speechRate.toFixed(1)}× (change)`, () => {
             const order = [0.7, 1, 1.3, 1.6];
