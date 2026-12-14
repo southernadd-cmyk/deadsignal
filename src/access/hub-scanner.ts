@@ -105,10 +105,11 @@ export class HubScanner {
       });
     }
     const restore=this.restore;this.restore=null;
-    const preferred=restore??(!opts.reset?opts.prefer:null);
+    const preferred=restore??opts.prefer??null;
+    const validRestore=preferred!==null && ids.includes(preferred)?preferred:null;
     this.ids=ids;
     if(opts.reset||changed||preferred!==null&&preferred!==undefined){
-      this.controller.open(items,{restoreId:preferred??null,startParked:this.autoScan && hub().NarbeScanManager!.getSettings().parking!=='off'});
+      this.controller.open(items,{restoreId:validRestore,startParked:validRestore===null && this.autoScan && hub().NarbeScanManager!.getSettings().parking!=='off'});
     }else this.controller.setItems(items);
     this.syncHold();
   }
