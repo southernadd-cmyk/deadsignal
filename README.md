@@ -24,6 +24,23 @@ Dead Signal is an unofficial fan game set in **Ad Astra Per Aspera** (AAPA), a s
 
 The first launch scans automatically, and both Space and Enter select. Optional extras: arrow keys move, Escape goes back. Neither is ever required. Settings cover scan speed, first-item pause, repeat-press filter (0–1000 ms), speech, text size (18/22/26 px), high contrast and reduced motion. Settings are stored on this device.
 
+## Hub accessibility acceptance (DS-A01–A06)
+
+Reviewed [Benny's accessibility guide](https://github.com/NARBEHOUSE/Narbehouse.github.io/blob/main/bennyshub/ACCESSIBILITY.md), blob e879152ad11b56f7c6082027cd94a0e42d5645ab. The controls table above describes standalone play. In a same-origin Hub frame, the shared managers supply the access preferences: Enter selects in Auto Scan; Space is the brake when enabled. Two-switch mode uses Space/Enter. Separate-origin hosting does not inherit Hub storage.
+
+| Area | Evidence / remaining work |
+| --- | --- |
+| Switch input and preferences | DS-A01–02, PRs #153–154; standalone and same-origin fixture CI. Local key remapping and duplicate debounce still need review for Hub mode. |
+| Choice scanner | DS-A03, PR #155; blank, brake and parking regression. DS-A06 requests parked entry explicitly and keeps status DOM stable. Nested groups, held reverse scan and cancellation still need targeted verification. |
+| Speech | DS-A04, PR #156; simulated speech completion/interruption. Communication-speaker routing and actual output unverified. |
+| Confirmations | DS-A05, PR #157; direct journal and reversible gear assignment, resource and destructive safeguards retained. |
+| Exit | DS-A06 adds confirmed title-to-Hub message; actual host integration unverified. |
+| Layout | Existing responsive and fixed-page browser regressions. Device-specific visual accessibility unverified. |
+| Difficulty | Story mode reduces pressure but is not a no-fail mode; no-fail design remains separate work. |
+| Shared graphics/audio | Local graphics toggle and audio settings exist; Hub graphics-quality and communication audio integration remain outstanding. |
+
+This is a partial acceptance record, not certification. Physical switch playthrough, iOS Switch Control, actual host embedding, and full device-specific checks remain outstanding.
+
 ## What's playable
 
 The vertical slice: one handcrafted sector (The Drift), 6 jumps from Cinder Station to Relay Kappa-7. It has salvage, a rescue-or-strip dilemma, a signal anomaly, a mandatory raider fight (retreat allowed), a repair dock with trading and recruiting, and a final relay with three endings unlocked by clues. Also: crew stations, XP and level-ups, power management, repairs, autosave after every decision, and a debrief.

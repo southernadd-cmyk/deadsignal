@@ -745,7 +745,7 @@ export class App {
         '<span class="act-text"><span class="act-label">' + (this.currentView?.id === 'settings' ? 'Read all settings' : this.currentView?.id === 'inputtest' ? 'Read switch test log' : this.currentView?.id === 'game-journal' ? 'Read full journal' : this.currentView?.id === 'opening' ? 'Read opening story' : this.currentView?.id.startsWith('game-enc-') ? 'Read scene and choices' : 'Read mission / status') + '</span></span></button>';
     }
     if (s.inputMode === 'one') {
-      if(sc instanceof HubScanner && (sc.parked||sc.braked)) html += '<p class="scan-paused" role="status">'+(sc.parked?'Parked. Press Enter to start scanning.':'Scan braked. Press Space to resume.')+'</p>';
+      if(sc instanceof HubScanner) html += '<p class="scan-paused" data-hub-park-status role="status" hidden></p>';
       if (sc.paused) {
         html += `<p class="scan-paused" role="status">Scanning paused. Press your switch to resume.</p>`;
       } else {
@@ -764,6 +764,8 @@ export class App {
       this.els.scanbar.innerHTML = html;
       if (hadFocus) this.scanner.refresh();
     }
+    const parkStatus=this.els.scanbar.querySelector<HTMLElement>('[data-hub-park-status]');
+    if(parkStatus && sc instanceof HubScanner){parkStatus.hidden=!sc.parked;const message=sc.parked?'Parked. Press Enter to start scanning.':'';if(parkStatus.textContent!==message)parkStatus.textContent=message;}
   }
 
   // ---------------------------------------------------------------- activation
