@@ -118,6 +118,7 @@ export class HubScanner {
     if(suspended!==this.suspended){this.controller?.setSuspended(suspended);this.suspended=suspended;}
     this.controller?.setInputHeld(this.holds.has('input'));
   }
+  cancelInput():void {this.controller?.setSuspended(true);this.suspended=true;this.holds.delete('input');this.syncHold();}
   brakePress():boolean {return this.controller?.brakePress()??false;}
   brakeRelease():boolean {return this.controller?.brakeRelease()??false;}
   stop():void {this.setPaused(true);}

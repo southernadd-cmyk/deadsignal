@@ -21,7 +21,7 @@ export class PressFilter {
   private held = new Set<string>();
   private lastAccepted = -Infinity;
 
-  constructor(private settings: () => Settings) {}
+  constructor(private settings: () => Settings, private sharedGuard = false) {}
 
   commandFor(code: string): SwitchCommand | null {
     const s = this.settings();
@@ -37,7 +37,7 @@ export class PressFilter {
     if (repeat) return { accepted: false, command, reason: 'repeat' };
     if (this.held.has(code)) return { accepted: false, command, reason: 'held' };
     this.held.add(code);
-    if (now - this.lastAccepted < this.settings().debounceMs) {
+    if (!this.sharedGuard && now - this.lastAccepted < this.settings().debounceMs) {
       return { accepted: false, command, reason: 'debounce' };
     }
     this.lastAccepted = now;
@@ -58,6 +58,9 @@ export interface InputHandlers {
   onCommand(cmd: SwitchCommand, code: string): void;
   onBrake?(down: boolean): boolean;
   hubSpace?(): boolean;
+  sharedGuard?: boolean;
+  onCancel?(): void;
+  onReverse?(): void;
   /** Freeze scan on an accepted press until release (long holds must not retarget). */
   onInputHold?(holding: boolean): void;
   /** Every raw press, accepted or not (used by the input test screen). */
@@ -85,23 +88,30 @@ export class InputController {
   readonly filter: PressFilter;
   private suppressUp = new Set<string>();
   private brakeHeld=false;
+  private reverseTimer: ReturnType<typeof setTimeout> | null = null;
+  private reversed = false;
+  private clearReverse(): void { if(this.reverseTimer!==null)clearTimeout(this.reverseTimer);this.reverseTimer=null; }
   private pending = new Map<string, SwitchCommand>();
 
   constructor(
-    settings: () => Settings,
+    private settings: () => Settings,
     private handlers: InputHandlers,
     target: Window = window,
   ) {
-    this.filter = new PressFilter(settings);
+    this.filter = new PressFilter(settings, handlers.sharedGuard);
     target.addEventListener('keydown', this.onKeyDown, true);
     target.addEventListener('keyup', this.onKeyUp, true);
-    target.addEventListener('blur', () => {
+    const cancel = () => {
+      this.clearReverse();this.reversed=false;
+      this.handlers.onCancel?.();
       this.filter.reset();
       this.brakeHeld=false;
       this.pending.clear();
       this.suppressUp.clear();
       this.handlers.onInputHold?.(false);
-    });
+    };
+    target.addEventListener('blur',cancel);
+    target.addEventListener('narbe-input-cancelled',cancel);
   }
 
   setCapture(fn: ((code: string) => void) | null): void {
@@ -140,6 +150,11 @@ export class InputController {
         // an action until release. Freeze the scan on the chosen target.
         this.pending.set(code, res.command);
         this.handlers.onInputHold?.(true);
+        if(code==='Space' && res.command==='next' && this.handlers.sharedGuard){
+          this.clearReverse();this.reversed=false;
+          const reverse=()=>{if(!this.pending.has(code))return;this.reversed=true;this.handlers.onReverse?.();this.reverseTimer=setTimeout(reverse,this.settings().scanIntervalMs);};
+          this.reverseTimer=setTimeout(reverse,600);
+        }
       }
       return;
     }
@@ -163,7 +178,9 @@ export class InputController {
     const command = this.pending.get(code);
     if (command) {
       this.pending.delete(code);
-      this.handlers.onCommand(command, code);
+      const skip=code==='Space' && this.reversed;
+      if(code==='Space'){this.clearReverse();this.reversed=false;}
+      if(!skip)this.handlers.onCommand(command, code);
       if (!this.pending.size) this.handlers.onInputHold?.(false);
     }
     if (this.suppressUp.has(code)) {
