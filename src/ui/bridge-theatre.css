@@ -65,3 +65,10 @@ html.hc .bridge-script .bridge-condition{background:#000;border-color:#fff}
  .bridge-script .bridge-alert-summary{display:block}
  .bridge-script .bridge-view{gap:4px}
 }
+
+/* Keep the latest recorded development visible ahead of secondary telemetry. */
+.bridge-script .bridge-story{margin:0;padding:6px 8px;border-left:4px solid var(--bridge-amber);background:#17162a;overflow-wrap:anywhere}
+.bridge-script .bridge-story h2{font-size:.8rem;margin:0 0 3px;color:var(--bridge-amber)}
+.bridge-script .bridge-story p{font-size:1rem;line-height:1.25;margin:0}
+html.hc .bridge-script .bridge-story{background:#000;border-color:#fff}
+@media(max-width:600px),(max-height:560px){.bridge-script .bridge-story{padding:4px 6px}.bridge-script .bridge-story p{font-size:1rem}}
