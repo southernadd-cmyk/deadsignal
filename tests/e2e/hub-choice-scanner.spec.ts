@@ -80,3 +80,21 @@ test('Hub cancellation consumes pending select without activation',async({page})
   await page.keyboard.press('Space');
   expect((await state()).screen).toBe('title');
 });
+
+test('Hub Back restores the parent group without parking again',async({page})=>{
+  const {state,child}=await fixture(page,'chosen');
+  await expect.poll(state).toMatchObject({parked:true,id:null});
+  const activate=async(id:string)=>child.evaluate(id=>{
+    const a=(window as any).__deadsignal;
+    const el=a.scanner.items().find((e:HTMLElement)=>e.dataset.id===id);
+    if(!el)throw Error('Missing scannable choice '+id);
+    a.scanner.follow(el);
+    a.scanner.select();
+  },id);
+  await activate('title-settings');
+  await expect.poll(state).toMatchObject({screen:'settings'});
+  await activate('set-g-display');
+  await expect.poll(state).toMatchObject({parked:true,id:null});
+  await activate('__back');
+  await expect.poll(state).toMatchObject({id:'set-g-display',parked:false,screen:'settings'});
+});
