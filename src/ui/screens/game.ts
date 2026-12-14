@@ -166,6 +166,7 @@ function startTutorial(app: App): void {
 // ------------------------------------------------------------------ launch
 
 const DIFFS: { id: Difficulty; label: string; text: string }[] = [
+  { id:'relaxed', label:'Relaxed', text:'No permanent defeat from hull damage, crew loss or fuel shortage. Emergency recovery keeps the voyage going. Story choices still matter.' },
   { id: 'story', label: 'Story', text: '+4 fuel, +4 supplies, +4 scrap. Enemy attacks deal 1 less (minimum 1). Choices still matter.' },
   { id: 'standard', label: 'Standard', text: 'The intended balance: 8 fuel, 8 supplies, 6 scrap.' },
   { id: 'hard', label: 'Hard', text: '2 fewer supplies. Enemy attacks deal 1 more.' },

@@ -156,7 +156,7 @@ export function damageCrew(s: GameState, events: GameEvent[], c: Crew, amount: n
     c.status = 'down';
     c.downRounds = 0;
     c.downJumps = 0;
-    log(s, events, `${c.name} is incapacitated. Treat them within 3 combat rounds or 2 jumps or they will die.`, 'bad');
+    log(s, events, `${c.name} is incapacitated. ${s.difficulty==='relaxed'?'Emergency treatment prevents permanent loss.':'Treat them within 3 combat rounds or 2 jumps or they will die.'}`, 'bad');
   }
 }
 
@@ -173,6 +173,7 @@ export function healCrew(s: GameState, events: GameEvent[], c: Crew, amount: num
 }
 
 export function killCrew(s: GameState, events: GameEvent[], c: Crew, why: string): void {
+  if(s.difficulty==='relaxed'){healCrew(s,events,c,Math.max(1,Math.ceil(c.hpMax/2)));log(s,events,`${c.name} receives emergency treatment in Relaxed mode.`, 'good');return;}
   c.status = 'dead';
   c.hp = 0;
   c.station = null;
@@ -291,6 +292,11 @@ export function grantXp(s: GameState, events: GameEvent[], c: Crew, amount: numb
 /** Defeat checks. Returns true if the run just ended. */
 export function checkDefeat(s: GameState, events: GameEvent[]): boolean {
   if (s.phase === 'ended') return true;
+  if(s.difficulty==='relaxed'){
+    if(s.ship.hull<=0){s.ship.hull=Math.max(1,Math.ceil(s.ship.hullMax/2));log(s,events,'Relaxed mode: emergency hull repair. Your expedition continues.','good');}
+    if(!conscious(s).length){for(const c of s.crew){if(c.status==='dead'){c.status='down';c.hp=0;}healCrew(s,events,c,Math.max(1,Math.ceil(c.hpMax/2)));}log(s,events,'Relaxed mode: emergency crew treatment. Your expedition continues.','good');}
+    return false;
+  }
   if (s.ship.hull <= 0) {
     s.ship.hull = 0;
     endRun(s, events, 'defeat', null, 'hull');

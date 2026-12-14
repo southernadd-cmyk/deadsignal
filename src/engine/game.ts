@@ -47,7 +47,7 @@ import { CAMPAIGN_ORDER } from '../content/campaign';
 import { PRICES, STOCK, purchaseCost, shopPrice, stockLeft } from './shop';
 import { MAX_CREW } from './encounter';
 import { Rng, hashSeed } from './rng';
-import { edgeTo, isDockHere, strandedState, thrustersProblem, travelAlong, jumpFuelCost } from './travel';
+import { edgeTo, isDockHere, cheapestJump, strandedState, thrustersProblem, travelAlong, jumpFuelCost } from './travel';
 import {
   type Difficulty,
   type GameAction,
@@ -89,7 +89,7 @@ export function newGame(opts: NewGameOptions): GameState {
   const sector = aapa ? SECTORS.aapa_corridor : campaign ? SECTORS[CAMPAIGN_ORDER[0]] : SECTORS.drift;
   const d = opts.difficulty;
   const inv = { fuel: 8, supplies: 8, scrap: 6, parts: 3 };
-  if (d === 'story') {
+  if (d === 'story' || d === 'relaxed') {
     inv.fuel += 4;
     inv.supplies += 4;
     inv.scrap += 4;
@@ -179,6 +179,11 @@ export function resolve(state: GameState, action: GameAction): ResolveResult {
   if (error) return { state, events: [], error };
   if(action.type!=='DIRECTOR_CHOOSE')s.rngState = rng.state;
   clampShip(s);
+  if(s.difficulty==='relaxed' && s.phase==='bridge'){
+    for(const id of ['bridge','reactor'] as const)if(s.ship.systems[id].integrity===0){changeIntegrity(s,events,id,1);log(s,events,`Relaxed mode: emergency ${SYSTEM_NAMES[id]} repair.`, 'good');}
+    const needed=cheapestJump(s);
+    if(needed!==null && s.inventory.fuel<needed){const amount=needed-s.inventory.fuel;s.inventory.fuel+=amount;log(s,events,`Relaxed mode: emergency fuel delivery +${amount}.`,'good');}
+  }
   if (strandedState(s) === 'stranded') {
     endRun(s, events, 'defeat', null, 'stranded');
   }

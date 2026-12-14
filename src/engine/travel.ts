@@ -86,7 +86,7 @@ export function previewJump(s: GameState, edge: Edge, thrusters = false): JumpPr
   if (short) warnings.push(`Not enough supplies (${s.inventory.supplies} of ${need}): every crew member will lose 1 morale and 1 HP.`);
   if (!systemWorking(s, 'life_support')) warnings.push('Life support is off: oxygen will not recover on arrival.');
   if (sim.ship.oxygen === 0) warnings.push('Oxygen will run out: every conscious crew member will lose 2 HP.');
-  for (const c of s.crew) if (c.status === 'down') warnings.push(`${c.name} is incapacitated: ${c.downJumps + 1 >= 2 ? 'they will die on this jump unless treated first' : 'treat them within 2 jumps'}.`);
+  for (const c of s.crew) if (c.status === 'down') warnings.push(`${c.name} is incapacitated: ${s.difficulty==='relaxed'?'emergency treatment prevents permanent loss':c.downJumps + 1 >= 2 ? 'they will die on this jump unless treated first' : 'treat them within 2 jumps'}.`);
   return { fuel, supplies: Math.min(need, s.inventory.supplies), suppliesShort: short, oxygenChange: oxy, oxygenAfter: sim.ship.oxygen, warnings, effects, endsRun };
 }
 
