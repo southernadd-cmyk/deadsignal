@@ -105,7 +105,8 @@ export class HubScanner {
       });
     }
     const restore=this.restore;this.restore=null;
-    const preferred=restore??opts.prefer??null;
+    // A new screen's default focus is not a restoration: honour Hub parking.
+    const preferred=restore??(!opts.reset?opts.prefer:null)??null;
     const validRestore=preferred!==null && ids.includes(preferred)?preferred:null;
     this.ids=ids;
     if(opts.reset||changed||preferred!==null&&preferred!==undefined){
