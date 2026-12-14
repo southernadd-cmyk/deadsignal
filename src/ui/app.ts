@@ -542,7 +542,7 @@ export class App {
   }
 
   private readerControls(view: ScreenView): MenuNode[] {
-    const story = view.id === 'opening' || view.id.startsWith('game-enc-');
+    const story = this.isStoryReader(view);
     return [
       action('__reader-previous', 'Previous page', () => this.changeTextPage(-1), {
         enabled: this.displayMode !== 'scene' && this.textPage > 0,
@@ -562,6 +562,16 @@ export class App {
     ];
   }
 
+  private isStoryReader(view: ScreenView | null): boolean {
+    return !!view && (view.id === 'opening' || view.id === 'crew-talk' || view.id.startsWith('game-enc-'));
+  }
+
+  private narrateReaderPage(label: string): void {
+    const text = this.displayMode === 'log' && this.isStoryReader(this.currentView)
+      ? this.els.body.querySelector('.reader-sheet')?.textContent?.trim() : '';
+    this.announce(text ? `${label} ${text}` : label);
+  }
+
   private openReader(): void {
     this.readerReturnFocus = this.scanner.currentId;
     this.readerReturnPath = [...this.menuPath];
@@ -573,7 +583,7 @@ export class App {
     this.textPage = 0;
     this.lastBody = '';
     this.render();
-    this.announce(`Reading station. Mission text page 1 of ${this.textPages}. Select Back to actions when finished.`);
+    this.narrateReaderPage(`Reading station. Mission text page 1 of ${this.textPages}. Select Back to actions when finished.`);
   }
 
   private closeReader(): void {
@@ -596,7 +606,7 @@ export class App {
       this.lastBody = ''; // status and mission text are different content
     }
     this.render();
-    this.announce(mode === 'scene' ? 'Three dimensional view.' :
+    this.narrateReaderPage(mode === 'scene' ? 'Three dimensional view.' :
       mode === 'status' ? `Ship status, page ${this.textPage + 1} of ${this.textPages}.` :
         `Mission text, page ${this.textPage + 1} of ${this.textPages}.`);
   }
@@ -611,7 +621,7 @@ export class App {
     this.textPage = Math.max(0, Math.min(this.textPages - 1, this.textPage + direction));
     this.paginateBody();
     this.render();
-    this.announce(`${this.displayMode === 'status' ? 'Ship status' : 'Mission text'}, page ${this.textPage + 1} of ${this.textPages}.`);
+    this.narrateReaderPage(`${this.displayMode === 'status' ? 'Ship status' : 'Mission text'}, page ${this.textPage + 1} of ${this.textPages}.`);
   }
 
   /** Each view is a real DOM page. No scrollbar position is used to move text.

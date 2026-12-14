@@ -260,6 +260,9 @@ test('Story reader is switch accessible and does not advance the expedition', as
   const saved=await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'));
   await twoSwitch(page,'__reader-open');
   await expect(page.locator('.reader-sheet')).toBeVisible();
+  const storyText = (await page.locator('.reader-sheet').textContent())?.trim() ?? '';
+  expect(storyText.length).toBeGreaterThan(0);
+  await expect(page.locator('#live')).toContainText(storyText);
   await twoSwitch(page,'__reader-repeat');
   await expect(page.locator('.reader-sheet')).toBeVisible();
   await twoSwitch(page,'__reader-close');
