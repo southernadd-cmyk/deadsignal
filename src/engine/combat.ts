@@ -76,7 +76,7 @@ export function cpUsed(c: CombatState): number {
 
 export function enemyDamage(s: GameState, base: number): number {
   if (base <= 0) return 0;
-  if (s.difficulty === 'story') return Math.max(1, base - 1);
+  if ((s.difficulty === 'story' || s.difficulty === 'relaxed')) return Math.max(1, base - 1);
   if (s.difficulty === 'hard') return base + 1;
   return base;
 }
@@ -880,8 +880,8 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
   }
 
   // checkDefeat() clears s.combat; emit the terminal visual before that happens.
-  if (s.ship.hull <= 0) visual(s, events, 'destroy', 'player', 'Wayfarer destroyed.', { status: { player: 'destroyed' } });
-  else if (!conscious(s).length) visual(s, events, 'message', 'player', 'Combat ended: all crew incapacitated.');
+  if (s.difficulty !== 'relaxed' && s.ship.hull <= 0) visual(s, events, 'destroy', 'player', 'Wayfarer destroyed.', { status: { player: 'destroyed' } });
+  else if (s.difficulty !== 'relaxed' && !conscious(s).length) visual(s, events, 'message', 'player', 'Combat ended: all crew incapacitated.');
   if (checkDefeat(s, events)) return null;
 
   if (enemyFled) {
