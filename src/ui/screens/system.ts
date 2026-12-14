@@ -194,6 +194,7 @@ export const titleScreen: ScreenFn = (app) => {
       }),
       action('title-settings', 'Accessibility and settings', () => app.go(settingsScreen(titleScreen))),
       action('title-credits', 'Credits', () => app.go(creditsScreen)),
+      ...(app.hubIntegrated ? [action('title-exit-hub','Exit game',()=>window.parent.postMessage({action:'focusBackButton'},'*'),{confirm:{title:'Return to the Hub?',body:'Your saved expedition is kept.',confirmLabel:'Exit game'}})] : []),
     ],
   };
 };
