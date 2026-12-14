@@ -4,6 +4,8 @@
  * browsers never report the end of an utterance — so scanning can never hang on speech.
  */
 
+import {hubAvailable,hubSpeak,hubCancel} from './hub-scanner';
+
 export interface SpeechOptions {
   enabled: boolean;
   rate: number;
@@ -20,7 +22,7 @@ export class SpeechController {
   private watchdog: ReturnType<typeof setTimeout> | null = null;
 
   constructor(private opts: () => SpeechOptions) {
-    this.available =
+    this.available = hubAvailable() ||
       typeof window !== 'undefined' &&
       'speechSynthesis' in window &&
       typeof (window as unknown as { SpeechSynthesisUtterance?: unknown }).SpeechSynthesisUtterance === 'function';
@@ -60,6 +62,7 @@ export class SpeechController {
     this.lastAt = now;
     this.cancel();
     const gen = ++this.generation;
+    if(hubAvailable()){const ticket=hubSpeak(text,force);return new Promise<void>(resolve=>{this.pendingResolve=resolve;void ticket.finished.then(()=>{if(gen===this.generation)this.pendingResolve=null;resolve();},()=>{if(gen===this.generation)this.pendingResolve=null;resolve();});});}
     const { rate, volume } = this.opts();
     return new Promise<void>((resolve) => {
       const done = () => {
@@ -100,6 +103,7 @@ export class SpeechController {
     this.pendingResolve = null;
     if (this.watchdog) clearTimeout(this.watchdog);
     this.watchdog = null;
+    if(hubAvailable()){hubCancel();return;}
     if (this.usable) {
       try {
         window.speechSynthesis.cancel();
