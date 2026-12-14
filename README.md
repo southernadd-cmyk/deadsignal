@@ -116,3 +116,6 @@ The automated end-to-end tests drive the game with **keyboard events that emulat
 ## Art
 
 Original art packs ART01–ART06 live under `public/assets/`, with generator sources and previews in `art-source/`. Missing art falls back to labelled placeholders.
+
+## Individual hub profile saves
+When launched using profile saves v1, Dead Signal keeps each player's expedition, tutorial, last-known-good recovery copies and game-specific settings under that player's save namespace. Starting a new expedition, restoring a backup or importing a save changes only the active profile. The host still controls shared scan and speech preferences. Existing standalone saves are preserved without automatic copying. Unsupported hosts continue using the original save keys.

@@ -35,5 +35,6 @@
       "title": "Mission Complete",
       "description": "Successfully complete an expedition."
     }
-  ]
+  ],
+  "profileSaves": 1
 }
