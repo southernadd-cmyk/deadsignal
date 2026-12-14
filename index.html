@@ -11,6 +11,13 @@
   <body>
     <noscript>DEAD SIGNAL needs JavaScript to run.</noscript>
     <div id="app"></div>
+    <script>
+      // The shared platform installs a global input guard. Never load it for
+      // standalone games, whose local scanner owns keyboard filtering.
+      let inHub = location.pathname.startsWith('/bennyshub/');
+      try { inHub ||= parent !== window && parent.location.origin === location.origin && !!parent.NarbeScanManager; } catch {}
+      if (inHub) document.write('<script src="./vendor/narbe-choice-voice.js"><' + '/script>');
+    </script>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

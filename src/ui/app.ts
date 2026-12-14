@@ -16,7 +16,8 @@ import {
   resolveLevel,
 } from '../access/menu';
 import { InputController, type PressResult, type SwitchCommand } from '../access/input';
-import { ScanController } from '../access/scanner';
+import { ScanController, type ScanHost } from '../access/scanner';
+import { HubScanner, hubAvailable, hubSettings, hubSubscribe, hubUpdate, hubSpeak } from '../access/hub-scanner';
 import { SpeechController } from '../access/speech';
 import { type Settings, loadSettings, saveSettings, sanitizeSettings, describeKeys } from '../storage/settings';
 import { esc } from './html';
@@ -76,7 +77,8 @@ interface Modal {
 export class App {
   settings: Settings;
   readonly speech: SpeechController;
-  readonly scanner: ScanController;
+  readonly scanner: ScanController | HubScanner;
+  readonly hubIntegrated = hubAvailable();
   readonly input: InputController;
   readonly sfx: ArtAudio;
   readonly storage: Storage | undefined;
@@ -152,6 +154,7 @@ export class App {
     this.storage = storage;
     const prm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.settings = loadSettings(storage, prm);
+    if(this.hubIntegrated) this.settings = {...this.settings,...hubSettings()};
     this.speech = new SpeechController(() => ({
       enabled: this.settings.speechEnabled && !this.settings.muted,
       rate: this.settings.speechRate,
@@ -160,8 +163,7 @@ export class App {
     this.sfx = new ArtAudio(() => this.settings, () => this.speech.speaking);
     window.addEventListener('keydown', () => this.sfx.unlock(), {once:true, capture:true});
     window.addEventListener('pointerdown', () => this.sfx.unlock(), {once:true, capture:true});
-    this.scanner = new ScanController(
-      {
+    const scanHost: ScanHost = {
         scope: () => this.scopeEl(),
         activate: (el) => this.activateEl(el),
         speakText: (el) => this.speakTextFor(el),
@@ -171,12 +173,12 @@ export class App {
           this.updateDockSelection();
         },
         tick: (k) => this.sfx.play(k),
-      },
-      () => this.settings,
-      this.speech,
-    );
+      };
+    this.scanner = this.hubIntegrated ? new HubScanner(scanHost,()=>this.settings,text=>this.speech.active?hubSpeak(text):null) : new ScanController(scanHost,()=>this.settings,this.speech);
     this.input = new InputController(() => this.settings, {
       onCommand: (cmd, code) => this.onCommand(cmd, code),
+      hubSpace: () => this.hubIntegrated && this.settings.inputMode==='one',
+      onBrake: (down) => this.scanner instanceof HubScanner ? (down?this.scanner.brakePress():this.scanner.brakeRelease()) : false,
       onInputHold: (holding) => holding ? this.scanner.hold('input') : this.scanner.release('input'),
       onRaw: (code, r) => this.rawListeners.forEach((fn) => fn(code, r)),
       onOptional: (k) => this.onOptional(k),
@@ -208,6 +210,7 @@ export class App {
       if (this.modals.length) this.paginateModal();
     });
     if (!document.hasFocus()) this.scanner.hold('blur');
+    if(this.hubIntegrated) hubSubscribe(()=>{this.settings={...this.settings,...hubSettings()};this.applyDisplay();this.sfx.refresh();this.render();});
   }
 
   // ---------------------------------------------------------------- shell
@@ -742,6 +745,7 @@ export class App {
         '<span class="act-text"><span class="act-label">' + (this.currentView?.id === 'settings' ? 'Read all settings' : this.currentView?.id === 'inputtest' ? 'Read switch test log' : this.currentView?.id === 'game-journal' ? 'Read full journal' : this.currentView?.id === 'opening' ? 'Read opening story' : this.currentView?.id.startsWith('game-enc-') ? 'Read scene and choices' : 'Read mission / status') + '</span></span></button>';
     }
     if (s.inputMode === 'one') {
+      if(sc instanceof HubScanner && (sc.parked||sc.braked)) html += '<p class="scan-paused" role="status">'+(sc.parked?'Parked. Press Enter to start scanning.':'Scan braked. Press Space to resume.')+'</p>';
       if (sc.paused) {
         html += `<p class="scan-paused" role="status">Scanning paused. Press your switch to resume.</p>`;
       } else {
@@ -1096,6 +1100,7 @@ export class App {
   updateSettings(patch: Partial<Settings>): void {
     const prevMode = this.settings.inputMode;
     this.settings = sanitizeSettings({ ...this.settings, ...patch }, this.settings);
+    if(this.hubIntegrated){hubUpdate(patch);this.settings={...this.settings,...hubSettings()};}
     saveSettings(this.storage, this.settings);
     this.sfx.refresh();
     this.applyDisplay();
