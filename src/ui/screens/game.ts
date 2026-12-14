@@ -441,7 +441,7 @@ function navScreen(app: App): ScreenView {
         }, {
           enabled: !problem,
           disabledReason: problem ?? undefined,
-          description: `${p.fuel} fuel, ${p.supplies} supplies, ${hazardText(e.hazard)}. ${e.note}`,
+          description: `${p.fuel} fuel, ${p.supplies} supplies, ${hazardText(e.hazard)}. ${e.note} ${t.scan}`,
           confirm: {
             title: `Jump to ${t.name}?`,
             body: `Costs ${p.fuel} fuel (${s.inventory.fuel} → ${s.inventory.fuel - p.fuel}) and ${p.supplies} supplies (${s.inventory.supplies} → ${s.inventory.supplies - p.supplies}). Oxygen ${s.ship.oxygen} → ${p.oxygenAfter} on arrival. ${hazardText(e.hazard)}. ${p.warnings.join(' ')}${p.effects.length ? ` During the jump: ${p.effects.join(' ')}` : ''}`,
@@ -760,6 +760,7 @@ function encounterScreen(app: App): ScreenView {
       ${dialogue(s, scene.speaker, scene.text)}
       ${encounterLines(s, enc.id, enc.sceneId, def.start)}
       ${enc.done ? '' : '<p class="note">Costs and risks are shown on each choice. Looking at the ship, crew or journal costs nothing.</p>'}</div>
+      <section class="encounter-choice-brief arrival-brief"><p>${esc(SECTORS[s.sectorId].nodes[s.nodeId].name)} · ${esc(SECTORS[s.sectorId].nodes[s.nodeId].scan)}</p></section>
       ${enc.done ? '' : '<section class="encounter-choice-brief"><h2>Choice details</h2>'+visibleChoices(s).map(ch=>{const problem=choiceProblem(s,ch);return '<p><strong>'+esc(ch.label)+'</strong>: '+esc(choicePreview(s,ch)+(enc.id===FINALE_ID?finaleComment(s,ch.id):''))+(problem?' Unavailable: '+esc(problem):'')+'</p>';}).join('')+'</section>'}`,
     intro: `${def.title}. ${scene.text}`,
     menu,

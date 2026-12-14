@@ -1,4 +1,5 @@
 /** Connects the pure engine to the app: dispatch, save after every action, announce. */
+import { SECTORS } from '../content/sectors';
 import { actionProblem, newGame, resolve, type NewGameOptions } from '../engine/game';
 import { combatVisualSnapshot } from '../engine/combat';
 import type { CombatReplayPayload } from './presentation3d';
@@ -53,6 +54,10 @@ export class Session {
       } : null;
     } else this.combatReplay = null;
     const lines = res.events.filter((e) => e.kind === 'log' && (!e.voice || this.app.settings.crewVoice)).map((e) => e.text);
+    if ((a.type === 'JUMP' || a.type === 'NEXT_SECTOR') && !this.state.result && (before.nodeId !== this.state.nodeId || before.sectorId !== this.state.sectorId)) {
+      const destination = SECTORS[this.state.sectorId].nodes[this.state.nodeId];
+      lines.unshift(`Arriving at ${destination.name}. ${destination.scan}`);
+    }
     this.lastReport = lines;
     const sfx = res.events.find((e) => e.kind === 'sfx')?.sfx;
     if (sfx) this.app.play(sfx);

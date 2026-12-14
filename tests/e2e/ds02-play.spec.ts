@@ -44,6 +44,7 @@ test.describe('DS02–DS04 vertical slice, switch only', () => {
 
     await jump(page, 'kestrel');
     await expect(h1(page)).toHaveText('Wreck of the Kestrel');
+    await expect(page.locator('.arrival-brief')).toContainText('Derelict ore hauler, no life signs.');
     const fuel = page.locator('#status');
     await expect(fuel).toContainText('Fuel 7');
     await expect(fuel).toContainText('Supplies 7');
