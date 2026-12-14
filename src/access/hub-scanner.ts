@@ -20,7 +20,7 @@ type HubWindow = Window & {
 };
 const hub = () => window as HubWindow;
 export function hubAvailable(): boolean {
-  return !!(hub().NarbeScanManager && hub().NarbeVoiceManager && (hub().NarbePlatform?.settings.hasHubParent() || location.pathname.startsWith('/bennyshub/')));
+  return typeof window !== 'undefined' && !!(hub().NarbeScanManager && hub().NarbeVoiceManager && (hub().NarbePlatform?.settings.hasHubParent() || location.pathname.startsWith('/bennyshub/')));
 }
 export function hubSettings(): Partial<Settings> {
   const p = hub().NarbeScanManager!.getSettings(), v = hub().NarbeVoiceManager!.getSettings();
@@ -120,5 +120,5 @@ export class HubScanner {
   brakeRelease():boolean {return this.controller?.brakeRelease()??false;}
   stop():void {this.setPaused(true);}
   restartTimer():void {this.syncHold();}
-  replay():void {this.controller?.announceCurrent();}
+  replay(text?:string):void {this.controller?.announceCurrent(text);}
 }
