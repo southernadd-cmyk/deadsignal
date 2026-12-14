@@ -34,7 +34,7 @@ import { createCombatTheatre } from './combat-theatre';
 import type { Sfx } from './sfx';
 import { ArtAudio } from './audio';
 import { PresentationHost } from './presentation3d-host';
-import { buildReadingPages, showReadingPage } from './layout-pages';
+import { buildReadingPages, showReadingPage, fitStoryType } from './layout-pages';
 import type { Presentation3D } from './presentation3d';
 
 export interface ScreenView {
@@ -518,6 +518,7 @@ export class App {
       if (combatSummary.innerHTML !== summary) combatSummary.innerHTML = summary;
     }
     this.paintScanbar();
+    this.fitNarrativeType();
     if (this.modals.length) return;
     const prefer = this.preferFocus ?? (entering ? view.focus ?? null : null);
     this.preferFocus = null;
@@ -560,6 +561,20 @@ export class App {
       ...(view.presentation3d ? [action('__reader-scene', '3D view', () => this.changeDisplay('scene'))] : []),
       action('__reader-close', 'Back to actions', () => this.closeReader()),
     ];
+  }
+
+  private fitNarrativeType(): void {
+    const body = this.els.body;
+    if (this.readerActive && this.displayMode === 'log') {
+      const sheet = body.querySelector<HTMLElement>('.reader-sheet');
+      const text = sheet?.querySelector<HTMLElement>('.reader-narrative-line,.reader-text-fragment');
+      if (sheet && text && sheet.children.length === 1) fitStoryType(sheet, text);
+      return;
+    }
+    if (!this.els.layout.matches('.encounter-theatre')) return;
+    const panel = body.closest<HTMLElement>('.theatre-script');
+    const text = body.querySelector<HTMLElement>('.opening-narrative,.dialogue-text > p:not(.speaker)');
+    if (panel && text) fitStoryType(panel, text);
   }
 
   private isStoryReader(view: ScreenView | null): boolean {
