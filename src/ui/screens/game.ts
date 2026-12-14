@@ -1006,12 +1006,9 @@ function hardwareMenu(app: App): MenuNode {
         opts.push(action(`hw-equip-${id}-${c.id}`, `Give to ${c.name}${oldId ? `, replacing ${ITEMS[oldId].name}` : ''}`, () => act(app, { type: 'EQUIP_GEAR', itemId: id, crewId: c.id }), {
           enabled: !ep,
           disabledReason: ep ?? undefined,
-          description: `${c.role}, ${c.station ? SYSTEM_NAMES[c.station] : 'standby'}. Morale ${c.morale}, fatigue ${c.fatigue}.${gearSuppressed(c) ? ` It would not work now: ${gearSuppressed(c)}.` : ''}`,
-          confirm: {
-            title: `Give ${it.name} to ${c.name}?`,
-            body: `${oldId ? `${ITEMS[oldId].name} goes to the hold, which stays at ${cargoUnits(s)}/${LIMITS.unequippedItemUnits}.` : `It leaves the hold (${cargoUnits(s) - 1}/${LIMITS.unequippedItemUnits} after).`} No scrap is spent. ${gearSummary(it as GearDef)}`,
-            confirmLabel: 'Give',
-          },
+          description: `${c.role}, ${c.station ? SYSTEM_NAMES[c.station] : 'standby'}. Morale ${c.morale}, fatigue ${c.fatigue}.${gearSuppressed(c) ? ` It would not work now: ${gearSuppressed(c)}.` : ''} ${oldId ? ITEMS[oldId].name + ' returns to the hold.' : 'Gear leaves the hold.'} No scrap spent. ${gearSummary(it as GearDef)}`,
+          // Reversible gear assignment: show the consequence before selection, no extra prompt.
+
         }));
       }
     }
