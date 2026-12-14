@@ -933,3 +933,6 @@ html:not(.hc) .scene-zone[data-scene-mode='navigation'] .scene-corner-bl {border
  #layout[data-screen='inputtest'][data-reader='false'] .switch-test-results{font-size:.8rem}
  #layout[data-screen='inputtest'][data-reader='false'] #screen-body>p{font-size:.8rem;margin:3px 0}
 }
+
+/* Use the selected accessibility size in both pagination measurement and visible story pages. */
+.reader-sheet :is(.reader-narrative-line,.reader-text-fragment){font-size:var(--reader-fit-size,1rem);}

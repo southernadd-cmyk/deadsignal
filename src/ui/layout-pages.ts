@@ -228,3 +228,32 @@ export function showReadingPage(host: HTMLElement, html: string, index: number, 
   page.innerHTML = html;
   host.replaceChildren(page);
 }
+
+/** Enlarge a bounded narrative page, never below its configured baseline.
+ * Measure actual wrapping rather than estimating from character count. */
+export function fitStoryType(host: HTMLElement, target: HTMLElement): void {
+  target.style.removeProperty('font-size');
+  target.style.removeProperty('--reader-fit-size');
+  const height = host.clientHeight;
+  const width = host.clientWidth;
+  if (!height || !width || !target.textContent?.trim()) return;
+  const baseline = parseFloat(getComputedStyle(target).fontSize);
+  if (!Number.isFinite(baseline) || baseline <= 0) return;
+  const fits = () => {
+    if (host.scrollHeight > height + 1 || host.scrollWidth > width + 1) return false;
+    for (let el: HTMLElement | null = target; el && el !== host; el = el.parentElement) {
+      if (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1) return false;
+    }
+    return true;
+  };
+  if (!fits()) return;
+  let lo = baseline, hi = Math.min(baseline * 2.5, 64), best = baseline;
+  while (hi - lo >= 0.5) {
+    const mid = (lo + hi) / 2;
+    target.style.fontSize = mid + 'px';
+    target.style.setProperty('--reader-fit-size', mid + 'px');
+    if (fits()) { best = mid; lo = mid; } else hi = mid;
+  }
+  target.style.fontSize = Math.max(baseline, Math.floor(best * 2) / 2) + 'px';
+  target.style.setProperty('--reader-fit-size', target.style.fontSize);
+}
