@@ -36,6 +36,7 @@ export function hubUpdate(p: Partial<Settings>): void {
   const scan: Record<string, unknown> = {}, voice: Record<string, unknown> = {};
   if(p.inputMode!==undefined)scan.autoScan=p.inputMode==='one';
   if(p.scanIntervalMs!==undefined)scan.scanSpeedIndex=Math.max(0,Math.min(4,Math.round(p.scanIntervalMs/1000)-1));
+  if(p.debounceMs!==undefined){const values=[50,100,200,300];const requested=p.debounceMs;scan.inputSensitivityIndex=values.reduce((best,value,i)=>Math.abs(value-requested)<Math.abs(values[best]-requested)?i:best,0);}
   if(p.holdScanForSpeech!==undefined)scan.waitForSpeech=p.holdScanForSpeech;
   if(p.speechEnabled!==undefined)voice.ttsEnabled=p.speechEnabled;
   if(p.speechRate!==undefined)voice.rate=p.speechRate;
