@@ -180,6 +180,7 @@ export function resolve(state: GameState, action: GameAction): ResolveResult {
   if(action.type!=='DIRECTOR_CHOOSE')s.rngState = rng.state;
   clampShip(s);
   if(s.difficulty==='relaxed' && s.phase==='bridge'){
+    for(const id of ['bridge','reactor'] as const)if(s.ship.systems[id].integrity===0){changeIntegrity(s,events,id,1);log(s,events,`Relaxed mode: emergency ${SYSTEM_NAMES[id]} repair.`, 'good');}
     const needed=cheapestJump(s);
     if(needed!==null && s.inventory.fuel<needed){const amount=needed-s.inventory.fuel;s.inventory.fuel+=amount;log(s,events,`Relaxed mode: emergency fuel delivery +${amount}.`,'good');}
   }
