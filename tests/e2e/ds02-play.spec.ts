@@ -246,3 +246,22 @@ test.describe('DS02–DS04 vertical slice, switch only', () => {
     await noScroll();
   });
 });
+
+test('Story reader is switch accessible and does not advance the expedition', async ({page}) => {
+  await seedSettings(page,{speechEnabled:false});
+  await page.goto('./');
+  await twoSwitch(page,'title-new');
+  await twoSwitch(page,'launch-mode');
+  await twoSwitch(page,'launch-m-slice');
+  await twoSwitch(page,'launch-start');
+  await twoSwitch(page,'opening-skip');
+  await jump(page,'kestrel');
+  const saved=await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'));
+  await twoSwitch(page,'__reader-open');
+  await expect(page.locator('.reader-sheet')).toBeVisible();
+  await twoSwitch(page,'__reader-repeat');
+  await expect(page.locator('.reader-sheet')).toBeVisible();
+  await twoSwitch(page,'__reader-close');
+  await expect(h1(page)).toHaveText('Wreck of the Kestrel');
+  expect(await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'))).toBe(saved);
+});
