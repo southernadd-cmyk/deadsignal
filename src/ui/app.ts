@@ -553,8 +553,9 @@ export class App {
           enabled: this.displayMode !== 'scene' && this.textPage < this.textPages - 1,
           disabledReason: 'Last page.',
         }),
-      action('__reader-log', story ? 'Story text' : 'Mission text', () => this.changeDisplay('log')),
-      ...(story ? [action('__reader-repeat', 'Read page aloud', () => this.readStoryPage(), { enabled: this.displayMode === 'log', disabledReason: 'Select Story text first.' })] : []),
+      story && this.displayMode === 'log'
+        ? action('__reader-repeat', 'Read page aloud', () => this.readStoryPage())
+        : action('__reader-log', story ? 'Story text' : 'Mission text', () => this.changeDisplay('log')),
       ...(view.status ? [action('__reader-status', 'Ship status', () => this.changeDisplay('status'))] : []),
       ...(view.presentation3d ? [action('__reader-scene', '3D view', () => this.changeDisplay('scene'))] : []),
       action('__reader-close', 'Back to actions', () => this.closeReader()),
