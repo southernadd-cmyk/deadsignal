@@ -80,6 +80,7 @@ export class HubScanner {
     const ids=items.map(i=>i.id);
     const changed=ids.join('\0')!==this.ids.join('\0');
     if(!this.controller){
+      this.suspended=false;
       this.controller=hub().NarbeScanManager!.createChoiceScan({
         choice:true,holdThreshold:600,badge:{update(){},destroy(){}},
         getId:(x:Choice)=>x.id,getLabel:(x:Choice)=>this.host.speakText(x.el),
