@@ -204,7 +204,7 @@ export class App {
       // fixed-screen composition without requiring a gameplay action or reload.
       if (!this.readerActive && !this.modals.length && this.currentView &&
           (this.currentView.id === 'title' || !!this.currentView.theatre || this.defaultDisplay(this.currentView) !== this.displayMode)) this.render();
-      else if (this.readerActive) this.paginateBody();
+      else if (this.readerActive) { this.paginateBody(); this.fitNarrativeType(); }
       if (this.modals.length) this.paginateModal();
     });
     if (!document.hasFocus()) this.scanner.hold('blur');
