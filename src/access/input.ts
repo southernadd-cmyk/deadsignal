@@ -56,6 +56,7 @@ export class PressFilter {
 
 export interface InputHandlers {
   onCommand(cmd: SwitchCommand, code: string): void;
+  onBrake?(down: boolean): boolean;
   /** Freeze scan on an accepted press until release (long holds must not retarget). */
   onInputHold?(holding: boolean): void;
   /** Every raw press, accepted or not (used by the input test screen). */
@@ -82,6 +83,7 @@ function isTypingTarget(t: EventTarget | null): boolean {
 export class InputController {
   readonly filter: PressFilter;
   private suppressUp = new Set<string>();
+  private brakeHeld=false;
   private pending = new Map<string, SwitchCommand>();
 
   constructor(
@@ -94,6 +96,7 @@ export class InputController {
     target.addEventListener('keyup', this.onKeyUp, true);
     target.addEventListener('blur', () => {
       this.filter.reset();
+      this.brakeHeld=false;
       this.pending.clear();
       this.suppressUp.clear();
       this.handlers.onInputHold?.(false);
@@ -121,6 +124,7 @@ export class InputController {
       fn(code);
       return;
     }
+    if(code==='Space' && (this.brakeHeld || this.handlers.onBrake?.(true))){this.brakeHeld=true;e.preventDefault();e.stopPropagation();return;}
     const cmd = this.filter.commandFor(code);
     if (cmd) {
       // Consume the key so the focused <button> is not also activated natively.
@@ -152,6 +156,7 @@ export class InputController {
 
   private onKeyUp = (e: KeyboardEvent): void => {
     const code = e.code || e.key;
+    if(code==='Space'&&this.brakeHeld){this.brakeHeld=false;this.handlers.onBrake?.(false);e.preventDefault();e.stopPropagation();return;}
     this.filter.up(code);
     const command = this.pending.get(code);
     if (command) {
