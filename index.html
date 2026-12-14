@@ -19,7 +19,7 @@
       // standalone games, whose local scanner owns keyboard filtering.
       let inHub = location.pathname.startsWith('/bennyshub/');
       try { inHub ||= parent !== window && parent.location.origin === location.origin && !!parent.NarbeScanManager; } catch {}
-      if (inHub) document.write('<script src="./vendor/narbe-choice-voice.js"><' + '/script>');
+      if (inHub) { document.write('<script src="./vendor/narbe-choice-voice.js"><' + '/script>'); document.write('<script src="./vendor/narbe-graphics-quality.js"><' + '/script>'); }
     </script>
     <script type="module" src="/src/main.ts"></script>
   </body>

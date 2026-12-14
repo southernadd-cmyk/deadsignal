@@ -34,6 +34,7 @@ import { createDockTheatre } from './dock-theatre';
 import { createCombatTheatre } from './combat-theatre';
 import type { Sfx } from './sfx';
 import { ArtAudio } from './audio';
+import { graphicsQuality } from '../access/graphics';
 import { PresentationHost } from './presentation3d-host';
 import { buildReadingPages, showReadingPage, fitStoryType } from './layout-pages';
 import type { Presentation3D } from './presentation3d';
@@ -191,6 +192,7 @@ export class App {
     this.legacyLayout = this.els.layout;
     this.stageElement = this.root.querySelector<HTMLElement>('#scene-zone')!;
     this.stage = new PresentationHost(this.stageElement);
+    graphicsQuality()?.subscribe(()=>{if(this.currentView?.id==='settings')this.render();});
     this.applyDisplay();
     window.addEventListener('blur', () => {
       this.speech.cancel();

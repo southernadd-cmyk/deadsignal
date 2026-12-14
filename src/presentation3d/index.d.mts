@@ -12,9 +12,9 @@ export function buildCelestial(options?:{seed?:number|string;id?:string;kind?:'t
 export function buildRings(radius:number,seed:number|string,bands?:number):Geometry;
 export function starfield(seed:number|string,count?:number):SceneDescriptor['stars'];
 export function createScene(options?:{seed?:number|string;mode?:Exclude<Mode,'combat'|'navigation'|'orbital'|'jump'|'narrative'|'camera'>;ship?:ShipDescriptor;state?:InteriorState;highlight?:string|null}):SceneDescriptor;
-export function createThreeRenderer(THREE:unknown,canvas:HTMLCanvasElement):Renderer;
-export function createWebGLRenderer(canvas:HTMLCanvasElement):Renderer;
-export function createSoftwareRenderer(canvas:HTMLCanvasElement):Renderer;
+export function createThreeRenderer(THREE:unknown,canvas:HTMLCanvasElement,quality?:import('../access/graphics').GraphicsQuality):Renderer;
+export function createWebGLRenderer(canvas:HTMLCanvasElement,quality?:import('../access/graphics').GraphicsQuality):Renderer;
+export function createSoftwareRenderer(canvas:HTMLCanvasElement,quality?:import('../access/graphics').GraphicsQuality):Renderer;
 
 export function shipProfile(options?:{seed?:number|string;id?:string;archetype?:Archetype}):{family:string;palette:number[];condition:string;asymmetry:number;auxThrusters:number};
 export function bodyProfile(options?:{seed?:number|string;id?:string;kind?:'terrestrial'|'moon'|'gas'|'star'}):{family:string;rings:number;tilt:number;roughness:number;moonCount:number};
