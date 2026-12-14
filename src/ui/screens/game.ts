@@ -384,7 +384,7 @@ function bridgeScreen(app: App): ScreenView {
     backdrop: 'deep_space',
     body: `<div class="bridge-view">
       <p class="bridge-condition"><strong>Hull:</strong> ${s.ship.hull}/${s.ship.hullMax} · <strong>Oxygen:</strong> ${s.ship.oxygen}/${s.ship.oxygenMax} · <strong>Fuel:</strong> ${s.inventory.fuel} · <strong>Supplies:</strong> ${s.inventory.supplies}</p>
-      <section class="bridge-story" aria-label="Latest story development"><h2>Latest transmission</h2><p>${esc(s.log.at(-1)?.text ?? node.scan)}</p></section>
+      <section class="bridge-story" aria-label="Latest story development"><h2>${esc(node.name)} · Sensor report</h2><p>${esc(node.scan)}</p><p>${esc(s.log.at(-1)?.text ?? '')}</p></section>
       ${al.length ? `<p class="bridge-alert-summary">${al.length} active alert${al.length === 1 ? '' : 's'} — see ship status.</p>` : ''}
       ${s.narrative.includes('departure') && s.visited.length <= 1 ? boxes(s, DEPARTURE) : ''}
       ${al.length ? `<div class="alerts" role="group" aria-label="Alerts"><h2 class="h-small">Alerts</h2><ul>${al.map((a) => `<li>⚠ ${esc(a)}</li>`).join('')}</ul></div>` : ''}
@@ -441,7 +441,7 @@ function navScreen(app: App): ScreenView {
         }, {
           enabled: !problem,
           disabledReason: problem ?? undefined,
-          description: `${p.fuel} fuel, ${p.supplies} supplies, ${hazardText(e.hazard)}. ${e.note}`,
+          description: `${p.fuel} fuel, ${p.supplies} supplies, ${hazardText(e.hazard)}. ${e.note} ${t.scan}`,
           confirm: {
             title: `Jump to ${t.name}?`,
             body: `Costs ${p.fuel} fuel (${s.inventory.fuel} → ${s.inventory.fuel - p.fuel}) and ${p.supplies} supplies (${s.inventory.supplies} → ${s.inventory.supplies - p.supplies}). Oxygen ${s.ship.oxygen} → ${p.oxygenAfter} on arrival. ${hazardText(e.hazard)}. ${p.warnings.join(' ')}${p.effects.length ? ` During the jump: ${p.effects.join(' ')}` : ''}`,
@@ -757,6 +757,7 @@ function encounterScreen(app: App): ScreenView {
     body: `<div class="encounter-view">
       ${img(sceneArt(s, def.art, scene), scene.title ?? def.title, 'scene')}
       ${enc.resultText ? `<div class="result" role="status"><h2 class="h-small">Result</h2>${paras(enc.resultText)}</div>` : ''}
+      <p class="arrival-brief">${esc(SECTORS[s.sectorId].nodes[s.nodeId].name)} · ${esc(SECTORS[s.sectorId].nodes[s.nodeId].scan)}</p>
       ${dialogue(s, scene.speaker, scene.text)}
       ${encounterLines(s, enc.id, enc.sceneId, def.start)}
       ${enc.done ? '' : '<p class="note">Costs and risks are shown on each choice. Looking at the ship, crew or journal costs nothing.</p>'}</div>
