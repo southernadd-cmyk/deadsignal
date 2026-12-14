@@ -902,7 +902,9 @@ export class App {
       this.announceQueue = [];
       return;
     }
-    this.scanner.replay();
+    if(this.scanner instanceof HubScanner && !this.scanner.currentId){
+      this.scanner.replay(this.announceQueue.splice(0).join('. '));
+    }else this.scanner.replay();
   }
 
   /** A deliberate communication request, independent of ordinary TTS/mute.
@@ -950,7 +952,7 @@ export class App {
     if (this.speech.active) {
       const body = el.querySelector('.modal-body')?.textContent ?? '';
       this.announceQueue.unshift(`${m.title}. ${body}`);
-      this.scanner.replay();
+      this.flushAnnouncements();
     }
   }
 
