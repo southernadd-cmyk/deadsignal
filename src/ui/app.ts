@@ -714,7 +714,7 @@ export class App {
     }
     if (!this.readerActive && this.currentView?.body) {
       html += '<button type="button" class="act act-system act-small" data-id="__reader-open" data-scan>' +
-        '<span class="act-text"><span class="act-label">' + (this.currentView?.id === 'settings' ? 'Read all settings' : this.currentView?.id === 'inputtest' ? 'Read switch test log' : this.currentView?.id === 'game-journal' ? 'Read full journal' : this.currentView?.id === 'opening' ? 'Read opening story' : this.currentView?.id.startsWith('game-enc-') ? 'Read story and choices' : 'Read mission / status') + '</span></span></button>';
+        '<span class="act-text"><span class="act-label">' + (this.currentView?.id === 'settings' ? 'Read all settings' : this.currentView?.id === 'inputtest' ? 'Read switch test log' : this.currentView?.id === 'game-journal' ? 'Read full journal' : this.currentView?.id === 'opening' ? 'Read opening story' : this.currentView?.id.startsWith('game-enc-') ? 'Read scene and choices' : 'Read mission / status') + '</span></span></button>';
     }
     if (s.inputMode === 'one') {
       if (sc.paused) {
