@@ -16,6 +16,7 @@ type VoicePrefs = {ttsEnabled: boolean; rate: number; volume: number};
 type HubWindow = Window & {
   NarbeScanManager?: {getSettings(): ScanPrefs; createChoiceScan(options: object): Controller; subscribe(cb: () => void): void; updateSettings(patch: object): void};
   NarbeVoiceManager?: {getSettings(): VoicePrefs; speak(text: string, opts?: object): Ticket; cancel(): void; onSettingsChange(cb: () => void): void; updateSettings(patch: object): void};
+  NarbeCommunicationSpeech?: {help(fallback:()=>Ticket,text:string): Ticket | undefined};
   NarbePlatform?: {settings: {hasHubParent(): boolean}};
 };
 const hub = () => window as HubWindow;
@@ -45,6 +46,18 @@ export function hubUpdate(p: Partial<Settings>): void {
   if(Object.keys(voice).length)hub().NarbeVoiceManager!.updateSettings(voice);
 }
 export function hubSpeak(text: string, force=false): Ticket { return hub().NarbeVoiceManager!.speak(text,{force,completeUtterance:true}); }
+/** The same-origin Hub owns the communication speaker and its worker assets.
+ * Never create a separate worker in an externally hosted game. */
+export function hubHelp(text:string): Ticket {
+  const fallback=()=>hubSpeak(text,true);
+  try {
+    const parent=window.parent as HubWindow;
+    if(parent!==window && parent.location.origin===location.origin && parent.NarbeCommunicationSpeech){
+      return parent.NarbeCommunicationSpeech.help(fallback,text)??fallback();
+    }
+    return hub().NarbeCommunicationSpeech?.help(fallback,text)??fallback();
+  }catch{return fallback();}
+}
 export function hubCancel(): void {hub().NarbeVoiceManager!.cancel();}
 export class HubScanner {
   private controller: Controller | null = null;
