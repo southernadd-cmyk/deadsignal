@@ -233,6 +233,7 @@ export function showReadingPage(host: HTMLElement, html: string, index: number, 
  * Measure actual wrapping rather than estimating from character count. */
 export function fitStoryType(host: HTMLElement, target: HTMLElement): void {
   target.style.removeProperty('font-size');
+  target.style.removeProperty('--reader-fit-size');
   const height = host.clientHeight;
   const width = host.clientWidth;
   if (!height || !width || !target.textContent?.trim()) return;
@@ -250,7 +251,9 @@ export function fitStoryType(host: HTMLElement, target: HTMLElement): void {
   while (hi - lo >= 0.5) {
     const mid = (lo + hi) / 2;
     target.style.fontSize = mid + 'px';
+    target.style.setProperty('--reader-fit-size', mid + 'px');
     if (fits()) { best = mid; lo = mid; } else hi = mid;
   }
   target.style.fontSize = Math.max(baseline, Math.floor(best * 2) / 2) + 'px';
+  target.style.setProperty('--reader-fit-size', target.style.fontSize);
 }
