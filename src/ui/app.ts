@@ -20,6 +20,7 @@ import { ScanController, type ScanHost } from '../access/scanner';
 import { HubScanner, hubAvailable, hubSettings, hubSubscribe, hubUpdate, hubSpeak, hubHelp } from '../access/hub-scanner';
 import { SpeechController } from '../access/speech';
 import { type Settings, loadSettings, saveSettings, sanitizeSettings, describeKeys } from '../storage/settings';
+import { browserProfileStorage } from '../storage/profile';
 import { esc } from './html';
 import { syncAaaShell } from './aaa-shell';
 import {createCinematicStillService,stillKey} from '../presentation3d/cinematic-stills';
@@ -153,9 +154,9 @@ export class App {
 
   constructor(root: HTMLElement, initial: ScreenFn, storage: Storage | undefined = safeStorage()) {
     this.root = root;
-    this.storage = storage;
+    this.storage = browserProfileStorage(storage, window);
     const prm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    this.settings = loadSettings(storage, prm);
+    this.settings = loadSettings(this.storage, prm);
     if(this.hubIntegrated) this.settings = {...this.settings,...hubSettings()};
     this.speech = new SpeechController(() => ({
       enabled: this.settings.speechEnabled && !this.settings.muted,
