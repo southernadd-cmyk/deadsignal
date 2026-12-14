@@ -1,4 +1,5 @@
 /** Mounts the 3D15 renderer onto a decorative canvas; never owns game actions. */
+import { graphicsQuality } from '../access/graphics';
 import THREE from '../presentation3d/three-runtime.mjs';
 import { createManagedRenderer, createThreeRenderer, createWebGLRenderer, createSoftwareRenderer,
   narrativeCameraTrack, sampleCamera, sampleCombat, sampleCombatCamera, type Renderer, type SceneDescriptor, type CombatDescriptor, type CombatFrame } from '../presentation3d/index.mjs';
@@ -7,6 +8,8 @@ import { createCombatPlaybackClock, combatFrameIntervalMs } from '../presentatio
 
 export class PresentationHost {
   private renderer: (Renderer & { canvas: HTMLCanvasElement; backend: string }) | null = null;
+  private quality=graphicsQuality();
+  private stopQuality=this.quality?.subscribe(()=>{this.root.dataset.quality=this.quality!.get().mode;this.renderer?.draw();});
   private lastScene: Presentation3D['scene'] | null = null;
   private readonly root: HTMLElement;
   private observer: ResizeObserver | null = null;
@@ -15,6 +18,7 @@ export class PresentationHost {
 
   constructor(root: HTMLElement) {
     this.root = root;
+    if(this.quality)this.root.dataset.quality=this.quality.get().mode;
     if (typeof ResizeObserver !== 'undefined') {
       this.observer = new ResizeObserver(() => this.renderer?.draw());
       this.observer.observe(root);
@@ -129,9 +133,9 @@ export class PresentationHost {
     const canvas = this.root.querySelector<HTMLCanvasElement>('#scene-canvas')!;
     const fallback = this.root.querySelector<HTMLElement>('#scene-fallback')!;
     this.renderer = createManagedRenderer(canvas, [
-      { name: 'Three.js', create: (target) => createThreeRenderer(THREE, target) },
-      { name: 'WebGL2', create: createWebGLRenderer },
-      { name: 'Canvas3D', create: createSoftwareRenderer },
+      { name: 'Three.js', create: (target) => createThreeRenderer(THREE, target, this.quality) },
+      { name: 'WebGL2', create: target=>createWebGLRenderer(target,this.quality) },
+      { name: 'Canvas3D', create: target=>createSoftwareRenderer(target,this.quality) },
     ], { onStatus: ({ backend, errors }) => {
       fallback.hidden = backend !== 'Graphics offline';
       fallback.textContent = '3D graphics unavailable. All gameplay text and switch controls are still available.';
@@ -143,6 +147,7 @@ export class PresentationHost {
 
   dispose(): void {
     this.stopAnimation();
+    this.stopQuality?.();
     this.observer?.disconnect();
     this.observer = null;
     this.renderer?.dispose();
