@@ -17,7 +17,7 @@ import {
 } from '../access/menu';
 import { InputController, type PressResult, type SwitchCommand } from '../access/input';
 import { ScanController, type ScanHost } from '../access/scanner';
-import { HubScanner, hubAvailable, hubSettings, hubSubscribe, hubUpdate, hubSpeak } from '../access/hub-scanner';
+import { HubScanner, hubAvailable, hubSettings, hubSubscribe, hubUpdate, hubSpeak, hubHelp } from '../access/hub-scanner';
 import { SpeechController } from '../access/speech';
 import { type Settings, loadSettings, saveSettings, sanitizeSettings, describeKeys } from '../storage/settings';
 import { esc } from './html';
@@ -924,7 +924,15 @@ export class App {
     this.els.live.textContent = message;
     this.scanner.hold('speech');
     try {
-      await this.speech.speak(message, true);
+      if(this.hubIntegrated){
+        const ticket=hubHelp(message);
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        try {
+          await Promise.race([ticket.finished,new Promise<void>(resolve=>{
+            timer=setTimeout(resolve,12000);
+          })]);
+        } finally {if(timer!==undefined)clearTimeout(timer);}
+      }else await this.speech.speak(message, true);
     } finally {
       this.scanner.release('speech');
     }
