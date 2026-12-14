@@ -334,12 +334,12 @@ function apply(s: GameState, a: GameAction, events: GameEvent[], rng: Rng): stri
         // never leave the ship stuck (DSQA01).
         const critical = (a.system === 'bridge' || a.system === 'reactor') && sys.integrity === 0;
         const key = critical ? emergencyPatchKey(s, a.system as 'bridge' | 'reactor') : fieldPatchKey(s);
-        if (s.claimed.includes(key)) return 'No spare parts, and the field patch for this stop is used. Jump on, salvage parts or buy them at a dock.';
-        s.claimed.push(key);
+        if (s.difficulty!=='relaxed' && s.claimed.includes(key)) return 'No spare parts, and the field patch for this stop is used. Jump on, salvage parts or buy them at a dock.';
+        if(!s.claimed.includes(key))s.claimed.push(key);
         changeIntegrity(s, events, a.system, 1);
         log(s, events, critical
           ? `Emergency patch on the destroyed ${SYSTEM_NAMES[a.system]} with no spare parts (+1). Power must be restored manually.`
-          : `Field patch on ${SYSTEM_NAMES[a.system]} with no spare parts (+1, once per stop). Power must be restored manually.`, 'good');
+          : `Field patch on ${SYSTEM_NAMES[a.system]} with no spare parts (+1${s.difficulty==='relaxed'?'':', once per stop'}). Power must be restored manually.`, 'good');
         return null;
       }
       const eng = bestCrew(s, 'engineering');

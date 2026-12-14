@@ -22,6 +22,18 @@ describe('Relaxed recovery',()=>{
     killCrew(s,[],c,'untreated');
     expect(c.status).toBe('ok');expect(c.hp).toBeGreaterThan(0);
   });
+  it('allows repeated no-parts field repairs at the same stop',()=>{
+    let s=newGame({seed:42,difficulty:'relaxed'});
+    s.inventory.parts=0;s.ship.systems.weapons.integrity=0;s.ship.systems.weapons.power=0;
+    for(let i=0;i<3;i++){
+      const result=resolve(s,{type:'REPAIR',system:'weapons'});
+      expect(result.error).toBeNull();
+      s=result.state;
+    }
+    expect(s.ship.systems.weapons.integrity).toBe(3);
+    expect(s.inventory.parts).toBe(0);
+    expect(unwrap(wrap(s)).error).toBeNull();
+  });
   it('still ends Standard runs normally',()=>{
     const s=newGame({seed:42,difficulty:'standard'});
     s.ship.hull=0;
