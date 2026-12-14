@@ -177,6 +177,7 @@ export class App {
     this.scanner = this.hubIntegrated ? new HubScanner(scanHost,()=>this.settings,text=>this.speech.active?hubSpeak(text):null) : new ScanController(scanHost,()=>this.settings,this.speech);
     this.input = new InputController(() => this.settings, {
       onCommand: (cmd, code) => this.onCommand(cmd, code),
+      hubSpace: () => this.hubIntegrated && this.settings.inputMode==='one',
       onBrake: (down) => this.scanner instanceof HubScanner ? (down?this.scanner.brakePress():this.scanner.brakeRelease()) : false,
       onInputHold: (holding) => holding ? this.scanner.hold('input') : this.scanner.release('input'),
       onRaw: (code, r) => this.rawListeners.forEach((fn) => fn(code, r)),
