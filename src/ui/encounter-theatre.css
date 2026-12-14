@@ -114,3 +114,9 @@ html.hc .encounter-theatre .theatre-dialogue .speaker{color:#ff0}
  .encounter-theatre:not([data-mission-art=true]) h1#screen-title{margin-bottom:5px}
  .encounter-theatre .theatre-dialogue .dialogue:last-child{margin-bottom:0}
 }
+
+/* Narrative-first composition: give the actual scene and result more room than decorative art. */
+#layout.encounter-theatre:not([data-mission-art=true]) .theatre-script{width:76%;align-self:stretch;justify-content:center;border-radius:12px 0 0 0}
+.encounter-theatre .theatre-dialogue .result{border-left:4px solid var(--story-amber);padding:6px 10px;background:#17162a}
+html.hc .encounter-theatre .theatre-dialogue .result{background:#000}
+.encounter-theatre .theatre-dialogue .dialogue-text{max-width:none}
