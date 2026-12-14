@@ -42,9 +42,10 @@ test.describe('DS07b crew gear, switch only', () => {
     await expect(page.locator('#status')).toContainText('Scrap 15');
     await openHardware(page, 'hw-hold');
     await twoSwitch(page, 'hw-hold-pilot_harness');
+    await expect(page.locator(`[data-id="hw-equip-pilot_harness-${mara.id}"]`)).toContainText('No scrap spent');
     await twoSwitch(page, `hw-equip-pilot_harness-${mara.id}`);
-    await expect(page.locator('.modal')).toContainText('No scrap is spent');
-    await twoSwitch(page, 'confirm-ok');
+    await expect(page.locator('.modal')).toHaveCount(0);
+    await expect(page.locator('#status')).toContainText('Scrap 15');
     await openHardware(page, 'hw-fitted');
     await expect(page.locator(`[data-id="hw-unequip-${mara.id}"]`)).toContainText(`Take Pilot Harness from ${mara.name}`);
 
