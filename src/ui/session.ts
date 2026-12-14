@@ -54,6 +54,10 @@ export class Session {
       } : null;
     } else this.combatReplay = null;
     const lines = res.events.filter((e) => e.kind === 'log' && (!e.voice || this.app.settings.crewVoice)).map((e) => e.text);
+    if ((a.type === 'JUMP' || a.type === 'NEXT_SECTOR') && !this.state.result && (before.nodeId !== this.state.nodeId || before.sectorId !== this.state.sectorId)) {
+      const destination = SECTORS[this.state.sectorId].nodes[this.state.nodeId];
+      lines.unshift(`Arriving at ${destination.name}. ${destination.scan}`);
+    }
     this.lastReport = lines;
     const sfx = res.events.find((e) => e.kind === 'sfx')?.sfx;
     if (sfx) this.app.play(sfx);
@@ -68,10 +72,6 @@ export class Session {
     if (this.state.clues.length > before.clues.length) cue('signal_found');
     if (!before.result && this.state.result) cue(this.state.result.outcome === 'victory' ? 'victory' : 'defeat');
     else if (before.combat && !this.state.combat && this.state.stats.enemiesDefeated > before.stats.enemiesDefeated) cue('victory');
-    if (!opts.quiet && (a.type === 'JUMP' || a.type === 'NEXT_SECTOR') && !this.state.result && (before.nodeId !== this.state.nodeId || before.sectorId !== this.state.sectorId)) {
-      const destination = SECTORS[this.state.sectorId].nodes[this.state.nodeId];
-      this.app.announce(`Arriving at ${destination.name}. ${destination.scan}`);
-    }
     if (!opts.quiet && lines.length) this.app.announce(lines.join(' '));
     return true;
   }
