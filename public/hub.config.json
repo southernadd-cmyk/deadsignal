@@ -9,5 +9,31 @@
   "hubs": {
     "switch": true,
     "benny": true
-  }
+  },
+  "achievements": [
+    {
+      "id": "first-contact",
+      "title": "First Contact",
+      "description": "Complete your first encounter."
+    },
+    {
+      "id": "deep-space-explorer",
+      "title": "Deep Space Explorer",
+      "description": "Travel to five different locations.",
+      "progress": {
+        "event": "location-visited",
+        "target": 5
+      }
+    },
+    {
+      "id": "survivor",
+      "title": "Survivor",
+      "description": "Survive a hostile encounter, including a successful retreat."
+    },
+    {
+      "id": "mission-complete",
+      "title": "Mission Complete",
+      "description": "Successfully complete an expedition."
+    }
+  ]
 }
