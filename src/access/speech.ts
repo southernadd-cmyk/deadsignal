@@ -66,6 +66,7 @@ export class SpeechController {
     const { rate, volume } = this.opts();
     return new Promise<void>((resolve) => {
       const done = () => {
+        if (gen !== this.generation || this.pendingResolve !== done) return;
         if (this.watchdog) clearTimeout(this.watchdog);
         this.watchdog = null;
         if (this.pendingResolve === done) this.pendingResolve = null;
@@ -78,8 +79,8 @@ export class SpeechController {
         u.volume = force ? Math.max(.85, volume) : volume;
         u.onend = () => gen === this.generation && done();
         u.onerror = () => done();
-        window.speechSynthesis.speak(u);
         this.watchdog = setTimeout(done, SpeechController.estimateMs(text, rate) * 2);
+        window.speechSynthesis.speak(u);
       } catch {
         this.failed = true;
         done();
