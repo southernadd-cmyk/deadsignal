@@ -1009,14 +1009,12 @@ window.NarbeVoiceManager = (function () {
 
   function loadVoices() {
     const available = speech.getVoices();
-    if (!available.length) return;
+    if (!available.length) { englishVoices = []; voicesLoaded = false; notify(); return; }
     englishVoices = available.filter(voice =>
       voice.lang?.startsWith('en-') || voice.lang === 'en' || /english/i.test(voice.name));
     if (!englishVoices.length) englishVoices = available.filter(voice => voice.lang?.startsWith('en'));
     if (!englishVoices.length) englishVoices = [available[0]];
-    const byName = englishVoices.findIndex(voice => voice.name === settings.voiceName);
-    const index = byName >= 0 ? byName : (settings.voiceIndex < englishVoices.length ? settings.voiceIndex : 0);
-    settings = store.save({ ...settings, voiceIndex: index, voiceName: englishVoices[index].name });
+    // Voice enumeration must never overwrite a saved name or broadcast a temporary fallback.
     voicesLoaded = true;
     notify();
   }
@@ -1024,13 +1022,16 @@ window.NarbeVoiceManager = (function () {
   function updateSettings(patch) {
     if (!patch || typeof patch !== 'object') return;
     const next = normalize({ ...settings, ...patch });
-    if (patch.voiceIndex !== undefined && englishVoices[next.voiceIndex]) {
+    if (!Object.hasOwn(patch, 'voiceName') && patch.voiceIndex !== undefined && englishVoices[next.voiceIndex]) {
       next.voiceName = englishVoices[next.voiceIndex].name;
     }
     settings = store.save(next);
   }
   function getEnglishVoices() { return [...englishVoices]; }
-  function getCurrentVoice() { return englishVoices[settings.voiceIndex] || englishVoices[0] || null; }
+  function getCurrentVoice() {
+    const exact = settings.voiceName && speech.getVoices().find(voice => voice.name === settings.voiceName);
+    return exact || (settings.voiceName ? englishVoices[0] : englishVoices[settings.voiceIndex]) || englishVoices[0] || null;
+  }
   function getVoiceDisplayName(voice) {
     if (!voice) return "Default";
     
@@ -1056,7 +1057,9 @@ window.NarbeVoiceManager = (function () {
 
   function cycleVoice() {
     if (!englishVoices.length) return false;
-    updateSettings({ voiceIndex: (settings.voiceIndex + 1) % englishVoices.length });
+    const index = englishVoices.findIndex(voice => voice.name === getCurrentVoice()?.name);
+    const next = (index + 1) % englishVoices.length;
+    updateSettings({ voiceIndex: next, voiceName: englishVoices[next].name });
     return true;
   }
   function toggleTTS() {
