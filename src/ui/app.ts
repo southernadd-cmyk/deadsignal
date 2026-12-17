@@ -77,7 +77,13 @@ interface Modal {
 }
 
 export class App {
-  settings: Settings;
+  private localSettings: Settings;
+  private hubDisplay: { highContrast: boolean; largeText: boolean; reducedMotion: boolean; highlight: string } | null = null;
+  get settings(): Settings {
+    const p = this.hubDisplay;
+    const s = this.localSettings;
+    return p ? {...s, highContrast: s.highContrast || p.highContrast, textSize: p.largeText ? 26 : s.textSize, reducedMotion: s.reducedMotion || p.reducedMotion} : s;
+  }
   readonly speech: SpeechController;
   readonly scanner: ScanController | HubScanner;
   readonly hubIntegrated = hubAvailable();
@@ -156,8 +162,8 @@ export class App {
     this.root = root;
     this.storage = browserProfileStorage(storage, window);
     const prm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    this.settings = loadSettings(this.storage, prm);
-    if(this.hubIntegrated) this.settings = {...this.settings,...hubSettings()};
+    this.localSettings = loadSettings(this.storage, prm);
+    if(this.hubIntegrated) this.localSettings = {...this.localSettings,...hubSettings()};
     this.speech = new SpeechController(() => ({
       enabled: this.settings.speechEnabled && !this.settings.muted,
       rate: this.settings.speechRate,
@@ -217,7 +223,8 @@ export class App {
       if (this.modals.length) this.paginateModal();
     });
     if (!document.hasFocus()) this.scanner.hold('blur');
-    if(this.hubIntegrated) hubSubscribe(()=>{this.settings={...this.settings,...hubSettings()};this.applyDisplay();this.sfx.refresh();this.render();});
+    this.installHubDisplay();
+    if(this.hubIntegrated) hubSubscribe(()=>{this.localSettings={...this.localSettings,...hubSettings()};this.applyDisplay();this.sfx.refresh();this.render();});
   }
 
   // ---------------------------------------------------------------- shell
@@ -350,6 +357,28 @@ export class App {
     return use;
   }
 
+  private installHubDisplay(): void {
+    try {
+      if (window.parent === window || window.parent.location.origin !== location.origin ||
+          !/^\/switch\/(?:index\.html)?$/.test(window.parent.location.pathname)) return;
+    } catch { return; }
+    window.addEventListener('message', e => {
+      if (e.source !== window.parent || e.origin !== location.origin || e.data?.type !== 'switch-hub-display-settings-changed') return;
+      const p = e.data.settings;
+      if (!p || typeof p.highContrast !== 'boolean' || typeof p.largeText !== 'boolean' ||
+          typeof p.reducedMotion !== 'boolean' || !['yellow','cyan','white','pink'].includes(p.highlight)) return;
+      const next = {highContrast:p.highContrast,largeText:p.largeText,reducedMotion:p.reducedMotion,highlight:p.highlight};
+      if (JSON.stringify(next) === JSON.stringify(this.hubDisplay)) return;
+      this.hubDisplay = next;
+      this.applyDisplay();
+      this.bodyPageKey = '';
+      this.modalPageKey = '';
+      if (this.currentView) this.render();
+      if (this.modals.length) this.paginateModal();
+    });
+    window.parent.postMessage({type:'switch-hub-display-settings-request'}, location.origin);
+  }
+
   applyDisplay(): void {
     const html = document.documentElement;
     html.style.fontSize = `${this.settings.textSize}px`;
@@ -358,6 +387,7 @@ export class App {
     html.classList.add('no-scroll');
     html.classList.toggle('reduce-motion', this.settings.reducedMotion);
     html.dataset.mode = this.settings.inputMode;
+    if (this.hubDisplay) html.dataset.hubHighlight = this.hubDisplay.highlight;
   }
 
   private scopeEl(): HTMLElement | null {
@@ -1122,9 +1152,9 @@ export class App {
 
   updateSettings(patch: Partial<Settings>): void {
     const prevMode = this.settings.inputMode;
-    this.settings = sanitizeSettings({ ...this.settings, ...patch }, this.settings);
-    if(this.hubIntegrated){hubUpdate(patch);this.settings={...this.settings,...hubSettings()};}
-    saveSettings(this.storage, this.settings);
+    this.localSettings = sanitizeSettings({ ...this.localSettings, ...patch }, this.localSettings);
+    if(this.hubIntegrated){hubUpdate(patch);this.localSettings={...this.localSettings,...hubSettings()};}
+    saveSettings(this.storage, this.localSettings);
     this.sfx.refresh();
     this.applyDisplay();
     this.bodyPageKey = '';

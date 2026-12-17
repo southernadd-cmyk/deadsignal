@@ -16,3 +16,28 @@ test('Hub frame inherits preferences and responds to live parent updates', async
   await child.evaluate(()=>{(window as any).__deadsignal.updateSettings({debounceMs:300,scanIntervalMs:4000,speechEnabled:false});});
   await expect.poll(()=>page.evaluate(()=>({scan:(window as any).NarbeScanManager.getSettings(),voice:(window as any).NarbeVoiceManager.getSettings()}))).toMatchObject({scan:{inputSensitivity:300,scanInterval:4000},voice:{ttsEnabled:false}});
 });
+
+
+test('Switch Game Hub display preferences are temporary and validated', async ({page})=>{
+  await page.route('**/switch/', route=>route.fulfill({contentType:'text/html',body:'<!doctype html><iframe src="/" style="width:100%;height:90vh"></iframe>'}));
+  await page.goto('/switch/');
+  const frame=page.frameLocator('iframe');
+  await expect(frame.locator('#app')).toBeVisible();
+  const child=page.frames().find(f=>f.parentFrame()===page.mainFrame())!;
+  await child.waitForFunction(()=>!!(window as any).__deadsignal);
+  await child.evaluate(()=>{(window as any).__deadsignal.updateSettings({highContrast:false,textSize:18,reducedMotion:false});});
+  const send=async(settings:object)=>page.evaluate(s=>document.querySelector('iframe')!.contentWindow!.postMessage({type:'switch-hub-display-settings-changed',settings:s},location.origin),settings);
+  await send({highContrast:true,largeText:true,reducedMotion:true,highlight:'pink'});
+  await expect(frame.locator('html')).toHaveAttribute('data-hub-highlight','pink');
+  await expect(frame.locator('html')).toHaveClass(/\bhc\b/);
+  await expect(frame.locator('html')).toHaveClass(/reduce-motion/);
+  await expect(frame.locator('html')).toHaveCSS('font-size','26px');
+  await child.evaluate(()=>{(window as any).__deadsignal.updateSettings({speechRate:1.2});});
+  await expect.poll(()=>child.evaluate(()=>JSON.parse(localStorage.getItem('deadsignal.settings.v1')||'{}').textSize)).toBe(18);
+  await send({highContrast:false,largeText:false,reducedMotion:false,highlight:'invalid'});
+  await expect(frame.locator('html')).toHaveAttribute('data-hub-highlight','pink');
+  await send({highContrast:false,largeText:false,reducedMotion:false,highlight:'cyan'});
+  await expect(frame.locator('html')).toHaveAttribute('data-hub-highlight','cyan');
+  await expect(frame.locator('html')).not.toHaveClass(/\bhc\b/);
+  await expect(frame.locator('html')).toHaveCSS('font-size','18px');
+});
