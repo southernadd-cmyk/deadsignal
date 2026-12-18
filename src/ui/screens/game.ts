@@ -30,7 +30,7 @@ import { hintFor } from './hints';
 import { hooks, settingsScreen, titleScreen } from './system';
 import { crewFates, openStory, relationships, storiesScreen, storyHistory, storyNotice, storyScreen } from './stories';
 import {cinematicDescriptor} from '../../engine/cinematic';
-import { AAPA_DIALOGUE } from '../../content/aapaDialogue';
+import { AAPA_DIALOGUE, AAPA_CHOICE_RESPONSES } from '../../content/aapaDialogue';
 import { AAPA_EPISODES, episodeScene } from '../../engine/episodeGraph';
 import { availableDirectorChoices, availableOptionalEpisodes, directorTravelChoice } from '../../engine/storyDirector';
 import { narrativeSafeStop } from '../../engine/storyDispatch';
@@ -1279,6 +1279,9 @@ function missionScreen(app:App):ScreenView {
  const s=session!.state,d=s.director!,scene=episodeScene(AAPA_EPISODES,d.cursor.node);
  const ep=AAPA_EPISODES.episodes.find(e=>e.id===scene.episode)!;
  const lines=[...(AAPA_DIALOGUE[scene.id]??[])];
+ const lastPick=d.picks.at(-1);
+ const response=lastPick?AAPA_CHOICE_RESPONSES[lastPick.choice]:undefined;
+ if(response?.next===scene.id)lines.unshift(response.line);
  if(scene.id==='finale.test')lines.push(d.consoleTest==='passed'?'Readout: The synthetic test passed. No connection has been opened.':'Readout: The synthetic test failed. All connections remain isolated.');
  if(scene.id==='return.personal'){
   if(d.passengers)lines.push('Passenger transfer: '+(d.passengers.status==='transferred'?'Seven passengers transferred safely.':'Transfer is not confirmed.'));
