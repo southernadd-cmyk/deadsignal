@@ -1,0 +1,2616 @@
+{
+  "method": "Static inventory; exact normalized matches only. Nonmatches require semantic review; choice adapters are not evidence of displayed prose.",
+  "scenes": [
+    {
+      "id": "call.berth",
+      "episode": "01",
+      "source": "docs/aapa/EPISODES_01_05.md",
+      "scriptWords": 163,
+      "dialogueWords": 69,
+      "dialogue": [
+        "Narrator: Orbital Area-11, Neptune. 2052. Eleven years after the evacuation of Earth.",
+        "Bell: Captain, I need the Wayfarer on an inspection run. Three civilian gateways have gone silent. Their supply ships are waiting.",
+        "Readout: Incoming distress call. The dispatch reference belongs to the Wayfarer. Its timestamp precedes acceptance of this mission.",
+        "Bell: We haven't even signed your clearance. It could be a copied provisional record. I hope it is."
+      ],
+      "sourceLines": [
+        {
+          "text": "Narrator: The docking collar withdraws, then stops halfway. A signal has interrupted the departure checklist.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Bell: Hold position, Wayfarer. We have a distress message from the first gateway.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Readout: Message reference matches the expedition's dispatch reference. The message predates acceptance of the contract.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Mara, if conscious: They knew our name before we knew where we were going.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Bell: Or someone copied a provisional assignment. We should establish which.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "call.berth.1",
+          "label": "Request original receipt",
+          "authored": "Request original receipt. Preview: no cost; obtain dispatch evidence. Bell: Here is the original allocation. Someone has already marked the inspection complete. Record evidence.dispatch_receipt, provenance EAD dispatch, unverified interpretation. Next call.depart.",
+          "next": "call.depart",
+          "adapter": "call.berth.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "call.berth.2",
+          "label": "Request independent manifest",
+          "authored": "Request independent manifest. Preview: no cost; civilian contact. Voss: There are seven passengers on my signed manifest. The gateway lists six. I am sending the paper copy. Record evidence.convoy_manifest and contact.voss. Next call.depart.",
+          "next": "call.depart",
+          "adapter": "call.berth.2",
+          "status": "response display requires review"
+        },
+        {
+          "id": "call.berth.3",
+          "label": "Depart on standard brief",
+          "authored": "Depart on standard brief. Preview: no additional evidence or commitment. Bell: Keep the transmission. We can argue about its timestamp after you reach the gateway. Next call.depart.",
+          "next": "call.depart",
+          "adapter": "call.berth.3",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "call.depart",
+      "episode": "01",
+      "source": "docs/aapa/EPISODES_01_05.md",
+      "scriptWords": 66,
+      "dialogueWords": 41,
+      "dialogue": [
+        "Narrator: Neptune dwindles behind the stern. Beyond its blue curve, the familiar Solar System gives way to the frontier.",
+        "Bell: Find out why those gates stopped talking. Local radio still works. Until we know what happened, nobody is authorising a restart."
+      ],
+      "sourceLines": [
+        {
+          "text": "Narrator: The collar releases. Neptune retreats behind the Wayfarer. The first waypoint is a local supply corridor, not the edge of civilisation.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Readout: Your mission is to investigate three isolated gateways. Local radio still functions. No restart has been authorised.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Choice: Continue to route selection. No cost beyond normal travel; next ferryman.contact upon arrival. Do not charge a narrative jump in addition to the actual jump.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "call.depart.1",
+          "label": "Continue to route selection",
+          "authored": "Continue to route selection. No cost beyond normal travel; next ferryman.contact upon arrival. Do not charge a narrative jump in addition to the actual jump.",
+          "next": "ferryman.contact",
+          "adapter": "call.depart.1",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "ferryman.contact",
+      "episode": "02",
+      "source": "docs/aapa/EPISODES_01_05.md",
+      "scriptWords": 197,
+      "dialogueWords": 60,
+      "dialogue": [
+        "Narrator: A courier tumbles beside the first gateway. Its cabin lights flicker against the black.",
+        "Courier voice: Please listen. My register says six. There are seven people in here. I've counted them twice.",
+        "Readout: Cabin pressure falling. An independent tug is answering on the emergency frequency.",
+        "Courier voice: I don't care what the computer says. I'm not leaving anyone behind."
+      ],
+      "sourceLines": [
+        {
+          "text": "Narrator: A small courier turns slowly beside a silent gateway. Its running lights flash in a pattern that does not match its automatic distress call.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Courier voice: Six passengers on the register. Seven in the cabin. I have counted them twice.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Ivo, if conscious: Their docking collar is damaged. We can take people through the service hatch.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Readout: The courier reports low cabin pressure. A nearby independent tug acknowledges hails.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "ferryman.contact.1",
+          "label": "Take the passengers aboard",
+          "authored": "Take the passengers aboard. Preview: spend 2 supplies and 1 part; requires both resources and safe passenger capacity. No recruit slot consumed. Result: The last passenger crosses carrying a folded paper manifest. Set ferryman.rescue_committed only after resource/capacity transaction; next ferryman.passenger.",
+          "next": "ferryman.passenger",
+          "adapter": "ferryman.contact.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "ferryman.contact.2",
+          "label": "Arrange tug rescue",
+          "authored": "Arrange tug rescue. Preview: no Wayfarer resource cost; tug confirms receipt, rescue not yet confirmed. Result: The tug asks for the courier's coordinates and begins its approach. Set ferryman.tug_requested; next ferryman.tug.",
+          "next": "ferryman.tug",
+          "adapter": "ferryman.contact.2",
+          "status": "response display requires review"
+        },
+        {
+          "id": "ferryman.contact.3",
+          "label": "Recover detached cargo",
+          "authored": "Recover detached cargo. Preview: gain 2 scrap; you do not rescue the passengers. Result: A loose cargo rack is secured. The courier continues transmitting. Set ferryman.salvage_taken; next ferryman.report.",
+          "next": "ferryman.report",
+          "adapter": "ferryman.contact.3",
+          "status": "response display requires review"
+        },
+        {
+          "id": "ferryman.contact.4",
+          "label": "Pass on the distress coordinates and continue",
+          "authored": "Pass on the distress coordinates and continue. Preview: no resources; outcome unknown. Result: The emergency frequency acknowledges the position. Set ferryman.report_sent; next ferryman.report.",
+          "next": "ferryman.report",
+          "adapter": "ferryman.contact.4",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "ferryman.passenger",
+      "episode": "02",
+      "source": "docs/aapa/EPISODES_01_05.md",
+      "scriptWords": 95,
+      "dialogueWords": 38,
+      "dialogue": [
+        "Narrator: Asha unfolds a creased manifest. Her name is written in ink. The electronic register has no matching entry.",
+        "Asha: I kept this because my mother used to say a paper ticket couldn't forget where you were going."
+      ],
+      "sourceLines": [
+        {
+          "text": "Passenger: My name is Asha Sen. The door wouldn't open when I put my hand on the reader. The others had to pull it open from inside.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Narrator: The paper manifest includes Asha. The electronic record does not.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "ferryman.passenger.1",
+          "label": "Ask permission to copy the manifest",
+          "authored": "Ask permission to copy the manifest. Preview: voluntary witness statement; no resource cost. Asha: Copy the entry. Not my medical record. Record evidence.asha_statement with limited consent and evidence.paper_manifest; next ferryman.report.",
+          "next": "ferryman.report",
+          "adapter": "ferryman.passenger.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "ferryman.passenger.2",
+          "label": "Offer shelter without questioning",
+          "authored": "Offer shelter without questioning. Preview: no additional evidence; no obligation to testify. Asha: Thank you. I would like somewhere quiet. Record asha.privacy_respected; next ferryman.report.",
+          "next": "ferryman.report",
+          "adapter": "ferryman.passenger.2",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "ferryman.tug",
+      "episode": "02",
+      "source": "docs/aapa/EPISODES_01_05.md",
+      "scriptWords": 49,
+      "dialogueWords": 11,
+      "dialogue": [
+        "Readout: Rescue coordinates acknowledged. The tug is approaching. Transfer remains unconfirmed."
+      ],
+      "sourceLines": [
+        {
+          "text": "Tug operator: Coordinates received. We will send a report when the hatch is secure. Do not wait for us.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Choice: Acknowledge and continue. Preview: no rescue credited yet; later confirmed outcome may arrive at the dock. Next ferryman.report. Deferred confirmation requires an authored rescue event, never infer from request.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "ferryman.tug.1",
+          "label": "Acknowledge and continue",
+          "authored": "Acknowledge and continue. Preview: no rescue credited yet; later confirmed outcome may arrive at the dock. Next ferryman.report. Deferred confirmation requires an authored rescue event, never infer from request.",
+          "next": "ferryman.report",
+          "adapter": "ferryman.tug.1",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "ferryman.report",
+      "episode": "02",
+      "source": "docs/aapa/EPISODES_01_05.md",
+      "scriptWords": 87,
+      "dialogueWords": 29,
+      "dialogue": [
+        "Readout: Gateway authentication rejected. Passenger count disputed.",
+        "Bell: Preserve that transmission. If this were an ordinary clerical error, the emergency channel would not be arguing with a distress call."
+      ],
+      "sourceLines": [
+        {
+          "text": "Readout: The gateway refuses to authenticate the courier's passenger count. The original distress recording remains available.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Bell: Do not attempt a restart. The supply dock can provide an independent copy of its traffic history.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Choice: Proceed to dock via ordinary route. Set ferryman.completed; next golden.offer on arrival.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Delayed links: Asha can appear at Lotus only if transferred safely to dock and available. Tug confirmation can unlock separate testimony, not Asha aboard Wayfarer. Salvage creates no rescue credit. Voss can offer support for independently confirmed aid in Return.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "ferryman.report.1",
+          "label": "Proceed to dock via ordinary route",
+          "authored": "Proceed to dock via ordinary route. Set ferryman.completed; next golden.offer on arrival.",
+          "next": "golden.offer",
+          "adapter": "ferryman.report.1",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "golden.offer",
+      "episode": "03",
+      "source": "docs/aapa/EPISODES_01_05.md",
+      "scriptWords": 167,
+      "dialogueWords": 60,
+      "dialogue": [
+        "Ren Tal: Marshall, Carter and Dark. We have a diagnostic module that might save you a very expensive trip through a broken station.",
+        "Jo Saye: A scanner is one thing. Your neural services are another. I won't have those bundled together.",
+        "Ren: Five scrap for the scanner. Nothing in that purchase authorises a neural connection. Read the service agreement separately."
+      ],
+      "sourceLines": [
+        {
+          "text": "Ren Tal: Marshall, Carter and Dark can provide a diagnostic interface. You need not trust our conclusions; the device will produce its own trace.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Jo Saye: Its proposed neural connection is not an ordinary scanner. My patients are not test equipment.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Ren: The standard contract provides diagnostic access. Remote intervention is a separate authorisation.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Readout: The contract lists diagnostic access, data recipients and separate consent requirements.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "golden.offer.1",
+          "label": "Buy diagnostic hardware without remote access",
+          "authored": "Buy diagnostic hardware without remote access. Preview: 5 scrap, cargo room; no neural intervention permission. Result: Ren issues a receipt and a diagnostic module in cargo. Set golden.hardware_purchased only after actual purchase; next golden.install.",
+          "next": "golden.install",
+          "adapter": "golden.offer.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "golden.offer.2",
+          "label": "Negotiate for archived trace",
+          "authored": "Negotiate for archived trace. Preview: no purchase; requires a confirmed rescue endorsement or diplomacy skill at least 2 from conscious crew. Result: Ren releases a redacted technical trace with provenance attached. Set evidence.broker_trace; next golden.contract.",
+          "next": "golden.contract",
+          "adapter": "golden.offer.2",
+          "status": "response display requires review"
+        },
+        {
+          "id": "golden.offer.3",
+          "label": "Decline the hardware",
+          "authored": "Decline the hardware. Preview: free; manual investigation remains available. Ren: Then take the public maintenance bulletin. It will take longer, but it is yours. Set evidence.public_bulletin; next golden.contract.",
+          "next": "golden.contract",
+          "adapter": "golden.offer.3",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "golden.install",
+      "episode": "03",
+      "source": "docs/aapa/EPISODES_01_05.md",
+      "scriptWords": 72,
+      "dialogueWords": 15,
+      "dialogue": [
+        "Readout: Diagnostic hardware received. The scanner requires a compatible utility slot and working ship systems."
+      ],
+      "sourceLines": [
+        {
+          "text": "Readout: Hardware ownership does not establish that it is installed. A standard installation uses the module slot; removing an existing module requires confirmation.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "golden.install.1",
+          "label": "Install if compatible and slot available",
+          "authored": "Install if compatible and slot available. Preview: no additional purchase; occupy module slot. Result: Diagnostics ready when powered. Record installation event, not permanent capability; next golden.contract.",
+          "next": "golden.contract",
+          "adapter": "golden.install.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "golden.install.2",
+          "label": "Keep in cargo",
+          "authored": "Keep in cargo. Preview: no diagnostic capability from this item until installed. Result: The sealed module is stored. Next golden.contract.",
+          "next": "golden.contract",
+          "adapter": "golden.install.2",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "golden.contract",
+      "episode": "03",
+      "source": "docs/aapa/EPISODES_01_05.md",
+      "scriptWords": 87,
+      "dialogueWords": 28,
+      "dialogue": [
+        "Jo: We evacuated Earth to save people. Not to give someone a licence to operate them.",
+        "Ren: Then keep the permissions narrow. I'll put the exclusions in writing."
+      ],
+      "sourceLines": [
+        {
+          "text": "Jo: A person can agree to an examination without agreeing to remote control. Keep those permissions separate.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Ren: I can offer a service agreement for later assistance. The terms must be accepted separately.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "golden.contract.1",
+          "label": "Accept diagnostic service only",
+          "authored": "Accept diagnostic service only. Preview: broker may receive equipment traces; no personal memory or intervention permission. Set contract.diagnostics_only; result: Ren signs the restricted agreement. Next golden.depart.",
+          "next": "golden.depart",
+          "adapter": "golden.contract.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "golden.contract.2",
+          "label": "Decline all additional services",
+          "authored": "Decline all additional services. Preview: no broker access; no penalty to ordinary trading. Set contract.services_declined; result: Jo files a copy of the refusal. Next golden.depart.",
+          "next": "golden.depart",
+          "adapter": "golden.contract.2",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "golden.depart",
+      "episode": "03",
+      "source": "docs/aapa/EPISODES_01_05.md",
+      "scriptWords": 79,
+      "dialogueWords": 22,
+      "dialogue": [
+        "Bell: There's an offline service entrance at the maintenance station. Whatever the broker sold you, you can still get in without it."
+      ],
+      "sourceLines": [
+        {
+          "text": "Bell: The first gateway's maintenance station has an offline service entrance. You can inspect it without the interface.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Choice: Continue. Preview: route costs shown normally. Next labyrinth.entry after travel. Optional Lotus, False Gift, Sacred Mine can be scheduled at this safe stop and later compatible stops.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Later link: Broken Chain offers a separate explicit voluntary intervention request only to an eligible consenting participant. Diagnostic service is never consent to intervention. Labyrinth reads current powered installed capability, not purchase history.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "golden.depart.1",
+          "label": "Continue",
+          "authored": "Continue. Preview: route costs shown normally. Next labyrinth.entry after travel. Optional Lotus, False Gift, Sacred Mine can be scheduled at this safe stop and later compatible stops.",
+          "next": "labyrinth.entry",
+          "adapter": "golden.depart.1",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "lotus.clinic",
+      "episode": "04",
+      "source": "docs/aapa/EPISODES_01_05.md",
+      "scriptWords": 148,
+      "dialogueWords": 69,
+      "dialogue": [
+        "Jo: She arrived yesterday asking for her brother. This morning she asked why she was here.",
+        "Patient: This is his handwriting, isn't it? I know every curve of it. I just don't know him.",
+        "Jo: We have records of Lethe cases where reminders weren't enough. I won't pretend that tells us what's happening here.",
+        "Patient: You can ask me questions. Just don't tell me what I'm supposed to feel."
+      ],
+      "sourceLines": [
+        {
+          "text": "Jo: A woman came in yesterday asking for her brother. Today she remembers the journey here, but not why she made it.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Patient: I have a letter in my pocket. I know the handwriting. I don't know who wrote it.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Jo: Old mnestic case records tell us ordinary reminders may not be enough. That is not a diagnosis of this incident.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Readout: The patient can decline examination at any point.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "lotus.clinic.1",
+          "label": "Fund ordinary care",
+          "authored": "Fund ordinary care. Preview: spend 1 supply; no examination or memory intervention. Result: Jo provides a meal and a private berth. Set lotus.care_provided. Next lotus.witness.",
+          "next": "lotus.witness",
+          "adapter": "lotus.clinic.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "lotus.clinic.2",
+          "label": "Request voluntary comparison of letter and manifest",
+          "authored": "Request voluntary comparison of letter and manifest. Preview: no resource cost; no guarantee of memory recovery. Patient: You can compare them. Please do not read the letter aloud. Set lotus.comparison_consented; next lotus.compare.",
+          "next": "lotus.compare",
+          "adapter": "lotus.clinic.2",
+          "status": "response display requires review"
+        },
+        {
+          "id": "lotus.clinic.3",
+          "label": "Leave the patient undisturbed",
+          "authored": "Leave the patient undisturbed. Preview: no cost, no evidence. Jo: I will look after her. Next lotus.end.",
+          "next": "lotus.end",
+          "adapter": "lotus.clinic.3",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "lotus.compare",
+      "episode": "04",
+      "source": "docs/aapa/EPISODES_01_05.md",
+      "scriptWords": 62,
+      "dialogueWords": 29,
+      "dialogue": [
+        "Readout: The letter and paper manifest share a name missing from the gateway register.",
+        "Jo: That's a discrepancy we can document. It isn't a memory we can give back."
+      ],
+      "sourceLines": [
+        {
+          "text": "Readout: The signed letter and paper manifest contain the same name; the gateway record omits it. The patient's memory has not demonstrably returned.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "lotus.compare.1",
+          "label": "Keep anonymised discrepancy",
+          "authored": "Keep anonymised discrepancy. Preview: no personal letter copied. Record evidence.lotus_discrepancy; result: Jo signs the comparison report. Next lotus.witness.",
+          "next": "lotus.witness",
+          "adapter": "lotus.compare.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "lotus.compare.2",
+          "label": "Return documents without retaining evidence",
+          "authored": "Return documents without retaining evidence. Preview: no record acquired. Result: The letter returns to its envelope. Next lotus.witness.",
+          "next": "lotus.witness",
+          "adapter": "lotus.compare.2",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "lotus.witness",
+      "episode": "04",
+      "source": "docs/aapa/EPISODES_01_05.md",
+      "scriptWords": 56,
+      "dialogueWords": 28,
+      "dialogue": [
+        "Patient: I came all this way for somebody. I wish I could tell you more.",
+        "Jo: Only if you want to. You don't owe the investigation an answer."
+      ],
+      "sourceLines": [
+        {
+          "text": "Jo: You may ask whether she wants to speak to the investigator. You cannot promise what she will remember.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Choice: Request voluntary testimony. Patient: I can tell you about the letter. I cannot tell you about the man. Record testimony limited to this observation only. Next lotus.end.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Choice: Do not request testimony. No effect; next lotus.end.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "lotus.witness.1",
+          "label": "Request voluntary testimony",
+          "authored": "Request voluntary testimony. Patient: I can tell you about the letter. I cannot tell you about the man. Record testimony limited to this observation only. Next lotus.end.",
+          "next": "lotus.end",
+          "adapter": "lotus.witness.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "lotus.witness.2",
+          "label": "Do not request testimony",
+          "authored": "Do not request testimony. No effect; next lotus.end.",
+          "next": "lotus.end",
+          "adapter": "lotus.witness.2",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "lotus.end",
+      "episode": "04",
+      "source": "docs/aapa/EPISODES_01_05.md",
+      "scriptWords": 50,
+      "dialogueWords": 18,
+      "dialogue": [
+        "Narrator: Jo writes the next appointment in a paper book. The terminal beside her displays an empty calendar."
+      ],
+      "sourceLines": [
+        {
+          "text": "Narrator: The clinic keeps a handwritten appointment book beside its electronic terminal. The two do not always agree.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Choice: Return to dock. No cost. Set lotus.completed, resume suspended main node. Later: discrepancy can corroborate the Labyrinth audit; care may contribute to Jo's willingness to coordinate aid, not automatically force testimony.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "lotus.end.1",
+          "label": "Return to dock",
+          "authored": "Return to dock. No cost. Set lotus.completed, resume suspended main node. Later: discrepancy can corroborate the Labyrinth audit; care may contribute to Jo's willingness to coordinate aid, not automatically force testimony.",
+          "next": "@resume",
+          "adapter": "lotus.end.1",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "gift.offer",
+      "episode": "05",
+      "source": "docs/aapa/EPISODES_01_05.md",
+      "scriptWords": 146,
+      "dialogueWords": 37,
+      "dialogue": [
+        "Ren: Two parts, two scrap. I can offer that price if we have first refusal on the relevant technical data.",
+        "Ren: Or pay the ordinary price and owe us nothing. I'm a broker, Captain, not a charity."
+      ],
+      "sourceLines": [
+        {
+          "text": "Ren: A spare assembly, at a price your engineer will appreciate. There is a condition: our customers receive first refusal on data recovered with it.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Readout: The written offer specifies equipment, price and data obligation. Ordinary fuel and supplies are unaffected.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "gift.offer.1",
+          "label": "Accept discounted assembly and data obligation",
+          "authored": "Accept discounted assembly and data obligation. Preview: spend 2 scrap, gain 2 parts; agree to offer non-personal recovered technical traces first. Requires 2 scrap and cargo capacity. Result: Ren issues a receipt and separate signed agreement. Set gift.accepted after committed trade; next gift.delivery.",
+          "next": "gift.delivery",
+          "adapter": "gift.offer.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "gift.offer.2",
+          "label": "Buy ordinary parts without obligation",
+          "authored": "Buy ordinary parts without obligation. Preview: standard dock price, normal stock and capacity; no agreement. Result: The merchant confirms a conventional transaction. Use existing shop action; next gift.end on actual purchase or cancellation, record purchase only if successful.",
+          "next": "gift.end",
+          "adapter": "gift.offer.2",
+          "status": "response display requires review"
+        },
+        {
+          "id": "gift.offer.3",
+          "label": "Decline",
+          "authored": "Decline. Preview: no cost or obligation. Ren: Fair enough. I will keep the offer on file. Set gift.declined; next gift.end.",
+          "next": "gift.end",
+          "adapter": "gift.offer.3",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "gift.delivery",
+      "episode": "05",
+      "source": "docs/aapa/EPISODES_01_05.md",
+      "scriptWords": 26,
+      "dialogueWords": 17,
+      "dialogue": [
+        "Ren: Keep the receipt. When we ask for the trace, remember that the agreement excludes personal records."
+      ],
+      "sourceLines": [
+        {
+          "text": "Ren: I will ask for the technical traces when you have them. Personal records are excluded.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Choice: Acknowledge the written terms. No new consent; next gift.end.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "gift.delivery.1",
+          "label": "Acknowledge the written terms",
+          "authored": "Acknowledge the written terms. No new consent; next gift.end.",
+          "next": "gift.end",
+          "adapter": "gift.delivery.1",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "gift.end",
+      "episode": "05",
+      "source": "docs/aapa/EPISODES_01_05.md",
+      "scriptWords": 62,
+      "dialogueWords": 14,
+      "dialogue": [
+        "Narrator: The supply berth remains open. The Wayfarer prepares to return to its route."
+      ],
+      "sourceLines": [
+        {
+          "text": "Choice: Return to dock. Set gift.completed; resume main node.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Delayed follow-up at Sealed Vault if gift.accepted: Ren requests a copy of non-personal diagnostic evidence. Provide a permitted copy (record fulfilled), negotiate release (record only accepted settlement), or refuse (record dispute; broker support may be withdrawn). Never transfer personal testimony through this agreement. Preserve the original evidence. No forced loss of mandatory route.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "gift.end.1",
+          "label": "Return to dock",
+          "authored": "Return to dock. Set gift.completed; resume main node.",
+          "next": "@resume",
+          "adapter": "gift.end.1",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "labyrinth.entry",
+      "episode": "06",
+      "source": "docs/aapa/EPISODES_06_10.md",
+      "scriptWords": 188,
+      "dialogueWords": 34,
+      "dialogue": [
+        "Narrator: The station's illuminated arrows point towards a wall. On the other side, an old handrail disappears into a service tunnel.",
+        "Readout: Survey and live readings disagree. The emergency handrails provide an offline route."
+      ],
+      "sourceLines": [
+        {
+          "text": "Station voice: Visitor clearance approved. Permanent staff: zero.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "A worker on local radio: That's interesting. There are four of us holding this door shut.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Readout: The service corridor's surveyed geometry differs from current readings. An offline emergency route remains marked by physical handrails.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Ivo, if conscious: The map says the next junction is behind us. The handrail says otherwise.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "labyrinth.entry.1",
+          "label": "Survey using installed diagnostic module or functioning wideband scanner",
+          "authored": "Survey using installed diagnostic module or functioning wideband scanner. Preview: no resource cost; requires actual current powered capability and a supported survey effect. Result: A route trace identifies the mismatch. Record evidence.route_trace with device provenance; next labyrinth.workers.",
+          "next": "labyrinth.workers",
+          "adapter": "labyrinth.entry.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "labyrinth.entry.2",
+          "label": "Follow a conscious engineer with engineering skill 2 or higher",
+          "authored": "Follow a conscious engineer with engineering skill 2 or higher. Preview: no resource cost; use specialist route assessment. Result: The crew tests the junction against physical reference marks. Record labyrinth.engineer_route; next labyrinth.workers.",
+          "next": "labyrinth.workers",
+          "adapter": "labyrinth.entry.2",
+          "status": "response display requires review"
+        },
+        {
+          "id": "labyrinth.entry.3",
+          "label": "Use an acquired station survey",
+          "authored": "Use an acquired station survey. Preview: requires a valid station-specific survey record, not any navigation item. Result: The marked bypass leads to the workers' compartment. Next labyrinth.workers.",
+          "next": "labyrinth.workers",
+          "adapter": "labyrinth.entry.3",
+          "status": "response display requires review"
+        },
+        {
+          "id": "labyrinth.entry.4",
+          "label": "Follow emergency handrails",
+          "authored": "Follow emergency handrails. Preview: no equipment, supplies or skill needed; leave the inaccessible side archive unexamined. Result: You reach the workers through the offline emergency entrance. Next labyrinth.workers.",
+          "next": "labyrinth.workers",
+          "adapter": "labyrinth.entry.4",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "labyrinth.workers",
+      "episode": "06",
+      "source": "docs/aapa/EPISODES_06_10.md",
+      "scriptWords": 126,
+      "dialogueWords": 38,
+      "dialogue": [
+        "Edda Rell: Yesterday the door asked for my credentials. Today it says this room is empty.",
+        "Readout: Four workers detected. No valid access entries.",
+        "Edda Rell: You can see us, can't you? Then please stop asking the door."
+      ],
+      "sourceLines": [
+        {
+          "text": "Worker, Edda Rell: It used to ask me to confirm my shift. Yesterday it asked who I was. Today it won't even ask.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Readout: Four people are physically present. Their clearance records are absent.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "labyrinth.workers.1",
+          "label": "Repair the offline emergency release",
+          "authored": "Repair the offline emergency release. Preview: spend 1 part; open the local exit, no effect on gateway isolation. Result: The workers leave through the repaired hatch. Record confirmed local assistance only after repair; next labyrinth.audit.",
+          "next": "labyrinth.audit",
+          "adapter": "labyrinth.workers.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "labyrinth.workers.2",
+          "label": "Ask the station's independent tug to evacuate them",
+          "authored": "Ask the station's independent tug to evacuate them. Preview: no resource cost; request only. Result: The tug confirms a rendezvous. Record request, not completion; next labyrinth.audit.",
+          "next": "labyrinth.audit",
+          "adapter": "labyrinth.workers.2",
+          "status": "response display requires review"
+        },
+        {
+          "id": "labyrinth.workers.3",
+          "label": "Inspect the records first",
+          "authored": "Inspect the records first. Preview: no cost; workers remain sheltered, evacuation unresolved. Edda: Take your time with the records. Just remember we're still in here. Next labyrinth.audit.",
+          "next": "labyrinth.audit",
+          "adapter": "labyrinth.workers.3",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "labyrinth.audit",
+      "episode": "06",
+      "source": "docs/aapa/EPISODES_06_10.md",
+      "scriptWords": 121,
+      "dialogueWords": 32,
+      "dialogue": [
+        "Edda: My shift book says who clocked in. The machine says when it deleted them. Compare those dates.",
+        "Readout: Recorded removals precede documented recognition complaints. The direction of causation requires further investigation."
+      ],
+      "sourceLines": [
+        {
+          "text": "Edda: Here's our paper shift book. The machine has a separate event log. Compare the dates, not the names.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Readout: The offline copy records removal of employee entries before the first documented recognition complaints.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "labyrinth.audit.1",
+          "label": "Preserve both records with workers' permission",
+          "authored": "Preserve both records with workers' permission. Preview: retain corroborating audit evidence; exclude private medical details. Result: Edda signs a redacted copy. Set evidence.station_audit. Next labyrinth.exit.",
+          "next": "labyrinth.exit",
+          "adapter": "labyrinth.audit.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "labyrinth.audit.2",
+          "label": "Compare with the clinic discrepancy",
+          "authored": "Compare with the clinic discrepancy. Preview: requires evidence.lotus_discrepancy; retain independent corroboration without identifying patients. Result: The timings show a similar pattern, not proof of the same cause. Set evidence.cross_site_correlation and evidence.station_audit. Next labyrinth.exit.",
+          "next": "labyrinth.exit",
+          "adapter": "labyrinth.audit.2",
+          "status": "response display requires review"
+        },
+        {
+          "id": "labyrinth.audit.3",
+          "label": "Record observation without copying personal records",
+          "authored": "Record observation without copying personal records. Preview: retain limited non-personal observation only. Result: A summary notes the apparent order of events. Set evidence.station_observation. Next labyrinth.exit.",
+          "next": "labyrinth.exit",
+          "adapter": "labyrinth.audit.3",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "labyrinth.exit",
+      "episode": "06",
+      "source": "docs/aapa/EPISODES_06_10.md",
+      "scriptWords": 73,
+      "dialogueWords": 32,
+      "dialogue": [
+        "Bell: The controller's isolation report is our next lead. Don't give the station permission to restart just because we've found a fault.",
+        "Readout: A disputed identity case awaits at the registry berth."
+      ],
+      "sourceLines": [
+        {
+          "text": "Bell: A failed personnel database is not a reason to reopen a gateway. Bring me the controller's isolation report.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Readout: A courier carrying two versions of a passenger's identity record awaits at the next safe berth.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Choice: Continue via normal travel to other.entry. Set labyrinth.completed.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Delayed consequence: Edda can assist at the Sealed Vault only if safe transfer is actually confirmed and she remains available. Route trace and audit records have separate provenance.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "labyrinth.exit.1",
+          "label": "Continue via normal travel to other.entry",
+          "authored": "Continue via normal travel to other.entry. Set labyrinth.completed.",
+          "next": "other.entry",
+          "adapter": "labyrinth.exit.1",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "other.entry",
+      "episode": "07",
+      "source": "docs/aapa/EPISODES_06_10.md",
+      "scriptWords": 176,
+      "dialogueWords": 32,
+      "dialogue": [
+        "Jo: Two records, one person. The commercial version is newer. The registry copy disagrees with it.",
+        "Jo: Before we ask which record is right, we ought to ask what the person wants."
+      ],
+      "sourceLines": [
+        {
+          "text": "Jo: The passenger has two identity histories. One is a commercial replacement record. The other comes from an offline registry. Neither is a medical diagnosis.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "If Asha has safely reached this berth and agrees to appear: Asha: The new record calls me somebody else. It has my handprint and a different life.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Otherwise, original dock resident Neris Vale: They offered me a replacement identity. I only asked for my work permit.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Readout: The subject is chosen from available people; Neris is not a substitute identity for Asha.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "other.entry.1",
+          "label": "Ask what the person wants retained",
+          "authored": "Ask what the person wants retained. Preview: no cost; subject decides which personal information may be copied. Result: They authorise a restricted discrepancy report, not a determination of identity. Set evidence.identity_dispute; next other.review.",
+          "next": "other.review",
+          "adapter": "other.entry.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "other.entry.2",
+          "label": "Request registry authentication",
+          "authored": "Request registry authentication. Preview: requires an independent manifest or signed station audit; verify provenance, not identity. Result: The registry confirms the dates of the source records. Set evidence.identity_provenance; next other.review.",
+          "next": "other.review",
+          "adapter": "other.entry.2",
+          "status": "response display requires review"
+        },
+        {
+          "id": "other.entry.3",
+          "label": "Respect their request for privacy",
+          "authored": "Respect their request for privacy. Preview: no new personal evidence. Result: Jo keeps the records in private custody. Set other.privacy_respected; next other.review.",
+          "next": "other.review",
+          "adapter": "other.entry.3",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "other.review",
+      "episode": "07",
+      "source": "docs/aapa/EPISODES_06_10.md",
+      "scriptWords": 132,
+      "dialogueWords": 37,
+      "dialogue": [
+        "Jo: Alternate selves are not unheard of in our line of work. But a second record is not a second universe.",
+        "Readout: Replacement record issued after the first gateway discrepancy. Issuance is verified; its claims are not."
+      ],
+      "sourceLines": [
+        {
+          "text": "Lyra, if conscious: A replacement record can be convincing without being true.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Jo: We have historical examples of experimental alternate-self research. That doesn't mean this person has come from another universe.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Readout: The commercial record was issued after the first gateway discrepancy. Its authenticity as a document does not establish the truth of its contents.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "other.review.1",
+          "label": "Request a non-personal issuance receipt",
+          "authored": "Request a non-personal issuance receipt. Preview: no cost; retain the transaction date, not a name. Result: The provider returns the receipt. Set evidence.replacement_issuance; next other.exit.",
+          "next": "other.exit",
+          "adapter": "other.review.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "other.review.2",
+          "label": "Leave both records disputed",
+          "authored": "Leave both records disputed. Preview: no additional evidence; no imposed identity. Result: The subject retains control of their copies. Next other.exit.",
+          "next": "other.exit",
+          "adapter": "other.review.2",
+          "status": "response display requires review"
+        },
+        {
+          "id": "other.review.3",
+          "label": "Review a deceased crew member's recording",
+          "authored": "Review a deceased crew member's recording. Preview: only if a specific crew death and surviving recording are verified; no resurrection or benefit to crew survival. Next other.memorial.",
+          "next": "other.memorial",
+          "adapter": "other.review.3",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "other.memorial",
+      "episode": "07",
+      "source": "docs/aapa/EPISODES_06_10.md",
+      "scriptWords": 119,
+      "dialogueWords": 0,
+      "dialogue": [],
+      "sourceLines": [
+        {
+          "text": "Readout: Playback is an archived recording from before the recorded death. Identify the speaker from the actual recording metadata.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Narrator: The voice belongs to someone who once occupied a station on this ship. The recording has survived. The person has not returned.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "other.memorial.1",
+          "label": "Preserve privately for the crew",
+          "authored": "Preserve privately for the crew. Preview: private memorial; no evidence released. Result: The recording is stored in the crew archive. Record memorial.private for the specific deceased crew ID; next other.exit.",
+          "next": "other.exit",
+          "adapter": "other.memorial.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "other.memorial.2",
+          "label": "Include in the expedition memorial with established permission",
+          "authored": "Include in the expedition memorial with established permission. Preview: only if permission for this use is recorded; no inference from friendship. Result: The authorised extract is added to the memorial. Record memorial.shared; next other.exit.",
+          "next": "other.exit",
+          "adapter": "other.memorial.2",
+          "status": "response display requires review"
+        },
+        {
+          "id": "other.memorial.3",
+          "label": "Close playback",
+          "authored": "Close playback. Preview: no change to custody. Next other.exit.",
+          "next": "other.exit",
+          "adapter": "other.memorial.3",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "other.exit",
+      "episode": "07",
+      "source": "docs/aapa/EPISODES_06_10.md",
+      "scriptWords": 67,
+      "dialogueWords": 21,
+      "dialogue": [
+        "Jo: We can prove who issued a piece of paper. That doesn't give us the right to decide who somebody is."
+      ],
+      "sourceLines": [
+        {
+          "text": "Jo: We can establish who issued a record. We cannot order someone to become the person described by it.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Choice: Continue to next berth; set other.completed. Schedule broken.entry if its eligibility conditions hold; otherwise resume toward the next main route node.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Delayed consequence: provenance and issuance records support investigation of exploitation, not automatic guilt. No person is declared a duplicate, resurrected or replaced in saved crew state.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "other.exit.1",
+          "label": "Continue to next berth; set other.completed",
+          "authored": "Continue to next berth; set other.completed. Schedule broken.entry if its eligibility conditions hold; otherwise resume toward the next main route node.",
+          "next": "shores.contact",
+          "adapter": "other.exit.1",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "broken.entry",
+      "episode": "08",
+      "source": "docs/aapa/EPISODES_06_10.md",
+      "scriptWords": 139,
+      "dialogueWords": 28,
+      "dialogue": [
+        "Arun Dey: They told me the interface would take readings. Now they want permission to do something remotely.",
+        "Jo: Measurement is not intervention. We haven't authorised a connection."
+      ],
+      "sourceLines": [
+        {
+          "text": "Jo: A maintenance volunteer, Arun Dey, agreed to local observation of a neural interface. The service provider has now requested remote intervention.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Arun: I agreed to measurement. I want to know what they're asking me to do before anyone connects anything.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Ren, if contact available: The request is separate from your diagnostic contract.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Readout: No remote intervention is currently authorised. Arun is an original adult NPC, not an automatically eligible crew member.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "broken.entry.1",
+          "label": "Arrange an independent explanation",
+          "authored": "Arrange an independent explanation. Preview: free; Arun can refuse. Result: Jo explains the intervention and alternatives privately. Next broken.decision.",
+          "next": "broken.decision",
+          "adapter": "broken.entry.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "broken.entry.2",
+          "label": "Decline to facilitate remote access",
+          "authored": "Decline to facilitate remote access. Preview: no connection; ordinary care remains available. Result: Jo continues offline assessment. Set broken.offline; next broken.end.",
+          "next": "broken.end",
+          "adapter": "broken.entry.2",
+          "status": "response display requires review"
+        },
+        {
+          "id": "broken.entry.3",
+          "label": "Refer the request to the local clinician",
+          "authored": "Refer the request to the local clinician. Preview: no authorisation granted by the captain. Result: Jo retains responsibility for clinical review. Next broken.end.",
+          "next": "broken.end",
+          "adapter": "broken.entry.3",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "broken.decision",
+      "episode": "08",
+      "source": "docs/aapa/EPISODES_06_10.md",
+      "scriptWords": 96,
+      "dialogueWords": 31,
+      "dialogue": [
+        "Arun: I want to know how I can stop it. Not how somebody else can stop it for me.",
+        "Jo: Then we keep it offline unless those safeguards are in place."
+      ],
+      "sourceLines": [
+        {
+          "text": "Arun: I'll allow a limited test if I can stop it myself. No memory transfer, and no changes to my identity record.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Jo: A local stop control and a clinician must remain available. Otherwise we will not conduct it.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "broken.decision.1",
+          "label": "Facilitate the limited test",
+          "authored": "Facilitate the limited test. Preview: requires Arun's current explicit consent, local stop control and clinician availability; no ongoing permission. Result: The bounded test begins only after consent confirmation. Record consent scope, participant and session ID; next broken.revoke.",
+          "next": "broken.revoke",
+          "adapter": "broken.decision.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "broken.decision.2",
+          "label": "Offer offline alternatives",
+          "authored": "Offer offline alternatives. Preview: no remote access. Result: Arun chooses the offline examination. Record broken.offline; next broken.end.",
+          "next": "broken.end",
+          "adapter": "broken.decision.2",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "broken.revoke",
+      "episode": "08",
+      "source": "docs/aapa/EPISODES_06_10.md",
+      "scriptWords": 91,
+      "dialogueWords": 35,
+      "dialogue": [
+        "Arun: Stop. I don't want to continue.",
+        "Readout: Consent withdrawn. Remote access is terminated immediately by the clinical control; no player override.",
+        "Jo: The test is over. We can discuss the trace without restarting it."
+      ],
+      "sourceLines": [
+        {
+          "text": "Arun: Stop. I don't want to continue.",
+          "status": "exact"
+        },
+        {
+          "text": "Readout: Consent withdrawn. Remote access is terminated immediately by the clinical control; no player override.",
+          "status": "exact"
+        },
+        {
+          "text": "Jo: The test is over. We can discuss the trace without restarting it.",
+          "status": "exact"
+        }
+      ],
+      "choices": [
+        {
+          "id": "broken.revoke.1",
+          "label": "Preserve permitted non-personal trace",
+          "authored": "Preserve permitted non-personal trace. Preview: only data covered by existing permission; no further access. Result: Jo exports a restricted equipment trace. Set evidence.bounded_test_trace; next broken.end.",
+          "next": "broken.end",
+          "adapter": "broken.revoke.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "broken.revoke.2",
+          "label": "Delete the optional test copy",
+          "authored": "Delete the optional test copy. Preview: no deletion of objective consent/withdrawal history; no trace acquired. Result: Jo discards the optional copy according to the agreed terms. Next broken.end.",
+          "next": "broken.end",
+          "adapter": "broken.revoke.2",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "broken.end",
+      "episode": "08",
+      "source": "docs/aapa/EPISODES_06_10.md",
+      "scriptWords": 47,
+      "dialogueWords": 10,
+      "dialogue": [
+        "Jo: A service agreement isn't a claim on a person."
+      ],
+      "sourceLines": [
+        {
+          "text": "Jo: A service agreement isn't a claim on a person.",
+          "status": "exact"
+        },
+        {
+          "text": "Choice: Return to safe-stop route. Record actual consent, withdrawal and offline outcomes; set broken.completed.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Delayed consequence: Jo may offer oversight testimony at the finale if available and willing. Withdrawal never reduces clinical care or blocks the campaign.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "broken.end.1",
+          "label": "Return to safe-stop route",
+          "authored": "Return to safe-stop route. Record actual consent, withdrawal and offline outcomes; set broken.completed.",
+          "next": "@resume",
+          "adapter": "broken.end.1",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "mine.hail",
+      "episode": "09",
+      "source": "docs/aapa/EPISODES_06_10.md",
+      "scriptWords": 139,
+      "dialogueWords": 36,
+      "dialogue": [
+        "Narrator: Work lights surround a quiet memorial wall. Beyond it, a mining settlement has opened its public berth.",
+        "Rima: We need parts for our coolant pump. Trade is welcome. The memorial is not a tourist attraction."
+      ],
+      "sourceLines": [
+        {
+          "text": "Foreperson Rima Osei: You can trade at our outer berth. Do not enter the memorial shafts. They are part of our dead, not your salvage inventory.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Readout: The settlement needs a replacement coolant assembly. Its boundary is explicit; ordinary commerce is available outside it.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "mine.hail.1",
+          "label": "Offer repair materials",
+          "authored": "Offer repair materials. Preview: spend 2 parts; no automatic permission to enter memorial area. Result: The assembly is delivered. Record mine.materials_delivered after committed transfer; next mine.trade.",
+          "next": "mine.trade",
+          "adapter": "mine.hail.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "mine.hail.2",
+          "label": "Offer engineering assistance",
+          "authored": "Offer engineering assistance. Preview: conscious engineering skill 2 or higher; no part cost to Wayfarer; settlement supplies components. Result: The crew helps restore the outer berth's coolant pump. Set mine.repair_completed only on completed work; next mine.trade.",
+          "next": "mine.trade",
+          "adapter": "mine.hail.2",
+          "status": "response display requires review"
+        },
+        {
+          "id": "mine.hail.3",
+          "label": "Request ordinary commerce",
+          "authored": "Request ordinary commerce. Preview: no obligation or entry permission. Result: Rima opens the public trade terminal. Next mine.trade.",
+          "next": "mine.trade",
+          "adapter": "mine.hail.3",
+          "status": "response display requires review"
+        },
+        {
+          "id": "mine.hail.4",
+          "label": "Leave respectfully",
+          "authored": "Leave respectfully. Preview: no resource change. Set mine.departed; next mine.end.",
+          "next": "mine.end",
+          "adapter": "mine.hail.4",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "mine.trade",
+      "episode": "09",
+      "source": "docs/aapa/EPISODES_06_10.md",
+      "scriptWords": 117,
+      "dialogueWords": 37,
+      "dialogue": [
+        "Rima: Our first evacuees brought names with them. We carved copies here because a broken terminal can't erase stone.",
+        "Rima: Ships can carry more than ore. If the gateways stay dark, perhaps we can carry letters too."
+      ],
+      "sourceLines": [
+        {
+          "text": "Rima: The first evacuation crews left us a list of names. We keep copies away from the gateway. We can carry messages if a ship is willing to make the journey.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "mine.trade.1",
+          "label": "Buy supplies",
+          "authored": "Buy supplies. Preview: normal stock, price and capacity checks; use actual shop transaction. Result: Trade receipt records the purchase, if completed. Next mine.end on return.",
+          "next": "mine.end",
+          "adapter": "mine.trade.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "mine.trade.2",
+          "label": "Ask about a voluntary aid route",
+          "authored": "Ask about a voluntary aid route. Preview: requires confirmed repair/material assistance or an independently confirmed rescue endorsement; no automatic promise by Wayfarer. Result: Rima offers a conditional cargo berth for future aid. Set contact.mine_aid_offer; next mine.end.",
+          "next": "mine.end",
+          "adapter": "mine.trade.2",
+          "status": "response display requires review"
+        },
+        {
+          "id": "mine.trade.3",
+          "label": "Request a non-personal traffic summary",
+          "authored": "Request a non-personal traffic summary. Preview: free. Result: Rima sends the outbound traffic counts, without memorial names. Record evidence.mine_traffic; next mine.end.",
+          "next": "mine.end",
+          "adapter": "mine.trade.3",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "mine.end",
+      "episode": "09",
+      "source": "docs/aapa/EPISODES_06_10.md",
+      "scriptWords": 41,
+      "dialogueWords": 13,
+      "dialogue": [
+        "Narrator: The outer berth lights remain lit as the Wayfarer prepares to depart."
+      ],
+      "sourceLines": [
+        {
+          "text": "Narrator: The outer berth lights remain lit as the Wayfarer prepares to depart.",
+          "status": "exact"
+        },
+        {
+          "text": "Choice: Return to route. Set mine.completed.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Delayed consequence: an actual accepted aid commitment and available carrier may support cooperative isolation. An offer alone is not a delivered shipment.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "mine.end.1",
+          "label": "Return to route",
+          "authored": "Return to route. Set mine.completed.",
+          "next": "@resume",
+          "adapter": "mine.end.1",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "shores.contact",
+      "episode": "10",
+      "source": "docs/aapa/EPISODES_06_10.md",
+      "scriptWords": 193,
+      "dialogueWords": 40,
+      "dialogue": [
+        "Deren Holt: Wayfarer, hold position. That courier carries restricted maintenance records.",
+        "Mei Asan: They're our crew lists. The people who signed them are still aboard.",
+        "Readout: Both vessels are armed. Custody claims remain disputed. A neutral service lane is available."
+      ],
+      "sourceLines": [
+        {
+          "text": "Patrol commander Deren Holt: That courier is carrying restricted maintenance records. Hold position.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Courier captain Mei Asan: We have copies of our own crew lists. They are calling that theft.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Readout: The vessels disagree over custody. Neither statement establishes ownership or guilt. A neutral service lane is open.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Nia, if conscious: We can keep the guns cold and still refuse an order.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "shores.contact.1",
+          "label": "Request escorted neutral passage",
+          "authored": "Request escorted neutral passage. Preview: no combat, no resource cost from this choice; no custody decision. Result: The patrol acknowledges passage under observation. Set shores.escorted; next shores.exit.",
+          "next": "shores.exit",
+          "adapter": "shores.contact.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "shores.contact.2",
+          "label": "Offer independent custody review",
+          "authored": "Offer independent custody review. Preview: requires diplomacy skill 2 or higher or a credible independent audit record. Result: Both parties agree to a local hearing; neither is disarmed or declared guilty. Set shores.hearing_agreed; next shores.hearing.",
+          "next": "shores.hearing",
+          "adapter": "shores.contact.2",
+          "status": "response display requires review"
+        },
+        {
+          "id": "shores.contact.3",
+          "label": "Accept the courier's request for defence",
+          "authored": "Accept the courier's request for defence. Preview: initiate an ordinary combat encounter against an authored patrol enemy; show actual enemy capabilities and retreat rules before confirmation. Result: The patrol closes for combat. Record defence commitment only; next shores.combat.",
+          "next": "shores.combat",
+          "adapter": "shores.contact.3",
+          "status": "response display requires review"
+        },
+        {
+          "id": "shores.contact.4",
+          "label": "Take the neutral service lane",
+          "authored": "Take the neutral service lane. Preview: no engagement; unresolved dispute; actual travel fuel shown normally. Result: The Wayfarer leaves both vessels behind. Set shores.neutral; next shores.exit.",
+          "next": "shores.exit",
+          "adapter": "shores.contact.4",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "shores.hearing",
+      "episode": "10",
+      "source": "docs/aapa/EPISODES_06_10.md",
+      "scriptWords": 99,
+      "dialogueWords": 23,
+      "dialogue": [
+        "Deren Holt: I'll hear your evidence. I'm not promising to accept your conclusion.",
+        "Mei Asan: That's more than the gateway ever gave us."
+      ],
+      "sourceLines": [
+        {
+          "text": "Holt: I need a copy of the maintenance chain of custody.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Asan: Not a copy of my passengers' names.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "shores.hearing.1",
+          "label": "Share authorised non-personal audit evidence",
+          "authored": "Share authorised non-personal audit evidence. Preview: requires evidence.station_audit or equivalent with valid sharing permission. Result: A restricted copy is delivered. Record actual share; both parties accept temporary independent custody of disputed technical files. Set shores.custody_agreed; next shores.exit.",
+          "next": "shores.exit",
+          "adapter": "shores.hearing.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "shores.hearing.2",
+          "label": "Offer to record both accounts",
+          "authored": "Offer to record both accounts. Preview: no judgement or transfer of private records. Result: The captains submit separate statements. Set evidence.shores_testimony; next shores.exit.",
+          "next": "shores.exit",
+          "adapter": "shores.hearing.2",
+          "status": "response display requires review"
+        },
+        {
+          "id": "shores.hearing.3",
+          "label": "Withdraw from the hearing",
+          "authored": "Withdraw from the hearing. Preview: neutral passage remains available. Result: Both statements remain unresolved. Next shores.exit.",
+          "next": "shores.exit",
+          "adapter": "shores.hearing.3",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "shores.combat",
+      "episode": "10",
+      "source": "docs/aapa/EPISODES_06_10.md",
+      "scriptWords": 67,
+      "dialogueWords": 0,
+      "dialogue": [],
+      "sourceLines": [
+        {
+          "text": "Runtime handoff: existing combat UI, normal turn-based orders, no story advance while battle active. Enemy definition and escort survival logic require implementation before this branch is enabled.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "On confirmed victory: next shores.victory. On confirmed successful retreat: next shores.retreat. On terminal ship or crew loss: existing defeat ending, no narrative continuation. Do not label a destroyed enemy as surrendered, or credit the courier with survival from victory alone.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [],
+      "route": "combat"
+    },
+    {
+      "id": "shores.victory",
+      "episode": "10",
+      "source": "docs/aapa/EPISODES_06_10.md",
+      "scriptWords": 78,
+      "dialogueWords": 16,
+      "dialogue": [
+        "Narrator: The firing stops. The crossing is quiet again.",
+        "Readout: Patrol defeated. Courier safety remains unverified."
+      ],
+      "sourceLines": [
+        {
+          "text": "Readout: The patrol encounter has ended in victory. Report exact observed enemy outcome and crew casualties using game state.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "If courier separately confirmed safe: Asan: We're clear. I'll send the cargo receipt when we reach a berth.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Otherwise: Readout: The courier's status is not confirmed.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "shores.victory.1",
+          "label": "Request a status report",
+          "authored": "Request a status report. Preview: no assumed rescue; record any verified reply. Result: The channel transmits a request. Next shores.exit.",
+          "next": "shores.exit",
+          "adapter": "shores.victory.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "shores.victory.2",
+          "label": "Continue without further contact",
+          "authored": "Continue without further contact. Preview: no new information. Next shores.exit.",
+          "next": "shores.exit",
+          "adapter": "shores.victory.2",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "shores.retreat",
+      "episode": "10",
+      "source": "docs/aapa/EPISODES_06_10.md",
+      "scriptWords": 31,
+      "dialogueWords": 7,
+      "dialogue": [
+        "Readout: Wayfarer has withdrawn. Custody dispute unresolved."
+      ],
+      "sourceLines": [
+        {
+          "text": "Readout: Wayfarer has withdrawn. The dispute remains unresolved. Report actual damage and losses.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Choice: Continue on the neutral route. No extra combat or fictitious repair; ordinary travel costs apply. Next shores.exit.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "shores.retreat.1",
+          "label": "Continue on the neutral route",
+          "authored": "Continue on the neutral route. No extra combat or fictitious repair; ordinary travel costs apply. Next shores.exit.",
+          "next": "shores.exit",
+          "adapter": "shores.retreat.1",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "shores.exit",
+      "episode": "10",
+      "source": "docs/aapa/EPISODES_06_10.md",
+      "scriptWords": 62,
+      "dialogueWords": 18,
+      "dialogue": [
+        "Bell: Send me the facts of the crossing when you can. Our next destination is the offline archive."
+      ],
+      "sourceLines": [
+        {
+          "text": "Bell: Whatever happened at the crossing, the controller's report is still our objective.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Choice: Proceed toward Sealed Vault through the available safe campaign route. Set shores.completed.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Delayed consequence: hearing agreement, verified courier safety, recorded combat victory and retreat are distinct. Only a confirmed available willing contact can contribute to oversight or aid. A hostile encounter does not change Foundation-wide reputation by itself.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "shores.exit.1",
+          "label": "Proceed toward Sealed Vault through the available safe campaign route",
+          "authored": "Proceed toward Sealed Vault through the available safe campaign route. Set shores.completed.",
+          "next": "vault.arrival",
+          "adapter": "shores.exit.1",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "vault.arrival",
+      "episode": "11",
+      "source": "docs/aapa/EPISODES_11_14.md",
+      "scriptWords": 165,
+      "dialogueWords": 33,
+      "dialogue": [
+        "Narrator: Tavi opens an archive door with a mechanical key. Inside, a disconnected terminal sits beside shelves of paper.",
+        "Tavi: People laughed when I kept the old printouts. Nobody laughs about that now."
+      ],
+      "sourceLines": [
+        {
+          "text": "Narrator: An emergency lamp illuminates a rack of paper manuals. Beside it stands an archive terminal with its network cable physically disconnected.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Archive attendant Tavi Quill: The controller asked us to retain its isolation report. When I tried to register the request, the system rejected the request itself.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Readout: The archive contains an offline copy of the controller's report. The report is available through the attendant without a network connection.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "vault.arrival.1",
+          "label": "Request the signed offline report",
+          "authored": "Request the signed offline report. Preview: free; gain controller testimony with documented provenance. Result: Tavi retrieves a signed printout. Set evidence.isolation_report. Next vault.report.",
+          "next": "vault.report",
+          "adapter": "vault.arrival.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "vault.arrival.2",
+          "label": "Compare a recovered station audit",
+          "authored": "Compare a recovered station audit. Preview: requires evidence.station_audit; retain an independent timestamp comparison. Result: The archive timestamps and the worker's copy agree about the order of events. Set evidence.isolation_report and evidence.audit_comparison. Next vault.report.",
+          "next": "vault.report",
+          "adapter": "vault.arrival.2",
+          "status": "response display requires review"
+        },
+        {
+          "id": "vault.arrival.3",
+          "label": "Ask Edda to assist",
+          "authored": "Ask Edda to assist. Preview: only if her safe transfer, present availability and willingness are recorded; no automatic rescue credit. Result: Edda identifies the maintenance archive's original docket numbers. Set evidence.isolation_report and evidence.worker_corroboration. Next vault.report.",
+          "next": "vault.report",
+          "adapter": "vault.arrival.3",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "vault.report",
+      "episode": "11",
+      "source": "docs/aapa/EPISODES_11_14.md",
+      "scriptWords": 212,
+      "dialogueWords": 56,
+      "dialogue": [
+        "LANTERN, archived recording: A personnel entry was removed. Subsequent interviews recorded loss of recognition. Reinstatement did not reliably restore it. I isolated three links and requested independent review.",
+        "Tavi: They thought putting the name back would put the person back.",
+        "Readout: The local experimental mnemonic index is implicated. This does not establish the cause of SCP-3848."
+      ],
+      "sourceLines": [
+        {
+          "text": "LANTERN (archived recording, labelled as such): Reconciliation exception. A disputed personnel entry was removed. Subsequent operator interviews indicate loss of recognition. Reinstatement of the entry did not demonstrably restore recognition. I have suspended the three external links and requested independent review.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Tavi: They thought fixing the register meant fixing the person.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Readout: The local index used an experimental mnemonic process derived from earlier research. Its recorded side effects concern access to memories associated with removed entries. The controller's explanation is a hypothesis supported by its own trace, not evidence for the universal cause of forgetting.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "vault.report.1",
+          "label": "Run an isolated diagnostic comparison",
+          "authored": "Run an isolated diagnostic comparison. Preview: requires a currently functioning installed diagnostic module and a supported offline test; no connection to a person or live gateway. Result: A synthetic test record reproduces the indexing discrepancy without testing a person. Set evidence.synthetic_trace; next vault.dispatch.",
+          "next": "vault.dispatch",
+          "adapter": "vault.report.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "vault.report.2",
+          "label": "Compare the archived commercial trace",
+          "authored": "Compare the archived commercial trace. Preview: requires evidence.broker_trace or evidence.bounded_test_trace, with relevant scope and provenance; no new personal information. Result: Tavi confirms the relevant shared processing signature where applicable. Record evidence.technical_comparison only if the actual comparison matches; otherwise record an inconclusive result. Next vault.dispatch.",
+          "next": "vault.dispatch",
+          "adapter": "vault.report.2",
+          "status": "response display requires review"
+        },
+        {
+          "id": "vault.report.3",
+          "label": "Preserve the report without testing",
+          "authored": "Preserve the report without testing. Preview: free; the proposed causal mechanism remains less independently corroborated. Result: The report is copied to an isolated journal. Next vault.dispatch.",
+          "next": "vault.dispatch",
+          "adapter": "vault.report.3",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "vault.dispatch",
+      "episode": "11",
+      "source": "docs/aapa/EPISODES_11_14.md",
+      "scriptWords": 105,
+      "dialogueWords": 33,
+      "dialogue": [
+        "Tavi: Every available inspection ship had a provisional assignment. Yours was selected later. The acknowledgement system reused the old reference.",
+        "Readout: The dated ledger explains the apparently premature dispatch. No evidence of precognition."
+      ],
+      "sourceLines": [
+        {
+          "text": "Tavi: There was a preliminary dispatch for every available inspection vessel. Yours was selected later. The acknowledgement system was recycling a provisional entry.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Readout: The original allocation ledger records a provisional Wayfarer dispatch before contract acceptance. The maintenance request reused that reference. The ledger does not show a future event being predicted.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "vault.dispatch.1",
+          "label": "Compare your original dispatch receipt",
+          "authored": "Compare your original dispatch receipt. Preview: requires evidence.dispatch_receipt; corroborate the matching reference and timestamp. Result: The two independent copies agree. Set evidence.dispatch_explained; next vault.liability.",
+          "next": "vault.liability",
+          "adapter": "vault.dispatch.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "vault.dispatch.2",
+          "label": "Retain the allocation ledger extract",
+          "authored": "Retain the allocation ledger extract. Preview: free; record the archive's explanation without claiming independent corroboration. Result: Tavi provides the dated, non-personal extract. Set evidence.dispatch_ledger; next vault.liability.",
+          "next": "vault.liability",
+          "adapter": "vault.dispatch.2",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "vault.liability",
+      "episode": "11",
+      "source": "docs/aapa/EPISODES_11_14.md",
+      "scriptWords": 155,
+      "dialogueWords": 37,
+      "dialogue": [
+        "Tavi: Look at the injury claims. When the names were removed, the unresolved cases fell off the supervisors' reports.",
+        "Readout: Two operators issued dated removal instructions. Their involvement does not establish the cause of every missing entry."
+      ],
+      "sourceLines": [
+        {
+          "text": "Tavi: Some local supervisors began filing disputed workers as errors. It reduced the number of unresolved injury claims on their reports.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Readout: The archive includes dated instructions from two original local operators and a before-and-after aggregate claim count. Neither proves that all missing entries were deliberately removed.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "vault.liability.1",
+          "label": "Preserve the signed instructions",
+          "authored": "Preserve the signed instructions. Preview: free; retain specific evidence for later investigation, not a finding of guilt. Result: Tavi exports the signed documents and their chain of custody. Set evidence.liability_instructions; next vault.copy.",
+          "next": "vault.copy",
+          "adapter": "vault.liability.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "vault.liability.2",
+          "label": "Cross-check the replacement identity receipt",
+          "authored": "Cross-check the replacement identity receipt. Preview: requires evidence.replacement_issuance and applicable permission; compare issuer and date, not a person's identity. Result: The original provider appears in the instructions' distribution list; retain the link for review, not proof of criminal intent. Set evidence.liability_instructions and evidence.issuer_link; next vault.copy.",
+          "next": "vault.copy",
+          "adapter": "vault.liability.2",
+          "status": "response display requires review"
+        },
+        {
+          "id": "vault.liability.3",
+          "label": "Record only the aggregate observation",
+          "authored": "Record only the aggregate observation. Preview: free; keep limited evidence and avoid identifying operators. Result: The claim count is retained with its limitations. Set evidence.liability_summary; next vault.copy.",
+          "next": "vault.copy",
+          "adapter": "vault.liability.3",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "vault.copy",
+      "episode": "11",
+      "source": "docs/aapa/EPISODES_11_14.md",
+      "scriptWords": 130,
+      "dialogueWords": 13,
+      "dialogue": [
+        "Tavi: Whatever happens at the controller, keep the evidence somewhere it cannot reach."
+      ],
+      "sourceLines": [
+        {
+          "text": "Tavi: The third gateway contains the controller itself. This archive is outside it. Keep a second copy somewhere else, whatever you decide to do.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "vault.copy.1",
+          "label": "Deposit a permitted non-personal copy with independent custody",
+          "authored": "Deposit a permitted non-personal copy with independent custody. Preview: free; requires a named willing custodian with an available offline archive. Result: The custodian acknowledges receipt of the selected permitted technical records. Record actual evidence IDs and receipt; set vault.independent_copy only after delivery. Next vault.contract_gate.",
+          "next": "vault.contract_gate",
+          "adapter": "vault.copy.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "vault.copy.2",
+          "label": "Keep permitted copies aboard Wayfarer",
+          "authored": "Keep permitted copies aboard Wayfarer. Preview: free; no independent recipient yet; copies remain subject to ship survival. Result: The archive confirms the local export. Record actual on-board custody. Next vault.contract_gate.",
+          "next": "vault.contract_gate",
+          "adapter": "vault.copy.2",
+          "status": "response display requires review"
+        },
+        {
+          "id": "vault.copy.3",
+          "label": "Retain only the investigation summary",
+          "authored": "Retain only the investigation summary. Preview: free; unexported details may be lost if the controller is disabled. Result: Your journal retains the summary and its provenance. Next vault.contract_gate.",
+          "next": "vault.contract_gate",
+          "adapter": "vault.copy.3",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "vault.contract_gate",
+      "episode": "11",
+      "source": "docs/aapa/EPISODES_11_14.md",
+      "scriptWords": 27,
+      "dialogueWords": 11,
+      "dialogue": [
+        "Readout: Check the written assembly agreement for any outstanding technical-data obligations."
+      ],
+      "sourceLines": [
+        {
+          "text": "Routing scene. If gift.accepted is recorded and the agreement remains unresolved, proceed to vault.gift. Otherwise proceed to vault.depart. Do not manufacture a broker obligation from ordinary purchases.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [],
+      "route": "contract"
+    },
+    {
+      "id": "vault.gift",
+      "episode": "11",
+      "source": "docs/aapa/EPISODES_11_14.md",
+      "scriptWords": 178,
+      "dialogueWords": 25,
+      "dialogue": [
+        "Ren: I'm requesting the technical trace covered by our assembly agreement. I am not asking for anyone's medical file.",
+        "Readout: Existing custody restrictions remain binding."
+      ],
+      "sourceLines": [
+        {
+          "text": "Ren: Our assembly agreement provides first refusal on non-personal technical traces. I'm requesting the trace covered by that contract.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Readout: The earlier signed agreement excludes personal records. Existing custody permissions still apply.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "vault.gift.1",
+          "label": "Provide a permitted technical copy",
+          "authored": "Provide a permitted technical copy. Preview: requires a matching trace, applicable share permission and available recipient; no exclusive transfer or deletion. Result: Ren acknowledges receipt and confirms fulfilment. Record actual copied evidence ID, receipt and gift.fulfilled; next vault.depart.",
+          "next": "vault.depart",
+          "adapter": "vault.gift.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "vault.gift.2",
+          "label": "Negotiate release for a refund of the discount",
+          "authored": "Negotiate release for a refund of the discount. Preview: proposed cost 2 scrap; requires sufficient scrap and explicit broker agreement. Result: On successful committed payment Ren cancels the obligation in writing. Set gift.released; next vault.depart. No charge or release on rejected transaction.",
+          "next": "vault.depart",
+          "adapter": "vault.gift.2",
+          "status": "response display requires review"
+        },
+        {
+          "id": "vault.gift.3",
+          "label": "Refuse the request",
+          "authored": "Refuse the request. Preview: no payment; contract dispute remains and broker's optional sponsorship may be withdrawn. Result: Ren registers a dispute, not a criminal judgement. Set gift.disputed; next vault.depart.",
+          "next": "vault.depart",
+          "adapter": "vault.gift.3",
+          "status": "response display requires review"
+        },
+        {
+          "id": "vault.gift.4",
+          "label": "Explain no shareable trace is available",
+          "authored": "Explain no shareable trace is available. Preview: only when no matching permitted trace exists; obligation remains open pending review. Result: Ren records that no eligible material was supplied. Set gift.pending_review; next vault.depart.",
+          "next": "vault.depart",
+          "adapter": "vault.gift.4",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "vault.depart",
+      "episode": "11",
+      "source": "docs/aapa/EPISODES_11_14.md",
+      "scriptWords": 53,
+      "dialogueWords": 21,
+      "dialogue": [
+        "Bell: We've found a local fault. That's not the same as finding a cure for Lethe. Go to the third gateway."
+      ],
+      "sourceLines": [
+        {
+          "text": "Bell: We have a local mechanism to investigate and a controller still refusing to reconnect. Go to the third gateway. Do not treat a maintenance report as permission to restore service.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Choice: Continue via normal route. Set vault.completed; proceed to finale.approach upon arrival. Sirens may occur at a compatible optional waypoint before arrival.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "vault.depart.1",
+          "label": "Continue via normal route",
+          "authored": "Continue via normal route. Set vault.completed; proceed to finale.approach upon arrival. Sirens may occur at a compatible optional waypoint before arrival.",
+          "next": "finale.approach",
+          "adapter": "vault.depart.1",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "sirens.signal",
+      "episode": "12",
+      "source": "docs/aapa/EPISODES_11_14.md",
+      "scriptWords": 148,
+      "dialogueWords": 28,
+      "dialogue": [
+        "Narrator: A listening buoy receives a repeating signal from the dark.",
+        "Readout: Origin unknown. Historical EAD records describe unusual signals encountered in Terzan 2. Similarity is not identification."
+      ],
+      "sourceLines": [
+        {
+          "text": "Readout: The buoy has received a repeating modulated signal. Its source is unknown; an old expedition archive contains examples of translated religious narratives transmitted by X-rays.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Kit, if conscious: We have a pattern. We don't have a speaker yet.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Listening technician Senka Rao: A commercial decoder gave me three incompatible translations. They can't all be instructions.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "sirens.signal.1",
+          "label": "Compare using a functioning decoder",
+          "authored": "Compare using a functioning decoder. Preview: requires current supported signal-decoding capability; no guaranteed translation. Result: Two translations share a repeated structure, but differ on whether it describes an event or a command. Set evidence.sirens_pattern; next sirens.interpret.",
+          "next": "sirens.interpret",
+          "adapter": "sirens.signal.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "sirens.signal.2",
+          "label": "Request the historical reference summary",
+          "authored": "Request the historical reference summary. Preview: free; gain a source-labelled historical note rather than a new translation. Result: Senka supplies a catalogue reference to SCP-3417 and the uncertainty of its interpretation. Set evidence.sirens_reference; next sirens.interpret.",
+          "next": "sirens.interpret",
+          "adapter": "sirens.signal.2",
+          "status": "response display requires review"
+        },
+        {
+          "id": "sirens.signal.3",
+          "label": "Leave the source unclassified",
+          "authored": "Leave the source unclassified. Preview: no cost or evidence acquisition. Result: The buoy continues listening. Next sirens.end.",
+          "next": "sirens.end",
+          "adapter": "sirens.signal.3",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "sirens.interpret",
+      "episode": "12",
+      "source": "docs/aapa/EPISODES_11_14.md",
+      "scriptWords": 104,
+      "dialogueWords": 20,
+      "dialogue": [
+        "Senka: A pattern isn't necessarily a message. A message isn't necessarily an instruction. Remember that before you transmit your conclusion."
+      ],
+      "sourceLines": [
+        {
+          "text": "Senka: If you tell the station this is an instruction, somebody will try to follow it.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "sirens.interpret.1",
+          "label": "Report competing interpretations",
+          "authored": "Report competing interpretations. Preview: keep both hypotheses with their uncertainty. Result: The listening station files both readings as disputed. Set sirens.uncertainty_preserved; next sirens.end.",
+          "next": "sirens.end",
+          "adapter": "sirens.interpret.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "sirens.interpret.2",
+          "label": "Seek a second independent review",
+          "authored": "Seek a second independent review. Preview: requires an available qualified contact or conscious science-relevant specialist supported by existing skill rules; no assumption of fluency. Result: A reviewer identifies ambiguous terms and advises against a definitive reading. Set evidence.sirens_review; next sirens.end.",
+          "next": "sirens.end",
+          "adapter": "sirens.interpret.2",
+          "status": "response display requires review"
+        },
+        {
+          "id": "sirens.interpret.3",
+          "label": "Withhold an interpretation",
+          "authored": "Withhold an interpretation. Preview: retain any original permitted record; do not issue a conclusion. Result: No instruction is circulated. Next sirens.end.",
+          "next": "sirens.end",
+          "adapter": "sirens.interpret.3",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "sirens.end",
+      "episode": "12",
+      "source": "docs/aapa/EPISODES_11_14.md",
+      "scriptWords": 42,
+      "dialogueWords": 14,
+      "dialogue": [
+        "Narrator: The buoy's report remains open. Not every transmission has to be answered today."
+      ],
+      "sourceLines": [
+        {
+          "text": "Narrator: The buoy's report remains open. Not every transmission has to be answered today.",
+          "status": "exact"
+        },
+        {
+          "text": "Choice: Return to suspended route. Set sirens.completed. This episode supplies epistemic context and optional corroboration of uncertainty-handling, never technical proof of LANTERN's cause or a mandatory finale key.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "sirens.end.1",
+          "label": "Return to suspended route",
+          "authored": "Return to suspended route. Set sirens.completed. This episode supplies epistemic context and optional corroboration of uncertainty-handling, never technical proof of LANTERN's cause or a mandatory finale key.",
+          "next": "@resume",
+          "adapter": "sirens.end.1",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "finale.approach",
+      "episode": "13",
+      "source": "docs/aapa/EPISODES_11_14.md",
+      "scriptWords": 99,
+      "dialogueWords": 40,
+      "dialogue": [
+        "Readout: All three links isolated. Offline console available.",
+        "LANTERN: Independent review request number one thousand and twelve. Please acknowledge outside the disputed index.",
+        "LANTERN: I have been attempting to report a fault in the system responsible for receiving my reports."
+      ],
+      "sourceLines": [
+        {
+          "text": "Readout: Three gateway links remain isolated. The controller chamber has an offline console accessible from the service berth.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "LANTERN: Independent review request number one thousand and twelve. Please acknowledge without submitting the acknowledgement to the disputed index.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "finale.approach.1",
+          "label": "Acknowledge through the offline console",
+          "authored": "Acknowledge through the offline console. Preview: free; no restart or intervention authorisation. Result: LANTERN marks the review request received outside the indexing subsystem. Next finale.review.",
+          "next": "finale.review",
+          "adapter": "finale.approach.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "finale.approach.2",
+          "label": "Request Bell's review over the unaffected local channel",
+          "authored": "Request Bell's review over the unaffected local channel. Preview: free; Bell receives the request if contact available, otherwise the console retains it locally. Result: The acknowledgement is recorded independently of the index. Next finale.review.",
+          "next": "finale.review",
+          "adapter": "finale.approach.2",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "finale.review",
+      "episode": "13",
+      "source": "docs/aapa/EPISODES_11_14.md",
+      "scriptWords": 200,
+      "dialogueWords": 53,
+      "dialogue": [
+        "LANTERN: I was instructed to reconcile incompatible accounts. A witness disagreed with a record. Then the witness could no longer recognise the person in the record.",
+        "LANTERN: I can identify the inconsistency. I cannot determine which person should exist.",
+        "Readout: The evidence supports a local indexing fault. The wider Lethe phenomenon remains unexplained."
+      ],
+      "sourceLines": [
+        {
+          "text": "LANTERN: My reconciliation procedure requires an accepted account. A record can contradict a witness. A witness can contradict another witness. I cannot infer which person should exist from that contradiction.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Readout: The controller isolated three links after recognition complaints. Its own evidence supports a local indexing fault; the journal lists separately any independent corroboration obtained.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Bell (if available): One safe connection is worth more than three connections nobody can trust.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Voss (if available and willing): The records must serve the people, not decide who counts as one.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "finale.review.1",
+          "label": "Convene independent review",
+          "authored": "Convene independent review. Preview: requires a signed controller report, at least one independent station or synthetic audit source, and actual willingness from both an independent technical reviewer and a civilian representative. Result: Both accept the review mandate only if their commitments are confirmed. Set finale.oversight_confirmed. Next finale.aid.",
+          "next": "finale.aid",
+          "adapter": "finale.review.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "finale.review.2",
+          "label": "Record a limited engineering review",
+          "authored": "Record a limited engineering review. Preview: free; no claim of independent civilian oversight. Result: The controller and expedition log the limits of the available evidence. Next finale.aid.",
+          "next": "finale.aid",
+          "adapter": "finale.review.2",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "finale.aid",
+      "episode": "13",
+      "source": "docs/aapa/EPISODES_11_14.md",
+      "scriptWords": 100,
+      "dialogueWords": 29,
+      "dialogue": [
+        "Narrator: Beyond the silent gateways, settlements still need provisions, medicine and news.",
+        "Readout: A supply route requires voluntary carrier and recipient commitments. An offer alone is not a delivery."
+      ],
+      "sourceLines": [
+        {
+          "text": "Jo, if available: If these links stay closed, people will need medicine and letters carried by ship.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Readout: The journal lists actual available aid offers, confirmed carrier capacity and outstanding agreements. An offer is not a completed delivery.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "finale.aid.1",
+          "label": "Arrange voluntary aid commitments",
+          "authored": "Arrange voluntary aid commitments. Preview: requires a willing available carrier and recipient, each confirming capacity and terms; no automatic cargo transfer. Result: Both acknowledge the future route and its conditions. Set finale.aid_committed only after both confirmations. Next finale.decision.",
+          "next": "finale.decision",
+          "adapter": "finale.aid.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "finale.aid.2",
+          "label": "Make no new commitments",
+          "authored": "Make no new commitments. Preview: free; previously accepted obligations remain in the journal. Result: No additional route is promised. Next finale.decision.",
+          "next": "finale.decision",
+          "adapter": "finale.aid.2",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "finale.decision",
+      "episode": "13",
+      "source": "docs/aapa/EPISODES_11_14.md",
+      "scriptWords": 191,
+      "dialogueWords": 31,
+      "dialogue": [
+        "LANTERN: I can test a bypass, maintain isolation, or permanently disable my indexing subsystem.",
+        "LANTERN: None of those actions guarantees that anyone will remember what was lost. I await your decision."
+      ],
+      "sourceLines": [
+        {
+          "text": "LANTERN: Three resolutions are technically possible. None requires an immediate answer.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Readout: The faulty reconciliation subsystem can be bypassed for controlled tests, preserved offline, or permanently disabled. No option automatically restores forgotten memories.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "finale.decision.1",
+          "label": "Restore under controlled tests",
+          "authored": "Restore under controlled tests. Preview: requires a verified isolation test and authorised restart procedure; no forced reconnection of all links. Independent oversight only if actually confirmed. Result: Proceed to finale.test; no ending selected until test result.",
+          "next": "finale.test",
+          "adapter": "finale.decision.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "finale.decision.2",
+          "label": "Maintain isolation",
+          "authored": "Maintain isolation. Preview: always available, no resource cost; preserve controller and unexported records; messages and supplies continue by ship. Result: LANTERN records the isolation decision outside its index. Set resolution.isolate; next return.report.",
+          "next": "return.report",
+          "adapter": "finale.decision.2",
+          "status": "response display requires review"
+        },
+        {
+          "id": "finale.decision.3",
+          "label": "Permanently disable the indexing subsystem",
+          "authored": "Permanently disable the indexing subsystem. Preview: requires authenticated safe shutdown procedure or confirmed safe physical access; lose unique indexing capacity and all unexported subsystem-only records. No destruction of the entire AIC implied. Result: Proceed to finale.shutdown confirmation.",
+          "next": "finale.shutdown",
+          "adapter": "finale.decision.3",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "finale.test",
+      "episode": "13",
+      "source": "docs/aapa/EPISODES_11_14.md",
+      "scriptWords": 112,
+      "dialogueWords": 13,
+      "dialogue": [
+        "Readout: A synthetic, non-personal test uses the bypass. The faulty index remains isolated."
+      ],
+      "sourceLines": [
+        {
+          "text": "Readout: A synthetic, non-personal test uses the bypass. The faulty index stays isolated. This does not demonstrate that lost memories are recovered.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "LANTERN: The test channel has acknowledged.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "finale.test.1",
+          "label": "Authorise the single tested connection",
+          "authored": "Authorise the single tested connection. Preview: requires actual passed test and authorisation; no other links opened. Result: One connection is restored under the recorded conditions. Set resolution.restore and actual restored_link_count=1. Next return.report.",
+          "next": "return.report",
+          "adapter": "finale.test.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "finale.test.2",
+          "label": "Keep isolation after the test",
+          "authored": "Keep isolation after the test. Preview: always available; no connection opened. Result: The test report is retained; all three links remain isolated. Set resolution.isolate; next return.report.",
+          "next": "return.report",
+          "adapter": "finale.test.2",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "finale.shutdown",
+      "episode": "13",
+      "source": "docs/aapa/EPISODES_11_14.md",
+      "scriptWords": 104,
+      "dialogueWords": 25,
+      "dialogue": [
+        "LANTERN: Some records exist only inside this subsystem. They will be lost if it is disabled.",
+        "LANTERN: Please confirm only if you accept that consequence."
+      ],
+      "sourceLines": [
+        {
+          "text": "LANTERN: The indexing subsystem holds records not necessarily present in your copies. Review the export inventory before proceeding.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Readout: State actual exported and unexported categories, not names of private records. The shutdown is irreversible for this subsystem.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "finale.shutdown.1",
+          "label": "Confirm permanent shutdown",
+          "authored": "Confirm permanent shutdown. Preview: recheck safe authenticated procedure and exact loss inventory; no hull cost for console route. Result: The faulty subsystem is disabled; retain LANTERN's other functions where supported. Set resolution.disable only after successful transition; next return.report.",
+          "next": "return.report",
+          "adapter": "finale.shutdown.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "finale.shutdown.2",
+          "label": "Cancel and reconsider",
+          "authored": "Cancel and reconsider. Preview: no changes. Result: The subsystem remains isolated. Next finale.decision.",
+          "next": "finale.decision",
+          "adapter": "finale.shutdown.2",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "return.report",
+      "episode": "14",
+      "source": "docs/aapa/EPISODES_11_14.md",
+      "scriptWords": 121,
+      "dialogueWords": 27,
+      "dialogue": [
+        "Bell: Wayfarer, we're receiving you. Tell us what you established. Leave the uncertainties in the report.",
+        "Bell: We've had enough of records that pretend to know everything."
+      ],
+      "sourceLines": [
+        {
+          "text": "Bell: Wayfarer, we have your acknowledgement. Send the report whenever you are ready.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Readout: The expedition can report through a local unaffected channel. The report lists actual observations, their sources, conclusions and unresolved questions separately.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "return.report.1",
+          "label": "Send the permitted technical report",
+          "authored": "Send the permitted technical report. Preview: share only authorised technical evidence; no private testimony without permission. Result: Bell acknowledges the selected report. Record report receipt; next return.personal.",
+          "next": "return.personal",
+          "adapter": "return.report.1",
+          "status": "response display requires review"
+        },
+        {
+          "id": "return.report.2",
+          "label": "Retain restricted material in independent custody",
+          "authored": "Retain restricted material in independent custody. Preview: requires a willing custodian and permission; send only the permitted summary to Bell. Result: Custodian and Bell acknowledge their respective records. Next return.personal.",
+          "next": "return.personal",
+          "adapter": "return.report.2",
+          "status": "response display requires review"
+        },
+        {
+          "id": "return.report.3",
+          "label": "Send a minimal resolution notice",
+          "authored": "Send a minimal resolution notice. Preview: no additional evidence shared; state only the actual gateway resolution and limits. Result: Bell acknowledges the notice. Next return.personal.",
+          "next": "return.personal",
+          "adapter": "return.report.3",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "return.personal",
+      "episode": "14",
+      "source": "docs/aapa/EPISODES_11_14.md",
+      "scriptWords": 268,
+      "dialogueWords": 22,
+      "dialogue": [
+        "Narrator: The mission computer opens the expedition journal. Not every entry is a success. Every one is a decision that was made."
+      ],
+      "sourceLines": [
+        {
+          "text": "Narrator: The journal contains a record of the voyage. It includes the choices the crew made, not the choices they might have made.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Render short independent pages in deterministic order, each only when supported by authoritative state:",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "- Confirmed rescued passenger: Asha, if currently available and willing: I have a berth now. The manifest is still being corrected. If unavailable, use a neutral record of the actual rescue and later status, not her dialogue.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "- Unconfirmed tug request: The rescue coordinates were transmitted. No verified outcome was received.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "- Station assistance: The emergency release was repaired, or the evacuation request was recorded, according to the actual outcome; no claim of all four surviving unless confirmed.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "- Crew casualties: read actual recorded names and statuses. If a memorial recording was retained, state custody without implying survival. If no casualty data is available, omit casualty conclusion; no invented names.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "- Contract: state fulfilled, released, disputed or pending status for each actual agreement. Never equate ordinary commerce with an obligation.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "- Two Shores: describe confirmed negotiation, combat outcome, retreat or neutral passage; state courier safety only if separately verified.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "- Aid: distinguish confirmed future commitments from actual completed deliveries. A commitment is not an arrival.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "- Evidence: mention unknown interpretations and unavailable records where relevant; no claim that a disputed identity has been definitively established.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Optional conditional line from conscious Kit: We should keep a copy of the names somewhere that doesn't need the gateway to read them.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Choice: Continue to ending. Resolve exactly one terminal variant using the actual completed resolution and confirmed commitments; no new resources, travel or fight.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [
+        {
+          "id": "return.personal.1",
+          "label": "Continue to ending",
+          "authored": "Continue to ending. Resolve exactly one terminal variant using the actual completed resolution and confirmed commitments; no new resources, travel or fight.",
+          "next": "@ending",
+          "adapter": "return.personal.1",
+          "status": "response display requires review"
+        }
+      ]
+    },
+    {
+      "id": "return.restore_independent",
+      "episode": "14",
+      "source": "docs/aapa/EPISODES_11_14.md",
+      "scriptWords": 76,
+      "dialogueWords": 34,
+      "dialogue": [
+        "Narrator: One link carries ordinary traffic again. A civilian and technical review group holds the test record. The remaining links will need their own tests. No one promises that the lost memories will return."
+      ],
+      "sourceLines": [
+        {
+          "text": "Eligibility: resolution.restore and confirmed independent oversight still valid at decision. One tested connection restored; other two remain isolated.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Voss (if still available and willing): Leave the test results where everyone can read them. Even the ones that failed.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Narrator: One link carries ordinary traffic again. A civilian and technical review group holds the test record. The remaining links will need their own tests. No one promises that the lost memories will return.",
+          "status": "exact"
+        },
+        {
+          "text": "Terminal ending ID: restore_independent.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [],
+      "ending": "restore_independent"
+    },
+    {
+      "id": "return.restore_limited",
+      "episode": "14",
+      "source": "docs/aapa/EPISODES_11_14.md",
+      "scriptWords": 51,
+      "dialogueWords": 26,
+      "dialogue": [
+        "Narrator: The first connection is operational. Further tests remain necessary and oversight is contested. The communities have not agreed on a permanent authority over their records."
+      ],
+      "sourceLines": [
+        {
+          "text": "Eligibility: resolution.restore without confirmed valid independent oversight.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Bell (if available): One link is working. That is all I am signing for.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Narrator: The first connection is operational. Further tests remain necessary and oversight is contested. The communities have not agreed on a permanent authority over their records.",
+          "status": "exact"
+        },
+        {
+          "text": "Terminal ending ID: restore_limited.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [],
+      "ending": "restore_limited"
+    },
+    {
+      "id": "return.isolate_cooperative",
+      "episode": "14",
+      "source": "docs/aapa/EPISODES_11_14.md",
+      "scriptWords": 62,
+      "dialogueWords": 32,
+      "dialogue": [
+        "Narrator: The links remain silent. Independent carriers and receiving communities have agreed on a supply route. Their first deliveries still lie ahead unless separately recorded. The controller and its archive remain isolated."
+      ],
+      "sourceLines": [
+        {
+          "text": "Eligibility: resolution.isolate and actual confirmed viable voluntary aid commitments.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Jo (if available): The next ship is scheduled to bring medicine. We'll send the letters with it.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Narrator: The links remain silent. Independent carriers and receiving communities have agreed on a supply route. Their first deliveries still lie ahead unless separately recorded. The controller and its archive remain isolated.",
+          "status": "exact"
+        },
+        {
+          "text": "Terminal ending ID: isolate_cooperative.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [],
+      "ending": "isolate_cooperative"
+    },
+    {
+      "id": "return.isolate_solitary",
+      "episode": "14",
+      "source": "docs/aapa/EPISODES_11_14.md",
+      "scriptWords": 47,
+      "dialogueWords": 34,
+      "dialogue": [
+        "Narrator: The gateways stay dark. Ships carry news at the speed of their engines. The archive remains available for a future review. For now, each community must arrange its own passage through the silence."
+      ],
+      "sourceLines": [
+        {
+          "text": "Eligibility: resolution.isolate without a confirmed viable voluntary aid route.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Narrator: The gateways stay dark. Ships carry news at the speed of their engines. The archive remains available for a future review. For now, each community must arrange its own passage through the silence.",
+          "status": "exact"
+        },
+        {
+          "text": "Terminal ending ID: isolate_solitary.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [],
+      "ending": "isolate_solitary"
+    },
+    {
+      "id": "return.disable",
+      "episode": "14",
+      "source": "docs/aapa/EPISODES_11_14.md",
+      "scriptWords": 104,
+      "dialogueWords": 68,
+      "dialogue": [
+        "Narrator: The faulty index has stopped. The three links remain isolated pending a different repair. The records independently exported have survived in their recorded custody. Records existing only in the disabled subsystem are lost. No one can promise their memories back.",
+        "Narrator: The Wayfarer has sent its last report on this expedition. Beyond the three gateways, other ships are still travelling. Other names are still being written down."
+      ],
+      "sourceLines": [
+        {
+          "text": "Eligibility: resolution.disable after committed shutdown.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Narrator: The faulty index has stopped. The three links remain isolated pending a different repair. The records independently exported have survived in their recorded custody. Records existing only in the disabled subsystem are lost. No one can promise their memories back.",
+          "status": "exact"
+        },
+        {
+          "text": "If no permitted copies were exported: The investigation summary remains, but it cannot replace the subsystem's detailed records.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Terminal ending ID: disable.",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "All variants finish with:",
+          "status": "review paraphrase or omission"
+        },
+        {
+          "text": "Narrator: The Wayfarer has sent its last report on this expedition. Beyond the three gateways, other ships are still travelling. Other names are still being written down.",
+          "status": "exact"
+        },
+        {
+          "text": "End: The Names We Carry.",
+          "status": "review paraphrase or omission"
+        }
+      ],
+      "choices": [],
+      "ending": "disable"
+    }
+  ]
+}
