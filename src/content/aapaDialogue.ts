@@ -18,6 +18,7 @@ export const AAPA_DIALOGUE:Record<string,string[]>={
   ],
   "ferryman.passenger": [
     "Narrator: Asha unfolds a creased manifest. Her name is written in ink. The electronic register has no matching entry.",
+    "Asha: The door wouldn’t open when I put my hand on the reader. The others had to pull it open from inside.",
     "Asha: I kept this because my mother used to say a paper ticket couldn't forget where you were going."
   ],
   "ferryman.tug": [
@@ -233,4 +234,64 @@ export const AAPA_DIALOGUE:Record<string,string[]>={
     "Narrator: The faulty index has stopped. The three links remain isolated pending a different repair. The records independently exported have survived in their recorded custody. Records existing only in the disabled subsystem are lost. No one can promise their memories back.",
     "Narrator: The Wayfarer has sent its last report on this expedition. Beyond the three gateways, other ships are still travelling. Other names are still being written down."
   ]
+};
+
+/** Authored responses, displayed only after the corresponding committed choice. */
+export const AAPA_CHOICE_RESPONSES:Record<string,{next:string;line:string}>={
+  "call.berth.1": {
+    "next": "call.depart",
+    "line": "Bell: Here is the original allocation. Someone has already marked the inspection complete."
+  },
+  "call.berth.2": {
+    "next": "call.depart",
+    "line": "Voss: There are seven passengers on my signed manifest. The gateway lists six. I am sending the paper copy."
+  },
+  "call.berth.3": {
+    "next": "call.depart",
+    "line": "Bell: Keep the transmission. We can argue about its timestamp after you reach the gateway."
+  },
+  "ferryman.contact.1": {
+    "next": "ferryman.passenger",
+    "line": "Narrator: The last passenger crosses carrying a folded paper manifest."
+  },
+  "ferryman.contact.2": {
+    "next": "ferryman.tug",
+    "line": "Narrator: The tug asks for the courier's coordinates and begins its approach."
+  },
+  "ferryman.contact.3": {
+    "next": "ferryman.report",
+    "line": "Narrator: A loose cargo rack is secured. The courier continues transmitting."
+  },
+  "ferryman.contact.4": {
+    "next": "ferryman.report",
+    "line": "Narrator: The emergency frequency acknowledges the position."
+  },
+  "ferryman.passenger.1": {
+    "next": "ferryman.report",
+    "line": "Asha: Copy the entry. Not my medical record."
+  },
+  "ferryman.passenger.2": {
+    "next": "ferryman.report",
+    "line": "Asha: Thank you. I would like somewhere quiet."
+  },
+  "other.entry.1": {
+    "next": "other.review",
+    "line": "Narrator: They authorise a restricted discrepancy report, not a determination of identity."
+  },
+  "other.entry.2": {
+    "next": "other.review",
+    "line": "Narrator: The registry confirms the dates of the source records."
+  },
+  "other.entry.3": {
+    "next": "other.review",
+    "line": "Narrator: Jo keeps the records in private custody."
+  },
+  "other.review.1": {
+    "next": "other.exit",
+    "line": "Narrator: The provider returns the receipt."
+  },
+  "other.review.2": {
+    "next": "other.exit",
+    "line": "Narrator: The subject retains control of their copies."
+  }
 };
