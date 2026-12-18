@@ -293,5 +293,357 @@ export const AAPA_CHOICE_RESPONSES:Record<string,{next:string;line:string}>={
   "other.review.2": {
     "next": "other.exit",
     "line": "Narrator: The subject retains control of their copies."
+  },
+  "ferryman.tug.1": {
+    "next": "ferryman.report",
+    "line": "Narrator: The tug will report when the hatch is secure."
+  },
+  "golden.offer.1": {
+    "next": "golden.install",
+    "line": "Narrator: Ren delivers the diagnostic hardware into the hold."
+  },
+  "golden.offer.2": {
+    "next": "golden.contract",
+    "line": "Narrator: Ren releases a redacted technical trace with provenance attached."
+  },
+  "golden.offer.3": {
+    "next": "golden.contract",
+    "line": "Ren: Then take the public maintenance bulletin. It will take longer, but it is yours."
+  },
+  "golden.install.1": {
+    "next": "golden.contract",
+    "line": "Narrator: The scanner is installed. It still requires functioning systems."
+  },
+  "golden.install.2": {
+    "next": "golden.contract",
+    "line": "Narrator: The hardware remains in the hold."
+  },
+  "golden.contract.1": {
+    "next": "golden.depart",
+    "line": "Narrator: Ren signs the restricted agreement."
+  },
+  "golden.contract.2": {
+    "next": "golden.depart",
+    "line": "Narrator: Jo files a copy of the refusal."
+  },
+  "lotus.clinic.1": {
+    "next": "lotus.witness",
+    "line": "Narrator: Jo provides a meal and a private berth."
+  },
+  "lotus.clinic.2": {
+    "next": "lotus.compare",
+    "line": "Patient: You can compare them. Please do not read the letter aloud."
+  },
+  "lotus.clinic.3": {
+    "next": "lotus.end",
+    "line": "Jo: I will look after her."
+  },
+  "lotus.compare.1": {
+    "next": "lotus.witness",
+    "line": "Narrator: Jo signs the comparison report."
+  },
+  "lotus.compare.2": {
+    "next": "lotus.witness",
+    "line": "Narrator: The letter returns to its envelope."
+  },
+  "lotus.witness.1": {
+    "next": "lotus.end",
+    "line": "Patient: I can tell you about the letter. I cannot tell you about the man."
+  },
+  "lotus.witness.2": {
+    "next": "lotus.end",
+    "line": "Narrator: The patient remains in Jo’s care."
+  },
+  "gift.offer.1": {
+    "next": "gift.delivery",
+    "line": "Narrator: Ren issues a receipt and separate signed agreement."
+  },
+  "gift.offer.2": {
+    "next": "gift.end",
+    "line": "Narrator: Ren issues an ordinary purchase receipt."
+  },
+  "gift.offer.3": {
+    "next": "gift.end",
+    "line": "Ren: Fair enough. I will keep the offer on file."
+  },
+  "gift.delivery.1": {
+    "next": "gift.end",
+    "line": "Narrator: Personal records are excluded."
+  },
+  "labyrinth.entry.1": {
+    "next": "labyrinth.workers",
+    "line": "Narrator: A scanner survey identifies the route mismatch."
+  },
+  "labyrinth.entry.2": {
+    "next": "labyrinth.workers",
+    "line": "Narrator: The crew tests the junction against physical reference marks."
+  },
+  "labyrinth.entry.4": {
+    "next": "labyrinth.workers",
+    "line": "Narrator: You reach the workers through the offline emergency entrance."
+  },
+  "labyrinth.workers.1": {
+    "next": "labyrinth.audit",
+    "line": "Narrator: The workers leave through the repaired hatch."
+  },
+  "labyrinth.workers.2": {
+    "next": "labyrinth.audit",
+    "line": "Narrator: The tug confirms a rendezvous."
+  },
+  "labyrinth.workers.3": {
+    "next": "labyrinth.audit",
+    "line": "Edda: Take your time with the records. Just remember we are still in here."
+  },
+  "labyrinth.audit.1": {
+    "next": "labyrinth.exit",
+    "line": "Narrator: Edda signs a redacted copy."
+  },
+  "labyrinth.audit.2": {
+    "next": "labyrinth.exit",
+    "line": "Narrator: The timings show a similar pattern, not proof of the same cause."
+  },
+  "labyrinth.audit.3": {
+    "next": "labyrinth.exit",
+    "line": "Narrator: A summary notes the apparent order of events."
+  },
+  "broken.entry.1": {
+    "next": "broken.decision",
+    "line": "Narrator: Jo explains the distinction between measurement and intervention."
+  },
+  "broken.entry.2": {
+    "next": "broken.end",
+    "line": "Narrator: Jo continues offline assessment."
+  },
+  "broken.entry.3": {
+    "next": "broken.end",
+    "line": "Narrator: Jo takes the request for independent review."
+  },
+  "broken.decision.2": {
+    "next": "broken.end",
+    "line": "Narrator: Arun elects to continue offline."
+  },
+  "mine.hail.1": {
+    "next": "mine.trade",
+    "line": "Narrator: The assembly is delivered."
+  },
+  "mine.hail.2": {
+    "next": "mine.trade",
+    "line": "Narrator: The crew helps restore the outer berth coolant pump."
+  },
+  "mine.hail.3": {
+    "next": "mine.trade",
+    "line": "Narrator: Rima opens the public trade terminal."
+  },
+  "mine.hail.4": {
+    "next": "mine.end",
+    "line": "Narrator: You leave the memorial boundary undisturbed."
+  },
+  "mine.trade.1": {
+    "next": "mine.end",
+    "line": "Narrator: The settlement transfers the provisions."
+  },
+  "mine.trade.2": {
+    "next": "mine.end",
+    "line": "Narrator: Rima offers a conditional cargo berth for future aid."
+  },
+  "mine.trade.3": {
+    "next": "mine.end",
+    "line": "Narrator: Rima sends the outbound traffic counts, without memorial names."
+  },
+  "shores.contact.1": {
+    "next": "shores.exit",
+    "line": "Narrator: The patrol agrees to escort the Wayfarer."
+  },
+  "shores.contact.2": {
+    "next": "shores.hearing",
+    "line": "Narrator: Both parties agree to a hearing."
+  },
+  "shores.contact.4": {
+    "next": "shores.exit",
+    "line": "Narrator: The Wayfarer takes the neutral service lane."
+  },
+  "shores.hearing.1": {
+    "next": "shores.exit",
+    "line": "Narrator: The patrol records the audit without ruling on identity."
+  },
+  "shores.hearing.2": {
+    "next": "shores.exit",
+    "line": "Narrator: Both accounts remain on file."
+  },
+  "shores.hearing.3": {
+    "next": "shores.exit",
+    "line": "Narrator: Both statements remain unresolved."
+  },
+  "shores.victory.1": {
+    "next": "shores.exit",
+    "line": "Narrator: The courier status remains unverified."
+  },
+  "shores.victory.2": {
+    "next": "shores.exit",
+    "line": "Narrator: The Wayfarer leaves the crossing."
+  },
+  "shores.retreat.1": {
+    "next": "shores.exit",
+    "line": "Narrator: The Wayfarer disengages."
+  },
+  "vault.arrival.1": {
+    "next": "vault.report",
+    "line": "Narrator: Tavi retrieves a signed printout."
+  },
+  "vault.arrival.2": {
+    "next": "vault.report",
+    "line": "Narrator: The records agree about the order of events."
+  },
+  "vault.arrival.3": {
+    "next": "vault.report",
+    "line": "Narrator: Edda confirms the chronology and Tavi supplies the report."
+  },
+  "vault.report.1": {
+    "next": "vault.dispatch",
+    "line": "Narrator: The isolated comparison supports the sequence of events, not a universal explanation."
+  },
+  "vault.report.2": {
+    "next": "vault.dispatch",
+    "line": "Narrator: Tavi records matching timestamps and distinct sources."
+  },
+  "vault.report.3": {
+    "next": "vault.dispatch",
+    "line": "Narrator: The report is copied to an isolated journal."
+  },
+  "vault.dispatch.1": {
+    "next": "vault.liability",
+    "line": "Narrator: The two independent copies agree."
+  },
+  "vault.dispatch.2": {
+    "next": "vault.liability",
+    "line": "Narrator: Tavi provides the dated non-personal extract."
+  },
+  "vault.liability.1": {
+    "next": "vault.copy",
+    "line": "Narrator: Tavi exports the signed instructions."
+  },
+  "vault.liability.2": {
+    "next": "vault.copy",
+    "line": "Narrator: The original provider appears in the distribution list. The link remains subject to review."
+  },
+  "vault.liability.3": {
+    "next": "vault.copy",
+    "line": "Narrator: The claim count is retained with its limitations."
+  },
+  "vault.copy.1": {
+    "next": "vault.contract_gate",
+    "line": "Narrator: Tavi signs a custody receipt for the permitted report."
+  },
+  "vault.copy.2": {
+    "next": "vault.contract_gate",
+    "line": "Narrator: The crew records the report’s provenance and restricted contents."
+  },
+  "vault.copy.3": {
+    "next": "vault.contract_gate",
+    "line": "Narrator: Your journal retains the summary and its provenance."
+  },
+  "vault.gift.1": {
+    "next": "vault.depart",
+    "line": "Narrator: Ren acknowledges fulfilment of the technical-data agreement."
+  },
+  "vault.gift.2": {
+    "next": "vault.depart",
+    "line": "Narrator: Ren accepts payment and cancels the obligation in writing."
+  },
+  "vault.gift.3": {
+    "next": "vault.depart",
+    "line": "Narrator: Ren registers a dispute, not a criminal judgement."
+  },
+  "vault.gift.4": {
+    "next": "vault.depart",
+    "line": "Narrator: Ren records the matter for later review."
+  },
+  "sirens.signal.1": {
+    "next": "sirens.interpret",
+    "line": "Narrator: The decoder identifies a repeating structure, not a verified translation."
+  },
+  "sirens.signal.2": {
+    "next": "sirens.interpret",
+    "line": "Narrator: Senka supplies a reference to SCP-3417 and the uncertainty of its interpretation."
+  },
+  "sirens.signal.3": {
+    "next": "sirens.end",
+    "line": "Narrator: The buoy continues listening."
+  },
+  "sirens.interpret.1": {
+    "next": "sirens.end",
+    "line": "Narrator: The listening station files both readings as disputed."
+  },
+  "sirens.interpret.2": {
+    "next": "sirens.end",
+    "line": "Narrator: Senka sends a request for independent review. No conclusion yet."
+  },
+  "sirens.interpret.3": {
+    "next": "sirens.end",
+    "line": "Narrator: No instruction is circulated."
+  },
+  "finale.approach.1": {
+    "next": "finale.review",
+    "line": "Narrator: LANTERN records the review request outside the disputed index."
+  },
+  "finale.approach.2": {
+    "next": "finale.review",
+    "line": "Narrator: The review request is acknowledged outside the index."
+  },
+  "finale.review.1": {
+    "next": "finale.aid",
+    "line": "Narrator: Tavi accepts technical review and Voss accepts civilian oversight. Both record their commitments on the unaffected channel."
+  },
+  "finale.review.2": {
+    "next": "finale.aid",
+    "line": "Narrator: The controller and expedition log the limits of the available evidence."
+  },
+  "finale.aid.1": {
+    "next": "finale.decision",
+    "line": "Narrator: Rima confirms an available berth on the next carrier; Jo accepts the receiving schedule. Both acknowledge the voluntary route."
+  },
+  "finale.aid.2": {
+    "next": "finale.decision",
+    "line": "Narrator: No additional route is promised."
+  },
+  "finale.decision.1": {
+    "next": "finale.test",
+    "line": "Narrator: The offline console tests a non-personal synthetic record."
+  },
+  "finale.decision.2": {
+    "next": "return.report",
+    "line": "Narrator: LANTERN records the isolation decision outside its index."
+  },
+  "finale.decision.3": {
+    "next": "finale.shutdown",
+    "line": "Narrator: The offline console presents the subsystem shutdown procedure."
+  },
+  "finale.test.1": {
+    "next": "return.report",
+    "line": "Narrator: One tested connection is restored. Two remain isolated."
+  },
+  "finale.test.2": {
+    "next": "return.report",
+    "line": "Narrator: The test report is retained; all links remain isolated."
+  },
+  "finale.shutdown.1": {
+    "next": "return.report",
+    "line": "Narrator: The faulty index is disabled. The other controller functions remain available."
+  },
+  "finale.shutdown.2": {
+    "next": "finale.decision",
+    "line": "Narrator: The subsystem remains isolated."
+  },
+  "return.report.1": {
+    "next": "return.personal",
+    "line": "Narrator: Bell acknowledges the technical report."
+  },
+  "return.report.2": {
+    "next": "return.personal",
+    "line": "Narrator: Tavi confirms custody; Bell acknowledges the permitted summary."
+  },
+  "return.report.3": {
+    "next": "return.personal",
+    "line": "Narrator: Bell acknowledges the minimal resolution notice."
   }
 };
