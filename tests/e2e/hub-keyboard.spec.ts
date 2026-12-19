@@ -86,6 +86,10 @@ test('trusted Hub native keyboard: settings, tutorial, expedition, dialogs, save
   await go('launch-diff');
   await go('__back');
   await expect.poll(active).toBe('launch-diff');
+  // The full campaign opens with an authored arrival encounter; choose the
+  // short expedition explicitly to exercise the bridge starting flow.
+  await go('launch-mode');
+  await go('launch-m-slice');
   await go('launch-start');
   await screen('opening');
   await go('opening-skip');
