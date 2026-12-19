@@ -99,3 +99,19 @@ The new source mapping gate and negative mutation checks run with full CI. The n
 - `docs/aapa/STORY_STATE_AUDIT.md` and `story-state-baseline.json`: persistent state and fact dependency baseline (86 flags, 27 gameplay dependencies, 25 presentation-only, 34 record-only). Static inventory is distinct from exhaustive route reachability.
 - `tests/storyStateInventory.test.ts`: exhaustive typed narrative field inventory, declarative producer/guard regression and evidence registry gate, rejected-choice purity, five existing ending routes with committed fact/pick/history retention across saves, passenger-transfer and patrol-retreat checks.
 - Full CI publishes `aapa-story-state-inventory` independently of the existing coverage artifact. No gameplay, schema, coverage denominator or E2E scope changes.
+
+
+## STORY05b additions
+
+- `src/content/aapaConsequences.ts`: later mission transmission reactions grounded in
+  an actual committed fact, pick and history event; explicit scene/location and bridge
+  guards; no new permissions, availability changes or rewards. Eight prior flags gain
+  presentation consumers (33 presentation-only, 26 record-only, 27 gameplay dependencies).
+- `tests/storyEarlierDecisions.test.ts` and `tests/fixtures/aapaConsequences.ts`:
+  three actual campaign paths (installed, held, declined), both hearing alternatives,
+  both service agreements, privacy choices and negative/missing-record cases; detached
+  output, unchanged choice availability and save round trips.
+- `tests/e2e/aapa-earlier-decisions.spec.ts`: both switch modes, visible/spoken later
+  decision pages at large text, repeat, previous, no save mutation and reload.
+  Existing full CI discovers the suites and publishes the updated state inventory.
+  No workflow modification required; actual physical switch/audio testing is separate.

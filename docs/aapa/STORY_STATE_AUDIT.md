@@ -83,3 +83,19 @@ Full CI emits `story-state-report.json` as `aapa-story-state-inventory`, alongsi
 existing narrative coverage report. No changes to layout/cinematic targeted runs. Read both
 artifacts when reviewing subsequent STORY05 changes. Physical switch/audio tests remain
 separate from software CI.
+
+
+## STORY05b update
+
+Eight previously record-only flags now inform later mission transmissions: shelter without
+questioning, the two broker service decisions, purchase/installation, registry privacy,
+and the two crossing hearing decisions. They require the matching fact, committed pick,
+and recorded choice event; missing records do not create a reaction. Later scenes use
+neutral readouts instead of asserting a character is present or knows about a prior event.
+Existing choice availability, consent, rewards, costs and ending logic remain unchanged.
+A historical scanner installation is not proof of current capability.
+
+The updated baseline is 86 facts: 27 gameplay dependencies, 33 presentation-only,
+26 record-only. No new facts or declared guards. The inventory test checks that the
+eight rule IDs match their classified readers. The previous count above is the original
+STORY05a baseline, not the current count.
