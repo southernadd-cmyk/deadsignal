@@ -30,3 +30,9 @@ The new source mapping gate and negative mutation checks run with full CI. The n
 - `tests/storyResolution.test.ts`: first-round presentation requires committed patrol battle and last pick, reload preserves it, wrong binding/stale pick/legacy/later round/victory suppress it, no presentation mutation.
 - `tests/e2e/aapa-combat-handoff.spec.ts`: public reducer journey to crossing, committed defence choice through real one/two-switch UI, explicit visible and spoken handoff, repeat action is free, reload preserves context. This is automated speech and switch input, not physical device or audio quality testing.
 - No CI configuration change needed: these files match the existing full Vitest and Playwright discovery. Mapping baseline ratchets upward by one.
+
+## STORY03b additions
+
+- `tests/storyResolution.test.ts`: actual COMMIT reducer, terminal defeat, successful retreat, history binding, no invented outcomes, frozen hull reading and save/reload. Deterministic enemy-intent and wounded-enemy fixtures isolate outcomes; the normal reducer still resolves each.
+- `tests/e2e/aapa-combat-handoff.spec.ts`: actual complete reducer journey and resolved battle save, victory in two-switch mode and retreat in one-switch mode, visible paginated report, speech capture, free replay, save persistence. Terminal debrief tested at engine/presentation helper level; manual terminal UI and physical-device testing remain outstanding.
+- Existing full CI scope includes both files. No static choice count change because these are committed engine transitions.

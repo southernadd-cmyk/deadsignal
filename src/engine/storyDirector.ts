@@ -13,13 +13,23 @@ import { Rng } from './rng';
 import type { CommittedRoute } from './episodeGraph';
 import type { GameState, Inventory } from './types';
 
+export interface PatrolBattleReport {
+  key:string;
+  sequence:number;
+  detail:'victory'|'retreat'|'defeat:hull'|'defeat:crew'|'defeat:stranded';
+  hull:number;
+  hullMax:number;
+  hullDamage?:number;
+  lostCrewIds:string[];
+}
 export interface DirectorState {
   version:1;
   cursor:EpisodeCursor;
   facts:string[];
   picks:{scene:string;choice:string}[];
   passengers?:{count:7;status:'aboard'|'transferred'|'unconfirmed'};
-  battle?:{key:string;afterSequence:number};
+  battle?:{key:string;afterSequence:number;hullLostBefore?:number};
+  battleReport?:PatrolBattleReport;
   resolution?:{mode:'restore'|'isolate'|'disable';links:0|1;oversight:boolean;aid:boolean};
   consoleTest?:'passed'|'failed';
   pendingTravel?:{choice:string;afterSequence:number};
@@ -197,7 +207,8 @@ export function directorChoose(s:GameState,id:string):{state:GameState;result:st
   const rng=new Rng(next.rngState);
   startCombat(next,[],'aapa_patrol',rng);
   next.rngState=rng.state;
-  d.battle={key:next.combat!.encounterKey,afterSequence:next.storyHistory.events.length};
+  d.battle={key:next.combat!.encounterKey,afterSequence:next.storyHistory.events.length,hullLostBefore:next.stats.hullLost};
+  delete d.battleReport;
  }
  if(a.console==='test')d.consoleTest=next.ship.systems.bridge.integrity>=2?'passed':'failed';
  if(a.console==='restore'||a.console==='isolate'||a.console==='disable'){
@@ -254,6 +265,13 @@ export function directorProblem(d:DirectorState):string|null{
  if(d.passengers!==undefined&&(!d.passengers||d.passengers.count!==7||!['aboard','transferred','unconfirmed'].includes(d.passengers.status)||!d.facts.includes('ferryman.rescue_committed')))return 'Invalid passenger status';
  if(d.facts.includes('ferryman.transfer_confirmed')&&d.passengers?.status!=='transferred')return 'Invalid transfer confirmation';
  if(d.battle&&(!d.battle.key||!Number.isInteger(d.battle.afterSequence)||d.battle.afterSequence<0||d.cursor.node!=='shores.combat'))return 'Invalid battle binding';
+ if(d.battle?.hullLostBefore!==undefined&&(!Number.isInteger(d.battle.hullLostBefore)||d.battle.hullLostBefore<0))return 'Invalid battle damage baseline';
+ const report=d.battleReport;
+ if(report!==undefined&&(!report||typeof report.key!=='string'||!report.key||
+   !Number.isInteger(report.sequence)||report.sequence<1||!isPatrolBattleDetail(report.detail)||
+   !Number.isInteger(report.hull)||!Number.isInteger(report.hullMax)||report.hull<0||report.hullMax<1||report.hull>report.hullMax||
+   (report.hullDamage!==undefined&&(!Number.isInteger(report.hullDamage)||report.hullDamage<0))||
+   !Array.isArray(report.lostCrewIds)||report.lostCrewIds.some(id=>typeof id!=='string'||!id)||new Set(report.lostCrewIds).size!==report.lostCrewIds.length))return 'Invalid battle report';
  if(d.consoleTest!==undefined&&!['passed','failed'].includes(d.consoleTest))return 'Invalid console test';
  if(d.resolution&&(!['restore','isolate','disable'].includes(d.resolution.mode)||d.resolution.links!==(d.resolution.mode==='restore'?1:0)||typeof d.resolution.oversight!=='boolean'||typeof d.resolution.aid!=='boolean'||!d.facts.includes('resolution.'+d.resolution.mode)))return 'Invalid resolution';
  if(episodeScene(pack,d.cursor.node).ending&&(!d.resolution||episodeScene(pack,d.cursor.node).ending!==directorEnding(d)))return 'Invalid terminal outcome';
@@ -337,4 +355,22 @@ export function directorBattleArrive(s:GameState):void{
   d.picks.push({scene:'shores.exit',choice:'shores.exit.1'});
  }
  delete d.battle;
+}
+
+function isPatrolBattleDetail(detail:string):detail is PatrolBattleReport['detail']{
+ return ['victory','retreat','defeat:hull','defeat:crew','defeat:stranded'].includes(detail);
+}
+/** Take the report at the committed resolution, before later repairs or story choices.
+ * Old saves lacking the optional start counter get a hull reading, not invented damage.
+ * Existing route handling remains unchanged, including terminal defeat and safe-stop guards. */
+export function recordDirectorBattleReport(before:GameState,after:GameState):void{
+ const d=after.director,b=before.director?.battle,c=before.combat;
+ if(!d||!b||!c||before.phase!=='combat'||before.director?.cursor.node!=='shores.combat'||
+    b.key!==c.encounterKey||c.enemy.defId!=='aapa_patrol'||d.battle?.key!==b.key||after.combat||d.battleReport)return;
+ const event=after.storyHistory.events.find(e=>e.sequence>before.storyHistory.events.length&&e.sequence>b.afterSequence&&
+   e.kind==='battle'&&e.subject===b.key&&isPatrolBattleDetail(e.detail));
+ if(!event||!isPatrolBattleDetail(event.detail))return;
+ d.battleReport={key:b.key,sequence:event.sequence,detail:event.detail,hull:after.ship.hull,hullMax:after.ship.hullMax,
+   ...(b.hullLostBefore!==undefined?{hullDamage:Math.max(0,after.stats.hullLost-b.hullLostBefore)}:{}),
+   lostCrewIds:[...new Set(after.storyHistory.events.filter(e=>e.kind==='death'&&e.detail==='dead'&&e.sequence>b.afterSequence&&e.sequence<=event.sequence).map(e=>e.subject))]};
 }

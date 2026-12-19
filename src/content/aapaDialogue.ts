@@ -139,7 +139,7 @@ export const AAPA_DIALOGUE:Record<string,string[]>={
   "shores.combat": [],
   "shores.victory": [
     "Narrator: The firing stops. The crossing is quiet again.",
-    "Readout: Patrol defeated. Courier safety remains unverified."
+    "Readout: The patrol vessel was destroyed. Courier safety remains unverified."
   ],
   "shores.retreat": [
     "Readout: Wayfarer has withdrawn. Custody dispute unresolved."
@@ -670,4 +670,25 @@ export function aapaCombatHandoff(s:GameState):string|undefined{
     d.battle?.key!==c.encounterKey||c.enemy.defId!=='aapa_patrol'||
     last?.scene!=='shores.contact'||last.choice!=='shores.contact.3')return undefined;
   return AAPA_CHOICE_RESPONSES[last.choice]?.line;
+}
+
+/** Bound report only. The stored reading is from the resolution, not the ship's later condition. */
+export function aapaCombatAftermath(s:GameState):string[]{
+ const d=s.director,r=d?.battleReport;
+ if(!d||!r||s.combat||!s.storyHistory.events.some(e=>e.sequence===r.sequence&&e.kind==='battle'&&e.subject===r.key&&e.detail===r.detail))return [];
+ const scene=d.cursor.node,last=d.picks.at(-1),prior=d.picks.at(-2);
+ const terminal=s.phase==='ended'&&s.result?.outcome==='defeat'&&r.detail.startsWith('defeat:')&&scene==='shores.combat'&&d.battle?.key===r.key;
+ const victory=s.phase==='bridge'&&scene==='shores.victory'&&r.detail==='victory';
+ const retreat=s.phase==='bridge'&&r.detail==='retreat'&&(scene==='shores.retreat'||
+   (scene==='vault.arrival'&&last?.choice==='shores.exit.1'&&prior?.choice==='shores.retreat.1'));
+ if(!terminal&&!victory&&!retreat)return [];
+ const lost=r.lostCrewIds.map(id=>s.crew.find(c=>c.id===id)?.name??id);
+ const damage=r.hullDamage===undefined?'': ' Hull damage recorded through resolution: '+r.hullDamage+'.';
+ const summary='Readout: At encounter resolution, hull '+r.hull+' of '+r.hullMax+'.'+damage+' '+
+   (lost.length?'Crew deaths recorded during the encounter: '+lost.join(', ')+'.':'No crew deaths recorded during the encounter.');
+ const lines:string[]=[];
+ if(terminal)lines.push('Readout: The defence encounter ended in expedition loss. The courier’s safety remains unverified.');
+ if(retreat&&scene==='vault.arrival')lines.push(...AAPA_DIALOGUE['shores.retreat']);
+ lines.push(summary);
+ return lines;
 }

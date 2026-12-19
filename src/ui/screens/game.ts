@@ -30,7 +30,7 @@ import { hintFor } from './hints';
 import { hooks, settingsScreen, titleScreen } from './system';
 import { crewFates, openStory, relationships, storiesScreen, storyHistory, storyNotice, storyScreen } from './stories';
 import {cinematicDescriptor} from '../../engine/cinematic';
-import { aapaMissionLines } from '../../content/aapaDialogue';
+import { aapaMissionLines, aapaCombatAftermath } from '../../content/aapaDialogue';
 import { AAPA_EPISODES, episodeScene } from '../../engine/episodeGraph';
 import { availableDirectorChoices, availableOptionalEpisodes, directorTravelChoice } from '../../engine/storyDirector';
 import { narrativeSafeStop } from '../../engine/storyDispatch';
@@ -1182,6 +1182,7 @@ function debriefScreen(app: App): ScreenView {
   const route = s.stats.route.map((id) => sec.nodes[id]?.name ?? nodeName(id)).join(' → ');
   const fate = crewFates(s);
   const tut = s.tutorial;
+  const aftermath=aapaCombatAftermath(s);
   return {
     id: 'game-debrief',
     title: r.outcome === 'victory' ? 'Debrief: expedition complete' : 'Debrief: expedition lost',
@@ -1191,6 +1192,7 @@ function debriefScreen(app: App): ScreenView {
       ${defeatLines(s)}
       <h2 class="ending-title">${esc(r.title)}</h2>
       ${paras(r.text)}
+      ${aftermath.map(line=>`<p class="aapa-battle-aftermath">${esc(line)}</p>`).join('')}
       ${s.director?'':epilogue(s)}
       ${r.ending ? `<p class="note">Ending: ${esc(r.ending)}${r.endingVariantId ? ` (${esc(ENDING_VARIANTS[r.endingVariantId]?.title ?? r.endingVariantId)})` : ''}. Other endings exist: ${Object.keys(ENDINGS).filter((k) => k !== r.ending).join(', ')}. Clues and standing unlock them.</p>` : ''}
       <h2 class="h-small">Crew</h2><ul>${fate}</ul>
@@ -1210,7 +1212,7 @@ function debriefScreen(app: App): ScreenView {
         <dt>Clues found</dt><dd>${s.clues.length} of ${s.campaign ? 4 : 3}</dd>
         ${s.campaign ? `<dt>Faction standing</dt><dd>Relay Authority ${s.factionStanding.authority}, Free Haulers ${s.factionStanding.haulers}, Choir of Silence ${s.factionStanding.choir}</dd>` : ''}
       </dl>`,
-    intro: `${r.title}. ${r.text}`,
+    intro: [r.title+'. '+r.text,...aftermath].join(' '),
     focus: 'db-new',
     menu: [
       action('db-new', tut ? 'Start a real expedition' : 'New expedition', () => {
@@ -1279,6 +1281,8 @@ function missionScreen(app:App):ScreenView {
  const s=session!.state,d=s.director!,scene=episodeScene(AAPA_EPISODES,d.cursor.node);
  const ep=AAPA_EPISODES.episodes.find(e=>e.id===scene.episode)!;
  const lines=aapaMissionLines(scene.id,d.picks);
+ const aftermath=aapaCombatAftermath(s);
+ if(scene.id==='vault.arrival')lines.unshift(...aftermath);else lines.push(...aftermath);
  if(scene.id==='finale.test')lines.push(d.consoleTest==='passed'?'Readout: The synthetic test passed. No connection has been opened.':'Readout: The synthetic test failed. All connections remain isolated.');
  if(scene.id==='return.personal'){
   if(d.passengers)lines.push('Passenger transfer: '+(d.passengers.status==='transferred'?'Seven passengers transferred safely.':'Transfer is not confirmed.'));
