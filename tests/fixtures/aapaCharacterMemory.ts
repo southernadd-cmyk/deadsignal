@@ -32,10 +32,10 @@ export function clinicMemory(kind:'care'|'compare'|'leave'|'skip'){
  }
  return registryFromDock(s);
 }
-export function brokerMemory(choice:'gift.offer.1'|'gift.offer.2'|'gift.offer.3'){
+export function brokerMemory(choice:'gift.offer.1'|'gift.offer.2'|'gift.offer.3',copy:'vault.copy.1'|'vault.copy.3'='vault.copy.3'){
  let s=registryFromDock(brokerGift(choice));
  s=depart(choose(choose(s,'other.entry.3'),'other.review.2'));
  s=depart(choose(s,'shores.contact.4'));
- for(const id of ['vault.arrival.1','vault.report.3','vault.dispatch.2','vault.liability.3','vault.copy.3'])s=choose(s,id);
+ for(const id of ['vault.arrival.1','vault.report.3','vault.dispatch.2','vault.liability.3',copy])s=choose(s,id);
  return step(s,{type:'DIRECTOR_CONTRACT'});
 }
