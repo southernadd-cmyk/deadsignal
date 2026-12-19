@@ -58,3 +58,8 @@ html.hc .journal-brief .journal-objective{background:#000;border-color:#fff}
  .journal-brief .journal-feature .journal-kicker{margin-bottom:4px}
  .journal-brief .journal-reading-hint{font-size:.7rem}
 }
+
+/* AAPA archive has four direct navigation choices; keep the quiet reading
+   surface usable on compact screens without changing the legacy journal. */
+.journal-theatre .journal-orders #menu:has([data-id="journal-timeline"]){grid-template-columns:repeat(2,minmax(0,1fr))}
+.journal-theatre .journal-orders #menu:has([data-id="journal-timeline"]) .act-text{min-width:0;overflow-wrap:anywhere}

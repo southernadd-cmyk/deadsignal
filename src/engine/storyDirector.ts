@@ -256,6 +256,11 @@ export function directorRouteContract(s:GameState):GameState{
  d.cursor=resolveEpisodeRoute(pack,d.cursor,open?'gift_open':'gift_closed');
  return next;
 }
+/** Journal coverage registry: every adapter-retained evidence/custody fact
+ * must have a player-readable source/limitations entry. */
+export function directorEvidenceFactIds():string[]{
+ return [...new Set(Object.values(adapters).flatMap(a=>a.facts??[]).filter(f=>/^(evidence|provenance|custody)\./.test(f)))].sort();
+}
 export function directorProblem(d:DirectorState):string|null{
  if(!d||d.version!==1||!d.cursor||!Array.isArray(d.cursor.completed)||!Array.isArray(d.facts)||!Array.isArray(d.picks))return 'Invalid director shape';
  const nodes=new Set(pack.scenes.map(n=>n.id)),eps=new Set(pack.episodes.map(e=>e.id));
