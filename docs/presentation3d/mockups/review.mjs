@@ -2,7 +2,7 @@ import * as P from '../../../src/presentation3d/index.mjs';
 import campaign from '../../../content/dead-signal/campaign.content06.json' with {type:'json'};
 const q=new URLSearchParams(location.search),scene=q.get('scene')??'bridge',bp=q.get('bp')??'wide',font=Number(q.get('font')??18),hc=q.get('hc')==='1',state=q.get('state')??'focus';
 const root=document.querySelector('#root'),chip=document.querySelector('#chip'),zone=document.querySelector('#stage');
-root.classList.add(bp);if(hc)root.classList.add('hc');root.style.fontSize=font+'px';
+root.classList.add(bp);if(font>=32&&innerWidth>=1000)root.classList.add('large-text');if(hc)root.classList.add('hc');root.style.fontSize=font+'px';
 const C=(id,label,target,disabled=false)=>({id,label,target,disabled});
 const pause=C('pause','[Pause]');const crew=P.interiorPreset().crew;
 const nav=P.navigationPreset(1),routes=nav.edges.filter(e=>e.visible&&e.from===nav.current);
@@ -55,7 +55,7 @@ function placeFocus(f){
  line.setAttribute('x1',String(px));line.setAttribute('y1',String(py));
  line.setAttribute('x2',String(x+chip.offsetWidth/2));line.setAttribute('y2',String(y>py?y:y+chip.offsetHeight));
 }
-const stage=P.createStage(zone.querySelector('canvas'),null,{reducedMotion:true,highContrast:hc,safeArea:{left:.06,right:.94,top:.15,bottom:.85},onFocus:placeFocus});
+const stage=P.createStage(zone.querySelector('canvas'),null,{reducedMotion:true,highContrast:hc,safeArea:{left:.08,right:.92,top:.17,bottom:.83},onFocus:placeFocus});
 stage.setBreakpoint(bp);stage.resize(Math.max(1,zone.clientWidth),Math.max(1,zone.clientHeight));stage.setScene(descriptor);stage.setFocus(focused);
 if(bp==='narrow')row.querySelector('.focus')?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
 window.review={backend:stage.backend,scene,focused,exportPNG:async()=>{const b=await stage.renderStatic();return await new Promise((resolve,reject)=>{const f=new FileReader();f.onload=()=>resolve(f.result);f.onerror=reject;f.readAsDataURL(b);});}};
