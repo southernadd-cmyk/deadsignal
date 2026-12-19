@@ -1,6 +1,7 @@
 /** Combat screen: telegraphed intent, 2-CP planning with undo, projected result, commit. */
 import { type MenuNode, action, group } from '../../access/menu';
 import { ENEMIES } from '../../content/enemies';
+import { aapaTacticalCue } from '../../content/aapaTactics';
 import { aapaCombatHandoff } from '../../content/aapaDialogue';
 import { SECTORS } from '../../content/sectors';
 import { CP_PER_ROUND, cpUsed, evadeReduction, describeIntent, isAdaptive, orderCost, orderLabel, projectRound, retreatFuelCost, visibleIntents, weaponDamage, weaponProblem } from '../../engine/combat';
@@ -23,6 +24,7 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
   const def = ENEMIES[e.defId];
   const left = CP_PER_ROUND - cpUsed(c);
   const storyHandoff = aapaCombatHandoff(s);
+  const tacticalCue = aapaTacticalCue(s);
 
   const queue = (o: Order, label: string, description: string): MenuNode => {
     const p = session.problem({ type: 'QUEUE', order: o });
@@ -135,7 +137,11 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
   const commit = action('c-commit', `Commit round ${c.round} (${cpUsed(c)}/${CP_PER_ROUND} CP planned)`, () => {
     app.setBusy(true);
     try {
-      if (act({ type: 'COMMIT' })) app.resetMenu(null);
+      if (act({ type: 'COMMIT' })) {
+        app.resetMenu(null);
+        const nextCue=aapaTacticalCue(session.state);
+        if(nextCue)app.announce(nextCue);
+      }
     } finally {
       app.setBusy(false);
     }
@@ -152,7 +158,12 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
     }, { enabled: !undoP, disabledReason: undoP ?? undefined }),
     action('c-clear', 'Clear all orders', () => act({ type: 'CLEAR_ORDERS' }), { enabled: !undoP, disabledReason: undoP ?? undefined }),
     action('c-replay', 'Repeat last round report', () => app.announce(c.lastReport.join(' ') || 'No round resolved yet.')),
-    action('c-inspect', 'Inspect enemy', () => app.announce(`${e.name}. Hull ${e.hull} of ${e.hullMax}, shield ${e.shield}. ${doctrine} Moves: ${moves}. Counterplay: ${def.counterplay}`), { description: 'Hear its doctrine, moves and counterplay. Free.' }),
+    action('c-inspect', tacticalCue?'Tactical briefing':'Inspect enemy', () => {
+      if(tacticalCue){
+        delete app.ui['mission:tactical-briefing'];
+        setView(app,'tactical-briefing');
+      }else app.announce(`${e.name}. Hull ${e.hull} of ${e.hullMax}, shield ${e.shield}. ${doctrine} Moves: ${moves}. Counterplay: ${def.counterplay}`);
+    }, { description: tacticalCue?'Free: current intent, plan, last round and enemy intelligence.':'Hear its doctrine, moves and counterplay. Free.' }),
     action('c-pause', 'Pause menu', () => setView(app, 'pause')),
   ], 'Undo, clear, report, inspect, pause.');
 
@@ -183,10 +194,10 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
     menuTitle: 'Tactical orders',
     status: statusBar(s),
     backdrop: 'nebula',
-    intro: storyHandoff,
+    intro: [storyHandoff,tacticalCue].filter(Boolean).join(' ')||undefined,
     body: `
       <p class="combat-essential-source"><strong>CP:</strong> ${left} left · <strong>Enemy:</strong> ${esc(c.intent.name)}</p>
-      <section class="combat-contact"><h2>${esc(e.name)}</h2>${storyHandoff ? `<p class="combat-story-handoff">${esc(storyHandoff)}</p>` : ''}<p>Enemy hull ${e.hull}/${e.hullMax} · Shield ${e.shield}/${e.shieldMax}</p><p>Wayfarer hull ${sh.hull}/${sh.hullMax} · Shield ${sh.shield}/${shieldCap(s)} · Oxygen ${sh.oxygen}/${sh.oxygenMax}</p></section>
+      <section class="combat-contact"><h2>${esc(e.name)}</h2>${storyHandoff ? `<p class="combat-story-handoff">${esc(storyHandoff)}</p>` : ''}${tacticalCue?`<p class="combat-tactical-story">${esc(tacticalCue)}</p>`:''}<p>Enemy hull ${e.hull}/${e.hullMax} · Shield ${e.shield}/${e.shieldMax}</p><p>Wayfarer hull ${sh.hull}/${sh.hullMax} · Shield ${sh.shield}/${shieldCap(s)} · Oxygen ${sh.oxygen}/${sh.oxygenMax}</p></section>
       <div class="battlefield">
         <section class="plan" aria-label="Your plan"><h2 class="h-small">Your plan: ${cpUsed(c)}/${CP_PER_ROUND} command points</h2><ol class="slots">${slots.join('')}</ol></section>
         <section class="telegraph intent" aria-label="Enemy intent"><h2 class="h-small">Enemy intent</h2><ul>${intentHtml}</ul></section>

@@ -30,6 +30,7 @@ import { hintFor } from './hints';
 import { hooks, settingsScreen, titleScreen } from './system';
 import { crewFates, openStory, relationships, storiesScreen, storyHistory, storyNotice, storyScreen } from './stories';
 import {cinematicDescriptor} from '../../engine/cinematic';
+import { aapaTacticalBrief } from '../../content/aapaTactics';
 import { aapaCrewBriefing } from '../../content/aapaCrew';
 import { aapaDockContext,aapaTradeLog } from '../../content/aapaTrading';
 import { aapaEngineeringSummary,aapaEngineeringReport } from '../../content/aapaEngineering';
@@ -48,7 +49,7 @@ export function getSession(): Session | null {
   return session;
 }
 
-type View = 'crew-briefing' | 'trade-log' | 'engineering-report' | 'navigation-log' | 'captain-log' | 'mission' | 'main' | 'nav' | 'ship' | 'crew' | 'journal' | 'pause' | 'stories' | 'story';
+type View = 'tactical-briefing' | 'crew-briefing' | 'trade-log' | 'engineering-report' | 'navigation-log' | 'captain-log' | 'mission' | 'main' | 'nav' | 'ship' | 'crew' | 'journal' | 'pause' | 'stories' | 'story';
 
 function view(app: App): View {
   return (app.ui.view as View) ?? 'main';
@@ -275,6 +276,7 @@ export const playScreen: ScreenFn = (app) => {
   }
   const v = view(app);
   if (v === 'pause') return pauseScreen(app);
+  if(v==='tactical-briefing'&&aapaTacticalBrief(s).length)return tacticalBriefingScreen(app);
   if (s.phase === 'combat') return withHint(app, combatScreen(app, session, (a) => act(app, a)));
   if (v === 'ship') return withHint(app, shipScreen(app));
   if(v==='trade-log'&&s.director)return withHint(app,tradeLogScreen(app));
@@ -292,6 +294,21 @@ export const playScreen: ScreenFn = (app) => {
   return withHint(app, bridgeScreen(app));
 };
 
+/** The same active combat remains paused for free reading; no projections or
+ * actions are run here and the last replay payload remains available on return. */
+function tacticalBriefingScreen(app:App):ScreenView{
+ const s=session!.state,lines=aapaTacticalBrief(s),key='mission:tactical-briefing';
+ const i=Math.max(0,Math.min(Number(app.ui[key]??0),lines.length-1));
+ const move=(n:number)=>{app.ui[key]=n;app.render();app.announce(lines[n]);};
+ const menu:MenuNode[]=[];
+ if(i<lines.length-1)menu.push(action('tactical-next','Next entry',()=>move(i+1)));
+ if(i>0)menu.push(action('tactical-previous','Previous entry',()=>move(i-1)));
+ menu.push(action('tactical-repeat','Repeat entry',()=>app.announce(lines[i])));
+ menu.push(action('tactical-back','Back to tactical orders',()=>setView(app,'main')));
+ return {id:'game-tactical-briefing',title:'Tactical briefing',...common(s),backdrop:'plain',
+  body:'<p class="opening-progress">Entry '+(i+1)+' of '+lines.length+'</p><p class="opening-narrative">'+esc(lines[i])+'</p>',
+  intro:lines[i],menu,menuTitle:'Tactical briefing',focus:menu[0]?.id};
+}
 function withHint(app: App, v: ScreenView): ScreenView {
   if (!session) return v;
   const show = session.state.tutorial || app.settings.hints;

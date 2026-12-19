@@ -648,7 +648,7 @@ export class App {
   }
 
   private isStoryReader(view: ScreenView | null): boolean {
-    return !!view && (view.id === 'opening' || view.id === 'crew-talk' || view.id === 'game-captain-log' || view.id === 'game-navigation-log' || view.id === 'game-engineering-report' || view.id === 'game-trade-log' || view.id === 'game-crew-briefing' || view.id.startsWith('game-enc-'));
+    return !!view && (view.id === 'opening' || view.id === 'crew-talk' || view.id === 'game-captain-log' || view.id === 'game-navigation-log' || view.id === 'game-engineering-report' || view.id === 'game-trade-log' || view.id === 'game-crew-briefing' || view.id === 'game-tactical-briefing' || view.id.startsWith('game-enc-'));
   }
 
   private narrateReaderPage(label: string): void {
