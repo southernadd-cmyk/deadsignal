@@ -92,3 +92,10 @@ The new source mapping gate and negative mutation checks run with full CI. The n
 
 - `tests/storyJournal.test.ts`: complete adapter evidence/provenance/custody registry gate, exact committed chronological entries and actual ordered engine log, all seven arrivals, no premature travel/rescue or invented history, confirmed/unconfirmed agreement status, actual trade/engineering/recruitment/retreat entries, terminal resolution, rejected/preview/read purity and save reload. Missing history fixture intentionally removes records only to verify display honesty.
 - `tests/e2e/aapa-journal.spec.ts`: both switch modes via mission and dock, all timeline/evidence pages and sampled retained ship log, speech/repeat/previous/back, large text/layout bounds and unchanged save/reload; final expedition report access and return without deleting the save. Existing full CI discovers unit and browser suites. No workflow or source mapping denominator changes. Actual audio and physical switch testing remain outstanding.
+
+
+## STORY05a additions
+
+- `docs/aapa/STORY_STATE_AUDIT.md` and `story-state-baseline.json`: persistent state and fact dependency baseline (86 flags, 27 gameplay dependencies, 25 presentation-only, 34 record-only). Static inventory is distinct from exhaustive route reachability.
+- `tests/storyStateInventory.test.ts`: exhaustive typed narrative field inventory, declarative producer/guard regression and evidence registry gate, rejected-choice purity, five existing ending routes with committed fact/pick/history retention across saves, passenger-transfer and patrol-retreat checks.
+- Full CI publishes `aapa-story-state-inventory` independently of the existing coverage artifact. No gameplay, schema, coverage denominator or E2E scope changes.
