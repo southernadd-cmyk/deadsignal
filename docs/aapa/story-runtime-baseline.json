@@ -76,10 +76,10 @@
     "finale.shutdown": 2,
     "return.report": 2,
     "return.personal": 1,
-    "return.restore_independent": 1,
-    "return.restore_limited": 1,
-    "return.isolate_cooperative": 1,
-    "return.isolate_solitary": 1,
+    "return.restore_independent": 2,
+    "return.restore_limited": 2,
+    "return.isolate_cooperative": 2,
+    "return.isolate_solitary": 2,
     "return.disable": 2
   },
   "mappedChoices": {
@@ -622,6 +622,11 @@
       "scene": "sirens.end",
       "next": "@resume",
       "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "return.personal.1": {
+      "scene": "return.personal",
+      "next": "@ending",
+      "sourceMatch": "adapted-or-needs-editorial-review"
     }
   },
   "unmappedChoices": {
@@ -639,8 +644,7 @@
     "broken.revoke.1": "unimplemented-adapter",
     "broken.revoke.2": "unimplemented-adapter",
     "shores.exit.1": "deferred-travel",
-    "vault.depart.1": "deferred-travel",
-    "return.personal.1": "deferred-terminal"
+    "vault.depart.1": "deferred-travel"
   },
-  "revision": "STORY03c: committed optional returns"
+  "revision": "STORY03d: committed terminal presentation"
 }

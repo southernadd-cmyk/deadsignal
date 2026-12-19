@@ -35,7 +35,7 @@ function audit(dialogue:Record<string,string[]>,responses:Record<string,Response
     if(byId.get(id)?.scene!==entry.scene||byId.get(id)?.next!==entry.next)errors.push('Changed baseline transition '+id);
   }
   for(const [id,response] of Object.entries(responses)){
-    if(!byId.has(id)||response.next!==byId.get(id)?.next||(!sceneIds.has(response.next)&&response.next!=='@resume')||!response.line.trim())errors.push('Invalid response '+id);
+    if(!byId.has(id)||response.next!==byId.get(id)?.next||(!sceneIds.has(response.next)&&!['@resume','@ending'].includes(response.next))||!response.line.trim())errors.push('Invalid response '+id);
     if(!Object.hasOwn(baseline.mappedChoices,id))errors.push('Unclassified mapping '+id);
   }
   for(const [id,reason] of Object.entries(baseline.unmappedChoices)){
@@ -72,7 +72,7 @@ describe('STORY03 BASE AAPA narrative mapping regression',()=>{
     expect(audit({...AAPA_DIALOGUE,[scene]:[]},AAPA_CHOICE_RESPONSES)).toContain('Lost dialogue '+scene);
   });
   for(const [id,response] of Object.entries(AAPA_CHOICE_RESPONSES)){
-    if(response.next==='@resume')continue; // Dynamic destinations are exercised by real reducer tests.
+    if(['@resume','@ending'].includes(response.next))continue; // Dynamic destinations are exercised by real reducer tests.
     it('only prepends committed matching response '+id,()=>{
       const ordinary=AAPA_DIALOGUE[response.next]??[];
       expect(aapaMissionLines(response.next,[])).toEqual(ordinary);

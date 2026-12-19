@@ -42,3 +42,9 @@ The new source mapping gate and negative mutation checks run with full CI. The n
 - `tests/storyResume.test.ts`: public reducer completes all five optional return choices and both Sacred Mine windows; validates the destination, free return, completed facts, immutable input, rejection, stale/legacy context and reload.
 - `tests/e2e/aapa-resume.spec.ts`: one- and two-switch paths from a real reducer-generated resumed dock, including a second optional encounter to catch stale reading position, speech capture and free replay/reload.
 - The static gate accepts only authored `@resume` destinations and ratchets the mapped IDs; runtime tests prove the actual destinations. Existing full CI discovery includes all tests; no workflow change required.
+
+## STORY03d additions
+
+- `tests/storyCampaignIntegration.test.ts` and shared `tests/fixtures/aapaEnding.ts`: preserve the five public-reducer, save-round-trip campaign journeys and test actual committed terminal lines, exclusivity, false/stale endings, immutable reading, unchanged resources and idempotent finish.
+- `tests/e2e/aapa-ending.spec.ts`: commit each of the five endings from the real pre-finish save, both switch modes represented, test every visible and spoken page, repeat, report and reopen, reload and no save mutation; fixed-screen checks on story pages.
+- Static coverage ratchets terminal mappings and closing line minima. Full CI already discovers the new browser suite and existing unit suite. No physical switch or manual audio testing.

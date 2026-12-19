@@ -30,7 +30,7 @@ import { hintFor } from './hints';
 import { hooks, settingsScreen, titleScreen } from './system';
 import { crewFates, openStory, relationships, storiesScreen, storyHistory, storyNotice, storyScreen } from './stories';
 import {cinematicDescriptor} from '../../engine/cinematic';
-import { aapaMissionLines, aapaCombatAftermath } from '../../content/aapaDialogue';
+import { aapaMissionLines, aapaCombatAftermath, aapaEndingLines } from '../../content/aapaDialogue';
 import { AAPA_EPISODES, episodeScene } from '../../engine/episodeGraph';
 import { availableDirectorChoices, availableOptionalEpisodes, directorTravelChoice } from '../../engine/storyDirector';
 import { narrativeSafeStop } from '../../engine/storyDispatch';
@@ -1183,6 +1183,8 @@ function debriefScreen(app: App): ScreenView {
   const fate = crewFates(s);
   const tut = s.tutorial;
   const aftermath=aapaCombatAftermath(s);
+  const endingLines=aapaEndingLines(s);
+  if(endingLines.length&&!app.ui['mission:ending-report'])return endingTransmissionScreen(app,s,endingLines);
   return {
     id: 'game-debrief',
     title: r.outcome === 'victory' ? 'Debrief: expedition complete' : 'Debrief: expedition lost',
@@ -1213,8 +1215,9 @@ function debriefScreen(app: App): ScreenView {
         ${s.campaign ? `<dt>Faction standing</dt><dd>Relay Authority ${s.factionStanding.authority}, Free Haulers ${s.factionStanding.haulers}, Choir of Silence ${s.factionStanding.choir}</dd>` : ''}
       </dl>`,
     intro: [r.title+'. '+r.text,...aftermath].join(' '),
-    focus: 'db-new',
+    focus: endingLines.length?'db-ending-read':'db-new',
     menu: [
+      ...(endingLines.length?[action('db-ending-read','Read ending again',()=>{delete app.ui['mission:ending-report'];delete app.ui['mission:ending-index'];app.go(playScreen);})]:[]),
       action('db-new', tut ? 'Start a real expedition' : 'New expedition', () => {
         store.clear(session!.slot);
         session = null;
@@ -1227,6 +1230,21 @@ function debriefScreen(app: App): ScreenView {
       }),
     ],
   };
+}
+
+/** Reading and repeating an ending is UI-only; no reducer or save action. */
+function endingTransmissionScreen(app:App,s:GameState,lines:string[]):ScreenView {
+ const key='mission:ending-index';
+ const i=Math.max(0,Math.min(Number(app.ui[key]??0),lines.length-1));
+ const move=(index:number)=>{app.ui[key]=index;app.render();app.announce(lines[index]);};
+ const menu:MenuNode[]=[];
+ if(i<lines.length-1)menu.push(action('db-ending-next','Continue transmission',()=>move(i+1)));
+ if(i>0)menu.push(action('db-ending-previous','Previous transmission',()=>move(i-1)));
+ menu.push(action('db-ending-repeat','Repeat transmission',()=>app.announce(lines[i])));
+ menu.push(action('db-ending-report','View expedition report',()=>{app.ui['mission:ending-report']=true;app.go(playScreen);}));
+ return {id:'game-debrief',title:'The Names We Carry',status:statusBar(s),backdrop:'deep_space',
+  body:'<p class="opening-progress">Transmission '+(i+1)+' of '+lines.length+'</p><p class="opening-narrative">'+esc(lines[i])+'</p>',
+  intro:lines[i],menu,menuTitle:'Ending transmission',focus:menu[0]?.id};
 }
 
 // ------------------------------------------------------------------ save recovery
