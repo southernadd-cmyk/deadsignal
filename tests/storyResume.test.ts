@@ -45,7 +45,8 @@ describe('STORY03c committed optional returns',()=>{
    expect(aapaMissionLines(scene,loaded.state!.director!.picks)).toEqual([line,...AAPA_DIALOGUE[scene]]);
    const lines=aapaMissionLines(scene,d.picks);lines.pop();
    expect(aapaMissionLines(scene,d.picks)[0]).toBe(line);
-   expect(wrap(returned)).toBe(committed);expect(wrap(s)).toBe(before);
+   // wrap() stamps the current time; compare every state field, not a fresh save timestamp.
+   expect(returned).toEqual(JSON.parse(committed).state);expect(s).toEqual(JSON.parse(before).state);
    expect(aapaMissionLines('call.berth',d.picks)).toEqual(AAPA_DIALOGUE['call.berth']);
    expect(aapaMissionLines(scene,[...d.picks,{choice:'unmapped-test-choice'}])).toEqual(AAPA_DIALOGUE[scene]);
    const old=structuredClone(returned);delete old.director!.picks.at(-1)!.resumeTo;
