@@ -170,6 +170,27 @@ const adapters:Record<string,Adapter>={
 export function directorImplementedChoiceIds():string[]{
  return [...Object.keys(adapters),...STORY_TRAVEL_LEGS.map(l=>l.choice)].sort();
 }
+/** Detached inventory of declarative fact writers and prerequisites.
+ * Hand-written gameplay and presentation readers are reviewed separately in the audit. */
+export function directorFactDependencies():{id:string;producers:string[];choiceGuards:string[]}[]{
+ const rows=new Map<string,{id:string;producers:string[];choiceGuards:string[]}>();
+ const add=(id:string,field:'producers'|'choiceGuards',value:string)=>{
+  const row=rows.get(id)??{id,producers:[],choiceGuards:[]};
+  if(!row[field].includes(value))row[field].push(value);
+  rows.set(id,row);
+ };
+ for(const [choice,a] of Object.entries(adapters)){
+  for(const f of a.facts??[])add(f,'producers','choice:'+choice);
+  for(const f of a.needsFacts??[])add(f,'choiceGuards','all:'+choice);
+  for(const f of a.anyFacts??[])add(f,'choiceGuards','any:'+choice);
+ }
+ for(const leg of STORY_TRAVEL_LEGS)if(leg.fact)add(leg.fact,'producers','arrival:'+leg.choice);
+ add('ferryman.transfer_confirmed','producers','arrival:passenger-transfer');
+ add('shores.neutral','producers','battle:retreat');
+ return [...rows.values()].sort((a,b)=>a.id.localeCompare(b.id)).map(r=>({
+  id:r.id,producers:r.producers.sort(),choiceGuards:r.choiceGuards.sort()
+ }));
+}
 const optionalWindows:Record<string,readonly string[]>={
  '04':['golden.depart'],'05':['golden.depart'],'08':['other.exit'],'09':['golden.depart','other.exit'],'12':['vault.depart']
 };

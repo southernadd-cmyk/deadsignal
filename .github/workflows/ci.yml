@@ -53,6 +53,7 @@ jobs:
         if: steps.scope.outputs.scope == 'full'
         env:
           STORY_COVERAGE_REPORT: story-coverage-report.json
+          STORY_STATE_REPORT: story-state-report.json
         run: npm test
       - name: 3D combat sampling benchmark (CPU only)
         if: steps.scope.outputs.scope == 'full'
@@ -89,6 +90,14 @@ jobs:
         with:
           name: aapa-story-coverage
           path: story-coverage-report.json
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Upload persistent narrative state inventory
+        uses: actions/upload-artifact@v4
+        if: always() && steps.scope.outputs.scope == 'full'
+        with:
+          name: aapa-story-state-inventory
+          path: story-state-report.json
           retention-days: 14
           if-no-files-found: warn
       # Preserve DS09-8 viewport screenshots and HTML report after a green UI PR
