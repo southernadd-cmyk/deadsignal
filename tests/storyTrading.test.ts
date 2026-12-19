@@ -1,0 +1,68 @@
+import {describe,it,expect} from 'vitest';
+import {newGame,resolve,actionProblem} from '../src/engine/game';
+import {aapaDockContext,aapaReceipt,aapaTradeLog} from '../src/content/aapaTrading';
+import {wrap,unwrap} from '../src/storage/save';
+import {ITEMS} from '../src/content/equipment';
+import {choose,step,suspendedAt} from './fixtures/aapaResume';
+import {availableHardware,brokerGift,tradedAtDock} from './fixtures/aapaTrading';
+
+describe('STORY04d trade storytelling',()=>{
+ it('reads actual dock purchases, sale, hull work and hardware in committed order',()=>{
+  const s=tradedAtDock();
+  const events=s.storyHistory.events.filter(e=>e.kind==='trade');
+  expect(events).toHaveLength(5);
+  expect(events.map(e=>e.subject).slice(0,3)).toEqual(['parts','parts','hull']);
+  const id=events[3].subject;
+  expect(events[4].subject).toBe(id);
+  expect(aapaReceipt(events[0])).toContain('Bought 1 spare part.');
+  expect(aapaReceipt(events[1])).toContain('Sold one spare part.');
+  expect(aapaReceipt(events[2])).toContain('Paid repair: 2 hull points.');
+  expect(aapaReceipt(events[3])).toContain('Bought '+ITEMS[id].name+'. Spent '+ITEMS[id].priceScrap+' scrap.');
+  expect(aapaReceipt(events[4])).toContain('Sold '+ITEMS[id].name+'. Gained '+ITEMS[id].sellScrap+' scrap.');
+  const report=aapaTradeLog(s);
+  expect(report.slice(-5)).toEqual(events.map(e=>'Turn '+e.turn+', Independent supply dock: '+aapaReceipt(e)));
+  expect(report[1]).toContain(String(s.inventory.scrap));
+  expect(s.director!.facts).not.toContain('gift.accepted');
+  const snapshot=structuredClone(s);
+  const hardware=availableHardware(s);
+  expect(actionProblem(s,{type:'BUY_ITEM',itemId:hardware})).toBeNull();
+  expect(s).toEqual(snapshot);
+  expect(resolve(s,{type:'BUY',item:'hull',qty:999}).state).toBe(s);
+  aapaTradeLog(s).pop();expect(s).toEqual(snapshot);
+  expect(aapaTradeLog(unwrap(wrap(s)).state!)).toEqual(report);
+ });
+ it('distinguishes agreed broker terms, ordinary purchases and declining an offer',()=>{
+  const accepted=brokerGift('gift.offer.1'),ordinary=brokerGift('gift.offer.2'),declined=brokerGift('gift.offer.3');
+  expect(accepted.director!.facts).toContain('gift.accepted');
+  expect(aapaTradeLog(accepted).at(-1)).toContain('separate first-refusal agreement');
+  expect(ordinary.director!.facts).not.toContain('gift.accepted');
+  expect(aapaTradeLog(ordinary).at(-1)).toContain('No technical-data obligation.');
+  expect(aapaTradeLog(declined)).toContain('No trade receipts recorded yet.');
+  expect(accepted.inventory.parts).toBe(declined.inventory.parts+2);
+  expect(accepted.inventory.scrap).toBe(declined.inventory.scrap-2);
+  expect(ordinary.inventory.scrap).toBe(declined.inventory.scrap-4);
+  let broker=choose(newGame({seed:42,difficulty:'story',mode:'aapa'}),'call.berth.3');
+  broker=step(step(broker,{type:'DIRECTOR_DEPART',choiceId:'call.depart.1'}),{type:'JUMP',to:'aapa:courier'});
+  broker=choose(broker,'ferryman.contact.4');
+  broker=step(step(broker,{type:'DIRECTOR_DEPART',choiceId:'ferryman.report.1'}),{type:'JUMP',to:'aapa:supply'});
+  broker=step(broker,{type:'LEAVE'});
+  const purchased=choose(broker,'golden.offer.1');
+  expect(purchased.inventory.scrap).toBe(broker.inventory.scrap-5);
+  expect(purchased.equipment.cargo.wideband_scanner).toBe(1);
+  expect(aapaTradeLog(purchased).at(-1)).toContain('Ren delivered the Wideband Scanner.');
+  let mine=step(suspendedAt('golden.depart'),{type:'DIRECTOR_OPTIONAL',episodeId:'09'});
+  mine=choose(choose(mine,'mine.hail.3'),'mine.trade.1');
+  expect(aapaTradeLog(mine).at(-1)).toContain('Rima’s settlement delivered two supplies');
+ });
+ it('uses actual dock locations and acknowledges missing or unrecognised older history',()=>{
+  const registry=step(suspendedAt('other.exit'),{type:'REVISIT_DOCK'});
+  expect(aapaDockContext(registry)).toContain('Registry berth.');
+  expect(aapaTradeLog(registry)).toContain('No trade receipts recorded yet.');
+  const migrated=step(suspendedAt('golden.depart'),{type:'REVISIT_DOCK'});
+  migrated.storyHistory.origin='migrated';
+  expect(aapaTradeLog(migrated).join(' ')).toContain('Earlier transactions may be unavailable.');
+  const sample=tradedAtDock().storyHistory.events.find(e=>e.kind==='trade')!;
+  expect(aapaReceipt({...sample,detail:'unknown'})).toBeUndefined();
+  expect(aapaTradeLog(newGame({seed:42,difficulty:'story',mode:'slice'}))).toEqual([]);
+ });
+});
