@@ -1,7 +1,7 @@
 import { expect,test } from '@playwright/test';
 import { newGame,resolve } from '../../src/engine/game';
 import { directorTravelChoice } from '../../src/engine/storyDirector';
-import { AAPA_DIALOGUE,AAPA_CHOICE_RESPONSES } from '../../src/content/aapaDialogue';
+import { AAPA_DIALOGUE,AAPA_CHOICE_RESPONSES,aapaCombatAftermath } from '../../src/content/aapaDialogue';
 import type { GameAction } from '../../src/engine/types';
 import { wrap,unwrap,validateState } from '../../src/storage/save';
 import { seedSettings,oneSwitch,twoSwitch } from './helpers';
@@ -81,5 +81,60 @@ for(const mode of ['one','two'] as const){
   await expect(intro).toHaveText(line);
   await expect.poll(async()=> (await spoken()).some(t=>t.includes(line))).toBe(true);
   expect(unwrap((await raw())!).state).toEqual(loaded);
+ });
+}
+
+// Use actual resolved reducer saves, with deterministic battle fixtures, to test the
+// presentation separately from the existing combat-order browser suite.
+for(const outcome of ['victory','retreat'] as const){
+ test('AAPA '+outcome+' aftermath visible, spoken and replayable',async({page})=>{
+  const start=resolve(crossing(),{type:'DIRECTOR_CHOOSE',choiceId:'shores.contact.3'});
+  expect(start.error).toBeNull();
+  const fight=start.state;
+  if(outcome==='victory'){fight.combat!.enemy.hull=1;fight.combat!.enemy.shield=0;}
+  else fight.combat!.intent={...fight.combat!.intent,kind:'recharge',name:'Recharge',amount:1};
+  const order:Extract<GameAction,{type:'QUEUE'}>['order']=outcome==='victory'?{kind:'fire',target:'hull'}:{kind:'retreat',to:'aapa:vault'};
+  const queued=resolve(fight,{type:'QUEUE',order});expect(queued.error).toBeNull();
+  const result=resolve(queued.state,{type:'COMMIT'});expect(result.error).toBeNull();
+  const s=result.state;
+  const scene=outcome==='victory'?'shores.victory':'vault.arrival';
+  expect(s.director?.cursor.node).toBe(scene);
+  expect(s.director?.battleReport?.detail).toBe(outcome);
+  expect(validateState(s)).toBeNull();
+  const report=aapaCombatAftermath(s).at(-1)!;
+  expect(report).toContain('At encounter resolution, hull '+s.ship.hull+' of '+s.ship.hullMax);
+  await page.setViewportSize({width:1440,height:900});
+  const mode=outcome==='victory'?'two':'one';
+  await seedSettings(page,{inputMode:mode,graphicsEnabled:false,speechEnabled:true,holdScanForSpeech:false,scanIntervalMs:500,firstDwellMs:500});
+  await page.addInitScript(({key,save})=>{
+   if(!sessionStorage.getItem('aapa-aftermath-seeded')){
+    localStorage.setItem(key,save);sessionStorage.setItem('aapa-aftermath-seeded','1');
+   }
+   const w=window as unknown as Window & {aapaAftermathUtterances:string[]};
+   w.aapaAftermathUtterances=[];
+   window.speechSynthesis.speak=(u:SpeechSynthesisUtterance)=>{
+    w.aapaAftermathUtterances.push(u.text);setTimeout(()=>u.dispatchEvent(new Event('end')),0);
+   };
+   window.speechSynthesis.cancel=()=>{};
+  },{key,save:wrap(s)});
+  const select=(id:string)=>mode==='one'?oneSwitch(page,id):twoSwitch(page,id);
+  const raw=()=>page.evaluate(k=>localStorage.getItem(k),key);
+  const spoken=()=>page.evaluate(()=>(window as unknown as Window & {aapaAftermathUtterances:string[]}).aapaAftermathUtterances);
+  await page.goto('./?aapaPreview=1');await select('title-continue');
+  await expect(page.locator('#app')).toHaveAttribute('data-screen','game-mission-'+scene);
+  const passage=page.locator('.opening-narrative');
+  await expect(passage).toHaveText(outcome==='victory'?AAPA_DIALOGUE['shores.victory'][0]:AAPA_DIALOGUE['shores.retreat'][0]);
+  const before=await raw();
+  for(let i=0;i<5&&(await passage.textContent())!==report;i++)await select('mission-next');
+  await expect(passage).toHaveText(report);
+  await expect.poll(async()=> (await spoken()).some(t=>t.includes(report))).toBe(true);
+  const prior=(await spoken()).filter(t=>t.includes(report)).length;
+  await page.waitForTimeout(450);await select('mission-repeat');
+  await expect.poll(async()=> (await spoken()).filter(t=>t.includes(report)).length).toBeGreaterThan(prior);
+  expect(await raw()).toBe(before);
+  expect(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+2)).toBe(true);
+  await page.reload();await select('title-continue');
+  expect(unwrap((await raw())!).state?.director?.battleReport).toEqual(s.director!.battleReport);
+  await expect(page.locator('#app')).toHaveAttribute('data-screen','game-mission-'+scene);
  });
 }
