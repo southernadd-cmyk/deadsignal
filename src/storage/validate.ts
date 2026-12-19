@@ -18,7 +18,7 @@ import { OPPORTUNITY_KINDS, opportunityRule } from '../engine/storyDispatch';
 import { HISTORY_KINDS, engineeringEventText } from '../engine/storyHistory';
 
 import { AAPA_SECTOR_ID, STORY_TRAVEL_LEGS } from '../content/aapaRoute';
-import { directorProblem } from '../engine/storyDirector';
+import { directorProblem, directorPersistenceProblem } from '../engine/storyDirector';
 
 class Bad extends Error {}
 
@@ -360,6 +360,8 @@ export function deepValidate(x: unknown): string | null {
     if(s.director!==null){
       const problem=directorProblem(s.director as NonNullable<GameState['director']>);
       if(problem)fail('director',problem);
+      const persistence=directorPersistenceProblem(x as GameState);
+      if(persistence)fail('director',persistence);
       const pending=(x as GameState).director?.pendingTravel;
       if(pending){
         const leg=STORY_TRAVEL_LEGS.find(l=>l.choice===pending.choice);

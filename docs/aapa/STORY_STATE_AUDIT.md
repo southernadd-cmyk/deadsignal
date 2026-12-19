@@ -162,3 +162,21 @@ Earlier schema migration remains unchanged; consumed records persist and cannot 
 
 The fact inventory remains 27 gameplay, 40 presentation-only, 19 record-only;
 the new consumer operates on the existing dispatch and history records, not new flags.
+
+
+## STORY05g update
+
+Save validation now checks live AAPA director facts against their registered committed
+producer picks, dated choices against those picks, passenger manifest and transfer
+consistency, pending arrival watermark and travel evidence, bound patrol and report
+history, console test and frozen controller commitments, and terminal victory state.
+These checks reject contradictory persisted records rather than silently repairing or
+inventing a choice. The existing last-known-good recovery remains available; failed
+storage writes no longer report a successful import.
+
+No schema bump or new gameplay facts. Earlier migrations retain their existing behavior:
+legacy runs have no invented director, pre-history saves get an empty migrated journal,
+pre-dispatch history is not replayed, and older optional damage/report fields and
+undated picks remain readable. These checks cover live corridor saves, not dormant
+legacy adapter fixtures; they do not attempt to reconstruct every past game action.
+Fact inventory remains 27 gameplay, 40 presentation-only, 19 record-only (86 total).

@@ -172,3 +172,15 @@ The new source mapping gate and negative mutation checks run with full CI. The n
 - `tests/e2e/aapa-followups.spec.ts`: both switch modes, journal paging and speech,
   large text, free reading, deliberate acknowledgement, persistence and no replay.
   Existing full CI discovers both suites. Physical switch/audio tests remain separate.
+
+
+## STORY05g additions
+
+- `tests/storySaveIntegrity.test.ts`: all five playable conclusion routes with
+  reducer and save/reload checks, cross-record corruption rejection without mutation,
+  pending arrival, rescue manifest, active and resolved patrol, frozen resolution,
+  migrated schemas 13–15, invalid versions, optional historical fields and undated
+  picks, import error handling and last-known-good recovery.
+- Existing full Vitest CI discovers the suite without a workflow change. Earlier
+  migration tests continue to cover older schema versions. These are automated
+  fixture migrations, not an exhaustive archive of historical deployed builds.
