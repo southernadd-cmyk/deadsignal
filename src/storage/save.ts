@@ -28,6 +28,7 @@ export function validateState(x: unknown): string | null {
   if (!x || typeof x !== 'object') return 'Not an object.';
   const s = x as GameState;
   if (typeof s.schemaVersion !== 'number') return 'Missing schema version.';
+  if (!Number.isInteger(s.schemaVersion) || s.schemaVersion < 1) return 'Invalid schema version.';
   if (s.schemaVersion > SCHEMA_VERSION) return 'Save is from a newer version of the game.';
   if (!s.ship || typeof s.ship !== 'object') return 'ship: missing or not an object.';
   try {
@@ -221,7 +222,7 @@ export class SaveStore {
   importRaw(kind: SlotKind, raw: string): string | null {
     const r = unwrap(raw);
     if (r.error || !r.state) return r.error ?? 'Unreadable.';
-    this.save(kind, r.state);
+    if (!this.save(kind, r.state)) return 'Save could not be written. The imported data was not installed.';
     return null;
   }
 }

@@ -299,7 +299,7 @@ export function directorProblem(d:DirectorState):string|null{
    !d.cursor.completed.includes(episodeScene(pack,p.scene).episode))))return 'Invalid committed resume destination';
  if(d.passengers!==undefined&&(!d.passengers||d.passengers.count!==7||!['aboard','transferred','unconfirmed'].includes(d.passengers.status)||!d.facts.includes('ferryman.rescue_committed')))return 'Invalid passenger status';
  if(d.facts.includes('ferryman.transfer_confirmed')&&d.passengers?.status!=='transferred')return 'Invalid transfer confirmation';
- if(d.battle&&(!d.battle.key||!Number.isInteger(d.battle.afterSequence)||d.battle.afterSequence<0||d.cursor.node!=='shores.combat'))return 'Invalid battle binding';
+ if(d.battle!==undefined&&(!d.battle||typeof d.battle.key!=='string'||!d.battle.key||!Number.isInteger(d.battle.afterSequence)||d.battle.afterSequence<0||d.cursor.node!=='shores.combat'))return 'Invalid battle binding';
  if(d.battle?.hullLostBefore!==undefined&&(!Number.isInteger(d.battle.hullLostBefore)||d.battle.hullLostBefore<0))return 'Invalid battle damage baseline';
  const report=d.battleReport;
  if(report!==undefined&&(!report||typeof report.key!=='string'||!report.key||
@@ -308,12 +308,72 @@ export function directorProblem(d:DirectorState):string|null{
    (report.hullDamage!==undefined&&(!Number.isInteger(report.hullDamage)||report.hullDamage<0))||
    !Array.isArray(report.lostCrewIds)||report.lostCrewIds.some(id=>typeof id!=='string'||!id)||new Set(report.lostCrewIds).size!==report.lostCrewIds.length))return 'Invalid battle report';
  if(d.consoleTest!==undefined&&!['passed','failed'].includes(d.consoleTest))return 'Invalid console test';
- if(d.resolution&&(!['restore','isolate','disable'].includes(d.resolution.mode)||d.resolution.links!==(d.resolution.mode==='restore'?1:0)||typeof d.resolution.oversight!=='boolean'||typeof d.resolution.aid!=='boolean'||!d.facts.includes('resolution.'+d.resolution.mode)))return 'Invalid resolution';
+ if(d.resolution!==undefined&&(!d.resolution||!['restore','isolate','disable'].includes(d.resolution.mode)||d.resolution.links!==(d.resolution.mode==='restore'?1:0)||typeof d.resolution.oversight!=='boolean'||typeof d.resolution.aid!=='boolean'||!d.facts.includes('resolution.'+d.resolution.mode)))return 'Invalid resolution';
  if(episodeScene(pack,d.cursor.node).ending&&(!d.resolution||episodeScene(pack,d.cursor.node).ending!==directorEnding(d)))return 'Invalid terminal outcome';
- if(d.pendingTravel){
+ if(d.pendingTravel!==undefined){
+  if(!d.pendingTravel)return 'Invalid pending travel';
   const leg=STORY_TRAVEL_LEGS.find(l=>l.choice===d.pendingTravel!.choice);
   if(!leg||!episodeScene(pack,d.cursor.node).choices.some(c=>c.id===leg.choice)||d.cursor.resume||!Number.isInteger(d.pendingTravel.afterSequence)||d.pendingTravel.afterSequence<0)return 'Invalid pending travel';
  }
+ return null;
+}
+
+/** Cross-record invariants for saved live AAPA expeditions. Optional historical
+ * fields may be absent; a present claim must not contradict its recorded source.
+ * Not a replay of the entire graph or a reconstruction of missing old history. */
+export function directorPersistenceProblem(s:GameState):string|null{
+ const d=s.director;
+ if(!d||s.sectorId!==AAPA_SECTOR_ID)return null;
+ const events=s.storyHistory.events,picks=new Set(d.picks.map(p=>p.choice));
+ const registry=new Map(directorFactDependencies().map(r=>[r.id,r.producers]));
+ for(const fact of d.facts){
+  const producers=registry.get(fact)??[];
+  const backed=producers.some(p=>p.startsWith('choice:')?picks.has(p.slice(7)):
+    p.startsWith('arrival:')&&p!=='arrival:passenger-transfer'?picks.has(p.slice(8)):
+    p==='arrival:passenger-transfer'?picks.has('ferryman.report.1')&&picks.has('ferryman.contact.1'):
+    p==='battle:retreat'?picks.has('shores.contact.3')&&picks.has('shores.retreat.1'):false);
+  if(!backed)return 'Director fact lacks committed producer: '+fact;
+ }
+ // A dated known scene choice must have a corresponding saved pick; older
+ // undated picks remain valid (journal explicitly reports missing dates).
+ for(const event of events){
+  if(event.kind!=='choice'||!pack.scenes.some(scene=>scene.id===event.subject&&scene.choices.some(c=>c.id===event.detail)))continue;
+  if(!d.picks.some(p=>p.scene===event.subject&&p.choice===event.detail))return 'Director history choice lacks committed pick';
+ }
+ if(d.facts.includes('ferryman.rescue_committed')!==!!d.passengers)return 'Passenger manifest inconsistent with rescue';
+ if(d.passengers?.status==='transferred'&&!d.facts.includes('ferryman.transfer_confirmed'))return 'Confirmed passenger transfer lacks fact';
+ if(d.passengers&&d.passengers.status!=='aboard'&&!picks.has('ferryman.report.1'))return 'Passenger transfer lacks committed arrival';
+ const pending=d.pendingTravel;
+ if(pending){
+  const leg=STORY_TRAVEL_LEGS.find(l=>l.choice===pending.choice)!;
+  if(pending.afterSequence>events.length||![leg.from,leg.to].includes(s.nodeId)||picks.has(leg.choice))return 'Invalid pending travel context';
+  if(s.nodeId===leg.to&&!events.some(e=>e.sequence>pending.afterSequence&&e.kind==='travel'&&e.subject===leg.to&&e.node===leg.to&&e.detail===AAPA_SECTOR_ID))return 'Pending arrival lacks new travel record';
+ }
+ const battle=d.battle,report=d.battleReport;
+ if(battle){
+  if(!picks.has('shores.contact.3')||battle.afterSequence>events.length)return 'Invalid saved patrol binding';
+  if(s.combat&&(s.combat.encounterKey!==battle.key||s.combat.enemy.defId!=='aapa_patrol'))return 'Patrol binding does not match active combat';
+  if(battle.hullLostBefore!==undefined&&battle.hullLostBefore>s.stats.hullLost)return 'Invalid patrol damage baseline';
+  if(!s.combat&&!events.some(e=>e.sequence>battle.afterSequence&&e.kind==='battle'&&e.subject===battle.key&&isPatrolBattleDetail(e.detail)))return 'Patrol binding lacks active combat or recorded outcome';
+ }
+ if(s.combat?.enemy.defId==='aapa_patrol'&&!battle)return 'Active patrol lacks director binding';
+ if(report){
+  const event=events[report.sequence-1],start=events.find(e=>e.kind==='choice'&&e.subject==='shores.contact'&&e.detail==='shores.contact.3');
+  if(!picks.has('shores.contact.3')||!event||event.kind!=='battle'||event.subject!==report.key||event.detail!==report.detail||event.sequence!==report.sequence||
+    (start&&start.sequence>=report.sequence)||(battle&&(battle.key!==report.key||report.sequence<=battle.afterSequence))||s.combat)return 'Patrol report does not match recorded outcome';
+  if(report.hullDamage!==undefined&&report.hullDamage>s.stats.hullLost)return 'Patrol report damage exceeds recorded hull loss';
+  if(report.lostCrewIds.some(id=>!events.some(e=>e.kind==='death'&&e.subject===id&&e.detail==='dead'&&e.sequence<=report.sequence&&(!start||e.sequence>start.sequence))))return 'Patrol report casualty lacks recorded death';
+ }
+ const resolutionFacts=d.facts.filter(f=>f.startsWith('resolution.'));
+ if(resolutionFacts.length!==(d.resolution?1:0))return 'Resolution state inconsistent with committed fact';
+ if(d.resolution){
+  if(d.resolution.mode==='restore'&&d.consoleTest!=='passed')return 'Restoration lacks passed console test';
+  if(d.resolution.oversight!==d.facts.includes('finale.oversight_confirmed')||d.resolution.aid!==d.facts.includes('finale.aid_committed'))return 'Resolution commitments inconsistent with retained facts';
+ }
+ if(d.consoleTest!==undefined&&!picks.has('finale.decision.1'))return 'Console test lacks committed choice';
+ const terminal=episodeScene(pack,d.cursor.node).ending;
+ if(terminal&&(s.phase!=='ended'||s.result?.outcome!=='victory'||!picks.has('return.personal.1')))return 'Terminal story lacks committed expedition conclusion';
+ if(s.result?.outcome==='victory'&&!terminal)return 'Expedition victory lacks terminal story';
  return null;
 }
 
