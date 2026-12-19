@@ -34,3 +34,18 @@ Scope: AAPA campaign, The Names We Carry. Static source audit; no browser playth
 STORY02: manually classify paraphrases and omissions, separate narrative prose from implementation notes, restore choice-specific responses with state guards. STORY03–09: bridge, crew, navigation, dock, engineering, journal, combat and endings. STORY10: verify reachability, save/reload, speech, switch navigation and fixed-screen layout. Never show raw adapter notes, imply uncommitted outcomes or add mandatory timed reading.
 
 Machine-readable inventory: [story-coverage-register.json](story-coverage-register.json).
+
+## STORY03-BASE — post-STORY02b source baseline
+
+The preceding STORY01 figures are historical. Current AAPA inventory at 2d67ba60f3d70e5853c0fda34950688033a21e4d:
+
+- 14 episodes, 62 scenes, 124 choices; 60 scenes with nonempty dialogue (112 static dialogue lines, 1,852 whitespace-delimited words).
+- 102/124 choices have a committed response mapping (82.3% of authored choices, not semantic, runtime or speech coverage). STORY02b adds 88 to the preceding 14. Every mapped destination matches its authored choice destination.
+- 10 response strings are literal substrings of their choice's authored text; 92 are adapted or require editorial comparison. These figures do not establish equivalence or validate all outcomes.
+- 22 unmapped choices: 7 deferred-travel, 5 deferred-resume, 8 unimplemented-adapter, 1 deferred-combat, 1 deferred-terminal. Unimplemented adapter means no supported local choice handler was identified; do not make that choice playable merely to increase coverage. Travel uses the ordinary travel reducer. Combat/resume/terminal are deferred to STORY03.
+- Current per-ID mapping and explicit gaps: [story-runtime-baseline.json](story-runtime-baseline.json). The original register remains the authored-source editorial inventory, not a live mapping report.
+- Full CI runs `tests/storyCoverage.test.ts` via existing Vitest discovery, emits the `aapa-story-coverage` artifact with per-choice inventory and errors, and runs `tests/e2e/aapa-response.spec.ts` via existing Playwright discovery. A mapping removal, missing scene, lost scene dialogue line count, invalid destination or unclassified new choice fails the gate. Update the baseline alongside intentional content additions; never lower it solely to pass CI.
+- Pure presentation selection is tested for every mapped choice; only three opening choices are independently committed via the real reducer in the new unit test. Browser tests exercise one opening committed response, paging, replay and reload in each switch mode and capture Web Speech utterances. This does not establish all choices reachable, all lines spoken, actual audio quality or physical switch operation.
+- Next: STORY03a combat handoff, then aftermath, resume and terminal presentation; extend tests as each path lands.
+
+See [STORY_TEST_AUDIT.md](STORY_TEST_AUDIT.md) for test inventory and remaining gaps.

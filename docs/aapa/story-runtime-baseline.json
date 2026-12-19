@@ -1,0 +1,621 @@
+{
+  "version": 1,
+  "scope": "AAPA only; source mappings, not reachability, display or speech percentages",
+  "sourceCommit": "2d67ba60f3d70e5853c0fda34950688033a21e4d",
+  "episodeIds": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14"
+  ],
+  "sceneMinimumLines": {
+    "call.berth": 4,
+    "call.depart": 2,
+    "ferryman.contact": 4,
+    "ferryman.passenger": 3,
+    "ferryman.tug": 1,
+    "ferryman.report": 2,
+    "golden.offer": 3,
+    "golden.install": 1,
+    "golden.contract": 2,
+    "golden.depart": 1,
+    "lotus.clinic": 4,
+    "lotus.compare": 2,
+    "lotus.witness": 2,
+    "lotus.end": 1,
+    "gift.offer": 2,
+    "gift.delivery": 1,
+    "gift.end": 1,
+    "labyrinth.entry": 2,
+    "labyrinth.workers": 3,
+    "labyrinth.audit": 2,
+    "labyrinth.exit": 2,
+    "other.entry": 2,
+    "other.review": 2,
+    "other.memorial": 0,
+    "other.exit": 1,
+    "broken.entry": 2,
+    "broken.decision": 2,
+    "broken.revoke": 3,
+    "broken.end": 1,
+    "mine.hail": 2,
+    "mine.trade": 2,
+    "mine.end": 1,
+    "shores.contact": 3,
+    "shores.hearing": 2,
+    "shores.combat": 0,
+    "shores.victory": 2,
+    "shores.retreat": 1,
+    "shores.exit": 1,
+    "vault.arrival": 2,
+    "vault.report": 3,
+    "vault.dispatch": 2,
+    "vault.liability": 2,
+    "vault.copy": 1,
+    "vault.contract_gate": 1,
+    "vault.gift": 2,
+    "vault.depart": 1,
+    "sirens.signal": 2,
+    "sirens.interpret": 1,
+    "sirens.end": 1,
+    "finale.approach": 3,
+    "finale.review": 3,
+    "finale.aid": 2,
+    "finale.decision": 2,
+    "finale.test": 1,
+    "finale.shutdown": 2,
+    "return.report": 2,
+    "return.personal": 1,
+    "return.restore_independent": 1,
+    "return.restore_limited": 1,
+    "return.isolate_cooperative": 1,
+    "return.isolate_solitary": 1,
+    "return.disable": 2
+  },
+  "mappedChoices": {
+    "call.berth.1": {
+      "scene": "call.berth",
+      "next": "call.depart",
+      "sourceMatch": "literal-substring"
+    },
+    "call.berth.2": {
+      "scene": "call.berth",
+      "next": "call.depart",
+      "sourceMatch": "literal-substring"
+    },
+    "call.berth.3": {
+      "scene": "call.berth",
+      "next": "call.depart",
+      "sourceMatch": "literal-substring"
+    },
+    "ferryman.contact.1": {
+      "scene": "ferryman.contact",
+      "next": "ferryman.passenger",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "ferryman.contact.2": {
+      "scene": "ferryman.contact",
+      "next": "ferryman.tug",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "ferryman.contact.3": {
+      "scene": "ferryman.contact",
+      "next": "ferryman.report",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "ferryman.contact.4": {
+      "scene": "ferryman.contact",
+      "next": "ferryman.report",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "ferryman.passenger.1": {
+      "scene": "ferryman.passenger",
+      "next": "ferryman.report",
+      "sourceMatch": "literal-substring"
+    },
+    "ferryman.passenger.2": {
+      "scene": "ferryman.passenger",
+      "next": "ferryman.report",
+      "sourceMatch": "literal-substring"
+    },
+    "ferryman.tug.1": {
+      "scene": "ferryman.tug",
+      "next": "ferryman.report",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "golden.offer.1": {
+      "scene": "golden.offer",
+      "next": "golden.install",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "golden.offer.2": {
+      "scene": "golden.offer",
+      "next": "golden.contract",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "golden.offer.3": {
+      "scene": "golden.offer",
+      "next": "golden.contract",
+      "sourceMatch": "literal-substring"
+    },
+    "golden.install.1": {
+      "scene": "golden.install",
+      "next": "golden.contract",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "golden.install.2": {
+      "scene": "golden.install",
+      "next": "golden.contract",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "golden.contract.1": {
+      "scene": "golden.contract",
+      "next": "golden.depart",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "golden.contract.2": {
+      "scene": "golden.contract",
+      "next": "golden.depart",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "lotus.clinic.1": {
+      "scene": "lotus.clinic",
+      "next": "lotus.witness",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "lotus.clinic.2": {
+      "scene": "lotus.clinic",
+      "next": "lotus.compare",
+      "sourceMatch": "literal-substring"
+    },
+    "lotus.clinic.3": {
+      "scene": "lotus.clinic",
+      "next": "lotus.end",
+      "sourceMatch": "literal-substring"
+    },
+    "lotus.compare.1": {
+      "scene": "lotus.compare",
+      "next": "lotus.witness",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "lotus.compare.2": {
+      "scene": "lotus.compare",
+      "next": "lotus.witness",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "lotus.witness.1": {
+      "scene": "lotus.witness",
+      "next": "lotus.end",
+      "sourceMatch": "literal-substring"
+    },
+    "lotus.witness.2": {
+      "scene": "lotus.witness",
+      "next": "lotus.end",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "gift.offer.1": {
+      "scene": "gift.offer",
+      "next": "gift.delivery",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "gift.offer.2": {
+      "scene": "gift.offer",
+      "next": "gift.end",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "gift.offer.3": {
+      "scene": "gift.offer",
+      "next": "gift.end",
+      "sourceMatch": "literal-substring"
+    },
+    "gift.delivery.1": {
+      "scene": "gift.delivery",
+      "next": "gift.end",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "labyrinth.entry.1": {
+      "scene": "labyrinth.entry",
+      "next": "labyrinth.workers",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "labyrinth.entry.2": {
+      "scene": "labyrinth.entry",
+      "next": "labyrinth.workers",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "labyrinth.entry.4": {
+      "scene": "labyrinth.entry",
+      "next": "labyrinth.workers",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "labyrinth.workers.1": {
+      "scene": "labyrinth.workers",
+      "next": "labyrinth.audit",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "labyrinth.workers.2": {
+      "scene": "labyrinth.workers",
+      "next": "labyrinth.audit",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "labyrinth.workers.3": {
+      "scene": "labyrinth.workers",
+      "next": "labyrinth.audit",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "labyrinth.audit.1": {
+      "scene": "labyrinth.audit",
+      "next": "labyrinth.exit",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "labyrinth.audit.2": {
+      "scene": "labyrinth.audit",
+      "next": "labyrinth.exit",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "labyrinth.audit.3": {
+      "scene": "labyrinth.audit",
+      "next": "labyrinth.exit",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "other.entry.1": {
+      "scene": "other.entry",
+      "next": "other.review",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "other.entry.2": {
+      "scene": "other.entry",
+      "next": "other.review",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "other.entry.3": {
+      "scene": "other.entry",
+      "next": "other.review",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "other.review.1": {
+      "scene": "other.review",
+      "next": "other.exit",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "other.review.2": {
+      "scene": "other.review",
+      "next": "other.exit",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "broken.entry.1": {
+      "scene": "broken.entry",
+      "next": "broken.decision",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "broken.entry.2": {
+      "scene": "broken.entry",
+      "next": "broken.end",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "broken.entry.3": {
+      "scene": "broken.entry",
+      "next": "broken.end",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "broken.decision.2": {
+      "scene": "broken.decision",
+      "next": "broken.end",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "mine.hail.1": {
+      "scene": "mine.hail",
+      "next": "mine.trade",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "mine.hail.2": {
+      "scene": "mine.hail",
+      "next": "mine.trade",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "mine.hail.3": {
+      "scene": "mine.hail",
+      "next": "mine.trade",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "mine.hail.4": {
+      "scene": "mine.hail",
+      "next": "mine.end",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "mine.trade.1": {
+      "scene": "mine.trade",
+      "next": "mine.end",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "mine.trade.2": {
+      "scene": "mine.trade",
+      "next": "mine.end",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "mine.trade.3": {
+      "scene": "mine.trade",
+      "next": "mine.end",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "shores.contact.1": {
+      "scene": "shores.contact",
+      "next": "shores.exit",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "shores.contact.2": {
+      "scene": "shores.contact",
+      "next": "shores.hearing",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "shores.contact.4": {
+      "scene": "shores.contact",
+      "next": "shores.exit",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "shores.hearing.1": {
+      "scene": "shores.hearing",
+      "next": "shores.exit",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "shores.hearing.2": {
+      "scene": "shores.hearing",
+      "next": "shores.exit",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "shores.hearing.3": {
+      "scene": "shores.hearing",
+      "next": "shores.exit",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "shores.victory.1": {
+      "scene": "shores.victory",
+      "next": "shores.exit",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "shores.victory.2": {
+      "scene": "shores.victory",
+      "next": "shores.exit",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "shores.retreat.1": {
+      "scene": "shores.retreat",
+      "next": "shores.exit",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "vault.arrival.1": {
+      "scene": "vault.arrival",
+      "next": "vault.report",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "vault.arrival.2": {
+      "scene": "vault.arrival",
+      "next": "vault.report",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "vault.arrival.3": {
+      "scene": "vault.arrival",
+      "next": "vault.report",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "vault.report.1": {
+      "scene": "vault.report",
+      "next": "vault.dispatch",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "vault.report.2": {
+      "scene": "vault.report",
+      "next": "vault.dispatch",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "vault.report.3": {
+      "scene": "vault.report",
+      "next": "vault.dispatch",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "vault.dispatch.1": {
+      "scene": "vault.dispatch",
+      "next": "vault.liability",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "vault.dispatch.2": {
+      "scene": "vault.dispatch",
+      "next": "vault.liability",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "vault.liability.1": {
+      "scene": "vault.liability",
+      "next": "vault.copy",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "vault.liability.2": {
+      "scene": "vault.liability",
+      "next": "vault.copy",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "vault.liability.3": {
+      "scene": "vault.liability",
+      "next": "vault.copy",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "vault.copy.1": {
+      "scene": "vault.copy",
+      "next": "vault.contract_gate",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "vault.copy.2": {
+      "scene": "vault.copy",
+      "next": "vault.contract_gate",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "vault.copy.3": {
+      "scene": "vault.copy",
+      "next": "vault.contract_gate",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "vault.gift.1": {
+      "scene": "vault.gift",
+      "next": "vault.depart",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "vault.gift.2": {
+      "scene": "vault.gift",
+      "next": "vault.depart",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "vault.gift.3": {
+      "scene": "vault.gift",
+      "next": "vault.depart",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "vault.gift.4": {
+      "scene": "vault.gift",
+      "next": "vault.depart",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "sirens.signal.1": {
+      "scene": "sirens.signal",
+      "next": "sirens.interpret",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "sirens.signal.2": {
+      "scene": "sirens.signal",
+      "next": "sirens.interpret",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "sirens.signal.3": {
+      "scene": "sirens.signal",
+      "next": "sirens.end",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "sirens.interpret.1": {
+      "scene": "sirens.interpret",
+      "next": "sirens.end",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "sirens.interpret.2": {
+      "scene": "sirens.interpret",
+      "next": "sirens.end",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "sirens.interpret.3": {
+      "scene": "sirens.interpret",
+      "next": "sirens.end",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "finale.approach.1": {
+      "scene": "finale.approach",
+      "next": "finale.review",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "finale.approach.2": {
+      "scene": "finale.approach",
+      "next": "finale.review",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "finale.review.1": {
+      "scene": "finale.review",
+      "next": "finale.aid",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "finale.review.2": {
+      "scene": "finale.review",
+      "next": "finale.aid",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "finale.aid.1": {
+      "scene": "finale.aid",
+      "next": "finale.decision",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "finale.aid.2": {
+      "scene": "finale.aid",
+      "next": "finale.decision",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "finale.decision.1": {
+      "scene": "finale.decision",
+      "next": "finale.test",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "finale.decision.2": {
+      "scene": "finale.decision",
+      "next": "return.report",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "finale.decision.3": {
+      "scene": "finale.decision",
+      "next": "finale.shutdown",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "finale.test.1": {
+      "scene": "finale.test",
+      "next": "return.report",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "finale.test.2": {
+      "scene": "finale.test",
+      "next": "return.report",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "finale.shutdown.1": {
+      "scene": "finale.shutdown",
+      "next": "return.report",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "finale.shutdown.2": {
+      "scene": "finale.shutdown",
+      "next": "finale.decision",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "return.report.1": {
+      "scene": "return.report",
+      "next": "return.personal",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "return.report.2": {
+      "scene": "return.report",
+      "next": "return.personal",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "return.report.3": {
+      "scene": "return.report",
+      "next": "return.personal",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    }
+  },
+  "unmappedChoices": {
+    "call.depart.1": "deferred-travel",
+    "ferryman.report.1": "deferred-travel",
+    "golden.depart.1": "deferred-travel",
+    "lotus.end.1": "deferred-resume",
+    "gift.end.1": "deferred-resume",
+    "labyrinth.entry.3": "unimplemented-adapter",
+    "labyrinth.exit.1": "deferred-travel",
+    "other.review.3": "unimplemented-adapter",
+    "other.memorial.1": "unimplemented-adapter",
+    "other.memorial.2": "unimplemented-adapter",
+    "other.memorial.3": "unimplemented-adapter",
+    "other.exit.1": "deferred-travel",
+    "broken.decision.1": "unimplemented-adapter",
+    "broken.revoke.1": "unimplemented-adapter",
+    "broken.revoke.2": "unimplemented-adapter",
+    "broken.end.1": "deferred-resume",
+    "mine.end.1": "deferred-resume",
+    "shores.contact.3": "deferred-combat",
+    "shores.exit.1": "deferred-travel",
+    "vault.depart.1": "deferred-travel",
+    "sirens.end.1": "deferred-resume",
+    "return.personal.1": "deferred-terminal"
+  }
+}
