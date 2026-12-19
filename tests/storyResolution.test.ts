@@ -2,6 +2,7 @@ import {describe,it,expect} from 'vitest';
 import {newGame,resolve} from '../src/engine/game';
 import {freshDirector,directorChoose,availableDirectorChoices,directorEnding,directorBattleArrive} from '../src/engine/storyDirector';
 import {AAPA_ROUTE} from '../src/content/aapaRoute';
+import {aapaCombatHandoff,AAPA_CHOICE_RESPONSES} from '../src/content/aapaDialogue';
 import {wrap,unwrap,validateState} from '../src/storage/save';
 const start=(scene:string,node='aapa:controller')=>{
  const s=newGame({seed:42,difficulty:'standard'});s.sectorId=AAPA_ROUTE.id;s.nodeId=node;s.visited=[node];s.stats.route=[node];s.director=freshDirector();s.director.cursor.node=scene;return s;
@@ -9,6 +10,31 @@ const start=(scene:string,node='aapa:controller')=>{
 const choose=(s:ReturnType<typeof start>,id:string)=>{
  const r=directorChoose(s,id);expect(r.error).toBeNull();return r.state;
 };
+describe('STORY03a patrol combat handoff',()=>{
+ it('requires actual committed first-round patrol and preserves save and combat state',()=>{
+  const before=start('shores.contact','aapa:crossing');
+  expect(aapaCombatHandoff(before)).toBeUndefined();
+  const neutral=choose(before,'shores.contact.4');
+  expect(aapaCombatHandoff(neutral)).toBeUndefined();
+  const fight=choose(before,'shores.contact.3');
+  const snapshot=wrap(fight);
+  const line=AAPA_CHOICE_RESPONSES['shores.contact.3'].line;
+  expect(aapaCombatHandoff(fight)).toBe(line);
+  const loaded=unwrap(snapshot).state!;
+  expect(aapaCombatHandoff(loaded)).toBe(line);
+  expect(aapaCombatHandoff(fight)).toBe(line);
+  expect(fight).toEqual(JSON.parse(snapshot).state);
+  expect(fight.director!.facts).not.toContain('ferryman.transfer_confirmed');
+  const later=structuredClone(fight);later.combat!.round=2;
+  expect(aapaCombatHandoff(later)).toBeUndefined();
+  const unrelated=structuredClone(fight);unrelated.director!.battle!.key='unrelated';
+  expect(aapaCombatHandoff(unrelated)).toBeUndefined();
+  const stale=structuredClone(fight);stale.director!.picks.push({scene:'shores.contact',choice:'shores.contact.4'});
+  expect(aapaCombatHandoff(stale)).toBeUndefined();
+  const legacy=structuredClone(fight);legacy.director=null;
+  expect(aapaCombatHandoff(legacy)).toBeUndefined();
+ });
+});
 describe('SG06D combat and resolution',()=>{
  it('binds a real patrol fight and ignores unrelated battle history',()=>{
   let s=start('shores.contact','aapa:crossing');
@@ -26,6 +52,7 @@ describe('SG06D combat and resolution',()=>{
   const result=resolve(s,{type:'COMMIT'});
   expect(result.error).toBeNull();expect(result.state.director!.cursor.node).toBe('shores.victory');
   expect(result.state.director!.battle).toBeUndefined();
+  expect(aapaCombatHandoff(result.state)).toBeUndefined();
  });
  it('isolation is free and frozen across save reload',()=>{
   let s=start('finale.decision');const inv={...s.inventory};

@@ -1,6 +1,7 @@
 /** Combat screen: telegraphed intent, 2-CP planning with undo, projected result, commit. */
 import { type MenuNode, action, group } from '../../access/menu';
 import { ENEMIES } from '../../content/enemies';
+import { aapaCombatHandoff } from '../../content/aapaDialogue';
 import { SECTORS } from '../../content/sectors';
 import { CP_PER_ROUND, cpUsed, evadeReduction, describeIntent, isAdaptive, orderCost, orderLabel, projectRound, retreatFuelCost, visibleIntents, weaponDamage, weaponProblem } from '../../engine/combat';
 import { consumableSummary, targetKind, usableConsumables } from '../../engine/consumables';
@@ -21,6 +22,7 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
   const e = c.enemy;
   const def = ENEMIES[e.defId];
   const left = CP_PER_ROUND - cpUsed(c);
+  const storyHandoff = aapaCombatHandoff(s);
 
   const queue = (o: Order, label: string, description: string): MenuNode => {
     const p = session.problem({ type: 'QUEUE', order: o });
@@ -143,6 +145,7 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
   });
   const undoP = session.problem({ type: 'UNDO' });
   const plan = group('c-plan', 'Plan, pause', [
+    ...(storyHandoff ? [action('c-repeat-handoff', 'Repeat combat transmission', () => app.announce(storyHandoff))] : []),
     action('c-undo', 'Undo last order', () => {
       act({ type: 'UNDO' });
       app.announce('Last order removed.');
@@ -180,9 +183,10 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
     menuTitle: 'Tactical orders',
     status: statusBar(s),
     backdrop: 'nebula',
+    intro: storyHandoff,
     body: `
       <p class="combat-essential-source"><strong>CP:</strong> ${left} left · <strong>Enemy:</strong> ${esc(c.intent.name)}</p>
-      <section class="combat-contact"><h2>${esc(e.name)}</h2><p>Enemy hull ${e.hull}/${e.hullMax} · Shield ${e.shield}/${e.shieldMax}</p><p>Wayfarer hull ${sh.hull}/${sh.hullMax} · Shield ${sh.shield}/${shieldCap(s)} · Oxygen ${sh.oxygen}/${sh.oxygenMax}</p></section>
+      <section class="combat-contact"><h2>${esc(e.name)}</h2>${storyHandoff ? `<p class="combat-story-handoff">${esc(storyHandoff)}</p>` : ''}<p>Enemy hull ${e.hull}/${e.hullMax} · Shield ${e.shield}/${e.shieldMax}</p><p>Wayfarer hull ${sh.hull}/${sh.hullMax} · Shield ${sh.shield}/${shieldCap(s)} · Oxygen ${sh.oxygen}/${sh.oxygenMax}</p></section>
       <div class="battlefield">
         <section class="plan" aria-label="Your plan"><h2 class="h-small">Your plan: ${cpUsed(c)}/${CP_PER_ROUND} command points</h2><ol class="slots">${slots.join('')}</ol></section>
         <section class="telegraph intent" aria-label="Enemy intent"><h2 class="h-small">Enemy intent</h2><ul>${intentHtml}</ul></section>

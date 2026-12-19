@@ -1,3 +1,4 @@
+import type { GameState } from '../engine/types';
 /** Original adaptation dialogue. Historical context and sources: docs/aapa/STORY_POLISH_SOURCES.md. */
 export const AAPA_DIALOGUE:Record<string,string[]>={
   "call.berth": [
@@ -458,6 +459,10 @@ export const AAPA_CHOICE_RESPONSES:Record<string,{next:string;line:string}>={
     "next": "shores.hearing",
     "line": "Narrator: Both parties agree to a hearing."
   },
+  "shores.contact.3": {
+    "next": "shores.combat",
+    "line": "Narrator: The patrol closes for combat. The Wayfarer has accepted the courier's defence request. The courier's safety is unverified."
+  },
   "shores.contact.4": {
     "next": "shores.exit",
     "line": "Narrator: The Wayfarer takes the neutral service lane."
@@ -656,4 +661,13 @@ export function aapaMissionLines(sceneId:string,picks:readonly {choice:string}[]
   const response=last?AAPA_CHOICE_RESPONSES[last.choice]:undefined;
   if(response?.next===sceneId)lines.unshift(response.line);
   return lines;
+}
+
+/** First-round handoff for the actual committed AAPA patrol, never generic or stale combat. */
+export function aapaCombatHandoff(s:GameState):string|undefined{
+  const d=s.director,c=s.combat,last=d?.picks.at(-1);
+  if(s.phase!=='combat'||!d||!c||c.round!==1||d.cursor.node!=='shores.combat'||
+    d.battle?.key!==c.encounterKey||c.enemy.defId!=='aapa_patrol'||
+    last?.scene!=='shores.contact'||last.choice!=='shores.contact.3')return undefined;
+  return AAPA_CHOICE_RESPONSES[last.choice]?.line;
 }
