@@ -15,7 +15,7 @@ import { CAMPAIGN, CAMPAIGN_ORDER, ENDING_VARIANTS } from '../content/campaign';
 import { MAX_POWER, POWERED, SKILLS, STATIONS, SYSTEM_IDS, type GameState } from '../engine/types';
 
 import { OPPORTUNITY_KINDS, opportunityRule } from '../engine/storyDispatch';
-import { HISTORY_KINDS } from '../engine/storyHistory';
+import { HISTORY_KINDS, engineeringEventText } from '../engine/storyHistory';
 
 import { AAPA_SECTOR_ID, STORY_TRAVEL_LEGS } from '../content/aapaRoute';
 import { directorProblem } from '../engine/storyDirector';
@@ -338,6 +338,7 @@ export function deepValidate(x: unknown): string | null {
       oneOf(e.kind,HISTORY_KINDS,p+'.kind');
       for(const k of ['subject','detail','node']) str(e[k],p+'.'+k);
       int(e.turn,p+'.turn',0,s.turn as number);
+      if(e.kind==='engineering'&&!engineeringEventText(e.subject as string,e.detail as string))fail(p,'invalid engineering record');
     });
     const dispatch = obj(s.storyDispatch, 'storyDispatch');
     int(dispatch.version, 'storyDispatch.version', 1, 1);

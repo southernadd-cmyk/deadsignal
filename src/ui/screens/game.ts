@@ -30,6 +30,7 @@ import { hintFor } from './hints';
 import { hooks, settingsScreen, titleScreen } from './system';
 import { crewFates, openStory, relationships, storiesScreen, storyHistory, storyNotice, storyScreen } from './stories';
 import {cinematicDescriptor} from '../../engine/cinematic';
+import { aapaEngineeringSummary,aapaEngineeringReport } from '../../content/aapaEngineering';
 import { aapaCourseStatus, aapaTravelLog } from '../../content/aapaNavigation';
 import { aapaCaptainLog } from '../../content/aapaCaptainLog';
 import { aapaMissionLines, aapaCombatAftermath, aapaEndingLines, aapaContractTransition } from '../../content/aapaDialogue';
@@ -45,7 +46,7 @@ export function getSession(): Session | null {
   return session;
 }
 
-type View = 'navigation-log' | 'captain-log' | 'mission' | 'main' | 'nav' | 'ship' | 'crew' | 'journal' | 'pause' | 'stories' | 'story';
+type View = 'engineering-report' | 'navigation-log' | 'captain-log' | 'mission' | 'main' | 'nav' | 'ship' | 'crew' | 'journal' | 'pause' | 'stories' | 'story';
 
 function view(app: App): View {
   return (app.ui.view as View) ?? 'main';
@@ -274,6 +275,7 @@ export const playScreen: ScreenFn = (app) => {
   if (v === 'pause') return pauseScreen(app);
   if (s.phase === 'combat') return withHint(app, combatScreen(app, session, (a) => act(app, a)));
   if (v === 'ship') return withHint(app, shipScreen(app));
+  if(v==='engineering-report'&&s.director)return withHint(app,engineeringReportScreen(app));
   if (v === 'crew') return withHint(app, crewScreen(app));
   if (v === 'journal') return journalScreen(app);
   if (v === 'captain-log' && s.director && s.phase==='bridge') return withHint(app,captainLogScreen(app));
@@ -570,10 +572,12 @@ function shipScreen(app: App): ScreenView {
     });
   });
   const inEnc = s.phase === 'encounter';
+  const summary=aapaEngineeringSummary(s);
   return {
     id: 'game-ship',
     title: 'Ship: Wayfarer',
     menuTitle: 'Engineering orders',
+    intro:summary,
     ...common(s),
     backdrop: 'deep_space',
     body: `
@@ -587,9 +591,25 @@ function shipScreen(app: App): ScreenView {
       ...(hazards.length ? [group('ship-hazard', `Fires and breaches (${hazards.length})`, hazardItems, 'Deal with them before jumping.')] : []),
       group('ship-power', `Power (${powerUsed(s)}/${reactorCapacity(s)} used)`, power, 'Move reactor power between systems.'),
       group('ship-repair', `Repair (${s.inventory.parts} parts${s.inventory.parts ? '' : ', field patch'})`, repairs.length ? repairs : [action('rp-none', 'Nothing is damaged', () => undefined, { enabled: false, disabledReason: 'All systems are intact.' })], 'Spend spare parts to restore integrity.'),
+      ...(summary?[action('ship-report','Engineering report',()=>{delete app.ui['mission:engineering-report'];setView(app,'engineering-report');})]:[]),
       action('back-main', inEnc ? 'Back to the encounter' : 'Back to bridge', () => setView(app, 'main')),
     ],
   };
+}
+
+/** Free paginated report; reading never performs a repair or consumes a part. */
+function engineeringReportScreen(app:App):ScreenView{
+ const s=session!.state,lines=aapaEngineeringReport(s),key='mission:engineering-report';
+ const i=Math.max(0,Math.min(Number(app.ui[key]??0),lines.length-1));
+ const move=(n:number)=>{app.ui[key]=n;app.render();app.announce(lines[n]);};
+ const menu:MenuNode[]=[];
+ if(i<lines.length-1)menu.push(action('engineering-next','Next entry',()=>move(i+1)));
+ if(i>0)menu.push(action('engineering-previous','Previous entry',()=>move(i-1)));
+ menu.push(action('engineering-repeat','Repeat entry',()=>app.announce(lines[i])));
+ menu.push(action('engineering-back','Back to engineering',()=>setView(app,'ship')));
+ return {id:'game-engineering-report',title:'Engineering report',...common(s),backdrop:'plain',
+  body:'<p class="opening-progress">Entry '+(i+1)+' of '+lines.length+'</p><p class="opening-narrative">'+esc(lines[i])+'</p>',
+  intro:lines[i],menu,menuTitle:'Engineering report',focus:menu[0]?.id};
 }
 
 export function powerEffect(s: GameState, id: string, n: number): string {

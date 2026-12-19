@@ -67,3 +67,8 @@ The new source mapping gate and negative mutation checks run with full CI. The n
 - `tests/storyNavigationLog.test.ts`: actual public-reducer journeys, route status before and after authorisation, cancellation/rejection, recorded physical dock arrival versus safe-stop mission commit, all seven ordered arrivals, actual patrol retreat, migrated missing history, immutability and reload. No invented location records or outcomes.
 - `tests/e2e/aapa-navigation-log.spec.ts`: navigation / captain’s log paths using one/two-switch controls, paging, speech, replay, no scroll or clipping at tested sizes, returning to original page, cancelled jump and unchanged save. Existing arrival and gameplay tests remain in full CI.
 - No CI workflow change and no source mapping count change; actual audio and physical-device tests remain outstanding.
+
+## STORY04c additions
+
+- `tests/storyEngineering.test.ts` and `tests/fixtures/aapaEngineering.ts`: real authorised jump resolves seeded fire damage, actual hazard clearance, repair cost, rejected/preview purity, actual dock hull repair and installation/removal, validated persisted engineering history, malformed entry rejection, old saves and unchanged legacy mode. Fixtures seed initial damage/fire/cargo, not fabricated repair results.
+- `tests/e2e/aapa-engineering.spec.ts`: report pages from real repaired and upgraded states via one/two-switch input, speech, repeat, large text, no-scroll/page bounds, back and reload without save mutation. Existing full CI runs the tests automatically; no physical-device testing.
