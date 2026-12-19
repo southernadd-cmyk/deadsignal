@@ -1,6 +1,7 @@
 import {describe,it,expect} from 'vitest';
 import {newGame,resolve} from '../src/engine/game';
 import {freshDirector,directorChoose,directorDepart,directorEnterOptional,directorRouteContract,availableDirectorChoices} from '../src/engine/storyDirector';
+import {aapaContractTransition} from '../src/content/aapaDialogue';
 import {AAPA_ROUTE} from '../src/content/aapaRoute';
 import {wrap,unwrap,validateState} from '../src/storage/save';
 const start=(scene:string)=>{
@@ -47,8 +48,10 @@ describe('SG06C committed narrative transactions',()=>{
   s=directorChoose(s,'gift.delivery.1').state;s=directorChoose(s,'gift.end.1').state;
   s.director!.cursor.node='vault.contract_gate';s=directorRouteContract(s);
   expect(s.director!.cursor.node).toBe('vault.gift');
+  expect(aapaContractTransition(s)).toBeUndefined();
   const low=structuredClone(s);low.inventory.scrap=0;expect(ids(low)).not.toContain('vault.gift.2');
   const released=directorChoose(s,'vault.gift.2').state;
+  expect(aapaContractTransition(released)).toBeUndefined(); // The actual release response takes precedence.
   expect(released.director!.facts).toContain('gift.released');expect(released.inventory.scrap).toBe(s.inventory.scrap-2);
   expect(validateState(released)).toBeNull();
  });

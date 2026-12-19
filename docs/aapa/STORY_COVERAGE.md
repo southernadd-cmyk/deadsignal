@@ -65,3 +65,15 @@ The source mapping count remains 103/124 (83.1%); combat outcomes are not author
 ## STORY03d — terminal transitions
 
 109/124 authored choices mapped (87.9%), 15 gaps remain. The final committed `return.personal.1` has an explicit `@ending` response. The five authored terminal narrations now appear before the existing debrief statistics, with their common closing passage for every variant. Selection requires the committed finish pick, matching history, frozen resolution, terminal cursor and successful result; a defeat or incomplete voyage cannot render a victory ending. The disable wording makes preservation conditional on independent export, without inventing copies. No gameplay, reward or resolution changes. Optional NPC lines and the fuller personal journal remain future continuity work rather than invented availability. Reading, paging, repeat and report navigation are free and do not write saves.
+
+## STORY03e — transition audit and supported-choice coverage
+
+116/124 authored choices mapped (93.5% of static source choice IDs). All 116 currently supported choices have response mappings. The seven travel mappings are selected only by the committed arrival pick, after normal travel and any dock interruption; authorising departure alone does not commit the response. The patrol retreat path reuses the actual onward arrival and retains the withdrawal report. Contract routing is not an authored choice ID: the outstanding agreement already opens Ren’s request; the closed path now explicitly says no outstanding technical-data agreement requires review, without conflating ordinary purchases with obligations. These do not increase the choice denominator.
+
+| Remaining unsupported choice IDs | Why still excluded |
+|---|---|
+| labyrinth.entry.3 | Requires a verified station-specific survey record and bypass adapter, not a generic navigation item. |
+| other.review.3, other.memorial.1, other.memorial.2, other.memorial.3 | Requires a verified specific crew death and surviving recording, with separate consent and custody semantics. Do not offer invented recordings. |
+| broken.decision.1, broken.revoke.1, broken.revoke.2 | Requires current explicit participant consent, clinician availability, local stop control, session scope and permission-bound trace handling. No fabricated clinical outcomes. |
+
+The remaining eight IDs are intentionally excluded; no adapter or rewards enabled merely to inflate coverage. All 62 scenes remain classified; two route-only scenes have distinct runtime handoffs, terminal variants render only on actual completion, and optional returns use committed destinations. Static coverage is not a claim that every path has been independently played, every line spoken, or all authored prose semantically restored. Next: STORY04 screen-level storytelling and subsequent continuity work, including remaining content and adapters when their prerequisites exist.

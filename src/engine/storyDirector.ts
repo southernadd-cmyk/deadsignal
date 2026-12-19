@@ -166,6 +166,10 @@ const adapters:Record<string,Adapter>={
   'finale.aid.2':{preview:'No new commitments.',result:'No additional route is promised.'},
   'finale.shutdown.2':{preview:'Cancel without changing the subsystem.',result:'The subsystem remains isolated.'}
 };
+/** Detached inventory for the narrative coverage regression gate; not a reachability claim. */
+export function directorImplementedChoiceIds():string[]{
+ return [...Object.keys(adapters),...STORY_TRAVEL_LEGS.map(l=>l.choice)].sort();
+}
 const optionalWindows:Record<string,readonly string[]>={
  '04':['golden.depart'],'05':['golden.depart'],'08':['other.exit'],'09':['golden.depart','other.exit'],'12':['vault.depart']
 };

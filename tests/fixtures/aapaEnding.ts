@@ -1,13 +1,14 @@
 import {newGame,resolve} from '../../src/engine/game';
 import {directorTravelChoice} from '../../src/engine/storyDirector';
 import {validateState,wrap,unwrap} from '../../src/storage/save';
-import type {GameAction} from '../../src/engine/types';
+import type {GameAction,GameState} from '../../src/engine/types';
 
 export const endingIds=['isolate_solitary','restore_limited','disable','restore_independent','isolate_cooperative'] as const;
 export type EndingId=typeof endingIds[number];
-export function endingPending(ending:EndingId){
+export function endingPending(ending:EndingId,observe?:(before:GameState,action:GameAction,after:GameState)=>void){
  let s=newGame({seed:42,difficulty:'story',mode:'aapa'});
  const step=(a:GameAction)=>{
+  const before=s;
   const r=resolve(s,a);
   if(r.error)throw Error(JSON.stringify(a)+' at '+s.director?.cursor.node+': '+r.error);
   s=r.state;
@@ -15,6 +16,7 @@ export function endingPending(ending:EndingId){
   const loaded=unwrap(wrap(s));
   if(loaded.error)throw Error(loaded.error);
   s=loaded.state!;
+  observe?.(before,a,s);
  };
  const choose=(choiceId:string)=>step({type:'DIRECTOR_CHOOSE',choiceId});
  const depart=()=>{

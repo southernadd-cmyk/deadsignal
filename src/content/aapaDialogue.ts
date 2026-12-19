@@ -672,6 +672,34 @@ export const AAPA_CHOICE_RESPONSES:Record<string,{next:string;line:string}>={
     "next": "@resume",
     "line": "Narrator: You resume the expedition."
   },
+  "call.depart.1": {
+    "next": "ferryman.contact",
+    "line": "Narrator: The Wayfarer reaches the first gateway approach."
+  },
+  "ferryman.report.1": {
+    "next": "golden.offer",
+    "line": "Narrator: The Wayfarer has arrived at the independent supply dock."
+  },
+  "golden.depart.1": {
+    "next": "labyrinth.entry",
+    "line": "Narrator: The Wayfarer reaches the maintenance station’s offline service entrance."
+  },
+  "labyrinth.exit.1": {
+    "next": "other.entry",
+    "line": "Narrator: The Wayfarer arrives at the registry berth."
+  },
+  "other.exit.1": {
+    "next": "shores.contact",
+    "line": "Narrator: The Wayfarer reaches the second gateway crossing."
+  },
+  "shores.exit.1": {
+    "next": "vault.arrival",
+    "line": "Narrator: The Wayfarer reaches the Sealed Vault."
+  },
+  "vault.depart.1": {
+    "next": "finale.approach",
+    "line": "Narrator: The Wayfarer arrives at the third gateway’s controller berth."
+  },
   "return.personal.1": {
     "next": "@ending",
     "line": "Readout: Expedition report complete."
@@ -735,4 +763,15 @@ export function aapaEndingLines(s:GameState):string[]{
  const lines=AAPA_DIALOGUE[d.cursor.node];
  if(!lines?.length)return [];
  return [AAPA_CHOICE_RESPONSES[last.choice].line,...lines];
+}
+
+/** The open path already has Ren’s authored request. The closed path must not
+ * silently imply an obligation from ordinary commerce. Only the actual routed
+ * destination following a committed copy choice can show this report. */
+export function aapaContractTransition(s:GameState):string|undefined{
+ const d=s.director,last=d?.picks.at(-1);
+ if(!d||s.phase!=='bridge'||d.cursor.node!=='vault.depart'||last?.scene!=='vault.copy'||
+    !['vault.copy.1','vault.copy.2','vault.copy.3'].includes(last.choice))return undefined;
+ const active=d.facts.includes('gift.accepted')&&!['gift.fulfilled','gift.released','gift.disputed','gift.pending_review'].some(f=>d.facts.includes(f));
+ return active?undefined:'Readout: No outstanding technical-data agreement requires review here.';
 }

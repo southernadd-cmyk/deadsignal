@@ -30,7 +30,7 @@ import { hintFor } from './hints';
 import { hooks, settingsScreen, titleScreen } from './system';
 import { crewFates, openStory, relationships, storiesScreen, storyHistory, storyNotice, storyScreen } from './stories';
 import {cinematicDescriptor} from '../../engine/cinematic';
-import { aapaMissionLines, aapaCombatAftermath, aapaEndingLines } from '../../content/aapaDialogue';
+import { aapaMissionLines, aapaCombatAftermath, aapaEndingLines, aapaContractTransition } from '../../content/aapaDialogue';
 import { AAPA_EPISODES, episodeScene } from '../../engine/episodeGraph';
 import { availableDirectorChoices, availableOptionalEpisodes, directorTravelChoice } from '../../engine/storyDirector';
 import { narrativeSafeStop } from '../../engine/storyDispatch';
@@ -1299,6 +1299,7 @@ function missionScreen(app:App):ScreenView {
  const s=session!.state,d=s.director!,scene=episodeScene(AAPA_EPISODES,d.cursor.node);
  const ep=AAPA_EPISODES.episodes.find(e=>e.id===scene.episode)!;
  const lines=aapaMissionLines(scene.id,d.picks);
+ const contract=aapaContractTransition(s);if(contract)lines.unshift(contract);
  const aftermath=aapaCombatAftermath(s);
  if(scene.id==='vault.arrival')lines.unshift(...aftermath);else lines.push(...aftermath);
  if(scene.id==='finale.test')lines.push(d.consoleTest==='passed'?'Readout: The synthetic test passed. No connection has been opened.':'Readout: The synthetic test failed. All connections remain isolated.');
