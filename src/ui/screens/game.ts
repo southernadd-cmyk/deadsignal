@@ -30,6 +30,7 @@ import { hintFor } from './hints';
 import { hooks, settingsScreen, titleScreen } from './system';
 import { crewFates, openStory, relationships, storiesScreen, storyHistory, storyNotice, storyScreen } from './stories';
 import {cinematicDescriptor} from '../../engine/cinematic';
+import { aapaCourseStatus, aapaTravelLog } from '../../content/aapaNavigation';
 import { aapaCaptainLog } from '../../content/aapaCaptainLog';
 import { aapaMissionLines, aapaCombatAftermath, aapaEndingLines, aapaContractTransition } from '../../content/aapaDialogue';
 import { AAPA_EPISODES, episodeScene } from '../../engine/episodeGraph';
@@ -44,7 +45,7 @@ export function getSession(): Session | null {
   return session;
 }
 
-type View = 'captain-log' | 'mission' | 'main' | 'nav' | 'ship' | 'crew' | 'journal' | 'pause' | 'stories' | 'story';
+type View = 'navigation-log' | 'captain-log' | 'mission' | 'main' | 'nav' | 'ship' | 'crew' | 'journal' | 'pause' | 'stories' | 'story';
 
 function view(app: App): View {
   return (app.ui.view as View) ?? 'main';
@@ -276,6 +277,7 @@ export const playScreen: ScreenFn = (app) => {
   if (v === 'crew') return withHint(app, crewScreen(app));
   if (v === 'journal') return journalScreen(app);
   if (v === 'captain-log' && s.director && s.phase==='bridge') return withHint(app,captainLogScreen(app));
+  if (v === 'navigation-log' && s.director && s.phase==='bridge') return withHint(app,navigationLogScreen(app));
   if (v === 'stories' && s.phase === 'bridge') return storiesScreen(app);
   if (v === 'story' && s.phase === 'bridge') return storyScreen(app);
   if (s.phase === 'encounter') return withHint(app, encounterScreen(app));
@@ -424,6 +426,7 @@ function captainLogScreen(app:App):ScreenView{
  if(i<lines.length-1)menu.push(action('captain-next','Next log entry',()=>move(i+1)));
  if(i>0)menu.push(action('captain-previous','Previous log entry',()=>move(i-1)));
  menu.push(action('captain-repeat','Repeat log entry',()=>app.announce(lines[i])));
+ menu.push(action('captain-route','Travel history',()=>openNavigationLog(app,'captain-log')));
  menu.push(action('captain-back','Back to mission',()=>setView(app,'main')));
  return {id:'game-captain-log',title:'Captain’s log',...common(s),backdrop:'plain',
   body:'<p class="opening-progress">Entry '+(i+1)+' of '+lines.length+'</p><p class="opening-narrative">'+esc(lines[i])+'</p>',
@@ -447,6 +450,7 @@ function navScreen(app: App): ScreenView {
     const problem = session!.problem({ type: 'JUMP', to: e.to });
     return { e, t, p, next, problem };
   });
+  const course=aapaCourseStatus(s);
   const rows = routes
     .map(({ e, t, p, next }) => `<tr><th scope="row">${esc(t.name)}</th><td>${p.fuel} fuel${p.fuel !== e.fuel ? ` (Navigator −1)` : ''}, ${p.supplies} supplies</td><td>${hazardText(e.hazard)}</td><td>${e.reward === 'none' ? 'no salvage expected' : `${e.reward} reward`}</td><td>${esc(e.note)}</td><td>${next.length ? esc(next.join(', ')) : 'Final destination'}</td></tr>`)
     .join('');
@@ -458,11 +462,13 @@ function navScreen(app: App): ScreenView {
     backdrop: 'deep_space',
     body: `
       ${goalLine(s)}
+      ${course?'<p class="navigation-story">'+esc(course)+'</p>':''}
       <p class="navigation-stock">Fuel: <strong>${s.inventory.fuel}</strong> · Supplies: <strong>${s.inventory.supplies}</strong></p>
       <p class="navigation-legend">Gold: current position and available routes · Violet: visited stops</p>
       ${routeMap(s)}
       ${routes.length ? `<table class="sys-table"><caption>Routes from ${esc(node.name)}. You have ${s.inventory.fuel} fuel and ${s.inventory.supplies} supplies. Each jump uses 1 supply per 3 living crew (rounded up). What waits at each place is unknown until you arrive.</caption>
       <thead><tr><th scope="col">Destination</th><th scope="col">Cost</th><th scope="col">Danger</th><th scope="col">Estimated reward</th><th scope="col">Sensor note</th><th scope="col">Next hop</th></tr></thead><tbody>${rows}</tbody></table>` : '<p>No routes onward from here.</p>'}`,
+    intro: course,
     focus: routes[0] ? `nav-${routes[0].e.to}` : 'back-main',
     menu: [
       ...routes.map(({ e, t, p, problem }) =>
@@ -498,9 +504,32 @@ function navScreen(app: App): ScreenView {
           },
         });
       }),
+      ...(course?[action('nav-history','Travel history',()=>openNavigationLog(app,'nav'))]:[]),
       backToBridge(app),
     ],
   };
+}
+
+function openNavigationLog(app:App,back:'nav'|'captain-log'):void{
+ delete app.ui['mission:navigation-log'];
+ app.ui['mission:navigation-back']=back;
+ setView(app,'navigation-log');
+}
+
+/** Free route reading, independent of actual navigation or jump confirmation. */
+function navigationLogScreen(app:App):ScreenView{
+ const s=session!.state,lines=aapaTravelLog(s),key='mission:navigation-log';
+ const i=Math.max(0,Math.min(Number(app.ui[key]??0),lines.length-1));
+ const move=(n:number)=>{app.ui[key]=n;app.render();app.announce(lines[n]);};
+ const back=app.ui['mission:navigation-back']==='captain-log'?'captain-log':'nav';
+ const menu:MenuNode[]=[];
+ if(i<lines.length-1)menu.push(action('travel-log-next','Next entry',()=>move(i+1)));
+ if(i>0)menu.push(action('travel-log-previous','Previous entry',()=>move(i-1)));
+ menu.push(action('travel-log-repeat','Repeat entry',()=>app.announce(lines[i])));
+ menu.push(action('travel-log-back',back==='nav'?'Back to navigation':'Back to captain’s log',()=>setView(app,back)));
+ return {id:'game-navigation-log',title:'Travel history',...common(s),backdrop:'plain',
+  body:'<p class="opening-progress">Entry '+(i+1)+' of '+lines.length+'</p><p class="opening-narrative">'+esc(lines[i])+'</p>',
+  intro:lines[i],menu,menuTitle:'Travel history',focus:menu[0]?.id};
 }
 
 // ------------------------------------------------------------------ ship
