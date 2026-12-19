@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { AAPA_DIALOGUE, AAPA_CHOICE_RESPONSES, aapaMissionLines } from '../src/content/aapaDialogue';
 import { AAPA_EPISODES as pack, auditEpisodePack } from '../src/engine/episodeGraph';
+import { availableDirectorChoices, directorImplementedChoiceIds } from '../src/engine/storyDirector';
 import { newGame, resolve } from '../src/engine/game';
 import { wrap, unwrap } from '../src/storage/save';
 
@@ -62,6 +63,7 @@ describe('STORY03 BASE AAPA narrative mapping regression',()=>{
     };
     if(process.env.STORY_COVERAGE_REPORT)writeFileSync(process.env.STORY_COVERAGE_REPORT,JSON.stringify(report,null,2)+'\n');
     expect(errors).toEqual([]);
+    expect(Object.keys(AAPA_CHOICE_RESPONSES).sort()).toEqual(directorImplementedChoiceIds());
   });
   it('detects deleted response, broken destination and lost dialogue',()=>{
     const [id,response]=Object.entries(AAPA_CHOICE_RESPONSES)[0];
@@ -84,6 +86,23 @@ describe('STORY03 BASE AAPA narrative mapping regression',()=>{
       expect(aapaMissionLines(response.next,[{choice:id}])).toEqual([response.line,...ordinary]);
     });
   }
+  it('keeps unsupported choices explicitly unavailable, even at their source scenes',()=>{
+    const excluded=Object.entries(baseline.unmappedChoices);
+    expect(excluded).toHaveLength(8);
+    for(const [id,reason] of excluded){
+      expect(reason).toBe('unimplemented-adapter');
+      const def=byId.get(id)!;
+      // Deliberately stage the authored source for negative testing only; not a reachability claim.
+      const s=newGame({seed:42,difficulty:'story',mode:'aapa'});
+      s.director!.cursor.node=def.scene;
+      if(def.scene.startsWith('broken.'))s.director!.cursor.resume='other.exit';
+      const snapshot=structuredClone(s);
+      expect(availableDirectorChoices(s).map(c=>c.id)).not.toContain(id);
+      const r=resolve(s,{type:'DIRECTOR_CHOOSE',choiceId:id});
+      expect(r.error).not.toBeNull();expect(r.state).toBe(s);
+      expect(s).toEqual(snapshot);
+    }
+  });
   for(const choiceId of ['call.berth.1','call.berth.2','call.berth.3']){
     it('real reducer, rejection and reload: '+choiceId,()=>{
       const start=newGame({seed:42,difficulty:'story',mode:'aapa'});

@@ -48,3 +48,10 @@ The new source mapping gate and negative mutation checks run with full CI. The n
 - `tests/storyCampaignIntegration.test.ts` and shared `tests/fixtures/aapaEnding.ts`: preserve the five public-reducer, save-round-trip campaign journeys and test actual committed terminal lines, exclusivity, false/stale endings, immutable reading, unchanged resources and idempotent finish.
 - `tests/e2e/aapa-ending.spec.ts`: commit each of the five endings from the real pre-finish save, both switch modes represented, test every visible and spoken page, repeat, report and reopen, reload and no save mutation; fixed-screen checks on story pages.
 - Static coverage ratchets terminal mappings and closing line minima. Full CI already discovers the new browser suite and existing unit suite. No physical switch or manual audio testing.
+
+## STORY03e additions
+
+- `tests/storyTravel.test.ts`: observes a full public-reducer journey with save validation and reload at every step; all seven actual arrivals, pending and interrupted dock states, ordinary travel accounting, exact response selection, read purity, stale picks and closed contract routing.
+- `tests/storyCoverage.test.ts`: gate ratchets to 116 mappings and compares the complete runtime adapter/travel registry against the mapped IDs; deliberately stages all eight unsupported source scenes to verify their choices remain unavailable and rejected without mutation. These fixtures are not claims of reachability.
+- `tests/e2e/aapa-travel.spec.ts`: one-switch first arrival and two-switch dock arrival, actual authorisation and jump confirmation, no premature response, visible and spoken arrival, free replay and reload.
+- Existing full CI performs the unit and browser regression and emits the updated source mapping inventory. No weakening of existing scope; physical switch testing and full editorial review remain outstanding.

@@ -5,6 +5,8 @@ import {AAPA_ROUTE,STORY_TRAVEL_LEGS} from '../src/content/aapaRoute';
 import {AAPA_EPISODES,episodeScene} from '../src/engine/episodeGraph';
 import {wrap,unwrap,validateState} from '../src/storage/save';
 import {previewJump} from '../src/engine/travel';
+import {AAPA_DIALOGUE,AAPA_CHOICE_RESPONSES,aapaMissionLines,aapaContractTransition} from '../src/content/aapaDialogue';
+import {endingPending} from './fixtures/aapaEnding';
 const start=()=>{
  const s=newGame({seed:42,difficulty:'standard'});
  s.sectorId=AAPA_ROUTE.id;s.nodeId=AAPA_ROUTE.start;s.visited=[s.nodeId];s.stats.route=[s.nodeId];
@@ -60,6 +62,53 @@ describe('SG06B story travel',()=>{
   d.nodeId='aapa:courier';directorArrive(d);
   expect(d.director!.cursor.node).toBe('call.depart');
   expect(d.director!.pendingTravel).toBeDefined();
+ });
+ it('all seven committed arrivals present their own response after normal travel and safe stop',()=>{
+  const arrived:string[]=[];
+  endingPending('isolate_solitary',(before,action,after)=>{
+   const current=after.director!,prior=before.director!;
+   if(action.type==='DIRECTOR_DEPART'){
+    const leg=STORY_TRAVEL_LEGS.find(l=>l.choice===action.choiceId)!;
+    expect(after.inventory).toEqual(before.inventory);
+    expect(current.picks).toEqual(prior.picks);
+    expect(aapaMissionLines(leg.scene,current.picks)).toEqual(AAPA_DIALOGUE[leg.scene]);
+   }
+   if(action.type==='JUMP'){
+    const leg=STORY_TRAVEL_LEGS.find(l=>l.choice===prior.pendingTravel?.choice)!;
+    const edge=AAPA_ROUTE.nodes[leg.from].edges.find(e=>e.to===leg.to)!;
+    const cost=previewJump(before,edge);
+    expect(after.stats.jumps).toBe(before.stats.jumps+1);
+    expect(after.inventory.fuel).toBe(before.inventory.fuel-cost.fuel);
+    expect(after.inventory.supplies).toBe(before.inventory.supplies-cost.supplies);
+    if(after.phase==='encounter'){
+     expect(current.picks).toEqual(prior.picks);
+     expect(aapaMissionLines(leg.scene,current.picks)).toEqual(AAPA_DIALOGUE[leg.scene]);
+    }
+   }
+   if((action.type==='JUMP'||action.type==='LEAVE')&&prior.pendingTravel&&!current.pendingTravel){
+    const leg=STORY_TRAVEL_LEGS.find(l=>l.choice===prior.pendingTravel!.choice)!;
+    if(action.type==='LEAVE')expect(after.stats.jumps).toBe(before.stats.jumps);
+    expect(after.nodeId).toBe(leg.to);expect(current.cursor.node).toBe(leg.scene);
+    expect(current.picks.filter(p=>p.choice===leg.choice)).toHaveLength(1);
+    const line=AAPA_CHOICE_RESPONSES[leg.choice].line;
+    expect(aapaMissionLines(leg.scene,current.picks)).toEqual([line,...AAPA_DIALOGUE[leg.scene]]);
+    const snapshot=structuredClone(after);
+    aapaMissionLines(leg.scene,current.picks).pop();
+    expect(after).toEqual(snapshot);
+    expect(aapaMissionLines(leg.scene,[...current.picks,{choice:'later-choice'}])).toEqual(AAPA_DIALOGUE[leg.scene]);
+    arrived.push(leg.choice);
+   }
+   if(action.type==='DIRECTOR_CONTRACT'){
+    expect(aapaContractTransition(before)).toBeUndefined();
+    expect(aapaContractTransition(after)).toContain('No outstanding technical-data agreement');
+    expect(after.inventory).toEqual(before.inventory);
+    const loaded=unwrap(wrap(after)).state!;
+    expect(aapaContractTransition(loaded)).toBe(aapaContractTransition(after));
+    loaded.director!.facts.push('gift.accepted');
+    expect(aapaContractTransition(loaded)).toBeUndefined();
+   }
+  });
+  expect(arrived).toEqual(STORY_TRAVEL_LEGS.map(l=>l.choice));
  });
  it('does not alter normal expedition movement',()=>{
   const s=newGame({seed:42,difficulty:'standard'});

@@ -627,24 +627,52 @@
       "scene": "return.personal",
       "next": "@ending",
       "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "call.depart.1": {
+      "scene": "call.depart",
+      "next": "ferryman.contact",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "ferryman.report.1": {
+      "scene": "ferryman.report",
+      "next": "golden.offer",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "golden.depart.1": {
+      "scene": "golden.depart",
+      "next": "labyrinth.entry",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "labyrinth.exit.1": {
+      "scene": "labyrinth.exit",
+      "next": "other.entry",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "other.exit.1": {
+      "scene": "other.exit",
+      "next": "shores.contact",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "shores.exit.1": {
+      "scene": "shores.exit",
+      "next": "vault.arrival",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "vault.depart.1": {
+      "scene": "vault.depart",
+      "next": "finale.approach",
+      "sourceMatch": "adapted-or-needs-editorial-review"
     }
   },
   "unmappedChoices": {
-    "call.depart.1": "deferred-travel",
-    "ferryman.report.1": "deferred-travel",
-    "golden.depart.1": "deferred-travel",
     "labyrinth.entry.3": "unimplemented-adapter",
-    "labyrinth.exit.1": "deferred-travel",
     "other.review.3": "unimplemented-adapter",
     "other.memorial.1": "unimplemented-adapter",
     "other.memorial.2": "unimplemented-adapter",
     "other.memorial.3": "unimplemented-adapter",
-    "other.exit.1": "deferred-travel",
     "broken.decision.1": "unimplemented-adapter",
     "broken.revoke.1": "unimplemented-adapter",
-    "broken.revoke.2": "unimplemented-adapter",
-    "shores.exit.1": "deferred-travel",
-    "vault.depart.1": "deferred-travel"
+    "broken.revoke.2": "unimplemented-adapter"
   },
-  "revision": "STORY03d: committed terminal presentation"
+  "revision": "STORY03e: supported travel arrivals and explicit unsupported adapters"
 }
