@@ -30,6 +30,7 @@ import { hintFor } from './hints';
 import { hooks, settingsScreen, titleScreen } from './system';
 import { crewFates, openStory, relationships, storiesScreen, storyHistory, storyNotice, storyScreen } from './stories';
 import {cinematicDescriptor} from '../../engine/cinematic';
+import { aapaJournalAvailable,aapaJournalPages,type JournalSection } from '../../content/aapaJournal';
 import { aapaTacticalBrief } from '../../content/aapaTactics';
 import { aapaCrewBriefing } from '../../content/aapaCrew';
 import { aapaDockContext,aapaTradeLog } from '../../content/aapaTrading';
@@ -49,7 +50,7 @@ export function getSession(): Session | null {
   return session;
 }
 
-type View = 'tactical-briefing' | 'crew-briefing' | 'trade-log' | 'engineering-report' | 'navigation-log' | 'captain-log' | 'mission' | 'main' | 'nav' | 'ship' | 'crew' | 'journal' | 'pause' | 'stories' | 'story';
+type View = 'journal-archive' | 'tactical-briefing' | 'crew-briefing' | 'trade-log' | 'engineering-report' | 'navigation-log' | 'captain-log' | 'mission' | 'main' | 'nav' | 'ship' | 'crew' | 'journal' | 'pause' | 'stories' | 'story';
 
 function view(app: App): View {
   return (app.ui.view as View) ?? 'main';
@@ -270,11 +271,13 @@ export const controlsPracticeScreen: ScreenFn = (app) => {
 export const playScreen: ScreenFn = (app) => {
   if (!session) return titleScreen(app);
   const s = session.state;
+  const v = view(app);
+  if(v==='journal-archive'&&aapaJournalAvailable(s))return aapaJournalArchiveScreen(app);
+  if(v==='journal'&&aapaJournalAvailable(s))return journalScreen(app);
   if (s.phase === 'ended') {
     const done = debriefScreen(app);
     return withHint(app, done);
   }
-  const v = view(app);
   if (v === 'pause') return pauseScreen(app);
   if(v==='tactical-briefing'&&aapaTacticalBrief(s).length)return tacticalBriefingScreen(app);
   if (s.phase === 'combat') return withHint(app, combatScreen(app, session, (a) => act(app, a)));
@@ -782,15 +785,41 @@ function levelUpGroup(app: App, crewId: string): MenuNode {
 
 // ------------------------------------------------------------------ journal
 
+/** Separate finite pages keep long archival records within the switch reader.
+ * Returning to the journal or mission never changes the saved expedition. */
+function aapaJournalArchiveScreen(app:App):ScreenView{
+ const s=session!.state,requested=app.ui['mission:journal-section'];
+ const section:JournalSection=requested==='evidence'||requested==='ship-log'?requested:'timeline';
+ const titles:Record<JournalSection,string>={timeline:'Expedition timeline',evidence:'Evidence and case status','ship-log':'Ship log'};
+ const lines=aapaJournalPages(s,section),key='mission:journal-index';
+ const i=Math.max(0,Math.min(Number(app.ui[key]??0),lines.length-1));
+ const move=(n:number)=>{app.ui[key]=n;app.render();app.announce(lines[n]);};
+ const menu:MenuNode[]=[];
+ if(i<lines.length-1)menu.push(action('journal-next','Next entry',()=>move(i+1)));
+ if(i>0)menu.push(action('journal-previous','Previous entry',()=>move(i-1)));
+ menu.push(action('journal-repeat','Repeat entry',()=>app.announce(lines[i])));
+ menu.push(action('journal-back','Back to journal',()=>setView(app,'journal')));
+ return {id:'game-journal-archive',title:titles[section],...common(s),backdrop:'plain',
+  body:'<p class="opening-progress">Entry '+(i+1)+' of '+lines.length+'</p><p class="opening-narrative">'+esc(lines[i])+'</p>',
+  intro:lines[i],menu,menuTitle:titles[section],focus:menu[0]?.id};
+}
 function journalScreen(app: App): ScreenView {
   const s = session!.state;
   const latest = s.log.at(-1);
   const feature = (heading: string, text: string) => `<section class="journal-feature"><p class="journal-kicker">CAPTAIN'S LOG / JUMP ${s.turn}</p><h2>${esc(heading)}</h2><p>${esc(text)}</p></section>`;
   const log = feature('Latest recorded event', latest?.text ?? 'The expedition has begun. No events recorded yet.') + '<p class="journal-reading-hint">Open the full journal to read every entry, including the complete latest event.</p>';
-  if(s.director)return {id:'game-journal',title:'Expedition journal',...common(s),backdrop:'plain',
-    menuTitle: 'Log archive', body: log+'<section class="journal-archive"><h2 class="h-small">The Names We Carry</h2>'+s.director.picks.map(p=>'<p>'+esc(episodeScene(AAPA_EPISODES,p.scene).choices.find(c=>c.id===p.choice)?.label??p.choice)+'</p>').join('')+
-    '<h2 class="h-small">Recorded events</h2>'+s.log.slice().reverse().map(l=>'<p>'+esc(l.text)+'</p>').join('')+'</section>',
-    menu:[action('back-main','Back',()=>setView(app,'main'))]};
+  if(aapaJournalAvailable(s)){
+    const sections:JournalSection[]=['timeline','evidence','ship-log'];
+    const titles:Record<JournalSection,string>={timeline:'Expedition timeline',evidence:'Evidence and case status','ship-log':'Ship log'};
+    const location=SECTORS[s.sectorId].nodes[s.nodeId].name;
+    const summary='Expedition journal at '+location+'. '+s.storyHistory.events.length+' committed history entries.';
+    const full=sections.map(section=>'<h2 class="h-small">'+titles[section]+'</h2>'+aapaJournalPages(s,section).map(line=>'<p>'+esc(line)+'</p>').join('')).join('');
+    return {id:'game-journal',title:'Expedition journal',...common(s),backdrop:'plain',intro:summary,
+      menuTitle:'Log archive',body:feature('The Names We Carry',summary)+'<section class="journal-archive">'+full+'</section>',
+      menu:[...sections.map(section=>action('journal-'+section,titles[section],()=>{
+        app.ui['mission:journal-section']=section;delete app.ui['mission:journal-index'];setView(app,'journal-archive');
+      })),action('back-main',s.phase==='ended'?'Back to expedition report':'Back',()=>setView(app,'main'))]};
+  }
   const clueText: Record<string, string> = {
     relay_log: 'Relay log (from the Kestrel): relay traffic stopped all at once, as if on command. It holds restart codes.',
     echo_map: 'Echo map (from the signal echo): the transmission is being re-broadcast by Relay Kappa-7.',
@@ -1357,6 +1386,7 @@ function debriefScreen(app: App): ScreenView {
     focus: endingLines.length?'db-ending-read':'db-new',
     menu: [
       ...(endingLines.length?[action('db-ending-read','Read ending again',()=>{delete app.ui['mission:ending-report'];delete app.ui['mission:ending-index'];app.go(playScreen);})]:[]),
+      ...(aapaJournalAvailable(s)?[action('db-journal','Expedition journal',()=>setView(app,'journal'))]:[]),
       action('db-new', tut ? 'Start a real expedition' : 'New expedition', () => {
         store.clear(session!.slot);
         session = null;
