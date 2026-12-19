@@ -37,6 +37,7 @@ import { aapaDockContext,aapaTradeLog } from '../../content/aapaTrading';
 import { aapaEngineeringSummary,aapaEngineeringReport } from '../../content/aapaEngineering';
 import { aapaCourseStatus, aapaTravelLog } from '../../content/aapaNavigation';
 import { aapaCaptainLog } from '../../content/aapaCaptainLog';
+import { aapaCharacterMemoryLines } from '../../content/aapaCharacterMemory';
 import { aapaEarlierDecisionLines } from '../../content/aapaConsequences';
 import { aapaMissionLines, aapaCombatAftermath, aapaEndingLines, aapaContractTransition } from '../../content/aapaDialogue';
 import { AAPA_EPISODES, episodeScene } from '../../engine/episodeGraph';
@@ -1472,7 +1473,7 @@ function missionScreen(app:App):ScreenView {
  const contract=aapaContractTransition(s);if(contract)lines.unshift(contract);
  const aftermath=aapaCombatAftermath(s);
  if(scene.id==='vault.arrival')lines.unshift(...aftermath);else lines.push(...aftermath);
- lines.push(...aapaEarlierDecisionLines(s));
+ lines.push(...aapaEarlierDecisionLines(s),...aapaCharacterMemoryLines(s));
  if(scene.id==='finale.test')lines.push(d.consoleTest==='passed'?'Readout: The synthetic test passed. No connection has been opened.':'Readout: The synthetic test failed. All connections remain isolated.');
  if(scene.id==='return.personal'){
   if(d.passengers)lines.push('Passenger transfer: '+(d.passengers.status==='transferred'?'Seven passengers transferred safely.':'Transfer is not confirmed.'));
