@@ -30,6 +30,7 @@ import { hintFor } from './hints';
 import { hooks, settingsScreen, titleScreen } from './system';
 import { crewFates, openStory, relationships, storiesScreen, storyHistory, storyNotice, storyScreen } from './stories';
 import {cinematicDescriptor} from '../../engine/cinematic';
+import { aapaCaptainLog } from '../../content/aapaCaptainLog';
 import { aapaMissionLines, aapaCombatAftermath, aapaEndingLines, aapaContractTransition } from '../../content/aapaDialogue';
 import { AAPA_EPISODES, episodeScene } from '../../engine/episodeGraph';
 import { availableDirectorChoices, availableOptionalEpisodes, directorTravelChoice } from '../../engine/storyDirector';
@@ -43,7 +44,7 @@ export function getSession(): Session | null {
   return session;
 }
 
-type View = 'mission' | 'main' | 'nav' | 'ship' | 'crew' | 'journal' | 'pause' | 'stories' | 'story';
+type View = 'captain-log' | 'mission' | 'main' | 'nav' | 'ship' | 'crew' | 'journal' | 'pause' | 'stories' | 'story';
 
 function view(app: App): View {
   return (app.ui.view as View) ?? 'main';
@@ -274,6 +275,7 @@ export const playScreen: ScreenFn = (app) => {
   if (v === 'ship') return withHint(app, shipScreen(app));
   if (v === 'crew') return withHint(app, crewScreen(app));
   if (v === 'journal') return journalScreen(app);
+  if (v === 'captain-log' && s.director && s.phase==='bridge') return withHint(app,captainLogScreen(app));
   if (v === 'stories' && s.phase === 'bridge') return storiesScreen(app);
   if (v === 'story' && s.phase === 'bridge') return storyScreen(app);
   if (s.phase === 'encounter') return withHint(app, encounterScreen(app));
@@ -348,6 +350,7 @@ function bridgeScreen(app: App): ScreenView {
   const s = session!.state;
   const node = SECTORS[s.sectorId].nodes[s.nodeId];
   const al = alerts(s);
+  const captain=aapaCaptainLog(s);
   const readyTalks = s.crew.filter(c => !session!.problem({ type: 'TALK', crewId: c.id }));
   const menu: MenuNode[] = [
     action('br-nav', 'Navigate', () => setView(app, 'nav'), { description: `Choose the next jump. ${node.edges.length} route${node.edges.length === 1 ? '' : 's'} from here.` }),
@@ -355,7 +358,9 @@ function bridgeScreen(app: App): ScreenView {
     action('br-crew', 'Crew', () => setView(app, 'crew'), { description: readyTalks.length ? `${readyTalks.length} crew conversation${readyTalks.length === 1 ? '' : 's'} ready. Stations, treatment and rest.` : 'Stations, treatment, rest, level-ups.' }),
     action('br-journal', 'Journal', () => setView(app, 'journal'), { description: 'Objective, clues, factions, full log.' }),
   ];
-  if(s.director)menu.unshift(action('br-mission','Mission computer',()=>setView(app,'mission')));
+  if(s.director){
+    menu.unshift(action('br-mission','Mission computer',()=>setView(app,'mission')),action('br-captain-log','Captain’s log',()=>openCaptainLog(app)));
+  }
   const story = s.director?null:storyNotice(s);
   if (story) menu.splice(4, 0, action('br-story', story.label, () => openStory(app, story.id), { description: story.text }));
   if (isDockHere(s)) menu.push(action('br-dock', 'Visit the dock again', () => act(app, { type: 'REVISIT_DOCK' }), { description: `Trade and repair at ${node.name}.` }));
@@ -397,8 +402,32 @@ function bridgeScreen(app: App): ScreenView {
         ${recentLog(s, 5)}
       </div></div>`,
     menu,
+    intro: captain[0],
     focus: 'br-nav',
   };
+}
+
+// ------------------------------------------------------------------ captain's log (AAPA)
+
+function openCaptainLog(app:App):void{
+ delete app.ui['mission:captain-log'];
+ setView(app,'captain-log');
+}
+
+/** A separate, freely readable page keeps the main transmission and its scan
+ * choices unchanged. Returning to the mission does not consume its reading position. */
+function captainLogScreen(app:App):ScreenView{
+ const s=session!.state,lines=aapaCaptainLog(s),key='mission:captain-log';
+ const i=Math.max(0,Math.min(Number(app.ui[key]??0),lines.length-1));
+ const move=(n:number)=>{app.ui[key]=n;app.render();app.announce(lines[n]);};
+ const menu:MenuNode[]=[];
+ if(i<lines.length-1)menu.push(action('captain-next','Next log entry',()=>move(i+1)));
+ if(i>0)menu.push(action('captain-previous','Previous log entry',()=>move(i-1)));
+ menu.push(action('captain-repeat','Repeat log entry',()=>app.announce(lines[i])));
+ menu.push(action('captain-back','Back to mission',()=>setView(app,'main')));
+ return {id:'game-captain-log',title:'Captain’s log',...common(s),backdrop:'plain',
+  body:'<p class="opening-progress">Entry '+(i+1)+' of '+lines.length+'</p><p class="opening-narrative">'+esc(lines[i])+'</p>',
+  intro:lines[i],menu,menuTitle:'Captain’s log',focus:menu[0]?.id};
 }
 
 // ------------------------------------------------------------------ navigation
@@ -1336,6 +1365,7 @@ function missionScreen(app:App):ScreenView {
  if(i>0)menu.push(action('mission-previous','Previous transmission',()=>{app.ui[key]=i-1;app.render();app.announce(lines[i-1]);}));
  menu.push(action('mission-repeat','Repeat transmission',()=>app.announce(lines[i])));
  menu.push(group('mission-ship','Ship and crew',[
+  action('mission-captain-log','Captain’s log',()=>openCaptainLog(app)),
   action('mission-repair','Ship systems',()=>setView(app,'ship')),
   action('mission-crew','Crew',()=>setView(app,'crew')),
   ...(isDockHere(s)?[action('mission-dock','Visit supply dock',()=>act(app,{type:'REVISIT_DOCK'}))]:[]),
