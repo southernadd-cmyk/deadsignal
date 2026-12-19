@@ -158,3 +158,17 @@ The new source mapping gate and negative mutation checks run with full CI. The n
 - `tests/e2e/aapa-ship-history.spec.ts`: both switch modes, historical pages visible and
   spoken, large text, repeat/previous, no save mutation and reload. Existing full CI
   discovers tests. Physical switch/audio verification remains separate.
+
+
+## STORY05f additions
+
+- `src/content/aapaFollowups.ts` and `DIRECTOR_FOLLOWUP`: supported source readouts and
+  guarded acknowledgement using the existing consumed status. The public resolver
+  bypasses physical turn effects, dispatch replay and route progression for this action.
+- `tests/storyFollowups.test.ts` and `tests/fixtures/aapaFollowups.ts`: real trade/recruit
+  next-jump readiness and patrol victory/retreat; isolated loss recorder fixture;
+  preview/read purity, exact single-field change, no duplicate/replay after reload,
+  unsafe/premature/unsupported and conflicting-source rejection.
+- `tests/e2e/aapa-followups.spec.ts`: both switch modes, journal paging and speech,
+  large text, free reading, deliberate acknowledgement, persistence and no replay.
+  Existing full CI discovers both suites. Physical switch/audio tests remain separate.

@@ -1,3 +1,4 @@
+import {aapaFollowupPages} from './aapaFollowups';
 import {aapaFactionRelationshipPages} from './aapaFactionRelationships';
 import type {GameState} from '../engine/types';
 import {SKILLS} from '../engine/types';
@@ -9,7 +10,7 @@ import {aapaReceipt} from './aapaTrading';
 import {CREW_DEFS,PERKS} from './crew';
 import {ITEMS} from './equipment';
 
-export type JournalSection='timeline'|'evidence'|'ship-log'|'relationships';
+export type JournalSection='timeline'|'evidence'|'ship-log'|'relationships'|'followups';
 export function aapaJournalAvailable(s:GameState):boolean{
  return !!s.director&&s.sectorId===AAPA_ROUTE.id&&!!AAPA_ROUTE.nodes[s.nodeId]&&s.phase!=='combat';
 }
@@ -105,6 +106,7 @@ export const JOURNAL_EVIDENCE:Record<string,string>={
  * separate views. None of them changes progression or reconstructs missing history. */
 export function aapaJournalPages(s:GameState,section:JournalSection):string[]{
  if(!aapaJournalAvailable(s))return [];
+ if(section==='followups')return aapaFollowupPages(s);
  if(section==='relationships')return aapaFactionRelationshipPages(s);
  const d=s.director!;
  if(section==='timeline'){

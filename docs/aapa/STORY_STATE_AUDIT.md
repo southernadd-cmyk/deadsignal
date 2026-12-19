@@ -146,3 +146,19 @@ remain missing; malformed or unknown records are not treated as history.
 No new facts, save schema, choice restrictions or resource changes. The fact inventory
 remains 27 gameplay dependencies, 40 presentation-only, 19 record-only (86 total).
 Future consequence adapters can consume the detached ship-state summary.
+
+
+## STORY05f update
+
+The existing dispatch queue now has a live AAPA consumer. The Expedition follow-ups
+journal section displays pending, ready and consumed opportunities for recorded
+recruitment, trade, memorial and bound patrol debriefs. Trade/recruitment wait for the
+existing next-jump rule; battle/loss follow-ups wait for a safe bridge. Acknowledging
+a supported ready source is an explicit player action and changes only the saved
+opportunity status. Reading or leaving the journal has no effect. Duplicate, premature,
+unsafe, wrong-campaign and unsupported legacy sources are rejected. No new scenes,
+automatic rewards, history fabrication, clock advance, RNG, or resource changes.
+Earlier schema migration remains unchanged; consumed records persist and cannot replay.
+
+The fact inventory remains 27 gameplay, 40 presentation-only, 19 record-only;
+the new consumer operates on the existing dispatch and history records, not new flags.

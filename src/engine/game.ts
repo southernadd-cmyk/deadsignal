@@ -5,7 +5,8 @@
  * action the engine would reject.
  */
 import { directorArrive, directorJumpProblem, directorBattleArrive, recordDirectorBattleReport, freshDirector, directorChoose, directorEnterOptional, directorDepart, directorRouteContract, availableOptionalEpisodes, directorTravelChoice } from './storyDirector';
-import { freshStoryDispatch, dispatchNarrative } from './storyDispatch';
+import { aapaFollowupEntries } from '../content/aapaFollowups';
+import { freshStoryDispatch, dispatchNarrative, consumeOpportunity } from './storyDispatch';
 import { freshNarrativeState, recordNarrativeTransition } from './storyHistory';
 import { buyItem, equipGear, freshEquipment, removeGear, installItem, removeModule, removeUpgrade, sellItem } from './equipment';
 import { poweredUpgrade } from './upgrades';
@@ -173,6 +174,12 @@ export function newGame(opts: NewGameOptions): GameState {
 export function resolve(state: GameState, action: GameAction): ResolveResult {
   if (state.phase === 'ended') return { state, events: [], error: 'The expedition is over.' };
   const s: GameState = structuredClone(state);
+  // Acknowledgement is a pure persisted narrative transaction, not a physical
+  // turn. Do not run travel arrival, hazard, RNG, reward or recovery effects.
+  if(action.type==='DIRECTOR_FOLLOWUP'){
+    if(!Number.isSafeInteger(action.sourceSequence)||!aapaFollowupEntries(s).some(e=>e.sourceSequence===action.sourceSequence&&e.canAcknowledge)||!consumeOpportunity(s,action.sourceSequence))return {state,events:[],error:'Follow-up unavailable.'};
+    return {state:s,events:[],error:null};
+  }
   const rng = new Rng(s.rngState);
   const events: GameEvent[] = [];
   const error = apply(s, action, events, rng);
@@ -212,7 +219,7 @@ function bestCrew(s: GameState, skill: 'engineering' | 'medicine'): ReturnType<t
     .sort((a, b) => b.skills[skill] - a.skills[skill])[0];
 }
 
-function apply(s: GameState, a: GameAction, events: GameEvent[], rng: Rng): string | null {
+function apply(s: GameState, a: Exclude<GameAction,{type:'DIRECTOR_FOLLOWUP'}>, events: GameEvent[], rng: Rng): string | null {
   switch (a.type) {
     case 'DIRECTOR_CHOOSE': {
       if(s.sectorId!=='aapa_corridor')return 'Narrative campaign unavailable.';
