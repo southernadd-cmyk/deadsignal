@@ -1,0 +1,26 @@
+# STORY03-BASE — narrative test audit
+
+Scope: main at 2d67ba60f3d70e5853c0fda34950688033a21e4d, AAPA authored campaign and relevant legacy story regression. CI #483 previously passed, but this is an inspection of existing assertions, not a fresh run. Existing Vitest includes tests/story*.test.ts, tests/episodeGraph.test.ts and tests/unit/**/*.test.ts; Playwright includes tests/e2e. Keep legacy and AAPA distinct. PR #166 independently addresses relaxed/balance tests outside scope; do not duplicate its changes.
+
+| Existing file | Asserted behaviour / evidence | Gap or next step |
+|---|---|---|
+| tests/episodeGraph.test.ts | Pack structure, 14 episodes/62 scenes/124 choices/5 endings; explicit adapter acceptance, optional return, observed route outcomes | Structural count is not runtime coverage; update counts only when authored content changes |
+| tests/storyDirector.test.ts | Legacy/migration isolation, copied state, committed facts, save, optional windows, no double payment, evidence/capability checks, corrupt context | Presentation and speech of actual resulting state |
+| tests/storyDispatch.test.ts | Future jump and safe stop, current capability, no invented rescue or post-defeat story, no replay after migration, preview/rejection purity | Browser display after interruption |
+| tests/storyHistory.test.ts | Actual travel, migration, sequence validation, detached historical/current values, no credit for planning | Journal wording and ordering on screen |
+| tests/storyTransactions.test.ts | Exactly-once rescue and actual passenger transfer, atomic purchase/contracts, equipment and evidence guards | Matching result line and UI cancellation |
+| tests/storyTravel.test.ts | Seven authored travel legs match real edges; authorised jump costs once, dock LEAVE/reload, no stale arrival, legacy movement | Arrival and resumed narrative |
+| tests/storyResolution.test.ts | Real patrol battle bound to correct history, victory reducer, isolation persistence, synthetic test failure, explicit restoration, shutdown cancel/confirm, aid not delivery | Combat handoff/retreat/defeat presentation and all ending prose |
+| tests/storyCampaignIntegration.test.ts | Five named endings via public reducer; save validation/round-trip after every step; rejected jump/legacy action | Optional episodes not all exercised; no browser presentation/speech |
+| tests/unit/storyGraph.test.ts | Prototype graph exhaustive validation, alternate paths, invalid targets/facts, dead ends/cycles/budget | Not proof of AAPA reachability |
+| tests/unit/narrative.test.ts | Legacy N05–07 record accounting, conditional crew, dock faction, radio order, guardian lines, survivor debrief and schema migration | AAPA response accounting distinct |
+| tests/unit/narrative-crew.test.ts | N01–04 record accounting; one-time opening and crew talk; no resource cost | AAPA conditional crew lines |
+| tests/unit/stories.test.ts | 12 quests, 24 pair events; safe-stop offer conditions, economic and trust limits, decline/death, migration | Legacy side-story coverage not AAPA |
+| tests/e2e/ds08-stories.spec.ts | Legacy side story via one/two-switch keys, decline confirmation, later/reload, journal and trust | AAPA switch paths |
+| tests/e2e/ds08-voice.spec.ts | Real fight crew portrait and line; crew-voice-off excludes line from live region | Actual AAPA speech output |
+| tests/e2e/mission-art.spec.ts | AAPA mission art, paging, repeat/reader, resize/fallback/high contrast, no save mutation | Actual committed-choice text and speech |
+| tests/e2e/hub-speech.spec.ts | Hub speech ticket waits, completes and interrupts with scan hold | AAPA story-specific hub speech and preferences |
+
+## Baseline gate and evidence
+
+The new source mapping gate and negative mutation checks run with full CI. The new browser scenarios test the concrete opening response using normal reducer-backed UI and automated switch key events. Existing narrow layout and cinematic scopes remain unchanged; any story source/test change uses full CI. No additional duplicate test command or balance-workflow change. CI artifact distinguishes mapped from unmapped IDs. Coverage of spoken content across the whole campaign, full graph reachability, human semantic review, physical switch hardware, and WCAG assessment remain outstanding. Extend the existing regression suites with every STORY03–12 change, including no premature outcomes, unchanged gameplay effects and save compatibility.

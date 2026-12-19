@@ -647,3 +647,13 @@ export const AAPA_CHOICE_RESPONSES:Record<string,{next:string;line:string}>={
     "line": "Narrator: Bell acknowledges the minimal resolution notice."
   }
 };
+
+/** Presentation-only: the immediately preceding committed pick must lead to this scene.
+ * Never render an adapter preview as a committed response. Returns a detached array. */
+export function aapaMissionLines(sceneId:string,picks:readonly {choice:string}[]):string[]{
+  const lines=[...(AAPA_DIALOGUE[sceneId]??[])];
+  const last=picks.at(-1);
+  const response=last?AAPA_CHOICE_RESPONSES[last.choice]:undefined;
+  if(response?.next===sceneId)lines.unshift(response.line);
+  return lines;
+}

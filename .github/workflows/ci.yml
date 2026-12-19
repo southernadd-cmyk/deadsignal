@@ -49,8 +49,10 @@ jobs:
       - name: Targeted cinematic unit tests
         if: steps.scope.outputs.scope == 'cinematic'
         run: npx vitest run tests/unit/characterMontage.test.ts tests/unit/cinematicStills.test.ts tests/unit/storyArt.test.ts
-      - name: Unit tests
+      - name: Unit tests (including AAPA narrative regression)
         if: steps.scope.outputs.scope == 'full'
+        env:
+          STORY_COVERAGE_REPORT: story-coverage-report.json
         run: npm test
       - name: 3D combat sampling benchmark (CPU only)
         if: steps.scope.outputs.scope == 'full'
@@ -78,6 +80,14 @@ jobs:
       - name: Full end-to-end regression
         if: steps.scope.outputs.scope == 'full'
         run: npm run test:e2e -- --max-failures=1
+      - name: Upload narrative coverage inventory
+        uses: actions/upload-artifact@v4
+        if: always() && steps.scope.outputs.scope == 'full'
+        with:
+          name: aapa-story-coverage
+          path: story-coverage-report.json
+          retention-days: 14
+          if-no-files-found: warn
       # Preserve DS09-8 viewport screenshots and HTML report after a green UI PR
       # so visual evaluation is possible without relying on geometry assertions.
       - uses: actions/upload-artifact@v4
