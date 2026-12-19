@@ -159,3 +159,91 @@ test('published manifest advertises native Hub keyboard and profile saves',async
     standalone:true,hubs:{switch:true,benny:true}
   });
 });
+
+
+// Reproduce the visual-audit conditions in the actual receiver iframe,
+// including activating controls under stress rather than only taking PNGs.
+for(const mode of ['narrow','enlarged'] as const) test('WCAG V01/V02 '+mode+' settings, pause and confirmation remain operable',async({page})=>{
+  const {frame,child,active,button,focus,go,screen,save}=await fixture(page);
+  // Reach the original settings checkpoint using the normal 22px preference.
+  await go('title-settings');await go('set-g-display');await go('set-text');
+  await expect(button('set-text')).toContainText('22px');
+  // Fix the child viewport directly: 320 CSS px is the reflow reference;
+  // 1432 x 842 reproduces the successful Hub visual audit's desktop frame.
+  const size=mode==='narrow'?{width:320,height:670}:{width:1432,height:842};
+  async function resize(s:{width:number;height:number}){
+    await page.setViewportSize({width:s.width+16,height:s.height+100});
+    await page.locator('iframe').evaluate((e,v)=>{e.style.width=v.width+'px';e.style.height=v.height+'px'},s);
+    await expect.poll(()=>child.evaluate(()=>[innerWidth,innerHeight])).toEqual([s.width,s.height]);
+  }
+  await resize(size);
+  async function probe(on:boolean){
+    if(mode!=='enlarged') return;
+    await child.evaluate(enable=>{
+      const marker='data-wcag-fixture-size';
+      for(const e of document.querySelectorAll<HTMLElement>('['+marker+']')) {
+        e.style.removeProperty('font-size');
+        e.removeAttribute(marker);
+      }
+      if(!enable)return;
+      const targets=[...document.body.querySelectorAll<HTMLElement>('*')].filter(e=>
+        e instanceof HTMLElement&&e.getClientRects().length&&getComputedStyle(e).visibility==='visible'&&
+        [...e.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent?.trim()));
+      const sizes=targets.map(e=>[e,parseFloat(getComputedStyle(e).fontSize)] as const);
+      for(const [e,size] of sizes){e.setAttribute(marker,String(size));e.style.setProperty('font-size',size*2+'px','important')}
+    },on);
+  }
+  async function inspect(name:string,modal=false){
+    await page.screenshot(); // compositor barrier, as in Hub visual probe
+    const result=await child.evaluate(isModal=>{
+      const root=isModal?document.querySelector('.modal-backdrop:last-child .modal'):document.querySelector('#layout');
+      const commands=[...root!.querySelectorAll<HTMLElement>(isModal?'.modal-menu [data-scan]':'#menu [data-scan],#scanbar [data-scan]')];
+      const failures=commands.flatMap(e=>{
+        const r=e.getBoundingClientRect();
+        const clips=[...e.querySelectorAll<HTMLElement>('.act-label,.act-desc,.act-reason')].filter(x=>x.getClientRects().length).filter(x=>{
+          const q=x.getBoundingClientRect();return q.top<r.top-1||q.bottom>r.bottom+1||q.left<r.left-1||q.right>r.right+1||x.scrollHeight>x.clientHeight+2;
+        }).map(x=>x.textContent);
+        return r.width<24||r.height<24||r.top<0||r.left<0||r.right>innerWidth+1||r.bottom>innerHeight+1||clips.length?
+          [{id:e.dataset.id,rect:r.toJSON(),clips}]:[];
+      });
+      const markers=[...root!.querySelectorAll<HTMLElement>('[data-wcag-fixture-size]')];
+      const menuRows=new Set(commands.filter(e=>e.closest('#menu')).map(e=>Math.round(e.getBoundingClientRect().top))).size;
+      return {count:commands.length,failures,menuRows,targets:markers.length,verified:markers.filter(e=>Math.abs(parseFloat(getComputedStyle(e).fontSize)-2*Number(e.dataset.wcagFixtureSize))<.15).length,
+        scroll:[document.documentElement.scrollWidth,document.documentElement.scrollHeight],viewport:[innerWidth,innerHeight]};
+    },modal);
+    await test.info().attach(name,{body:await page.screenshot(),contentType:'image/png'});
+    expect(result.count).toBeGreaterThan(0);
+    expect(result.failures,JSON.stringify(result)).toEqual([]);
+    if(name==='game-pause-enlarged') expect(result.menuRows,'Six wide pause commands must remain on two rows').toBe(2);
+    if(mode==='enlarged'){expect(result.targets).toBeGreaterThan(0);expect(result.verified).toBe(result.targets)}
+    expect(result.scroll[0]).toBeLessThanOrEqual(result.viewport[0]+1);
+    expect(result.scroll[1]).toBeLessThanOrEqual(result.viewport[1]+1);
+  }
+  await probe(true);await inspect('display-settings-'+mode);
+  // Tab through all choices, including the reader stop, with no manual scroll.
+  await focus('set-text');await page.keyboard.press('Tab');await page.keyboard.press('Shift+Tab');
+  await expect.poll(active).toBe('set-text');
+  await focus('__more');await page.keyboard.press('Enter');
+  await probe(true);await inspect('display-settings-page-two-'+mode);
+  await go('__back');await probe(false);
+  await go('__reader-open');await expect(frame.locator('.reader-sheet')).toBeVisible();
+  await go('__reader-close');await resize({width:1272,height:665});await go('set-back');await screen('title');
+  await go('title-new');await go('launch-mode');await go('launch-m-slice');await go('launch-start');
+  await screen('opening');await go('opening-skip');await screen('game-bridge');
+  // Navigate to a real jump confirmation; cancel without moving or spending supplies.
+  await go('br-nav');await screen('game-nav');
+  await resize(size);
+  const route=await frame.locator('#menu button[data-id^="nav-"][data-scan]').first().getAttribute('data-id');
+  expect(route).not.toBeNull();
+  const prior=await save();await go(route!);await expect(button('confirm-cancel')).toBeVisible();
+  if(mode==='narrow')await inspect('jump-confirmation-narrow',true);
+  await go('confirm-cancel');expect(await save()).toBe(prior);
+  await go('back-main');await go('br-pause');await screen('game-pause');
+  await probe(true);await inspect('game-pause-'+mode);
+  await focus('__reader-open');await expect.poll(active).toBe('__reader-open');
+  await focus('pa-help');await page.keyboard.press('Tab');await page.keyboard.press('Shift+Tab');
+  await expect.poll(active).toBe('pa-help');
+  await go('pa-abandon');await expect(button('confirm-cancel')).toBeVisible();
+  await go('confirm-cancel');expect(await save()).toBe(prior);
+  await go('pa-quit');await screen('title');expect(await save()).not.toBeNull();
+});

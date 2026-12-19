@@ -1,0 +1,115 @@
+/* WCAG V01/V02: settings and the pause menu must fit their real text, not a
+   fixed-height command deck. The existing Read all settings / Read mission
+   status actions give switch users the full paginated report. No manual
+   scrolling, changes to labels, or changes to saved game state. */
+#layout.layout[data-reader='false']:is([data-screen='settings'],[data-screen='game-pause']) {
+  height:100dvh!important;min-height:0!important;max-height:100dvh!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-areas:'main' 'panel'!important;
+  grid-template-rows:minmax(0,1fr) auto!important;
+}
+#layout.layout[data-reader='false']:is([data-screen='settings'],[data-screen='game-pause'])>.main {
+  grid-area:main!important;
+  width:min(760px,100%);min-height:0!important;height:100%!important;
+  max-height:100%!important;align-self:stretch;justify-self:center;
+}
+#layout.layout[data-reader='false']:is([data-screen='settings'],[data-screen='game-pause'])>.panel {
+  grid-area:panel!important;
+  min-height:0!important;height:auto!important;max-height:none!important;
+}
+#layout.layout[data-reader='false']:is([data-screen='settings'],[data-screen='game-pause'])>.scene-zone,
+#layout.layout[data-reader='false']:is([data-screen='settings'],[data-screen='game-pause'])>.topbar {
+  display:none!important;
+}
+#layout.layout[data-reader='false']:is([data-screen='settings'],[data-screen='game-pause']) .panel .console-head,
+#layout.layout[data-reader='false']:is([data-screen='settings'],[data-screen='game-pause']) .panel .hint {
+  height:auto;max-height:none;overflow:visible;
+}
+#layout.layout[data-reader='false']:is([data-screen='settings'],[data-screen='game-pause']) .console-kicker {
+  display:none; /* decorative duplicate of the command heading */
+}
+#layout.layout[data-reader='false']:is([data-screen='settings'],[data-screen='game-pause']) .panel .menu {
+  flex:none;min-height:0;max-height:none;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-template-rows:none!important;grid-auto-rows:minmax(64px,auto);
+}
+#layout.layout[data-reader='false']:is([data-screen='settings'],[data-screen='game-pause']) .panel .menu>.act {
+  /* The legacy wide composer uses a six-column track with span-2
+     children. This deck has three tracks: reset that span so six commands
+     occupy two rows, not six, leaving room for the reader action. */
+  grid-column:auto;grid-row:auto;
+  height:auto;min-height:64px;max-height:none;align-items:center;
+}
+#layout.layout[data-reader='false']:is([data-screen='settings'],[data-screen='game-pause']) .panel .act-text {
+  min-width:0;overflow:visible;overflow-wrap:anywhere;
+}
+#layout.layout[data-reader='false']:is([data-screen='settings'],[data-screen='game-pause']) .panel .scanbar {
+  flex-wrap:wrap;min-height:64px;height:auto;max-height:none;overflow:visible;
+}
+#layout.layout[data-reader='false']:is([data-screen='settings'],[data-screen='game-pause']) .panel .scanbar>.act {
+  flex:1 1 0;min-width:0;min-height:64px;max-height:none;height:auto;max-width:none;
+}
+#layout.layout[data-reader='false']:is([data-screen='settings'],[data-screen='game-pause']) .panel .mode-line {
+  flex:1 1 30%;overflow-wrap:anywhere;
+}
+@media(max-width:600px) {
+  #layout.layout[data-reader='false']:is([data-screen='settings'],[data-screen='game-pause']) .panel .menu {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  #layout.layout[data-reader='false']:is([data-screen='settings'],[data-screen='game-pause']) .panel :is(.act-marker,.act-arrow) {
+    display:none;
+  }
+}
+@media(max-height:560px) {
+  #layout.layout[data-reader='false']:is([data-screen='settings'],[data-screen='game-pause']) {
+    grid-template-areas:'panel'!important;grid-template-rows:minmax(0,1fr)!important;
+  }
+  #layout.layout[data-reader='false']:is([data-screen='settings'],[data-screen='game-pause'])>.main {display:none!important}
+  #layout.layout[data-reader='false']:is([data-screen='settings'],[data-screen='game-pause']) .panel .menu {flex:1}
+}
+/* Confirmation actions use the full modal width on narrow devices, including
+   the explanatory Cancel text. The existing message reader pages the body. */
+@media(max-width:400px) {
+  #modal-root .modal-backdrop {padding:8px}
+  #modal-root .modal[aria-labelledby='mt-confirm'] {
+    width:100%;min-width:0;padding:8px;
+    height:calc(100dvh - 16px);max-height:calc(100dvh - 16px)!important;
+  }
+  #modal-root .modal[aria-labelledby='mt-confirm'] .modal-menu {
+    grid-template-columns:minmax(0,1fr);grid-template-rows:none;
+    grid-auto-rows:minmax(64px,auto);min-height:0;max-height:none;
+    padding:0;gap:5px;
+  }
+  #modal-root .modal[aria-labelledby='mt-confirm'] .modal-menu>.act {
+    height:auto;min-height:64px;max-height:none;min-width:0;padding:6px;
+  }
+  #modal-root .modal[aria-labelledby='mt-confirm'] .modal-menu .act-marker {display:none}
+  #modal-root .modal[aria-labelledby='mt-confirm'] .modal-menu .act-text {min-width:0;overflow:visible}
+}
+@media(min-width:1101px) and (min-height:561px) {
+  #layout.layout[data-reader='false'][data-screen='game-pause'] {
+    grid-template-areas:'top' 'main' 'panel'!important;
+    grid-template-rows:auto minmax(0,1fr) auto!important;
+  }
+  #layout.layout[data-reader='false'][data-screen='game-pause']>.topbar {
+    display:grid!important;height:auto;min-height:0;max-height:none;
+    grid-template-columns:minmax(0,1fr);overflow:visible;
+  }
+  #layout.layout[data-reader='false'][data-screen='game-pause']>.topbar .brand {display:none}
+  #layout.layout[data-reader='false'][data-screen='game-pause']>.topbar .status {height:auto;max-height:none;overflow:visible}
+}
+/* Keep the bounded settings overview readable when the command deck needs
+   more room. The unmodified full text is still available under Read all
+   settings (the reader is a separate layout, not subject to these rules). */
+#layout.layout[data-reader='false'][data-screen='settings'] #screen-body {
+  container-type:size;container-name:settings-preview;
+}
+@container settings-preview (max-height:420px) {
+  .settings-brief>p:last-child {display:none}
+}
+@container settings-preview (max-height:240px) {
+  .settings-brief>.settings-key-summary {display:none}
+}
+@container settings-preview (max-height:100px) {
+  .settings-brief>p {display:none}
+}
