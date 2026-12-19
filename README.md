@@ -34,12 +34,19 @@ Reviewed [Benny's accessibility guide](https://github.com/NARBEHOUSE/Narbehouse.
 | Choice scanner | A03, A06, A12, PRs #155, #158, #164: blank, brake, parking and parent focus regression. Exhaustive navigation and nested row-local scan policy remain to be verified. |
 | Speech | A04, A08, PRs #156, #160: simulated speech completion/interruption and emergency speaker routing. Real speaker output and manual navigation during Help need testing. |
 | Confirmations | A05, PR #157: direct journal and reversible gear assignment; resource and destructive safeguards retained. |
+| Native keyboard | WCAG-01g, PR #187: trusted Switch Game Hub session, native Tab/Shift+Tab, Enter/Space, focus restoration, reading station, cancel and profile-save continuity in automated Chromium tests. Actual Hub acceptance is tracked separately. |
 | Exit | A06 adds confirmed title-to-Hub message; actual host integration unverified. |
 | Layout | Existing responsive and fixed-page browser regressions. Device-specific visual accessibility unverified. |
 | Difficulty | A10–11, PRs #162–163: emergency hull, crew, critical-system, repair and fuel recovery. Full campaign completion still needs testing. |
 | Graphics | A09, PR #161: shared quality resolver and three renderer profiles. Actual live inheritance, resize budget, first-launch readiness and target-device performance need dedicated validation. |
 
 This is a partial acceptance record, not certification. Physical one- and two-switch playthroughs, iOS Switch Control, actual host embedding, and full device-specific checks remain outstanding.
+
+## Native keyboard navigation in the Switch Game Hub
+
+Enable **Keyboard navigation** in the Switch Game Hub's advanced accessibility settings, then launch Dead Signal. Tab and Shift+Tab move real browser focus; Enter or Space activates the focused button. The same menus, reading station, confirmation dialogs and profile saves are available. The session does not run automatic or step scanning, and the saved switch preferences are retained for a normal switch launch. Standalone controls and Benny's Hub switch controls are unchanged.
+
+The manifest advertises keyboard navigation v1. CI runs the native journey with a simulated same-origin Hub parent; after Pages deployment, the same journey runs against the exact published build. This is not physical switch testing or a WCAG certification; real Switch Game Hub integration is verified separately.
 
 ## Relaxed difficulty
 
@@ -111,7 +118,7 @@ Node version is pinned in `.nvmrc`. The build uses a relative base path, so it w
 
 ## Testing honesty
 
-The automated end-to-end tests drive the game with **keyboard events that emulate switches** in Chromium. They are not physical switch testing. Playthroughs with real one- and two-switch hardware are a separate human release gate (DS10), and no such testing has been done yet.
+The automated end-to-end tests drive the game with **keyboard events that emulate switches** as well as native Tab/Shift+Tab/Enter/Space navigation in Chromium. They are not physical switch testing. Playthroughs with real one- and two-switch hardware are a separate human release gate (DS10), and no such testing has been done yet.
 
 ## Art
 

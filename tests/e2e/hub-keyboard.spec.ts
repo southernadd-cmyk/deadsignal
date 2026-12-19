@@ -1,11 +1,13 @@
 import { expect, test, type Page } from '@playwright/test';
 
+// Keep the very same journey for the local Vite build and the deployed game.
+const gamePath = process.env.DS_PUBLISHED === '1' ? '/deadsignal/' : '/';
 const profile = '0123456789abcdef0123456789abcdef';
 const prefix = 'switch-hub-save-v1:' + profile + ':deadsignal:';
 
 async function fixture(page: Page) {
   await page.route('**/switch/', route => route.fulfill({contentType:'text/html',body:`<!doctype html><html data-scan-exclude><body>
-  <script src="/vendor/narbe-choice-voice.js"></script><script>
+  <script src="${gamePath}vendor/narbe-choice-voice.js"></script><script>
   NarbeScanManager.updateSettings({autoScan:true,scanSpeedIndex:0,inputSensitivityIndex:0,waitForSpeech:false,spaceBrake:true,parking:'chosen'});
   NarbeVoiceManager.updateSettings({ttsEnabled:false});
   localStorage.setItem('${prefix}settings',JSON.stringify({version:1,graphicsEnabled:false,textSize:18}));
@@ -13,8 +15,8 @@ async function fixture(page: Page) {
   <script>
   const frame=document.querySelector('iframe');
   const launch=document.querySelector('#launch');
-  launch.onclick=()=>{frame.src='/?hubKeyboard=1&hubProfile=${profile}'};
-  document.querySelector('#switch').onclick=()=>{frame.src='/?hubProfile=${profile}'};
+  launch.onclick=()=>{frame.src='${gamePath}?hubKeyboard=1&hubProfile=${profile}'};
+  document.querySelector('#switch').onclick=()=>{frame.src='${gamePath}?hubProfile=${profile}'};
   window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===frame.contentWindow&&e.data?.action==='focusBackButton'){frame.src='about:blank';launch.focus()}});
   </script></body></html>`}));
   await page.goto('/switch/');
@@ -54,6 +56,7 @@ test('trusted Hub native keyboard: settings, tutorial, expedition, dialogs, save
   await expect.poll(active).toBe('title-tutorial');
   await page.keyboard.press('Shift+Tab');
   await expect.poll(active).toBe('title-new');
+  await expect.poll(()=>button('title-new').evaluate(b=>b.matches(':focus-visible')&&parseFloat(getComputedStyle(b).outlineWidth)>=3)).toBe(true);
   await page.waitForTimeout(2300);
   await expect.poll(active).toBe('title-new');
   await expect(frame.locator('.is-scan-focus')).toHaveCount(0);
@@ -103,6 +106,7 @@ test('trusted Hub native keyboard: settings, tutorial, expedition, dialogs, save
   await go('back-main');
   await screen('game-bridge');
   await expect.poll(active).toBe('br-nav');
+  if(process.env.DS_PUBLISHED==='1') await test.info().attach('published-keyboard-bridge',{body:await page.screenshot(),contentType:'image/png'});
   await go('br-pause');
   await screen('game-pause');
   const before=await save();
@@ -123,6 +127,7 @@ test('trusted Hub native keyboard: settings, tutorial, expedition, dialogs, save
   await go('title-exit-hub');
   await go('confirm-ok');
   await expect(page.locator('#launch')).toBeFocused();
+  await expect.poll(()=>child.url()).toBe('about:blank');
   await page.keyboard.press('Space');
   await screen('title');
   await go('title-continue');
@@ -139,7 +144,18 @@ test('trusted Hub native keyboard: settings, tutorial, expedition, dialogs, save
 });
 
 test('standalone query cannot activate Hub keyboard mode',async({page})=>{
-  await page.goto('/?hubKeyboard=1');
+  await page.goto(gamePath+'?hubKeyboard=1');
   await expect(page.locator('#app')).toBeVisible();
   await expect(page.locator('html')).not.toHaveAttribute('data-keyboard-navigation','true');
+});
+
+// Capability advertisement is part of the built and published release, not
+// just the receiver source. Every existing compatibility flag must remain intact.
+test('published manifest advertises native Hub keyboard and profile saves',async({request})=>{
+  const response=await request.get(gamePath+'hub.config.json');
+  expect(response.ok()).toBe(true);
+  expect(await response.json()).toMatchObject({
+    schemaVersion:1,id:'deadsignal',launchPath:'./',keyboardNavigation:1,profileSaves:1,
+    standalone:true,hubs:{switch:true,benny:true}
+  });
 });
