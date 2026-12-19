@@ -207,12 +207,14 @@ for(const mode of ['narrow','enlarged'] as const) test('WCAG V01/V02 '+mode+' se
           [{id:e.dataset.id,rect:r.toJSON(),clips}]:[];
       });
       const markers=[...root!.querySelectorAll<HTMLElement>('[data-wcag-fixture-size]')];
-      return {count:commands.length,failures,targets:markers.length,verified:markers.filter(e=>Math.abs(parseFloat(getComputedStyle(e).fontSize)-2*Number(e.dataset.wcagFixtureSize))<.15).length,
+      const menuRows=new Set(commands.filter(e=>e.closest('#menu')).map(e=>Math.round(e.getBoundingClientRect().top))).size;
+      return {count:commands.length,failures,menuRows,targets:markers.length,verified:markers.filter(e=>Math.abs(parseFloat(getComputedStyle(e).fontSize)-2*Number(e.dataset.wcagFixtureSize))<.15).length,
         scroll:[document.documentElement.scrollWidth,document.documentElement.scrollHeight],viewport:[innerWidth,innerHeight]};
     },modal);
     await test.info().attach(name,{body:await page.screenshot(),contentType:'image/png'});
     expect(result.count).toBeGreaterThan(0);
     expect(result.failures,JSON.stringify(result)).toEqual([]);
+    if(name==='game-pause-enlarged') expect(result.menuRows,'Six wide pause commands must remain on two rows').toBe(2);
     if(mode==='enlarged'){expect(result.targets).toBeGreaterThan(0);expect(result.verified).toBe(result.targets)}
     expect(result.scroll[0]).toBeLessThanOrEqual(result.viewport[0]+1);
     expect(result.scroll[1]).toBeLessThanOrEqual(result.viewport[1]+1);
@@ -238,6 +240,7 @@ for(const mode of ['narrow','enlarged'] as const) test('WCAG V01/V02 '+mode+' se
   await go('confirm-cancel');expect(await save()).toBe(prior);
   await go('back-main');await go('br-pause');await screen('game-pause');
   await probe(true);await inspect('game-pause-'+mode);
+  await focus('__reader-open');await expect.poll(active).toBe('__reader-open');
   await focus('pa-help');await page.keyboard.press('Tab');await page.keyboard.press('Shift+Tab');
   await expect.poll(active).toBe('pa-help');
   await go('pa-abandon');await expect(button('confirm-cancel')).toBeVisible();

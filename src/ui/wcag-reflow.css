@@ -34,6 +34,10 @@
   grid-template-rows:none!important;grid-auto-rows:minmax(64px,auto);
 }
 #layout.layout[data-reader='false']:is([data-screen='settings'],[data-screen='game-pause']) .panel .menu>.act {
+  /* The legacy wide composer uses a six-column track with span-2
+     children. This deck has three tracks: reset that span so six commands
+     occupy two rows, not six, leaving room for the reader action. */
+  grid-column:auto;grid-row:auto;
   height:auto;min-height:64px;max-height:none;align-items:center;
 }
 #layout.layout[data-reader='false']:is([data-screen='settings'],[data-screen='game-pause']) .panel .act-text {
