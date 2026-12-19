@@ -12,6 +12,7 @@ import './ui/journal-theatre.css';
 import './ui/combat-theatre.css';
 import './ui/dock-theatre.css';
 import './ui/hub-display.css';
+import './ui/wcag-reflow.css';
 import { App } from './ui/app';
 import { setupScreen, titleScreen } from './ui/screens/system';
 import { registerGame } from './ui/screens/game';
@@ -23,3 +24,4 @@ app.go(app.settings.firstLaunchDone ? titleScreen : setupScreen);
 
 // Exposed for automated tests and debugging only; the game never reads it.
 (window as unknown as { __deadsignal?: App }).__deadsignal = app;
+

@@ -1028,6 +1028,12 @@ export class App {
     this.els.modalRoot.appendChild(el);
     this.paginateModal();
     this.paintModal();
+    // Intrinsic-height confirmation choices can change the message rectangle.
+    // Measure it again with the actual controls present before starting scan.
+    if (m.id === 'confirm' && window.innerWidth <= 400) {
+      this.paginateModal();
+      this.paintModal();
+    }
     this.scanner.release('modal');
     this.scanner.refresh({ prefer: m.focus ?? null, reset: true });
     if (this.speech.active) {
@@ -1217,3 +1223,4 @@ function safeStorage(): Storage | undefined {
     return undefined;
   }
 }
+

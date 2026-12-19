@@ -159,3 +159,22 @@ for (const v of [{width:1440,height:900,textSize:18},{width:1024,height:768,text
     await expect(page.locator('#layout')).toHaveAttribute('data-screen','title');
   });
 }
+
+
+test('WCAG V02 320px settings and pause retain two-switch access',async({page})=>{
+  await page.setViewportSize({width:1280,height:720});
+  await seedSettings(page,{textSize:22,graphicsEnabled:false});
+  await page.addInitScript(save=>localStorage.setItem('deadsignal.save.expedition.current',save),wrap(newGame({seed:42,difficulty:'standard'})));
+  await page.goto('./');
+  await twoSwitch(page,'title-continue');await twoSwitch(page,'opening-skip');
+  await twoSwitch(page,'br-pause');
+  await page.setViewportSize({width:320,height:670});
+  await inspect(page,'wcag-pause-two-switch-narrow');
+  await twoSwitch(page,'pa-settings');await inspect(page,'wcag-settings-two-switch-narrow');
+  await twoSwitch(page,'set-g-display');await inspect(page,'wcag-display-two-switch-narrow');
+  await twoSwitch(page,'__back');await twoSwitch(page,'__reader-open');
+  await expect(page.locator('.reader-sheet')).toBeVisible();
+  await twoSwitch(page,'__reader-close');await twoSwitch(page,'set-back');
+  await twoSwitch(page,'pa-quit');await expect(page.locator('#app')).toHaveAttribute('data-screen','title');
+  expect(await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'))).not.toBeNull();
+});
