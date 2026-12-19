@@ -61,3 +61,9 @@ The new source mapping gate and negative mutation checks run with full CI. The n
 - `tests/storyCaptainLog.test.ts`: current state formatting, actual committed and pending travel, no speculative arrival, suspended optional mission, actual ship/crew condition, latest recorded event, save reload, detached reads and legacy/terminal rejection.
 - `tests/e2e/aapa-captain-log.spec.ts`: one- and two-switch access from the mission computer and AAPA bridge respectively, every page visible and spoken, repeat, fixed-screen and free reading, back to the original view and reload.
 - Existing full CI discovers these files. No workflow changes or source choice mapping count changes. Manual physical switch and audio checks remain outstanding.
+
+## STORY04b additions
+
+- `tests/storyNavigationLog.test.ts`: actual public-reducer journeys, route status before and after authorisation, cancellation/rejection, recorded physical dock arrival versus safe-stop mission commit, all seven ordered arrivals, actual patrol retreat, migrated missing history, immutability and reload. No invented location records or outcomes.
+- `tests/e2e/aapa-navigation-log.spec.ts`: navigation / captain’s log paths using one/two-switch controls, paging, speech, replay, no scroll or clipping at tested sizes, returning to original page, cancelled jump and unchanged save. Existing arrival and gameplay tests remain in full CI.
+- No CI workflow change and no source mapping count change; actual audio and physical-device tests remain outstanding.

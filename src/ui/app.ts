@@ -621,7 +621,7 @@ export class App {
   }
 
   private isStoryReader(view: ScreenView | null): boolean {
-    return !!view && (view.id === 'opening' || view.id === 'crew-talk' || view.id === 'game-captain-log' || view.id.startsWith('game-enc-'));
+    return !!view && (view.id === 'opening' || view.id === 'crew-talk' || view.id === 'game-captain-log' || view.id === 'game-navigation-log' || view.id.startsWith('game-enc-'));
   }
 
   private narrateReaderPage(label: string): void {
