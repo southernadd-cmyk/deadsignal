@@ -128,3 +128,17 @@ The new source mapping gate and negative mutation checks run with full CI. The n
 - `tests/e2e/aapa-character-memory.spec.ts`: both switch modes, Bell's different return
   transmissions with speech, repeat, previous, large text, unchanged save and reload.
   Existing full CI discovers both suites. Actual physical switches/audio remain separate.
+
+
+## STORY05d additions
+
+- `src/content/aapaFactionRelationships.ts`: eight authored groups, current relationship
+  topics with committed source choice and sequence; ordered follow-ups, conflicting
+  alternatives, genuine transfer and bound patrol report. Journal pages are read-only.
+- `tests/storyFactionRelationships.test.ts`: four broker outcomes, ordinary/declined trade,
+  independent review, offered vs committed aid, hearing and patrol outcomes, actual
+  passenger transfer, missing/conflicting records, legacy-counter isolation, save/reload.
+- `tests/e2e/aapa-faction-relationships.spec.ts`: both switch modes, speech, large text,
+  previous/repeat, journal return and reload. Full CI discovers these suites and
+  checks the fact-reader inventory; no workflow scope changes. Actual physical tests
+  remain separate.

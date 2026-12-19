@@ -114,3 +114,19 @@ Twelve existing flags are read by these rules; two formerly record-only flags (c
 broker encounter completion) gain a presentation reader. Current inventory: 27 gameplay
 dependencies, 35 presentation-only, 24 record-only (86 total). Earlier counts are historical.
 The gate compares the exact character-memory reader IDs with the reviewed baseline.
+
+
+## STORY05d update
+
+The new Faction relationships journal section projects eight authored groups from
+existing persisted state. Current agreement states are separate from general contacts,
+medical consent, trade, assistance and custody. A follow-up may supersede an agreement
+only when its original committed choice and later matching history are verified and
+ordered. Contradictory alternatives yield an explicitly unknown status. Confirmed
+transfer and patrol outcome require the real travel/battle records. No inference from
+legacy factionStanding, and no new score, save schema, choice gate, or reward.
+
+The structured projection retains the source choice and sequence for future adapters.
+Thirty-two existing facts feed the ledger, five formerly record-only flags gain a
+presentation consumer. Current inventory: 27 gameplay, 40 presentation-only, 19
+record-only (86 total). The separate legacy faction counters are unchanged.
