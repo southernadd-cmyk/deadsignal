@@ -17,6 +17,7 @@ import {
 } from '../access/menu';
 import { InputController, type PressResult, type SwitchCommand } from '../access/input';
 import { ScanController, type ScanHost } from '../access/scanner';
+import { KeyboardController, keyboardEnabled } from '../access/keyboard';
 import { HubScanner, hubAvailable, hubSettings, hubSubscribe, hubUpdate, hubSpeak, hubHelp } from '../access/hub-scanner';
 import { SpeechController } from '../access/speech';
 import { type Settings, loadSettings, saveSettings, sanitizeSettings, describeKeys } from '../storage/settings';
@@ -85,8 +86,9 @@ export class App {
     return p ? {...s, highContrast: s.highContrast || p.highContrast, textSize: p.largeText ? 26 : s.textSize, reducedMotion: s.reducedMotion || p.reducedMotion} : s;
   }
   readonly speech: SpeechController;
-  readonly scanner: ScanController | HubScanner;
+  readonly scanner: ScanController | HubScanner | KeyboardController;
   readonly hubIntegrated = hubAvailable();
+  readonly keyboardNavigation = this.hubIntegrated && keyboardEnabled(window);
   readonly input: InputController;
   readonly sfx: ArtAudio;
   readonly storage: Storage | undefined;
@@ -109,6 +111,7 @@ export class App {
   private stageElement: HTMLElement | null = null;
   private screen: ScreenFn;
   private screenId = '';
+  private keyboardTrail: {id:string;focus:string|null;path:string[];page:number;parents:number[]}[] = [];
   private menuPath: string[] = [];
   private menuPage = 0;
   private parentMenuPages: number[] = [];
@@ -160,6 +163,11 @@ export class App {
 
   constructor(root: HTMLElement, initial: ScreenFn, storage: Storage | undefined = safeStorage()) {
     this.root = root;
+    if (this.keyboardNavigation) {
+      // The shared input guard checks this marker before its capture listener.
+      document.documentElement.setAttribute('data-scan-exclude','');
+      document.documentElement.dataset.keyboardNavigation = 'true';
+    }
     this.storage = browserProfileStorage(storage, window);
     const prm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.localSettings = loadSettings(this.storage, prm);
@@ -183,10 +191,11 @@ export class App {
         },
         tick: (k) => this.sfx.play(k),
       };
-    this.scanner = this.hubIntegrated ? new HubScanner(scanHost,()=>this.settings,text=>this.speech.active?hubSpeak(text):null) : new ScanController(scanHost,()=>this.settings,this.speech);
+    this.scanner = this.keyboardNavigation ? new KeyboardController(scanHost,this.speech) : this.hubIntegrated ? new HubScanner(scanHost,()=>this.settings,text=>this.speech.active?hubSpeak(text):null) : new ScanController(scanHost,()=>this.settings,this.speech);
     this.input = new InputController(() => this.settings, {
       onCommand: (cmd, code) => this.onCommand(cmd, code),
       sharedGuard: this.hubIntegrated,
+      nativeKeyboard: this.keyboardNavigation,
       onReverse: () => this.scanner.prev(),
       onCancel: () => {if(this.scanner instanceof HubScanner)this.scanner.cancelInput();},
       hubSpace: () => this.hubIntegrated && this.settings.inputMode==='one',
@@ -208,7 +217,7 @@ export class App {
     });
     window.addEventListener('focus', () => {
       this.scanner.release('blur');
-      this.scanner.refresh();
+      if (!this.keyboardNavigation) this.scanner.refresh();
     });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) this.scanner.hold('blur');
@@ -301,6 +310,7 @@ export class App {
     this.root.addEventListener('click', (e) => {
       const btn = (e.target as HTMLElement).closest<HTMLElement>('button[data-id]');
       if (!btn || !this.scopeEl()?.contains(btn)) return;
+      if (this.keyboardNavigation && btn.getAttribute('aria-disabled') === 'true') return;
       e.preventDefault();
       if (this.scanner.paused) this.scanner.setPaused(false);
       this.scanner.follow(btn);
@@ -449,14 +459,28 @@ export class App {
   render(): void {
     const view = this.screen(this);
     this.sfx.scene(view.id);
+    const previousView = this.currentView;
+    let keyboardReturn: (typeof this.keyboardTrail)[number] | undefined;
+    if (this.keyboardNavigation && previousView && previousView.id !== view.id && !this.modals.length) {
+      const oldIndex = this.keyboardTrail.map(entry => entry.id).lastIndexOf(view.id);
+      if (oldIndex >= 0) {
+        keyboardReturn = this.keyboardTrail[oldIndex];
+        this.keyboardTrail.splice(oldIndex);
+      } else {
+        this.keyboardTrail.push({id:previousView.id,focus:this.scanner.currentId,path:[...this.menuPath],page:this.menuPage,parents:[...this.parentMenuPages]});
+        if (this.keyboardTrail.length > 48) this.keyboardTrail.shift();
+      }
+      // Returning from a saved expedition to the title should prefer Continue.
+      if (view.id === 'title' && previousView.id === 'game-pause') keyboardReturn = undefined;
+    }
     this.currentView = view;
     const entering = view.id !== this.screenId;
     if (entering) {
       if (view.id !== 'game-pause') delete this.ui.helpNotice;
       this.screenId = view.id;
-      this.menuPath = [];
-      this.parentMenuPages = [];
-      this.menuPage = 0;
+      this.menuPath = keyboardReturn?.path ?? [];
+      this.parentMenuPages = keyboardReturn?.parents ?? [];
+      this.menuPage = keyboardReturn?.page ?? 0;
       this.readerActive = false;
       this.displayMode = this.defaultDisplay(view);
       this.textPage = 0;
@@ -562,8 +586,11 @@ export class App {
     }
     this.paintScanbar();
     this.fitNarrativeType();
-    if (this.modals.length) return;
-    const prefer = this.preferFocus ?? (entering ? view.focus ?? null : null);
+    if (this.modals.length) {
+      if(this.keyboardNavigation)this.els.layout.inert = true;
+      return;
+    }
+    const prefer = this.preferFocus ?? keyboardReturn?.focus ?? (entering ? view.focus ?? null : null);
     this.preferFocus = null;
     this.scanner.refresh({ prefer, reset: entering || pathChanged });
     this.highlightNavigationRoute();
@@ -734,7 +761,7 @@ export class App {
         const extra = !enabled && reason ? `<span class="act-reason" title="${esc(reason)}">${compact ? 'Unavailable' : `Unavailable: ${esc(reason)}`}</span>` : '';
         const descHtml = desc ? `<span class="act-desc" id="${descId}">${esc(desc)}</span>` : '';
         const arrow = e.kind === 'group' ? '<span class="act-arrow" aria-hidden="true">›</span>' : '';
-        return `<button type="button" class="${cls}" data-id="${esc(e.id)}" aria-label="${esc(accessibleLabel)}" data-speech-label="${esc(accessibleLabel)}" ${enabled ? 'data-scan' : 'aria-disabled="true"'}
+        return `<button type="button" class="${cls}" data-id="${esc(e.id)}" aria-label="${esc(accessibleLabel)}" data-speech-label="${esc(accessibleLabel)}" ${enabled ? 'data-scan' : this.keyboardNavigation ? 'aria-disabled="true" tabindex="-1"' : 'aria-disabled="true"'}
           ${desc ? `aria-describedby="${descId}"` : ''}><span class="act-marker" aria-hidden="true">▶</span><span class="act-text"><span class="act-label">${esc(visibleLabel)}</span>${descHtml}${extra}</span>${arrow}</button>`;
       })
       .join('');
@@ -784,7 +811,9 @@ export class App {
       html += '<button type="button" class="act act-system act-small" data-id="__reader-open" data-scan>' +
         '<span class="act-text"><span class="act-label">' + (this.currentView?.id === 'settings' ? 'Read all settings' : this.currentView?.id === 'inputtest' ? 'Read switch test log' : this.currentView?.id === 'game-journal' ? 'Read full journal' : this.currentView?.id === 'opening' ? 'Read opening story' : this.currentView?.id.startsWith('game-enc-') ? 'Read scene and choices' : 'Read mission / status') + '</span></span></button>';
     }
-    if (s.inputMode === 'one') {
+    if (this.keyboardNavigation) {
+      html += '<p class="mode-line">Keyboard: Tab / Shift+Tab moves. Enter or Space selects.</p>';
+    } else if (s.inputMode === 'one') {
       if(sc instanceof HubScanner) html += '<p class="scan-paused" data-hub-park-status role="status" hidden></p>';
       if (sc.paused) {
         html += `<p class="scan-paused" role="status">Scanning paused. Press your switch to resume.</p>`;
@@ -945,7 +974,7 @@ export class App {
       this.announceQueue = [];
       return;
     }
-    if(this.scanner instanceof HubScanner && !this.scanner.currentId){
+    if((this.scanner instanceof HubScanner || this.scanner instanceof KeyboardController) && !this.scanner.currentId){
       this.scanner.replay(this.announceQueue.splice(0).join('. '));
     }else this.scanner.replay();
   }
@@ -981,10 +1010,11 @@ export class App {
   private modalEntries = new Map<string, MenuEntry>();
 
   openModal(m: Modal): void {
+    if (this.keyboardNavigation) this.scanner.pushScope();
     if (!this.modals.length) this.els.layout.inert = true;
     else (this.els.modalRoot.lastElementChild as HTMLElement).inert = true;
     this.scanner.hold('modal');
-    this.scanner.pushScope();
+    if (!this.keyboardNavigation) this.scanner.pushScope();
     this.modals.push(m);
     this.modalPage = 0;
     this.modalChoicePage = 0;
