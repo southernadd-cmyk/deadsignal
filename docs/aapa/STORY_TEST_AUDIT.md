@@ -36,3 +36,9 @@ The new source mapping gate and negative mutation checks run with full CI. The n
 - `tests/storyResolution.test.ts`: actual COMMIT reducer, terminal defeat, successful retreat, history binding, no invented outcomes, frozen hull reading and save/reload. Deterministic enemy-intent and wounded-enemy fixtures isolate outcomes; the normal reducer still resolves each.
 - `tests/e2e/aapa-combat-handoff.spec.ts`: actual complete reducer journey and resolved battle save, victory in two-switch mode and retreat in one-switch mode, visible paginated report, speech capture, free replay, save persistence. Terminal debrief tested at engine/presentation helper level; manual terminal UI and physical-device testing remain outstanding.
 - Existing full CI scope includes both files. No static choice count change because these are committed engine transitions.
+
+## STORY03c additions
+
+- `tests/storyResume.test.ts`: public reducer completes all five optional return choices and both Sacred Mine windows; validates the destination, free return, completed facts, immutable input, rejection, stale/legacy context and reload.
+- `tests/e2e/aapa-resume.spec.ts`: one- and two-switch paths from a real reducer-generated resumed dock, including a second optional encounter to catch stale reading position, speech capture and free replay/reload.
+- The static gate accepts only authored `@resume` destinations and ratchets the mapped IDs; runtime tests prove the actual destinations. Existing full CI discovery includes all tests; no workflow change required.

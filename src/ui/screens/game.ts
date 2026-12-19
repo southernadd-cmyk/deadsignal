@@ -1298,7 +1298,12 @@ function missionScreen(app:App):ScreenView {
  const travel=directorTravelChoice(s);
  const menu:MenuNode[]=[];
  const choose=(id:string)=>{
-  if(act(app,{type:'DIRECTOR_CHOOSE',choiceId:id})){delete app.ui[key];setView(app,'main');}
+  if(act(app,{type:'DIRECTOR_CHOOSE',choiceId:id})){
+   delete app.ui[key];
+   const committed=session!.state.director!.picks.at(-1);
+   if(committed?.resumeTo)delete app.ui['mission:'+committed.resumeTo];
+   setView(app,'main');
+  }
  };
  if(!ready)menu.push(action('mission-next','Continue transmission',()=>{app.ui[key]=i+1;app.render();app.announce(lines[i+1]);}));
  if(ready){

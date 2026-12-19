@@ -647,6 +647,26 @@ export const AAPA_CHOICE_RESPONSES:Record<string,{next:string;line:string}>={
     "next": "return.personal",
     "line": "Narrator: Tavi confirms custody; Bell acknowledges the permitted summary."
   },
+  "lotus.end.1": {
+    "next": "@resume",
+    "line": "Narrator: You return to the dock. The Wayfarer resumes its interrupted route."
+  },
+  "gift.end.1": {
+    "next": "@resume",
+    "line": "Narrator: You leave the broker’s berth and return to the dock."
+  },
+  "broken.end.1": {
+    "next": "@resume",
+    "line": "Narrator: You leave the clinic and return to the suspended route."
+  },
+  "mine.end.1": {
+    "next": "@resume",
+    "line": "Narrator: The outer berth lights remain lit as the Wayfarer returns to its route."
+  },
+  "sirens.end.1": {
+    "next": "@resume",
+    "line": "Narrator: You resume the expedition."
+  },
   "return.report.3": {
     "next": "return.personal",
     "line": "Narrator: Bell acknowledges the minimal resolution notice."
@@ -655,11 +675,14 @@ export const AAPA_CHOICE_RESPONSES:Record<string,{next:string;line:string}>={
 
 /** Presentation-only: the immediately preceding committed pick must lead to this scene.
  * Never render an adapter preview as a committed response. Returns a detached array. */
-export function aapaMissionLines(sceneId:string,picks:readonly {choice:string}[]):string[]{
+export function aapaMissionLines(sceneId:string,picks:readonly {choice:string;scene?:string;resumeTo?:string}[]):string[]{
   const lines=[...(AAPA_DIALOGUE[sceneId]??[])];
   const last=picks.at(-1);
   const response=last?AAPA_CHOICE_RESPONSES[last.choice]:undefined;
-  if(response?.next===sceneId)lines.unshift(response.line);
+  if(response?.next==='@resume'){
+    // No inferred destination for legacy saves; the actual reducer must have consumed a resume cursor.
+    if(last?.resumeTo===sceneId&&last.scene===last.choice.slice(0,last.choice.lastIndexOf('.')))lines.unshift(response.line);
+  }else if(response?.next===sceneId)lines.unshift(response.line);
   return lines;
 }
 
