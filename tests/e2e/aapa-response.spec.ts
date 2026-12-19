@@ -14,7 +14,7 @@ for(const mode of ['one','two'] as const){
         localStorage.setItem(key,save);
         sessionStorage.setItem('aapa-response-seeded','1');
       }
-      const w=window as Window & {aapaUtterances:string[]};
+      const w=window as unknown as Window & {aapaUtterances:string[]};
       w.aapaUtterances=[];
       // Capture Web Speech output, not just a live-region label. Finish promptly for scanner tests.
       window.speechSynthesis.speak=(u:SpeechSynthesisUtterance)=>{
@@ -26,7 +26,7 @@ for(const mode of ['one','two'] as const){
     const select=(id:string)=>mode==='one'?oneSwitch(page,id):twoSwitch(page,id);
     const body=page.locator('#screen-body');
     const response=AAPA_CHOICE_RESPONSES['call.berth.1'].line;
-    const utterances=()=>page.evaluate(()=>(window as Window & {aapaUtterances:string[]}).aapaUtterances);
+    const utterances=()=>page.evaluate(()=>(window as unknown as Window & {aapaUtterances:string[]}).aapaUtterances);
     const raw=()=>page.evaluate(key=>localStorage.getItem(key),saveKey);
     await page.goto('./?aapaPreview=1');
     await select('title-continue');
