@@ -597,14 +597,37 @@
       "scene": "shores.contact",
       "next": "shores.combat",
       "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "lotus.end.1": {
+      "scene": "lotus.end",
+      "next": "@resume",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "gift.end.1": {
+      "scene": "gift.end",
+      "next": "@resume",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "broken.end.1": {
+      "scene": "broken.end",
+      "next": "@resume",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "mine.end.1": {
+      "scene": "mine.end",
+      "next": "@resume",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "sirens.end.1": {
+      "scene": "sirens.end",
+      "next": "@resume",
+      "sourceMatch": "adapted-or-needs-editorial-review"
     }
   },
   "unmappedChoices": {
     "call.depart.1": "deferred-travel",
     "ferryman.report.1": "deferred-travel",
     "golden.depart.1": "deferred-travel",
-    "lotus.end.1": "deferred-resume",
-    "gift.end.1": "deferred-resume",
     "labyrinth.entry.3": "unimplemented-adapter",
     "labyrinth.exit.1": "deferred-travel",
     "other.review.3": "unimplemented-adapter",
@@ -615,12 +638,9 @@
     "broken.decision.1": "unimplemented-adapter",
     "broken.revoke.1": "unimplemented-adapter",
     "broken.revoke.2": "unimplemented-adapter",
-    "broken.end.1": "deferred-resume",
-    "mine.end.1": "deferred-resume",
     "shores.exit.1": "deferred-travel",
     "vault.depart.1": "deferred-travel",
-    "sirens.end.1": "deferred-resume",
     "return.personal.1": "deferred-terminal"
   },
-  "revision": "STORY03a: committed first-round patrol handoff"
+  "revision": "STORY03c: committed optional returns"
 }

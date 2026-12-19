@@ -26,7 +26,7 @@ export interface DirectorState {
   version:1;
   cursor:EpisodeCursor;
   facts:string[];
-  picks:{scene:string;choice:string}[];
+  picks:{scene:string;choice:string;resumeTo?:string}[];
   passengers?:{count:7;status:'aboard'|'transferred'|'unconfirmed'};
   battle?:{key:string;afterSequence:number;hullLostBefore?:number};
   battleReport?:PatrolBattleReport;
@@ -199,7 +199,7 @@ export function availableOptionalEpisodes(s:GameState):string[]{
 export function directorChoose(s:GameState,id:string):{state:GameState;result:string|null;error:string|null}{
  if(!availableDirectorChoices(s).some(c=>c.id===id))return {state:s,result:null,error:'Narrative choice unavailable.'};
  const next=structuredClone(s),d=next.director!,a=adapters[id];
- const scene=d.cursor.node;
+ const scene=d.cursor.node,resume=d.cursor.resume;
  const ending=a.console==='finish'?directorEnding(d):undefined;
  d.cursor=advanceEpisode(pack,d.cursor,id,()=>true,ending);
  if(a.combat){
@@ -228,7 +228,8 @@ export function directorChoose(s:GameState,id:string):{state:GameState;result:st
  }
  if(a.passengers)d.passengers={count:7,status:'aboard'};
  d.facts=[...new Set([...d.facts,...(a.facts??[])])].sort();
- d.picks.push({scene,choice:id});
+ // Preserve the actual return destination only when this transaction consumes the suspended cursor.
+ d.picks.push({scene,choice:id,...(resume!==null&&d.cursor.resume===null?{resumeTo:d.cursor.node}:{})});
  next.storyHistory.events.push({sequence:next.storyHistory.events.length+1,kind:'choice',subject:scene,detail:id,turn:next.turn,node:next.nodeId});
  if(id==='gift.offer.1'||id==='vault.gift.2')next.storyHistory.events.push({sequence:next.storyHistory.events.length+1,kind:'trade',subject:id,detail:id==='gift.offer.1'?'scrap:-2,parts:2':'scrap:-2,release',turn:next.turn,node:next.nodeId});
  if(a.equipment==='purchase'||id==='gift.offer.2'||id==='mine.trade.1')next.storyHistory.events.push({sequence:next.storyHistory.events.length+1,kind:'trade',subject:a.equipment==='purchase'?'wideband_scanner':id,detail:'narrative purchase',turn:next.turn,node:next.nodeId});
@@ -262,6 +263,10 @@ export function directorProblem(d:DirectorState):string|null{
  const knownFacts=new Set([...Object.values(adapters).flatMap(a=>a.facts??[]),...STORY_TRAVEL_LEGS.flatMap(l=>l.fact?[l.fact]:[]),'ferryman.transfer_confirmed']);
  if(new Set(d.facts).size!==d.facts.length||d.facts.some(f=>!knownFacts.has(f)))return 'Unknown director fact';
  if(d.picks.some(p=>!p||!nodes.has(p.scene)||!episodeScene(pack,p.scene).choices.some(c=>c.id===p.choice)||!Object.hasOwn(adapters,p.choice)&&!STORY_TRAVEL_LEGS.some(l=>l.choice===p.choice)))return 'Invalid director pick';
+ if(d.picks.some(p=>p.resumeTo!==undefined&&(
+   episodeScene(pack,p.scene).choices.find(c=>c.id===p.choice)?.next!=='@resume'||
+   !optionalWindows[episodeScene(pack,p.scene).episode]?.includes(p.resumeTo)||
+   !d.cursor.completed.includes(episodeScene(pack,p.scene).episode))))return 'Invalid committed resume destination';
  if(d.passengers!==undefined&&(!d.passengers||d.passengers.count!==7||!['aboard','transferred','unconfirmed'].includes(d.passengers.status)||!d.facts.includes('ferryman.rescue_committed')))return 'Invalid passenger status';
  if(d.facts.includes('ferryman.transfer_confirmed')&&d.passengers?.status!=='transferred')return 'Invalid transfer confirmation';
  if(d.battle&&(!d.battle.key||!Number.isInteger(d.battle.afterSequence)||d.battle.afterSequence<0||d.cursor.node!=='shores.combat'))return 'Invalid battle binding';
