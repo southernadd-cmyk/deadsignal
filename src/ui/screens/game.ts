@@ -30,6 +30,7 @@ import { hintFor } from './hints';
 import { hooks, settingsScreen, titleScreen } from './system';
 import { crewFates, openStory, relationships, storiesScreen, storyHistory, storyNotice, storyScreen } from './stories';
 import {cinematicDescriptor} from '../../engine/cinematic';
+import { aapaFollowupEntries } from '../../content/aapaFollowups';
 import { aapaJournalAvailable,aapaJournalPages,type JournalSection } from '../../content/aapaJournal';
 import { aapaTacticalBrief } from '../../content/aapaTactics';
 import { aapaCrewBriefing } from '../../content/aapaCrew';
@@ -792,12 +793,18 @@ function levelUpGroup(app: App, crewId: string): MenuNode {
  * Returning to the journal or mission never changes the saved expedition. */
 function aapaJournalArchiveScreen(app:App):ScreenView{
  const s=session!.state,requested=app.ui['mission:journal-section'];
- const section:JournalSection=requested==='evidence'||requested==='ship-log'||requested==='relationships'?requested:'timeline';
- const titles:Record<JournalSection,string>={timeline:'Expedition timeline',evidence:'Evidence and case status','ship-log':'Ship log',relationships:'Faction relationships'};
+ const section:JournalSection=requested==='evidence'||requested==='ship-log'||requested==='relationships'||requested==='followups'?requested:'timeline';
+ const titles:Record<JournalSection,string>={timeline:'Expedition timeline',evidence:'Evidence and case status','ship-log':'Ship log',relationships:'Faction relationships',followups:'Expedition follow-ups'};
  const lines=aapaJournalPages(s,section),key='mission:journal-index';
  const i=Math.max(0,Math.min(Number(app.ui[key]??0),lines.length-1));
  const move=(n:number)=>{app.ui[key]=n;app.render();app.announce(lines[n]);};
  const menu:MenuNode[]=[];
+ const followup=section==='followups'&&i>0?aapaFollowupEntries(s)[i-1]:undefined;
+ if(followup?.canAcknowledge)menu.push(action('followup-ack','Acknowledge follow-up',()=>{
+  if(act(app,{type:'DIRECTOR_FOLLOWUP',sourceSequence:followup.sourceSequence})){
+   app.render();app.announce(aapaJournalPages(session!.state,'followups')[i]);
+  }
+ }));
  if(i<lines.length-1)menu.push(action('journal-next','Next entry',()=>move(i+1)));
  if(i>0)menu.push(action('journal-previous','Previous entry',()=>move(i-1)));
  menu.push(action('journal-repeat','Repeat entry',()=>app.announce(lines[i])));
@@ -812,8 +819,8 @@ function journalScreen(app: App): ScreenView {
   const feature = (heading: string, text: string) => `<section class="journal-feature"><p class="journal-kicker">CAPTAIN'S LOG / JUMP ${s.turn}</p><h2>${esc(heading)}</h2><p>${esc(text)}</p></section>`;
   const log = feature('Latest recorded event', latest?.text ?? 'The expedition has begun. No events recorded yet.') + '<p class="journal-reading-hint">Open the full journal to read every entry, including the complete latest event.</p>';
   if(aapaJournalAvailable(s)){
-    const sections:JournalSection[]=['timeline','evidence','ship-log','relationships'];
-    const titles:Record<JournalSection,string>={timeline:'Expedition timeline',evidence:'Evidence and case status','ship-log':'Ship log',relationships:'Faction relationships'};
+    const sections:JournalSection[]=['timeline','evidence','ship-log','relationships','followups'];
+    const titles:Record<JournalSection,string>={timeline:'Expedition timeline',evidence:'Evidence and case status','ship-log':'Ship log',relationships:'Faction relationships',followups:'Expedition follow-ups'};
     const location=SECTORS[s.sectorId].nodes[s.nodeId].name;
     const summary='Expedition journal at '+location+'. '+s.storyHistory.events.length+' committed history entries.';
     const full=sections.map(section=>'<h2 class="h-small">'+titles[section]+'</h2>'+aapaJournalPages(s,section).map(line=>'<p>'+esc(line)+'</p>').join('')).join('');

@@ -316,6 +316,7 @@ export type GameAction =
   | { type: 'DIRECTOR_OPTIONAL'; episodeId:string }
   | { type: 'DIRECTOR_DEPART'; choiceId:string }
   | { type: 'DIRECTOR_CONTRACT' }
+  | { type: 'DIRECTOR_FOLLOWUP'; sourceSequence:number }
   | { type: 'OPENING_DONE' }
   | { type: 'TALK'; crewId: string }
   /** `thrusters`: spend the Efficient Thrusters discount on this jump (schema 6). */

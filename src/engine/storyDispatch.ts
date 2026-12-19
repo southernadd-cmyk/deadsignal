@@ -85,13 +85,13 @@ export function dispatchNarrative(s:GameState):void {
   for(const o of d.opportunities)
     if(o.status==='pending'&&s.stats.jumps>=o.dueJump)o.status='ready';
 }
-/** Read-only candidate list. A future director must recheck authored predicates at acceptance. */
+/** Read-only candidate list. A consumer must recheck authored predicates at acceptance. */
 export function readyOpportunities(s:GameState):Opportunity[] {
   if(!narrativeSafeStop(s))return [];
   return s.storyDispatch.opportunities.filter(o=>o.status==='ready').map(o=>({...o}));
 }
-/** Internal director adapter, not an exposed player action. A consumer commits its own
- * validated scene transition atomically with this call; no automatic rewards. */
+/** Internal director adapter. Public acknowledgement must validate the specific
+ * source and authored context before calling on a detached reducer state. No automatic rewards. */
 export function consumeOpportunity(s:GameState,sourceSequence:number,requires:readonly NarrativePredicate[]=[]):boolean {
   if(!narrativeSafeStop(s)||!predicatesMet(s,requires))return false;
   const o=s.storyDispatch.opportunities.find(x=>x.sourceSequence===sourceSequence&&x.status==='ready');
