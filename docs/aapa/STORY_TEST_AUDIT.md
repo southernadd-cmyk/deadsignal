@@ -115,3 +115,16 @@ The new source mapping gate and negative mutation checks run with full CI. The n
   decision pages at large text, repeat, previous, no save mutation and reload.
   Existing full CI discovers the suites and publishes the updated state inventory.
   No workflow modification required; actual physical switch/audio testing is separate.
+
+
+## STORY05c additions
+
+- `src/content/aapaCharacterMemory.ts`: ten context-specific memories for six recurring
+  characters. Ordered committed picks and history, current authored scene/location and
+  existing fact guards; no new state or authority.
+- `tests/storyCharacterMemory.test.ts` and `tests/fixtures/aapaCharacterMemory.ts`:
+  real committed clinic/broker branches, existing ending routes, three opening briefings,
+  missing and reordered records, wrong context, rejection, save round trips, detached reads.
+- `tests/e2e/aapa-character-memory.spec.ts`: both switch modes, Bell's different return
+  transmissions with speech, repeat, previous, large text, unchanged save and reload.
+  Existing full CI discovers both suites. Actual physical switches/audio remain separate.

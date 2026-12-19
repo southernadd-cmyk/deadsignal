@@ -99,3 +99,18 @@ The updated baseline is 86 facts: 27 gameplay dependencies, 33 presentation-only
 26 record-only. No new facts or declared guards. The inventory test checks that the
 eight rule IDs match their classified readers. The previous count above is the original
 STORY05a baseline, not the current count.
+
+
+## STORY05c update
+
+Six recurring characters (Jo, Ren, LANTERN, Voss, Rima and Bell) now recall earlier
+committed encounters in later transmissions. Ten alternatives use ordered picks and matching
+ordered history events, plus existing facts where applicable. Voss and Rima are framed as
+acknowledgements after their already committed review/carrier agreements, not invented
+live presence. Missing records, competing memories, other sectors and wrong scenes are
+suppressed. No new relationship score, permission, save field or choice gate is introduced.
+
+Twelve existing flags are read by these rules; two formerly record-only flags (clinic and
+broker encounter completion) gain a presentation reader. Current inventory: 27 gameplay
+dependencies, 35 presentation-only, 24 record-only (86 total). Earlier counts are historical.
+The gate compares the exact character-memory reader IDs with the reviewed baseline.

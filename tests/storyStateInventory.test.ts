@@ -6,6 +6,7 @@ import type {GameState} from '../src/engine/types';
 import type {EpisodeCursor} from '../src/engine/episodeGraph';
 import type {NarrativeEvent,NarrativeState} from '../src/engine/storyHistory';
 import type {Opportunity,StoryDispatch} from '../src/engine/storyDispatch';
+import {characterMemoryFactIds} from '../src/content/aapaCharacterMemory';
 import {earlierDecisionFactIds} from '../src/content/aapaConsequences';
 import {JOURNAL_EVIDENCE} from '../src/content/aapaJournal';
 import {newGame,resolve} from '../src/engine/game';
@@ -73,6 +74,7 @@ describe('STORY05a persistent state inventory',()=>{
   expect(evidence).toEqual(directorEvidenceFactIds());
   expect(evidence).toEqual(Object.keys(JOURNAL_EVIDENCE).sort());
   expect(baseline.facts.filter(f=>f.presentationReaders.includes('earlier decision transmission')).map(f=>f.id).sort()).toEqual(earlierDecisionFactIds());
+  expect(baseline.facts.filter(f=>f.presentationReaders.includes('character memory transmission')).map(f=>f.id).sort()).toEqual(characterMemoryFactIds());
  });
  it('returns a detached inventory and classifies every new-game root field',()=>{
   const actual=directorFactDependencies();

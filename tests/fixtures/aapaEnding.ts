@@ -5,7 +5,7 @@ import type {GameAction,GameState} from '../../src/engine/types';
 
 export const endingIds=['isolate_solitary','restore_limited','disable','restore_independent','isolate_cooperative'] as const;
 export type EndingId=typeof endingIds[number];
-export function endingPending(ending:EndingId,observe?:(before:GameState,action:GameAction,after:GameState)=>void){
+export function endingPending(ending:EndingId,observe?:(before:GameState,action:GameAction,after:GameState)=>void,opening?:'call.berth.1'|'call.berth.2'|'call.berth.3'){
  let s=newGame({seed:42,difficulty:'story',mode:'aapa'});
  const step=(a:GameAction)=>{
   const before=s;
@@ -26,7 +26,7 @@ export function endingPending(ending:EndingId,observe?:(before:GameState,action:
   step({type:'JUMP',to:leg.destination});
   if(s.phase==='encounter')step({type:'LEAVE'});
  };
- choose(ending==='restore_independent'?'call.berth.2':'call.berth.3');depart();
+ choose(opening??(ending==='restore_independent'?'call.berth.2':'call.berth.3'));depart();
  choose('ferryman.contact.4');depart();
  choose('golden.offer.3');choose('golden.contract.2');
  if(ending==='isolate_cooperative'){
