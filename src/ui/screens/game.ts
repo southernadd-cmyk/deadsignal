@@ -30,6 +30,7 @@ import { hintFor } from './hints';
 import { hooks, settingsScreen, titleScreen } from './system';
 import { crewFates, openStory, relationships, storiesScreen, storyHistory, storyNotice, storyScreen } from './stories';
 import {cinematicDescriptor} from '../../engine/cinematic';
+import { aapaCrewBriefing } from '../../content/aapaCrew';
 import { aapaDockContext,aapaTradeLog } from '../../content/aapaTrading';
 import { aapaEngineeringSummary,aapaEngineeringReport } from '../../content/aapaEngineering';
 import { aapaCourseStatus, aapaTravelLog } from '../../content/aapaNavigation';
@@ -47,7 +48,7 @@ export function getSession(): Session | null {
   return session;
 }
 
-type View = 'trade-log' | 'engineering-report' | 'navigation-log' | 'captain-log' | 'mission' | 'main' | 'nav' | 'ship' | 'crew' | 'journal' | 'pause' | 'stories' | 'story';
+type View = 'crew-briefing' | 'trade-log' | 'engineering-report' | 'navigation-log' | 'captain-log' | 'mission' | 'main' | 'nav' | 'ship' | 'crew' | 'journal' | 'pause' | 'stories' | 'story';
 
 function view(app: App): View {
   return (app.ui.view as View) ?? 'main';
@@ -279,6 +280,7 @@ export const playScreen: ScreenFn = (app) => {
   if(v==='trade-log'&&s.director)return withHint(app,tradeLogScreen(app));
   if(v==='engineering-report'&&s.director)return withHint(app,engineeringReportScreen(app));
   if (v === 'crew') return withHint(app, crewScreen(app));
+  if(v==='crew-briefing'&&s.director)return withHint(app,crewBriefingScreen(app));
   if (v === 'journal') return journalScreen(app);
   if (v === 'captain-log' && s.director && s.phase==='bridge') return withHint(app,captainLogScreen(app));
   if (v === 'navigation-log' && s.director && s.phase==='bridge') return withHint(app,navigationLogScreen(app));
@@ -712,6 +714,7 @@ function crewScreen(app: App): ScreenView {
     if (c.pendingLevelUps) items.push(levelUpGroup(app, c.id));
     return group(`cr-${c.id}`, `${c.name} — ${c.status === 'down' ? 'INCAPACITATED' : `HP ${c.hp}/${c.hpMax}`}${c.pendingLevelUps ? ', level-up ready' : ''}`, items, `${c.role}. ${c.station ? SYSTEM_NAMES[c.station] : 'Standby'}. ${gearLine(s, c)}${talk && !talkP ? ' Conversation ready.' : ''}`);
   });
+  if(s.director)menu.push(action('cr-briefing','Mission check-ins',()=>{delete app.ui['mission:crew-briefing'];setView(app,'crew-briefing');},{description:'Current crew condition and available crew reactions. Free to read or repeat.'}));
   if (s.phase === 'bridge') {
     const n = availableStories(s).length;
     menu.push(action('cr-stories', `Stories${n ? ` (${n} ready)` : ''}`, () => setView(app, 'stories'), { description: 'Side stories, their history, and trust between crew.' }));
@@ -735,6 +738,20 @@ function crewScreen(app: App): ScreenView {
   };
 }
 
+/** Free, paginated crew check-in. Never dispatches a personal talk or changes morale. */
+function crewBriefingScreen(app:App):ScreenView{
+ const s=session!.state,entries=aapaCrewBriefing(s),key='mission:crew-briefing';
+ const i=Math.max(0,Math.min(Number(app.ui[key]??0),entries.length-1));
+ const move=(n:number)=>{app.ui[key]=n;app.render();app.announce(entries[n].text);};
+ const menu:MenuNode[]=[];
+ if(i<entries.length-1)menu.push(action('brief-next','Next entry',()=>move(i+1)));
+ if(i>0)menu.push(action('brief-previous','Previous entry',()=>move(i-1)));
+ menu.push(action('brief-repeat','Repeat entry',()=>app.announce(entries[i].text)));
+ menu.push(action('brief-back','Back to crew',()=>setView(app,'crew')));
+ return {id:'game-crew-briefing',title:'Crew mission check-ins',...common(s),backdrop:'plain',
+  body:'<p class="opening-progress">Entry '+(i+1)+' of '+entries.length+'</p><p class="opening-narrative">'+esc(entries[i].text)+'</p>',
+  intro:entries[i].text,menu,menuTitle:'Crew mission check-ins',focus:menu[0]?.id};
+}
 function levelUpGroup(app: App, crewId: string): MenuNode {
   const c = session!.state.crew.find((x) => x.id === crewId)!;
   const skills = SKILLS.filter((k) => c.skills[k] < 5).map((k: SkillId) =>
