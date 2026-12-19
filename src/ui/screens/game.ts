@@ -237,15 +237,15 @@ export const controlsPracticeScreen: ScreenFn = (app) => {
   return {
     id: 'practice',
     title: 'Tutorial: controls',
-    intro: one ? 'Practise choosing a highlighted item. Wait for a choice to highlight, then press your switch. Choose Ready when you want to go to the bridge.' : 'Practise choosing a highlighted item. Press Next to move the highlight and Select to choose. Choose Ready when you want to go to the bridge.',
+    intro: app.keyboardNavigation ? 'Use Tab or Shift+Tab to focus a practice button. Enter or Space activates it. Choose Ready when you want to go to the bridge.' : one ? 'Practise choosing a highlighted item. Wait for a choice to highlight, then press your switch. Choose Ready when you want to go to the bridge.' : 'Practise choosing a highlighted item. Press Next to move the highlight and Select to choose. Choose Ready when you want to go to the bridge.',
     backdrop: 'deep_space',
-    hint: one
+    hint: app.keyboardNavigation ? 'Tab to Ready, then press Enter or Space.' : one
       ? 'Wait until "Ready" is highlighted, then press your switch once.'
       : 'Press Next until "Ready" is highlighted, then press Select.',
     body: `
       ${boxes(session!.state, TUTORIAL_OPENER)}
       <p class="lede">Every decision in DEAD SIGNAL is one highlighted choice. Nothing is timed. Nothing happens until you choose.</p>
-      <p>${one ? 'You are using <strong>one switch</strong>: choices light up one after another, and your switch picks the lit one.' : 'You are using <strong>two switches</strong>: Next moves the highlight, Select picks it.'}</p>
+      <p>${app.keyboardNavigation ? "Use <strong>Tab and Shift+Tab</strong> to move focus and <strong>Enter or Space</strong> to choose." : one ? 'You are using <strong>one switch</strong>: choices light up one after another, and your switch picks the lit one.' : 'You are using <strong>two switches</strong>: Next moves the highlight, Select picks it.'}</p>
       <p>Practise below. Picking a practice item is harmless.${tries ? ` You have practised ${tries} time${tries > 1 ? 's' : ''}.` : ''}</p>`,
     menu: [
       action('prac-a', 'Practice: pick me', () => {

@@ -59,6 +59,7 @@ export interface InputHandlers {
   onBrake?(down: boolean): boolean;
   hubSpace?(): boolean;
   sharedGuard?: boolean;
+  nativeKeyboard?: boolean;
   onCancel?(): void;
   onReverse?(): void;
   /** Freeze scan on an accepted press until release (long holds must not retarget). */
@@ -121,6 +122,13 @@ export class InputController {
   private onKeyDown = (e: KeyboardEvent): void => {
     if (isTypingTarget(e.target)) return;
     const code = e.code || e.key;
+    if (this.handlers.nativeKeyboard) {
+      // Let the browser activate a focused button once; repeated Enter must
+      // not activate a newly rendered choice while the same key is held.
+      if (e.repeat && ['Space','Enter','NumpadEnter'].includes(code)) e.preventDefault();
+      if (e.key === 'Escape' && !e.repeat && !e.altKey && !e.ctrlKey && !e.metaKey) this.handlers.onOptional?.('back');
+      return;
+    }
     if (this.handlers.capture) {
       if (e.repeat) {
         e.preventDefault();
@@ -172,6 +180,7 @@ export class InputController {
   };
 
   private onKeyUp = (e: KeyboardEvent): void => {
+    if (this.handlers.nativeKeyboard) return;
     const code = e.code || e.key;
     if(code==='Space'&&this.brakeHeld){this.brakeHeld=false;this.handlers.onBrake?.(false);e.preventDefault();e.stopPropagation();return;}
     this.filter.up(code);

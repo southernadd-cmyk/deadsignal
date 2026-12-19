@@ -171,6 +171,7 @@ export const titleScreen: ScreenFn = (app) => {
     title: 'DEAD SIGNAL',
     backdrop: 'title',
     ...(cinematic && titleStage ? {presentation3d:{scene:titleStage,heading:'WAYFARER',subtitle:'Extrasolar Activities Division · Dead relay'}} : {}),
+    ...(app.keyboardNavigation ? {intro:"Keyboard navigation active. Tab and Shift+Tab move focus; Enter or Space selects."} : {}),
     focus: c?.enabled ? 'title-continue' : 'title-new',
     body: `
       <div class="title-art" aria-hidden="true"><img class="title-logo" src="${asset('branding/logo.png')}" alt="" onerror="this.remove()"><div class="title-identity">SCP FOUNDATION · AD ASTRA PER ASPERA</div></div>
@@ -269,7 +270,7 @@ export function settingsScreen(back: ScreenFn, backLabel = 'Back'): ScreenFn {
       title: 'Accessibility and settings',
       backdrop: 'plain',
       body: `
-        <section class="settings-brief" aria-label="Current accessibility settings"><h2>Current setup</h2><p>${s.inputMode === "one" ? "One switch" : "Two switches"} · ${s.textSize}px text · ${s.highContrast ? "High contrast" : "Standard contrast"}</p><p class="settings-key-summary">${s.inputMode === 'one' ? `Select: ${esc(describeKeys(s.oneSwitchKeys))} · Scan: ${secs(s.scanIntervalMs)}` : `Next: ${esc(describeKeys(s.nextKeys))} · Select: ${esc(describeKeys(s.selectKeys))}`}</p><p>Choose a category below to change settings. Read all settings opens the complete settings report.</p></section>
+        <section class="settings-brief" aria-label="Current accessibility settings"><h2>Current setup</h2><p>${s.inputMode === "one" ? "One switch" : "Two switches"} · ${s.textSize}px text · ${s.highContrast ? "High contrast" : "Standard contrast"}</p><p class="settings-key-summary">${app.keyboardNavigation ? "Keyboard navigation active. Tab and Shift+Tab move focus; Enter or Space selects. Saved switch preferences are unchanged." : s.inputMode === 'one' ? `Select: ${esc(describeKeys(s.oneSwitchKeys))} · Scan: ${secs(s.scanIntervalMs)}` : `Next: ${esc(describeKeys(s.nextKeys))} · Select: ${esc(describeKeys(s.selectKeys))}`}</p><p>Choose a category below to change settings. Read all settings opens the complete settings report.</p></section>
         <dl class="kv settings-details">
           <dt>Input mode</dt><dd>${s.inputMode === 'one' ? 'One switch (automatic scanning)' : 'Two switches (Next and Select)'}</dd>
           <dt>One-switch keys</dt><dd>${esc(describeKeys(s.oneSwitchKeys))}</dd>
@@ -286,9 +287,9 @@ export function settingsScreen(back: ScreenFn, backLabel = 'Back'): ScreenFn {
           <dt>Hints</dt><dd>${s.hints ? 'On' : 'Off'}</dd>
           <dt>Crew voice lines</dt><dd>${s.crewVoice ? 'Announced' : 'Log only'}</dd>
         </dl>
-        <p class="note">Settings are saved on this device and kept when you start a new expedition. Pressing Escape or the arrow keys is optional and never required.</p>`,
+        <p class="note">Settings are saved on this device and kept when you start a new expedition. ${app.keyboardNavigation ? "Return to the Hub and launch without keyboard mode to use switch scanning. Escape can cancel a dialog or return from a list." : "Pressing Escape or the arrow keys is optional and never required."}</p>`,
       menu: [
-        action(
+        ...(!app.keyboardNavigation ? [action(
           'set-mode',
           s.inputMode === 'one' ? 'One switch: change to two' : 'Two switches: change to one',
           () => setInputMode(app, s.inputMode === 'one' ? 'two' : 'one'),
@@ -309,7 +310,7 @@ export function settingsScreen(back: ScreenFn, backLabel = 'Back'): ScreenFn {
           ...(app.hubIntegrated ? [action('set-hub-sensitivity', `Input sensitivity: ${s.debounceMs} ms (change)`,()=>{const levels=[50,100,200,300];const next=levels[(levels.indexOf(s.debounceMs)+1)%levels.length];set({debounceMs:next},`Input sensitivity ${next} milliseconds.`);})] : [...stepper('firstDwellMs', 'first item', SCAN_MIN, SCAN_MAX, SCAN_STEP, secs, 'Longer first-item pause', 'Shorter first-item pause'),
           ...stepper('debounceMs', 'ignore window', DEBOUNCE_MIN, DEBOUNCE_MAX, DEBOUNCE_STEP, (v) => `${v} ms`, 'Ignore repeats for longer', 'Ignore repeats for less time'),
           toggle('twoSwitchAutoAdvance', 'Two-switch auto-advance')]),
-        ], 'Scan speed, first-item pause, repeat filtering.'),
+        ], 'Scan speed, first-item pause, repeat filtering.')] : []),
         group('set-g-speech', 'Speech and sound', [
           toggle('speechEnabled', 'Speech', {
             enabled: app.speech.available,

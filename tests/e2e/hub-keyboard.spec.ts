@@ -1,0 +1,141 @@
+import { expect, test, type Page } from '@playwright/test';
+
+const profile = '0123456789abcdef0123456789abcdef';
+const prefix = 'switch-hub-save-v1:' + profile + ':deadsignal:';
+
+async function fixture(page: Page) {
+  await page.route('**/switch/', route => route.fulfill({contentType:'text/html',body:`<!doctype html><html data-scan-exclude><body>
+  <script src="/vendor/narbe-choice-voice.js"></script><script>
+  NarbeScanManager.updateSettings({autoScan:true,scanSpeedIndex:0,inputSensitivityIndex:0,waitForSpeech:false,spaceBrake:true,parking:'chosen'});
+  NarbeVoiceManager.updateSettings({ttsEnabled:false});
+  localStorage.setItem('${prefix}settings',JSON.stringify({version:1,graphicsEnabled:false,textSize:18}));
+  </script><button id="launch">Launch using keyboard</button><iframe title="Dead Signal" src="about:blank" style="width:100%;height:88vh"></iframe><button id="switch">Launch using switches</button>
+  <script>
+  const frame=document.querySelector('iframe');
+  const launch=document.querySelector('#launch');
+  launch.onclick=()=>{frame.src='/?hubKeyboard=1&hubProfile=${profile}'};
+  document.querySelector('#switch').onclick=()=>{frame.src='/?hubProfile=${profile}'};
+  window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===frame.contentWindow&&e.data?.action==='focusBackButton'){frame.src='about:blank';launch.focus()}});
+  </script></body></html>`}));
+  await page.goto('/switch/');
+  await page.locator('#launch').focus();
+  await page.keyboard.press('Enter');
+  const frame=page.frameLocator('iframe');
+  await expect(frame.locator('#app')).toHaveAttribute('data-screen','title');
+  const child=page.frames().find(f=>f.parentFrame()===page.mainFrame())!;
+  const active=()=>child.evaluate(()=>document.hasFocus()?(document.activeElement as HTMLElement)?.dataset.id??null:null);
+  const button=(id:string)=>frame.locator('button[data-id="'+id+'"]');
+  const focus=async(id:string)=>{
+    await expect(button(id)).toBeVisible();
+    for(let i=0;i<35;i++){
+      if(await active()===id)return;
+      await page.keyboard.press('Tab');
+    }
+    throw Error('Tab could not reach '+id);
+  };
+  const go=async(id:string,key='Enter')=>{
+    for(let i=0;i<6&&!await button(id).count();i++){
+      await focus('__more');
+      await page.keyboard.press('Enter');
+    }
+    await focus(id);
+    await page.keyboard.press(key);
+  };
+  const screen=(id:string)=>expect(frame.locator('#app')).toHaveAttribute('data-screen',id);
+  const save=()=>child.evaluate(k=>localStorage.getItem(k),prefix+'expedition:current');
+  return {frame,child,active,button,focus,go,screen,save};
+}
+
+test('trusted Hub native keyboard: settings, tutorial, expedition, dialogs, save and relaunch',async({page})=>{
+  const {frame,child,active,button,focus,go,screen,save}=await fixture(page);
+  await expect(frame.locator('html')).toHaveAttribute('data-keyboard-navigation','true');
+  await focus('title-new');
+  await page.keyboard.press('Tab');
+  await expect.poll(active).toBe('title-tutorial');
+  await page.keyboard.press('Shift+Tab');
+  await expect.poll(active).toBe('title-new');
+  await page.waitForTimeout(2300);
+  await expect.poll(active).toBe('title-new');
+  await expect(frame.locator('.is-scan-focus')).toHaveCount(0);
+  await expect(button('__pausescan')).toHaveCount(0);
+  await go('title-settings','Space');
+  await screen('settings');
+  await expect(button('set-mode')).toHaveCount(0);
+  await expect(button('set-g-controls')).toHaveCount(0);
+  await expect(button('set-g-timing')).toHaveCount(0);
+  await go('set-g-display');
+  await focus('set-text');
+  await page.keyboard.down('Enter');
+  await page.keyboard.down('Enter');
+  await page.keyboard.up('Enter');
+  await expect(button('set-text')).toContainText('22px');
+  await expect.poll(active).toBe('set-text');
+  await go('__back');
+  await expect.poll(active).toBe('set-g-display');
+  await go('set-back');
+  await screen('title');
+  await expect.poll(active).toBe('title-settings');
+  await go('title-tutorial');
+  await screen('practice');
+  await go('prac-a','Space');
+  await go('prac-title');
+  await screen('title');
+  expect(await save()).toBeNull();
+  await go('title-new');
+  await screen('launch');
+  await go('launch-diff');
+  await go('__back');
+  await expect.poll(active).toBe('launch-diff');
+  await go('launch-start');
+  await screen('opening');
+  await go('opening-skip');
+  await screen('game-bridge');
+  await expect.poll(async()=>!!(await save())).toBe(true);
+  await go('__reader-open');
+  await go('__reader-close');
+  await expect.poll(active).toBe('__reader-open');
+  await go('br-nav');
+  await screen('game-nav');
+  await go('back-main');
+  await screen('game-bridge');
+  await expect.poll(active).toBe('br-nav');
+  await go('br-pause');
+  await screen('game-pause');
+  const before=await save();
+  await focus('pa-abandon');
+  await page.keyboard.down('Enter');
+  await expect.poll(active).toBe('confirm-cancel');
+  await page.keyboard.down('Enter');
+  await page.keyboard.up('Enter');
+  await expect(button('confirm-cancel')).toBeVisible();
+  await go('confirm-cancel','Space');
+  await expect.poll(active).toBe('pa-abandon');
+  expect(await save()).toBe(before);
+  await go('pa-quit');
+  await screen('title');
+  const saved=await save();
+  expect(saved).not.toBeNull();
+  expect(await child.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'))).toBeNull();
+  await go('title-exit-hub');
+  await go('confirm-ok');
+  await expect(page.locator('#launch')).toBeFocused();
+  await page.keyboard.press('Space');
+  await screen('title');
+  await go('title-continue');
+  await screen('game-bridge');
+  expect(await save()).toBe(saved);
+  expect(await page.evaluate(()=>{const p=(window as any).NarbeScanManager.getSettings();return {autoScan:p.autoScan,parking:p.parking,spaceBrake:p.spaceBrake}})).toEqual({autoScan:true,parking:'chosen',spaceBrake:true});
+  // Relaunch the very same profile as a switch user: chosen parking must resume.
+  await page.locator('#switch').focus();
+  await page.keyboard.press('Enter');
+  await screen('title');
+  await expect(frame.locator('html')).not.toHaveAttribute('data-keyboard-navigation','true');
+  await expect.poll(()=>child.evaluate(()=> (window as any).__deadsignal.scanner.parked)).toBe(true);
+  await expect(button('title-continue')).toBeVisible();
+});
+
+test('standalone query cannot activate Hub keyboard mode',async({page})=>{
+  await page.goto('/?hubKeyboard=1');
+  await expect(page.locator('#app')).toBeVisible();
+  await expect(page.locator('html')).not.toHaveAttribute('data-keyboard-navigation','true');
+});
