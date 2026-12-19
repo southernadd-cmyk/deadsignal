@@ -592,6 +592,11 @@
       "scene": "return.report",
       "next": "return.personal",
       "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "shores.contact.3": {
+      "scene": "shores.contact",
+      "next": "shores.combat",
+      "sourceMatch": "adapted-or-needs-editorial-review"
     }
   },
   "unmappedChoices": {
@@ -612,10 +617,10 @@
     "broken.revoke.2": "unimplemented-adapter",
     "broken.end.1": "deferred-resume",
     "mine.end.1": "deferred-resume",
-    "shores.contact.3": "deferred-combat",
     "shores.exit.1": "deferred-travel",
     "vault.depart.1": "deferred-travel",
     "sirens.end.1": "deferred-resume",
     "return.personal.1": "deferred-terminal"
-  }
+  },
+  "revision": "STORY03a: committed first-round patrol handoff"
 }

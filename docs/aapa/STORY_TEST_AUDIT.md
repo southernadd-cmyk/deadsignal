@@ -24,3 +24,9 @@ Scope: main at 2d67ba60f3d70e5853c0fda34950688033a21e4d, AAPA authored campaign 
 ## Baseline gate and evidence
 
 The new source mapping gate and negative mutation checks run with full CI. The new browser scenarios test the concrete opening response using normal reducer-backed UI and automated switch key events. Existing narrow layout and cinematic scopes remain unchanged; any story source/test change uses full CI. No additional duplicate test command or balance-workflow change. CI artifact distinguishes mapped from unmapped IDs. Coverage of spoken content across the whole campaign, full graph reachability, human semantic review, physical switch hardware, and WCAG assessment remain outstanding. Extend the existing regression suites with every STORY03–12 change, including no premature outcomes, unchanged gameplay effects and save compatibility.
+
+## STORY03a additions
+
+- `tests/storyResolution.test.ts`: first-round presentation requires committed patrol battle and last pick, reload preserves it, wrong binding/stale pick/legacy/later round/victory suppress it, no presentation mutation.
+- `tests/e2e/aapa-combat-handoff.spec.ts`: public reducer journey to crossing, committed defence choice through real one/two-switch UI, explicit visible and spoken handoff, repeat action is free, reload preserves context. This is automated speech and switch input, not physical device or audio quality testing.
+- No CI configuration change needed: these files match the existing full Vitest and Playwright discovery. Mapping baseline ratchets upward by one.

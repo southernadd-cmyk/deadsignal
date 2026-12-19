@@ -49,3 +49,7 @@ The preceding STORY01 figures are historical. Current AAPA inventory at 2d67ba60
 - Next: STORY03a combat handoff, then aftermath, resume and terminal presentation; extend tests as each path lands.
 
 See [STORY_TEST_AUDIT.md](STORY_TEST_AUDIT.md) for test inventory and remaining gaps.
+
+## STORY03a — combat entry
+
+103/124 authored choices now have a response mapping (83.1%); 21 remain unmapped. The patrol defence handoff is displayed and announced only for the actual bound first-round AAPA patrol combat, following committed `shores.contact.3`. No claim of rescue, guilt, surrender or victory. It can be repeated freely through Plan, pause; later rounds and unrelated battles do not replay it automatically. Combat rules and cursor unchanged. Unit coverage checks the binding, rejection/neutral route, reload, later round, stale history and unrelated combat; browser scenarios exercise the real choice via both switch modes, visible briefing, speech and replay. Full suite is discovered by existing CI. Combat aftermath is still separate (STORY03b).
