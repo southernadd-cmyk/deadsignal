@@ -38,3 +38,37 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+  live-keyboard:
+    needs: deploy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: pages-artifact
+      - name: Extract exact deployed build
+        run: mkdir -p dist && tar -xf pages-artifact/artifact.tar -C dist
+      - name: Verify published manifest and built receiver match deployment
+        run: node scripts/verify-keyboard-release.mjs
+      - run: npx playwright install --with-deps chromium
+      - name: Exercise published native keyboard and normal switch mode
+        env:
+          DS_PUBLISHED: '1'
+        run: npm run test:e2e -- tests/e2e/hub-keyboard.spec.ts --workers=1 --retries=0 --reporter=list,html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: published-keyboard-report
+          path: |
+            playwright-report
+            test-results
+          if-no-files-found: ignore

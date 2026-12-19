@@ -63,6 +63,9 @@ jobs:
       - name: Full build
         if: steps.scope.outputs.scope != 'layout'
         run: npm run build
+      - name: Verify keyboard release artifact inventory
+        if: steps.scope.outputs.scope == 'full'
+        run: node scripts/verify-keyboard-release.mjs --built-only
       - uses: actions/cache@v4
         id: chromium-cache
         with:

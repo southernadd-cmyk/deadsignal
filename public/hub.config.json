@@ -36,5 +36,6 @@
       "description": "Successfully complete an expedition."
     }
   ],
-  "profileSaves": 1
+  "profileSaves": 1,
+  "keyboardNavigation": 1
 }
