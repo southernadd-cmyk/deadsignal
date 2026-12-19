@@ -130,3 +130,19 @@ The structured projection retains the source choice and sequence for future adap
 Thirty-two existing facts feed the ledger, five formerly record-only flags gain a
 presentation consumer. Current inventory: 27 gameplay, 40 presentation-only, 19
 record-only (86 total). The separate legacy faction counters are unchanged.
+
+
+## STORY05e update
+
+Later mission transmissions now use a detached ship-history summary derived from existing
+recorded engineering, installation, trade, recruitment and death events. The final
+approach recalls earlier net damage, net gains, actual repair actions, paid repair
+receipts and last recorded equipment change. The controller decision recalls recorded
+crew losses; the personal report references recorded transactions and recruitment.
+These are historical observations: no assumption of current readiness, fitted equipment,
+balance, crew availability or a complete combat-hit ledger. Missing legacy records
+remain missing; malformed or unknown records are not treated as history.
+
+No new facts, save schema, choice restrictions or resource changes. The fact inventory
+remains 27 gameplay dependencies, 40 presentation-only, 19 record-only (86 total).
+Future consequence adapters can consume the detached ship-state summary.

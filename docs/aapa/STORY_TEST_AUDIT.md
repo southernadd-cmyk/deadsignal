@@ -142,3 +142,19 @@ The new source mapping gate and negative mutation checks run with full CI. The n
   previous/repeat, journal return and reload. Full CI discovers these suites and
   checks the fact-reader inventory; no workflow scope changes. Actual physical tests
   remain separate.
+
+
+## STORY05e additions
+
+- `src/content/aapaShipHistory.ts`: historical net damage/gain, repair, hazard clearance,
+  fitting changes, receipts, recruitment and loss projection; later controller and
+  personal-report transmissions. Current condition deliberately remains separate.
+- `tests/storyShipHistory.test.ts` and `tests/fixtures/aapaShipHistory.ts`: real reducer
+  routes from damage/repair, upgrade/install/remove, trade and recruitment fixtures to
+  later controller scenes; missing/malformed history, rejected actions, no mutation,
+  choices and save reload. The engineering fixtures seed initial hazard/stock/hull
+  conditions; the death check isolates the existing transition recorder, not a
+  claimed playable casualty route.
+- `tests/e2e/aapa-ship-history.spec.ts`: both switch modes, historical pages visible and
+  spoken, large text, repeat/previous, no save mutation and reload. Existing full CI
+  discovers tests. Physical switch/audio verification remains separate.
