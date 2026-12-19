@@ -55,3 +55,9 @@ The new source mapping gate and negative mutation checks run with full CI. The n
 - `tests/storyCoverage.test.ts`: gate ratchets to 116 mappings and compares the complete runtime adapter/travel registry against the mapped IDs; deliberately stages all eight unsupported source scenes to verify their choices remain unavailable and rejected without mutation. These fixtures are not claims of reachability.
 - `tests/e2e/aapa-travel.spec.ts`: one-switch first arrival and two-switch dock arrival, actual authorisation and jump confirmation, no premature response, visible and spoken arrival, free replay and reload.
 - Existing full CI performs the unit and browser regression and emits the updated source mapping inventory. No weakening of existing scope; physical switch testing and full editorial review remain outstanding.
+
+## STORY04a additions
+
+- `tests/storyCaptainLog.test.ts`: current state formatting, actual committed and pending travel, no speculative arrival, suspended optional mission, actual ship/crew condition, latest recorded event, save reload, detached reads and legacy/terminal rejection.
+- `tests/e2e/aapa-captain-log.spec.ts`: one- and two-switch access from the mission computer and AAPA bridge respectively, every page visible and spoken, repeat, fixed-screen and free reading, back to the original view and reload.
+- Existing full CI discovers these files. No workflow changes or source choice mapping count changes. Manual physical switch and audio checks remain outstanding.
