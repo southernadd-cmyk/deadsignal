@@ -1,4 +1,5 @@
 import type { GameState } from '../engine/types';
+import { directorEnding } from '../engine/storyDirector';
 /** Original adaptation dialogue. Historical context and sources: docs/aapa/STORY_POLISH_SOURCES.md. */
 export const AAPA_DIALOGUE:Record<string,string[]>={
   "call.berth": [
@@ -220,19 +221,23 @@ export const AAPA_DIALOGUE:Record<string,string[]>={
     "Narrator: The mission computer opens the expedition journal. Not every entry is a success. Every one is a decision that was made."
   ],
   "return.restore_independent": [
-    "Narrator: One link carries ordinary traffic again. A civilian and technical review group holds the test record. The remaining links will need their own tests. No one promises that the lost memories will return."
+    "Narrator: One link carries ordinary traffic again. A civilian and technical review group holds the test record. The remaining links will need their own tests. No one promises that the lost memories will return.",
+    "Narrator: The Wayfarer has sent its last report on this expedition. Beyond the three gateways, other ships are still travelling. Other names are still being written down."
   ],
   "return.restore_limited": [
-    "Narrator: The first connection is operational. Further tests remain necessary and oversight is contested. The communities have not agreed on a permanent authority over their records."
+    "Narrator: The first connection is operational. Further tests remain necessary and oversight is contested. The communities have not agreed on a permanent authority over their records.",
+    "Narrator: The Wayfarer has sent its last report on this expedition. Beyond the three gateways, other ships are still travelling. Other names are still being written down."
   ],
   "return.isolate_cooperative": [
-    "Narrator: The links remain silent. Independent carriers and receiving communities have agreed on a supply route. Their first deliveries still lie ahead unless separately recorded. The controller and its archive remain isolated."
+    "Narrator: The links remain silent. Independent carriers and receiving communities have agreed on a supply route. Their first deliveries still lie ahead unless separately recorded. The controller and its archive remain isolated.",
+    "Narrator: The Wayfarer has sent its last report on this expedition. Beyond the three gateways, other ships are still travelling. Other names are still being written down."
   ],
   "return.isolate_solitary": [
-    "Narrator: The gateways stay dark. Ships carry news at the speed of their engines. The archive remains available for a future review. For now, each community must arrange its own passage through the silence."
+    "Narrator: The gateways stay dark. Ships carry news at the speed of their engines. The archive remains available for a future review. For now, each community must arrange its own passage through the silence.",
+    "Narrator: The Wayfarer has sent its last report on this expedition. Beyond the three gateways, other ships are still travelling. Other names are still being written down."
   ],
   "return.disable": [
-    "Narrator: The faulty index has stopped. The three links remain isolated pending a different repair. The records independently exported have survived in their recorded custody. Records existing only in the disabled subsystem are lost. No one can promise their memories back.",
+    "Narrator: The faulty index has stopped. The three links remain isolated pending a different repair. Any independently exported records remain in their recorded custody. Records existing only in the disabled subsystem are lost. No one can promise their memories back.",
     "Narrator: The Wayfarer has sent its last report on this expedition. Beyond the three gateways, other ships are still travelling. Other names are still being written down."
   ]
 };
@@ -667,6 +672,10 @@ export const AAPA_CHOICE_RESPONSES:Record<string,{next:string;line:string}>={
     "next": "@resume",
     "line": "Narrator: You resume the expedition."
   },
+  "return.personal.1": {
+    "next": "@ending",
+    "line": "Readout: Expedition report complete."
+  },
   "return.report.3": {
     "next": "return.personal",
     "line": "Narrator: Bell acknowledges the minimal resolution notice."
@@ -714,4 +723,16 @@ export function aapaCombatAftermath(s:GameState):string[]{
  if(retreat&&scene==='vault.arrival')lines.push(...AAPA_DIALOGUE['shores.retreat']);
  lines.push(summary);
  return lines;
+}
+
+/** Render only the terminal variant selected by the frozen resolution and the committed finish.
+ * An unfinished expedition, defeat, or mismatched cursor cannot acquire a victory epilogue. */
+export function aapaEndingLines(s:GameState):string[]{
+ const d=s.director,last=d?.picks.at(-1);
+ if(!d||s.phase!=='ended'||s.result?.outcome!=='victory'||last?.scene!=='return.personal'||last.choice!=='return.personal.1')return [];
+ const outcome=directorEnding(d);
+ if(!outcome||d.cursor.node!=='return.'+outcome||!s.storyHistory.events.some(e=>e.kind==='choice'&&e.subject===last.scene&&e.detail===last.choice))return [];
+ const lines=AAPA_DIALOGUE[d.cursor.node];
+ if(!lines?.length)return [];
+ return [AAPA_CHOICE_RESPONSES[last.choice].line,...lines];
 }
