@@ -72,3 +72,8 @@ The new source mapping gate and negative mutation checks run with full CI. The n
 
 - `tests/storyEngineering.test.ts` and `tests/fixtures/aapaEngineering.ts`: real authorised jump resolves seeded fire damage, actual hazard clearance, repair cost, rejected/preview purity, actual dock hull repair and installation/removal, validated persisted engineering history, malformed entry rejection, old saves and unchanged legacy mode. Fixtures seed initial damage/fire/cargo, not fabricated repair results.
 - `tests/e2e/aapa-engineering.spec.ts`: report pages from real repaired and upgraded states via one/two-switch input, speech, repeat, large text, no-scroll/page bounds, back and reload without save mutation. Existing full CI runs the tests automatically; no physical-device testing.
+
+## STORY04d additions
+
+- `tests/storyTrading.test.ts` and `tests/fixtures/aapaTrading.ts`: actual committed dock purchase, sale, hull repair and hardware purchase/sale, historical order, exact inventory deltas, preview/rejection purity, broker agreement versus ordinary purchase and declined offer, settlement purchase, actual location, migrated records and save reload. Fixtures seed initial spending money, hull deficit and hardware stock (the generic pack has no AAPA stock assignments); transactions are real public reducer actions. Authored scanner purchase is reached through the public campaign route.
+- `tests/e2e/aapa-trading.spec.ts`: dock and captain’s log access by both switch modes, cancelled hardware purchase, visible/spoken pages, repeat, backwards navigation, large text/no scrolling, read-only save and reload. Existing full CI discovers both suites. No workflow or coverage denominator changes; physical switches/audio not tested.

@@ -30,6 +30,7 @@ import { hintFor } from './hints';
 import { hooks, settingsScreen, titleScreen } from './system';
 import { crewFates, openStory, relationships, storiesScreen, storyHistory, storyNotice, storyScreen } from './stories';
 import {cinematicDescriptor} from '../../engine/cinematic';
+import { aapaDockContext,aapaTradeLog } from '../../content/aapaTrading';
 import { aapaEngineeringSummary,aapaEngineeringReport } from '../../content/aapaEngineering';
 import { aapaCourseStatus, aapaTravelLog } from '../../content/aapaNavigation';
 import { aapaCaptainLog } from '../../content/aapaCaptainLog';
@@ -46,7 +47,7 @@ export function getSession(): Session | null {
   return session;
 }
 
-type View = 'engineering-report' | 'navigation-log' | 'captain-log' | 'mission' | 'main' | 'nav' | 'ship' | 'crew' | 'journal' | 'pause' | 'stories' | 'story';
+type View = 'trade-log' | 'engineering-report' | 'navigation-log' | 'captain-log' | 'mission' | 'main' | 'nav' | 'ship' | 'crew' | 'journal' | 'pause' | 'stories' | 'story';
 
 function view(app: App): View {
   return (app.ui.view as View) ?? 'main';
@@ -275,6 +276,7 @@ export const playScreen: ScreenFn = (app) => {
   if (v === 'pause') return pauseScreen(app);
   if (s.phase === 'combat') return withHint(app, combatScreen(app, session, (a) => act(app, a)));
   if (v === 'ship') return withHint(app, shipScreen(app));
+  if(v==='trade-log'&&s.director)return withHint(app,tradeLogScreen(app));
   if(v==='engineering-report'&&s.director)return withHint(app,engineeringReportScreen(app));
   if (v === 'crew') return withHint(app, crewScreen(app));
   if (v === 'journal') return journalScreen(app);
@@ -429,10 +431,32 @@ function captainLogScreen(app:App):ScreenView{
  if(i>0)menu.push(action('captain-previous','Previous log entry',()=>move(i-1)));
  menu.push(action('captain-repeat','Repeat log entry',()=>app.announce(lines[i])));
  menu.push(action('captain-route','Travel history',()=>openNavigationLog(app,'captain-log')));
+ menu.push(action('captain-trade','Trade history',()=>openTradeLog(app,'captain-log')));
  menu.push(action('captain-back','Back to mission',()=>setView(app,'main')));
  return {id:'game-captain-log',title:'Captain’s log',...common(s),backdrop:'plain',
   body:'<p class="opening-progress">Entry '+(i+1)+' of '+lines.length+'</p><p class="opening-narrative">'+esc(lines[i])+'</p>',
   intro:lines[i],menu,menuTitle:'Captain’s log',focus:menu[0]?.id};
+}
+
+// ------------------------------------------------------------------ trade ledger
+function openTradeLog(app:App,from:'main'|'captain-log'):void{
+ app.ui['mission:trade-return']=from;
+ delete app.ui['mission:trade-log'];
+ setView(app,'trade-log');
+}
+function tradeLogScreen(app:App):ScreenView{
+ const s=session!.state,lines=aapaTradeLog(s),key='mission:trade-log';
+ const i=Math.max(0,Math.min(Number(app.ui[key]??0),lines.length-1));
+ const move=(n:number)=>{app.ui[key]=n;app.render();app.announce(lines[n]);};
+ const menu:MenuNode[]=[];
+ if(i<lines.length-1)menu.push(action('trade-next','Next entry',()=>move(i+1)));
+ if(i>0)menu.push(action('trade-previous','Previous entry',()=>move(i-1)));
+ menu.push(action('trade-repeat','Repeat entry',()=>app.announce(lines[i])));
+ const from=app.ui['mission:trade-return']==='captain-log'?'captain-log':'main';
+ menu.push(action('trade-back',from==='captain-log'?'Back to captain’s log':'Back to dock',()=>setView(app,from)));
+ return {id:'game-trade-log',title:'Trade history',...common(s),backdrop:'plain',
+  body:'<p class="opening-progress">Entry '+(i+1)+' of '+lines.length+'</p><p class="opening-narrative">'+esc(lines[i])+'</p>',
+  intro:lines[i],menu,menuTitle:'Trade history',focus:menu[0]?.id};
 }
 
 // ------------------------------------------------------------------ navigation
@@ -916,17 +940,20 @@ function dockScreen(app: App): ScreenView {
     hardwareMenu(app),
   ];
   if (s.debt) menu.unshift(action('dock-debt', `Pay tow debt (${s.debt} scrap)`, () => act(app, { type: 'PAY_DEBT' }), { enabled: !debtP, disabledReason: debtP ?? undefined }));
-  menu.push(group('dock-more', 'Ship, crew, pause', [
+  const context=aapaDockContext(s);
+  menu.push(group('dock-more', context?'Ship, crew, records, pause':'Ship, crew, pause', [
     action('enc-ship', 'Ship (repair systems, power)', () => setView(app, 'ship')),
     action('enc-crew', 'Crew (rest free here, treat)', () => setView(app, 'crew')),
     action('enc-journal', 'Journal', () => setView(app, 'journal')),
     action('enc-pause', 'Pause menu', () => setView(app, 'pause')),
+    ...(context?[action('dock-trade-log','Trade history',()=>openTradeLog(app,'main'),{description:context})]:[]),
   ]));
   menu.push(action('dock-leave', 'Undock', () => act(app, { type: 'LEAVE' }), { description: 'Return to the bridge. You can dock again before jumping.' }));
   const def = encounterDef(s)!;
   return {
     id: 'game-dock',
-    title: def.title,
+    title: context?SECTORS[s.sectorId].nodes[s.nodeId].name:def.title,
+    intro:context,
     dockArt: asset(def.art),
     menuTitle: 'Dock services',
     ...common(s),
