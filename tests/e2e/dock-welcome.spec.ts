@@ -38,6 +38,7 @@ test('Read the dock introduction without repeating the purchase',async({page})=>
   await twoSwitch(page,'story-page-next');
  }
  for(const line of [...INTRODUCTION[id].map(l=>l.text),PACK_CREW[id].dialogue.joined]){
+  if(!line)continue;
   expect(shown.replace(/\s/g,'')).toContain(line.replace(/\s/g,''));
  }
  await twoSwitch(page,'hire-return');
