@@ -1,3 +1,4 @@
+import { roundVoice } from '../content/battleVoices';
 /**
  * Order-based tactical combat (plan section 6). Each round: the enemy's intent is
  * telegraphed; the player queues up to 2 command points of orders; Commit resolves
@@ -659,6 +660,8 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
   const err = validateSequence(s, c.queued);
   if (err) return `Your plan is no longer valid: ${err} Undo or change orders.`;
   // The round report is taken from this round's events, not from the capped log (DSQA05).
+  const hullBeforeRound = s.ship.hull;
+  const standing = s.crew.filter(cr => cr.status === 'ok').map(cr => cr.id);
   const startLog = events.length;
   log(s, events, `— Round ${c.round} —`);
   const downAtStart = new Set(s.crew.filter((x) => x.status === 'down').map((x) => x.id));
@@ -908,6 +911,8 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
     }
   }
 
+  const call = roundVoice(s, hullBeforeRound, standing);
+  if (call) log(s, events, call, 'info');
   // Next round.
   finishRound(events, c, startLog);
   c.round += 1;
