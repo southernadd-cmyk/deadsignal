@@ -671,7 +671,7 @@
         {
           "id": "start",
           "title": "Beyond Kestrel",
-          "text": "Kestrel triangulates the packet. It's coming from beyond the charted Lattice, past the Shattered Relay. Whatever is sending it, it's still waiting for an answer.",
+          "text": "Kestrel triangulates the packet. It's coming from beyond the charted Lattice, past the Shattered Relay. Whatever is sending it, it's still waiting for an answer.\n\nA freight captain breaks in. \"Wayfarer, we can see you turning. Are you going somewhere we can follow?\" Behind her, a child is counting down to the turn. At zero, the line goes quiet.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -1004,7 +1004,7 @@
         {
           "id": "start",
           "title": "The Waiting Machine",
-          "text": "Deep in the relay's queue sits a request that has been resent eleven thousand times. REQUEST: HUMAN ACKNOWLEDGEMENT OF CONTAINMENT ORDER. CLEARANCE: ANY. The last word was changed recently. Originally it read LEVEL 4. A local service corridor leads to whatever wrote it.",
+          "text": "Deep in the relay's queue sits a request that has been resent eleven thousand times. REQUEST: HUMAN ACKNOWLEDGEMENT OF CONTAINMENT ORDER. CLEARANCE: ANY. The last word was changed recently. Originally it read LEVEL 4. A local service corridor leads to whatever wrote it.\n\nYou play the requests at a thousand times normal speed. They run together into a single high note. When the clearance changes, the pitch dips just enough to hear it.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -1066,7 +1066,7 @@
         {
           "id": "start",
           "title": "The Signal Has a Name",
-          "text": "A service beacon names the source: LANTERN, the Lattice's containment intelligence, built for the Foundation's Extrasolar Activities Division. It isn't calling for rescue. It's calling for a witness. Under its request, faint as breathing, the thing it contained keeps time against the quarantine wall.",
+          "text": "A service beacon names the source: LANTERN, the Lattice's containment intelligence, built for the Foundation's Extrasolar Activities Division. It isn't calling for rescue. It's calling for a witness. Under its request, faint as breathing, the thing it contained keeps time against the quarantine wall.\n\nFor a moment the beacon falls silent. In the gap you hear the soft click of a relay on your own bridge. A green lamp comes on beside the key marked PRESENT. Nobody has touched it.",
           "art": {
             "path": "assets/events/anomaly.png",
             "requiredLivingCrewIds": [],
