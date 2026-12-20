@@ -31,8 +31,11 @@ for(const mode of ['one','two'] as const){
   await page.goto('./?aapaPreview=1');await select('title-continue');
   const passage=page.locator('.opening-narrative');
   await expect(passage).toHaveText(AAPA_CHOICE_RESPONSES['lotus.end.1'].line);
-  await select('mission-next');
-  await expect(passage).toHaveText(AAPA_DIALOGUE['golden.depart'][0]);
+  for(const transmission of AAPA_DIALOGUE['golden.depart']){
+   await select('mission-next');
+   await expect(passage).toHaveText(transmission);
+   await expect(passage).toBeInViewport({ratio:1});
+  }
   await select('mission-optional');await select('mission-ep-05');
   await expect(page.locator('#app')).toHaveAttribute('data-screen','game-mission-gift.offer');
   while(await page.locator('[data-id="mission-next"]').count())await select('mission-next');
