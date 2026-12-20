@@ -128,3 +128,38 @@ html.hc .encounter-theatre .theatre-dialogue .result{background:#000}
  border-top:1px solid currentColor; padding-top:.45rem;
 }
 html.hc .encounter-theatre .theatre-dialogue p.transmission-context {color:white}
+
+/* CONTENT01: reserve separate space for the artwork and live text. */
+#layout.encounter-theatre[data-pack-scene=true] .theatre-visual {
+  width:24%;justify-self:start;min-width:0;
+}
+#layout[data-pack-scene=true] .theatre-visual #scene-zone {inset:0;width:100%}
+#layout[data-pack-scene=true] .theatre-person {width:94%}
+#layout[data-pack-scene=true] .theatre-contact {max-width:94%;overflow-wrap:anywhere}
+/* The reader retains the original scene. Give completed actions the stage. */
+#layout.encounter-theatre[data-pack-scene=true][data-resolved=true] .theatre-dialogue .result ~ .dialogue {display:none}
+@media(max-width:600px) and (orientation:portrait) {
+  #layout.encounter-theatre[data-pack-scene=true] {padding-inline:5px;grid-template-columns:minmax(0,1fr)}
+  #layout.encounter-theatre[data-pack-scene=true] .theatre-visual {width:100%;height:64px;align-self:start}
+  #layout.encounter-theatre[data-pack-scene=true] .theatre-script {
+    margin-top:64px;width:100%;min-width:0;padding:6px 9px;border-radius:0;max-height:none;
+  }
+  #layout[data-pack-scene=true] .theatre-contact {bottom:4px;padding:3px 6px}
+  #layout[data-pack-scene=true] #menu {grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+  #layout[data-pack-scene=true] #menu>.act {padding:5px;gap:4px;min-height:52px}
+  #layout[data-pack-scene=true] #menu>.act::before {display:none}
+  #layout[data-pack-scene=true] #menu>.act .act-label {overflow-wrap:anywhere;white-space:normal}
+}
+
+@media(max-width:600px) and (min-height:760px) and (orientation:portrait) {
+  #layout.encounter-theatre[data-pack-scene=true] {grid-template-rows:32px minmax(0,1fr) auto auto;padding-bottom:2px}
+  #layout[data-pack-scene=true] .theatre-brand small {display:none}
+  #layout[data-pack-scene=true] .theatre-brand b,
+  #layout[data-pack-scene=true] .theatre-vessel {letter-spacing:.05em;font-size:.85rem}
+  #layout[data-pack-scene=true] .theatre-footer {grid-template-columns:minmax(0,1fr);gap:0}
+  #layout[data-pack-scene=true] .theatre-alerts {padding:2px 4px}
+  #layout[data-pack-scene=true] #scanbar .act {padding:4px;overflow-wrap:anywhere}
+  #layout[data-pack-scene=true] .theatre-orders {padding:3px 0}
+  #layout[data-pack-scene=true] .theatre-dialogue p {margin:0 0 .25rem;line-height:1.2}
+  #layout[data-pack-scene=true] h1#screen-title {font-size:1.12rem;margin:0 0 4px}
+}

@@ -334,7 +334,10 @@ export class App {
     const journal = view.id === 'game-journal' && !this.readerActive;
     const engineering = view.id === 'game-ship' && !this.readerActive;
     const crew = (view.id === 'game-crew' || view.id === 'crew-talk') && !this.readerActive;
-    const use = !!view.theatre && !this.readerActive && ((window.innerWidth >= 1101 && window.innerHeight >= 561) || (!!view.theatre.cinematic && this.settings.graphicsEnabled && window.innerWidth >= 900 && window.innerHeight >= 700));
+    // Match the stacked CONTENT01 layout. Keep compact and large-text fallbacks.
+    const portraitPack = view.id.startsWith('game-enc-c01_') && this.settings.textSize < 26 &&
+      window.matchMedia('(max-width:600px) and (min-height:760px) and (orientation:portrait)').matches;
+    const use = !!view.theatre && !this.readerActive && (portraitPack || (window.innerWidth >= 1101 && window.innerHeight >= 561) || (!!view.theatre.cinematic && this.settings.graphicsEnabled && window.innerWidth >= 900 && window.innerHeight >= 700));
     if (!this.legacyLayout || !this.stageElement) return false;
     if (use && !this.theatreLayout) this.theatreLayout = createEncounterTheatre();
     if (title && !this.titleLayout) this.titleLayout = createTitleTheatre();
@@ -527,6 +530,8 @@ export class App {
       const art = this.els.layout.querySelector<HTMLImageElement>('.theatre-art')!;
       const portrait = this.els.layout.querySelector<HTMLImageElement>('.theatre-person')!;
       const scene = view.theatre!;
+      this.els.layout.dataset.packScene = String(view.id.startsWith('game-enc-c01_'));
+      this.els.layout.dataset.resolved = String(view.id.endsWith('-done'));
       this.els.layout.dataset.missionArt=String(!!scene.cinematic);
       if(scene.cinematic && this.settings.graphicsEnabled)this.syncMissionArt(scene,art);
       else {this.syncMissionArt(undefined);delete art.dataset.cinematic;if (art.getAttribute('src') !== scene.art) art.src = scene.art;}
