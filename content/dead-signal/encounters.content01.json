@@ -7449,7 +7449,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The raider takes the payment and disengages.",
+                  "text": "The raider takes the payment and disengages. The little tug waits until the weapons go cold before it lights the torch again.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -7477,7 +7477,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The raider takes the component instead.",
+                  "text": "The raider takes the component instead. The tug pilot whispers the going rate for that part. You’ve just paid double.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -7499,7 +7499,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The raider rejects your claim and opens fire.",
+                  "text": "The raider rejects your claim and opens fire. The tug ducks behind the wreck, nameplate dangling from one bolt.",
                   "effects": [],
                   "next": {
                     "type": "combat",
@@ -7548,7 +7548,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The token passes the drone's check.",
+                  "text": "The token passes the drone's check. In the inspection port you see the punch clock stamp the last card in the rack.",
                   "effects": [],
                   "next": {
                     "type": "scene",
@@ -7571,7 +7571,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The repaired drone reads your civilian registration and moves aside.",
+                  "text": "The repaired drone reads your civilian registration and moves aside. “Civilian,” it repeats, trying out the word. “Sorry to have kept you.”",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -7593,7 +7593,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The drone switches to enforcement mode.",
+                  "text": "The drone switches to enforcement mode. The punch clock starts a new shift.",
                   "effects": [],
                   "next": {
                     "type": "combat",
@@ -7730,7 +7730,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The interceptor takes two units rather than risk a fight.",
+                  "text": "The interceptor takes two units rather than risk a fight. The pilot stops the countdown at one. You hear her laugh as the fuel line comes free.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -7758,7 +7758,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "You make a short detour and avoid contact.",
+                  "text": "You make a short detour and avoid contact. You watch her trace one more fast circle round the place you should have been.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -7780,7 +7780,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The interceptor moves to intercept.",
+                  "text": "The interceptor moves to intercept. This time she comes straight at the bridge.",
                   "effects": [],
                   "next": {
                     "type": "combat",
@@ -7830,7 +7830,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The raider honours the payment and leaves.",
+                  "text": "The raider honours the payment and leaves. For the next kilometre the captain keeps pace out of habit, then peels away.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -7860,7 +7860,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The captain drops the demand and slinks off.",
+                  "text": "The captain drops the demand and slinks off. He signs off with the line you remember from the film. “Bring everybody home.”",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -7873,7 +7873,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The captain loses patience and attacks.",
+                  "text": "The captain loses patience and attacks. The familiar voice is still shouting over the weapons alarm.",
                   "effects": [],
                   "next": {
                     "type": "combat",
@@ -7890,7 +7890,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The ship closes to combat range.",
+                  "text": "The ship closes to combat range. You switch to the emergency channel he taught you to use.",
                   "effects": [],
                   "next": {
                     "type": "combat",
@@ -7940,7 +7940,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The repaired drone recognises you as civilian traffic and powers down.",
+                  "text": "The repaired drone recognises you as civilian traffic and powers down. The landing light fades slowly, leaving a faint green walkway on the back of your eyelids.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -7975,7 +7975,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The drone accepts the handshake and releases an abandoned spare.",
+                  "text": "The drone accepts the handshake and releases an abandoned spare. A little arm holds the part out over empty space until you bring the ship underneath it.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -7988,7 +7988,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The handshake is rejected and the drone attacks.",
+                  "text": "The handshake is rejected and the drone attacks. The landing light swings up to blind the bridge.",
                   "effects": [],
                   "next": {
                     "type": "combat",
@@ -8005,7 +8005,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The drone reads hostile intent and engages.",
+                  "text": "The drone reads hostile intent and engages. The warning cuts off halfway through the station’s name.",
                   "effects": [],
                   "next": {
                     "type": "combat",
@@ -8055,7 +8055,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The raider takes the provisions and disengages.",
+                  "text": "The raider takes the provisions and disengages. The figure on the boarding tube puts down the hammer and catches the first parcel with both hands.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -8083,7 +8083,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The raider leaves to repair its own ship.",
+                  "text": "The raider leaves to repair its own ship. You hear a muffled cheer when the tube finally folds back into its housing.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -8105,7 +8105,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "You refuse the boarding demand. Combat begins.",
+                  "text": "You refuse the boarding demand. Combat begins. The hammer drops away as the suited figure scrambles for cover.",
                   "effects": [],
                   "next": {
                     "type": "combat",
@@ -8155,7 +8155,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Your credentials are recognised and you're allowed through.",
+                  "text": "Your credentials are recognised and you're allowed through. The officer reads the clearance twice. On the second pass he sounds almost like his own commanding officer.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -8177,7 +8177,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The Wayfarer takes a longer corridor around its patrol.",
+                  "text": "The Wayfarer takes a longer corridor around its patrol. At the far end you can still hear him asking command to acknowledge your change of course.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -8199,7 +8199,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The interceptor starts its pursuit protocol.",
+                  "text": "The interceptor starts its pursuit protocol. The officer finally gets your name right.",
                   "effects": [],
                   "next": {
                     "type": "combat",
@@ -8249,7 +8249,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The raider chases a false signal away from the convoy.",
+                  "text": "The raider chases a false signal away from the convoy. The smallest freighter uses the breathing space to climb back into formation.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -8281,7 +8281,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The convoy changes course and avoids contact.",
+                  "text": "The convoy changes course and avoids contact. The slow ship takes the lead this time. The others match its speed exactly.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -8303,7 +8303,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The raider turns its weapons on the Wayfarer.",
+                  "text": "The raider turns its weapons on the Wayfarer. One by one the freighters blink out their running lights.",
                   "effects": [],
                   "next": {
                     "type": "combat",
@@ -8351,7 +8351,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The sentinel accepts your evidence and permits a remote approach.",
+                  "text": "The sentinel accepts your evidence and permits a remote approach. The guns stay trained on the seam. You keep the remote camera well clear of their line of fire.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -8373,7 +8373,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "You leave the containment perimeter undisturbed.",
+                  "text": "You leave the containment perimeter undisturbed. Long after the gate disappears from view you can still pick out that tapping on the receiver.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -8389,7 +8389,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The sentinel reads your approach as a containment breach.",
+                  "text": "The sentinel reads your approach as a containment breach. The tapping stops as the guns swing round.",
                   "effects": [],
                   "next": {
                     "type": "combat",
@@ -8439,7 +8439,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "You open the range before the raider can close.",
+                  "text": "You open the range before the raider can close. The surrender starts a third time, thin and scratchy now at the limit of reception.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -8469,7 +8469,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The raider powers down its weapons and pays for safe passage.",
+                  "text": "The raider powers down its weapons and pays for safe passage. You hear somebody counting heads in the background. This time they get to eight.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -8482,7 +8482,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The captain refuses your terms and attacks.",
+                  "text": "The captain refuses your terms and attacks. Both voices shout the same order.",
                   "effects": [],
                   "next": {
                     "type": "combat",
@@ -8499,7 +8499,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "You fight without trusting the surrender.",
+                  "text": "You fight without trusting the surrender. The recorded plea keeps playing over the targeting tone.",
                   "effects": [],
                   "next": {
                     "type": "combat",
@@ -8549,7 +8549,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The crew eat together and talk properly for the first time in a week.",
+                  "text": "The crew eat together and talk properly for the first time in a week. By the time the sleeper wakes up, somebody has saved them the crisp bit from the bottom of the pan.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -8577,7 +8577,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "A quieter shift gives everyone a break.",
+                  "text": "A quieter shift gives everyone a break. The last person out of the mess clips down the spoons and turns the lights low.",
                   "effects": [
                     {
                       "type": "crewDelta",
@@ -8600,7 +8600,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The crew go back on duty. The ration stock is untouched.",
+                  "text": "The crew go back on duty. The ration stock is untouched. Halfway through the next watch you find a clean spoon still clipped to an empty tray.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -8618,7 +8618,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "The helm brings the Wayfarer back onto the plot.",
+                  "text": "You let the sleeper be. The others carry their trays out quietly, one at a time.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -8659,7 +8659,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The crew listen together. Nobody says much afterwards, and nobody needs to.",
+                  "text": "The crew listen together. Nobody says much afterwards, and nobody needs to. At the end somebody asks to hear the bit about the key again. The whole room knows which message to find.",
                   "effects": [
                     {
                       "type": "crewDelta",
@@ -8682,7 +8682,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The broadcast includes an evacuation list. Some of the families are asking after relay crews.",
+                  "text": "The broadcast includes an evacuation list. Some of the families are asking after relay crews. You put the names beside the messages. Three people from different ships are asking after the same engineer.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -8703,7 +8703,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "You store the messages for later without interrupting duty.",
+                  "text": "You store the messages for later without interrupting duty. You label the first recording “Key under the flowerpot” so the next watch can find it by ear.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -8721,7 +8721,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You leave it behind and get back to the route.",
+                  "text": "You give the receiver back to the watch. Someone finishes the woman’s directions under their breath.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -8770,7 +8770,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "Both sides feel heard and find some common ground.",
+                  "text": "Both sides feel heard and find some common ground. They agree on the date the rescue flights stopped. Each had thought the other was somewhere safe by then.",
                   "effects": [
                     {
                       "type": "crewDelta",
@@ -8784,7 +8784,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The conversation ends with nothing settled.",
+                  "text": "The conversation ends with nothing settled. The medal lies between two cold cups until its owner comes back alone to collect it.",
                   "effects": [
                     {
                       "type": "crewDelta",
@@ -8807,7 +8807,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "Your endorsement is logged, and some of the crew resent it.",
+                  "text": "Your endorsement is logged, and some of the crew resent it. The medal goes back into a pocket. Across the table a chair scrapes sharply against the deck.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -8835,7 +8835,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The crew agree to keep faction politics out of duty assignments.",
+                  "text": "The crew agree to keep faction politics out of duty assignments. The two of them check tomorrow’s rota together. Neither asks to change partners.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -8853,7 +8853,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "Nothing more to do here. The Wayfarer moves on.",
+                  "text": "You leave them at the table. On your way out you hear a quieter question. “Where were you that day?”",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -8899,7 +8899,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Kit joins the ship, contributes the ration pack and asks where the best receiver is.",
+                  "text": "Kit joins the ship, contributes the ration pack and asks where the best receiver is. Before the first watch is over you find your own name in the notebook, with the stress marked correctly.",
                   "effects": [
                     {
                       "type": "recruit",
@@ -8931,7 +8931,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Kit sells you the pack and stays at the station.",
+                  "text": "Kit sells you the pack and stays at the station. They tuck the payment into the empty space in their bag and turn the headset back towards the departures board.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -8958,7 +8958,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "Kit finds passage on a civilian transport and promises to keep listening.",
+                  "text": "Kit finds passage on a civilian transport and promises to keep listening. At the next roll call somebody on the transport gets every difficult name right on the first try.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -8982,7 +8982,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You mark the spot on the chart and carry on.",
+                  "text": "Kit puts the pencil back in the spine of the notebook and tries another frequency.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -9029,7 +9029,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The quieter alarm module lets everyone rest.",
+                  "text": "The quieter alarm module lets everyone rest. Eleven seconds pass. Then twenty-two. By the third interval the only sound in the cabin is a gentle snore.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -9064,7 +9064,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "A hot meal and a short rest improve everyone's mood.",
+                  "text": "A hot meal and a short rest improve everyone's mood. Someone starts a sweepstake on the next alarm. For once the winner sleeps right through it.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -9106,7 +9106,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The false alarms trace to a misconfigured threshold. Probably.",
+                  "text": "The false alarms trace to a misconfigured threshold. Probably. At the eleven-second mark the trace brushes the new limit and falls away. You watch it do that six more times.",
                   "effects": [
                     {
                       "type": "crewDelta",
@@ -9120,7 +9120,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The diagnostics can't reproduce the fault.",
+                  "text": "The diagnostics can't reproduce the fault. The instant you unplug the test lead everyone reaches for the mute switch together.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -9138,7 +9138,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "The crew stand down and the ship returns to its heading.",
+                  "text": "You leave the cabin on tiptoe. At the end of the passage you catch yourself counting to eleven.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -9286,7 +9286,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The names go out in a memorial transmission.",
+                  "text": "The names go out in a memorial transmission. The reader slows down for the names in pencil. The last one goes out twice at a friend’s request.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -9314,7 +9314,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "A portable recorder holds the expedition's manifest.",
+                  "text": "A portable recorder holds the expedition's manifest. You match the voices on the roll call to the names on the wall. One answers with a mouthful of breakfast.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -9335,7 +9335,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "You read the names in silence and move on.",
+                  "text": "You read the names in silence and move on. At the airlock someone turns back for one last look at the spaces left for dates.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -9353,7 +9353,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You log the coordinates and swing back onto the plotted route.",
+                  "text": "You leave the pencil in the groove beneath the names, sharpened end towards the next visitor.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -9404,7 +9404,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Dax joins and starts timing everyone's route to the lifeboats.",
+                  "text": "Dax joins and starts timing everyone's route to the lifeboats. He gives the fastest runner a new job on the second attempt. “Now bring the slowest one with you.”",
                   "effects": [
                     {
                       "type": "recruit",
@@ -9436,7 +9436,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The crew finish the drill with renewed confidence, and some bruises.",
+                  "text": "The crew finish the drill with renewed confidence, and some bruises. On the last run nobody even looks at the hatch with the coat over it.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -9464,7 +9464,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "Dax stays at the outpost and thanks you for hearing him out.",
+                  "text": "Dax stays at the outpost and thanks you for hearing him out. He takes his coat down and shows you the faded outline of an exit sign across the shoulders.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -9482,7 +9482,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "The helm brings the Wayfarer back onto the plot.",
+                  "text": "As the cargo doors close you hear Dax asking the next group to point. This time the hands go in three directions.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -9523,7 +9523,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The crew keep the small collection of other people's memories.",
+                  "text": "The crew keep the small collection of other people's memories. Someone finds a clear cover for the pencil marks. There’s room beneath it for another year of growing.",
                   "effects": [
                     {
                       "type": "crewDelta",
@@ -9546,7 +9546,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The fittings are sold, and the keepsakes stay where they are.",
+                  "text": "The fittings are sold, and the keepsakes stay where they are. The door now hangs from a pair of canvas loops. It still closes with a satisfying thump.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -9568,7 +9568,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "Under the keepsakes, an old emergency kit.",
+                  "text": "Under the keepsakes, an old emergency kit. You fasten the kit at the height of the mark labelled “boots on”. Even the shortest reach on board can manage it.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -9592,7 +9592,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You leave it behind and get back to the route.",
+                  "text": "You ease the door shut. A loose marble rolls the length of the shelf and settles in a corner.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -9643,7 +9643,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Lyra joins, with a promise to follow the evidence wherever it goes.",
+                  "text": "Lyra joins, with a promise to follow the evidence wherever it goes. She puts the batteries back in and hands you the recorder. “Your turn to ask me.”",
                   "effects": [
                     {
                       "type": "recruit",
@@ -9675,7 +9675,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Her survey notes reveal an uncharted route.",
+                  "text": "Her survey notes reveal an uncharted route. One margin carries a sketch of the approach as it looks through a scratched cockpit window. It helps more than the figures.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -9706,7 +9706,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Lyra forwards the isolation record to independent researchers, outside any Authority system.",
+                  "text": "Lyra forwards the isolation record to independent researchers, outside any Authority system. The first reply asks for the original audio. Lyra checks with you before she goes near the transmit key.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -9730,7 +9730,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "Nothing more to do here. The Wayfarer moves on.",
+                  "text": "Lyra slips the batteries into a pocket. Whatever you said stays between the two of you.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -9777,7 +9777,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "You hand over a crate of rations instead of a speech. The worker stops asking.",
+                  "text": "You hand over a crate of rations instead of a speech. The worker stops asking. She tears a blank tag from the string and writes the number of meals on it. Then she goes looking for the name on the back.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -9811,7 +9811,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The relief team gets the equipment. The crew get to see why you do it.",
+                  "text": "The relief team gets the equipment. The crew get to see why you do it. A porter puts the first piece straight to work. By the time you leave he’s cleared a queue that stretched to the airlock.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -9844,7 +9844,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The crew agree you need everything you have to reach the source.",
+                  "text": "The crew agree you need everything you have to reach the source. The worker listens to the end. “Then when you get there,” she says, holding up the tag, “remember this one.”",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -9862,7 +9862,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You mark the spot on the chart and carry on.",
+                  "text": "You head back aboard. Through the glass you see the worker turn over each of the remaining tags.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
