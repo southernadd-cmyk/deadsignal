@@ -4551,7 +4551,7 @@
         {
           "id": "start",
           "title": "A Light With No Star",
-          "text": "A point of light shows on sensors but not on the optical feed. It repeats every seventeen seconds, exactly.",
+          "text": "A point of light shows on sensors but not on the optical feed. It repeats every seventeen seconds, exactly.\n\nOn the fourth flash the sensor prints a distance. On the fifth it prints the same distance with a minus sign.",
           "art": {
             "path": "assets/events/anomaly.png",
             "requiredLivingCrewIds": [],
@@ -4684,7 +4684,7 @@
         {
           "id": "start",
           "title": "The Wrong Clock",
-          "text": "Every clock in the cargo hold briefly disagrees with the bridge. They don't agree with each other either. A nearby relay is still broadcasting timing data from somewhere it shouldn't be.",
+          "text": "Every clock in the cargo hold briefly disagrees with the bridge. They don't agree with each other either. A nearby relay is still broadcasting timing data from somewhere it shouldn't be.\n\nThe little clock above the loading hatch is the only one still showing departure time. As you watch, its minute hand moves back a notch.",
           "art": {
             "path": "assets/events/anomaly.png",
             "requiredLivingCrewIds": [],
@@ -4821,7 +4821,7 @@
         {
           "id": "start",
           "title": "Frozen Lightning",
-          "text": "A dust cloud is threaded with luminous electrical filaments that hold perfectly still. Sensors call it useful charged material.",
+          "text": "A dust cloud is threaded with luminous electrical filaments that hold perfectly still. Sensors call it useful charged material.\n\nA pebble turns slowly inside one bright fork. Its shadow travels across the dust. The bolt that cast it hasn’t moved in six minutes.",
           "art": {
             "path": "assets/events/anomaly.png",
             "requiredLivingCrewIds": [],
@@ -4949,7 +4949,7 @@
         {
           "id": "start",
           "title": "A Voice in Reverse",
-          "text": "A message played backwards contains intelligible words, a fragment of a relay identifier, and a count that goes down instead of up.",
+          "text": "A message played backwards contains intelligible words, a fragment of a relay identifier, and a count that goes down instead of up.\n\nBetween numbers a woman takes a breath. Played forwards, the breath is the only part of the message that sounds right.",
           "art": {
             "path": "assets/events/anomaly.png",
             "requiredLivingCrewIds": [],
@@ -5067,7 +5067,7 @@
         {
           "id": "start",
           "title": "The Invisible Moon",
-          "text": "Navigation charts show a small moon that is missing from every current map. Its automated beacon is still working.",
+          "text": "Navigation charts show a small moon that is missing from every current map. Its automated beacon is still working.\n\nThe beacon offers landing instructions for a valley called Sunday. It also gives the depth of snow on the approach road.",
           "art": {
             "path": "assets/events/anomaly.png",
             "requiredLivingCrewIds": [],
@@ -5191,7 +5191,7 @@
         {
           "id": "start",
           "title": "Echo Chamber",
-          "text": "A relay repeats the Wayfarer's own signal back at you. The reply arrives a fraction of a second before you send it.",
+          "text": "A relay repeats the Wayfarer's own signal back at you. The reply arrives a fraction of a second before you send it.\n\nYou lift your thumb from the transmit key. In the headphones you hear the spring click twice, once through the radio and once under your thumb.",
           "art": {
             "path": "assets/events/anomaly.png",
             "requiredLivingCrewIds": [],
@@ -5330,7 +5330,7 @@
         {
           "id": "start",
           "title": "Blue Snow",
-          "text": "A charged particle storm is rolling toward the relay field. The instruments show safe and hazardous corridors.",
+          "text": "A charged particle storm is rolling toward the relay field. The instruments show safe and hazardous corridors.\n\nOn the camera feed the storm looks like snow falling across a dark road. For a few seconds two parallel tracks open up in it.",
           "art": {
             "path": "assets/events/anomaly.png",
             "requiredLivingCrewIds": [],
@@ -5471,7 +5471,7 @@
         {
           "id": "start",
           "title": "The Silent Beacon",
-          "text": "A beacon is active but broadcasts an empty packet, on purpose. Its casing bears a Choir emblem.",
+          "text": "A beacon is active but broadcasts an empty packet, on purpose. Its casing bears a Choir emblem.\n\nOne field in the header changes with every transmission. It counts the ships that have stopped to listen.",
           "art": {
             "path": "assets/events/anomaly.png",
             "requiredLivingCrewIds": [],
@@ -5605,7 +5605,7 @@
         {
           "id": "start",
           "title": "The Ghost Wake",
-          "text": "A trail of exhaust traces a vessel that cannot be found. The trail is three days old and still warm. It passes a floating sensor cache.",
+          "text": "A trail of exhaust traces a vessel that cannot be found. The trail is three days old and still warm. It passes a floating sensor cache.\n\nThe wake bends sharply around a patch of clear space. The pilot held that wide turn for nearly an hour before coming back on course.",
           "art": {
             "path": "assets/events/anomaly.png",
             "requiredLivingCrewIds": [],
@@ -5724,7 +5724,7 @@
         {
           "id": "start",
           "title": "The Ring Beneath the Ring",
-          "text": "A broken orbital ring hides a second structure that ordinary scans miss. Its builders didn't put a name on it. Its access panel still responds.",
+          "text": "A broken orbital ring hides a second structure that ordinary scans miss. Its builders didn't put a name on it. Its access panel still responds.\n\nThe panel lights up one square at a time. By the time the last square glows, you recognise the pattern of windows on the Wayfarer.",
           "art": {
             "path": "assets/events/anomaly.png",
             "requiredLivingCrewIds": [],
@@ -9890,7 +9890,7 @@
         {
           "id": "start",
           "title": "The Warm Bulkhead",
-          "text": "A heat sensor reports a hot spot near the reactor's coolant manifold. The reactor is still online, and engineering is already moving.",
+          "text": "A heat sensor reports a hot spot near the reactor's coolant manifold. The reactor is still online, and engineering is already moving.\n\nSomeone has circled the warm patch in chalk. A second circle, drawn while you were reading the report, already reaches past the first.",
           "art": {
             "path": "assets/events/reactor_emergency.png",
             "requiredLivingCrewIds": [
@@ -10033,7 +10033,7 @@
         {
           "id": "start",
           "title": "The Fading Screen",
-          "text": "The bridge display is flickering. An old console in the cargo bay may have a compatible board.",
+          "text": "The bridge display is flickering. An old console in the cargo bay may have a compatible board.\n\nOn each flicker the course line disappears first. The ship’s tiny green arrow hangs there for a moment, pointing into a blank screen.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -10162,7 +10162,7 @@
         {
           "id": "start",
           "title": "A Breath of Metal",
-          "text": "The air smells of burnt metal after a dust storm. The life-support monitor reports a blocked filter.",
+          "text": "The air smells of burnt metal after a dust storm. The life-support monitor reports a blocked filter.\n\nThe smell reaches the sleeping quarters. A voice on the intercom asks if anyone else can taste pennies.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -10313,7 +10313,7 @@
         {
           "id": "start",
           "title": "A Shudder at Thrust",
-          "text": "The engine mounts vibrate at ordinary thrust. The ship can still fly, but engineering wants a look.",
+          "text": "The engine mounts vibrate at ordinary thrust. The ship can still fly, but engineering wants a look.\n\nIn the galley a spoon walks to the edge of the table. Each time the throttle comes back it stops, balanced on the last few millimetres.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -10465,7 +10465,7 @@
         {
           "id": "start",
           "title": "The Unwanted Charge",
-          "text": "The shield capacitors are holding charge after shutdown, and the discharge lines look worn.",
+          "text": "The shield capacitors are holding charge after shutdown, and the discharge lines look worn.\n\nThe inspection lamp glows faintly in its bracket. The engineer holds up the loose end of its power lead.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -10600,7 +10600,7 @@
         {
           "id": "start",
           "title": "The Sticking Breech",
-          "text": "A weapons diagnostic shows a feed assembly sticking under repeated cycling.",
+          "text": "A weapons diagnostic shows a feed assembly sticking under repeated cycling.\n\nOn the test recording every fourth click comes late. You can hear the technician tapping out the correct rhythm on the bench beside it.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -10752,7 +10752,7 @@
         {
           "id": "start",
           "title": "The Broken Stretcher",
-          "text": "A medbay diagnostics rack has failed. A damaged trolley nearby has a compatible power board.",
+          "text": "A medbay diagnostics rack has failed. A damaged trolley nearby has a compatible power board.\n\nThere’s a repair ticket tied to the trolley. “Please save this one. It’s the only one that turns the corner into berth three.”",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -10887,7 +10887,7 @@
         {
           "id": "start",
           "title": "The Loose Crate",
-          "text": "A loose cargo crate has bent its retaining rail. Inside are salvaged parts and a valuable metal casing.",
+          "text": "A loose cargo crate has bent its retaining rail. Inside are salvaged parts and a valuable metal casing.\n\nThe crate shifts again. On the other side of the partition somebody knocks back, then asks whether it’s safe to come through.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -11134,7 +11134,7 @@
         {
           "id": "start",
           "title": "The Spare Reactor",
-          "text": "A derelict tug's small auxiliary reactor could be stripped for components or for its intact control electronics.",
+          "text": "A derelict tug's small auxiliary reactor could be stripped for components or for its intact control electronics.\n\nThe builder stamped each control with a different raised shape. You could start this little reactor in the dark with your gloves on.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -11280,7 +11280,7 @@
         {
           "id": "start",
           "title": "A Night in the Workshop",
-          "text": "A station workshop offers tools for one work shift. The crew have to choose which repair matters most.",
+          "text": "A station workshop offers tools for one work shift. The crew have to choose which repair matters most.\n\nThe foreman hands over a mug of tea and starts the shift clock. “Drink it while you decide. Nobody remembers it once the tools are out.”",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -11422,7 +11422,7 @@
         {
           "id": "start",
           "title": "Fever in the Mess",
-          "text": "Several crew report a mild fever after a dusty salvage run. They're uncomfortable, not in danger.",
+          "text": "Several crew report a mild fever after a dusty salvage run. They're uncomfortable, not in danger.\n\nThe first two names on the sick list are written in the same hand. Each had come in to say the other looked poorly.",
           "art": {
             "path": "assets/events/medical_emergency.png",
             "requiredLivingCrewIds": [
@@ -11569,7 +11569,7 @@
         {
           "id": "start",
           "title": "The Old Clinic",
-          "text": "A deserted clinic still has sealed supplies, but its inventory computer is unreliable. Its patient files have been wiped. The recovery-protocol cabinet has not.",
+          "text": "A deserted clinic still has sealed supplies, but its inventory computer is unreliable. Its patient files have been wiped. The recovery-protocol cabinet has not.\n\nThe cabinet has a mirror inside the door. Across the bottom someone has written, “Say your name before you open the next drawer.”",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -11699,7 +11699,7 @@
         {
           "id": "start",
           "title": "A Strain on the Watch",
-          "text": "After a rough crossing the crew complain of sore joints and headaches. A dock physician offers treatment.",
+          "text": "After a rough crossing the crew complain of sore joints and headaches. A dock physician offers treatment.\n\nThe physician watches everyone climb out of the launch. “I learn more from those three steps than I do from the forms,” she says.",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -11833,7 +11833,7 @@
         {
           "id": "start",
           "title": "The Distress Physician",
-          "text": "A medical volunteer asks for help getting emergency stock to an isolated settlement.",
+          "text": "A medical volunteer asks for help getting emergency stock to an isolated settlement.\n\n“I can get the crates as far as the dock,” the volunteer says. “After that I have to go back. I’m the night shift.”",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -11964,7 +11964,7 @@
         {
           "id": "start",
           "title": "The Damaged Cryopod",
-          "text": "An abandoned cryopod holds a living research technician. Its thawing system is failing.",
+          "text": "An abandoned cryopod holds a living research technician. Its thawing system is failing.\n\nA strip of tape covers the automatic release. In a careful hand the technician has written, “Please wake me where I can see a window.”",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -12218,7 +12218,7 @@
         {
           "id": "start",
           "title": "Clean Water",
-          "text": "A damaged purification plant can supply clean water, if someone fixes its failed pump.",
+          "text": "A damaged purification plant can supply clean water, if someone fixes its failed pump.\n\nThe pump turns once. A cheer comes over the radio, then a long silence. A little voice asks whether to keep holding the bucket.",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -12364,7 +12364,7 @@
         {
           "id": "start",
           "title": "A Doctor's Log",
-          "text": "A clinic physician kept the names of evacuees from an isolated relay. Beside each name is a dose. The record is stored with the medical supplies.",
+          "text": "A clinic physician kept the names of evacuees from an isolated relay. Beside each name is a dose. The record is stored with the medical supplies.\n\nOn the last page the physician has added a request. “If you must copy this, please keep the names and the doses together. Someone may need to know what we gave them.”",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -12494,7 +12494,7 @@
         {
           "id": "start",
           "title": "The Long Recovery",
-          "text": "A rehabilitation station offers passing crews rest, medical care or a paid morale programme.",
+          "text": "A rehabilitation station offers passing crews rest, medical care or a paid morale programme.\n\nThe clerk asks when the crew last slept through a whole watch. When nobody answers, she turns the music down so you can think.",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -12645,7 +12645,7 @@
         {
           "id": "start",
           "title": "The Counterfeit Kit",
-          "text": "A broker's sealed medical kit has mismatched serial numbers. The contents may still be genuine.",
+          "text": "A broker's sealed medical kit has mismatched serial numbers. The contents may still be genuine.\n\nThe broker brings out the receipt. “My own ship carries these,” he says. He looks at the numbers again and calls his first officer.",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -12780,7 +12780,7 @@
         {
           "id": "start",
           "title": "The Isolation Ward",
-          "text": "A settlement's isolation ward is running out of filters. Its doctor offers a small salvage reward for help.",
+          "text": "A settlement's isolation ward is running out of filters. Its doctor offers a small salvage reward for help.\n\nThe doctor puts the salvage on the scales. A voice behind her asks whether the workshop agreed to give it up. She takes one piece off again.",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
