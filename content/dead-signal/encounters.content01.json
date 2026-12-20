@@ -9911,7 +9911,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The new valve stabilises the reactor.",
+                  "text": "The new valve stabilises the reactor. By the end of the watch the only warm spot is where the engineer has been leaning against the casing.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -9938,7 +9938,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The flush clears the blockage at the cost of a little compressed air.",
+                  "text": "The flush clears the blockage at the cost of a little compressed air. A little crescent of metal lands in the trap. It fits perfectly inside the smaller chalk circle.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -9968,7 +9968,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The old valve settles back into normal operation.",
+                  "text": "The old valve settles back into normal operation. You leave the circles in place. The next watch wants to see for themselves.",
                   "effects": [
                     {
                       "type": "integrityDelta",
@@ -9981,7 +9981,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The valve seizes and reactor integrity drops.",
+                  "text": "The valve seizes and reactor integrity drops. The engineer draws a third circle and writes the time beside it in large figures.",
                   "effects": [
                     {
                       "type": "integrityDelta",
@@ -10005,7 +10005,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "The crew stand down and the ship returns to its heading.",
+                  "text": "You hand the chalk to the relief watch. There’s barely an inch of it left.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -10052,7 +10052,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The display is steady again.",
+                  "text": "The display is steady again. For the first few turns the navigator still calls out each heading before touching the controls.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -10087,7 +10087,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The contacts work after a careful clean.",
+                  "text": "The contacts work after a careful clean. The corner of the cloth comes away black. The green arrow follows the course line round the bend.",
                   "effects": [
                     {
                       "type": "integrityDelta",
@@ -10100,7 +10100,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The fault stays intermittent.",
+                  "text": "The fault stays intermittent. Just as you sign off the repair ticket the arrow slips into empty space again.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -10116,7 +10116,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The crew switch to the backup readout.",
+                  "text": "The crew switch to the backup readout. You move the spare chair across the bridge so the navigator can see the little screen straight on.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -10134,7 +10134,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You log the coordinates and swing back onto the plotted route.",
+                  "text": "You leave the course on the main screen. Someone starts copying the turns onto a paper napkin.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -10181,7 +10181,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The new filter restores clean air.",
+                  "text": "The new filter restores clean air. From the bunks comes a request to keep the fan on high for another minute.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -10213,7 +10213,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The purge clears most of the blockage.",
+                  "text": "The purge clears most of the blockage. A grey plug rattles down the waste pipe. The air still tastes faintly of metal.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -10248,7 +10248,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The mesh is cleaned successfully.",
+                  "text": "The mesh is cleaned successfully. Held up to the light, the fine weave casts a perfect grid across the workbench.",
                   "effects": [
                     {
                       "type": "integrityDelta",
@@ -10261,7 +10261,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The filter sheds dust, and a little air is vented.",
+                  "text": "The filter sheds dust, and a little air is vented. The first puff leaves a dark outline of your fingers on the inspection glass.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -10285,7 +10285,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "The helm brings the Wayfarer back onto the plot.",
+                  "text": "You close the inspection cover. From the sleeping quarters someone asks for an update.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -10332,7 +10332,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The replacement mount kills the vibration.",
+                  "text": "The replacement mount kills the vibration. The cook retrieves the spoon and puts it back on the very edge to make sure.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -10365,7 +10365,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "A fabricated bracket steadies the drive.",
+                  "text": "A fabricated bracket steadies the drive. The bracket bears the last three letters of the locker door it came from.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -10400,7 +10400,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The drive is balanced without using any materials.",
+                  "text": "The drive is balanced without using any materials. The engineer calls for full throttle. In the galley the cook reports no movement at all.",
                   "effects": [
                     {
                       "type": "integrityDelta",
@@ -10413,7 +10413,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The adjustment exposes a cracked mount.",
+                  "text": "The adjustment exposes a cracked mount. A hairline opens across the mounting foot each time the throttle comes up.",
                   "effects": [
                     {
                       "type": "integrityDelta",
@@ -10437,7 +10437,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You leave it behind and get back to the route.",
+                  "text": "Before the next burn the cook puts every loose utensil in the sink.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -10484,7 +10484,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The capacitor bank can cycle safely again.",
+                  "text": "The capacitor bank can cycle safely again. The inspection lamp goes out. The engineer plugs it back in with a little bow.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -10519,7 +10519,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "A spare capacitor soaks up the charge.",
+                  "text": "A spare capacitor soaks up the charge. There’s enough left in it to light the bench long after the test is over.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -10532,7 +10532,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The charge arcs through a regulator.",
+                  "text": "The charge arcs through a regulator. A bead of copper rolls along the bench and sets hard in a screw head.",
                   "effects": [
                     {
                       "type": "integrityDelta",
@@ -10554,7 +10554,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The charge is grounded harmlessly, and wasted.",
+                  "text": "The charge is grounded harmlessly, and wasted. For one bright instant you can read the smallest print on the warning label.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -10572,7 +10572,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "Nothing more to do here. The Wayfarer moves on.",
+                  "text": "You hang a tag on the loose lead. The lamp casts a pale shadow of it on the wall.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -10619,7 +10619,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The replacement assembly cycles smoothly.",
+                  "text": "The replacement assembly cycles smoothly. The technician plays the old recording alongside the new one. By the fourth beat they’re already apart.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -10652,7 +10652,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The shim restores reliable motion.",
+                  "text": "The shim restores reliable motion. The sliver left over from the job is thin enough to curl round a pencil.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -10687,7 +10687,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The gunner corrects the alignment by feel.",
+                  "text": "The gunner corrects the alignment by feel. The tapping on the bench and the clicks become a single sound.",
                   "effects": [
                     {
                       "type": "integrityDelta",
@@ -10700,7 +10700,7 @@
                   }
                 },
                 "failure": {
-                  "text": "A damaged guide rail gets worse under testing.",
+                  "text": "A damaged guide rail gets worse under testing. On the next pass the fourth click is missing altogether.",
                   "effects": [
                     {
                       "type": "integrityDelta",
@@ -10724,7 +10724,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You mark the spot on the chart and carry on.",
+                  "text": "The technician takes the recording off repeat. The tapping carries on for a while.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -10771,7 +10771,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The rack passes its self-test.",
+                  "text": "The rack passes its self-test. The last item on the test sheet is a trip round the corner into berth three.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -10806,7 +10806,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The adapted board supports basic diagnostics.",
+                  "text": "The adapted board supports basic diagnostics. The display has room for one fault at a time. Someone finds a pad and starts a list.",
                   "effects": [
                     {
                       "type": "integrityDelta",
@@ -10819,7 +10819,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The trolley board isn't compatible.",
+                  "text": "The trolley board isn't compatible. The plugs match beautifully. The lettering on the screen comes out backwards.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -10835,7 +10835,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "A station repair service buys the frame.",
+                  "text": "A station repair service buys the frame. The buyer measures the wheelbase twice. “Do you know how narrow that turn is?”",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -10859,7 +10859,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "The crew stand down and the ship returns to its heading.",
+                  "text": "You tie the ticket back on with fresh cord and park the trolley clear of the doorway.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -10906,7 +10906,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The crew bolt the rail back down. Someone pats the crate like a nervous animal.",
+                  "text": "The crew bolt the rail back down. Someone pats the crate like a nervous animal. At last you can tell the person behind the partition to come through.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -10934,7 +10934,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The casing is recovered, and the rail stays bent.",
+                  "text": "The casing is recovered, and the rail stays bent. You put a strip of bright tape across the crooked section before anyone tries to roll another load over it.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -10975,7 +10975,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The rail is secured.",
+                  "text": "The rail is secured. A cautious knock comes through the partition. This time you knock back.",
                   "effects": [
                     {
                       "type": "integrityDelta",
@@ -10988,7 +10988,7 @@
                   }
                 },
                 "failure": {
-                  "text": "A small piece of salvage is crushed while moving the crate.",
+                  "text": "A small piece of salvage is crushed while moving the crate. You can still read the serial number, pressed backwards into the underside of the crate.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -11012,7 +11012,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You log the coordinates and swing back onto the plotted route.",
+                  "text": "You send the waiting crew member the long way round. The crate gives another small lurch.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -11153,7 +11153,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The extraction yields three intact components.",
+                  "text": "The extraction yields three intact components. You pack them in the order they came out, triangle first and crescent last.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -11188,7 +11188,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The design helps repair the Wayfarer's own controls.",
+                  "text": "The design helps repair the Wayfarer's own controls. At lights out the watch can find the right switch without waking anyone.",
                   "effects": [
                     {
                       "type": "integrityDelta",
@@ -11206,7 +11206,7 @@
                   }
                 },
                 "failure": {
-                  "text": "Only one compatible module comes out.",
+                  "text": "Only one compatible module comes out. The crescent fits. You trace the other shapes onto the back of the service sheet.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -11228,7 +11228,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "A nearby broker buys the salvage coordinates.",
+                  "text": "A nearby broker buys the salvage coordinates. The broker asks how to recognise the unit. You describe it with your eyes shut.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -11252,7 +11252,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "The helm brings the Wayfarer back onto the plot.",
+                  "text": "You take your gloves off. The little shapes have left impressions in the leather.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -11299,7 +11299,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Four points of hull damage are repaired.",
+                  "text": "Four points of hull damage are repaired. The last welder climbs down and points to your untouched mug. The foreman collects his winnings.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -11332,7 +11332,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The air system is serviced.",
+                  "text": "The air system is serviced. Fresh air lifts the corner of the shift sheet. The foreman pins it down with your cold tea.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -11365,7 +11365,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The reactor control assembly is restored.",
+                  "text": "The reactor control assembly is restored. The foreman stops the clock at the first steady reading and puts the kettle on again.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -11394,7 +11394,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You leave it behind and get back to the route.",
+                  "text": "You finish the tea while it’s hot. The foreman admits that hardly ever happens.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -11443,7 +11443,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The crew recover with treatment.",
+                  "text": "The crew recover with treatment. Both turn up together to ask when the other can go back on duty.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -11479,7 +11479,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The assessment points to an effective treatment.",
+                  "text": "The assessment points to an effective treatment. The two reports describe the same morning from opposite ends of the mess table. Read together, the timing makes sense.",
                   "effects": [
                     {
                       "type": "crewDelta",
@@ -11493,7 +11493,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The crew need an extra recovery shift.",
+                  "text": "The crew need an extra recovery shift. You rub two names off the rota. A volunteer has already pencilled in the first gap.",
                   "effects": [
                     {
                       "type": "crewDelta",
@@ -11516,7 +11516,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The crew rest while the symptoms are monitored.",
+                  "text": "The crew rest while the symptoms are monitored. An hour later each quietly asks whether the other is asleep yet.",
                   "effects": [
                     {
                       "type": "crewDelta",
@@ -11541,7 +11541,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "Nothing more to do here. The Wayfarer moves on.",
+                  "text": "As you close the sick list a third name appears, this time in a different hand.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -11590,7 +11590,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The stock passes inspection.",
+                  "text": "The stock passes inspection. The last seal matches the register. You catch yourself saying your name to the mirror anyway.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -11603,7 +11603,7 @@
                   }
                 },
                 "failure": {
-                  "text": "Only a small batch can be verified.",
+                  "text": "Only a small batch can be verified. The approved packets fit in one hand. You put the rest back in their numbered drawers.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -11625,7 +11625,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The clinic yields two usable medical components.",
+                  "text": "The clinic yields two usable medical components. One still carries a service label signed by the person who wrote on the mirror.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -11647,7 +11647,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The crew take only the clearly labelled packs.",
+                  "text": "The crew take only the clearly labelled packs. You leave a neat row of gaps where the ink has survived.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -11671,7 +11671,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You mark the spot on the chart and carry on.",
+                  "text": "You close the cabinet. Your reflection narrows to a strip of light and disappears.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -11718,7 +11718,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The physician treats the crew's injuries.",
+                  "text": "The physician treats the crew's injuries. On the way out she stands by the steps again. This time she likes what she sees.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -11752,7 +11752,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The ship's own supplies see them through.",
+                  "text": "The ship's own supplies see them through. The physician lends you a quiet room and leaves a pencil for updating the forms.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -11780,7 +11780,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The crew recover some energy without treatment.",
+                  "text": "The crew recover some energy without treatment. Halfway through the shift someone volunteers to do the stairs again just for the view.",
                   "effects": [
                     {
                       "type": "crewDelta",
@@ -11805,7 +11805,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "The crew stand down and the ship returns to its heading.",
+                  "text": "You head back to the launch. The physician watches the three steps down as carefully as the climb up.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -11852,7 +11852,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The supplies reach the settlement.",
+                  "text": "The supplies reach the settlement. A line of neighbours forms at the dock. The volunteer passes the first crate along and runs back to work.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -11891,7 +11891,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The volunteer repairs a failing clinic machine.",
+                  "text": "The volunteer repairs a failing clinic machine. You hear the machine settle into a steady hum. “That’s the sound I’ve been missing all week.”",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -11918,7 +11918,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The request is passed to another relief ship.",
+                  "text": "The request is passed to another relief ship. The other captain asks what time the night shift starts. She wants to catch the volunteer before then.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -11936,7 +11936,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You log the coordinates and swing back onto the plotted route.",
+                  "text": "The volunteer checks the time and heads back up the ramp, taking the steps two at a time.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -11983,7 +11983,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The technician wakes safely and is moved to a rescue shuttle.",
+                  "text": "The technician wakes safely and is moved to a rescue shuttle. The first thing they see through the glass is the shuttle pilot waving both arms.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -12025,7 +12025,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The technician recovers and is collected by a rescue shuttle.",
+                  "text": "The technician recovers and is collected by a rescue shuttle. “That’ll do nicely,” they say when the pilot offers them the window seat.",
                   "effects": [
                     {
                       "type": "crewDelta",
@@ -12039,7 +12039,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The thaw is aborted. A specialist team takes over.",
+                  "text": "The thaw is aborted. A specialist team takes over. The team leader reads the tape aloud and sticks it to the front of the new case notes.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -12067,7 +12067,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The pod reaches a working clinic.",
+                  "text": "The pod reaches a working clinic. The porter turns the pod round so it faces the courtyard windows.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -12096,7 +12096,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "The helm brings the Wayfarer back onto the plot.",
+                  "text": "You smooth the curling end of the note back over the release before stepping away.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -12237,7 +12237,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The plant is back in service and shares clean provisions.",
+                  "text": "The plant is back in service and shares clean provisions. The first bucket goes to the kitchen. The second comes back full of washed apples for the crew.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -12272,7 +12272,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The pump works after a minor repair.",
+                  "text": "The pump works after a minor repair. “You can put it down now,” someone says. A hollow clang comes over the radio.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -12285,7 +12285,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The impeller is too damaged to repair.",
+                  "text": "The impeller is too damaged to repair. One blade comes away in the worker’s hand. The child sets the bucket down beside him.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -12307,7 +12307,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "A local worker sells you sealed water.",
+                  "text": "A local worker sells you sealed water. The worker counts the seals with you and sets aside the empties for the next delivery.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -12336,7 +12336,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You leave it behind and get back to the route.",
+                  "text": "As you leave, a second pair of hands takes the weight of the bucket.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -12377,7 +12377,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The names go into your journal. Whoever reads the doses aloud stops halfway through.",
+                  "text": "The names go into your journal. Whoever reads the doses aloud stops halfway through. After a pause they start again at the top, reading each name with its entry exactly as the physician asked.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -12404,7 +12404,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The clinic sells you its remaining stock.",
+                  "text": "The clinic sells you its remaining stock. The physician checks every packet against the ledger before signing the last line on the page.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -12437,7 +12437,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The clinic's steriliser runs again.",
+                  "text": "The clinic's steriliser runs again. The physician takes the first clean tray down the corridor herself.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -12466,7 +12466,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "Nothing more to do here. The Wayfarer moves on.",
+                  "text": "You close the ledger with the ribbon tucked against the physician’s request.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -12513,7 +12513,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The crew complete a supervised recovery session.",
+                  "text": "The crew complete a supervised recovery session. The clerk has to wake the last two sleepers for the journey back to the ship.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -12553,7 +12553,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The crew spend a restful shift ashore.",
+                  "text": "The crew spend a restful shift ashore. When the door closes you can just hear the music next door. Then the clerk remembers and turns it off.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -12587,7 +12587,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "A shared meal improves morale.",
+                  "text": "A shared meal improves morale. Someone asks for the music back. By the second verse half the table has joined in.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -12617,7 +12617,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You mark the spot on the chart and carry on.",
+                  "text": "Back on the bridge somebody finally remembers the date of that last good sleep.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -12666,7 +12666,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The broker lets you keep the verified contents.",
+                  "text": "The broker lets you keep the verified contents. He calls his first officer back and reads out the numbers on the packets that passed.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -12679,7 +12679,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The contents fail inspection and you refuse them.",
+                  "text": "The contents fail inspection and you refuse them. The broker’s voice drops. “Go through every locker,” he tells his officer. “Mine first.”",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -12695,7 +12695,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "A customs medic records the suspected counterfeit lot.",
+                  "text": "A customs medic records the suspected counterfeit lot. The medic asks the broker to stay on the line while she checks the numbers from his ship.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -12723,7 +12723,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "A licensed supplier provides verified stock.",
+                  "text": "A licensed supplier provides verified stock. You compare the two receipts. On the genuine one the inspector has signed across the seal.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -12752,7 +12752,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "The crew stand down and the ship returns to its heading.",
+                  "text": "The first officer is still reading out batch numbers when you close the channel.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -12799,7 +12799,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The ward gets its filter and pays the promised reward.",
+                  "text": "The ward gets its filter and pays the promised reward. The doctor pushes the disputed piece back across the counter. “Tell the workshop we managed without it.”",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -12837,7 +12837,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The patients receive emergency food.",
+                  "text": "The patients receive emergency food. The first tray goes behind a curtain. A hand comes out to ask for a second spoon.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -12873,7 +12873,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The doctor adopts your rationing plan.",
+                  "text": "The doctor adopts your rationing plan. She redraws the columns on the ward board and asks the night staff to check her sums.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -12886,7 +12886,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The ward is already using that procedure.",
+                  "text": "The ward is already using that procedure. She holds up yesterday’s sheet. Even the little boxes for initials are in the same places.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -12904,7 +12904,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You log the coordinates and swing back onto the plotted route.",
+                  "text": "The doctor lifts the salvage off the scales piece by piece until the needle rests at zero.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
