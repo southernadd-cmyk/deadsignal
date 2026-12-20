@@ -1,3 +1,4 @@
+import {patrolVoices} from '../../src/content/battleVoices';
 import { crewExchange } from '../../src/content/aapaExchanges';
 import { expect,test } from '@playwright/test';
 import { newGame,resolve } from '../../src/engine/game';
@@ -133,7 +134,15 @@ for(const outcome of ['victory','retreat'] as const){
   const passage=page.locator('.opening-narrative');
   await expect(passage).toHaveText(outcome==='victory'?AAPA_DIALOGUE['shores.victory'][0]:AAPA_DIALOGUE['shores.retreat'][0]);
   const before=await raw();
-  for(let i=0;i<5&&(await passage.textContent())!==report;i++)await select('mission-next');
+  const voices=patrolVoices(s);
+  expect(voices.length).toBeGreaterThan(0);
+  const sequence=[...AAPA_DIALOGUE[outcome==='victory'?'shores.victory':'shores.retreat'],...voices,report];
+  for(const line of sequence.slice(1)){
+   await select('mission-next');
+   await expect(passage).toHaveText(line);
+   await expect(passage).toBeInViewport({ratio:1});
+   await expect.poll(async()=> (await spoken()).some(t=>t.includes(line))).toBe(true);
+  }
   await expect(passage).toHaveText(report);
   await expect.poll(async()=> (await spoken()).some(t=>t.includes(report))).toBe(true);
   const prior=(await spoken()).filter(t=>t.includes(report)).length;
