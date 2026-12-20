@@ -39,9 +39,12 @@ for (const v of [{width:1757,height:782,textSize:22},{width:1440,height:900,text
   const g=await page.evaluate(()=>{
    const box=(s:string)=>document.querySelector(s)!.getBoundingClientRect();
    return {scene:box('.bridge-visual').height,stageWidth:box('.bridge-visual').width,viewport:innerHeight,width:innerWidth,
+    sceneRight:box('#scene-zone').right,reportLeft:box('.bridge-script').left,reportWidth:box('.bridge-script').width,
     bottom:box('#scanbar').bottom,targets:[...document.querySelectorAll('#menu .act,#scanbar .act')].map(x=>x.getBoundingClientRect().height)};
   });
-  expect(g.stageWidth).toBeGreaterThan(g.width*.95);
+  expect(g.stageWidth).toBeGreaterThan(g.width*.35);
+  expect(g.reportWidth).toBeGreaterThan(g.width*.5);
+  expect(g.sceneRight).toBeLessThanOrEqual(g.reportLeft+1);
   expect(g.scene).toBeGreaterThan(g.viewport*.38);
   expect(g.bottom).toBeLessThanOrEqual(g.viewport);
   expect(g.targets.every(h=>h>=64)).toBe(true);
@@ -158,4 +161,51 @@ test('Named encounter speaker uses the original crew portrait',async({page})=>{
  await expect(portrait).toBeVisible();
  await expect.poll(()=>portrait.evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBe(true);
  await test.info().attach('named-speaker',{body:await page.screenshot(),contentType:'image/png'});
+});
+
+
+// Reproduce the hub iframe: a large monitor with its Return to games bar
+// taking vertical space, and the entire departure briefing still in the save.
+test('Bridge fits departure briefing at hub viewport without covering ship or losing text',async({page})=>{
+  await page.setViewportSize({width:1757,height:713});
+  await seedSettings(page,{textSize:22,graphicsEnabled:true});
+  const state=newGame({seed:42,difficulty:'standard'});
+  state.narrative.push('opening','departure');
+  await page.addInitScript(raw=>localStorage.setItem('deadsignal.save.expedition.current',raw),wrap(state));
+  await page.goto('./');
+  await twoSwitch(page,'title-continue');
+  await expect(page.locator('#layout')).toHaveClass(/bridge-theatre/);
+  const report=page.locator('#screen-body');
+  const crew=await report.locator('.dialogue .speaker').allTextContents();
+  expect(crew.length).toBeGreaterThanOrEqual(3);
+  for(const selector of ['.goal','.bridge-condition','.bridge-story'])
+    await expect(report.locator(selector)).toBeVisible();
+  const bounds=await report.evaluate(el=>{
+    const r=el.getBoundingClientRect();
+    const stage=document.querySelector('#scene-zone')!.getBoundingClientRect();
+    const script=document.querySelector('.bridge-script')!.getBoundingClientRect();
+    return {
+      stageSeparate:stage.right<=script.left+1,
+      clipped:[...el.querySelectorAll<HTMLElement>('.goal,.where,.bridge-condition,.bridge-story,.dialogue,.alerts,.scan')].filter(node=>{
+        if(!node.getClientRects().length) return false;
+        const b=node.getBoundingClientRect();
+        return b.top<r.top-1||b.bottom>r.bottom+1||b.left<r.left-1||b.right>r.right+1;
+      }).map(node=>node.className),
+    };
+  });
+  expect(bounds.stageSeparate).toBe(true);
+  expect(bounds.clipped).toEqual([]);
+  await test.info().attach('hub-bridge',{body:await page.screenshot(),contentType:'image/png'});
+  const original=await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'));
+  await twoSwitch(page,'__reader-open');
+  const pages=Number(await report.getAttribute('data-total-pages'));
+  const read:string[]=[];
+  for(let i=0;i<pages;i++){
+    read.push(await report.innerText());
+    if(i<pages-1) await twoSwitch(page,'__reader-next');
+  }
+  for(const name of crew) expect(read.join(' ')).toContain(name);
+  await twoSwitch(page,'__reader-close');
+  expect(await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'))).toBe(original);
+  await expect(page.locator('#layout')).toHaveClass(/bridge-theatre/);
 });

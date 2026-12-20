@@ -15,5 +15,37 @@ export function createBridgeTheatre(): HTMLElement {
       <div id="menu" role="group" aria-labelledby="menu-title"></div>
       <footer class="bridge-footer"><div id="scanbar" class="scanbar"></div><div id="status" hidden></div></footer>
     </section>`;
+  if (typeof ResizeObserver !== 'undefined') {
+    const observer = new ResizeObserver(() => fitBridgeOverview(root));
+    observer.observe(root.querySelector('#screen-body')!);
+  }
   return root;
+}
+
+
+/** Fit whole briefing blocks, never a clipped portrait or partial line.
+ * The original ScreenView.body is unchanged and powers the paginated reader.
+ * Re-evaluate when controls, the viewport or the user's type size changes. */
+export function fitBridgeOverview(root: HTMLElement): void {
+  const body = root.querySelector<HTMLElement>('#screen-body');
+  const overview = body?.querySelector<HTMLElement>('.bridge-view');
+  if (!body || !overview || !body.clientHeight) return;
+  overview.querySelectorAll('[data-bridge-omitted]').forEach(el => el.removeAttribute('data-bridge-omitted'));
+  // On the smallest large-type displays, prioritise the latest transmission
+  // and resources; the full objective remains in the mission reader.
+  const compact = body.clientWidth <= 420;
+  const summaryPriority = compact
+    ? ['.where', '.bridge-objective', '.bridge-story', '.bridge-alert-summary', '.bridge-condition']
+    : ['.where', '.bridge-story', '.bridge-objective', '.bridge-alert-summary', '.bridge-condition'];
+  const candidates = [
+    ...overview.querySelectorAll('.alerts, .scan'),
+    ...Array.from(overview.querySelectorAll('.dialogue')).reverse(),
+    ...summaryPriority
+      .flatMap(selector => Array.from(overview.querySelectorAll(selector))),
+  ];
+  const fits = () => overview.getBoundingClientRect().bottom <= body.getBoundingClientRect().bottom + 1;
+  for (const block of candidates) {
+    if (fits()) break;
+    block.setAttribute('data-bridge-omitted', '');
+  }
 }

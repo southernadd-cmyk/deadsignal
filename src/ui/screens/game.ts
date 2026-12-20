@@ -422,6 +422,7 @@ function bridgeScreen(app: App): ScreenView {
     ...common(s),
     backdrop: 'deep_space',
     body: `<div class="bridge-view">
+      <section class="mfd bridge-objective" aria-label="Objective and location">${goalLine(s)}</section>
       <p class="bridge-condition"><strong>Hull:</strong> ${s.ship.hull}/${s.ship.hullMax} · <strong>Oxygen:</strong> ${s.ship.oxygen}/${s.ship.oxygenMax} · <strong>Fuel:</strong> ${s.inventory.fuel} · <strong>Supplies:</strong> ${s.inventory.supplies}</p>
       <section class="bridge-story" aria-label="Latest story development"><h2>Latest transmission</h2><p>${esc(s.log.at(-1)?.text ?? node.scan)}</p></section>
       ${al.length ? `<p class="bridge-alert-summary">${al.length} active alert${al.length === 1 ? '' : 's'} — see ship status.</p>` : ''}
@@ -429,10 +430,9 @@ function bridgeScreen(app: App): ScreenView {
       ${al.length ? `<div class="alerts" role="group" aria-label="Alerts"><h2 class="h-small">Alerts</h2><ul>${al.map((a) => `<li>⚠ ${esc(a)}</li>`).join('')}</ul></div>` : ''}
       <div class="viewport">${cutaway(s)}
         <p class="viewport-foot" aria-hidden="true"><span>Reactor ${powerUsed(s)}/${reactorCapacity(s)}</span><span>Crew ${s.crew.filter((c) => c.status === 'ok').length}/${s.crew.filter((c) => c.status !== 'dead').length}</span><span>${allHazards(s).length ? `${allHazards(s).length} hazard${allHazards(s).length > 1 ? 's' : ''}` : 'No hazards'}</span></p></div>
-      <div class="mfd-grid">
-        <section class="mfd" aria-label="Objective and location">${goalLine(s)}<p class="scan"><span class="tag">Sensors</span> ${esc(node.scan)}</p></section>
-        ${recentLog(s, 5)}
-      </div></div>`,
+      <p class="scan"><span class="tag">Sensors</span> ${esc(node.scan)}</p>
+      ${recentLog(s, 5)}
+      </div>`,
     menu,
     intro: captain[0],
     focus: 'br-nav',
