@@ -43,8 +43,11 @@ test.describe('DS07c campaign, switch only', () => {
     await expect(page.locator('h1#screen-title')).toHaveText('Bridge');
     await expect(page.locator('.where')).toContainText('sector 1 of 3');
     await oneSwitch(page, 'br-nav');
-    await expect(page.locator('.sys-table')).toContainText('Salvage contact');
-    await expect(page.locator('.sys-table')).toContainText('Contents unknown until you arrive');
+    for (const destination of ['Salvage or repair', 'Emergency alert']) {
+      const route = page.locator('.sys-table tr').filter({ hasText: destination });
+      await expect(route).toContainText('Details unknown until arrival');
+      await expect(route).toContainText('unknown reward');
+    }
     expect(errors).toEqual([]);
   });
 
