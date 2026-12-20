@@ -15,5 +15,31 @@ export function createBridgeTheatre(): HTMLElement {
       <div id="menu" role="group" aria-labelledby="menu-title"></div>
       <footer class="bridge-footer"><div id="scanbar" class="scanbar"></div><div id="status" hidden></div></footer>
     </section>`;
+  if (typeof ResizeObserver !== 'undefined') {
+    const observer = new ResizeObserver(() => fitBridgeOverview(root));
+    observer.observe(root.querySelector('#screen-body')!);
+  }
   return root;
+}
+
+
+/** Fit whole briefing blocks, never a clipped portrait or partial line.
+ * The original ScreenView.body is unchanged and powers the paginated reader.
+ * Re-evaluate when controls, the viewport or the user's type size changes. */
+export function fitBridgeOverview(root: HTMLElement): void {
+  const body = root.querySelector<HTMLElement>('#screen-body');
+  const overview = body?.querySelector<HTMLElement>('.bridge-view');
+  if (!body || !overview || !body.clientHeight) return;
+  overview.querySelectorAll('[data-bridge-omitted]').forEach(el => el.removeAttribute('data-bridge-omitted'));
+  const candidates = [
+    ...overview.querySelectorAll('.alerts, .scan'),
+    ...Array.from(overview.querySelectorAll('.dialogue')).reverse(),
+    ...['.where', '.bridge-story', '.goal', '.bridge-alert-summary', '.bridge-condition']
+      .flatMap(selector => Array.from(overview.querySelectorAll(selector))),
+  ];
+  const fits = () => overview.getBoundingClientRect().bottom <= body.getBoundingClientRect().bottom + 1;
+  for (const block of candidates) {
+    if (fits()) break;
+    block.setAttribute('data-bridge-omitted', '');
+  }
 }

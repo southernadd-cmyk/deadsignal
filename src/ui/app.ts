@@ -27,7 +27,7 @@ import { syncAaaShell } from './aaa-shell';
 import {createCinematicStillService,stillKey} from '../presentation3d/cinematic-stills';
 import { createEncounterTheatre, type TheatreScene } from './encounter-theatre';
 import { createTitleTheatre } from './title-theatre';
-import { createBridgeTheatre } from './bridge-theatre';
+import { createBridgeTheatre, fitBridgeOverview } from './bridge-theatre';
 import { createNavigationTheatre } from './navigation-theatre';
 import { createCrewTheatre } from './crew-theatre';
 import { createEngineeringTheatre } from './engineering-theatre';
@@ -585,6 +585,7 @@ export class App {
       if (combatSummary.innerHTML !== summary) combatSummary.innerHTML = summary;
     }
     this.paintScanbar();
+    if (this.els.layout.matches('.bridge-theatre')) fitBridgeOverview(this.els.layout);
     this.fitNarrativeType();
     if (this.modals.length) {
       if(this.keyboardNavigation)this.els.layout.inert = true;
@@ -648,7 +649,7 @@ export class App {
   }
 
   private isStoryReader(view: ScreenView | null): boolean {
-    return !!view && (view.id === 'opening' || view.id === 'crew-talk' || view.id === 'game-captain-log' || view.id === 'game-navigation-log' || view.id === 'game-engineering-report' || view.id === 'game-trade-log' || view.id === 'game-crew-briefing' || view.id === 'game-tactical-briefing' || view.id === 'game-journal-archive' || view.id.startsWith('game-enc-'));
+    return !!view && (view.id === 'opening' || view.id === 'game-bridge' || view.id === 'crew-talk' || view.id === 'game-captain-log' || view.id === 'game-navigation-log' || view.id === 'game-engineering-report' || view.id === 'game-trade-log' || view.id === 'game-crew-briefing' || view.id === 'game-tactical-briefing' || view.id === 'game-journal-archive' || view.id.startsWith('game-enc-'));
   }
 
   private narrateReaderPage(label: string): void {
