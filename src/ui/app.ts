@@ -229,7 +229,7 @@ export class App {
       // When a window is zoomed or a phone rotates, select the appropriate
       // fixed-screen composition without requiring a gameplay action or reload.
       if (!this.readerActive && !this.modals.length && this.currentView &&
-          (this.currentView.id === 'title' || this.currentView.id.startsWith('game-story-') || !!this.currentView.theatre || this.defaultDisplay(this.currentView) !== this.displayMode)) this.render();
+          (this.currentView.id === 'title' || this.currentView.id === 'crew-talk' || this.currentView.id.startsWith('game-story-') || !!this.currentView.theatre || this.defaultDisplay(this.currentView) !== this.displayMode)) this.render();
       else if (this.readerActive) { this.paginateBody(); this.fitNarrativeType(); }
       if (this.modals.length) this.paginateModal();
     });
@@ -568,7 +568,7 @@ export class App {
 
     // The global 'Pause scanning' control is not part of any group, so it does not count here.
     const cap = this.els.layout.matches('.dock-theatre') && (window.innerHeight<=560 || window.innerWidth<=600) ? 4 : MAX_SCAN_GROUP;
-    const choices = !this.readerActive && view.id.startsWith('game-story-') ? this.sideStoryControls(view) : view.menu;
+    const choices = !this.readerActive && (view.id === 'crew-talk' || view.id.startsWith('game-story-')) ? this.sideStoryControls(view) : view.menu;
     const level = resolveLevel(this.readerActive ? this.readerControls(view) : choices,
       this.menuPath, this.menuPage, cap, this.readerActive ? 'READING STATION' : choices.some(node => node.id === 'story-page-next') ? 'Read the story' : view.menuTitle ?? 'Actions');
     const pathChanged = level.path.length !== this.menuPath.length;
@@ -611,7 +611,7 @@ export class App {
   private defaultDisplay(view: ScreenView): 'scene' | 'log' | 'status' | 'actions' {
     // At phone width or very short viewports, the gameplay action keys occupy
     // their own screen. The 3D stage stays available through the reader station.
-    if (view.id.startsWith('game-story-')) return 'log';
+    if (view.id === 'crew-talk' || view.id.startsWith('game-story-')) return 'log';
     if (window.innerHeight <= 560) return 'actions';
     // A real redesigned cockpit keeps the ship view and the choice keys
     // simultaneously visible on phones. Reading opens a separate report page.

@@ -7,7 +7,7 @@ import { SECTORS, nodeName } from '../../content/sectors';
 import { CAMPAIGN, CAMPAIGN_CLUES, ENDING_VARIANTS, FINALE_ID } from '../../content/campaign';
 import { RADIO_GLOSSARY } from '../../content/narrative';
 import { TUTORIAL_OPENER, DEPARTURE, TALK_KINDS, TALK_TITLES } from '../../content/narrativeCrew';
-import { openingLines, lineText, nextTalk } from '../../engine/narrative';
+import { canSay, openingLines, lineText, nextTalk } from '../../engine/narrative';
 import { boxes, defeatLines, encounterLines, epilogue, finaleComment } from '../narrativeView';
 import { allHazards, freePower, maxPowerFor, living, reactorCapacity, powerUsed, shieldCap, systemWorking } from '../../engine/core';
 import { choicePreview, choiceProblem, encounterDef, visibleChoices } from '../../engine/encounter';
@@ -731,7 +731,8 @@ function crewScreen(app: App): ScreenView {
       if (session!.dispatch({ type: 'TALK', crewId: c.id })) {
         app.go(() => ({
           id: 'crew-talk', title: c.name, backdrop: 'deep_space',
-          body: `<section class="crew-conversation">${img(c.portrait, c.name, 'crew-conversation-portrait')}<div class="crew-words"><h2 class="h-small">${esc(TALK_TITLES[TALK_KINDS[talk.index]])}</h2>${boxes(session!.state, talk.lines)}</div></section><p class="crew-reading-hint">Read mission / status for the complete conversation.</p>`,
+          body: `<section class="encounter-view"><h2 class="h-small">${esc(TALK_TITLES[TALK_KINDS[talk.index]])}</h2>${boxes(session!.state, talk.lines)}</section>`,
+          intro: talk.lines.filter(line => canSay(session!.state, line)).map(line => lineText(session!.state, line)).join(' '),
           menu: [action('talk-continue', 'Continue', () => setView(app, 'crew'))],
         }));
       }
