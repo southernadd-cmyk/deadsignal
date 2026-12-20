@@ -23,7 +23,7 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
   const e = c.enemy;
   const def = ENEMIES[e.defId];
   const left = CP_PER_ROUND - cpUsed(c);
-  const storyHandoff = aapaCombatHandoff(s);
+  const storyHandoff = aapaCombatHandoff(s) ?? (c.round === 1 ? s.encounter?.resultText ?? undefined : undefined);
   const tacticalCue = aapaTacticalCue(s);
 
   const queue = (o: Order, label: string, description: string): MenuNode => {

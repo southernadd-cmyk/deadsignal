@@ -3,6 +3,7 @@ import { ENCOUNTERS, type Chance, type Choice, type Effect, type EncounterDef, t
 import { makeCrew } from '../content/crew';
 import { addHazard, changeIntegrity, changeMorale, checkDefeat, crewById, damageCrew, endRun, grantXp, healCrew, living, log, systemWorking, clampShip, traitActive } from './core';
 import { CREW_DEFS } from '../content/crew';
+import { PACK_ENCOUNTERS } from '../content/packEncounters';
 import { PACK_CREW } from '../content/crewPack';
 import { TRUST_WORDS, pairKey } from '../content/stories';
 import { INTRODUCTION } from '../content/narrativeCrew';
@@ -353,7 +354,9 @@ export function choose(s: GameState, events: GameEvent[], choiceId: string, rng:
   }
   if (checkDefeat(s, events)) return null;
   if ((s.phase as GameState['phase']) === 'combat') {
-    enc.resultText = null;
+    // Combat skips the result page. Keep the opening line until resolution replaces it.
+    const source = PACK_ENCOUNTERS[enc.id];
+    enc.resultText = source?.pack === 'c01' && source.category === 'combat' ? text : null;
     return null;
   }
   if (next) {
