@@ -991,7 +991,18 @@ function dockScreen(app: App): ScreenView {
   const buy = (item: 'fuel' | 'supplies' | 'parts' | 'hull' | 'recruit', label: string, qty = 1, desc = '') => {
     const p = session!.problem({ type: 'BUY', item, qty });
     const total = purchaseCost(s, item, qty);
-    return action(`buy-${item}-${qty}`, `${label} — ${total} scrap`, () => act(app, { type: 'BUY', item, qty }), {
+    return action(`buy-${item}-${qty}`, `${label} — ${total} scrap`, () => {
+      if (item !== 'recruit') return act(app, { type: 'BUY', item, qty });
+      // Only present a committed hire. Page turns never replay the transaction.
+      if (!session!.dispatch({ type: 'BUY', item, qty }, { quiet: true })) return;
+      const report = session!.lastReport.join('\n\n');
+      app.go(() => ({
+        id: 'crew-talk', title: recruit.name, backdrop: 'deep_space',
+        body: `<section class="encounter-view"><div class="dialogue"><div class="dialogue-text">${paras(report)}</div></div></section>`,
+        intro: report,
+        menu: [action('hire-return', 'Return to dock', () => setView(app, 'main'))],
+      }));
+    }, {
       enabled: !p,
       disabledReason: p ?? undefined,
       description: `${desc}${desc ? ' ' : ''}Stock ${stockLeft(s, item) > 50 ? 'unlimited' : stockLeft(s, item)}. You have ${s.inventory.scrap} scrap.`,
