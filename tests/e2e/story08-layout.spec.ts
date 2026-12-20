@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { newGame } from '../../src/engine/game';
-import { startEncounter } from '../../src/engine/encounter';
+import { startEncounter, visibleChoices } from '../../src/engine/encounter';
 import { Rng } from '../../src/engine/rng';
 import type { GameState } from '../../src/engine/types';
 import { wrap } from '../../src/storage/save';
@@ -33,38 +33,81 @@ for (const [width,height] of [[1280,720],[390,844]]) {
     const art = page.locator('.theatre-art');
     await expect(art).toBeVisible();
     await expect.poll(()=>art.evaluate(el=>(el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-    async function checkLayout(selector:string) {
-      await expect(page.locator(selector).first()).toBeVisible();
-      const problems = await page.evaluate(sel=>{
-        const issues:string[]=[];
-        const box=(q:string)=>document.querySelector(q)!.getBoundingClientRect();
-        const image=box('.theatre-visual'), script=box('.theatre-script');
-        if(image.right>script.left+1 && image.bottom>script.top+1) issues.push('art overlaps story');
-        for(const el of document.querySelectorAll<HTMLElement>(sel+', #menu .act-label')) {
-          const range=document.createRange();
-          range.selectNodeContents(el);
-          const bounds=range.getBoundingClientRect();
-          if(!bounds.width || bounds.left < -1 || bounds.top < -1 || bounds.bottom>innerHeight+1 || bounds.right>innerWidth+1)
-            issues.push('outside viewport: '+el.innerText);
-          for(let parent:HTMLElement|null=el; parent; parent=parent.parentElement) {
-            const rect=parent.getBoundingClientRect(), style=getComputedStyle(parent);
-            if((style.overflowY!=='visible' && (bounds.bottom>rect.bottom+2 || bounds.top<rect.top-2)) ||
-               (style.overflowX!=='visible' && (bounds.right>rect.right+2 || bounds.left<rect.left-2))) {
-              issues.push('clipped by '+parent.className+': '+el.innerText);
-              break;
-            }
-          }
-        }
-        return issues;
-      },selector);
-      expect(problems).toEqual([]);
-    }
     for (const line of scene.text.split('\n').filter(Boolean)) await expect(page.locator('.theatre-dialogue .dialogue-text')).toContainText(line);
-    await checkLayout('.theatre-dialogue .dialogue-text p');
+    await checkLayout(page,'.theatre-dialogue .dialogue-text p');
     await twoSwitch(page,'ch-c2');
     await expect(page.locator('.theatre-dialogue .result')).toContainText('A quieter shift');
-    await checkLayout('.theatre-dialogue .result p');
+    await checkLayout(page,'.theatre-dialogue .result p');
     await twoSwitch(page,'enc-continue');
     await expect(page.locator('[data-id="br-nav"]')).toBeVisible();
   });
+}
+
+async function checkLayout(page:Page, selector:string) {
+  await expect(page.locator(selector).first()).toBeVisible();
+  const problems = await page.evaluate(sel=>{
+    const issues:string[]=[];
+    const box=(q:string)=>document.querySelector(q)!.getBoundingClientRect();
+    const image=box('.theatre-visual'), script=box('.theatre-script');
+    if(image.right>script.left+1 && image.bottom>script.top+1) issues.push('art overlaps story');
+    for(const el of document.querySelectorAll<HTMLElement>(sel+', #menu .act-label')) {
+      const range=document.createRange();
+      range.selectNodeContents(el);
+      const bounds=range.getBoundingClientRect();
+      if(!bounds.width || bounds.left < -1 || bounds.top < -1 || bounds.bottom>innerHeight+1 || bounds.right>innerWidth+1)
+        issues.push('outside viewport: '+el.innerText);
+      for(let parent:HTMLElement|null=el; parent; parent=parent.parentElement) {
+        const rect=parent.getBoundingClientRect(), style=getComputedStyle(parent);
+        if((style.overflowY!=='visible' && (bounds.bottom>rect.bottom+2 || bounds.top<rect.top-2)) ||
+           (style.overflowX!=='visible' && (bounds.right>rect.right+2 || bounds.left<rect.left-2))) {
+          issues.push('clipped by '+parent.className+': '+el.innerText);
+          break;
+        }
+      }
+    }
+    return issues;
+  },selector);
+  expect(problems).toEqual([]);
+}
+
+const scenes = pack.encounters.flatMap(enc => enc.scenes.map(scene => ({id:enc.id,scene})));
+for (const [width,height] of [[1280,720],[390,844]]) {
+  // Bound retry cost and report each failing scene by its content ID.
+  for (let offset=0; offset<scenes.length; offset+=22) {
+    test('STORY08c live encounters '+(offset+1)+'–'+Math.min(offset+22,scenes.length)+' at '+width+'x'+height, async ({page})=>{
+      expect(pack.encounters).toHaveLength(100);
+      expect(scenes.length).toBeGreaterThanOrEqual(110);
+      await page.setViewportSize({width,height});
+      await seedSettings(page);
+      await page.goto('./');
+      for(const {id,scene} of scenes.slice(offset,offset+22)) {
+        await test.step(id+' / '+scene.id,async()=>{
+          const state=newGame({seed:5,difficulty:'story',mode:'campaign'});
+          startEncounter(state,[],id,new Rng(1));
+          state.encounter!.sceneId=scene.id;
+          state.stats.jumps=1;
+          const choices=visibleChoices(state);
+          expect(choices.length).toBeGreaterThan(0);
+          await page.evaluate(raw=>localStorage.setItem('deadsignal.save.expedition.current',raw),wrap(state));
+          await page.reload();
+          await expect(page.locator('[data-id="title-continue"]')).toBeVisible();
+          await twoSwitch(page,'title-continue');
+          const art=page.locator('.theatre-art');
+          await expect(art).toBeVisible();
+          await art.evaluate(el=>(el as HTMLImageElement).decode());
+          await page.evaluate(()=>document.fonts.ready.then(()=>true));
+          // Recruitment scenes also render a separate crew transmission.
+          // Check the authored lines in the shared container, then measure every paragraph below.
+          const dialogue=page.locator('.theatre-dialogue .encounter-view');
+          for(const line of scene.text.split('\n').filter(Boolean)) await expect(dialogue).toContainText(line);
+          for(const choice of choices) {
+            const label=page.locator('#menu [data-id="ch-'+choice.id+'"] .act-label');
+            await expect(label).toBeVisible();
+            await expect(label).toContainText(choice.label);
+          }
+          await checkLayout(page,'.theatre-script #screen-title, .theatre-dialogue .dialogue-text p');
+        });
+      }
+    });
+  }
 }

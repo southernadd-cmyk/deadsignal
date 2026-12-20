@@ -163,3 +163,12 @@ html.hc .encounter-theatre .theatre-dialogue p.transmission-context {color:white
   #layout[data-pack-scene=true] .theatre-dialogue p {margin:0 0 .25rem;line-height:1.2}
   #layout[data-pack-scene=true] h1#screen-title {font-size:1.12rem;margin:0 0 4px}
 }
+
+@media(max-width:600px) and (min-height:760px) and (orientation:portrait) {
+  #layout.encounter-theatre[data-pack-scene=true] {grid-template-rows:0 minmax(0,1fr) auto auto}
+  #layout[data-pack-scene=true] .theatre-masthead {display:none}
+  #layout.encounter-theatre[data-pack-scene=true] .theatre-script {padding:3px 4px;border-left:0}
+  #layout[data-pack-scene=true] .theatre-dialogue .dialogue {margin:0}
+  #layout[data-pack-scene=true] .theatre-dialogue p {margin:0 0 3px; text-wrap:pretty}
+  #layout[data-pack-scene=true] #menu>.act {padding:3px 4px;min-height:48px}
+}

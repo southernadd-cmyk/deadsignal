@@ -706,6 +706,16 @@ export class App {
           }
         }
       }
+      if (panel.closest('[data-pack-scene="true"]') && window.innerWidth <= 600) {
+        // Measure the whole scene, including any extra recruitment dialogue.
+        const lines = Array.from(body.querySelectorAll<HTMLElement>('.dialogue-text p'));
+        for (const line of lines) line.style.removeProperty('font-size');
+        const base = parseFloat(getComputedStyle(text).fontSize);
+        for (let size = base - 0.5; size >= 16 && body.scrollHeight > body.clientHeight + 1; size -= 0.5) {
+          for (const line of lines) line.style.fontSize = size + 'px';
+        }
+        return;
+      }
       fitStoryType(panel, text);
     }
   }
