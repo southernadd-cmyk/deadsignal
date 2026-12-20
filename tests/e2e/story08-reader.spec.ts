@@ -6,7 +6,7 @@ import type { GameState } from '../../src/engine/types';
 import { wrap } from '../../src/storage/save';
 import { seedSettings, twoSwitch } from './helpers';
 
-import pack from '../../content/dead-signal/encounters.content01.json';
+import pack from '../../content/dead-signal/encounters.content01.json' with { type: 'json' };
 
 async function loadSave(page: Page, s: GameState) {
   await seedSettings(page);
