@@ -2991,7 +2991,7 @@
         {
           "id": "start",
           "title": "A Price for Tomorrow",
-          "text": "A Hauler fuel dealer needs food for the next convoy and gives better value in barter than in scrap.",
+          "text": "A Hauler fuel dealer needs food for the next convoy and gives better value in barter than in scrap.\n\n“I can burn scrap if you like,” the dealer says. “Tried it once. The children still wanted breakfast.” He turns the camera towards a long table set with empty bowls.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -3133,7 +3133,7 @@
         {
           "id": "start",
           "title": "The Dented Toolbox",
-          "text": "A mechanic has refurbished equipment and needs fuel to get out of the sector before the next Authority sweep.",
+          "text": "A mechanic has refurbished equipment and needs fuel to get out of the sector before the next Authority sweep.\n\n“Listen to this bearing.” She spins it beside the microphone. For a moment the only sound is her breathing. “That’s what you’re paying for.”",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -3275,7 +3275,7 @@
         {
           "id": "start",
           "title": "Bread on Credit",
-          "text": "A station grocer has too much food and too little scrap to buy new filters.",
+          "text": "A station grocer has too much food and too little scrap to buy new filters.\n\nThe grocer wipes a fine grey powder off the scales before weighing your order. By the time the needle settles, you can write your name in it again.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -3417,7 +3417,7 @@
         {
           "id": "start",
           "title": "A Quiet Drydock",
-          "text": "A repair dock has one bay open before its crew goes off shift. The proprietor offers three fixed services.",
+          "text": "A repair dock has one bay open before its crew goes off shift. The proprietor offers three fixed services.\n\n“Last job of the day,” the proprietor calls. Somewhere under the deck a dozen voices shout back, “You said that an hour ago.”",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -3560,7 +3560,7 @@
         {
           "id": "start",
           "title": "The Missing Invoice",
-          "text": "A merchant's payment terminal is dead. She'll trade at cost to whoever fixes it.",
+          "text": "A merchant's payment terminal is dead. She'll trade at cost to whoever fixes it.\n\nThe merchant tilts the reader so you can see the scorch mark. “First time in twenty years I’ve had a queue of people trying to give me money.”",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -3823,7 +3823,7 @@
         {
           "id": "start",
           "title": "Exchange at Periapsis",
-          "text": "A mobile market offers fuel, food and salvage before it swings onto its next orbit.",
+          "text": "A mobile market offers fuel, food and salvage before it swings onto its next orbit.\n\nEvery stall has a little brass bell. As the market starts its turn the bells ring in sequence, all the way down the curve of the hull.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -3965,7 +3965,7 @@
         {
           "id": "start",
           "title": "The Spare Seat",
-          "text": "Vesper Sato, a former station negotiator, is looking for work near a busy pier. She is reading every posted notice, and correcting the grammar.",
+          "text": "Vesper Sato, a former station negotiator, is looking for work near a busy pier. She is reading every posted notice, and correcting the grammar.\n\n“This one says crew may leave at the captain’s discretion.” Vesper taps the glass. “Yesterday it said crew may leave. I kept a copy.”",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -4110,7 +4110,7 @@
         {
           "id": "start",
           "title": "Toolmaker's Bargain",
-          "text": "A toolmaker wants a working spare part as a reference sample, and has fuel and metal to trade.",
+          "text": "A toolmaker wants a working spare part as a reference sample, and has fuel and metal to trade.\n\nThe toolmaker lays out six failed copies in a row. Each has split along the same seam. “I need to see what they did on the inside.”",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -4252,7 +4252,7 @@
         {
           "id": "start",
           "title": "Outside the Tariff Ring",
-          "text": "An independent broker works just outside an Authority customs zone. Her goods are legal. Her paperwork isn't recognised.",
+          "text": "An independent broker works just outside an Authority customs zone. Her goods are legal. Her paperwork isn't recognised.\n\n“Watch the line,” she says. The customs boundary creeps across the screen as the station rotates. “In eight minutes these same papers will be good again.”",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -4404,7 +4404,7 @@
         {
           "id": "start",
           "title": "Last Market Before the Dark",
-          "text": "The last caravan before an uncharted stretch is selling expedition bundles. The traders keep glancing at your heading.",
+          "text": "The last caravan before an uncharted stretch is selling expedition bundles. The traders keep glancing at your heading.\n\nOne trader takes a pencil from behind his ear. “How many days have you allowed for the return leg?” The others go quiet while he waits for your answer.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -5962,7 +5962,7 @@
         {
           "id": "start",
           "title": "A Flag in the Airlock",
-          "text": "An Authority officer demands to inspect your manifest before you pass a checkpoint. She is looking for relay hardware.",
+          "text": "An Authority officer demands to inspect your manifest before you pass a checkpoint. She is looking for relay hardware.\n\n“Fold the passenger page back, please. I only need the cargo numbers.” A second voice cuts in. “Officer, the instruction says all pages.”",
           "art": {
             "path": "assets/events/faction_negotiation.png",
             "requiredLivingCrewIds": [
@@ -6105,7 +6105,7 @@
         {
           "id": "start",
           "title": "The Price of Neutrality",
-          "text": "The Haulers and the Choir each ask you to carry a sealed message to a nearby relay. They disagree about who has the right to its channel.",
+          "text": "The Haulers and the Choir each ask you to carry a sealed message to a nearby relay. They disagree about who has the right to its channel.\n\nBoth messages carry the same delivery time. When you point this out, each side offers to lend you a more accurate clock.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -6249,7 +6249,7 @@
         {
           "id": "start",
           "title": "The Missing Captain",
-          "text": "Amara Sol has been accused of abandoning a convoy. Her flight log suggests the convoy ordered her away. Half of the log is classified.",
+          "text": "Amara Sol has been accused of abandoning a convoy. Her flight log suggests the convoy ordered her away. Half of the log is classified.\n\n“Play the last second again,” Amara says. Under the order to break formation, someone is counting escape pods aloud.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -6377,7 +6377,7 @@
         {
           "id": "start",
           "title": "The Toll Dispute",
-          "text": "A Hauler escort and an Authority patrol are arguing over an emergency toll on civilian ships.",
+          "text": "A Hauler escort and an Authority patrol are arguing over an emergency toll on civilian ships.\n\nThe patrol calls it a temporary measure. The escort holds up a book of receipts. “My daughter was on her first watch when you issued this one. She’s my relief captain now.”",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -6627,7 +6627,7 @@
         {
           "id": "start",
           "title": "A Seat at the Table",
-          "text": "A Choir representative invites you to witness a debate. The question: should the silence be permanent?",
+          "text": "A Choir representative invites you to witness a debate. The question: should the silence be permanent?\n\nThe first speaker asks for a minute of silence. Halfway through it a baby starts crying. The clerk carefully enters the interruption in the minutes.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -6756,7 +6756,7 @@
         {
           "id": "start",
           "title": "A Debt in Metal",
-          "text": "A Hauler captain says your salvaged cargo belongs to his lost sister ship. His receipt is credible.",
+          "text": "A Hauler captain says your salvaged cargo belongs to his lost sister ship. His receipt is credible.\n\nHe reads the serial number without looking down. “There’s a dent between the last two digits. I dropped the stamp. My sister made me do the whole lot again.”",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -6908,7 +6908,7 @@
         {
           "id": "start",
           "title": "The Black Box Trial",
-          "text": "An Authority tribunal wants testimony from any independent ship that has seen evidence about the silence. The tribunal's members have been carefully chosen.",
+          "text": "An Authority tribunal wants testimony from any independent ship that has seen evidence about the silence. The tribunal's members have been carefully chosen.\n\nAt every desk there’s a glass of water and a printed copy of your testimony. The space for your signature is the only part left blank.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -7026,7 +7026,7 @@
         {
           "id": "start",
           "title": "The Prisoner Exchange",
-          "text": "Two factions dispute the release of civilian communications technicians. Both want a neutral ship to witness the transfer.",
+          "text": "Two factions dispute the release of civilian communications technicians. Both want a neutral ship to witness the transfer.\n\nThe technicians have a request of their own. “When you count us across, use our names. Last time they counted the toolboxes.”",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -7182,7 +7182,7 @@
         {
           "id": "start",
           "title": "A Signal for Sale",
-          "text": "A broker offers to sell an intercepted source handshake. The Authority wants the broker's name. The Choir wants the recording destroyed.",
+          "text": "A broker offers to sell an intercepted source handshake. The Authority wants the broker's name. The Choir wants the recording destroyed.\n\nThe broker plays you the breath someone took before speaking. “That’s the free sample,” she says, and closes the channel.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -7312,7 +7312,7 @@
         {
           "id": "start",
           "title": "The Open Channel",
-          "text": "A convoy invites captains to share what they've found before the next relay crossing.",
+          "text": "A convoy invites captains to share what they've found before the next relay crossing.\n\nAn old pilot goes first. She gives the coordinates of a safe anchorage, then spells out the name of the family who keep a lamp there.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
