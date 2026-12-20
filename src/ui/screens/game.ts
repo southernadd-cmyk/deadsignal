@@ -1481,7 +1481,12 @@ function missionScreen(app:App):ScreenView {
  const lines=aapaMissionLines(scene.id,d.picks);
  const contract=aapaContractTransition(s);if(contract)lines.unshift(contract);
  const aftermath=aapaCombatAftermath(s);
- if(scene.id==='vault.arrival')lines.unshift(...aftermath);else lines.push(...aftermath);
+ if(scene.id==='vault.arrival' && aftermath.length){
+  // Retreat commits the neutral exit and the jump together. Replay the
+  // intermediate response and Bell's message before the arrival response.
+  const exit=aapaMissionLines('shores.exit',d.picks.slice(0,-1));
+  lines.unshift(...aftermath,...exit);
+ }else lines.push(...aftermath);
  lines.push(...aapaEarlierDecisionLines(s),...aapaCharacterMemoryLines(s),...aapaShipHistoryLines(s));
  if(scene.id==='finale.test')lines.push(d.consoleTest==='passed'?'Readout: The synthetic test passed. No connection has been opened.':'Readout: The synthetic test failed. All connections remain isolated.');
  if(scene.id==='return.personal'){
