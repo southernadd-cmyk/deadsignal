@@ -96,7 +96,9 @@ for (const [width,height] of [[1280,720],[390,844]]) {
           await expect(art).toBeVisible();
           await art.evaluate(el=>(el as HTMLImageElement).decode());
           await page.evaluate(()=>document.fonts.ready.then(()=>true));
-          const dialogue=page.locator('.theatre-dialogue .dialogue-text');
+          // Recruitment scenes also render a separate crew transmission.
+          // Check the authored lines in the shared container, then measure every paragraph below.
+          const dialogue=page.locator('.theatre-dialogue .encounter-view');
           for(const line of scene.text.split('\n').filter(Boolean)) await expect(dialogue).toContainText(line);
           for(const choice of choices) {
             const label=page.locator('#menu [data-id="ch-'+choice.id+'"] .act-label');
