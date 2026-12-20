@@ -1,3 +1,4 @@
+import { patrolVoices } from '../../content/battleVoices';
 import {crewExchange} from '../../content/aapaExchanges';
 /** Game screens: launch, bridge, navigation, ship, crew, journal, encounter, pause, debrief. */
 import { type MenuNode, action, group } from '../../access/menu';
@@ -1493,6 +1494,7 @@ function missionScreen(app:App):ScreenView {
  const lines=aapaMissionLines(scene.id,d.picks);
  const contract=aapaContractTransition(s);if(contract)lines.unshift(contract);
  const aftermath=aapaCombatAftermath(s);
+ if(aftermath.length)aftermath.splice(-1,0,...patrolVoices(s));
  if(scene.id==='vault.arrival' && aftermath.length){
   // Retreat commits the neutral exit and the jump together. Replay the
   // intermediate response and Bell's message before the arrival response.
