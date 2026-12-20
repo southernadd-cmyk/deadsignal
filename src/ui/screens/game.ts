@@ -1,3 +1,4 @@
+import {crewExchange} from '../../content/aapaExchanges';
 /** Game screens: launch, bridge, navigation, ship, crew, journal, encounter, pause, debrief. */
 import { type MenuNode, action, group } from '../../access/menu';
 import { ENCOUNTERS, ENDINGS, type Scene } from '../../content/encounters';
@@ -939,7 +940,7 @@ function encounterScreen(app: App): ScreenView {
       ${enc.done ? '' : '<p class="note">Costs and risks are shown on each choice. Looking at the ship, crew or journal costs nothing.</p>'}</div>
       <section class="encounter-choice-brief arrival-brief"><p>${esc(SECTORS[s.sectorId].nodes[s.nodeId].name)} · ${esc(SECTORS[s.sectorId].nodes[s.nodeId].scan)}</p></section>
       ${enc.done ? '' : '<section class="encounter-choice-brief"><h2>Choice details</h2>'+visibleChoices(s).map(ch=>{const problem=choiceProblem(s,ch);return '<p><strong>'+esc(ch.label)+'</strong>: '+esc(choicePreview(s,ch)+(enc.id===FINALE_ID?finaleComment(s,ch.id):''))+(problem?' Unavailable: '+esc(problem):'')+'</p>';}).join('')+'</section>'}`,
-    intro: `${def.title}. ${scene.text}`,
+    intro: [def.title,enc.resultText,scene.text].filter(Boolean).join(" "),
     menu,
   };
 }
@@ -1490,6 +1491,7 @@ function missionScreen(app:App):ScreenView {
   if(d.resolution?.aid)lines.push('Voluntary aid route agreed. Deliveries not yet confirmed.');
  }
  if(!lines.length)lines.push('Mission computer: '+ep.title+'.');
+ lines.push(...crewExchange(s));
  const key='mission:'+scene.id;
  const i=Math.max(0,Math.min(Number(app.ui[key]??0),lines.length-1));
  const ready=i===lines.length-1;
@@ -1527,5 +1529,5 @@ function missionScreen(app:App):ScreenView {
  return {id:'game-mission-'+scene.id,title:ep.title,...common(s),backdrop:'deep_space',
   theatre:cinematic?{art:asset('ships/wayfarer.png'),cinematic,speaker:'Expedition illustration',alerts:alerts(s).join(' · ')}:undefined,
   body:'<p class="opening-progress">Transmission '+(i+1)+' of '+lines.length+'</p><p class="opening-narrative">'+esc(lines[i])+'</p>',
-  intro:lines[i],menu,menuTitle:'Mission computer',focus:menu[0]?.id};
+  previousLines:lines.slice(Math.max(0,i-3),i),intro:lines[i],menu,menuTitle:'Mission computer',focus:menu[0]?.id};
 }

@@ -120,3 +120,17 @@ html.hc .encounter-theatre .theatre-dialogue .speaker{color:#ff0}
 .encounter-theatre .theatre-dialogue .result{border-left:4px solid var(--story-amber);padding:6px 10px;background:#17162a}
 html.hc .encounter-theatre .theatre-dialogue .result{background:#000}
 .encounter-theatre .theatre-dialogue .dialogue-text{max-width:none}
+
+/* Keep text and art in independent columns on wide mission screens. */
+@media (min-width: 1000px) and (min-height: 650px) {
+ #layout.encounter-theatre[data-mission-art=true][data-screen^="game-mission-"]:has(.theatre-art:not([hidden])) {
+   grid-template-columns:minmax(0, 1fr) minmax(0, 1.16fr);
+ }
+}
+.encounter-theatre .theatre-dialogue p.transmission-context {
+ color:#ccd4eb; font-size:1rem; line-height:1.35; margin:0 0 .55rem;
+}
+.encounter-theatre .transmission-context + .opening-narrative {
+ border-top:1px solid currentColor; padding-top:.45rem;
+}
+html.hc .encounter-theatre .theatre-dialogue p.transmission-context {color:white}

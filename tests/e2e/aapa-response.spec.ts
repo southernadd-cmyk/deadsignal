@@ -1,3 +1,4 @@
+import { CONVERSATIONS } from '../../src/content/narrativeCrew';
 import { expect, test } from '@playwright/test';
 import { newGame } from '../../src/engine/game';
 import { AAPA_DIALOGUE, AAPA_CHOICE_RESPONSES } from '../../src/content/aapaDialogue';
@@ -7,6 +8,7 @@ import { seedSettings, twoSwitch, oneSwitch } from './helpers';
 const saveKey='deadsignal.save.expedition.current';
 for(const mode of ['one','two'] as const){
   test('AAPA committed response, speech, repeat and resume ('+mode+' switch)',async({page})=>{
+    test.setTimeout(90000);
     await page.setViewportSize({width:1440,height:900});
     await seedSettings(page,{inputMode:mode, graphicsEnabled:false,speechEnabled:true,holdScanForSpeech:false,scanIntervalMs:500,firstDwellMs:500});
     await page.addInitScript(({key,save})=>{
@@ -57,5 +59,16 @@ for(const mode of ['one','two'] as const){
     await expect(body).toContainText(response);
     await expect.poll(async()=> (await utterances()).some(t=>t.includes(response))).toBe(true);
     expect(unwrap((await raw())!).state?.director?.picks).toEqual([{scene:'call.berth',choice:'call.berth.1'}]);
+    const resumed=await raw();
+    const beats=CONVERSATIONS.find(c=>c.id==='n01_n04_conv_mara_ivo_01')!.lines;
+    expect(beats).toHaveLength(4);
+    for(const line of [...AAPA_DIALOGUE['call.depart'],...beats.map(b=>b.text)]){
+      await select('mission-next');
+      const active=page.locator('#screen-body .opening-narrative');
+      await expect(active).toContainText(line);
+      await expect(active).toBeInViewport({ratio:1});
+      await expect.poll(async()=> (await utterances()).some(t=>t.includes(line))).toBe(true);
+    }
+    expect(await raw()).toBe(resumed);
   });
 }

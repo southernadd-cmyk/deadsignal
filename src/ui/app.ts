@@ -42,6 +42,7 @@ import { buildReadingPages, showReadingPage, fitStoryType } from './layout-pages
 import type { Presentation3D } from './presentation3d';
 
 export interface ScreenView {
+  previousLines?: readonly string[];
   /** Stable screen id; changing it resets menu navigation. */
   id: string;
   title: string;
@@ -680,11 +681,32 @@ export class App {
     if (!this.els.layout.matches('.encounter-theatre')) return;
     const panel = body.closest<HTMLElement>('.theatre-script');
     const text = body.querySelector<HTMLElement>('.opening-narrative,.dialogue-text > p:not(.speaker)');
-    if (panel && text) fitStoryType(panel, text);
+    if (panel && text) {
+      // Context is visual duplication only. The reader and TTS always use the
+      // original active line. Add nearest complete paragraphs first.
+      const history = this.currentView?.previousLines;
+      if (history?.length && text.parentElement === body) {
+        for (const line of [...history].reverse()) {
+          const p = document.createElement('p');
+          p.className = 'transmission-context';
+          p.setAttribute('aria-hidden','true');
+          p.textContent = line;
+          body.insertBefore(p,body.querySelector('.transmission-context') ?? text);
+          const box=body.getBoundingClientRect(), last=text.getBoundingClientRect();
+          if (!body.clientHeight || body.scrollHeight>body.clientHeight+1 ||
+              body.scrollWidth>body.clientWidth+1 || panel.scrollHeight>panel.clientHeight+1 ||
+              last.bottom>box.bottom+1 || p.getBoundingClientRect().top<box.top-1) {
+            p.remove();
+            break;
+          }
+        }
+      }
+      fitStoryType(panel, text);
+    }
   }
 
   private isStoryReader(view: ScreenView | null): boolean {
-    return !!view && (view.id === 'opening' || view.id === 'game-bridge' || view.id.startsWith('game-story-') || view.id === 'crew-talk' || view.id === 'game-captain-log' || view.id === 'game-navigation-log' || view.id === 'game-engineering-report' || view.id === 'game-trade-log' || view.id === 'game-crew-briefing' || view.id === 'game-tactical-briefing' || view.id === 'game-journal-archive' || view.id.startsWith('game-enc-'));
+    return !!view && (view.id.startsWith('game-mission-') || view.id === 'game-debrief' || view.id === 'opening' || view.id === 'game-bridge' || view.id.startsWith('game-story-') || view.id === 'crew-talk' || view.id === 'game-captain-log' || view.id === 'game-navigation-log' || view.id === 'game-engineering-report' || view.id === 'game-trade-log' || view.id === 'game-crew-briefing' || view.id === 'game-tactical-briefing' || view.id === 'game-journal-archive' || view.id.startsWith('game-enc-'));
   }
 
   private narrateReaderPage(label: string): void {
