@@ -145,6 +145,7 @@ export function storyScreen(app: App): ScreenView {
   return {
     id: `game-story-${id}-${prog?.sceneId ?? def.start}-${showResult ? 'result' : 'open'}`,
     title: def.title,
+    menuTitle: showResult ? 'Story outcome' : 'Choose a response',
     status: statusBar(s),
     backdrop: 'deep_space',
     body: `<div class="encounter-view">

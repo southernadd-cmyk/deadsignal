@@ -2779,7 +2779,7 @@
         "mara"
       ],
       "title": "The Departure Window",
-      "text": "Mara wants to depart before the next debris pass. Ivo wants a second reactor inspection.",
+      "text": "Mara wants to depart before the next debris pass. Ivo wants a second reactor inspection.\n\nMara points to the navigation display. “We have a clear departure window, Captain. If we miss it, we'll have to wait for the debris to move on.”\n\nIvo sets his inspection tablet beside her. “The reactor's running, but I haven't finished my second check. I can tell you which readings matter most before we leave.”\n\nNeither is refusing an order. They need a judgement about how to balance the departure window against engineering safety. You can ask them to agree on the essential checks together, or have each record their own recommendation.",
       "oncePerRun": true,
       "eligibility": {
         "bothConscious": true,

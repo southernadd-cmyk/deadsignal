@@ -13,6 +13,7 @@ import './ui/combat-theatre.css';
 import './ui/dock-theatre.css';
 import './ui/hub-display.css';
 import './ui/wcag-reflow.css';
+import './ui/side-story.css';
 import { App } from './ui/app';
 import { setupScreen, titleScreen } from './ui/screens/system';
 import { registerGame } from './ui/screens/game';

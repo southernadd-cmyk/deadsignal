@@ -6,6 +6,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { newGame, resolve } from '../../src/engine/game';
 import { SECTORS } from '../../src/content/sectors';
+import { STORIES } from '../../src/content/stories';
 import type { GameState } from '../../src/engine/types';
 import { wrap } from '../../src/storage/save';
 import { oneSwitch, seedSettings, twoSwitch } from './helpers';
@@ -90,3 +91,36 @@ test.describe('DS08 side stories, switch only', () => {
     await expect(page.locator('[data-id="br-story"]')).not.toContainText('The Unanswered Bearing');
   });
 });
+
+for(const size of [{width:1757,height:720},{width:360,height:740}]){
+  test('Departure Window displays scene before choices at '+size.width+' / 26px', async({page})=>{
+    await page.setViewportSize(size);
+    await loadSave(page,sector2(),{textSize:26,graphicsEnabled:true});
+    await twoSwitch(page,'title-continue');
+    await twoSwitch(page,'br-crew');
+    await twoSwitch(page,'cr-stories');
+    await twoSwitch(page,'st-pair_ivo__mara');
+    await expect(title(page)).toHaveText('The Departure Window');
+    const body=page.locator('#screen-body');
+    const original=await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'));
+    const lines:string[]=[];
+    for(let i=0;i<20;i++){
+      expect(await body.evaluate(el=>{
+        const r=el.getBoundingClientRect();
+        return r.height>0&&r.bottom<=innerHeight&&el.scrollHeight<=el.clientHeight+1;
+      })).toBe(true);
+      lines.push(await body.innerText());
+      if(!await page.locator('[data-id="story-page-next"]').count()) break;
+      await expect(page.locator('[data-id="sc-c1"]')).toHaveCount(0);
+      await twoSwitch(page,'story-page-next');
+    }
+    const normalise=(value:string)=>value.replace(/\s+/g,' ').trim();
+    expect(normalise(lines.join(' '))).toContain(normalise(STORIES.pair_ivo__mara.scenes.start.text));
+    expect(await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'))).toBe(original);
+    await expect(page.locator('[data-id="sc-c1"]')).toBeVisible();
+    await twoSwitch(page,'sc-c1');
+    await expect(body).toContainText('They identify three checks');
+    expect(await body.evaluate(el=>el.scrollHeight<=el.clientHeight+1)).toBe(true);
+    await test.info().attach('departure-outcome',{body:await page.screenshot(),contentType:'image/png'});
+  });
+}

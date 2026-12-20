@@ -131,6 +131,7 @@ export class App {
   private modalContentPages: string[] = [];
   private modalPageKey = '';
   private readerActive = false;
+  private sideStoryPage = 0;
   private readerReturnFocus: string | null = null;
   private readerReturnPath: string[] = [];
   private readerReturnPage = 0;
@@ -227,7 +228,7 @@ export class App {
       // When a window is zoomed or a phone rotates, select the appropriate
       // fixed-screen composition without requiring a gameplay action or reload.
       if (!this.readerActive && !this.modals.length && this.currentView &&
-          (this.currentView.id === 'title' || !!this.currentView.theatre || this.defaultDisplay(this.currentView) !== this.displayMode)) this.render();
+          (this.currentView.id === 'title' || this.currentView.id.startsWith('game-story-') || !!this.currentView.theatre || this.defaultDisplay(this.currentView) !== this.displayMode)) this.render();
       else if (this.readerActive) { this.paginateBody(); this.fitNarrativeType(); }
       if (this.modals.length) this.paginateModal();
     });
@@ -482,6 +483,7 @@ export class App {
       this.parentMenuPages = keyboardReturn?.parents ?? [];
       this.menuPage = keyboardReturn?.page ?? 0;
       this.readerActive = false;
+      this.sideStoryPage = 0;
       this.displayMode = this.defaultDisplay(view);
       this.textPage = 0;
       this.lastBody = '';
@@ -565,8 +567,9 @@ export class App {
 
     // The global 'Pause scanning' control is not part of any group, so it does not count here.
     const cap = this.els.layout.matches('.dock-theatre') && (window.innerHeight<=560 || window.innerWidth<=600) ? 4 : MAX_SCAN_GROUP;
-    const level = resolveLevel(this.readerActive ? this.readerControls(view) : view.menu,
-      this.menuPath, this.menuPage, cap, this.readerActive ? 'READING STATION' : view.menuTitle ?? 'Actions');
+    const choices = !this.readerActive && view.id.startsWith('game-story-') ? this.sideStoryControls(view) : view.menu;
+    const level = resolveLevel(this.readerActive ? this.readerControls(view) : choices,
+      this.menuPath, this.menuPage, cap, this.readerActive ? 'READING STATION' : choices.some(node => node.id === 'story-page-next') ? 'Read the story' : view.menuTitle ?? 'Actions');
     const pathChanged = level.path.length !== this.menuPath.length;
     this.menuPath = level.path;
     this.parentMenuPages.length = Math.min(this.parentMenuPages.length,level.path.length);
@@ -607,10 +610,42 @@ export class App {
   private defaultDisplay(view: ScreenView): 'scene' | 'log' | 'status' | 'actions' {
     // At phone width or very short viewports, the gameplay action keys occupy
     // their own screen. The 3D stage stays available through the reader station.
+    if (view.id.startsWith('game-story-')) return 'log';
     if (window.innerHeight <= 560) return 'actions';
     // A real redesigned cockpit keeps the ship view and the choice keys
     // simultaneously visible on phones. Reading opens a separate report page.
     return view.presentation3d && this.settings.graphicsEnabled ? 'scene' : 'log';
+  }
+
+  /** Side stories keep their full scene before choices. The dedicated layout
+   * reserves a stable text rectangle; if the source does not fit, turn real
+   * semantic pages rather than clipping it or shrinking the configured text. */
+  private sideStoryControls(view: ScreenView): MenuNode[] {
+    const body = this.els.body;
+    if (!body.clientHeight || !body.clientWidth) return view.menu;
+    const indicator = this.root.querySelector<HTMLElement>('#reader-page-count')!;
+    if (body.scrollHeight <= body.clientHeight + 1 && body.scrollWidth <= body.clientWidth + 1) {
+      this.sideStoryPage = 0;
+      return view.menu;
+    }
+    const pages = buildReadingPages(body, view.body);
+    this.sideStoryPage = Math.max(0, Math.min(this.sideStoryPage, pages.length - 1));
+    showReadingPage(body, pages[this.sideStoryPage], this.sideStoryPage, pages.length);
+    indicator.textContent = `PAGE ${this.sideStoryPage + 1} / ${pages.length}`;
+    const turn = (direction: -1 | 1) => {
+      this.sideStoryPage += direction;
+      this.render();
+      this.readStoryPage();
+    };
+    const previous = action('story-page-previous', 'Previous story page', () => turn(-1));
+    if (this.sideStoryPage < pages.length - 1) {
+      return [
+        action('story-page-next', 'Next story page', () => turn(1)),
+        ...(this.sideStoryPage > 0 ? [previous] : []),
+        ...view.menu.filter(node => node.id === 'story-later'),
+      ];
+    }
+    return [...view.menu, ...(this.sideStoryPage > 0 ? [previous] : [])];
   }
 
   private readerControls(view: ScreenView): MenuNode[] {
@@ -649,7 +684,7 @@ export class App {
   }
 
   private isStoryReader(view: ScreenView | null): boolean {
-    return !!view && (view.id === 'opening' || view.id === 'game-bridge' || view.id === 'crew-talk' || view.id === 'game-captain-log' || view.id === 'game-navigation-log' || view.id === 'game-engineering-report' || view.id === 'game-trade-log' || view.id === 'game-crew-briefing' || view.id === 'game-tactical-briefing' || view.id === 'game-journal-archive' || view.id.startsWith('game-enc-'));
+    return !!view && (view.id === 'opening' || view.id === 'game-bridge' || view.id.startsWith('game-story-') || view.id === 'crew-talk' || view.id === 'game-captain-log' || view.id === 'game-navigation-log' || view.id === 'game-engineering-report' || view.id === 'game-trade-log' || view.id === 'game-crew-briefing' || view.id === 'game-tactical-briefing' || view.id === 'game-journal-archive' || view.id.startsWith('game-enc-'));
   }
 
   private narrateReaderPage(label: string): void {
