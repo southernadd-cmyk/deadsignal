@@ -120,15 +120,34 @@ describe('pool selection', () => {
       const slot = CAMPAIGN.the_drift.pools[node];
       const event = PACK_ENCOUNTERS[enc];
       // A hailing vessel may be an ordinary trader or a diplomatic contact.
-      if (slot === 'diplomacy' && event.category === 'merchant') {
+      const extra:Record<string,string> = {
+        diplomacy:'merchant', salvage:'engineering', signal:'anomaly', rescue:'medical',
+      };
+      if (event.category === extra[slot]) {
         expect(event.pack).toBe('c01');
-        expect(poolCandidates({ ...a, campaign: { assigned: {}, used: [] } }, 'the_drift', 'merchant')).toContain(enc);
+        expect(poolCandidates({ ...a, campaign: { assigned: {}, used: [] } }, 'the_drift', event.category)).toContain(enc);
       } else {
         expect(event.category).toBe(slot);
       }
       expect(PACK_ENCOUNTERS[enc].sectorIds).toContain('the_drift');
     }
     expect(campaign(6).campaign!.assigned).not.toEqual(a.campaign!.assigned);
+  });
+
+  it('offers all 30 incidents in compatible first-sector slots', () => {
+    const slots:Record<string,string> = { engineering:'salvage', medical:'rescue', anomaly:'signal' };
+    const seen = new Set<string>();
+    for (let seed=1; seed<=1024; seed++) {
+      const state=campaign(seed,'story');
+      for (const [node,id] of Object.entries(state.campaign!.assigned)) {
+        const event=PACK_ENCOUNTERS[id];
+        const slot=slots[event?.category];
+        if (!slot) continue;
+        expect(CAMPAIGN.the_drift.pools[node]).toBe(slot);
+        seen.add(id);
+      }
+    }
+    expect(seen.size).toBe(30);
   });
 
   it('respects spoiler gates: late-story events never appear early', () => {
