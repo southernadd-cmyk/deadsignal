@@ -41,6 +41,8 @@ for(const [index,ending] of endingIds.entries()){
   expect(saved.inventory).toEqual(start.inventory);expect(saved.stats).toEqual(start.stats);
   for(const [i,line] of expected.entries()){
    await expect(passage).toHaveText(line);
+   await expect(passage).toBeVisible();
+   await expect(passage).toBeInViewport({ratio:1});
    await expect.poll(async()=> (await spoken()).some(t=>t.includes(line))).toBe(true);
    expect(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+2)).toBe(true);
    if(i<expected.length-1)await select('db-ending-next');

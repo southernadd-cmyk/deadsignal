@@ -139,6 +139,16 @@ for(const outcome of ['victory','retreat'] as const){
   const prior=(await spoken()).filter(t=>t.includes(report)).length;
   await page.waitForTimeout(450);await select('mission-repeat');
   await expect.poll(async()=> (await spoken()).filter(t=>t.includes(report)).length).toBeGreaterThan(prior);
+  if(outcome==='retreat'){
+   for(const line of [AAPA_CHOICE_RESPONSES['shores.retreat.1'].line,
+    ...AAPA_DIALOGUE['shores.exit'],AAPA_CHOICE_RESPONSES['shores.exit.1'].line,
+    ...AAPA_DIALOGUE['vault.arrival']]){
+    await select('mission-next');
+    await expect(passage).toHaveText(line);
+    await expect(passage).toBeInViewport({ratio:1});
+    await expect.poll(async()=> (await spoken()).some(t=>t.includes(line))).toBe(true);
+   }
+  }
   expect(await raw()).toBe(before);
   expect(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+2)).toBe(true);
   await page.reload();await select('title-continue');
