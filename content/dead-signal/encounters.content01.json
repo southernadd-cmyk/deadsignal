@@ -4570,7 +4570,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Up close, the light is a bearing, repeated in the dark for anyone who looks.",
+                  "text": "Up close, the light is a bearing, repeated in the dark for anyone who looks. At the helm you line up the flashes. They merge into a steady point ahead.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -4604,7 +4604,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "Your crew reconstruct the bearing from range.",
+                  "text": "Your crew reconstruct the bearing from range. Fold the printout along the zero line and the two sets of dots meet exactly.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -4616,7 +4616,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The light fades before you can fix a bearing.",
+                  "text": "The light fades before you can fix a bearing. The last reading sets off the docking alarm.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -4632,7 +4632,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The mineral dust is worth something, even if the light stays unexplained.",
+                  "text": "The mineral dust is worth something, even if the light stays unexplained. Each grain has one polished face. Tilt the tray and they flash together.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -4656,7 +4656,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "The helm brings the Wayfarer back onto the plot.",
+                  "text": "You turn away. For three more flashes the distance to the light stays exactly the same.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -4703,7 +4703,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The isolated recorder captures a relay shutdown command, sent from inside the network.",
+                  "text": "The isolated recorder captures a relay shutdown command, sent from inside the network. The command fits neatly into the minute the hatch clock lost.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -4729,7 +4729,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The console recalibrates badly, but the strange pattern is preserved.",
+                  "text": "The console recalibrates badly, but the strange pattern is preserved. Your watch ends twice. The second time somebody actually comes to relieve you.",
                   "effects": [
                     {
                       "type": "integrityDelta",
@@ -4763,7 +4763,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The error traces back to a deliberate timing override.",
+                  "text": "The error traces back to a deliberate timing override. One clock had permission to set all the others. You underline its serial number.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -4775,7 +4775,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The records contradict each other. You can't draw a conclusion.",
+                  "text": "The records contradict each other. You can't draw a conclusion. Two recordings show you setting the same clock with different hands.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -4793,7 +4793,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You leave it behind and get back to the route.",
+                  "text": "You leave the little clock alone. By the time you clear the field it’s ticking forwards again.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -4834,7 +4834,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The collector brings the material through a discharge that rattles the hull.",
+                  "text": "The collector brings the material through a discharge that rattles the hull. The collector leaves a brown ring on the cradle.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -4861,7 +4861,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "A small sample reaches the hold safely.",
+                  "text": "A small sample reaches the hold safely. A thread of light curls round the inside of the jar and goes dark.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -4891,7 +4891,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The filaments line up with a hidden relay route.",
+                  "text": "The filaments line up with a hidden relay route. Turn the chart sideways and you can see where a ship could slip between the forks.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -4903,7 +4903,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The filaments rearrange themselves before the chart is finished.",
+                  "text": "The filaments rearrange themselves before the chart is finished. A fresh fork grows across the line you just drew.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -4921,7 +4921,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "Nothing more to do here. The Wayfarer moves on.",
+                  "text": "As the Wayfarer pulls away, the pebble finally falls out of the light.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -4962,7 +4962,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The journal records the identifier and part of a shutdown sequence.",
+                  "text": "The journal records the identifier and part of a shutdown sequence. You leave the breath in. It tells you where to start counting.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -4989,7 +4989,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The source answers with a valid handshake fragment. Whoever's on comms takes the headset off and doesn't put it back on for an hour.",
+                  "text": "The source answers with a valid handshake fragment. Whoever's on comms takes the headset off and doesn't put it back on for an hour. The relief operator finds the volume turned down to zero.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -5015,7 +5015,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The Choir acknowledges the signal and asks you, very firmly, not to amplify it.",
+                  "text": "The Choir acknowledges the signal and asks you, very firmly, not to amplify it. They wait on the line until they hear the amplifier switch click off.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -5039,7 +5039,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You mark the spot on the chart and carry on.",
+                  "text": "You close the channel just as she draws breath. For a moment you hold yours.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -5086,7 +5086,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Your survey restores a missing route marker.",
+                  "text": "Your survey restores a missing route marker. The plotter asks for a landmark. You type SUNDAY and it accepts the name.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -5112,7 +5112,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "A fragment of the old beacon is recovered.",
+                  "text": "A fragment of the old beacon is recovered. There’s a heater behind the lens just powerful enough to melt snow.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -5139,7 +5139,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The Authority accepts your corrected coordinates, after a pause long enough to notice.",
+                  "text": "The Authority accepts your corrected coordinates, after a pause long enough to notice. The receipt lists the elevation of the valley to the nearest metre.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -5163,7 +5163,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "The crew stand down and the ship returns to its heading.",
+                  "text": "As you climb away, the beacon advises fitting chains for the last mile into Sunday.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -5210,7 +5210,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The reply contains part of a valid authentication token.",
+                  "text": "The reply contains part of a valid authentication token. The reply fills some of the gaps you left in the pulse.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -5244,7 +5244,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The delay maps an undocumented relay path.",
+                  "text": "The delay maps an undocumented relay path. At each bend you hear a fainter copy of the spring in your transmit key.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -5256,7 +5256,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The test overloads the receiver without finding the path.",
+                  "text": "The test overloads the receiver without finding the path. The speaker cone stays pressed against its grille until you cut the power.",
                   "effects": [
                     {
                       "type": "integrityDelta",
@@ -5278,7 +5278,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "A research station pays a small reward for the recording and asks no questions.",
+                  "text": "A research station pays a small reward for the recording and asks no questions. The receipt lists two speakers. You remember being alone at the console.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -5302,7 +5302,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You log the coordinates and swing back onto the plotted route.",
+                  "text": "You let go of the key for the last time. Both clicks arrive together.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -5349,7 +5349,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The long route keeps you clear of the storm.",
+                  "text": "The long route keeps you clear of the storm. You watch the tracks fill in behind something you never quite see.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -5371,7 +5371,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The sample collector fills before the storm passes, and scours the hull on the way.",
+                  "text": "The sample collector fills before the storm passes, and scours the hull on the way. The deck crew sweep a drift of blue grains out of the hinges.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -5406,7 +5406,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The helm finds a calm pocket inside the storm, and you sample it safely.",
+                  "text": "The helm finds a calm pocket inside the storm, and you sample it safely. A blue flake settles on the camera and stays there for the whole pass.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -5419,7 +5419,7 @@
                   }
                 },
                 "failure": {
-                  "text": "A discharge damages the shield regulator.",
+                  "text": "A discharge damages the shield regulator. The smell of hot varnish reaches the bridge before the warning light comes on.",
                   "effects": [
                     {
                       "type": "integrityDelta",
@@ -5443,7 +5443,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "The helm brings the Wayfarer back onto the plot.",
+                  "text": "You turn across the tracks. They run straight on into the dark.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -5484,7 +5484,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The Choir thanks you for leaving its silence undisturbed.",
+                  "text": "The Choir thanks you for leaving its silence undisturbed. Their thanks come in print. Nobody breaks the quiet to read them aloud.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -5506,7 +5506,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The casing holds two useful modules. The Choir notices.",
+                  "text": "The casing holds two useful modules. The Choir notices. The first enquiry arrives while you’re still putting the screws away.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -5541,7 +5541,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The diagnostic log records a controlled isolation command.",
+                  "text": "The diagnostic log records a controlled isolation command. Even after isolation the counter kept running.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -5553,7 +5553,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The port reports an unauthorised access attempt to the Choir.",
+                  "text": "The port reports an unauthorised access attempt to the Choir. The report includes the exact second you pulled the plug.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -5577,7 +5577,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You leave it behind and get back to the route.",
+                  "text": "You leave the receiver on long enough to see the count rise by one more ship.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -5624,7 +5624,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The wake marks an uncharted shortcut between relays.",
+                  "text": "The wake marks an uncharted shortcut between relays. You copy the wide turn exactly. Whatever they avoided stays well off your bow.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -5650,7 +5650,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The cache is intact and useful.",
+                  "text": "The cache is intact and useful. A patch on the case is worn smooth by the grip of a glove.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -5672,7 +5672,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "An Authority survey ship agrees to investigate.",
+                  "text": "An Authority survey ship agrees to investigate. Their pilot asks you to describe the turn in your own words.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -5696,7 +5696,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "Nothing more to do here. The Wayfarer moves on.",
+                  "text": "You keep to your original course. The wake thins to a strand and breaks.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -5743,7 +5743,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The panel offers a fragment of a source handshake.",
+                  "text": "The panel offers a fragment of a source handshake. One square stays lit. Someone reaches for the corresponding blind.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -5770,7 +5770,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The recorded geometry matches the relay network.",
+                  "text": "The recorded geometry matches the relay network. Even the gap where the network falls silent lines up.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -5799,7 +5799,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The sample separates cleanly.",
+                  "text": "The sample separates cleanly. The cut face shows another row of tiny squares beneath the first.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -5812,7 +5812,7 @@
                   }
                 },
                 "failure": {
-                  "text": "A fragment strikes the hull during recovery.",
+                  "text": "A fragment strikes the hull during recovery. The blow shakes a blind loose. Its square on the panel goes dark.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -5841,7 +5841,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You mark the spot on the chart and carry on.",
+                  "text": "You dim the cabin lights as you leave. A moment later the pattern on the ring follows suit.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -12945,7 +12945,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The journal records it: the isolation was intentional, not a disappearance.",
+                  "text": "The journal records it: the isolation was intentional, not a disappearance. You file the weather report alongside the order. It fixes the moment the voices stopped.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -12972,7 +12972,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Two logs agree, and between them they reveal the next transmission corridor.",
+                  "text": "Two logs agree, and between them they reveal the next transmission corridor. The second relay picked up the call during those missing four seconds.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -13002,7 +13002,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The Authority acknowledges the record. It doesn't explain the command.",
+                  "text": "The Authority acknowledges the record. It doesn't explain the command. The reply gives you a reference number for enquiries about interrupted weather services.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -13030,7 +13030,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "The helm brings the Wayfarer back onto the plot.",
+                  "text": "You close the log. The estimate still says four seconds.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -13071,7 +13071,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The complete roster shows the missing technicians were taken off shift before the isolation, and sent to a recovery station.",
+                  "text": "The complete roster shows the missing technicians were taken off shift before the isolation, and sent to a recovery station. One name is pencilled on the back of the salt-free supper ticket.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -13092,7 +13092,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The civilian archive confirms where they were sent. It doesn't know what happened to them there.",
+                  "text": "The civilian archive confirms where they were sent. It doesn't know what happened to them there. The archivist asks you to spell the names again for the tracing list.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -13118,7 +13118,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The recorder is stripped for usable electronics.",
+                  "text": "The recorder is stripped for usable electronics. The printer gives up one last strip of paper. Two suppers, paid in full.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -13142,7 +13142,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You leave it behind and get back to the route.",
+                  "text": "You leave the meal orders on the screen for the next person looking for names.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -13188,7 +13188,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The chart and the log confirm the corridor was cut off on purpose.",
+                  "text": "The chart and the log confirm the corridor was cut off on purpose. The order took effect during the extra minute the pilot allowed for beacon three.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -13215,7 +13215,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Your independent survey finds a safe approach.",
+                  "text": "Your independent survey finds a safe approach. You wait the full minute. Just as promised, the third beacon comes round.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -13241,7 +13241,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The Choir confirms receipt and warns against reactivation.",
+                  "text": "The Choir confirms receipt and warns against reactivation. They ask you to keep the pilot’s correction on any copies you circulate.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -13265,7 +13265,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "Nothing more to do here. The Wayfarer moves on.",
+                  "text": "You fold the chart along its old crease. The pilot’s minute passes while you put it away.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -13318,7 +13318,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "A rebuilt checksum validates the fragment.",
+                  "text": "A rebuilt checksum validates the fragment. The last two notes sound together. The verification lamp turns green.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -13330,7 +13330,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The sequence can't be verified yet.",
+                  "text": "The sequence can't be verified yet. One note keeps hanging after the other dies away.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -13352,7 +13352,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The service port returns a complete, valid token fragment.",
+                  "text": "The service port returns a complete, valid token fragment. A tiny speaker behind the panel plays the same two notes back.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -13378,7 +13378,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The waveform confirms the machine command format.",
+                  "text": "The waveform confirms the machine command format. Every pause falls exactly on a command boundary.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -13401,7 +13401,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You mark the spot on the chart and carry on.",
+                  "text": "You switch off the speaker. Halfway down the passage you catch yourself humming the last two notes.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -13442,7 +13442,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "Her account ties the evacuation directly to the shutdown.",
+                  "text": "Her account ties the evacuation directly to the shutdown. She asks to hear the recording. At the evacuation order she nods.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -13471,7 +13471,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "She describes the cascading fault and the isolation command, and the clocks that were wrong.",
+                  "text": "She describes the cascading fault and the isolation command, and the clocks that were wrong. She moves the envelopes about until the order feels right.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -13487,7 +13487,7 @@
                   }
                 },
                 "failure": {
-                  "text": "She confirms the evacuation but can't recall the technical sequence. She keeps apologising for that.",
+                  "text": "She confirms the evacuation but can't recall the technical sequence. She keeps apologising for that. You stop the recorder and thank her. For the first time since she sat down she looks up.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -13508,7 +13508,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "Civilian captains receive a verified account.",
+                  "text": "Civilian captains receive a verified account. One captain asks you to pass on a message. “Tell her we got the children out.”",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -13536,7 +13536,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "The crew stand down and the ship returns to its heading.",
+                  "text": "You give her time to gather the envelopes. She counts them twice before she goes.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -13576,7 +13576,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The diagram shows how one machine could shut down the whole network.",
+                  "text": "The diagram shows how one machine could shut down the whole network. The line ends within easy reach of someone sitting at the desk.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -13602,7 +13602,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Your charts identify a maintenance path to LANTERN itself.",
+                  "text": "Your charts identify a maintenance path to LANTERN itself. The route begins at a service door so small you’d mistaken it for lettering.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -13623,7 +13623,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The Choir accepts the evidence as proof the network should stay contained.",
+                  "text": "The Choir accepts the evidence as proof the network should stay contained. They request a copy with the night supervisor’s desk circled for the hearing.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -13647,7 +13647,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You log the coordinates and swing back onto the plotted route.",
+                  "text": "You roll up the drawing. The little handle disappears into the first turn of paper.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -13687,7 +13687,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The record confirms the failsafe answered something real.",
+                  "text": "The record confirms the failsafe answered something real. You keep the three empty frames. Without them the correction looks ordinary.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -13713,7 +13713,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The matching evidence locates LANTERN's service channel.",
+                  "text": "The matching evidence locates LANTERN's service channel. A narrow band of traffic leads all the way back to the controller.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -13734,7 +13734,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "Both factions acknowledge that the fault existed. They disagree about everything else.",
+                  "text": "Both factions acknowledge that the fault existed. They disagree about everything else. For three frames the annotated copies are identical. Then the arrows point opposite ways.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -13763,7 +13763,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "The helm brings the Wayfarer back onto the plot.",
+                  "text": "You let the trace run at full speed again. The eye barely catches the flicker.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -13803,7 +13803,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The controller reports that it is still enforcing the isolation order, and still waiting.",
+                  "text": "The controller reports that it is still enforcing the isolation order, and still waiting. The wait is measured in hours. You count the digits before reading it aloud.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -13830,7 +13830,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The operator credentials in the evacuation record unlock a service token. Their owner doesn't know she still holds them.",
+                  "text": "The operator credentials in the evacuation record unlock a service token. Their owner doesn't know she still holds them. The printer leaves a space for her signature. You leave it blank.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -13857,7 +13857,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Your survey records a route to the source.",
+                  "text": "Your survey records a route to the source. The last hop takes less time than the pause between the controller’s two lines of advice.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -13885,7 +13885,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You leave it behind and get back to the route.",
+                  "text": "You let the window expire. The person beside you reaches over and squeezes your wrist.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -14011,7 +14011,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The record confirms the controller was still waiting for authorisation.",
+                  "text": "The record confirms the controller was still waiting for authorisation. The archive asks for a reply date. You have to clear the automatic entry for today.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -14037,7 +14037,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The recipient records reveal an alternate authorised service identity, belonging to someone who was processed.",
+                  "text": "The recipient records reveal an alternate authorised service identity, belonging to someone who was processed. The name survives in an earlier draft, just above the service address.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -14058,7 +14058,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "Civilian and Authority channels both receive the evidence.",
+                  "text": "Civilian and Authority channels both receive the evidence. Two delivery receipts arrive within seconds. For a while you keep watching for an answer.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -14087,7 +14087,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "Nothing more to do here. The Wayfarer moves on.",
+                  "text": "You close the draft without sending it. The cursor was still sitting just after “Dear colleagues”.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -14127,7 +14127,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The simulation identifies the verified restart path.",
+                  "text": "The simulation identifies the verified restart path. The light over the waiting ship turns green. The woman puts down the watering can.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -14148,7 +14148,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The projection shows the Lattice can stay contained without a restart.",
+                  "text": "The projection shows the Lattice can stay contained without a restart. The ship stays at its berth. In the last frame a thread of green pushes through the soil.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -14169,7 +14169,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The projection maps the controller's vulnerable connections. No final choice has been made.",
+                  "text": "The projection maps the controller's vulnerable connections. No final choice has been made. You take your hand off the controls. The woman goes on watering the seedlings.",
                   "effects": [
                     {
                       "type": "addClue",
@@ -14192,7 +14192,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You mark the spot on the chart and carry on.",
+                  "text": "You close all three projections. For an instant the three small windows lie exactly over one another.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
