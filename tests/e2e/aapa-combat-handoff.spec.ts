@@ -1,3 +1,4 @@
+import { crewExchange } from '../../src/content/aapaExchanges';
 import { expect,test } from '@playwright/test';
 import { newGame,resolve } from '../../src/engine/game';
 import { directorTravelChoice } from '../../src/engine/storyDirector';
@@ -35,6 +36,9 @@ function crossing(){
 const key='deadsignal.save.expedition.current';
 for(const mode of ['one','two'] as const){
  test('AAPA combat handoff visible, spoken and repeatable ('+mode+' switch)',async({page})=>{
+  const start=crossing();
+  const exchange=crewExchange(start);
+  expect(exchange).toHaveLength(3);
   await page.setViewportSize({width:1440,height:900});
   await seedSettings(page,{inputMode:mode,graphicsEnabled:false,speechEnabled:true,holdScanForSpeech:false,scanIntervalMs:500,firstDwellMs:500});
   await page.addInitScript(({key,save})=>{
@@ -47,7 +51,7 @@ for(const mode of ['one','two'] as const){
     w.aapaHandoffUtterances.push(u.text);setTimeout(()=>u.dispatchEvent(new Event('end')),0);
    };
    window.speechSynthesis.cancel=()=>{};
-  },{key,save:wrap(crossing())});
+  },{key,save:wrap(start)});
   const select=(id:string)=>mode==='one'?oneSwitch(page,id):twoSwitch(page,id);
   const line=AAPA_CHOICE_RESPONSES['shores.contact.3'].line;
   const spoken=()=>page.evaluate(()=>(window as unknown as Window & {aapaHandoffUtterances:string[]}).aapaHandoffUtterances);
@@ -55,12 +59,16 @@ for(const mode of ['one','two'] as const){
   await page.goto('./?aapaPreview=1');await select('title-continue');
   const body=page.locator('#screen-body');
   // The immediately preceding committed response can add a transmission to this scene.
-  for(let i=0;i<=AAPA_DIALOGUE['shores.contact'].length;i++){
+  const seen:string[]=[];
+  for(let i=0;i<=AAPA_DIALOGUE['shores.contact'].length+exchange.length;i++){
+   seen.push(await body.locator('.opening-narrative').innerText());
    await expect(body).not.toContainText(line);
    if(!await page.locator('[data-id="mission-next"]').count())break;
    await select('mission-next');
   }
   expect((await spoken()).some(t=>t.includes(line))).toBe(false);
+  expect(seen.slice(-exchange.length)).toEqual(exchange);
+  await expect(page.locator('[data-id="mission-next"]')).toHaveCount(0);
   await select('mission-shores.contact.3');
   await expect(page.locator('#app')).toHaveAttribute('data-screen','game-combat');
   const intro=body.locator('.combat-story-handoff');
