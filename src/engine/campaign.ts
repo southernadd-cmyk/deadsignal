@@ -60,6 +60,15 @@ export function assignPools(s: GameState, sectorId: string): void {
       const traders = poolCandidates(s, sectorId, 'merchant').filter(id => !meetings.has(id));
       if (traders.length) pick = traders[fnv1a(`${s.runId}:${nodeId}:stall`) % traders.length];
     }
+    // Only vary a regular draw. Keep recruitment, exhausted-pool fallbacks
+    // and previously assigned nodes intact.
+    const alternate = category === 'signal' ? 'anomaly' : category === 'salvage' ? 'engineering'
+      : category === 'rescue' ? 'medical' : null;
+    if (alternate && PACK_ENCOUNTERS[pick]?.category === category && !meetings.has(pick)
+        && fnv1a(`${s.runId}:${nodeId}:incident`) % 5 === 0) {
+      const options = poolCandidates(s, sectorId, alternate);
+      if (options.length) pick = options[fnv1a(`${s.runId}:${nodeId}:variant`) % options.length];
+    }
     camp.assigned[nodeId] = pick;
     if (pick !== CAMPAIGN_QUIET) camp.used.push(pick);
   }
