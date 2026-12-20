@@ -527,6 +527,8 @@ export class App {
       const art = this.els.layout.querySelector<HTMLImageElement>('.theatre-art')!;
       const portrait = this.els.layout.querySelector<HTMLImageElement>('.theatre-person')!;
       const scene = view.theatre!;
+      this.els.layout.dataset.packScene = String(view.id.startsWith('game-enc-c01_'));
+      this.els.layout.dataset.resolved = String(view.id.endsWith('-done'));
       this.els.layout.dataset.missionArt=String(!!scene.cinematic);
       if(scene.cinematic && this.settings.graphicsEnabled)this.syncMissionArt(scene,art);
       else {this.syncMissionArt(undefined);delete art.dataset.cinematic;if (art.getAttribute('src') !== scene.art) art.src = scene.art;}
