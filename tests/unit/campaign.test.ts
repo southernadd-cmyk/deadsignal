@@ -117,7 +117,15 @@ describe('pool selection', () => {
     expect(Object.keys(a.campaign!.assigned).sort()).toEqual(Object.keys(CAMPAIGN.the_drift.pools).sort());
     expect(a.campaign!.assigned).toEqual(b.campaign!.assigned);
     for (const [node, enc] of Object.entries(a.campaign!.assigned)) {
-      expect(PACK_ENCOUNTERS[enc].category).toBe(CAMPAIGN.the_drift.pools[node]);
+      const slot = CAMPAIGN.the_drift.pools[node];
+      const event = PACK_ENCOUNTERS[enc];
+      // A hailing vessel may be an ordinary trader or a diplomatic contact.
+      if (slot === 'diplomacy' && event.category === 'merchant') {
+        expect(event.pack).toBe('c01');
+        expect(poolCandidates({ ...a, campaign: { assigned: {}, used: [] } }, 'the_drift', 'merchant')).toContain(enc);
+      } else {
+        expect(event.category).toBe(slot);
+      }
       expect(PACK_ENCOUNTERS[enc].sectorIds).toContain('the_drift');
     }
     expect(campaign(6).campaign!.assigned).not.toEqual(a.campaign!.assigned);

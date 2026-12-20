@@ -348,7 +348,7 @@
         {
           "id": "start",
           "title": "The Emergency Charter",
-          "text": "Director Arkwright wants civilian feedback before renewing a decree that gives patrols access to ship manifests. Patrols, she says, are looking for relay hardware that should not be in private hands. A convoy is waiting for clearance.",
+          "text": "Director Arkwright wants civilian feedback before renewing a decree that gives patrols access to ship manifests. Patrols, she says, are looking for relay hardware that should not be in private hands. A convoy is waiting for clearance.\n\n“You can speak freely,” Arkwright says. Behind her a clerk asks which column to put your ship’s name in. She reaches over and closes his book.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -457,7 +457,7 @@
         {
           "id": "start",
           "title": "The Unpaid Beacon",
-          "text": "A relay keeper has run out of spare components. The Authority can requisition a replacement but offers you a small payment to deliver one.",
+          "text": "A relay keeper has run out of spare components. The Authority can requisition a replacement but offers you a small payment to deliver one.\n\nThe keeper shows you a relay held shut with a teaspoon. “I’d like that back eventually. It’s the only one that fits my flask.”",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -581,7 +581,7 @@
         {
           "id": "start",
           "title": "A Hearing Without Walls",
-          "text": "Relay operators who survived the evacuation want an open hearing about the shutdown. Most of them can't remember it, and that's the point of the hearing. Arkwright, unexpectedly, asks you to help preserve the proceedings.",
+          "text": "Relay operators who survived the evacuation want an open hearing about the shutdown. Most of them can't remember it, and that's the point of the hearing. Arkwright, unexpectedly, asks you to help preserve the proceedings.\n\n“Leave the pauses in,” the first operator asks. “I spent a long time trying to remember. I’d like them to hear how long.”",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -738,7 +738,7 @@
         {
           "id": "start",
           "title": "The Empty Berth",
-          "text": "Speaker Saye has one cargo berth and two applicants: a distant clinic and a workshop that can pay immediately. The assembly asks for your vote.",
+          "text": "Speaker Saye has one cargo berth and two applicants: a distant clinic and a workshop that can pay immediately. The assembly asks for your vote.\n\nThe workshop foreman and the clinic nurse share a screen. When the nurse coughs, the foreman passes her his water without breaking off his argument.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -863,7 +863,7 @@
         {
           "id": "start",
           "title": "The Price Board",
-          "text": "A port has removed its public price board. Captains suspect merchants are quoting different emergency prices to each arrival.",
+          "text": "A port has removed its public price board. Captains suspect merchants are quoting different emergency prices to each arrival.\n\nA pale rectangle on the wall shows where the board hung. Someone has started chalking prices on the floor beneath it. Three captains are comparing receipts.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -1002,7 +1002,7 @@
         {
           "id": "start",
           "title": "The Route Commons",
-          "text": "A captain offers to sell a chart of safe detours. Saye wants it placed in a public route archive. The chart’s origin is verified.",
+          "text": "A captain offers to sell a chart of safe detours. Saye wants it placed in a public route archive. The chart’s origin is verified.\n\n“That bend cost me a month,” the captain says, tracing a line round a shoal of wreckage. Saye nods. “And how many months should it cost the next ship?”",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -1133,7 +1133,7 @@
         {
           "id": "start",
           "title": "The Quiet Bell",
-          "text": "Custodian Voss asks arriving captains to switch off long-range relay equipment while local distress receivers stay on. \"Dead relays aren't as dead as you'd think,\" she says. An impatient convoy protests.",
+          "text": "Custodian Voss asks arriving captains to switch off long-range relay equipment while local distress receivers stay on. \"Dead relays aren't as dead as you'd think,\" she says. An impatient convoy protests.\n\nVoss holds a receiver to the microphone. Beneath the convoy chatter you can just make out a small craft calling for a tow. “That one stays on.”",
           "art": {
             "path": "assets/events/anomaly.png",
             "requiredLivingCrewIds": [],
@@ -1258,7 +1258,7 @@
         {
           "id": "start",
           "title": "The Clinic Beyond Reach",
-          "text": "An isolated settlement has no interstellar link and a clinic needs provisions. Voss asks for help without reconnecting the relay.",
+          "text": "An isolated settlement has no interstellar link and a clinic needs provisions. Voss asks for help without reconnecting the relay.\n\nThe clinic sends a shopping list by short-range radio. At the end, in a different voice, someone asks if anybody has a newspaper. Any date will do.",
           "art": {
             "path": "assets/events/mining_outpost.png",
             "requiredLivingCrewIds": [],
@@ -1387,7 +1387,7 @@
         {
           "id": "start",
           "title": "A Local Voice",
-          "text": "A station's local network is failing. Its residents are afraid a repair will reconnect them to the Lattice, and to whatever the Lattice was cut off from.",
+          "text": "A station's local network is failing. Its residents are afraid a repair will reconnect them to the Lattice, and to whatever the Lattice was cut off from.\n\nA boy stands beside the disconnected cable with one hand wrapped round the plug. “They said to keep hold of this till you’d finished.”",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -1528,7 +1528,7 @@
         {
           "id": "start",
           "title": "A Beacon Out of Place",
-          "text": "Surveyor Bell suspects a displaced navigation beacon is giving ships an incorrect bearing. The Corps needs an independent observation.",
+          "text": "Surveyor Bell suspects a displaced navigation beacon is giving ships an incorrect bearing. The Corps needs an independent observation.\n\n“Cover the bearing on your display,” Bell says. “Tell me where you see the light. I’ll tell you where I saw it afterwards.”",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -1663,7 +1663,7 @@
         {
           "id": "start",
           "title": "The Second Signature",
-          "text": "A senior Authority official signed off a relay test without the second engineer's approval. The second engineer has since been \"reassigned\" and doesn't remember the test. Bell asks you to carry the discrepancy to a review board.",
+          "text": "A senior Authority official signed off a relay test without the second engineer's approval. The second engineer has since been \"reassigned\" and doesn't remember the test. Bell asks you to carry the discrepancy to a review board.\n\nThe engineer recognises his own initials on the cover sheet. “I always put a little line under them when I’ve checked the figures. Can you see a line?”",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -1787,7 +1787,7 @@
         {
           "id": "start",
           "title": "The Test Nobody Passed",
-          "text": "The Corps has a proposed restart procedure, but one stress test failed: a relay synchronised to a clock reading eleven seconds ahead. Bell wants a recommendation, not a restart order.",
+          "text": "The Corps has a proposed restart procedure, but one stress test failed: a relay synchronised to a clock reading eleven seconds ahead. Bell wants a recommendation, not a restart order.\n\nBell runs the test again in slow motion. An alarm sounds. Eleven seconds later a technician reaches for the switch that set it off.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -1918,7 +1918,7 @@
         {
           "id": "start",
           "title": "Tools on Credit",
-          "text": "Forewoman Pike reports that a contractor is charging workers for equipment lost during the emergency. A workshop is short of parts.",
+          "text": "Forewoman Pike reports that a contractor is charging workers for equipment lost during the emergency. A workshop is short of parts.\n\nPike unfolds a payslip. “See that deduction? That’s for the cutters they used to get him out.”",
           "art": {
             "path": "assets/events/mining_outpost.png",
             "requiredLivingCrewIds": [],
@@ -2054,7 +2054,7 @@
         {
           "id": "start",
           "title": "A Shift Too Long",
-          "text": "Pike refuses to send an exhausted crew into an unsafe repair bay. Merchants want the bay reopened before the next convoy.",
+          "text": "Pike refuses to send an exhausted crew into an unsafe repair bay. Merchants want the bay reopened before the next convoy.\n\nShe turns the camera towards a fitter asleep on a coil of hose. A warning buzzer sounds beside his head. He doesn’t stir.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -2188,7 +2188,7 @@
         {
           "id": "start",
           "title": "The Ration Ledger",
-          "text": "A remote port has enough fuel for essential services but not every commercial departure. Pike has drawn up an allocation ledger.",
+          "text": "A remote port has enough fuel for essential services but not every commercial departure. Pike has drawn up an allocation ledger.\n\nPike keeps an eraser tied to the ledger. By the end of the fuel column the paper is thin enough to see the figures on the other side.",
           "art": {
             "path": "assets/events/mining_outpost.png",
             "requiredLivingCrewIds": [],
@@ -2314,7 +2314,7 @@
         {
           "id": "start",
           "title": "Names on Cold Storage",
-          "text": "Archivist Pell has a damaged offline archive full of passenger and operator names. Some of the people listed were later processed by the Authority. Its records may overlap with what you've already recovered.",
+          "text": "Archivist Pell has a damaged offline archive full of passenger and operator names. Some of the people listed were later processed by the Authority. Its records may overlap with what you've already recovered.\n\n“Read that surname to me,” Pell says. “I’ve been looking at it so long I can make it say either of two things.”",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -2458,7 +2458,7 @@
         {
           "id": "start",
           "title": "The Unnamed Witness",
-          "text": "A former relay operator wants to give testimony about the shutdown. She skipped her recovery appointment, so she still remembers it, and she's afraid of what happens if the Authority finds out. Pell will preserve the testimony only with her consent.",
+          "text": "A former relay operator wants to give testimony about the shutdown. She skipped her recovery appointment, so she still remembers it, and she's afraid of what happens if the Authority finds out. Pell will preserve the testimony only with her consent.\n\nThe operator asks to hear the room before she speaks. Pell opens every microphone in turn. At the last one she asks, “Who else is breathing?”",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -2582,7 +2582,7 @@
         {
           "id": "start",
           "title": "Two Copies of the Truth",
-          "text": "Pell wants the evidence to outlive any one station, or any one amnestic. A civilian archive and the Authority both offer storage.",
+          "text": "Pell wants the evidence to outlive any one station, or any one amnestic. A civilian archive and the Authority both offer storage.\n\nPell puts two envelopes on the desk. Each bears the same instruction in a different hand. “Open this if the other copy goes missing.”",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],

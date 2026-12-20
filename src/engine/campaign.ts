@@ -54,6 +54,12 @@ export function assignPools(s: GameState, sectorId: string): void {
       pick = ids.find((_, i) => (r -= weights[i]) < 0)!;
       break;
     }
+    // Give ordinary traders one in four non-recruit hails. Roll separately so
+    // recruitment and the route generator's random stream stay intact.
+    if (category === 'diplomacy' && !meetings.has(pick) && fnv1a(`${s.runId}:${nodeId}:trade`) % 4 === 0) {
+      const traders = poolCandidates(s, sectorId, 'merchant').filter(id => !meetings.has(id));
+      if (traders.length) pick = traders[fnv1a(`${s.runId}:${nodeId}:stall`) % traders.length];
+    }
     camp.assigned[nodeId] = pick;
     if (pick !== CAMPAIGN_QUIET) camp.used.push(pick);
   }
