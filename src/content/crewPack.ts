@@ -56,6 +56,7 @@ export interface PackCrew {
   biography: string;
   motivation: string;
   flaw: string;
+  voiceDirection: string;
   trait: PackTrait;
   recommendedPerks: string[];
   dialogue: Partial<Record<DialogueTrigger, string>>;
@@ -84,6 +85,7 @@ function crew(r: Raw): PackCrew {
     biography: r.biography,
     motivation: r.motivation,
     flaw: r.flaw,
+    voiceDirection: r.voiceDirection,
     trait: { id: r.trait.id, name: r.trait.name, rule: r.trait.rule, limitScope: r.trait.limitScope, stackGroup: r.trait.stackGroup },
     recommendedPerks: r.recommendedPerks ?? [],
     dialogue,
