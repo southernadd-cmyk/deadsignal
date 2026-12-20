@@ -36,7 +36,7 @@ export function hintFor(s: GameState, screen: string): string | undefined {
   if (screen === 'game-ship')
     return 'Power is the reactor\'s 6 units shared between systems. Life support keeps oxygen up — oxygen is what the crew breathe; at 0 they take damage.';
   if (screen === 'game-crew') return 'Crew at a station give that system their skill bonus. Treat anyone hurt before you jump.';
-  if (s.turn === 0) return 'Welcome to the bridge. Choose Navigate to see jump costs, or Read mission / status for your goal and crew briefing.';
+  if (s.turn === 0) return 'Navigate for jump costs. Read mission / status for the goal and full briefing.';
   if (s.crew.some((c) => c.pendingLevelUps)) return 'A crew member can level up. Open Crew to choose a skill or perk.';
   if (s.ship.hull < s.ship.hullMax / 2) return 'Hull is below half. Docks repair hull for scrap.';
   return 'Check Ship and Crew between jumps — looking is always free. Then Navigate.';

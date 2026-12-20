@@ -51,6 +51,14 @@ for (const v of [{width:1440,height:900,textSize:18},{width:1024,height:768,text
     await expect(page.locator('.bridge-story p')).not.toBeEmpty();
     await expect(page.locator('.bridge-condition')).toContainText('Oxygen:');
     await expect(page.locator('.bridge-condition')).toContainText('Supplies:');
+    // A non-zero bounding box is insufficient: check the visible briefing
+    // fits its actual content viewport, including at 360px and 26px text.
+    expect(await page.locator('#screen-body').evaluate(body=>{
+      const b=body.getBoundingClientRect();
+      return [...body.querySelectorAll<HTMLElement>('.bridge-condition,.bridge-story,.bridge-objective,.dialogue,.alerts')]
+        .filter(el=>el.getClientRects().length)
+        .every(el=>{const r=el.getBoundingClientRect();return r.top>=b.top-1&&r.bottom<=b.bottom+1;});
+    })).toBe(true);
     await inspect(page,'bridge');
     for(const [id,screen] of [['br-nav','game-nav'],['br-ship','game-ship'],['br-crew','game-crew'],['br-journal','game-journal']]){
       await twoSwitch(page,id);

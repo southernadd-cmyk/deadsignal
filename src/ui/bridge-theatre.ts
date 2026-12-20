@@ -31,10 +31,16 @@ export function fitBridgeOverview(root: HTMLElement): void {
   const overview = body?.querySelector<HTMLElement>('.bridge-view');
   if (!body || !overview || !body.clientHeight) return;
   overview.querySelectorAll('[data-bridge-omitted]').forEach(el => el.removeAttribute('data-bridge-omitted'));
+  // On the smallest large-type displays, prioritise the latest transmission
+  // and resources; the full objective remains in the mission reader.
+  const compact = body.clientWidth <= 420;
+  const summaryPriority = compact
+    ? ['.where', '.bridge-objective', '.bridge-story', '.bridge-alert-summary', '.bridge-condition']
+    : ['.where', '.bridge-story', '.bridge-objective', '.bridge-alert-summary', '.bridge-condition'];
   const candidates = [
     ...overview.querySelectorAll('.alerts, .scan'),
     ...Array.from(overview.querySelectorAll('.dialogue')).reverse(),
-    ...['.where', '.bridge-story', '.goal', '.bridge-alert-summary', '.bridge-condition']
+    ...summaryPriority
       .flatMap(selector => Array.from(overview.querySelectorAll(selector))),
   ];
   const fits = () => overview.getBoundingClientRect().bottom <= body.getBoundingClientRect().bottom + 1;
