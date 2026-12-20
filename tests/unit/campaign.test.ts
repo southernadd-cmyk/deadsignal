@@ -123,7 +123,8 @@ describe('pool selection', () => {
       const extra:Record<string,string> = {
         diplomacy:'merchant', salvage:'engineering', signal:'anomaly', rescue:'medical',
       };
-      if (event.category === extra[slot]) {
+      if (event.category === extra[slot] || (slot === 'signal' && event.category === 'combat')
+          || (slot === 'rescue' && event.category === 'crew')) {
         expect(event.pack).toBe('c01');
         expect(poolCandidates({ ...a, campaign: { assigned: {}, used: [] } }, 'the_drift', event.category)).toContain(enc);
       } else {
@@ -134,8 +135,8 @@ describe('pool selection', () => {
     expect(campaign(6).campaign!.assigned).not.toEqual(a.campaign!.assigned);
   });
 
-  it('offers all 30 incidents in compatible first-sector slots', () => {
-    const slots:Record<string,string> = { engineering:'salvage', medical:'rescue', anomaly:'signal' };
+  it('offers all 49 eligible incidents in compatible first-sector slots', () => {
+    const slots:Record<string,string> = { engineering:'salvage', medical:'rescue', anomaly:'signal', combat:'signal', crew:'rescue' };
     const seen = new Set<string>();
     for (let seed=1; seed<=1024; seed++) {
       const state=campaign(seed,'story');
@@ -147,7 +148,11 @@ describe('pool selection', () => {
         seen.add(id);
       }
     }
-    expect(seen.size).toBe(30);
+    expect(seen.size).toBe(49);
+    expect(seen.has('c01_059')).toBe(false);
+    const later = campaign(66, 'story');
+    assignPools(later, 'the_shattered_relay');
+    expect(later.campaign!.used).toContain('c01_059');
   });
 
   it('respects spoiler gates: late-story events never appear early', () => {

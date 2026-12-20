@@ -38,8 +38,8 @@ export const SPOILER_GATES: Record<string, string> = (c06 as Raw).rules.spoilerG
 
 const SLOT_NAMES: Record<string, { name: string; scan: string; note: string; hazard: Edge['hazard'] }> = {
   salvage: { name: 'Salvage or repair', scan: 'Salvage or engineering work ahead.', note: 'Salvage or engineering work. Details unknown until arrival.', hazard: 'medium' },
-  rescue: { name: 'Emergency alert', scan: 'Possible rescue or medical emergency.', note: 'Rescue or medical alert. Details unknown until arrival.', hazard: 'medium' },
-  signal: { name: 'Sensor contact', scan: 'Unidentified signal or anomaly.', note: 'Signal or anomaly. Details unknown until arrival.', hazard: 'medium' },
+  rescue: { name: 'Emergency alert', scan: 'Possible rescue, medical or crew request.', note: 'Rescue, medical or crew request. Details unknown until arrival.', hazard: 'medium' },
+  signal: { name: 'Sensor contact', scan: 'Signal, anomaly or possible hostile contact.', note: 'Signal, anomaly or possible hostile contact. Details unknown until arrival.', hazard: 'medium' },
   diplomacy: { name: 'Hailing vessel', scan: 'A vessel is hailing. Its intentions are unknown.', note: 'A vessel is hailing. Intentions unknown until you arrive.', hazard: 'low' },
 };
 const COLS: Record<string, [number, number]> = {

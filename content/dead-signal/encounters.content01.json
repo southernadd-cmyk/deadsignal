@@ -7430,7 +7430,7 @@
         {
           "id": "start",
           "title": "Salvage Rights",
-          "text": "A raider claims a debris field and orders you to hand over three scrap. Its weapons are already tracking you.",
+          "text": "A raider claims a debris field and orders you to hand over three scrap. Its weapons are already tracking you.\n\nA little tug is cutting a nameplate off a wreck. At the sound of the demand its torch goes out. The pilot leaves the channel open, breathing hard.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -7530,7 +7530,7 @@
         {
           "id": "start",
           "title": "The Drone That Waited",
-          "text": "A maintenance drone guards a relay entrance and asks for a valid work order. It hasn't fired. It has been waiting a long time.",
+          "text": "A maintenance drone guards a relay entrance and asks for a valid work order. It hasn't fired. It has been waiting a long time.\n\nThrough the inspection port you can see a punch clock. A single card sticks out of the rack, curled brown at the edges. The drone asks if you’re here to relieve it.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -7711,7 +7711,7 @@
         {
           "id": "start",
           "title": "The Fastest Ship in the Drift",
-          "text": "An interceptor threatens to impound the Wayfarer unless you hand over your fuel reserve.",
+          "text": "An interceptor threatens to impound the Wayfarer unless you hand over your fuel reserve.\n\nThe pilot gives you thirty seconds. In the first six she circles the Wayfarer twice, close enough for you to see the tally marks painted under her window.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -7811,7 +7811,7 @@
         {
           "id": "start",
           "title": "An Escort Gone Rogue",
-          "text": "A former patrol ship offers protection for an inflated fee. Its escort code was revoked months ago.",
+          "text": "A former patrol ship offers protection for an inflated fee. Its escort code was revoked months ago.\n\nYou recognise the captain’s voice from a safety film they used to show at the docks. You remember his advice about keeping a channel open. He’s just closed yours.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -7921,7 +7921,7 @@
         {
           "id": "start",
           "title": "A Broken Guard Dog",
-          "text": "A security drone repeats a warning from a station that no longer exists. Its recognition system is damaged.",
+          "text": "A security drone repeats a warning from a station that no longer exists. Its recognition system is damaged.\n\nIt sweeps a patch of empty space with a landing light. For a moment the dust picks out the shape of a walkway, right up to the place where a door should be.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -8036,7 +8036,7 @@
         {
           "id": "start",
           "title": "The Boarding Tax",
-          "text": "A raider threatens to board unless you hand over supplies. Its ship is already badly damaged.",
+          "text": "A raider threatens to board unless you hand over supplies. Its ship is already badly damaged.\n\nThe boarding tube extends halfway and sticks. Someone in a pressure suit climbs out with a hammer. You can hear each blow through the raider’s open microphone.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -8136,7 +8136,7 @@
         {
           "id": "start",
           "title": "Checkpoint Without Orders",
-          "text": "An Authority interceptor hasn't heard from its command station since the silence. It's still blocking your route.",
+          "text": "An Authority interceptor hasn't heard from its command station since the silence. It's still blocking your route.\n\nThe officer reads your registration back slowly, giving command time to interrupt. When the silence gets embarrassing he asks you to spell Wayfarer again.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -8230,7 +8230,7 @@
         {
           "id": "start",
           "title": "The Convoy's Shadow",
-          "text": "A raider is shadowing a civilian convoy. The convoy asks for protection, and offers to pay for a decoy transmission.",
+          "text": "A raider is shadowing a civilian convoy. The convoy asks for protection, and offers to pay for a decoy transmission.\n\nEvery time the freighters turn, the smallest one falls a little further behind. Its pilot is asking the others to keep going. They’ve slowed down again.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -8333,7 +8333,7 @@
         {
           "id": "start",
           "title": "Sentinel at the Gate",
-          "text": "A relay sentinel announces that the source is under containment. Its weapons point away from you, for now.",
+          "text": "A relay sentinel announces that the source is under containment. Its weapons point away from you, for now.\n\nSomething taps against the far side of the gate. The sentinel tracks the sound along the seam. When it stops, the guns stay trained on that spot.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -8420,7 +8420,7 @@
         {
           "id": "start",
           "title": "The False Surrender",
-          "text": "A raider broadcasts a surrender before the fight. Its weapons are still powered and it won't identify itself.",
+          "text": "A raider broadcasts a surrender before the fight. Its weapons are still powered and it won't identify itself.\n\nYou ask for a head count. Two voices answer at once, one saying five and the other saying eight. Then the same surrender starts again, word for word.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -8530,7 +8530,7 @@
         {
           "id": "start",
           "title": "The Uneaten Meal",
-          "text": "The mess is unusually quiet. Everyone has been working the same exhausting cycle, and nobody has finished a meal in days.",
+          "text": "The mess is unusually quiet. Everyone has been working the same exhausting cycle, and nobody has finished a meal in days.\n\nA spoon drifts out of a loose grip. Someone catches it before it reaches the vent and quietly clips it back to the sleeper’s tray.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -8646,7 +8646,7 @@
         {
           "id": "start",
           "title": "A Voice from Home",
-          "text": "An old civilian broadcast is still looping: messages from families waiting for contact. The crew ask to listen.",
+          "text": "An old civilian broadcast is still looping: messages from families waiting for contact. The crew ask to listen.\n\nA woman gives instructions for finding a spare key under a flowerpot. On the third pass someone in the mess mouths the words along with her.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -8749,7 +8749,7 @@
         {
           "id": "start",
           "title": "Two Arguments, One Ship",
-          "text": "Two crew members disagree about whether the Authority can be trusted. It's getting personal.",
+          "text": "Two crew members disagree about whether the Authority can be trusted. It's getting personal.\n\nOne of them lays an Authority rescue medal on the table. The other turns it over to read the date. “They were still coming out for people then.”",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -8881,7 +8881,7 @@
         {
           "id": "start",
           "title": "An Extra Bunk",
-          "text": "Kit Arden, a communications specialist, needs a berth after losing their ship. Their luggage is a headset, a sealed ration pack and a notebook full of call signs.",
+          "text": "Kit Arden, a communications specialist, needs a berth after losing their ship. Their luggage is a headset, a sealed ration pack and a notebook full of call signs.\n\nKit opens the book to a page worn soft by a thumb. Beside each call sign is a little pronunciation guide. “It matters when you’re waking someone up.”",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -9010,7 +9010,7 @@
         {
           "id": "start",
           "title": "The Sleepless Watch",
-          "text": "Several crew are sleeping badly after repeated sensor alarms. No actual threat has been detected. The alarms keep firing on the same eleven-second interval.",
+          "text": "Several crew are sleeping badly after repeated sensor alarms. No actual threat has been detected. The alarms keep firing on the same eleven-second interval.\n\nYou stand in the doorway and count. At nine, every pair of eyes in the room opens. At ten, someone reaches for the mute switch.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -9273,7 +9273,7 @@
         {
           "id": "start",
           "title": "A Quiet Memorial",
-          "text": "At an abandoned relay, the crew find a wall of names left by a missing expedition. They ask to add a tribute of their own.",
+          "text": "At an abandoned relay, the crew find a wall of names left by a missing expedition. They ask to add a tribute of their own.\n\nMost of the names are scratched into paint. The last few are in pencil, with enough room beside each for a date of return.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -9381,7 +9381,7 @@
         {
           "id": "start",
           "title": "Lessons in the Cargo Bay",
-          "text": "Dax Mercer offers to teach your crew evacuation drills in exchange for passage. He has run a great many evacuations, and never asked why.",
+          "text": "Dax Mercer offers to teach your crew evacuation drills in exchange for passage. He has run a great many evacuations, and never asked why.\n\nDax asks everyone to point to the nearest exit. Half the hands go up towards the same hatch. He hangs his coat over it. “Smoke. Try again.”",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -9510,7 +9510,7 @@
         {
           "id": "start",
           "title": "The Shared Locker",
-          "text": "An unused locker is full of personal keepsakes left by a previous crew. Some of your crew want the space for practical stock.",
+          "text": "An unused locker is full of personal keepsakes left by a previous crew. Some of your crew want the space for practical stock.\n\nInside the door a series of pencil lines records a child’s height. The last one is labelled ‘boots on’ in a second, much smaller hand.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -9620,7 +9620,7 @@
         {
           "id": "start",
           "title": "A Scientist's Question",
-          "text": "Lyra Keene asks whether the Wayfarer means to study the signal or simply destroy it. She doesn't seem to mind which answer is true, only that it's honest.",
+          "text": "Lyra Keene asks whether the Wayfarer means to study the signal or simply destroy it. She doesn't seem to mind which answer is true, only that it's honest.\n\nLyra sets a recorder between you and takes the batteries out. “I can put the official answer in my report later. I’d like to know who I’d be sailing with.”",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],
@@ -9758,7 +9758,7 @@
         {
           "id": "start",
           "title": "No One Left Behind",
-          "text": "A station worker asks why the Wayfarer keeps taking risks for strangers. The crew look to you for the answer.",
+          "text": "A station worker asks why the Wayfarer keeps taking risks for strangers. The crew look to you for the answer.\n\nThe worker has a stack of blank passenger tags on a string. As you think, she turns the top one over. Someone has already written a name on the back.",
           "art": {
             "path": "assets/events/dock.png",
             "requiredLivingCrewIds": [],

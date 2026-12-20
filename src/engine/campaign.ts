@@ -62,11 +62,14 @@ export function assignPools(s: GameState, sectorId: string): void {
     }
     // Only vary a regular draw. Keep recruitment, exhausted-pool fallbacks
     // and previously assigned nodes intact.
-    const alternate = category === 'signal' ? 'anomaly' : category === 'salvage' ? 'engineering'
-      : category === 'rescue' ? 'medical' : null;
-    if (alternate && PACK_ENCOUNTERS[pick]?.category === category && !meetings.has(pick)
-        && fnv1a(`${s.runId}:${nodeId}:incident`) % 5 === 0) {
-      const options = poolCandidates(s, sectorId, alternate);
+    const roll = fnv1a(`${s.runId}:${nodeId}:incident`) % 5;
+    const variants: Record<string, string[]> = {
+      signal: ['anomaly', 'combat'], salvage: ['engineering'], rescue: ['medical', 'crew'],
+    };
+    const alternate = variants[category]?.[roll];
+    if (alternate && PACK_ENCOUNTERS[pick]?.category === category && !meetings.has(pick)) {
+      const options = poolCandidates(s, sectorId, alternate)
+        .filter(id => !meetings.has(id) && PACK_ENCOUNTERS[id].pack === 'c01');
       if (options.length) pick = options[fnv1a(`${s.runId}:${nodeId}:variant`) % options.length];
     }
     camp.assigned[nodeId] = pick;
