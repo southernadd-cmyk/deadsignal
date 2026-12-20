@@ -3010,7 +3010,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Two units of fuel are pumped across.",
+                  "text": "Two units of fuel are pumped across. The dealer counts out his share of the price in bowls of porridge. He gets as far as Thursday.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -3043,7 +3043,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The dealer swaps food for fuel and thanks you on behalf of a convoy you'll never meet.",
+                  "text": "The dealer swaps food for fuel and thanks you on behalf of a convoy you'll never meet. A spoon starts tapping on the table. By the time the hose comes free every child has joined in.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -3076,7 +3076,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The dealer's mechanic pays a little over the odds for the part.",
+                  "text": "The dealer's mechanic pays a little over the odds for the part. “Worth it,” she says. Behind her the galley fan starts turning again.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -3105,7 +3105,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "Nothing more to do here. The Wayfarer moves on.",
+                  "text": "The dealer sets another place at the table and calls the next ship in line.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -3152,7 +3152,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Two tested parts are yours.",
+                  "text": "Two tested parts are yours. You spin the bearing against your ear. You can hear the blood in your fingers.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -3185,7 +3185,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The mechanic takes one tank for two parts and leaves in a hurry.",
+                  "text": "The mechanic takes one tank for two parts and leaves in a hurry. She’s still winding in the hose when her engines light.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -3218,7 +3218,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The mechanic spends your scrap patching four points of hull.",
+                  "text": "The mechanic spends your scrap patching four points of hull. She taps each patch with the handle of her wrench. Four clear notes, all the same pitch.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -3247,7 +3247,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You mark the spot on the chart and carry on.",
+                  "text": "You hear her giving the next customer the same demonstration. This time you listen for the silence.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -3294,7 +3294,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The ration bundle is loaded, still warm in places.",
+                  "text": "The ration bundle is loaded, still warm in places. There’s a handprint in the flour on the wrapping. Someone got up early to make this batch.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -3327,7 +3327,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The grocer takes the filter gratefully and loads you up.",
+                  "text": "The grocer takes the filter gratefully and loads you up. By the time the last sack comes across you can see the brass under the scales.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -3360,7 +3360,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "You buy a single ration unit.",
+                  "text": "You buy a single ration unit. The grocer carefully divides the cooking instructions on the big sack into a single serving.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -3389,7 +3389,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "The crew stand down and the ship returns to its heading.",
+                  "text": "As you pull away the grocer draws a smile in the dust on the scales.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -3436,7 +3436,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The dock repairs five points of hull.",
+                  "text": "The dock repairs five points of hull. The last welder signs the patch and adds the exact time he finally got to go home.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -3469,7 +3469,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The engine assembly is serviced.",
+                  "text": "The engine assembly is serviced. For the first few minutes the watch keeps checking the gauges. The old knock has gone.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -3502,7 +3502,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The crew spend a quiet shift ashore, away from the ship's noise.",
+                  "text": "The crew spend a quiet shift ashore, away from the ship's noise. They find a bench overlooking the dock and spend an hour watching other people work.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -3532,7 +3532,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You log the coordinates and swing back onto the plotted route.",
+                  "text": "The proprietor waves you clear. A ragged cheer comes up through the deck.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -3579,7 +3579,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The terminal boots. She pays for the repair.",
+                  "text": "The terminal boots. She pays for the repair. The first receipt off the roll is yours. Someone at the back of the queue applauds.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -3613,7 +3613,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The transaction is written up by hand.",
+                  "text": "The transaction is written up by hand. You hold the paper still while she blows on the ink. “That’s the only copy.”",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -3648,7 +3648,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The reader boots and the merchant pays you.",
+                  "text": "The reader boots and the merchant pays you. She rings up the next customer before you’ve even put the cover back on.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -3661,7 +3661,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The fix fails, but she offers you a meal anyway.",
+                  "text": "The fix fails, but she offers you a meal anyway. You eat sitting on the counter, taking turns to write out receipts.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -3685,7 +3685,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "The helm brings the Wayfarer back onto the plot.",
+                  "text": "The last thing you hear is a customer offering to stand surety for the stranger behind him.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -3842,7 +3842,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Three tanks arrive on a cargo drone.",
+                  "text": "Three tanks arrive on a cargo drone. The drone waits for the third bell before it lets go. The tanks drift straight into your arms.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -3875,7 +3875,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The drone delivers sealed rations.",
+                  "text": "The drone delivers sealed rations. Each parcel bears the stamp of a different stall. The last one smells of cloves.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -3908,7 +3908,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "A certified component is delivered.",
+                  "text": "A certified component is delivered. A tiny brass bell is stamped beside the inspector’s initials. You feel the raised edge with your thumb.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -3937,7 +3937,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You leave it behind and get back to the route.",
+                  "text": "The bells run round the market one last time, growing fainter as you climb away.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -3988,7 +3988,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Vesper signs a berth agreement after reading it twice.",
+                  "text": "Vesper signs a berth agreement after reading it twice. On the ship’s copy you find a new line in Vesper’s hand. “Either party may give notice.”",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -4020,7 +4020,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Vesper introduces you to convoy representatives by name, and notes who flinched.",
+                  "text": "Vesper introduces you to convoy representatives by name, and notes who flinched. Later you find the names written in seating order on the back of your receipt.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -4053,7 +4053,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The nearby market supplies food.",
+                  "text": "The nearby market supplies food. Vesper checks the weight and makes the grocer take the weight of the sack off the bill.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -4082,7 +4082,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "Nothing more to do here. The Wayfarer moves on.",
+                  "text": "Vesper takes a seat beside the next applicant and points out the amended line.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -4129,7 +4129,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The toolmaker pays for the working sample.",
+                  "text": "The toolmaker pays for the working sample. Before you finish counting the payment she’s already sawing your sample in half.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -4162,7 +4162,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Fuel is pumped across.",
+                  "text": "Fuel is pumped across. While the tanks fill, the toolmaker turns the broken pieces over like the parts of a puzzle.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -4195,7 +4195,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The toolmaker swaps the sample for food.",
+                  "text": "The toolmaker swaps the sample for food. She wraps the sample in the cloth that held your bread and carries it to the bench.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -4224,7 +4224,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You mark the spot on the chart and carry on.",
+                  "text": "As you cast off, the toolmaker lays a seventh blank beside the six broken ones.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -4271,7 +4271,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The fuel arrives, and customs records an undeclared purchase.",
+                  "text": "The fuel arrives, and customs records an undeclared purchase. The notice arrives eight minutes later. The broker was right about the time, at least.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -4309,7 +4309,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The broker issues a registered receipt at the normal price.",
+                  "text": "The broker issues a registered receipt at the normal price. You watch the boundary pass through the middle of the receipt on your display. The stamp stays green.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -4342,7 +4342,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The broker registers the sale and pays the standard rate.",
+                  "text": "The broker registers the sale and pays the standard rate. The customs clerk and the broker weigh the metal separately. They agree to the gram.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -4376,7 +4376,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "The crew stand down and the ship returns to its heading.",
+                  "text": "You leave as the line reaches her stall. She flips the price board over without missing a beat.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -4423,7 +4423,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The tanks are filled.",
+                  "text": "The tanks are filled. The trader works out your range on the back of the bill. He circles the furthest place you can turn round.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -4456,7 +4456,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Five ration units are secured.",
+                  "text": "Five ration units are secured. The cook numbers the parcels in pencil and writes HOME on the last one.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -4489,7 +4489,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The caravan patches your hull and throws in a spare.",
+                  "text": "The caravan patches your hull and throws in a spare. “For the way back,” the fitter says, showing you how to seat it with one hand.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -4523,7 +4523,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You log the coordinates and swing back onto the plotted route.",
+                  "text": "You leave the question unanswered. The trader tucks his pencil behind his ear again.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -5977,7 +5977,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The officer clears the ship without incident.",
+                  "text": "The officer clears the ship without incident. She keeps a thumb over the fold until the scanner light goes out.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -6005,7 +6005,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Your clearance is logged as a paid priority inspection.",
+                  "text": "Your clearance is logged as a paid priority inspection. The second voice starts to object. She reads out the fee schedule until it stops.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -6040,7 +6040,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "Your explanation earns a formal waiver.",
+                  "text": "Your explanation earns a formal waiver. She stamps the cargo page and slides the passenger list back under the glass.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -6053,7 +6053,7 @@
                   }
                 },
                 "failure": {
-                  "text": "The officer notes your resistance, and lets you through.",
+                  "text": "The officer notes your resistance, and lets you through. You hear her dictate the word “resistance” twice before the recorder accepts it.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -6077,7 +6077,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "The crew stand down and the ship returns to its heading.",
+                  "text": "You take the manifest back. Behind you the two officers are still arguing over the fold.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -6118,7 +6118,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The convoy pays you for delivering its message.",
+                  "text": "The convoy pays you for delivering its message. Their clock arrives with the payment advice. It’s exactly as fast as yours.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -6150,7 +6150,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The Choir's request reaches the relay.",
+                  "text": "The Choir's request reaches the relay. The receipt carries the Choir’s preferred time, down to six decimal places.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -6185,7 +6185,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "Both sides accept separate transmission slots.",
+                  "text": "Both sides accept separate transmission slots. At the changeover both operators say “After you” and waste eleven seconds.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -6203,7 +6203,7 @@
                   }
                 },
                 "failure": {
-                  "text": "Neither side will accept your proposal.",
+                  "text": "Neither side will accept your proposal. For the first time the clocks agree. Both channels close at precisely the same instant.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -6221,7 +6221,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You log the coordinates and swing back onto the plotted route.",
+                  "text": "You decline both clocks. The competing time signals fade into the ordinary hiss of the relay.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -6272,7 +6272,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Amara joins you. She thanks you formally and means every word.",
+                  "text": "Amara joins you. She thanks you formally and means every word. Her first question on the bridge is where you keep the list of assigned lifeboats.",
                   "effects": [
                     {
                       "type": "recruit",
@@ -6298,7 +6298,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The record triggers a review of the accusation.",
+                  "text": "The record triggers a review of the accusation. The reviewer asks for the names of the people in the pods. Amara starts writing before he finishes.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -6325,7 +6325,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "A survey broker buys the public navigation data.",
+                  "text": "A survey broker buys the public navigation data. The broker trims the audio off the file. You hear the counting stop halfway through a number.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -6349,7 +6349,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "The helm brings the Wayfarer back onto the plot.",
+                  "text": "Amara asks for one more second of playback before you go. This time she counts along.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -6390,7 +6390,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The convoy passes under the escort's protection.",
+                  "text": "The convoy passes under the escort's protection. The daughter takes the lead. Her father falls in behind the slowest freighter.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -6417,7 +6417,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The patrol enforces its emergency toll.",
+                  "text": "The patrol enforces its emergency toll. A pilot asks for a receipt. The escort opens his book to a fresh page.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -6452,7 +6452,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "Both sides accept a reduced civilian toll.",
+                  "text": "Both sides accept a reduced civilian toll. The relief captain does the sums aloud so every ship in the queue can check its bill.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -6471,7 +6471,7 @@
                   }
                 },
                 "failure": {
-                  "text": "They agree on only one thing: you can pass.",
+                  "text": "They agree on only one thing: you can pass. The argument picks up again before your stern clears the barrier.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -6489,7 +6489,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You leave it behind and get back to the route.",
+                  "text": "You turn away as the daughter comes on watch. Her father hands her the book, open at the first receipt.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -6640,7 +6640,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "A speaker gives you a copy of the original isolation order. It was never meant to be public.",
+                  "text": "A speaker gives you a copy of the original isolation order. It was never meant to be public. The speaker folds it inside a spare agenda and waits until you’ve put it away.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -6666,7 +6666,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "Your public objection reaches both factions.",
+                  "text": "Your public objection reaches both factions. The clerk reads your words back slowly and lets you correct a verb before the vote.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -6699,7 +6699,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The hosts share your gift with their most isolated members.",
+                  "text": "The hosts share your gift with their most isolated members. One parcel goes out on a launch that makes the journey just twice a year.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -6728,7 +6728,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "Nothing more to do here. The Wayfarer moves on.",
+                  "text": "You slip out during the next pause. In the corridor someone is singing the baby to sleep.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -6775,7 +6775,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The captain accepts compensation and closes the claim.",
+                  "text": "The captain accepts compensation and closes the claim. He rubs the dent in the serial plate with his thumb before signing the release.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -6808,7 +6808,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "He accepts a useful component in settlement.",
+                  "text": "He accepts a useful component in settlement. He knows which way round it fits without checking the arrows on the case.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -6843,7 +6843,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "The captain agrees to a mutual salvage arrangement.",
+                  "text": "The captain agrees to a mutual salvage arrangement. He writes the terms on the back of his sister’s receipt and holds it up for you to copy.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -6856,7 +6856,7 @@
                   }
                 },
                 "failure": {
-                  "text": "He files a grievance and withdraws.",
+                  "text": "He files a grievance and withdraws. He takes three photographs of the dent before he cuts the link.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -6880,7 +6880,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You mark the spot on the chart and carry on.",
+                  "text": "As you part company he starts reading the number to his recorder. He pauses between the last two digits.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -6926,7 +6926,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Your relay record becomes part of the public case.",
+                  "text": "Your relay record becomes part of the public case. You watch the clerk strike out a paragraph of the prepared statement to make room for the actual times.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -6954,7 +6954,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "A clerk provides an authorised copy of the evacuation list. Several names on it are marked PROCESSED.",
+                  "text": "A clerk provides an authorised copy of the evacuation list. Several names on it are marked PROCESSED. The clerk holds the sheets up to the light, checking that every mark came through on your copy.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -6980,7 +6980,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The tribunal continues without you.",
+                  "text": "The tribunal continues without you. Someone collects your untouched glass of water. The printed statement stays on the desk, unsigned.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -6998,7 +6998,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "The crew stand down and the ship returns to its heading.",
+                  "text": "Through the closing doors you hear a clerk asking how to spell the next captain’s name.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -7045,7 +7045,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Nine technicians cross between two airlocks. Nobody shoots. Somebody cries. You log it all.",
+                  "text": "Nine technicians cross between two airlocks. Nobody shoots. Somebody cries. You log it all. At the ninth name a woman answers twice, once for the record and once for her father on the open line.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -7083,7 +7083,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "A Hauler ferry takes the released civilians to safety.",
+                  "text": "A Hauler ferry takes the released civilians to safety. The pilot reads out the passenger list. From the back comes a gentle correction to the pronunciation of a surname.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -7118,7 +7118,7 @@
               },
               "outcomes": {
                 "success": {
-                  "text": "Both factions accept an independently witnessed call.",
+                  "text": "Both factions accept an independently witnessed call. Each person says their own name into the microphone. You leave the pauses in the recording.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -7136,7 +7136,7 @@
                   }
                 },
                 "failure": {
-                  "text": "They refuse remote verification and look for another mediator.",
+                  "text": "They refuse remote verification and look for another mediator. A technician asks you to pass the list of names on to whoever comes next.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -7154,7 +7154,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You log the coordinates and swing back onto the plotted route.",
+                  "text": "As you withdraw, the technicians turn their name badges towards the next ship in the queue.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -7201,7 +7201,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The key fragment checks out.",
+                  "text": "The key fragment checks out. After that sharp intake of breath you finally hear the first syllable of the command.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -7227,7 +7227,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "The Authority receives the broker's call sign.",
+                  "text": "The Authority receives the broker's call sign. The dispatcher reads it back in the same clipped rhythm the broker used to quote her price.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -7255,7 +7255,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The broker takes your payment and destroys the copy, on camera.",
+                  "text": "The broker takes your payment and destroys the copy, on camera. She keeps the camera on the empty drive until you tell her you’ve seen enough.",
                   "effects": [
                     {
                       "type": "resourceDelta",
@@ -7284,7 +7284,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "The helm brings the Wayfarer back onto the plot.",
+                  "text": "You close the offer. For a moment the whole bridge seems to be waiting for someone to speak.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -7330,7 +7330,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "Your charts become available to civilian navigators.",
+                  "text": "Your charts become available to civilian navigators. The first correction comes from a tug pilot who knows exactly how far the lamp can be seen in fog.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -7357,7 +7357,7 @@
               ],
               "outcomes": {
                 "fixed": {
-                  "text": "The shutdown record helps both groups understand the outage. The Authority's liaison asks to speak to you privately.",
+                  "text": "The shutdown record helps both groups understand the outage. The Authority's liaison asks to speak to you privately. The old pilot leaves her channel open until the liaison switches to a private frequency.",
                   "effects": [
                     {
                       "type": "standingDelta",
@@ -7384,7 +7384,7 @@
               "requirements": [],
               "outcomes": {
                 "fixed": {
-                  "text": "Your evidence stays aboard the Wayfarer.",
+                  "text": "Your evidence stays aboard the Wayfarer. You hear the next captain clear his throat and begin with the depth of water in his tanks.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
@@ -7402,7 +7402,7 @@
               "confirm": false,
               "outcomes": {
                 "fixed": {
-                  "text": "You leave it behind and get back to the route.",
+                  "text": "You sign off and turn back to your charts. Behind you the old pilot is spelling the family name again.",
                   "effects": [],
                   "next": {
                     "type": "resolve"
