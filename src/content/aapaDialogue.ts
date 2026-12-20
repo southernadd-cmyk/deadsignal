@@ -24,7 +24,10 @@ export const AAPA_DIALOGUE:Record<string,string[]>={
     "Asha: I kept this because my mother used to say a paper ticket couldn't forget where you were going."
   ],
   "ferryman.tug": [
-    "Readout: Rescue coordinates acknowledged. The tug is approaching. Transfer remains unconfirmed."
+    "Readout: Rescue coordinates acknowledged. The tug is approaching. Transfer remains unconfirmed.",
+    "Tug pilot: Courier, I need a light in the window nearest the hatch. Anything you can switch on and off.",
+    "Narrator: A small square of light winks twice as the courier rolls. On the next turn it comes round again.",
+    "Tug pilot: There you are. Keep doing that for me."
   ],
   "ferryman.report": [
     "Readout: Gateway authentication rejected. Passenger count disputed.",
@@ -36,14 +39,18 @@ export const AAPA_DIALOGUE:Record<string,string[]>={
     "Ren: Five scrap for the scanner. Nothing in that purchase authorises a neural connection. Read the service agreement separately."
   ],
   "golden.install": [
-    "Readout: Diagnostic hardware received. The scanner requires a compatible utility slot and working ship systems."
+    "Readout: Diagnostic hardware received. The scanner requires a compatible utility slot and working ship systems.",
+    "Narrator: Someone has scratched a tally into the casing beside the socket. Four short strokes and a fifth across them.",
+    "Ren: Five ships, Captain. I sold it to the first one new. The rest of us have been taking very good care of it."
   ],
   "golden.contract": [
     "Jo: We evacuated Earth to save people. Not to give someone a licence to operate them.",
     "Ren: Then keep the permissions narrow. I'll put the exclusions in writing."
   ],
   "golden.depart": [
-    "Bell: There's an offline service entrance at the maintenance station. Whatever the broker sold you, you can still get in without it."
+    "Bell: There's an offline service entrance at the maintenance station. Whatever the broker sold you, you can still get in without it.",
+    "Bell: Look for a yellow wheel about the size of a dinner plate. You’ll have to turn it by hand.",
+    "Bell: I used to paint that wheel every spring. For eleven months of the year I wondered why we bothered."
   ],
   "lotus.clinic": [
     "Jo: She arrived yesterday asking for her brother. This morning she asked why she was here.",
@@ -60,14 +67,19 @@ export const AAPA_DIALOGUE:Record<string,string[]>={
     "Jo: Only if you want to. You don't owe the investigation an answer."
   ],
   "lotus.end": [
-    "Narrator: Jo writes the next appointment in a paper book. The terminal beside her displays an empty calendar."
+    "Narrator: Jo writes the next appointment in a paper book. The terminal beside her displays an empty calendar.",
+    "Patient: Can I borrow your pen?",
+    "Narrator: She writes by the date in the little square Jo left blank. Then she turns the book so Jo can read it.",
+    "Patient: Ask me about him again. I might feel differently on Thursday."
   ],
   "gift.offer": [
     "Ren: Two parts, two scrap. I can offer that price if we have first refusal on the relevant technical data.",
     "Ren: Or pay the ordinary price and owe us nothing. I'm a broker, Captain, not a charity."
   ],
   "gift.delivery": [
-    "Ren: Keep the receipt. When we ask for the trace, remember that the agreement excludes personal records."
+    "Ren: Keep the receipt. When we ask for the trace, remember that the agreement excludes personal records.",
+    "Narrator: The receipt comes out warm. Ren folds it along the dotted line and tears off the bottom half.",
+    "Ren: That half goes to accounts. See how little they need to know?"
   ],
   "gift.end": [
     "Narrator: The supply berth remains open. The Wayfarer prepares to return to its route."
@@ -115,7 +127,9 @@ export const AAPA_DIALOGUE:Record<string,string[]>={
     "Jo: The test is over. We can discuss the trace without restarting it."
   ],
   "broken.end": [
-    "Jo: A service agreement isn't a claim on a person."
+    "Jo: A service agreement isn't a claim on a person.",
+    "Jo: I once spent an afternoon trying to get a man out of a contract he’d signed with his thumb.",
+    "Jo: They wanted the same thumb on the cancellation. He’d lost the hand. That was why he’d hired them."
   ],
   "mine.hail": [
     "Narrator: Work lights surround a quiet memorial wall. Beyond it, a mining settlement has opened its public berth.",
@@ -126,7 +140,9 @@ export const AAPA_DIALOGUE:Record<string,string[]>={
     "Rima: Ships can carry more than ore. If the gateways stay dark, perhaps we can carry letters too."
   ],
   "mine.end": [
-    "Narrator: The outer berth lights remain lit as the Wayfarer prepares to depart."
+    "Narrator: The outer berth lights remain lit as the Wayfarer prepares to depart.",
+    "Narrator: A woman in a pressure suit moves along the wall with a brush. She works the dust out of each letter before she goes on to the next.",
+    "Rima: That’s my sister. She starts at the other end every second shift. Otherwise the same names are always clean when the ships come in."
   ],
   "shores.contact": [
     "Deren Holt: Wayfarer, hold position. That courier carries restricted maintenance records.",
@@ -166,7 +182,9 @@ export const AAPA_DIALOGUE:Record<string,string[]>={
     "Readout: Two operators issued dated removal instructions. Their involvement does not establish the cause of every missing entry."
   ],
   "vault.copy": [
-    "Tavi: Whatever happens at the controller, keep the evidence somewhere it cannot reach."
+    "Tavi: Whatever happens at the controller, keep the evidence somewhere it cannot reach.",
+    "Narrator: Tavi takes a thin sheet of blue paper from a drawer. Her fingertips are stained the same colour.",
+    "Tavi: Carbon paper. Press hard. The copy underneath is the one that has to travel."
   ],
   "vault.contract_gate": [
     "Readout: Check the written assembly agreement for any outstanding technical-data obligations."
@@ -176,7 +194,9 @@ export const AAPA_DIALOGUE:Record<string,string[]>={
     "Readout: Existing custody restrictions remain binding."
   ],
   "vault.depart": [
-    "Bell: We've found a local fault. That's not the same as finding a cure for Lethe. Go to the third gateway."
+    "Bell: We've found a local fault. That's not the same as finding a cure for Lethe. Go to the third gateway.",
+    "Narrator: Bell leaves the channel open. You hear a chair scrape and someone ask whether they can tell the families yet.",
+    "Bell: Tell them we found the records. Read the names back to them. Give them time to correct us."
   ],
   "sirens.signal": [
     "Narrator: A listening buoy receives a repeating signal from the dark.",
