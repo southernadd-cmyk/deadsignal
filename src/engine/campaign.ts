@@ -3,6 +3,7 @@
  * and ending variants. Slice runs (`campaign: null`) never reach this code.
  */
 import { CAMPAIGN, CAMPAIGN_QUIET, ENDING_VARIANTS, SPOILER_GATES, CAMPAIGN_ORDER, type EndingVariant } from '../content/campaign';
+import { PACK_CREW } from '../content/crewPack';
 import { PACK_ENCOUNTERS } from '../content/packEncounters';
 import { SECTORS, type SectorNode } from '../content/sectors';
 import { fnv1a } from './ai';
@@ -13,11 +14,21 @@ import type { GameEvent, GameState } from './types';
 
 const order = (id: string): number => (CAMPAIGN_ORDER as readonly string[]).indexOf(id);
 
+// No campaign node draws the crew or merchant categories directly.
+// Share only recruitment meetings with the corresponding contact pools.
+const meetings = new Set(Object.values(PACK_CREW).map(c => c.recruitEncounterId));
+function fitsPool(id: string, source: string, slot: string): boolean {
+  return source === slot || (meetings.has(id) && (
+    (source === 'crew' && slot === 'rescue') ||
+    (source === 'merchant' && slot === 'diplomacy')
+  ));
+}
+
 /** Pool candidates for a category in a sector: pack events only, unused, spoiler gates respected. */
 export function poolCandidates(s: GameState, sectorId: string, category: string): string[] {
   const taken = new Set([...(s.campaign?.used ?? []), ...Object.values(s.campaign?.assigned ?? {})]);
   return Object.values(PACK_ENCOUNTERS)
-    .filter((e) => (e.pack === 'c01' || e.pack === 'c03') && e.category === category && e.sectorIds?.includes(sectorId))
+    .filter((e) => (e.pack === 'c01' || e.pack === 'c03') && fitsPool(e.id, e.category, category) && e.sectorIds?.includes(sectorId))
     .filter((e) => !SPOILER_GATES[e.id] || order(sectorId) >= order(SPOILER_GATES[e.id]))
     .filter((e) => !taken.has(e.id))
     .map((e) => e.id)
