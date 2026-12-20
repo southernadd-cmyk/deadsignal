@@ -1,3 +1,4 @@
+import {endingIds,endingPending} from '../fixtures/aapaEnding';
 import {test,expect} from '@playwright/test';
 import {newGame,resolve} from '../../src/engine/game';
 import type {GameAction,GameState} from '../../src/engine/types';
@@ -51,6 +52,16 @@ function discover(){
 test('STORY06e — replay reachable mission transmissions through the scanner',async({page},info)=>{
  test.setTimeout(300000);
  const {witnesses,rejected}=discover();
+ // Include different incoming choices even where they converge on one scene.
+ const routes=new Map<string,GameState>();
+ function capture(state:GameState){
+  const d=state.director;
+  if(!d||state.phase!=='bridge'||d.pendingTravel)return;
+  const id=d.cursor.node+' via '+(d.picks.at(-1)?.choice??'start');
+  if(!routes.has(id))routes.set(id,state);
+ }
+ witnesses.forEach(capture);
+ for(const ending of endingIds)endingPending(ending,(_before,_action,after)=>capture(after));
  const verified:Record<string,string[]>={};
  const responses=new Set<string>();
  await page.setViewportSize({width:1440,height:900});
@@ -61,8 +72,9 @@ test('STORY06e — replay reachable mission transmissions through the scanner',a
  },saveKey);
  await page.goto('./?aapaPreview=1');
  try{
-  for(const [scene,state] of witnesses){
-   await test.step(scene,async()=>{
+  for(const [route,state] of routes){
+   const scene=state.director!.cursor.node;
+   await test.step(route,async()=>{
     await page.evaluate(save=>sessionStorage.setItem('audit-state',save),wrap(state));
     await page.reload();
     await twoSwitch(page,'title-continue');
@@ -93,13 +105,14 @@ test('STORY06e — replay reachable mission transmissions through the scanner',a
      expect(cursor,scene+' missing or out of sequence: '+line).toBeGreaterThanOrEqual(0);
     }
     if(last&&response&&shown.includes(response.line))responses.add(last.choice);
-    verified[scene]=shown;
+    verified[route]=shown;
    });
   }
   for(const scene of ['call.berth','ferryman.contact','golden.offer','labyrinth.entry','other.entry',
-    'shores.contact','vault.arrival','vault.depart'])expect(verified[scene],scene).toBeDefined();
+    'shores.contact','vault.arrival','vault.depart','lotus.clinic','mine.hail','finale.test','finale.shutdown','return.personal'])
+   expect([...routes.values()].some(s=>s.director?.cursor.node===scene),scene).toBe(true);
  }finally{
-  const untestedScenes=Object.keys(AAPA_DIALOGUE).filter(id=>AAPA_DIALOGUE[id].length&&!verified[id]);
+  const untestedScenes=Object.keys(AAPA_DIALOGUE).filter(id=>AAPA_DIALOGUE[id].length&&!Object.keys(verified).some(key=>key.startsWith(id+' via ')));
   const untestedResponses=Object.keys(AAPA_CHOICE_RESPONSES).filter(id=>!responses.has(id));
   await info.attach('mission-reachability.json',{contentType:'application/json',body:JSON.stringify({
    seed:42,verified,untestedScenes,untestedResponses,rejected
