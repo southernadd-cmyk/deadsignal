@@ -83,3 +83,13 @@ html.hc .bridge-script .bridge-condition{background:#000;border-color:#fff}
 .bridge-script .bridge-story p{font-size:1rem;line-height:1.25;margin:0}
 html.hc .bridge-script .bridge-story{background:#000;border-color:#fff}
 @media(max-width:600px),(max-height:560px){.bridge-script .bridge-story{padding:4px 6px}.bridge-script .bridge-story p{font-size:1rem}}
+
+/* The legacy desktop cockpit selector is more specific than the theatre's
+   base rule. Keep its equal columns and auto masthead out of this layout. */
+@media(min-width:1101px) and (min-height:650px){
+ #layout.bridge-theatre.has-3d[data-reader='false'][data-display='scene']{
+  grid-template-columns:minmax(0,42fr) minmax(0,58fr);
+  grid-template-rows:48px minmax(0,1fr) auto!important;
+  gap:0;
+ }
+}
