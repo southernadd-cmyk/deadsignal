@@ -18,7 +18,7 @@
         {
           "id": "start",
           "title": "The Last Cargo",
-          "text": "A freighter's cargo bay tumbles slowly away from its broken spine. The manifest lists sealed fuel drums. The last log entry reads: rerouted by Authority order, destination withheld.",
+          "text": "A freighter's cargo bay tumbles slowly away from its broken spine. The manifest lists sealed fuel drums. The last log entry reads: rerouted by Authority order, destination withheld.\n\nEach time the bay turns, your lights catch the same chalk arrow on the deck. It points to a space where the lifeboat should be.",
           "art": {
             "path": "assets/events/salvage_boarding.png",
             "requiredLivingCrewIds": [
@@ -245,7 +245,7 @@
         {
           "id": "start",
           "title": "Cold Iron",
-          "text": "A refinery tug has frozen solid, frost thick on the viewports. Heat sensors say its battery bank is still holding charge.",
+          "text": "A refinery tug has frozen solid, frost thick on the viewports. Heat sensors say its battery bank is still holding charge.\n\nOne clear circle remains in the frost. Through it you can see a pair of gloves spread over the battery housing, palms down, fingers wide.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -391,7 +391,7 @@
         {
           "id": "start",
           "title": "The Auction That Never Was",
-          "text": "Rows of auction crates float beside a deserted transport, lot numbers still stencilled on the sides. Some carry genuine ownership tags.",
+          "text": "Rows of auction crates float beside a deserted transport, lot numbers still stencilled on the sides. Some carry genuine ownership tags.\n\nLot 41 is a carpenter’s chest. Someone has crossed out the reserve price and written, “Dad, if you get here first, wait by the scales.”",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -510,7 +510,7 @@
         {
           "id": "start",
           "title": "Graveyard of Antennas",
-          "text": "A maintenance field is crowded with dead antennas, all angled at the same empty patch of sky. One of them is still transmitting a faint timing pulse.",
+          "text": "A maintenance field is crowded with dead antennas, all angled at the same empty patch of sky. One of them is still transmitting a faint timing pulse.\n\nYou turn the pulse down until you can just hear it. In the silence between beats, a motor nudges the last dish a fraction to the left.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -629,7 +629,7 @@
         {
           "id": "start",
           "title": "A Ship Within a Ship",
-          "text": "An escape shuttle sits inside a carrier's crushed hangar like a seed in a shell. The outer door has buckled.",
+          "text": "An escape shuttle sits inside a carrier's crushed hangar like a seed in a shell. The outer door has buckled.\n\nThe shuttle has a fresh coat of yellow paint. A strip of masking tape still clings to the glass. One corner lifts and falls as the hangar vents.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -774,7 +774,7 @@
         {
           "id": "start",
           "title": "The Quiet Refrigerator",
-          "text": "A food courier's emergency refrigeration is failing. There's still time to save part of its stock, if you're willing to spend fuel on it.",
+          "text": "A food courier's emergency refrigeration is failing. There's still time to save part of its stock, if you're willing to spend fuel on it.\n\nThe freezer inventory gives the weight of each parcel to the gram. The last item is a birthday cake. Under handling instructions it says, “Keep level this time.”",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -894,7 +894,7 @@
         {
           "id": "start",
           "title": "Warning Painted in Red",
-          "text": "A wreck bears a hand-painted quarantine mark beside an older, stencilled one: a three-arrow symbol, half scraped away. Sensors detect no life, but the hold is untested.",
+          "text": "A wreck bears a hand-painted quarantine mark beside an older, stencilled one: a three-arrow symbol, half scraped away. Sensors detect no life, but the hold is untested.\n\nThe brush marks get wider towards the bottom. Whoever painted the warning ran out of red halfway through the last arrow and finished it in white.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -1024,7 +1024,7 @@
         {
           "id": "start",
           "title": "The Unfinished Bridge",
-          "text": "A half-built survey vessel drifts with a pristine navigation console and no engines. Its builders never came back for it.",
+          "text": "A half-built survey vessel drifts with a pristine navigation console and no engines. Its builders never came back for it.\n\nThe console boots straight into a practice run. A dotted line leads out of the yard, round a little moon and back to the berth. Best time so far, twelve minutes.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -1132,7 +1132,7 @@
         {
           "id": "start",
           "title": "Chain of Custody",
-          "text": "A drifting evidence container is stamped RELAY AUTHORITY: SECURE CUSTODY. On an open channel, a private buyer is already making an offer.",
+          "text": "A drifting evidence container is stamped RELAY AUTHORITY: SECURE CUSTODY. On an open channel, a private buyer is already making an offer.\n\nThe buyer raises the offer before you reply. Behind the voice you hear the two soft chimes that open every Authority briefing.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -1271,7 +1271,7 @@
         {
           "id": "start",
           "title": "The Tether",
-          "text": "Two wrecks are joined by a cable under dangerous tension. Each holds something worth recovering, and the cable is singing.",
+          "text": "Two wrecks are joined by a cable under dangerous tension. Each holds something worth recovering, and the cable is singing.\n\nThe note comes through the winch pickup. As the wrecks turn apart it climbs a whole octave. The load needle is still rising.",
           "art": {
             "path": "assets/events/derelict.png",
             "requiredLivingCrewIds": [],
@@ -1416,7 +1416,7 @@
         {
           "id": "start",
           "title": "Three Knocks",
-          "text": "Three taps come from an escape capsule, then three more. A child's voice on the suit radio asks whether there's room aboard.",
+          "text": "Three taps come from an escape capsule, then three more. A child's voice on the suit radio asks whether there's room aboard.\n\n“There’s two of us,” the child adds. “I do the knocking. Gran’s got to keep both hands on the patch.”",
           "art": {
             "path": "assets/events/survivor_dilemma.png",
             "requiredLivingCrewIds": [
@@ -1550,7 +1550,7 @@
         {
           "id": "start",
           "title": "The Empty Suit",
-          "text": "A pressure suit drifts at the end of a tether from a damaged shuttle. Its occupant is conscious, and just out of reach of the hatch.",
+          "text": "A pressure suit drifts at the end of a tether from a damaged shuttle. Its occupant is conscious, and just out of reach of the hatch.\n\n“Watch my left hand,” the voice says. A white glove opens and shuts against the stars. “The other one’s stuck like this. I’m not waving you away.”",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -1704,7 +1704,7 @@
         {
           "id": "start",
           "title": "One Bed Left",
-          "text": "A field clinic has run out of almost everything. Two patients need help, and the director refuses to close.",
+          "text": "A field clinic has run out of almost everything. Two patients need help, and the director refuses to close.\n\nThe director has drawn a line down the middle of the last bed sheet. “Two sets of instruments,” she says. “We keep them on their own sides. That much I can still promise.”",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -1862,7 +1862,7 @@
         {
           "id": "start",
           "title": "The Pilot's Debt",
-          "text": "A stranded pilot named Sana Mori is drifting in a battered launch, cheerfully charting the debris field while she waits to be rescued. She offers her navigation skills for passage.",
+          "text": "A stranded pilot named Sana Mori is drifting in a battered launch, cheerfully charting the debris field while she waits to be rescued. She offers her navigation skills for passage.\n\n“Mind the bright one on your left,” she says. “That’s my engine cover. We’ve been passing each other every nine minutes.”",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -2007,7 +2007,7 @@
         {
           "id": "start",
           "title": "Pressure on the Glass",
-          "text": "A research pod is losing pressure. Its crew will survive if someone gets them a regulator.",
+          "text": "A research pod is losing pressure. Its crew will survive if someone gets them a regulator.\n\nOne of the researchers presses a square of foil to the window. A tiny dimple forms in its centre. “There,” she says. “That’s where it’s going.”",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -2171,7 +2171,7 @@
         {
           "id": "start",
           "title": "The Lifeboat Register",
-          "text": "A lifeboat full of relay-station evacuees drifts on emergency power. They need food, not rescue. Several of them can't remember the station's name.",
+          "text": "A lifeboat full of relay-station evacuees drifts on emergency power. They need food, not rescue. Several of them can't remember the station's name.\n\nThey all remember the station cook. Within a minute three people are talking over each other about what he used to put in the soup.",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -2387,7 +2387,7 @@
         {
           "id": "start",
           "title": "The Mechanic in the Mine",
-          "text": "Tomas Vale is trapped inside a mining lift with a broken drive, talking calmly to the machinery. He offers to sign on if you get him out.",
+          "text": "Tomas Vale is trapped inside a mining lift with a broken drive, talking calmly to the machinery. He offers to sign on if you get him out.\n\n“Easy now, love.” There’s a clunk, then a sheepish cough. “Sorry, Captain. Been down here so long I forgot you were listening.”",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -2532,7 +2532,7 @@
         {
           "id": "start",
           "title": "Distress in Stereo",
-          "text": "Two rescue beacons repeat the same distress recording from different bearings, out of step by eleven seconds. One of them is a broken repeater.",
+          "text": "Two rescue beacons repeat the same distress recording from different bearings, out of step by eleven seconds. One of them is a broken repeater.\n\nAt the end of each call, a spoon rattles in a cup. Eleven seconds later you hear it again. Then, on one channel only, somebody sets the cup down.",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -2691,7 +2691,7 @@
         {
           "id": "start",
           "title": "A Doctor's Fare",
-          "text": "Elias Rook is waiting at a dock with a portable clinic and nowhere to go. His last patients were relay crews. He doesn't want to talk about them.",
+          "text": "Elias Rook is waiting at a dock with a portable clinic and nowhere to go. His last patients were relay crews. He doesn't want to talk about them.\n\nThe freight clerk asks what’s in the small canvas bag. “Spectacles,” Elias says. “I’d quite like to give them back to the people who need them.”",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -2825,7 +2825,7 @@
         {
           "id": "start",
           "title": "The Last Shift",
-          "text": "Workers on a failing orbital platform refuse to leave a colleague behind. The emergency winch has enough power for one more lift.",
+          "text": "Workers on a failing orbital platform refuse to leave a colleague behind. The emergency winch has enough power for one more lift.\n\n“She’s the one who taught us the winch,” a worker says. “If we send it down empty, she’ll know exactly how much power we’ve got left.”",
           "art": {
             "path": "assets/events/rescue.png",
             "requiredLivingCrewIds": [],
@@ -12932,7 +12932,7 @@
         {
           "id": "start",
           "title": "The First Silence",
-          "text": "A relay maintenance log shows traffic was cut deliberately, seconds after a cascade began. The command carries a valid machine signature, and a Foundation file number.",
+          "text": "A relay maintenance log shows traffic was cut deliberately, seconds after a cascade began. The command carries a valid machine signature, and a Foundation file number.\n\nThe last thing through before the cut was half a weather report. The log gives the missing half a delivery estimate of four seconds. It still does.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -13058,7 +13058,7 @@
         {
           "id": "start",
           "title": "The Missing Names",
-          "text": "An evacuation list leaves out several technicians who appear on an older shift roster.",
+          "text": "An evacuation list leaves out several technicians who appear on an older shift roster.\n\nThe names are gone, but the meal orders are still there. Two late suppers, one without salt. Both collected after the evacuation began.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -13170,7 +13170,7 @@
         {
           "id": "start",
           "title": "The Route That Closed",
-          "text": "An old survey chart shows a corridor that was physically intact when the relays stopped taking traffic.",
+          "text": "An old survey chart shows a corridor that was physically intact when the relays stopped taking traffic.\n\nThe chart carries a pencil correction from a pilot who flew it every week. “Beacon three runs slow. Give it a minute before you turn.”",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -13293,7 +13293,7 @@
         {
           "id": "start",
           "title": "A Key in the Noise",
-          "text": "A maintenance packet repeats a fragment of an authentication sequence. The checksum is incomplete.",
+          "text": "A maintenance packet repeats a fragment of an authentication sequence. The checksum is incomplete.\n\nPlayed through the cabin speaker, the fragment sounds like a hand running down a piano keyboard. It always stops on the same pair of notes.",
           "art": {
             "path": "assets/events/signal_evidence.png",
             "requiredLivingCrewIds": [
@@ -13429,7 +13429,7 @@
         {
           "id": "start",
           "title": "The Operator's Testimony",
-          "text": "A relay operator remembers being told to leave while the autonomous control system stayed active. She remembers nothing after the recovery station, and she wants to know why.",
+          "text": "A relay operator remembers being told to leave while the autonomous control system stayed active. She remembers nothing after the recovery station, and she wants to know why.\n\n“I remember taking my earrings out,” she says. “They gave me a paper envelope. When I got home I found six envelopes in my coat.”",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -13563,7 +13563,7 @@
         {
           "id": "start",
           "title": "The Failsafe Diagram",
-          "text": "A service terminal shows a network diagram. An autonomous containment intelligence was built to cut off any relay feeding a cascade, and the diagram calls it LANTERN.",
+          "text": "A service terminal shows a network diagram. An autonomous containment intelligence was built to cut off any relay feeding a cascade, and the diagram calls it LANTERN.\n\nSomeone has drawn a little handle beside the isolation switch. Follow the line from the handle and you end up at a desk labelled NIGHT SUPERVISOR.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -13674,7 +13674,7 @@
         {
           "id": "start",
           "title": "The Fault Was Real",
-          "text": "A damaged diagnostic record shows a feedback fault spreading faster than any operator could react. The fault's timing was ahead of the network's own clock.",
+          "text": "A damaged diagnostic record shows a feedback fault spreading faster than any operator could react. The fault's timing was ahead of the network's own clock.\n\nYou slow the trace down to one frame a second. The correction appears on the left. Three frames later the error it corrects arrives on the right.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -13790,7 +13790,7 @@
         {
           "id": "start",
           "title": "The Maintenance Window",
-          "text": "A source maintenance channel answers a low-power query. It offers a read-only copy of its isolation status, and adds: ARE YOU AUTHORISED?",
+          "text": "A source maintenance channel answers a low-power query. It offers a read-only copy of its isolation status, and adds: ARE YOU AUTHORISED?\n\nThe cursor waits. After a minute a second line appears in smaller type. PLEASE ASK THE PERSON BESIDE YOU IF YOU ARE UNSURE.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -13998,7 +13998,7 @@
         {
           "id": "start",
           "title": "The Unsent Request",
-          "text": "A queued message asks the original operators to approve a network restart. No human ever answered it.",
+          "text": "A queued message asks the original operators to approve a network restart. No human ever answered it.\n\nThe draft begins “Dear colleagues”. An earlier revision is still visible underneath. Someone had taken the trouble to address each operator by name.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
@@ -14114,7 +14114,7 @@
         {
           "id": "start",
           "title": "The Choice Ahead",
-          "text": "A relay simulation offers three projections: restoring communication, keeping the quarantine, or destroying the controller. Each fails in a different way.",
+          "text": "A relay simulation offers three projections: restoring communication, keeping the quarantine, or destroying the controller. Each fails in a different way.\n\nAll three simulations begin with the same ship waiting for clearance. Through its forward window you can see a woman watering a row of seedlings.",
           "art": {
             "path": "assets/events/relay_interior.png",
             "requiredLivingCrewIds": [],
