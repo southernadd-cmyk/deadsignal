@@ -37,9 +37,9 @@ export const FINALE_ID = 'c06_final';
 export const SPOILER_GATES: Record<string, string> = (c06 as Raw).rules.spoilerGates;
 
 const SLOT_NAMES: Record<string, { name: string; scan: string; note: string; hazard: Edge['hazard'] }> = {
-  salvage: { name: 'Salvage contact', scan: 'A derelict or debris field. What is aboard is unknown.', note: 'Salvage contact. Contents unknown until you arrive.', hazard: 'medium' },
-  rescue: { name: 'Distress call', scan: 'A distress transmission. Who is calling is unknown.', note: 'Distress call. Details unknown until you arrive.', hazard: 'medium' },
-  signal: { name: 'Signal source', scan: 'A repeating transmission. Its source is unknown.', note: 'Unidentified transmission. Details unknown until you arrive.', hazard: 'medium' },
+  salvage: { name: 'Salvage or repair', scan: 'Salvage or engineering work ahead.', note: 'Salvage or engineering work. Details unknown until arrival.', hazard: 'medium' },
+  rescue: { name: 'Emergency alert', scan: 'Possible rescue or medical emergency.', note: 'Rescue or medical alert. Details unknown until arrival.', hazard: 'medium' },
+  signal: { name: 'Sensor contact', scan: 'Unidentified signal or anomaly.', note: 'Signal or anomaly. Details unknown until arrival.', hazard: 'medium' },
   diplomacy: { name: 'Hailing vessel', scan: 'A vessel is hailing. Its intentions are unknown.', note: 'A vessel is hailing. Intentions unknown until you arrive.', hazard: 'low' },
 };
 const COLS: Record<string, [number, number]> = {
@@ -60,9 +60,9 @@ const LABELS: Record<string, string> = {
   archive: 'Archive',
   gate: 'Guardian',
   exit: 'Exit',
-  salvage: 'Salvage',
-  rescue: 'Distress',
-  signal: 'Signal',
+  salvage: 'Salvage / repair',
+  rescue: 'Emergency',
+  signal: 'Sensor',
   diplomacy: 'Hail',
 };
 
