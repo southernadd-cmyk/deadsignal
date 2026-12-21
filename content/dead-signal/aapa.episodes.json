@@ -329,7 +329,7 @@
       "id": "golden.offer",
       "episode": "03",
       "source": "docs/aapa/EPISODES_01_05.md",
-      "script": "Ren Tal: Marshall, Carter and Dark can provide a diagnostic interface. You need not trust our conclusions; the device will produce its own trace.\nJo Saye: Its proposed neural connection is not an ordinary scanner. My patients are not test equipment.\nRen: The standard contract provides diagnostic access. Remote intervention is a separate authorisation.\nReadout: The contract lists diagnostic access, data recipients and separate consent requirements.\nChoices:\n- Buy diagnostic hardware without remote access. Preview: 5 scrap, cargo room; no neural intervention permission. Result: Ren issues a receipt and a diagnostic module in cargo. Set golden.hardware_purchased only after actual purchase; next golden.install.\n- Negotiate for archived trace. Preview: no purchase; requires a confirmed rescue endorsement or diplomacy skill at least 2 from conscious crew. Result: Ren releases a redacted technical trace with provenance attached. Set evidence.broker_trace; next golden.contract.\n- Decline the hardware. Preview: free; manual investigation remains available. Ren: Then take the public maintenance bulletin. It will take longer, but it is yours. Set evidence.public_bulletin; next golden.contract.",
+      "script": "Ren Tal: Marshall, Carter and Dark can provide a diagnostic interface. You need not trust our conclusions; the device will produce its own trace.\nJo Saye: Its proposed neural connection is not an ordinary scanner. My patients are not test equipment.\nRen: The standard contract provides diagnostic access. Remote intervention is a separate authorisation.\nReadout: The contract lists diagnostic access, data recipients and separate consent requirements.\nChoices:\n- Buy diagnostic hardware without remote access. Preview: 5 scrap, cargo room; no neural intervention permission. Result: Ren issues a receipt and a diagnostic module in cargo. Set golden.hardware_purchased only after actual purchase; next golden.install.\n- Negotiate for archived trace. Preview: no purchase; requires a confirmed rescue endorsement or diplomacy skill at least 2 from conscious crew. Result: Ren releases a redacted technical trace with provenance attached. Set evidence.broker_trace; next golden.contract.\n- Decline the hardware. Preview: free; manual investigation remains available. Ren: Then take the public maintenance bulletin. It will take longer, but it is yours. There’s a survey of the Labyrinth folded inside. Follow the blue pencil marks. Set evidence.public_bulletin and labyrinth.station_survey; next golden.contract.",
       "choices": [
         {
           "id": "golden.offer.1",
@@ -348,7 +348,7 @@
         {
           "id": "golden.offer.3",
           "label": "Decline the hardware",
-          "authored": "Decline the hardware. Preview: free; manual investigation remains available. Ren: Then take the public maintenance bulletin. It will take longer, but it is yours. Set evidence.public_bulletin; next golden.contract.",
+          "authored": "Decline the hardware. Preview: free; manual investigation remains available. Ren: Then take the public maintenance bulletin. It will take longer, but it is yours. There’s a survey of the Labyrinth folded inside. Follow the blue pencil marks. Set evidence.public_bulletin and labyrinth.station_survey; next golden.contract.",
           "next": "golden.contract",
           "adapter": "golden.offer.3"
         }
