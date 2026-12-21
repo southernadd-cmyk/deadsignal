@@ -1,15 +1,26 @@
 import { expect, test } from 'vitest';
 import { AAPA_EPISODES } from '../src/engine/episodeGraph';
+import { availableDirectorChoices, directorPersistenceProblem, directorProblem } from '../src/engine/storyDirector';
+import { AAPA_CHOICE_RESPONSES, aapaMissionLines } from '../src/content/aapaDialogue';
 import { replayRoutes } from './routeAudit';
 
-test('STORY10a committed choices on complete routes from launch',()=>{
-  const scenes=new Set<string>();
-  const seen=replayRoutes(s=>scenes.add(s.director!.cursor.node));
-  const missing=AAPA_EPISODES.scenes.flatMap(s=>s.choices.map(c=>c.id)).filter(id=>!seen.has(id));
-  expect(missing.sort()).toEqual([
-    'other.memorial.1','other.memorial.2','other.memorial.3','other.review.3',
-    'shores.contact.1','sirens.signal.1'
-  ]);
-  expect(seen.size).toBe(118);
-  expect(scenes.has('broken.revoke')).toBe(true);
+test('STORY10b every authored choice is committed on a complete route from launch',()=>{
+  const outcomes=new Set<string>();
+  const seen=replayRoutes(s=>{
+    const d=s.director!;
+    if(d.cursor.node!=='return.personal'&&d.cursor.node!=='other.memorial')return;
+    expect(directorProblem(d)).toBeNull();
+    expect(directorPersistenceProblem(s)).toBeNull();
+    const last=d.picks.at(-1)!;
+    if(last.scene!=='other.memorial')return;
+    expect(d.cursor.node).toBe('return.personal');
+    expect(last.recordingId).toBe('nia');
+    expect(aapaMissionLines(d.cursor.node,d.picks)[0]).toBe(AAPA_CHOICE_RESPONSES[last.choice].line);
+    expect(availableDirectorChoices(s).map(c=>c.id)).toEqual(['return.personal.1']);
+    outcomes.add(last.choice);
+  });
+  expect([...outcomes].sort()).toEqual(['other.memorial.1','other.memorial.2','other.memorial.3']);
+  const authored=AAPA_EPISODES.scenes.flatMap(s=>s.choices.map(c=>c.id));
+  expect(authored).toHaveLength(124);
+  expect([...seen].sort()).toEqual(authored.sort());
 },30000);
