@@ -337,7 +337,8 @@ export class App {
     // Match the stacked CONTENT01 layout. Keep compact and large-text fallbacks.
     const portraitPack = view.id.startsWith('game-enc-c01_') && this.settings.textSize < 26 &&
       window.matchMedia('(max-width:600px) and (min-height:760px) and (orientation:portrait)').matches;
-    const use = !!view.theatre && !this.readerActive && (portraitPack || (window.innerWidth >= 1101 && window.innerHeight >= 561) || (!!view.theatre.cinematic && this.settings.graphicsEnabled && window.innerWidth >= 900 && window.innerHeight >= 700));
+    const wideText = view.id.startsWith('game-mission-') && this.settings.textSize >= 26 && window.innerWidth >= 900 && window.innerHeight >= 561;
+    const use = !wideText && !!view.theatre && !this.readerActive && (portraitPack || (window.innerWidth >= 1101 && window.innerHeight >= 561) || (!!view.theatre.cinematic && this.settings.graphicsEnabled && window.innerWidth >= 900 && window.innerHeight >= 700));
     if (!this.legacyLayout || !this.stageElement) return false;
     if (use && !this.theatreLayout) this.theatreLayout = createEncounterTheatre();
     if (title && !this.titleLayout) this.titleLayout = createTitleTheatre();
