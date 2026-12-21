@@ -13,6 +13,24 @@ import { Rng } from './rng';
 import type { CommittedRoute } from './episodeGraph';
 import type { GameState, Inventory } from './types';
 
+
+// The departure archive contains only these signed extracts. Permission
+// applies to this particular recording, independently of crew trust.
+const archive: Record<string,{line:string;share:boolean}> = {
+  mara:{line:'I drew the route on the kitchen wall for my little brother. He added a shortcut through the sun. If I don’t come back, you can play this bit at the expedition memorial.',share:true},
+  ivo:{line:'That knocking in the background is the loose handle on my mug. I kept meaning to fix it. Keep this one between us, will you?',share:false},
+  nia:{line:'We planted basil in a sample tray today. If you play this at the expedition memorial, and you have my permission, tell them it came up in six days.',share:true},
+};
+export function memorialRecording(s:GameState){
+  for(const event of s.storyHistory.events){
+    if(event.kind!=='death'||event.detail!=='dead'||!Object.hasOwn(archive,event.subject))continue;
+    const crew=s.crew.find(c=>c.id===event.subject&&c.status==='dead');
+    if(crew)return {id:crew.id,name:crew.name,sequence:event.sequence,...archive[crew.id]};
+  }
+  return undefined;
+}
+const memorialChoice=(id:string)=>id==='other.review.3'||id.startsWith('other.memorial.');
+
 export interface PatrolBattleReport {
   key:string;
   sequence:number;
@@ -26,7 +44,7 @@ export interface DirectorState {
   version:1;
   cursor:EpisodeCursor;
   facts:string[];
-  picks:{scene:string;choice:string;resumeTo?:string}[];
+  picks:{scene:string;choice:string;recordingId?:string;resumeTo?:string}[];
   passengers?:{count:7;status:'aboard'|'transferred'|'unconfirmed'};
   battle?:{key:string;afterSequence:number;hullLostBefore?:number};
   battleReport?:PatrolBattleReport;
@@ -149,6 +167,10 @@ const adapters:Record<string,Adapter>={
   'labyrinth.workers.3':{preview:'Free. Evacuation remains unresolved.',result:'Edda: Take your time with the records. Just remember we are still in here.'},
   'labyrinth.audit.3':{facts:['evidence.station_observation'],preview:'Retain only a non-personal observation.',result:'A summary notes the apparent order of events.'},
   'other.entry.3':{facts:['other.privacy_respected'],preview:'No new personal evidence.',result:'Jo keeps the records in private custody.'},
+  'other.review.3':{preview:"Play the archived recording. No change to crew status.",result:"Jo: This was recorded before launch. I’ll play it here, on the cabin speaker."},
+  'other.memorial.1':{preview:"Keep the recording in the private crew archive.",result:"Narrator: You put the recording in the crew archive. Only the people aboard can open it."},
+  'other.memorial.2':{preview:"Include the authorised extract in the expedition memorial.",result:"Narrator: You add the approved extract to the expedition memorial. The original stays aboard."},
+  'other.memorial.3':{preview:"Stop playback without changing custody.",result:"Narrator: The speaker clicks off. You leave the recording where you found it."},
   'other.review.2':{preview:'No additional evidence or imposed identity.',result:'The subject retains control of their copies.'},
   'broken.entry.2':{facts:['broken.offline'],preview:'No remote access; ordinary care continues.',result:'Jo continues offline assessment.'},
   'broken.end.1':{facts:['broken.completed'],preview:'Return to the suspended scene.',result:'You leave the clinic.'},
@@ -213,6 +235,12 @@ export function availableDirectorChoices(s:GameState):{id:string;label:string;pr
     if(a.console==='finish'&&!d.resolution)return [];
     if(a.passengers&&(d.passengers||s.ship.hull<10||s.ship.oxygen<5||s.ship.systems.life_support.integrity<=0||s.ship.systems.life_support.power<=0||s.ship.systems.cargo.integrity<=0))return [];
     if(Object.entries(a.cost??{}).some(([k,v])=>s.inventory[k as keyof Inventory]<v))return [];
+    if(memorialChoice(c.id)){
+      const recording=memorialRecording(s);
+      if(!recording || (c.id==='other.memorial.2'&&!recording.share))return [];
+      if(c.id!=='other.review.3' && d.picks.at(-1)?.recordingId!==recording.id)return [];
+      return [{id:c.id,label:c.label,preview:recording.name+'. '+a.preview}];
+    }
     return [{id:c.id,label:c.label,preview:a.preview}];
   });
 }
@@ -255,7 +283,7 @@ export function directorChoose(s:GameState,id:string):{state:GameState;result:st
  if(a.passengers)d.passengers={count:7,status:'aboard'};
  d.facts=[...new Set([...d.facts,...(a.facts??[])])].sort();
  // Preserve the actual return destination only when this transaction consumes the suspended cursor.
- d.picks.push({scene,choice:id,...(resume!==null&&d.cursor.resume===null?{resumeTo:d.cursor.node}:{})});
+ d.picks.push({scene,choice:id,...(memorialChoice(id)?{recordingId:memorialRecording(s)!.id}:{}),...(resume!==null&&d.cursor.resume===null?{resumeTo:d.cursor.node}:{})});
  next.storyHistory.events.push({sequence:next.storyHistory.events.length+1,kind:'choice',subject:scene,detail:id,turn:next.turn,node:next.nodeId});
  if(id==='gift.offer.1'||id==='vault.gift.2')next.storyHistory.events.push({sequence:next.storyHistory.events.length+1,kind:'trade',subject:id,detail:id==='gift.offer.1'?'scrap:-2,parts:2':'scrap:-2,release',turn:next.turn,node:next.nodeId});
  if(a.equipment==='purchase'||id==='gift.offer.2'||id==='mine.trade.1')next.storyHistory.events.push({sequence:next.storyHistory.events.length+1,kind:'trade',subject:a.equipment==='purchase'?'wideband_scanner':id,detail:'narrative purchase',turn:next.turn,node:next.nodeId});
@@ -326,6 +354,17 @@ export function directorPersistenceProblem(s:GameState):string|null{
  const d=s.director;
  if(!d||s.sectorId!==AAPA_SECTOR_ID)return null;
  const events=s.storyHistory.events,picks=new Set(d.picks.map(p=>p.choice));
+ const memorial=d.picks.filter(p=>memorialChoice(p.choice));
+ if(d.picks.some(p=>p.recordingId!==undefined&&!memorialChoice(p.choice)))return 'Unexpected recording';
+ if(memorial.length||d.cursor.node==='other.memorial'){
+   const rec=memorialRecording(s);
+   if(!rec||memorial[0]?.choice!=='other.review.3'||memorial.length>2||
+      (d.cursor.node==='other.memorial')!==(memorial.length===1)||
+      (memorial.length===2&&memorial[1].scene!=='other.memorial')||
+      memorial.some(p=>p.recordingId!==rec.id||(p.choice==='other.memorial.2'&&!rec.share)||
+        !events.some(e=>e.kind==='choice'&&e.subject===p.scene&&e.detail===p.choice&&e.sequence>rec.sequence)))
+     return 'Unverified memorial recording or permission';
+ }
  const registry=new Map(directorFactDependencies().map(r=>[r.id,r.producers]));
  for(const fact of d.facts){
   const producers=registry.get(fact)??[];
