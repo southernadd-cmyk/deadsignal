@@ -1,5 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 import { nextTalk, canSay } from '../../src/engine/narrative';
+import { STORIES, pairKey, TRUST_WORDS } from '../../src/content/stories';
+import { makeCrew } from '../../src/content/crew';
+import { availableStories, storyChoiceProblem, chooseStory } from '../../src/engine/stories';
 import { newGame } from '../../src/engine/game';
 import { ENDING_VARIANTS, CAMPAIGN_DOCK, FINALE_ID } from '../../src/content/campaign';
 import { PACK_CREW } from '../../src/content/crewPack';
@@ -39,7 +42,7 @@ async function auditReader(page:Page, expected:string[]) {
     const original=app.announce.bind(app);
     const lines:string[]=[];
     app.announce=text=>{lines.push(text);original(text);};
-    return lines;
+    return Object.assign(lines,{restore:()=>{app.announce=original;}});
   });
   await twoSwitch(page,'__reader-open');
   const body=page.locator('#screen-body');
@@ -62,6 +65,8 @@ async function auditReader(page:Page, expected:string[]) {
     all+=text;
   }
   for(const passage of expected) expect(all).toContain(compact(passage));
+  await messages.evaluate(lines=>lines.restore());
+  await messages.dispose();
   await twoSwitch(page,'__reader-close');
   // Crew dialogue uses reader-sheet for its own pages after returning to actions.
   await expect(page.locator('[data-id="__reader-close"]')).toHaveCount(0);
@@ -189,5 +194,45 @@ for(const [width,height] of [[1280,720],[390,844]]) {
       expect(choose(s,[],choice.id,rng)).toBeNull();
       await auditReader(page,[contact.scenes[contact.start].text,s.encounter!.resultText!]);
     });
+  });
+}
+
+for(const [width,height] of [[1280,720],[390,844]]) {
+  test.describe('STORY08g '+width+'x'+height,()=>{
+    test.use({viewport:{width,height}});
+    for(const story of Object.values(STORIES)) for(const scene of Object.values(story.scenes)){
+      test(story.id+' / '+scene.id,async({page})=>{
+        // Resume a specific scene. Campaign unlock conditions are tested separately.
+        const s=campaignFixture();
+        s.phase='bridge';
+        s.encounter=null;
+        for(const id of story.crewIds){
+          if(!s.crew.some(c=>c.id===id)) s.crew.push(makeCrew(id));
+        }
+        s.stories[story.id]={status:'active',sceneId:scene.id,picks:[],result:null,doneAt:null};
+        expect(availableStories(s)[0]).toBe(story.id);
+        const choice=scene.choices.find(c=>!storyChoiceProblem(s,story.id,c.id))!;
+        const trustLine=()=>{
+          const [a,b]=story.crewIds;
+          const name=(id:string)=>s.crew.find(c=>c.id===id)!.name;
+          return story.kind==='pair'
+            ? [`Trust between ${name(a)} and ${name(b)}: ${TRUST_WORDS[s.trust[pairKey(a,b)]??0]}.`]
+            : [];
+        };
+        await loadSave(page,s);
+        await twoSwitch(page,'br-story');
+        await auditReader(page,[scene.text,...trustLine()]);
+        // The gameplay panel has its own pagination before choices unlock.
+        for(let i=0;i<30 && await page.locator('[data-id="story-page-next"]').count();i++){
+          await twoSwitch(page,'story-page-next');
+        }
+        await twoSwitch(page,'sc-'+choice.id);
+        if(choice.confirm) await twoSwitch(page,'confirm-ok');
+        expect(chooseStory(s,[],story.id,choice.id,new Rng(1))).toBeNull();
+        const progress=s.stories[story.id];
+        expect(progress.result).toBeTruthy();
+        await auditReader(page,[progress.result!,...trustLine()]);
+      });
+    }
   });
 }
