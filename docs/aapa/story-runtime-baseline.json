@@ -42,7 +42,7 @@
     "labyrinth.exit": 2,
     "other.entry": 2,
     "other.review": 2,
-    "other.memorial": 0,
+    "other.memorial": 1,
     "other.exit": 1,
     "broken.entry": 2,
     "broken.decision": 2,
@@ -667,16 +667,32 @@
       "scene": "vault.depart",
       "next": "finale.approach",
       "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "other.review.3": {
+      "scene": "other.review",
+      "next": "other.memorial",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "other.memorial.1": {
+      "scene": "other.memorial",
+      "next": "other.exit",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "other.memorial.2": {
+      "scene": "other.memorial",
+      "next": "other.exit",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "other.memorial.3": {
+      "scene": "other.memorial",
+      "next": "other.exit",
+      "sourceMatch": "adapted-or-needs-editorial-review"
     }
   },
   "unmappedChoices": {
-    "other.review.3": "unimplemented-adapter",
-    "other.memorial.1": "unimplemented-adapter",
-    "other.memorial.2": "unimplemented-adapter",
-    "other.memorial.3": "unimplemented-adapter",
     "broken.decision.1": "unimplemented-adapter",
     "broken.revoke.1": "unimplemented-adapter",
     "broken.revoke.2": "unimplemented-adapter"
   },
-  "revision": "STORY09a: station survey bypass added to supported choices"
+  "revision": "STORY09b: verified memorial playback and custody choices"
 }

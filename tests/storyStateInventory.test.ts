@@ -51,7 +51,7 @@ const passengers={count:'manifest count',status:'custody'} satisfies Record<keyo
 const battle={key:'encounter binding',afterSequence:'history watermark',hullLostBefore:'optional damage baseline'} satisfies Record<keyof NonNullable<DirectorState['battle']>,string>;
 const resolution={mode:'decision',links:'operational links',oversight:'review commitment',aid:'aid commitment'} satisfies Record<keyof NonNullable<DirectorState['resolution']>,string>;
 const travel={choice:'departure choice',afterSequence:'history watermark'} satisfies Record<keyof NonNullable<DirectorState['pendingTravel']>,string>;
-const pick={scene:'source scene',choice:'choice id',resumeTo:'optional return'} satisfies Record<keyof DirectorState['picks'][number],string>;
+const pick={scene:'source scene',choice:'choice id',recordingId:'archived crew recording owner',resumeTo:'optional return'} satisfies Record<keyof DirectorState['picks'][number],string>;
 const stats={jumps:'travel count',fuelUsed:'fuel use',suppliesUsed:'supply use',scrapEarned:'income',enemiesDefeated:'victories',retreats:'withdrawals',hullLost:'damage',route:'travel record'} satisfies Record<keyof GameState['stats'],string>;
 const fields={root,director,cursor,history,event,dispatch,opportunity,report,passengers,battle,resolution,travel,pick,stats};
 
