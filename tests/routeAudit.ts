@@ -22,6 +22,7 @@ const routes: [number,string][] = [
   // Life support is interrupted during the patrol. Treat Ivo after victory.
   // Nia's recorded loss unlocks the three alternative memorial decisions.
   ...[1,2,3].map((choice):[number,string]=>[18,`call.berth.2 >call.depart.1 aapa:courier ferryman.contact.2 ferryman.tug.1 >ferryman.report.1 aapa:supply LEAVE golden.offer.1 golden.install.1 golden.contract.1 04 lotus.clinic.1 lotus.witness.1 lotus.end.1 05 gift.offer.2 gift.end.1 09 mine.hail.2 mine.trade.2 mine.end.1 >golden.depart.1 aapa:maintenance labyrinth.entry.1 labyrinth.workers.3 labyrinth.audit.3 >labyrinth.exit.1 aapa:registry LEAVE other.entry.2 other.review.1 08 broken.entry.2 broken.end.1 >other.exit.1 aapa:crossing off shores.contact.3 fire COMMIT fire brace COMMIT COMMIT COMMIT brace COMMIT COMMIT COMMIT restore brace COMMIT fire COMMIT fire COMMIT treat shores.victory.2 >shores.exit.1 aapa:vault vault.arrival.1 vault.report.1 vault.dispatch.2 vault.liability.1 vault.copy.1 DIRECTOR_CONTRACT 12 sirens.signal.2 sirens.interpret.2 sirens.end.1 >vault.depart.1 aapa:controller finale.approach.1 finale.review.2 finale.aid.2 finale.decision.3 finale.shutdown.2 finale.decision.2 return.report.2 other.review.3 other.memorial.${choice} return.personal.1`]),
+  [4,"call.berth.2 >call.depart.1 aapa:courier ferryman.contact.1 ferryman.passenger.2 >ferryman.report.1 aapa:supply LEAVE golden.offer.2 golden.contract.1 04 lotus.clinic.3 lotus.end.1 05 gift.offer.1 gift.delivery.1 gift.end.1 09 mine.hail.1 mine.trade.3 mine.end.1 >golden.depart.1 aapa:maintenance labyrinth.entry.2 labyrinth.workers.1 labyrinth.audit.1 >labyrinth.exit.1 aapa:registry LEAVE other.entry.3 other.review.1 08 broken.entry.1 broken.decision.2 broken.end.1 >other.exit.1 aapa:crossing shores.contact.4 >shores.exit.1 aapa:vault vault.arrival.2 vault.report.2 vault.dispatch.2 vault.liability.2 vault.copy.1 DIRECTOR_CONTRACT vault.gift.1 12 sirens.signal.3 sirens.end.1 >vault.depart.1 aapa:controller finale.approach.2 finale.review.1 finale.aid.2 finale.decision.1 finale.test.1 return.report.1 return.personal.1"],
 ];
 function action(token:string):GameAction {
   if(token==='LEAVE'||token==='COMMIT'||token==='DIRECTOR_CONTRACT')return {type:token};
@@ -37,17 +38,19 @@ function action(token:string):GameAction {
   if(/^\d\d$/.test(token))return {type:'DIRECTOR_OPTIONAL',episodeId:token};
   return {type:'DIRECTOR_CHOOSE',choiceId:token};
 }
-export function replayRoutes(visit:(state:GameState)=>void){
+export function replayRoutes(visit:(state:GameState)=>void,transmission?:(state:GameState)=>void){
   const seen=new Set<string>();
   for(const [seed,path] of routes){
     let s=newGame({mode:'aapa',difficulty:'story',seed});
     for(const token of path.split(' ')){
       if(s.phase==='bridge'&&!s.director!.pendingTravel)visit(s);
+      if(s.phase==='combat')transmission?.(s);
       const r=resolve(s,action(token));
       if(r.error)throw Error(seed+' '+token+' '+s.director!.cursor.node+' '+r.error);
       s=r.state;
       for(const pick of s.director!.picks)seen.add(pick.choice);
     }
+    transmission?.(s);
     if(!s.result)throw Error('Incomplete route '+seed);
   }
   return seen;
