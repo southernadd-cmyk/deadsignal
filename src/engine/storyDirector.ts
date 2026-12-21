@@ -44,7 +44,7 @@ export interface DirectorState {
   version:1;
   cursor:EpisodeCursor;
   facts:string[];
-  picks:{scene:string;choice:string;recordingId?:string;resumeTo?:string}[];
+  picks:{scene:string;choice:string;recordingId?:string;session?:{id:string;participant:'Arun Dey';scope:'single test and relay timings';withdrawn:true};resumeTo?:string}[];
   passengers?:{count:7;status:'aboard'|'transferred'|'unconfirmed'};
   battle?:{key:string;afterSequence:number;hullLostBefore?:number};
   battleReport?:PatrolBattleReport;
@@ -77,6 +77,9 @@ const adapters:Record<string,Adapter>={
   'gift.offer.2':{cost:{scrap:4},gain:{parts:2},facts:['gift.ordinary_purchase'],preview:'Spend four scrap for two parts without data obligation.',result:'Ren issues an ordinary purchase receipt.'},
   'broken.entry.1':{facts:['broken.explanation'],preview:'Arrange an independent clinical explanation; no access authorised.',result:'Jo explains the distinction between measurement and intervention.'},
   'broken.entry.3':{facts:['broken.referred'],preview:'Refer to the local clinician without consenting on Arun’s behalf.',result:'Jo takes the request for independent review.'},
+  'broken.decision.1':{needsFacts:['broken.explanation'],preview:'One supervised test with Arun’s own stop switch. No continuing access.',result:'Jo: Arun confirmed the limits and pressed Start himself. His thumb stayed on the red switch.'},
+  'broken.revoke.1':{facts:['evidence.bounded_test_trace'],preview:'Keep only the authorised equipment timings.',result:'Jo: The trace shows when the relay opened and closed. Nothing from Arun went with it.'},
+  'broken.revoke.2':{preview:'Delete the optional copy. Keep the consent and withdrawal record.',result:'Jo: The copy is gone. The record still shows when Arun said yes and when he stopped us.'},
   'broken.decision.2':{facts:['broken.offline'],preview:'Offer local assessment without remote intervention.',result:'Arun elects to continue offline.'},
   'mine.trade.1':{cost:{scrap:3},gain:{supplies:2},facts:['mine.ordinary_trade'],preview:'Spend three scrap for two supplies.',result:'The settlement transfers the provisions.'},
   'vault.arrival.3':{needsFacts:['labyrinth.release_repaired','evidence.station_audit'],facts:['evidence.isolation_report','evidence.audit_comparison'],preview:'Ask Edda to confirm the comparison remotely using the signed audit.',result:'Edda confirms the chronology and Tavi supplies the report.'},
@@ -235,6 +238,10 @@ export function availableDirectorChoices(s:GameState):{id:string;label:string;pr
     if(a.console==='finish'&&!d.resolution)return [];
     if(a.passengers&&(d.passengers||s.ship.hull<10||s.ship.oxygen<5||s.ship.systems.life_support.integrity<=0||s.ship.systems.life_support.power<=0||s.ship.systems.cargo.integrity<=0))return [];
     if(Object.entries(a.cost??{}).some(([k,v])=>s.inventory[k as keyof Inventory]<v))return [];
+    if(c.id==='broken.decision.1'&&(d.cursor.resume!=='other.exit'||d.picks.at(-1)?.choice!=='broken.entry.1'||
+       !s.storyHistory.events.some(e=>e.kind==='choice'&&e.subject==='broken.entry'&&e.detail==='broken.entry.1')||
+       d.picks.some(p=>p.session)||s.ship.systems.medbay.integrity<=0))return [];
+    if(c.id.startsWith('broken.revoke.')&&(!d.picks.at(-1)?.session?.withdrawn||directorPersistenceProblem(s)))return [];
     if(memorialChoice(c.id)){
       const recording=memorialRecording(s);
       if(!recording || (c.id==='other.memorial.2'&&!recording.share))return [];
@@ -283,7 +290,11 @@ export function directorChoose(s:GameState,id:string):{state:GameState;result:st
  if(a.passengers)d.passengers={count:7,status:'aboard'};
  d.facts=[...new Set([...d.facts,...(a.facts??[])])].sort();
  // Preserve the actual return destination only when this transaction consumes the suspended cursor.
- d.picks.push({scene,choice:id,...(memorialChoice(id)?{recordingId:memorialRecording(s)!.id}:{}),...(resume!==null&&d.cursor.resume===null?{resumeTo:d.cursor.node}:{})});
+ // Arun stops the test in this transaction. No playable or saved state grants live access.
+ d.picks.push({scene,choice:id,...(id==='broken.decision.1'?{session:{
+   id:'clinic-'+(next.storyHistory.events.length+1),participant:'Arun Dey' as const,
+   scope:'single test and relay timings' as const,withdrawn:true as const
+ }}:{}),...(memorialChoice(id)?{recordingId:memorialRecording(s)!.id}:{}),...(resume!==null&&d.cursor.resume===null?{resumeTo:d.cursor.node}:{})});
  next.storyHistory.events.push({sequence:next.storyHistory.events.length+1,kind:'choice',subject:scene,detail:id,turn:next.turn,node:next.nodeId});
  if(id==='gift.offer.1'||id==='vault.gift.2')next.storyHistory.events.push({sequence:next.storyHistory.events.length+1,kind:'trade',subject:id,detail:id==='gift.offer.1'?'scrap:-2,parts:2':'scrap:-2,release',turn:next.turn,node:next.nodeId});
  if(a.equipment==='purchase'||id==='gift.offer.2'||id==='mine.trade.1')next.storyHistory.events.push({sequence:next.storyHistory.events.length+1,kind:'trade',subject:a.equipment==='purchase'?'wideband_scanner':id,detail:'narrative purchase',turn:next.turn,node:next.nodeId});
@@ -354,6 +365,20 @@ export function directorPersistenceProblem(s:GameState):string|null{
  const d=s.director;
  if(!d||s.sectorId!==AAPA_SECTOR_ID)return null;
  const events=s.storyHistory.events,picks=new Set(d.picks.map(p=>p.choice));
+ const testIndex=d.picks.findIndex(p=>p.choice==='broken.decision.1');
+ const decisions=d.picks.filter(p=>p.choice.startsWith('broken.revoke.'));
+ if(d.picks.some((p,i)=>i!==testIndex&&(p.session!==undefined||p.choice==='broken.decision.1')))return 'Unexpected clinical session';
+ if(testIndex>=0){
+   const session=d.picks[testIndex].session;
+   const event=events.find(e=>e.kind==='choice'&&e.subject==='broken.decision'&&e.detail==='broken.decision.1');
+   if(!event||!events.some(e=>e.kind==='choice'&&e.subject==='broken.entry'&&e.detail==='broken.entry.1'&&e.sequence<event.sequence)||
+      !session||session.id!=='clinic-'+event.sequence||session.participant!=='Arun Dey'||
+      session.scope!=='single test and relay timings'||session.withdrawn!==true||
+      d.picks[testIndex-1]?.choice!=='broken.entry.1'||!d.facts.includes('broken.explanation')||
+      decisions.length>1||(decisions.length===0?d.cursor.node!=='broken.revoke'||testIndex!==d.picks.length-1:
+      d.picks[testIndex+1]!==decisions[0]||d.cursor.node==='broken.revoke')||
+      d.facts.includes('evidence.bounded_test_trace')!==(decisions[0]?.choice==='broken.revoke.1'))return 'Invalid clinical withdrawal record';
+ }else if(decisions.length||d.cursor.node==='broken.revoke')return 'Missing clinical session';
  const memorial=d.picks.filter(p=>memorialChoice(p.choice));
  if(d.picks.some(p=>p.recordingId!==undefined&&!memorialChoice(p.choice)))return 'Unexpected recording';
  if(memorial.length||d.cursor.node==='other.memorial'){
