@@ -60,7 +60,9 @@ async function auditReader(page:Page, expected:string[]) {
   }
   for(const passage of expected) expect(all).toContain(compact(passage));
   await twoSwitch(page,'__reader-close');
-  await expect(sheet).toHaveCount(0);
+  // Crew dialogue uses reader-sheet for its own pages after returning to actions.
+  await expect(page.locator('[data-id="__reader-close"]')).toHaveCount(0);
+  await expect(page.locator('[data-id="__reader-open"]')).toBeVisible();
 }
 
 for(const [width,height] of [[1280,720],[390,844]]) {
@@ -106,7 +108,11 @@ for(const [width,height] of [[1280,720],[390,844]]) {
         await twoSwitch(page,'cr-mara');
         await twoSwitch(page,'cr-talk-mara');
         await auditReader(page,lines);
+        for(let i=0;i<30 && await page.locator('[data-id="story-page-next"]').count();i++){
+          await twoSwitch(page,'story-page-next');
+        }
         await twoSwitch(page,'talk-continue');
+        await expect(page.locator('[data-id="cr-mara"]')).toBeVisible();
       }
     });
   }
