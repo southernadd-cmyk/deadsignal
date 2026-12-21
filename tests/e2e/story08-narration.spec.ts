@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { nextTalk, canSay, lineText } from '../../src/engine/narrative';
+import { nextTalk, canSay } from '../../src/engine/narrative';
 import { newGame } from '../../src/engine/game';
 import { choose, startEncounter } from '../../src/engine/encounter';
 import { Rng } from '../../src/engine/rng';
@@ -95,7 +95,12 @@ for(const [width,height] of [[1280,720],[390,844]]) {
         await twoSwitch(page,'back-main');
       }else{
         const talk=nextTalk(s,'mara')!;
-        const lines=talk.lines.filter(line=>canSay(s,line)).map(line=>lineText(s,line));
+        // The reader places the speaker and quoted words in adjacent paragraphs.
+        // Keep dialogue punctuation intact, including any colons within the quote.
+        const lines=talk.lines.filter(line=>canSay(s,line)).map(line=>{
+          const speaker=line.crew ? s.crew.find(c=>c.id===line.crew)!.name : line.label;
+          return speaker ? `${speaker} "${line.text}"` : line.text;
+        });
         expect(lines.length).toBeGreaterThan(0);
         await twoSwitch(page,'br-crew');
         await twoSwitch(page,'cr-mara');
