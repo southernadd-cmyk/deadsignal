@@ -45,7 +45,7 @@ import { aapaCharacterMemoryLines } from '../../content/aapaCharacterMemory';
 import { aapaEarlierDecisionLines } from '../../content/aapaConsequences';
 import { aapaMissionLines, aapaCombatAftermath, aapaEndingLines, aapaContractTransition } from '../../content/aapaDialogue';
 import { AAPA_EPISODES, episodeScene } from '../../engine/episodeGraph';
-import { availableDirectorChoices, availableOptionalEpisodes, directorTravelChoice } from '../../engine/storyDirector';
+import { memorialRecording, availableDirectorChoices, availableOptionalEpisodes, directorTravelChoice } from '../../engine/storyDirector';
 import { narrativeSafeStop } from '../../engine/storyDispatch';
 import { availableStories } from '../../engine/stories';
 
@@ -1492,6 +1492,13 @@ function missionScreen(app:App):ScreenView {
  const s=session!.state,d=s.director!,scene=episodeScene(AAPA_EPISODES,d.cursor.node);
  const ep=AAPA_EPISODES.episodes.find(e=>e.id===scene.episode)!;
  const lines=aapaMissionLines(scene.id,d.picks);
+ if(scene.id==='other.memorial'){
+   const recording=memorialRecording(s);
+   if(recording && recording.id===d.picks.at(-1)?.recordingId){
+     lines.push('Pre-launch recording. '+recording.name+': “'+recording.line+'”');
+     lines.push(recording.share?'Permission recorded for the expedition memorial.':'Private crew playback only.');
+   }
+ }
  const contract=aapaContractTransition(s);if(contract)lines.unshift(contract);
  const aftermath=aapaCombatAftermath(s);
  if(aftermath.length)aftermath.splice(-1,0,...patrolVoices(s));
