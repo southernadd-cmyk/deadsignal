@@ -299,7 +299,7 @@ export const playScreen: ScreenFn = (app) => {
   if (v === 'story' && s.phase === 'bridge') return storyScreen(app);
   if (s.phase === 'encounter') return withHint(app, encounterScreen(app));
   if (v === 'nav') return withHint(app, navScreen(app));
-  if(s.director && (v==='mission'||v==='main'&&!s.director.pendingTravel)) return withHint(app,missionScreen(app));
+  if(s.director && (v==='mission'||v==='main'&&!s.director.pendingTravel)) return withHint(app,missionScreen(app,s));
   return withHint(app, bridgeScreen(app));
 };
 
@@ -1488,8 +1488,8 @@ function recoveryScreen(slot: SlotKind, error: string, raw: string): ScreenFn {
 export { ENCOUNTERS, TRAITS, jumpFuelCost };
 
 /** One authored line at a time; reading and scanning never commit a story action. */
-function missionScreen(app:App):ScreenView {
- const s=session!.state,d=s.director!,scene=episodeScene(AAPA_EPISODES,d.cursor.node);
+export function missionScreen(app:App,s:GameState):ScreenView {
+ const d=s.director!,scene=episodeScene(AAPA_EPISODES,d.cursor.node);
  const ep=AAPA_EPISODES.episodes.find(e=>e.id===scene.episode)!;
  const lines=aapaMissionLines(scene.id,d.picks);
  if(scene.id==='other.memorial'){

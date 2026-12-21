@@ -86,3 +86,59 @@
 @media(max-height:560px) and (min-width:601px) {
   #layout.layout:is([data-screen^='game-story-'],[data-screen='crew-talk'])[data-reader='false'] {--story-deck:228px}
 }
+
+/* Short landscape displays otherwise show only actions. Keep the active
+   transmission above the same six switch targets used by side stories. */
+@media (max-height:560px) and (min-width:601px) {
+
+#layout.layout[data-screen^='game-mission-'][data-reader='false'] {
+  --story-deck: min(228px,58dvh);
+  grid-template-areas:'main' 'panel'!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,1fr) var(--story-deck)!important;
+  gap:6px;padding:6px;
+}
+#layout.layout[data-screen^='game-mission-'][data-reader='false']>:is(.topbar,.scene-zone) {
+  display:none!important;
+}
+#layout.layout[data-screen^='game-mission-'][data-reader='false']>.main {
+  display:flex!important;visibility:visible!important;justify-self:center;align-self:stretch!important;
+  width:min(1100px,100%);height:100%!important;max-height:100%!important;min-height:0;
+}
+#layout.layout[data-screen^='game-mission-'][data-reader='false'] .vs-head {
+  max-height:none;flex:none;padding:6px 12px;
+}
+#layout.layout[data-screen^='game-mission-'][data-reader='false'] .view-kicker {
+  display:none;
+}
+#layout.layout[data-screen^='game-mission-'][data-reader='false'] #screen-body {
+  font-size:1rem;line-height:1.3;overflow-wrap:anywhere;
+}
+#layout.layout[data-screen^='game-mission-'][data-reader='false'] .panel {
+  min-height:0;max-height:none;
+}
+#layout.layout[data-screen^='game-mission-'][data-reader='false'] .panel .console-head {
+  flex:none;min-height:0;max-height:none;padding:4px 10px;
+}
+#layout.layout[data-screen^='game-mission-'][data-reader='false'] .panel .console-kicker {
+  display:none;
+}
+#layout.layout[data-screen^='game-mission-'][data-reader='false'] .panel .menu {
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-template-rows:repeat(2,minmax(0,1fr))!important;
+}
+#layout.layout[data-screen^='game-mission-'][data-reader='false'] .panel .menu>.act {
+  grid-column:auto!important;min-width:0;min-height:64px;padding:5px 8px;
+}
+#layout.layout[data-screen^='game-mission-'][data-reader='false'] .panel .menu>.act:only-child {
+  grid-column:1/-1!important;
+}
+#layout.layout[data-screen^='game-mission-'][data-reader='false'] .panel .act-text {
+  min-width:0;overflow-wrap:anywhere;
+}
+
+#layout.layout[data-screen^='game-mission-'][data-reader='false'] .vs-head {display:none!important}
+#layout.layout[data-screen^='game-mission-'][data-reader='false'] #screen-body {padding:4px 10px!important;max-height:none!important}
+#layout.layout[data-screen^='game-mission-'][data-reader='false'] .opening-progress {font-size:.875rem;line-height:1.1;margin:0 0 4px}
+#layout.layout[data-screen^='game-mission-'][data-reader='false'] .opening-narrative {font-size:1rem;line-height:1.25;margin:0;max-width:none}
+}
