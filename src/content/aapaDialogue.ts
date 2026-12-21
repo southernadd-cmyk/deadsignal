@@ -109,7 +109,7 @@ export const AAPA_DIALOGUE:Record<string,string[]>={
     "Jo: Alternate selves are not unheard of in our line of work. But a second record is not a second universe.",
     "Readout: Replacement record issued after the first gateway discrepancy. Issuance is verified; its claims are not."
   ],
-  "other.memorial": [],
+  "other.memorial": ["Narrator: The voice belongs to someone who once stood watch aboard the Wayfarer. The recording has survived."],
   "other.exit": [
     "Jo: We can prove who issued a piece of paper. That doesn't give us the right to decide who somebody is."
   ],
@@ -712,6 +712,10 @@ export const AAPA_CHOICE_RESPONSES:Record<string,{next:string;line:string}>={
     "next": "other.entry",
     "line": "Narrator: The Wayfarer arrives at the registry berth."
   },
+  "other.review.3": {"next":"other.memorial","line":"Jo: This was recorded before launch. I’ll play it here, on the cabin speaker."},
+  "other.memorial.1": {"next":"other.exit","line":"Narrator: You put the recording in the crew archive. Only the people aboard can open it."},
+  "other.memorial.2": {"next":"other.exit","line":"Narrator: You add the approved extract to the expedition memorial. The original stays aboard."},
+  "other.memorial.3": {"next":"other.exit","line":"Narrator: The speaker clicks off. You leave the recording where you found it."},
   "other.exit.1": {
     "next": "shores.contact",
     "line": "Narrator: The Wayfarer reaches the second gateway crossing."
