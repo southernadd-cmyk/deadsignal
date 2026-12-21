@@ -356,7 +356,7 @@ export function choose(s: GameState, events: GameEvent[], choiceId: string, rng:
   if ((s.phase as GameState['phase']) === 'combat') {
     // Combat skips the result page. Keep the opening line until resolution replaces it.
     const source = PACK_ENCOUNTERS[enc.id];
-    enc.resultText = source?.pack === 'c01' && source.category === 'combat' ? text : null;
+    enc.resultText = (source?.pack === 'c01' && source.category === 'combat') || source?.pack === 'c06' ? text : null;
     return null;
   }
   if (next) {
