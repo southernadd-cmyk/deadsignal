@@ -119,7 +119,8 @@ export const AAPA_DIALOGUE:Record<string,string[]>={
   ],
   "broken.decision": [
     "Arun: I want to know how I can stop it. Not how somebody else can stop it for me.",
-    "Jo: Then we keep it offline unless those safeguards are in place."
+    "Jo: Try the red switch. See the relay open? I’ll stay here beside you.",
+    "Arun: All right. One test. No memory transfer or identity changes. You may keep the relay timings, nothing else."
   ],
   "broken.revoke": [
     "Arun: Stop. I don't want to continue.",
@@ -448,6 +449,9 @@ export const AAPA_CHOICE_RESPONSES:Record<string,{next:string;line:string}>={
     "next": "broken.end",
     "line": "Narrator: Jo takes the request for independent review."
   },
+  "broken.decision.1": {"next":"broken.revoke","line":"Jo: Arun confirmed the limits and pressed Start himself. His thumb stayed on the red switch."},
+  "broken.revoke.1": {"next":"broken.end","line":"Jo: The trace shows when the relay opened and closed. Nothing from Arun went with it."},
+  "broken.revoke.2": {"next":"broken.end","line":"Jo: The copy is gone. The record still shows when Arun said yes and when he stopped us."},
   "broken.decision.2": {
     "next": "broken.end",
     "line": "Narrator: Arun elects to continue offline."
