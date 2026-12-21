@@ -43,7 +43,7 @@ import { aapaCaptainLog } from '../../content/aapaCaptainLog';
 import { aapaShipHistoryLines } from '../../content/aapaShipHistory';
 import { aapaCharacterMemoryLines } from '../../content/aapaCharacterMemory';
 import { aapaEarlierDecisionLines } from '../../content/aapaConsequences';
-import { aapaMissionLines, aapaCombatAftermath, aapaEndingLines, aapaContractTransition } from '../../content/aapaDialogue';
+import { aapaCombatHandoff, aapaMissionLines, aapaCombatAftermath, aapaEndingLines, aapaContractTransition } from '../../content/aapaDialogue';
 import { AAPA_EPISODES, episodeScene } from '../../engine/episodeGraph';
 import { memorialRecording, availableDirectorChoices, availableOptionalEpisodes, directorTravelChoice } from '../../engine/storyDirector';
 import { narrativeSafeStop } from '../../engine/storyDispatch';
@@ -285,7 +285,7 @@ export const playScreen: ScreenFn = (app) => {
     return withHint(app, done);
   }
   if (v === 'pause') return pauseScreen(app);
-  if(v==='tactical-briefing'&&aapaTacticalBrief(s).length)return tacticalBriefingScreen(app);
+  if(v==='tactical-briefing'&&aapaTacticalBrief(s).length)return tacticalBriefingScreen(app,s);
   if (s.phase === 'combat') return withHint(app, combatScreen(app, session, (a) => act(app, a)));
   if (v === 'ship') return withHint(app, shipScreen(app));
   if(v==='trade-log'&&s.director)return withHint(app,tradeLogScreen(app));
@@ -305,8 +305,10 @@ export const playScreen: ScreenFn = (app) => {
 
 /** The same active combat remains paused for free reading; no projections or
  * actions are run here and the last replay payload remains available on return. */
-function tacticalBriefingScreen(app:App):ScreenView{
- const s=session!.state,lines=aapaTacticalBrief(s),key='mission:tactical-briefing';
+export function tacticalBriefingScreen(app:App,s:GameState):ScreenView{
+ const lines=aapaTacticalBrief(s),key='mission:tactical-briefing';
+ const handoff=aapaCombatHandoff(s);
+ if(handoff)lines.splice(1,0,handoff);
  const i=Math.max(0,Math.min(Number(app.ui[key]??0),lines.length-1));
  const move=(n:number)=>{app.ui[key]=n;app.render();app.announce(lines[n]);};
  const menu:MenuNode[]=[];
@@ -1426,7 +1428,7 @@ function debriefScreen(app: App): ScreenView {
 }
 
 /** Reading and repeating an ending is UI-only; no reducer or save action. */
-function endingTransmissionScreen(app:App,s:GameState,lines:string[]):ScreenView {
+export function endingTransmissionScreen(app:App,s:GameState,lines=aapaEndingLines(s)):ScreenView {
  const key='mission:ending-index';
  const i=Math.max(0,Math.min(Number(app.ui[key]??0),lines.length-1));
  const move=(index:number)=>{app.ui[key]=index;app.render();app.announce(lines[index]);};
