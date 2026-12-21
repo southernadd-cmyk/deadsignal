@@ -4,7 +4,7 @@ import { STORIES, pairKey, TRUST_WORDS } from '../../src/content/stories';
 import { makeCrew } from '../../src/content/crew';
 import { availableStories, storyChoiceProblem, chooseStory } from '../../src/engine/stories';
 import { newGame } from '../../src/engine/game';
-import { aapaMissionLines } from '../../src/content/aapaDialogue';
+import { AAPA_CHOICE_RESPONSES, aapaMissionLines } from '../../src/content/aapaDialogue';
 import { CAMPAIGN_ORDER, ENDING_VARIANTS, CAMPAIGN_DOCK, FINALE_ID } from '../../src/content/campaign';
 import { PACK_CREW } from '../../src/content/crewPack';
 import { PACK_ENCOUNTERS } from '../../src/content/packEncounters';
@@ -298,4 +298,24 @@ for(const [width,height] of [[1280,720],[390,844]]){
       }
     });
   });
+}
+
+for(const [width,height] of [[1280,720],[390,844]]) {
+  for(const choice of ['call.berth.1','call.berth.2','call.berth.3']){
+    test('STORY08i '+choice+' briefing transition at '+width+'x'+height,async({page})=>{
+      await page.setViewportSize({width,height});
+      await loadSave(page,newGame({seed:34,difficulty:'standard',mode:'aapa'}));
+      for(let i=0;i<40 && await page.locator('[data-id="mission-next"]').count();i++){
+        await twoSwitch(page,'mission-next');
+      }
+      await twoSwitch(page,'mission-'+choice);
+      const response=AAPA_CHOICE_RESPONSES[choice];
+      await expect(page.locator('.opening-narrative')).toHaveText(response.line);
+      await auditReader(page,[response.line]);
+      await twoSwitch(page,'mission-next');
+      const next=aapaMissionLines(response.next,[])[0];
+      await expect(page.locator('.opening-narrative')).toHaveText(next);
+      await auditReader(page,[next]);
+    });
+  }
 }
