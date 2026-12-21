@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { AAPA_EPISODES } from '../../src/engine/episodeGraph';
 import { newGame } from '../../src/engine/game';
-import { directorPersistenceProblem, directorChoose, availableDirectorChoices, directorImplementedChoiceIds } from '../../src/engine/storyDirector';
+import { directorEnterOptional, directorPersistenceProblem, directorChoose, availableDirectorChoices, directorImplementedChoiceIds } from '../../src/engine/storyDirector';
 import { AAPA_DIALOGUE, AAPA_CHOICE_RESPONSES, aapaMissionLines } from '../../src/content/aapaDialogue';
 
 test('STORY08i every implemented choice has a response at the authored destination',()=>{
@@ -31,9 +31,7 @@ test('STORY08i every implemented choice has a response at the authored destinati
         .toEqual(AAPA_DIALOGUE[destination]);
     }
   }
-  expect(unavailable.sort()).toEqual([
-    'broken.decision.1','broken.revoke.1','broken.revoke.2',
-  ]);
+  expect(unavailable).toEqual([]);
 });
 
 test('STORY09a only the station survey unlocks the marked bypass',()=>{
@@ -90,5 +88,30 @@ test('STORY09b memorial playback requires a recorded death and honours each spea
       saved.director!.picks.at(-1)!.recordingId='unknown';
       expect(directorPersistenceProblem(saved)).toBeTruthy();
     }
+  }
+});
+
+test('STORY09c withdrawal happens before trace handling and survives either outcome',()=>{
+  const start=newGame({seed:42,difficulty:'story',mode:'aapa'});
+  start.director!.cursor.node='other.exit';
+  const clinic=directorEnterOptional(start,'08');
+  const ready=directorChoose(clinic,'broken.entry.1').state;
+  const offline=structuredClone(ready);
+  offline.ship.systems.medbay.integrity=0;
+  expect(directorChoose(offline,'broken.decision.1').error).toBeTruthy();
+  expect(directorChoose(offline,'broken.decision.2').error).toBeNull();
+  const stopped=directorChoose(ready,'broken.decision.1').state;
+  expect(stopped.director!.picks.at(-1)?.session?.withdrawn).toBe(true);
+  expect(directorPersistenceProblem(stopped)).toBeNull();
+  expect(directorChoose(stopped,'broken.decision.1').error).toBeTruthy();
+  for(const choice of ['broken.revoke.1','broken.revoke.2']){
+    const outcome=directorChoose(stopped,choice);
+    expect(outcome.error).toBeNull();
+    expect(outcome.state.director!.facts.includes('evidence.bounded_test_trace')).toBe(choice==='broken.revoke.1');
+    const returned=directorChoose(outcome.state,'broken.end.1').state;
+    expect(returned.director!.cursor.node).toBe('other.exit');
+    expect(directorPersistenceProblem(returned)).toBeNull();
+    delete returned.director!.picks[1].session;
+    expect(directorPersistenceProblem(returned)).toBeTruthy();
   }
 });
