@@ -87,6 +87,7 @@ export const JOURNAL_EVIDENCE:Record<string,string>={
  'evidence.replacement_issuance':'Non-personal provider receipt recording the replacement transaction date.',
  'evidence.mine_traffic':'Rima’s outbound traffic counts. Memorial names excluded.',
  'evidence.isolation_report':'Signed offline isolation report from Tavi’s archive. Local controller evidence, not a universal explanation.',
+ 'evidence.bounded_test_trace':'Arun stopped the test. Only the permitted relay timings were kept.',
  'evidence.audit_comparison':'Archive timestamps and the signed station audit agree on the sequence of events.',
  'evidence.synthetic_audit':'Isolated scanner comparison supports the sequence, not a universal explanation.',
  'evidence.commercial_comparison':'Archive and permitted commercial trace have matching timestamps and distinct sources.',
