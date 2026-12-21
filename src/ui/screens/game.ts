@@ -43,7 +43,7 @@ import { aapaCaptainLog } from '../../content/aapaCaptainLog';
 import { aapaShipHistoryLines } from '../../content/aapaShipHistory';
 import { aapaCharacterMemoryLines } from '../../content/aapaCharacterMemory';
 import { aapaEarlierDecisionLines } from '../../content/aapaConsequences';
-import { aapaCombatHandoff, aapaMissionLines, aapaCombatAftermath, aapaEndingLines, aapaContractTransition } from '../../content/aapaDialogue';
+import { aapaMissionLines, aapaCombatAftermath, aapaEndingLines, aapaContractTransition } from '../../content/aapaDialogue';
 import { AAPA_EPISODES, episodeScene } from '../../engine/episodeGraph';
 import { memorialRecording, availableDirectorChoices, availableOptionalEpisodes, directorTravelChoice } from '../../engine/storyDirector';
 import { narrativeSafeStop } from '../../engine/storyDispatch';
@@ -307,8 +307,6 @@ export const playScreen: ScreenFn = (app) => {
  * actions are run here and the last replay payload remains available on return. */
 export function tacticalBriefingScreen(app:App,s:GameState):ScreenView{
  const lines=aapaTacticalBrief(s),key='mission:tactical-briefing';
- const handoff=aapaCombatHandoff(s);
- if(handoff)lines.splice(1,0,handoff);
  const i=Math.max(0,Math.min(Number(app.ui[key]??0),lines.length-1));
  const move=(n:number)=>{app.ui[key]=n;app.render();app.announce(lines[n]);};
  const menu:MenuNode[]=[];
