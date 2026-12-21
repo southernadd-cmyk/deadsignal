@@ -3,7 +3,7 @@
 Nineteen completed Story difficulty replays commit all 124 authored choice IDs, up from 118 in the original fourteen runs. Automatic outcomes such as the patrol retreat count as committed choices. These tests use public game actions from launch, without altering saves.
 
 - **Sirens** — Buy and install the Wideband Scanner at the first supply stop. Its decoder must be operational when comparing the signal. The unrelated campaign crew gear remains unchanged.
-- **Shores** — Recruit Elias at the supply dock for eight scrap. He qualifies for the existing diplomacy check while fit for duty. Sana remains at the registry.
+- **Shores** — Recruit Elias at the registry for eight scrap. He qualifies for the existing diplomacy check while fit for duty. Sana remains at the supply dock.
 - **Memorial** — The registry review precedes the patrol. A verified recording can now also be opened from the personal report after a later loss. Playback returns to the personal report after one decision. The expedition can end without playback. The test route restores life support and treats Ivo after the battle. Nia's death is recorded by the normal upkeep rules.
 
 ## Verification
