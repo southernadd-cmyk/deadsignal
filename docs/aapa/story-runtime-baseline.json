@@ -687,12 +687,23 @@
       "scene": "other.memorial",
       "next": "other.exit",
       "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "broken.decision.1": {
+      "scene": "broken.decision",
+      "next": "broken.revoke",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "broken.revoke.1": {
+      "scene": "broken.revoke",
+      "next": "broken.end",
+      "sourceMatch": "adapted-or-needs-editorial-review"
+    },
+    "broken.revoke.2": {
+      "scene": "broken.revoke",
+      "next": "broken.end",
+      "sourceMatch": "adapted-or-needs-editorial-review"
     }
   },
-  "unmappedChoices": {
-    "broken.decision.1": "unimplemented-adapter",
-    "broken.revoke.1": "unimplemented-adapter",
-    "broken.revoke.2": "unimplemented-adapter"
-  },
-  "revision": "STORY09b: verified memorial playback and custody choices"
+  "unmappedChoices": {},
+  "revision": "STORY09c: all authored choices mapped"
 }
