@@ -4,7 +4,8 @@ import { STORIES, pairKey, TRUST_WORDS } from '../../src/content/stories';
 import { makeCrew } from '../../src/content/crew';
 import { availableStories, storyChoiceProblem, chooseStory } from '../../src/engine/stories';
 import { newGame } from '../../src/engine/game';
-import { ENDING_VARIANTS, CAMPAIGN_DOCK, FINALE_ID } from '../../src/content/campaign';
+import { aapaMissionLines } from '../../src/content/aapaDialogue';
+import { CAMPAIGN_ORDER, ENDING_VARIANTS, CAMPAIGN_DOCK, FINALE_ID } from '../../src/content/campaign';
 import { PACK_CREW } from '../../src/content/crewPack';
 import { PACK_ENCOUNTERS } from '../../src/content/packEncounters';
 import { choose, startEncounter, visibleChoices, choiceProblem } from '../../src/engine/encounter';
@@ -234,5 +235,67 @@ for(const [width,height] of [[1280,720],[390,844]]) {
         await auditReader(page,[progress.result!,...trustLine()]);
       });
     }
+  });
+}
+
+const chapters=Object.values(PACK_ENCOUNTERS).filter(e=>e.pack==='c06');
+for(const [width,height] of [[1280,720],[390,844]]){
+  test.describe('STORY08h '+width+'x'+height,()=>{
+    test.use({viewport:{width,height}});
+    for(const chapter of chapters) test('campaign '+chapter.id,async({page})=>{
+      expect(chapters).toHaveLength(11);
+      const s=campaignFixture(), rng=new Rng(1);
+      const [,sector,node]=chapter.id.split('_');
+      s.sectorId=CAMPAIGN_ORDER[Number(sector.slice(1))-1];
+      s.nodeId=s.sectorId+':'+node;
+      if(!s.visited.includes(s.nodeId)){
+        s.visited.push(s.nodeId);
+        s.stats.route.push(s.nodeId);
+      }
+      startEncounter(s,[],chapter.id,rng);
+      await loadSave(page,s);
+      await auditReader(page,[chapter.scenes[chapter.start].text]);
+      if(node==='gate'){
+        await twoSwitch(page,'ch-fight');
+        await twoSwitch(page,'confirm-ok');
+        expect(choose(s,[],'fight',rng)).toBeNull();
+        expect(s.phase).toBe('combat');
+        const line=chapter.scenes[chapter.start].choices.find(c=>c.id==='fight')!.result!;
+        expect(line.length).toBeGreaterThan(0);
+        await expect(page.locator('.combat-story-handoff')).toContainText(line);
+        await auditReader(page,[line]);
+        await twoSwitch(page,'c-plan');
+        await twoSwitch(page,'c-repeat-handoff');
+      }
+    });
+
+    for(const index of [0,1]) test('sector crossing '+(index+1),async({page})=>{
+      const s=campaignFixture();
+      s.sectorId=CAMPAIGN_ORDER[index];
+      s.nodeId=s.sectorId+':exit';
+      s.visited.push(s.nodeId);
+      s.stats.route.push(s.nodeId);
+      startEncounter(s,[],'c06_s'+(index+1)+'_exit',new Rng(1));
+      s.encounter!.done=true;
+      s.phase='bridge';
+      await loadSave(page,s);
+      await twoSwitch(page,'br-next');
+      const arrival=PACK_ENCOUNTERS['c06_s'+(index+2)+'_arrival'];
+      await expect(page.locator('#screen-title')).toHaveText(arrival.title);
+      await auditReader(page,[arrival.scenes[arrival.start].text]);
+    });
+
+    test('opening mission transmissions',async({page})=>{
+      const s=newGame({seed:34,difficulty:'standard',mode:'aapa'});
+      const d=s.director!;
+      const lines=aapaMissionLines(d.cursor.node,d.picks);
+      expect(lines.length).toBeGreaterThan(0);
+      await loadSave(page,s);
+      for(const [i,line] of lines.entries()){
+        if(i) await twoSwitch(page,'mission-next');
+        await expect(page.locator('.opening-narrative')).toHaveText(line);
+        await auditReader(page,[line]);
+      }
+    });
   });
 }
