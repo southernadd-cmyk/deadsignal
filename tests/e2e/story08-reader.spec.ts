@@ -1,3 +1,4 @@
+import { AAPA_DIALOGUE, AAPA_CHOICE_RESPONSES } from '../../src/content/aapaDialogue';
 import { expect, test, type Page } from '@playwright/test';
 import { newGame } from '../../src/engine/game';
 import { choose, startEncounter } from '../../src/engine/encounter';
@@ -22,7 +23,7 @@ async function loadSave(page: Page, s: GameState) {
 }
 
 
-test('STORY08 combat reader and CONTENT01 pagination', async ({ page }) => {
+test('STORY08 combat reader, CONTENT01 and AAPA pagination', async ({ page }) => {
   test.setTimeout(90000);
   const s = newGame({seed: 5, difficulty: 'story', mode: 'campaign'});
   const rng = new Rng(1);
@@ -42,6 +43,10 @@ test('STORY08 combat reader and CONTENT01 pagination', async ({ page }) => {
     }
   }
   expect(passages.length).toBeGreaterThanOrEqual(585);
+  // Exercise every static AAPA transmission, including the specialist combat
+  // and ending handoffs. Scene routing is checked independently.
+  passages.push(...Object.values(AAPA_DIALOGUE).flat(),
+    ...Object.values(AAPA_CHOICE_RESPONSES).map(response=>response.line));
   for (const [width,height] of [[1280,720],[390,844]]) {
     await page.setViewportSize({width,height});
     await page.waitForTimeout(350);
