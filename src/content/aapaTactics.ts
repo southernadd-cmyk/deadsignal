@@ -4,6 +4,7 @@ import {CP_PER_ROUND,cpUsed,isAdaptive,orderLabel} from '../engine/combat';
 import {allHazards,shieldCap} from '../engine/core';
 import {ENEMIES} from './enemies';
 import {AAPA_ROUTE} from './aapaRoute';
+import {aapaCombatHandoff} from './aapaDialogue';
 
 /** Only the active director-bound patrol qualifies. No other battle can inherit
  * this scene’s narrative, even if it happens to use the same enemy definition. */
@@ -31,7 +32,8 @@ export function aapaTacticalCue(s:GameState):string|undefined{
 export function aapaTacticalBrief(s:GameState):string[]{
  const cue=aapaTacticalCue(s);if(!cue)return [];
  const c=s.combat!,e=c.enemy,sh=s.ship,def=ENEMIES[e.defId];
- const lines=[cue,
+ const handoff=aapaCombatHandoff(s);
+ const lines=[cue,...(handoff?[handoff]:[]),
   'The custody dispute remains unresolved. The patrol’s condition does not establish the courier’s safety.',
   e.name+': hull '+e.hull+' of '+e.hullMax+', shields '+e.shield+' of '+e.shieldMax+'.',
   'Wayfarer: hull '+sh.hull+' of '+sh.hullMax+', shields '+sh.shield+' of '+shieldCap(s)+', oxygen '+sh.oxygen+' of '+sh.oxygenMax+'.'];
