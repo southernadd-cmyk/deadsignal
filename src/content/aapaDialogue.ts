@@ -11,6 +11,8 @@ export const AAPA_DIALOGUE:Record<string,string[]>={
   ],
   "call.depart": [
     "Narrator: Neptune dwindles behind the stern. Beyond its blue curve, the familiar Solar System gives way to the frontier.",
+    "Narrator: A dockhand taps twice on the inspection window. You tap back. The last pair of gloves on the other side of the glass slips out of sight.",
+    "Bell: That distress call is still coming in. Same reference as your orders, right down to the check digit. Keep your copy. I’ll keep mine.",
     "Bell: Find out why those gates stopped talking. Local radio still works. Until we know what happened, nobody is authorising a restart."
   ],
   "ferryman.contact": [
@@ -22,6 +24,8 @@ export const AAPA_DIALOGUE:Record<string,string[]>={
   "ferryman.passenger": [
     "Narrator: Asha unfolds a creased manifest. Her name is written in ink. The electronic register has no matching entry.",
     "Asha: The door wouldn’t open when I put my hand on the reader. The others had to pull it open from inside.",
+    "Asha: I was the one who taught them how to release that door. I did the safety demonstration before we left.",
+    "Narrator: She turns the manifest over. On the back, in the same blue ink, someone has drawn the latch.",
     "Asha: I kept this because my mother used to say a paper ticket couldn't forget where you were going."
   ],
   "ferryman.tug": [
@@ -46,6 +50,8 @@ export const AAPA_DIALOGUE:Record<string,string[]>={
     "Ren: Five ships, Captain. I sold it to the first one new. The rest of us have been taking very good care of it."
   ],
   "golden.contract": [
+    "Narrator: Ren lays two copies of the agreement on the counter. A strip of yellow tape marks the end of the diagnostic terms.",
+    "Ren: If a scanner fails, I want the fault report. Who gets to open a connection to the operator? That’s a separate signature.",
     "Jo: We evacuated Earth to save people. Not to give someone a licence to operate them.",
     "Ren: Then keep the permissions narrow. I'll put the exclusions in writing."
   ],
@@ -67,6 +73,8 @@ export const AAPA_DIALOGUE:Record<string,string[]>={
   ],
   "lotus.witness": [
     "Patient: I came all this way for somebody. I wish I could tell you more.",
+    "Patient: If I tell them I recognise the writing, will they put down that I remember him?",
+    "Jo: I can write down your exact words. You can read them back before anyone else sees them.",
     "Jo: Only if you want to. You don't owe the investigation an answer."
   ],
   "lotus.end": [
@@ -77,6 +85,8 @@ export const AAPA_DIALOGUE:Record<string,string[]>={
   ],
   "gift.offer": [
     "Ren: Two parts, two scrap. I can offer that price if we have first refusal on the relevant technical data.",
+    "Ren: Say you find a fault in a relay. Under the discount, we get the first chance to take the technical report. You’d have to come back to us.",
+    "Narrator: Ren slides the fuel and provisions invoice to your side of the counter. That bill stays the same either way.",
     "Ren: Or pay the ordinary price and owe us nothing. I'm a broker, Captain, not a charity."
   ],
   "gift.delivery": [
@@ -98,6 +108,8 @@ export const AAPA_DIALOGUE:Record<string,string[]>={
   ],
   "labyrinth.audit": [
     "Edda: My shift book says who clocked in. The machine says when it deleted them. Compare those dates.",
+    "Narrator: Edda covers the names with her sleeve. The last shift began at six. At six fourteen, the system removed the workers from the register.",
+    "Edda: Here’s the first complaint, just after seven. That’s when somebody found a pencil. I couldn’t tell you when the trouble started.",
     "Readout: Recorded removals precede documented recognition complaints. The direction of causation requires further investigation."
   ],
   "labyrinth.exit": [
@@ -106,6 +118,8 @@ export const AAPA_DIALOGUE:Record<string,string[]>={
   ],
   "other.entry": [
     "Jo: Two records, one person. The commercial version is newer. The registry copy disagrees with it.",
+    "Narrator: The clerk sets out two signature pads. The person at the counter puts both hands in their pockets.",
+    "Registry clerk: If I mark one as a duplicate, that’s the copy the next office will throw away. I need to know which one you want me to keep.",
     "Jo: Before we ask which record is right, we ought to ask what the person wants."
   ],
   "other.review": [
@@ -118,6 +132,8 @@ export const AAPA_DIALOGUE:Record<string,string[]>={
   ],
   "broken.entry": [
     "Arun Dey: They told me the interface would take readings. Now they want permission to do something remotely.",
+    "Arun Dey: The first time I came in, they asked me to lift my hand and watched the meter.",
+    "Arun Dey: This time I asked what I had to do. The technician said, “Just let us move it.”",
     "Jo: Measurement is not intervention. We haven't authorised a connection."
   ],
   "broken.decision": [
@@ -141,6 +157,8 @@ export const AAPA_DIALOGUE:Record<string,string[]>={
   ],
   "mine.trade": [
     "Rima: Our first evacuees brought names with them. We carved copies here because a broken terminal can't erase stone.",
+    "Rima: My dad brought a rubbing of the wall home once. My sister found a spelling mistake in our own name.",
+    "Rima: You can still see where he cut the missing letter into the stone. He went out there with a lamp after his shift.",
     "Rima: Ships can carry more than ore. If the gateways stay dark, perhaps we can carry letters too."
   ],
   "mine.end": [
@@ -155,6 +173,9 @@ export const AAPA_DIALOGUE:Record<string,string[]>={
   ],
   "shores.hearing": [
     "Deren Holt: I'll hear your evidence. I'm not promising to accept your conclusion.",
+    "Deren Holt: I need the maintenance record. Who took it out of the station, who handled it, who signed for it here.",
+    "Mei Asan: Then ask for that. Your boarding form asks for every passenger’s name and where they’re going.",
+    "Narrator: For several seconds the only sound on the channel is Holt turning pages.",
     "Mei Asan: That's more than the gateway ever gave us."
   ],
   "shores.combat": [],
@@ -179,10 +200,14 @@ export const AAPA_DIALOGUE:Record<string,string[]>={
   ],
   "vault.dispatch": [
     "Tavi: Every available inspection ship had a provisional assignment. Yours was selected later. The acknowledgement system reused the old reference.",
+    "Narrator: Tavi lays a ruler across the ledger. There’s the Wayfarer, already printed on the sheet. Beside the name are two columns, “Proposed” and “Accepted”.",
+    "Tavi: Put your finger on the time in the first column. Now look at the acknowledgement. That’s the time it copied.",
     "Readout: The dated ledger explains the apparently premature dispatch. No evidence of precognition."
   ],
   "vault.liability": [
     "Tavi: Look at the injury claims. When the names were removed, the unresolved cases fell off the supervisors' reports.",
+    "Tavi: Here’s a claim for a crushed hand. Same incident number on both sheets. On the second sheet, the box for the injured worker is empty.",
+    "Tavi: The supervisor signed off on a month with no outstanding injuries.",
     "Readout: Two operators issued dated removal instructions. Their involvement does not establish the cause of every missing entry."
   ],
   "vault.copy": [
@@ -207,6 +232,8 @@ export const AAPA_DIALOGUE:Record<string,string[]>={
     "Readout: Origin unknown. Historical EAD records describe unusual signals encountered in Terzan 2. Similarity is not identification."
   ],
   "sirens.interpret": [
+    "Senka: Suppose I give you two readings. “Open the gate” and “the gate is open”. Listen to how little has to change.",
+    "Senka: I used to work the night desk at that station. If you send the first version, somebody on that shift will reach for the switch.",
     "Senka: A pattern isn't necessarily a message. A message isn't necessarily an instruction. Remember that before you transmit your conclusion."
   ],
   "sirens.end": [
@@ -224,6 +251,8 @@ export const AAPA_DIALOGUE:Record<string,string[]>={
   ],
   "finale.aid": [
     "Narrator: Beyond the silent gateways, settlements still need provisions, medicine and news.",
+    "Narrator: A clinic has sent the dimensions of its medicine chest. Someone has pencilled in another eight centimetres for the handles.",
+    "Narrator: The reply box asks for the name of a ship and the name of someone who will meet it.",
     "Readout: A supply route requires voluntary carrier and recipient commitments. An offer alone is not a delivery."
   ],
   "finale.decision": [
@@ -235,10 +264,14 @@ export const AAPA_DIALOGUE:Record<string,string[]>={
   ],
   "finale.shutdown": [
     "LANTERN: Some records exist only inside this subsystem. They will be lost if it is disabled.",
+    "Narrator: The confirmation window counts the files that have no second copy. The counter is still ticking when the confirmation key lights up.",
+    "LANTERN: You may cancel here. I can keep the links isolated while you decide.",
     "LANTERN: Please confirm only if you accept that consequence."
   ],
   "return.report": [
     "Bell: Wayfarer, we're receiving you. Tell us what you established. Leave the uncertainties in the report.",
+    "Bell: I’ve still got the copy I promised you. There’s a coffee ring round the time of receipt.",
+    "Bell: They offered to print me a clean one. I said if somebody asks which copy was on my desk that morning, I want to be able to show them.",
     "Bell: We've had enough of records that pretend to know everything."
   ],
   "return.personal": [
