@@ -617,6 +617,7 @@ export class App {
     // At phone width or very short viewports, the gameplay action keys occupy
     // their own screen. The 3D stage stays available through the reader station.
     if (view.id === 'crew-talk' || view.id.startsWith('game-story-')) return 'log';
+    if (view.id.startsWith('game-mission-') && window.innerWidth > 600 && window.innerHeight <= 560) return 'log';
     if (window.innerHeight <= 560) return 'actions';
     // A real redesigned cockpit keeps the ship view and the choice keys
     // simultaneously visible on phones. Reading opens a separate report page.
