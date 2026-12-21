@@ -504,6 +504,7 @@ export class App {
     this.els.title.textContent = this.displayMode === 'status' ? 'Ship resources and condition' : view.title;
     this.root.dataset.screen = view.id;
     this.els.layout.dataset.screen = view.id;
+    this.els.layout.dataset.transmission=String(view.id.startsWith('game-mission-') || view.id==='game-tactical-briefing' || (view.id==='game-debrief' && view.menuTitle==='Ending transmission'));
     this.els.layout.dataset.display = this.displayMode;
     this.els.layout.dataset.reader = String(this.readerActive);
     document.title = view.title === 'DEAD SIGNAL' ? 'DEAD SIGNAL' : `${view.title} — DEAD SIGNAL`;
@@ -617,7 +618,7 @@ export class App {
     // At phone width or very short viewports, the gameplay action keys occupy
     // their own screen. The 3D stage stays available through the reader station.
     if (view.id === 'crew-talk' || view.id.startsWith('game-story-')) return 'log';
-    if (view.id.startsWith('game-mission-') && window.innerWidth > 600 && window.innerHeight <= 560) return 'log';
+    if ((view.id.startsWith('game-mission-') || view.id==='game-tactical-briefing' || (view.id==='game-debrief' && view.menuTitle==='Ending transmission')) && window.innerWidth > 600 && window.innerHeight <= 560) return 'log';
     if (window.innerHeight <= 560) return 'actions';
     // A real redesigned cockpit keeps the ship view and the choice keys
     // simultaneously visible on phones. Reading opens a separate report page.
