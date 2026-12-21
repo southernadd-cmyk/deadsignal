@@ -39,7 +39,7 @@ export const AAPA_DIALOGUE:Record<string,string[]>={
     "Ren: Five scrap for the scanner. Nothing in that purchase authorises a neural connection. Read the service agreement separately."
   ],
   "golden.install": [
-    "Readout: Diagnostic hardware received. The scanner requires a compatible utility slot and working ship systems.",
+    "Readout: Diagnostic hardware received. Its signal decoder works only while the Wideband Scanner is installed and powered.",
     "Narrator: Someone has scratched a tally into the casing beside the socket. Four short strokes and a fifth across them.",
     "Ren: Five ships, Captain. I sold it to the first one new. The rest of us have been taking very good care of it."
   ],
@@ -751,6 +751,8 @@ export function aapaMissionLines(sceneId:string,picks:readonly {choice:string;sc
   if(response?.next==='@resume'){
     // No inferred destination for legacy saves; the actual reducer must have consumed a resume cursor.
     if(last?.resumeTo===sceneId&&last.scene===last.choice.slice(0,last.choice.lastIndexOf('.')))lines.unshift(response.line);
+  }else if(sceneId==='return.personal'&&last?.scene==='other.memorial'&&picks.at(-3)?.scene==='return.report'&&response){
+    lines.unshift(response.line);
   }else if(response?.next===sceneId)lines.unshift(response.line);
   return lines;
 }
