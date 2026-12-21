@@ -76,9 +76,10 @@ export const DOCK_RECRUIT = 'sana';
 /**
  * Who can be hired at this dock: Sana at Lantern Yard (the slice), Rafi at campaign docks
  * (CONTENT02's "maintenance tender at a supply dock", same 8-scrap price). Sana joins the
- * campaign through her CONTENT01 rescue instead.
+ * campaign through her CONTENT01 rescue instead. AAPA offers Elias at the supply dock and Sana at the registry.
  */
 export function dockRecruit(s: GameState): string {
+  if(s.sectorId==='aapa_corridor'&&s.nodeId==='aapa:supply')return 'elias';
   return s.campaign ? 'rafi' : DOCK_RECRUIT;
 }
 export const TOW = { fuel: 2, scrap: 4 };
