@@ -89,7 +89,7 @@ const adapters:Record<string,Adapter>={
   'vault.copy.2':{needsFacts:['evidence.isolation_report'],facts:['custody.wayfarer','evidence.technical_copy'],preview:'Keep a permitted technical copy aboard, excluding personal testimony.',result:'The crew records the report’s provenance and restricted contents.'},
   'vault.gift.1':{needsFacts:['gift.accepted','evidence.technical_copy'],facts:['gift.fulfilled'],preview:'Share a permitted non-personal technical copy only.',result:'Ren acknowledges fulfilment of the technical-data agreement.'},
   'vault.gift.4':{needsFacts:['gift.accepted'],facts:['gift.pending_review'],preview:'Explain that no permitted trace is available; retain unresolved obligation.',result:'Ren records the matter for later review.'},
-  'sirens.signal.1':{requires:[{kind:'module',id:'signal_decoder'}],facts:['evidence.sirens_pattern'],preview:'Compare the modulation using a functioning installed Signal Decoder.',result:'The decoder identifies a repeating structure, not a verified translation.'},
+  'sirens.signal.1':{requires:[{kind:'module',id:'wideband_scanner'}],facts:['evidence.sirens_pattern'],preview:'Compare the modulation using a working Wideband Scanner’s signal decoder.',result:'The decoder identifies a repeating structure, not a verified translation.'},
   'sirens.interpret.2':{facts:['sirens.second_review'],preview:'Request a second independent interpretation without treating the signal as instruction.',result:'Senka sends a request for independent review. No conclusion yet.'},
   'finale.approach.2':{facts:['console.acknowledged'],preview:'Record acknowledgement over the unaffected channel; no restart.',result:'The review request is acknowledged outside the index.'},
   'return.report.1':{needsFacts:['evidence.isolation_report'],facts:['report.technical'],preview:'Send the permitted isolation report and actual resolution only.',result:'Bell acknowledges the technical report.'},
@@ -223,7 +223,13 @@ const optionalWindows:Record<string,readonly string[]>={
 export function availableDirectorChoices(s:GameState):{id:string;label:string;preview:string}[]{
   const d=s.director;
   if(!d||d.pendingTravel||!narrativeSafeStop(s))return [];
-  return episodeScene(pack,d.cursor.node).choices.flatMap(c=>{
+  const choices=episodeScene(pack,d.cursor.node).choices;
+  // The patrol occurs after the registry. Reopen only the recording choice
+  // at the personal report, never the registry's identity decisions.
+  const replay=d.cursor.node==='return.personal'&&d.picks.at(-1)?.scene==='return.report'&&
+    !d.picks.some(p=>memorialChoice(p.choice))&&memorialRecording(s);
+  const extra=replay?episodeScene(pack,'other.review').choices.filter(c=>c.id==='other.review.3'):[];
+  return [...extra,...choices].flatMap(c=>{
     const a=Object.hasOwn(adapters,c.id)?adapters[c.id]:undefined;
     if(!a||!predicatesMet(s,a.requires??[])||!(a.needsFacts??[]).every(f=>d.facts.includes(f)))return [];
     if((a.anyFacts||a.anyRequires)&&!(a.anyFacts??[]).some(f=>d.facts.includes(f))&&!(a.anyRequires??[]).some(p=>predicateMet(s,p)))return [];
@@ -260,9 +266,12 @@ export function availableOptionalEpisodes(s:GameState):string[]{
 export function directorChoose(s:GameState,id:string):{state:GameState;result:string|null;error:string|null}{
  if(!availableDirectorChoices(s).some(c=>c.id===id))return {state:s,result:null,error:'Narrative choice unavailable.'};
  const next=structuredClone(s),d=next.director!,a=adapters[id];
- const scene=d.cursor.node,resume=d.cursor.resume;
+ const lateReview=id==='other.review.3'&&d.cursor.node==='return.personal';
+ const lateExit=d.cursor.node==='other.memorial'&&d.picks.at(-2)?.scene==='return.report';
+ const scene=lateReview?'other.review':d.cursor.node,resume=d.cursor.resume;
  const ending=a.console==='finish'?directorEnding(d):undefined;
- d.cursor=advanceEpisode(pack,d.cursor,id,()=>true,ending);
+ d.cursor=advanceEpisode(pack,{...d.cursor,node:scene},id,()=>true,ending);
+ if(lateExit)d.cursor.node='return.personal';
  if(a.combat){
   next.encounter=null;
   const rng=new Rng(next.rngState);
