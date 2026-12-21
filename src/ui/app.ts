@@ -337,7 +337,8 @@ export class App {
     // Match the stacked CONTENT01 layout. Keep compact and large-text fallbacks.
     const portraitPack = view.id.startsWith('game-enc-c01_') && this.settings.textSize < 26 &&
       window.matchMedia('(max-width:600px) and (min-height:760px) and (orientation:portrait)').matches;
-    const wideText = view.id.startsWith('game-mission-') && this.settings.textSize >= 26 && window.innerWidth >= 900 && window.innerHeight >= 561;
+    // With graphics off the theatre already expands the script across both columns.
+    const wideText = this.settings.graphicsEnabled && view.id.startsWith('game-mission-') && this.settings.textSize >= 26 && window.innerWidth >= 900 && window.innerHeight >= 561;
     const use = !wideText && !!view.theatre && !this.readerActive && (portraitPack || (window.innerWidth >= 1101 && window.innerHeight >= 561) || (!!view.theatre.cinematic && this.settings.graphicsEnabled && window.innerWidth >= 900 && window.innerHeight >= 700));
     if (!this.legacyLayout || !this.stageElement) return false;
     if (use && !this.theatreLayout) this.theatreLayout = createEncounterTheatre();
@@ -505,7 +506,7 @@ export class App {
     this.els.title.textContent = this.displayMode === 'status' ? 'Ship resources and condition' : view.title;
     this.root.dataset.screen = view.id;
     this.els.layout.dataset.screen = view.id;
-    this.els.layout.dataset.transmission=String(view.id.startsWith('game-mission-') || view.id==='game-tactical-briefing' || (view.id==='game-debrief' && view.menuTitle==='Ending transmission'));
+    this.els.layout.dataset.transmission=String(!theatre && (view.id.startsWith('game-mission-') || view.id==='game-tactical-briefing' || (view.id==='game-debrief' && view.menuTitle==='Ending transmission')));
     this.els.layout.dataset.display = this.displayMode;
     this.els.layout.dataset.reader = String(this.readerActive);
     document.title = view.title === 'DEAD SIGNAL' ? 'DEAD SIGNAL' : `${view.title} — DEAD SIGNAL`;
