@@ -334,7 +334,7 @@ export const AAPA_CHOICE_RESPONSES:Record<string,{next:string;line:string}>={
   },
   "golden.offer.3": {
     "next": "golden.contract",
-    "line": "Ren: Then take the public maintenance bulletin. It will take longer, but it is yours."
+    "line": "Ren: Then take the public maintenance bulletin. It will take longer, but it is yours. There’s a survey of the Labyrinth folded inside. Follow the blue pencil marks."
   },
   "golden.install.1": {
     "next": "golden.contract",
@@ -403,6 +403,10 @@ export const AAPA_CHOICE_RESPONSES:Record<string,{next:string;line:string}>={
   "labyrinth.entry.2": {
     "next": "labyrinth.workers",
     "line": "Narrator: The crew tests the junction against physical reference marks."
+  },
+  "labyrinth.entry.3": {
+    "next": "labyrinth.workers",
+    "line": "Narrator: The blue line on Ren’s survey ends at a blank wall. You brush away the dust and find a recessed handle. Four people on the other side help you pull."
   },
   "labyrinth.entry.4": {
     "next": "labyrinth.workers",

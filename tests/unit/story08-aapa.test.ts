@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import { AAPA_EPISODES } from '../../src/engine/episodeGraph';
-import { directorImplementedChoiceIds } from '../../src/engine/storyDirector';
+import { newGame } from '../../src/engine/game';
+import { directorChoose, availableDirectorChoices, directorImplementedChoiceIds } from '../../src/engine/storyDirector';
 import { AAPA_DIALOGUE, AAPA_CHOICE_RESPONSES, aapaMissionLines } from '../../src/content/aapaDialogue';
 
 test('STORY08i every implemented choice has a response at the authored destination',()=>{
@@ -31,7 +32,29 @@ test('STORY08i every implemented choice has a response at the authored destinati
     }
   }
   expect(unavailable.sort()).toEqual([
-    'broken.decision.1','broken.revoke.1','broken.revoke.2','labyrinth.entry.3',
+    'broken.decision.1','broken.revoke.1','broken.revoke.2',
     'other.memorial.1','other.memorial.2','other.memorial.3','other.review.3',
   ]);
+});
+
+test('STORY09a only the station survey unlocks the marked bypass',()=>{
+  const s=newGame({seed:34,difficulty:'standard',mode:'aapa'});
+  s.director!.cursor.node='labyrinth.entry';
+  s.director!.facts=['evidence.public_bulletin','evidence.broker_trace'];
+  expect(directorChoose(s,'labyrinth.entry.3').error).toBeTruthy();
+  expect(availableDirectorChoices(s).map(c=>c.id)).toContain('labyrinth.entry.4');
+
+  const before=newGame({seed:34,difficulty:'standard',mode:'aapa'});
+  before.director!.cursor.node='golden.offer';
+  const acquired=directorChoose(before,'golden.offer.3');
+  expect(acquired.error).toBeNull();
+  expect(acquired.state.director!.facts).toContain('labyrinth.station_survey');
+  // Isolate the route guard from travel and upkeep.
+  acquired.state.director!.cursor.node='labyrinth.entry';
+  const bypass=directorChoose(acquired.state,'labyrinth.entry.3');
+  expect(bypass.error).toBeNull();
+  expect(bypass.state.inventory).toEqual(before.inventory);
+  const d=bypass.state.director!;
+  expect(d.cursor.node).toBe('labyrinth.workers');
+  expect(aapaMissionLines(d.cursor.node,d.picks)[0]).toBe(bypass.result);
 });
