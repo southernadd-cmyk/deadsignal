@@ -88,7 +88,7 @@ describe('STORY03 BASE AAPA narrative mapping regression',()=>{
   }
   it('keeps unsupported choices explicitly unavailable, even at their source scenes',()=>{
     const excluded=Object.entries(baseline.unmappedChoices);
-    expect(excluded).toHaveLength(7);
+    expect(excluded).toHaveLength(3);
     for(const [id,reason] of excluded){
       expect(reason).toBe('unimplemented-adapter');
       const def=byId.get(id)!;
