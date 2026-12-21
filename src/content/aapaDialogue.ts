@@ -3,6 +3,7 @@ import { directorEnding } from '../engine/storyDirector';
 /** Original adaptation dialogue. Historical context and sources: docs/aapa/STORY_POLISH_SOURCES.md. */
 export const AAPA_DIALOGUE:Record<string,string[]>={
   "call.berth": [
+    "Narrator: The docking collar withdraws, then stops halfway. A signal has interrupted the departure checklist.",
     "Narrator: Orbital Area-11, Neptune. 2052. Eleven years after the evacuation of Earth.",
     "Bell: Captain, I need the Wayfarer on an inspection run. Three civilian gateways have gone silent. Their supply ships are waiting.",
     "Readout: Incoming distress call. The dispatch reference belongs to the Wayfarer. Its timestamp precedes acceptance of this mission.",
@@ -13,7 +14,7 @@ export const AAPA_DIALOGUE:Record<string,string[]>={
     "Bell: Find out why those gates stopped talking. Local radio still works. Until we know what happened, nobody is authorising a restart."
   ],
   "ferryman.contact": [
-    "Narrator: A courier tumbles beside the first gateway. Its cabin lights flicker against the black.",
+    "Narrator: A small courier turns slowly beside a silent gateway. Its running lights flash in a pattern that does not match its automatic distress call.",
     "Courier voice: Please listen. My register says six. There are seven people in here. I've counted them twice.",
     "Readout: Cabin pressure falling. An independent tug is answering on the emergency frequency.",
     "Courier voice: I don't care what the computer says. I'm not leaving anyone behind."
@@ -30,6 +31,7 @@ export const AAPA_DIALOGUE:Record<string,string[]>={
     "Tug pilot: There you are. Keep doing that for me."
   ],
   "ferryman.report": [
+    "Readout: The gateway refuses to authenticate the courier's passenger count. The original distress recording remains available.",
     "Readout: Gateway authentication rejected. Passenger count disputed.",
     "Bell: Preserve that transmission. If this were an ordinary clerical error, the emergency channel would not be arguing with a distress call."
   ],
@@ -53,6 +55,7 @@ export const AAPA_DIALOGUE:Record<string,string[]>={
     "Bell: I used to paint that wheel every spring. For eleven months of the year I wondered why we bothered."
   ],
   "lotus.clinic": [
+    "Readout: The patient can decline examination at any point.",
     "Jo: She arrived yesterday asking for her brother. This morning she asked why she was here.",
     "Patient: This is his handwriting, isn't it? I know every curve of it. I just don't know him.",
     "Jo: We have records of Lethe cases where reminders weren't enough. I won't pretend that tells us what's happening here.",
