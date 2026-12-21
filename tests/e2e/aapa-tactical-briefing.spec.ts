@@ -1,4 +1,5 @@
 import {expect,test} from '@playwright/test';
+import {AAPA_CHOICE_RESPONSES} from '../../src/content/aapaDialogue';
 import {tacticalFight,tacticalRoundTwo} from '../fixtures/aapaTactics';
 import {step} from '../fixtures/aapaResume';
 import {aapaTacticalBrief,aapaTacticalCue} from '../../src/content/aapaTactics';
@@ -12,6 +13,11 @@ for(const mode of ['one','two'] as const){
   const start=mode==='one'?tacticalRoundTwo():tacticalFight();
   const planned=step(start,{type:'QUEUE',order:{kind:'brace'}});
   const lines=aapaTacticalBrief(planned);
+  const patrol=AAPA_CHOICE_RESPONSES['shores.contact.3'].line;
+  const firstRound=planned.combat!.round===1;
+  expect(lines.filter(line=>line===patrol)).toHaveLength(firstRound?1:0);
+  if(firstRound)expect(lines[1]).toBe(patrol);
+  expect(lines[firstRound?2:1]).toContain('The custody dispute remains unresolved.');
   await page.setViewportSize(mode==='one'?{width:1440,height:900}:{width:1024,height:768});
   await seedSettings(page,{inputMode:mode,graphicsEnabled:false,textSize:mode==='two'?26:18,speechEnabled:true,holdScanForSpeech:false,scanIntervalMs:500,firstDwellMs:500});
   await page.addInitScript(({key,save})=>{
