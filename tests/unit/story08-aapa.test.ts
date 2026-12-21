@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { AAPA_EPISODES } from '../../src/engine/episodeGraph';
 import { newGame } from '../../src/engine/game';
-import { directorChoose, availableDirectorChoices, directorImplementedChoiceIds } from '../../src/engine/storyDirector';
+import { directorPersistenceProblem, directorChoose, availableDirectorChoices, directorImplementedChoiceIds } from '../../src/engine/storyDirector';
 import { AAPA_DIALOGUE, AAPA_CHOICE_RESPONSES, aapaMissionLines } from '../../src/content/aapaDialogue';
 
 test('STORY08i every implemented choice has a response at the authored destination',()=>{
@@ -13,8 +13,8 @@ test('STORY08i every implemented choice has a response at the authored destinati
   const unavailable:string[]=[];
   for(const scene of scenes){
     const lines=AAPA_DIALOGUE[scene.id];
-    // The memorial is reserved. Patrol dialogue arrives as a combat handoff.
-    if(!['other.memorial','shores.combat'].includes(scene.id)) expect(lines.length,scene.id).toBeGreaterThan(0);
+    // Patrol dialogue arrives as a combat handoff.
+    if(scene.id!=='shores.combat') expect(lines.length,scene.id).toBeGreaterThan(0);
     for(const line of lines) expect(line.trim()).not.toBe('');
     for(const choice of scene.choices){
       if(!implemented.has(choice.id)){unavailable.push(choice.id);continue;}
@@ -33,7 +33,6 @@ test('STORY08i every implemented choice has a response at the authored destinati
   }
   expect(unavailable.sort()).toEqual([
     'broken.decision.1','broken.revoke.1','broken.revoke.2',
-    'other.memorial.1','other.memorial.2','other.memorial.3','other.review.3',
   ]);
 });
 
@@ -57,4 +56,39 @@ test('STORY09a only the station survey unlocks the marked bypass',()=>{
   const d=bypass.state.director!;
   expect(d.cursor.node).toBe('labyrinth.workers');
   expect(aapaMissionLines(d.cursor.node,d.picks)[0]).toBe(bypass.result);
+});
+
+test('STORY09b memorial playback requires a recorded death and honours each speaker’s permission',()=>{
+  for(const id of ['ivo','mara','nia']){
+    const s=newGame({seed:34,difficulty:'standard',mode:'aapa'});
+    s.director!.cursor.node='other.review';
+    const crew=s.crew.find(c=>c.id===id)!;
+    const death={kind:'death' as const,subject:id,detail:'dead',sequence:1,turn:s.turn,node:s.nodeId};
+    s.storyHistory.events.push(death);
+    expect(directorChoose(s,'other.review.3').error).toBeTruthy();
+    s.storyHistory.events.pop();
+    crew.hp=0;
+    crew.status='dead';
+    expect(directorChoose(s,'other.review.3').error).toBeTruthy();
+    s.storyHistory.events.push(death);
+    const review=directorChoose(s,'other.review.3');
+    expect(review.error).toBeNull();
+    const playback=review.state;
+    expect(directorPersistenceProblem(playback)).toBeNull();
+    for(const choice of ['other.memorial.1','other.memorial.2','other.memorial.3']){
+      const outcome=directorChoose(playback,choice);
+      if(id==='ivo'&&choice==='other.memorial.2'){
+        expect(outcome.error).toBeTruthy();
+        continue;
+      }
+      expect(outcome.error).toBeNull();
+      const saved=outcome.state;
+      expect(saved.director!.cursor.node).toBe('other.exit');
+      expect(saved.crew).toEqual(s.crew);
+      expect(saved.director!.picks.at(-1)?.recordingId).toBe(id);
+      expect(directorPersistenceProblem(saved)).toBeNull();
+      saved.director!.picks.at(-1)!.recordingId='unknown';
+      expect(directorPersistenceProblem(saved)).toBeTruthy();
+    }
+  }
 });
