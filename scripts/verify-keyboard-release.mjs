@@ -13,7 +13,7 @@ const manifest = JSON.parse(await readFile(join(root,'hub.config.json'),'utf8'))
 assert.equal(manifest.keyboardNavigation,1);
 assert.equal(manifest.profileSaves,1);
 assert.equal(manifest.standalone,true);
-assert.deepEqual(manifest.hubs,{switch:true,benny:true});
+assert.deepEqual(manifest.hubs,{switch:true,benny:false});
 const build = (await readdir(join(root,'build'),{recursive:true,withFileTypes:true}))
   .filter(entry=>entry.isFile() && /\.(js|css)$/.test(entry.name))
   .map(entry=>join(entry.parentPath,entry.name).replace(/^dist\//,''));
