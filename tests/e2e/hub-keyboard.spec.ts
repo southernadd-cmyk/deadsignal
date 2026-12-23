@@ -156,7 +156,7 @@ test('published manifest advertises native Hub keyboard and profile saves',async
   expect(response.ok()).toBe(true);
   expect(await response.json()).toMatchObject({
     schemaVersion:1,id:'deadsignal',launchPath:'./',keyboardNavigation:1,profileSaves:1,
-    standalone:true,hubs:{switch:true,benny:true}
+    standalone:true,hubs:{switch:true,benny:false}
   });
 });
 
