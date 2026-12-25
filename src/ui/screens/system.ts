@@ -58,9 +58,7 @@ export function setInputMode(app: App, mode: Settings['inputMode'], after?: () =
   let left = REVERT_SECONDS;
   let decided = false;
   const body = () =>
-    `<p>Two-switch mode is now on. ${esc(describeKeys(app.settings.nextKeys))} moves to the next item. ${esc(
-      describeKeys(app.settings.selectKeys),
-    )} selects.</p><p>Select <strong>Keep two-switch mode</strong> to keep it. If nothing is selected, the game returns to one-switch mode in <strong>${left}</strong> seconds.</p>`;
+    `<p>Two-switch mode is now on. The Next switch moves to the next item. The Select switch chooses.</p><p>Select <strong>Keep two-switch mode</strong> to keep it. If nothing is selected, the game returns to one-switch mode in <strong>${left}</strong> seconds.</p>`;
   const timer = setInterval(() => {
     left -= 1;
     if (left <= 0) {
@@ -117,19 +115,19 @@ export const setupScreen: ScreenFn = (app) => {
     backdrop: 'title',
     body: `
       <p class="lede">DEAD SIGNAL is played by choosing one highlighted item at a time. No timing, no holding, no pointing.</p>
-      <p>Right now items are highlighted automatically, one after another. When the one you want is highlighted, press <strong>Space</strong>, <strong>Enter</strong>, your switch, or click/tap it.</p>
+      <p>Right now items are highlighted automatically, one after another. When the one you want is highlighted, press your switch, or click/tap it.</p>
       <ul class="facts">
         <li><strong>One switch:</strong> the game highlights each choice in turn; press to choose.</li>
         <li><strong>Two switches:</strong> one switch moves to the next choice, the other chooses it.</li>
       </ul>
       <p>You can change this, the speed, and speech at any time in Settings.</p>`,
-    intro: 'Welcome to Dead Signal. Choices highlight automatically. Press Space, Enter or your switch to choose. Select one-switch or two-switch play. You can change speech and scanning speed here.',
+    intro: 'Welcome to Dead Signal. Choices highlight automatically. Press your switch to choose. Select one-switch or two-switch play. You can change speech and scanning speed here.',
     menu: [
       action('setup-one', 'Play with one switch', () => setInputMode(app, 'one', finish), {
-        description: 'Automatic scanning. Space or Enter selects.',
+        description: 'Automatic scanning. Wait for the highlight and press your switch to choose.',
       }),
       action('setup-two', 'Play with two switches', () => setInputMode(app, 'two', finish), {
-        description: 'Space moves to the next item, Enter selects.',
+        description: 'Next switch moves to the next item, Select switch chooses.',
       }),
       action('setup-speech', `Speech: ${s.speechEnabled ? 'on' : 'off'}`, () => {
         app.updateSettings({ speechEnabled: !s.speechEnabled });
@@ -270,11 +268,10 @@ export function settingsScreen(back: ScreenFn, backLabel = 'Back'): ScreenFn {
       title: 'Accessibility and settings',
       backdrop: 'plain',
       body: `
-        <section class="settings-brief" aria-label="Current accessibility settings"><h2>Current setup</h2><p>${s.inputMode === "one" ? "One switch" : "Two switches"} · ${s.textSize}px text · ${s.highContrast ? "High contrast" : "Standard contrast"}</p><p class="settings-key-summary">${app.keyboardNavigation ? "Keyboard navigation active. Tab and Shift+Tab move focus; Enter or Space selects. Saved switch preferences are unchanged." : s.inputMode === 'one' ? `Select: ${esc(describeKeys(s.oneSwitchKeys))} · Scan: ${secs(s.scanIntervalMs)}` : `Next: ${esc(describeKeys(s.nextKeys))} · Select: ${esc(describeKeys(s.selectKeys))}`}</p><p>Choose a category below to change settings. Read all settings opens the complete settings report.</p></section>
+        <section class="settings-brief" aria-label="Current accessibility settings"><h2>Current setup</h2><p>${s.inputMode === "one" ? "One switch" : "Two switches"} · ${s.textSize}px text · ${s.highContrast ? "High contrast" : "Standard contrast"}</p><p class="settings-key-summary">${app.keyboardNavigation ? "Keyboard navigation active. Tab and Shift+Tab move focus; Enter or Space selects. Saved switch preferences are unchanged." : s.inputMode === 'one' ? `Press your switch to choose · Scan: ${secs(s.scanIntervalMs)}` : "Next switch moves · Select switch chooses"}</p><p>Choose a category below to change settings. Read all settings opens the complete settings report.</p></section>
         <dl class="kv settings-details">
           <dt>Input mode</dt><dd>${s.inputMode === 'one' ? 'One switch (automatic scanning)' : 'Two switches (Next and Select)'}</dd>
-          <dt>One-switch keys</dt><dd>${esc(describeKeys(s.oneSwitchKeys))}</dd>
-          <dt>Two-switch keys</dt><dd>Next: ${esc(describeKeys(s.nextKeys))}. Select: ${esc(describeKeys(s.selectKeys))}</dd>
+          <dt>Switch mapping</dt><dd>To review or change your switch mapping, open Test and calibrate.</dd>
           <dt>Scan speed</dt><dd>${secs(s.scanIntervalMs)} per item, first item ${secs(s.firstDwellMs)}</dd>
           <dt>Ignore repeat presses within</dt><dd>${s.debounceMs} ms</dd>
           <dt>Two-switch auto-advance</dt><dd>${s.twoSwitchAutoAdvance ? 'On' : 'Off'}</dd>
@@ -287,7 +284,7 @@ export function settingsScreen(back: ScreenFn, backLabel = 'Back'): ScreenFn {
           <dt>Hints</dt><dd>${s.hints ? 'On' : 'Off'}</dd>
           <dt>Crew voice lines</dt><dd>${s.crewVoice ? 'Announced' : 'Log only'}</dd>
         </dl>
-        <p class="note">Settings are saved on this device and kept when you start a new expedition. ${app.keyboardNavigation ? "Return to the Hub and launch without keyboard mode to use switch scanning. Escape can cancel a dialog or return from a list." : "Pressing Escape or the arrow keys is optional and never required."}</p>`,
+        <p class="note">Settings are saved on this device and kept when you start a new expedition. ${app.keyboardNavigation ? "Return to the Hub and launch without keyboard mode to use switch scanning. Escape can cancel a dialog or return from a list." : "All decisions are available using your switches."}</p>`,
       menu: [
         ...(!app.keyboardNavigation ? [action(
           'set-mode',

@@ -20,7 +20,7 @@ import { ScanController, type ScanHost } from '../access/scanner';
 import { KeyboardController, keyboardEnabled } from '../access/keyboard';
 import { HubScanner, hubAvailable, hubSettings, hubSubscribe, hubUpdate, hubSpeak, hubHelp } from '../access/hub-scanner';
 import { SpeechController } from '../access/speech';
-import { type Settings, loadSettings, saveSettings, sanitizeSettings, describeKeys } from '../storage/settings';
+import { type Settings, loadSettings, saveSettings, sanitizeSettings } from '../storage/settings';
 import { browserProfileStorage } from '../storage/profile';
 import { esc } from './html';
 import { syncAaaShell } from './aaa-shell';
@@ -897,9 +897,9 @@ export class App {
       } else {
         html += `<button type="button" class="act act-system act-small" data-id="__pausescan" data-scan><span class="act-marker" aria-hidden="true">▶</span><span class="act-text"><span class="act-label">Pause scanning</span></span></button>`;
       }
-      html += `<p class="mode-line">One switch: ${esc(describeKeys(s.oneSwitchKeys))} selects. Scan ${(s.scanIntervalMs / 1000).toFixed(1)} s.</p>`;
+      html += `<p class="mode-line">One switch: press your switch to choose the highlighted item. Scan ${(s.scanIntervalMs / 1000).toFixed(1)} s.</p>`;
     } else {
-      html += `<p class="mode-line">Two switches: ${esc(describeKeys(s.nextKeys))} = Next, ${esc(describeKeys(s.selectKeys))} = Select.</p>`;
+      html += `<p class="mode-line">Two switches: Next switch moves, Select switch chooses.</p>`;
     }
     // Do not compare browser-serialized innerHTML to source markup: boolean
     // attributes serialize differently, recreating the focused reading key on
@@ -911,7 +911,7 @@ export class App {
       if (hadFocus) this.scanner.refresh();
     }
     const parkStatus=this.els.scanbar.querySelector<HTMLElement>('[data-hub-park-status]');
-    if(parkStatus && sc instanceof HubScanner){parkStatus.hidden=!sc.parked;const message=sc.parked?'Parked. Press Enter to start scanning.':'';if(parkStatus.textContent!==message)parkStatus.textContent=message;}
+    if(parkStatus && sc instanceof HubScanner){parkStatus.hidden=!sc.parked;const message=sc.parked?'Parked. Press your switch to start scanning.':'';if(parkStatus.textContent!==message)parkStatus.textContent=message;}
   }
 
   // ---------------------------------------------------------------- activation
