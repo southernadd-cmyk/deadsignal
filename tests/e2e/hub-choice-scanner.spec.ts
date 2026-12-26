@@ -132,11 +132,24 @@ test('Hub exit dialog honours Cancel preference and brake shows Resume',async({p
   await activate('title-exit-hub');
   await expect(child.locator('[data-id="confirm-cancel"]')).toBeVisible();
   await expect.poll(state).toMatchObject({id:'confirm-cancel',parked:false,braked:false});
+  // The Hub input guard blocks (and consumes) an Enter keydown within the
+  // input-sensitivity window after a Space release: 50ms at index 0 in this
+  // fixture. Under CI load the queued key handlers can run back-to-back, so
+  // synchronise on the actual Space keyup reaching the game, then let the
+  // guard window expire before pressing Enter. Without this the Enter is
+  // swallowed, Cancel is never selected and the brake stays latched.
+  await child.evaluate(()=>{
+    (window as any).__spaceReleased=new Promise(resolve=>
+      window.addEventListener('keyup',e=>{if(e.code==='Space')resolve(true);},{capture:true,once:true}));
+  });
   await page.keyboard.press('Space');
+  await child.evaluate(()=>(window as any).__spaceReleased);
   await expect.poll(state).toMatchObject({id:'confirm-cancel',braked:true});
   await expect(child.locator('[data-id="__pausescan"] .act-label')).toHaveText('Resume scanning');
+  await page.waitForTimeout(75);
   await page.keyboard.press('Enter');
   await expect.poll(state).toMatchObject({screen:'title',braked:false});
+  await expect(child.locator('[data-id="confirm-cancel"]')).toHaveCount(0);
   const ids=await child.evaluate(()=> (window as any).__deadsignal.scanner.items().map((e:HTMLElement)=>e.dataset.id));
   expect(ids).toContain('__pausescan');
   await expect(child.locator('[data-id="__pausescan"] .act-label')).toHaveText('Pause scanning');
