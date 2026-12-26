@@ -118,3 +118,40 @@ test('Hub settings expose only supported input controls',async({page})=>{
   expect(await ids()).not.toContain('set-firstDwellMs-up');
   expect(await ids()).not.toContain('set-twoSwitchAutoAdvance');
 });
+
+test('Hub exit dialog honours Cancel preference and brake shows Resume',async({page})=>{
+  const {state,child}=await fixture(page,'chosen');
+  await expect.poll(state).toMatchObject({parked:true,id:null});
+  const activate=async(id:string)=>child.evaluate(id=>{
+    const a=(window as any).__deadsignal;
+    const el=a.scanner.items().find((e:HTMLElement)=>e.dataset.id===id);
+    if(!el)throw Error('Missing scannable choice '+id);
+    a.scanner.follow(el);
+    a.scanner.select();
+  },id);
+  await activate('title-exit-hub');
+  await expect(child.locator('[data-id="confirm-cancel"]')).toBeVisible();
+  await expect.poll(state).toMatchObject({id:'confirm-cancel',parked:false,braked:false});
+  await page.keyboard.press('Space');
+  await expect.poll(state).toMatchObject({id:'confirm-cancel',braked:true});
+  await expect(child.locator('[data-id="__pausescan"] .act-label')).toHaveText('Resume scanning');
+  await page.keyboard.press('Enter');
+  await expect.poll(state).toMatchObject({screen:'title',braked:false});
+  const ids=await child.evaluate(()=> (window as any).__deadsignal.scanner.items().map((e:HTMLElement)=>e.dataset.id));
+  expect(ids).toContain('__pausescan');
+  await expect(child.locator('[data-id="__pausescan"] .act-label')).toHaveText('Pause scanning');
+});
+
+test('Hub manual Pause becomes Resume in the scan list and Enter resumes',async({page})=>{
+  const {state,child}=await fixture(page,'off');
+  await expect.poll(async()=>!!(await state()).id).toBe(true);
+  await child.evaluate(()=>{
+    const a=(window as any).__deadsignal;
+    const el=a.scanner.items().find((e:HTMLElement)=>e.dataset.id==='__pausescan');
+    a.scanner.follow(el);a.scanner.select();
+  });
+  await expect(child.locator('[data-id="__pausescan"] .act-label')).toHaveText('Resume scanning');
+  await expect.poll(state).toMatchObject({id:'__pausescan'});
+  await page.keyboard.press('Enter');
+  await expect(child.locator('[data-id="__pausescan"] .act-label')).toHaveText('Pause scanning');
+});

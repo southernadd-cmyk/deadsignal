@@ -145,10 +145,12 @@ test.describe('DS01 cold launch and switch access', () => {
     await seedSettings(page, { inputMode: 'one', scanIntervalMs: 500, firstDwellMs: 500 });
     await page.goto('./');
     await oneSwitch(page, '__pausescan');
-    await expect(page.locator('.scan-paused')).toBeVisible();
+    await expect(page.locator('[data-scan-pause-status]')).toBeVisible();
+    await expect(page.locator('[data-id=__pausescan]')).toContainText('Resume scanning');
     const h = await page.locator('h1').textContent();
     await page.keyboard.press('Space');
-    await expect(page.locator('.scan-paused')).toHaveCount(0);
+    await expect(page.locator('[data-scan-pause-status]')).toBeHidden();
+    await expect(page.locator('[data-id=__pausescan]')).toContainText('Pause scanning');
     expect(await page.locator('h1').textContent()).toBe(h);
   });
 

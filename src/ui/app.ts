@@ -18,7 +18,7 @@ import {
 import { InputController, type PressResult, type SwitchCommand } from '../access/input';
 import { ScanController, type ScanHost } from '../access/scanner';
 import { KeyboardController, keyboardEnabled } from '../access/keyboard';
-import { HubScanner, hubAvailable, hubSettings, hubSubscribe, hubUpdate, hubSpeak, hubHelp } from '../access/hub-scanner';
+import { HubScanner, hubAvailable, hubSettings, hubSubscribe, hubUpdate, hubHelp } from '../access/hub-scanner';
 import { SpeechController } from '../access/speech';
 import { type Settings, loadSettings, saveSettings, sanitizeSettings } from '../storage/settings';
 import { browserProfileStorage } from '../storage/profile';
@@ -193,7 +193,7 @@ export class App {
         },
         tick: (k) => this.sfx.play(k),
       };
-    this.scanner = this.keyboardNavigation ? new KeyboardController(scanHost,this.speech) : this.hubIntegrated ? new HubScanner(scanHost,()=>this.settings,text=>this.speech.active?hubSpeak(text):null) : new ScanController(scanHost,()=>this.settings,this.speech);
+    this.scanner = this.keyboardNavigation ? new KeyboardController(scanHost,this.speech) : this.hubIntegrated ? new HubScanner(scanHost,()=>this.settings,text=>this.speech.ticket(text)) : new ScanController(scanHost,()=>this.settings,this.speech);
     this.input = new InputController(() => this.settings, {
       onCommand: (cmd, code) => this.onCommand(cmd, code),
       sharedGuard: this.hubIntegrated,
@@ -314,7 +314,7 @@ export class App {
       if (!btn || !this.scopeEl()?.contains(btn)) return;
       if (this.keyboardNavigation && btn.getAttribute('aria-disabled') === 'true') return;
       e.preventDefault();
-      if (this.scanner.paused) this.scanner.setPaused(false);
+      if (this.scanner.paused && btn.dataset.id !== '__pausescan') this.scanner.setPaused(false);
       this.scanner.follow(btn);
       this.activateEl(btn);
     });
@@ -603,7 +603,10 @@ export class App {
       if(this.keyboardNavigation)this.els.layout.inert = true;
       return;
     }
-    const prefer = this.preferFocus ?? keyboardReturn?.focus ?? (entering ? view.focus ?? null : null);
+    // Hub parking owns a new screen's starting point; only an explicit return
+    // target overrides it. Standalone/keyboard keep the view's default focus.
+    const prefer = this.preferFocus ?? keyboardReturn?.focus ??
+      (entering && !(this.scanner instanceof HubScanner) ? view.focus ?? null : null);
     this.preferFocus = null;
     this.scanner.refresh({ prefer, reset: entering || pathChanged });
     this.highlightNavigationRoute();
@@ -892,11 +895,10 @@ export class App {
       html += '<p class="mode-line">Keyboard: Tab / Shift+Tab moves. Enter or Space selects.</p>';
     } else if (s.inputMode === 'one') {
       if(sc instanceof HubScanner) html += '<p class="scan-paused" data-hub-park-status role="status" hidden></p>';
-      if (sc.paused) {
-        html += `<p class="scan-paused" role="status">Scanning paused. Press your switch to resume.</p>`;
-      } else {
-        html += `<button type="button" class="act act-system act-small" data-id="__pausescan" data-scan><span class="act-marker" aria-hidden="true">▶</span><span class="act-text"><span class="act-label">Pause scanning</span></span></button>`;
-      }
+      // One persistent choice for manual pause and Hub Space Brake alike. It
+      // stays in the scan list while paused, so Resume is always reachable.
+      html += `<p class="scan-paused" data-scan-pause-status role="status"${sc.paused ? '' : ' hidden'}>Scanning paused. Press your switch to resume.</p>`;
+      html += `<button type="button" class="act act-system act-small" data-id="__pausescan" data-scan><span class="act-marker" aria-hidden="true">${sc.paused ? '▶' : '❚❚'}</span><span class="act-text"><span class="act-label">${sc.paused ? 'Resume scanning' : 'Pause scanning'}</span></span></button>`;
       html += `<p class="mode-line">One switch: press your switch to choose the highlighted item. Scan ${(s.scanIntervalMs / 1000).toFixed(1)} s.</p>`;
     } else {
       html += `<p class="mode-line">Two switches: Next switch moves, Select switch chooses.</p>`;
@@ -906,9 +908,24 @@ export class App {
     // every switch press and making it impossible to reach by scanning.
     if (this.lastScanbarHtml !== html) {
       this.lastScanbarHtml = html;
-      const hadFocus = this.scanner.currentId === '__pausescan';
-      this.els.scanbar.innerHTML = html;
-      if (hadFocus) this.scanner.refresh();
+      const ids = (markup: string) => [...markup.matchAll(/data-id="([^"]+)"/g)].map(m => m[1]).join('\0');
+      const existingPause = this.els.scanbar.querySelector<HTMLElement>('[data-id="__pausescan"]');
+      if (existingPause && ids(this.els.scanbar.innerHTML) === ids(html)) {
+        // Brake/pause changes only relabel this button. Updating it in place
+        // keeps the scanner's element (and highlight) attached to the page.
+        const label = existingPause.querySelector('.act-label');
+        const marker = existingPause.querySelector('.act-marker');
+        if (label) label.textContent = sc.paused ? 'Resume scanning' : 'Pause scanning';
+        if (marker) marker.textContent = sc.paused ? '▶' : '❚❚';
+        const status = this.els.scanbar.querySelector<HTMLElement>('[data-scan-pause-status]');
+        if (status) status.hidden = !sc.paused;
+        const mode = this.els.scanbar.querySelector('.mode-line');
+        if (mode) mode.textContent = `One switch: press your switch to choose the highlighted item. Scan ${(s.scanIntervalMs / 1000).toFixed(1)} s.`;
+      } else {
+        const hadFocus = this.scanner.currentId === '__pausescan';
+        this.els.scanbar.innerHTML = html;
+        if (hadFocus) queueMicrotask(() => this.scanner.refresh({ prefer: '__pausescan' }));
+      }
     }
     const parkStatus=this.els.scanbar.querySelector<HTMLElement>('[data-hub-park-status]');
     if(parkStatus && sc instanceof HubScanner){parkStatus.hidden=!sc.parked;const message=sc.parked?'Parked. Press your switch to start scanning.':'';if(parkStatus.textContent!==message)parkStatus.textContent=message;}
@@ -951,8 +968,9 @@ export class App {
     const id = el.dataset.id;
     if (!id || this.busy) return;
     if (id === '__pausescan') {
-      this.scanner.setPaused(true);
-      this.announce('Scanning paused. Press your switch to resume.');
+      const resume = this.scanner.paused;
+      this.scanner.setPaused(!resume);
+      this.announce(resume ? 'Scanning resumed.' : 'Scanning paused. Press your switch to resume.');
       return;
     }
     if (id === '__reader-open' && !this.modals.length) {
