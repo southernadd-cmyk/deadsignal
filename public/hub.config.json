@@ -5,6 +5,7 @@
   "description": "Explore deep space, manage your ship and make tactical decisions in a turn-based adventure.",
   "version": "1.0",
   "launchPath": "./",
+  "image": "assets/branding/itch_cover.png",
   "standalone": true,
   "hubs": {
     "switch": true,
