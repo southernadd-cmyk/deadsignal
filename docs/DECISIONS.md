@@ -9,7 +9,7 @@ Places where the implementation interprets or departs from the build plan. Each 
 - **Pause scanning is a global control.** In one-switch mode a "Pause scanning" stop follows the current list in every scan cycle. It isn't part of any action group, so it doesn't count toward the 6-item group cap. Otherwise every 6-item list would page, and Back would hide behind "More…".
 - **Groups everywhere.** All screens use one menu tree. A level shows at most 6 stops, including Back and More. Longer lists page automatically. Pointer users use the same lists, so every input mode reaches the same actions.
 - **Optional keys.** Arrow keys move focus and Escape closes dialogs or goes back. These are conveniences only and are never required.
-- **Speech default off.** Speech is opt-in on the first-launch screen and in Settings, so nothing plays before the player asks for it. Where the browser has no speech, the option is disabled and says so.
+- **Speech default on.** Speech is on for a first standalone run and can be turned off on the first-launch screen and in Settings; a saved choice is kept. Where the browser has no speech, the option is disabled and says so.
 - **Sound effects.** Short synthesised blips (no audio files) for focus moves and selection, so the volume control actually does something. Nothing plays until a key or switch has been pressed.
 
 ## Game engine (DS02–DS04)
