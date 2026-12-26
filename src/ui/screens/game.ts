@@ -247,11 +247,11 @@ export const controlsPracticeScreen: ScreenFn = (app) => {
   return {
     id: 'practice',
     title: 'Tutorial: controls',
-    intro: app.keyboardNavigation ? 'Use Tab or Shift+Tab to focus a practice button. Enter or Space activates it. Choose Ready when you want to go to the bridge.' : one ? 'Practise choosing a highlighted item. Wait for a choice to highlight, then press your switch. Choose Ready when you want to go to the bridge.' : 'Practise choosing a highlighted item. Press Next to move the highlight and Select to choose. Choose Ready when you want to go to the bridge.',
+    intro: app.keyboardNavigation ? 'Use Tab or Shift+Tab to focus a practice button. Enter or Space activates it. Choose Ready when you want to go to the bridge.' : one ? 'Practise choosing a highlighted item. Wait for a choice to highlight, then press your switch. Choose Ready when you want to go to the bridge.' : 'Practise choosing a highlighted item. Press the Next switch to move the highlight and the Select switch to choose. Choose Ready when you want to go to the bridge.',
     backdrop: 'deep_space',
     hint: app.keyboardNavigation ? 'Tab to Ready, then press Enter or Space.' : one
       ? 'Wait until "Ready" is highlighted, then press your switch once.'
-      : 'Press Next until "Ready" is highlighted, then press Select.',
+      : 'Press the Next switch until "Ready" is highlighted, then press the Select switch.',
     body: `
       ${boxes(session!.state, TUTORIAL_OPENER)}
       <p class="lede">Every decision in DEAD SIGNAL is one highlighted choice. Nothing is timed. Nothing happens until you choose.</p>

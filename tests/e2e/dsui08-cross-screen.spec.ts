@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { newGame } from '../../src/engine/game';
 import { wrap } from '../../src/storage/save';
-import { seedSettings, twoSwitch } from './helpers';
+import { focusedId, seedSettings, twoSwitch } from './helpers';
 
 async function inspect(page: Page, name: string) {
   const result = await page.evaluate(() => {
@@ -35,7 +35,7 @@ async function inspect(page: Page, name: string) {
 for (const v of [{width:1440,height:900,textSize:18},{width:1024,height:768,textSize:22},{width:390,height:844,textSize:18},{width:360,height:740,textSize:26}]) {
   test('DSUI08 operational screens '+v.width+' / '+v.textSize,async({page})=>{
     await page.setViewportSize({width:v.width,height:v.height});
-    await seedSettings(page,{textSize:v.textSize,graphicsEnabled:true});
+    await seedSettings(page,{textSize:v.textSize,graphicsEnabled:true,nextKeys:['Space','KeyN'],selectKeys:['Enter','NumpadEnter','KeyS']});
     await page.addInitScript(save=>localStorage.setItem('deadsignal.save.expedition.current',save),wrap(newGame({seed:42,difficulty:'standard'})));
     const errors:string[]=[];
     page.on('pageerror',e=>errors.push(e.message));
@@ -128,15 +128,22 @@ for (const v of [{width:1440,height:900,textSize:18},{width:1024,height:768,text
     }
     await twoSwitch(page,'br-pause');
     await twoSwitch(page,'pa-settings');
-    await expect(page.locator('.settings-key-summary')).toContainText('Next:');
+    await expect(page.locator('.settings-key-summary')).toHaveText('Next switch moves · Select switch chooses');
+    await expect(page.locator('.mode-line')).toHaveText('Two switches: Next switch moves, Select switch chooses.');
     await expect(page.locator('[data-id="__reader-open"]')).toContainText('Read all settings');
     await inspect(page,'settings');
     await twoSwitch(page,'set-g-controls');
     await twoSwitch(page,'set-test');
+    await expect(page.locator('#screen-body')).toContainText('Two-switch mode: Space or N = Next, Enter or Keypad Enter or S = Select.');
     await expect(page.locator('[data-test="accepted"]')).toBeVisible();
     await expect(page.locator('[data-test="last"]')).toBeVisible();
     await twoSwitch(page,'test-a');
     await expect(page.locator('.switch-test-results')).toContainText('1 times');
+    // Custom mappings are still functional and visible in calibration, not normal help.
+    for(let i=0;i<10 && await focusedId(page)!=='test-b';i++) await page.keyboard.press('n');
+    expect(await focusedId(page)).toBe('test-b');
+    await page.keyboard.press('s');
+    await expect(page.locator('.switch-test-results dt').filter({hasText:'Target B selected'}).locator('xpath=following-sibling::dd[1]')).toHaveText('1 times');
     await inspect(page,'switch-test');
     await twoSwitch(page,'test-back');
     await twoSwitch(page,'set-back');
