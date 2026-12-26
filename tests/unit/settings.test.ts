@@ -16,6 +16,8 @@ describe('settings', () => {
     expect(s.textSize).toBe(18);
     expect(s.inputMode).toBe('one');
     expect(s.twoSwitchAutoAdvance).toBe(false);
+    expect(s.speechEnabled).toBe(true);
+    expect(sanitizeSettings({ speechEnabled: false }).speechEnabled).toBe(false);
   });
 
   it('clamps and snaps scan interval to 0.5–8 s in 0.5 s steps, debounce to 0–1000 ms', () => {

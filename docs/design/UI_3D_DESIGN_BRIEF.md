@@ -41,7 +41,7 @@ Measured on the live build at 1366×768.
 - There is **no blank park step (-1)**, no parking and no Space brake.
 - **Auto-scan (one switch) is the default.** Benny's default is **two switches (auto-scan off), 2 s**.
 - Scan speed is 0.5–8 s in 0.5 s steps. Benny's is **1 / 2 / 3 / 4 / 5 s**.
-- Speech is **off** by default. For many players speech *is* the interface.
+- Speech is **on** by default. For many players speech *is* the interface.
 - There is no **I Need Help** item in the pause menu.
 
 ---

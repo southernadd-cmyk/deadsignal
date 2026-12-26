@@ -58,7 +58,7 @@ export function defaultSettings(prefersReducedMotion = false): Settings {
     firstDwellMs: 2000,
     debounceMs: 250,
     twoSwitchAutoAdvance: false,
-    speechEnabled: false,
+    speechEnabled: true,
     speechRate: 1,
     speechVolume: 1,
     speakDescriptions: true,
