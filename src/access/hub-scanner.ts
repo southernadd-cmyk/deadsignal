@@ -73,7 +73,7 @@ export class HubScanner {
   get currentId(): string|null {return this.controller?.getState().id??null;}
   get parked(): boolean {return !!this.controller?.getState().parked;}
   get braked(): boolean {return !!this.controller?.getState().braked;}
-  get paused(): boolean {return this.manualPause;}
+  get paused(): boolean {return this.manualPause || this.braked;}
   isHeld(reason?: HoldReason): boolean {return reason?this.holds.has(reason):this.holds.size>0;}
   items(): HTMLElement[] {
     return Array.from(this.host.scope()?.querySelectorAll<HTMLElement>('[data-scan]')??[]).filter(el=>el.getAttribute('aria-disabled')!=='true'&&!el.hidden&&!el.closest('[hidden]'));
@@ -105,8 +105,10 @@ export class HubScanner {
       });
     }
     const restore=this.restore;this.restore=null;
-    // A new screen's default focus is not a restoration: honour Hub parking.
-    const preferred=restore??(!opts.reset?opts.prefer:null)??null;
+    // An explicit preferred choice (for example a dialog's safe Cancel) is a
+    // restoration even when the scan list is being reset. Callers that want
+    // Hub parking on a new screen pass no preference.
+    const preferred=restore??opts.prefer??null;
     const validRestore=preferred!==null && ids.includes(preferred)?preferred:null;
     this.ids=ids;
     if(opts.reset||changed||preferred!==null&&preferred!==undefined){
@@ -124,7 +126,11 @@ export class HubScanner {
     this.pointerAlign=true;
     try{this.refresh({prefer:el.dataset.id});}finally{this.pointerAlign=false;}
   }
-  setPaused(p:boolean):void {this.manualPause=p;this.syncHold();this.host.onStateChange?.();}
+  setPaused(p:boolean):void {
+    this.manualPause=p;
+    if(!p && this.braked)this.controller?.brakeRelease();
+    this.syncHold();this.host.onStateChange?.();
+  }
   hold(reason:HoldReason):void {this.holds.add(reason);this.syncHold();}
   release(reason:HoldReason):void {this.holds.delete(reason);this.syncHold();}
   private suspended=false;
