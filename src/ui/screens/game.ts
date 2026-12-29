@@ -995,7 +995,7 @@ function dockScreen(app: App): ScreenView {
     const total = purchaseCost(s, item, qty);
     const change = item === 'recruit' ? 'A new crew member will join.'
       : item === 'hull' ? `Hull goes from ${s.ship.hull} to ${s.ship.hull + qty}.`
-      : `${item === 'parts' ? 'Spare parts' : item === 'fuel' ? 'Fuel' : 'Supplies'} goes from ${s.inventory[item]} to ${s.inventory[item] + qty}.`;
+      : `${item === 'parts' ? 'Spare parts go' : item === 'fuel' ? 'Fuel goes' : 'Supplies go'} from ${s.inventory[item]} to ${s.inventory[item] + qty}.`;
     return action(`buy-${item}-${qty}`, `${label} — ${total} scrap`, () => {
       if (item !== 'recruit') return act(app, { type: 'BUY', item, qty });
       // Only present a committed hire. Page turns never replay the transaction.
@@ -1033,7 +1033,7 @@ function dockScreen(app: App): ScreenView {
         enabled: !sellP, disabledReason: sellP ?? undefined,
         confirm: sellP ? undefined : {
           title: 'Sell 1 spare part?',
-          body: `Spare parts goes from ${s.inventory.parts} to ${s.inventory.parts - 1}. ${balance(PRICES.sellParts)}`,
+          body: `Spare parts go from ${s.inventory.parts} to ${s.inventory.parts - 1}. ${balance(PRICES.sellParts)}`,
           confirmLabel: `Sell for ${PRICES.sellParts} scrap`,
         },
       }),

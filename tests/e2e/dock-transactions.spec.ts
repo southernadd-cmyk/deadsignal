@@ -20,10 +20,16 @@ for(const item of ['fuel','supplies','parts','hull','recruit','sell','debt'] as 
   await seedSettings(page,{graphicsEnabled:false,textSize:26,speechEnabled:false});
   await page.addInitScript(({key,raw})=>localStorage.setItem(key,raw),{key,raw:wrap(s)});
   await page.goto('./');await twoSwitch(page,'title-continue');
+  const id=item==='sell'?'dock-sell':item==='debt'?'dock-debt':'buy-'+item+'-1';
+  // Large text on a phone can put a trade on a later page of the list.
+  const pick=async()=>{
+   for(let i=0;i<4&&!await page.locator('[data-id="'+id+'"]').count();i++)await twoSwitch(page,'__more');
+   await twoSwitch(page,id);
+  };
   const open=async()=>{
    if(['fuel','supplies','parts','sell'].includes(item))await twoSwitch(page,'dock-buy');
    if(item==='hull')await twoSwitch(page,'dock-hull');
-   await twoSwitch(page,item==='sell'?'dock-sell':item==='debt'?'dock-debt':'buy-'+item+'-1');
+   await pick();
   };
   const raw=()=>page.evaluate(k=>localStorage.getItem(k),key);
   const before=await raw();
@@ -37,8 +43,7 @@ for(const item of ['fuel','supplies','parts','hull','recruit','sell','debt'] as 
   await expect(dialog).toHaveCount(0);
   expect(await raw()).toBe(before);
   // Cancel restores the trade sub-list, so reopen only the transaction.
-  const id=item==='sell'?'dock-sell':item==='debt'?'dock-debt':'buy-'+item+'-1';
-  await twoSwitch(page,id);
+  await pick();
   await twoSwitch(page,'confirm-ok');
   const committed=await raw(),after=unwrap(committed!).state!;
   expect(after.inventory).toEqual(expected.inventory);
