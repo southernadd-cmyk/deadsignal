@@ -19,7 +19,7 @@ import { InputController, type PressResult, type SwitchCommand } from '../access
 import { ScanController, type ScanHost } from '../access/scanner';
 import { KeyboardController, keyboardEnabled } from '../access/keyboard';
 import { HubScanner, hubAvailable, hubSettings, hubSubscribe, hubUpdate, hubHelp } from '../access/hub-scanner';
-import { SpeechController } from '../access/speech';
+import { SpeechController, joinSpoken } from '../access/speech';
 import { type Settings, loadSettings, saveSettings, sanitizeSettings } from '../storage/settings';
 import { browserProfileStorage } from '../storage/profile';
 import { esc } from './html';
@@ -960,8 +960,7 @@ export class App {
   private speakTextFor(el: HTMLElement): string {
     const label = el.dataset.speechLabel ?? el.querySelector('.act-label')?.textContent ?? el.textContent ?? '';
     const desc = el.querySelector('.act-desc')?.textContent ?? '';
-    const prefix = this.announceQueue.length ? this.announceQueue.splice(0).join(' ') + '. ' : '';
-    return prefix + label + (desc && this.settings.speakDescriptions ? '. ' + desc : '');
+    return joinSpoken([...this.announceQueue.splice(0), label, desc && this.settings.speakDescriptions ? desc : '']);
   }
 
   activateEl(el: HTMLElement): void {
@@ -1070,7 +1069,7 @@ export class App {
       return;
     }
     if((this.scanner instanceof HubScanner || this.scanner instanceof KeyboardController) && !this.scanner.currentId){
-      this.scanner.replay(this.announceQueue.splice(0).join('. '));
+      this.scanner.replay(joinSpoken(this.announceQueue.splice(0)));
     }else this.scanner.replay();
   }
 
