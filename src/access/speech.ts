@@ -30,6 +30,14 @@ function resultOf(value: unknown): SpeechResult {
   return { reason, started: v?.started === true || reason === 'end' || reason === 'ended' };
 }
 
+/** Join messages for speech, adding a full stop only after one that does not already end a sentence. */
+export function joinSpoken(parts: readonly string[]): string {
+  return parts
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .reduce((text, part) => (text ? text + (/[.!?…:]["'”’)]*$/.test(text) ? ' ' : '. ') + part : part), '');
+}
+
 export class SpeechController {
   readonly available: boolean;
   private readonly nativeAvailable: boolean;
