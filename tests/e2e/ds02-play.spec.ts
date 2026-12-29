@@ -69,6 +69,7 @@ test.describe('DS02–DS04 vertical slice, switch only', () => {
     await expect(h1(page)).toHaveText('Lantern Yard dock');
     await twoSwitch(page, 'dock-buy');
     await twoSwitch(page, 'buy-fuel-1');
+ await twoSwitch(page,'confirm-ok');
     await twoSwitch(page, '__back');
     await twoSwitch(page, 'dock-leave');
     await expect(h1(page)).toHaveText('Bridge');

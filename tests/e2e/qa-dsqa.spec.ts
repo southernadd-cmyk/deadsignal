@@ -269,11 +269,15 @@ test.describe('DSQA09 one switch only: complete campaign victory', () => {
     const fuelBefore = Number(((await status(page).textContent()) ?? '').match(/Fuel (\d+)/)![1]);
     await one(page, 'dock-buy');
     await one(page, 'buy-fuel-1');
+    await one(page, 'confirm-ok');
     await expect(status(page)).toContainText(`Fuel ${fuelBefore + 1}`);
     await toTopLevel(page);
     if (await enabled(page, 'dock-hull')) {
       await one(page, 'dock-hull');
-      if (await enabled(page, 'buy-hull-1')) await one(page, 'buy-hull-1');
+      if (await enabled(page, 'buy-hull-1')) {
+        await one(page, 'buy-hull-1');
+        await one(page, 'confirm-ok');
+      }
       await toTopLevel(page);
     }
     await one(page, 'dock-more');

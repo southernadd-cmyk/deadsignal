@@ -22,6 +22,7 @@ test('Read the dock introduction without repeating the purchase',async({page})=>
  await page.goto('./?aapaPreview=1');
  await twoSwitch(page,'title-continue');
  await twoSwitch(page,'buy-recruit-1');
+ await twoSwitch(page,'confirm-ok');
  const app=page.locator('#app');
  await expect(app).toHaveAttribute('data-screen','crew-talk');
  const raw=()=>page.evaluate(k=>localStorage.getItem(k),key);

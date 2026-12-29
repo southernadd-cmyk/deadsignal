@@ -172,6 +172,7 @@ for(const [width,height] of [[1280,720],[390,844]]) {
       const expected=[recruit.dialogue.joined!];
       if(dock){
         await twoSwitch(page,'buy-recruit-1');
+        await twoSwitch(page,'confirm-ok');
       }else{
         const hire=visibleChoices(s).find(c=>c.effects.some(effect=>effect.kind==='recruit'))!;
         await twoSwitch(page,'ch-'+hire.id);
