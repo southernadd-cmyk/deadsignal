@@ -989,9 +989,13 @@ function shortestFuel(sectorId: string, from: string, to: string): number {
 
 function dockScreen(app: App): ScreenView {
   const s = session!.state;
+  const balance = (delta: number) => `Scrap goes from ${s.inventory.scrap} to ${s.inventory.scrap + delta}.`;
   const buy = (item: 'fuel' | 'supplies' | 'parts' | 'hull' | 'recruit', label: string, qty = 1, desc = '') => {
     const p = session!.problem({ type: 'BUY', item, qty });
     const total = purchaseCost(s, item, qty);
+    const change = item === 'recruit' ? 'A new crew member will join.'
+      : item === 'hull' ? `Hull goes from ${s.ship.hull} to ${s.ship.hull + qty}.`
+      : `${item === 'parts' ? 'Spare parts' : item === 'fuel' ? 'Fuel' : 'Supplies'} goes from ${s.inventory[item]} to ${s.inventory[item] + qty}.`;
     return action(`buy-${item}-${qty}`, `${label} — ${total} scrap`, () => {
       if (item !== 'recruit') return act(app, { type: 'BUY', item, qty });
       // Only present a committed hire. Page turns never replay the transaction.
@@ -1006,6 +1010,11 @@ function dockScreen(app: App): ScreenView {
     }, {
       enabled: !p,
       disabledReason: p ?? undefined,
+      confirm: p ? undefined : {
+        title: `${label}?`,
+        body: `${change} ${balance(-total)}`,
+        confirmLabel: `Spend ${total} scrap`,
+      },
       description: `${desc}${desc ? ' ' : ''}Stock ${stockLeft(s, item) > 50 ? 'unlimited' : stockLeft(s, item)}. You have ${s.inventory.scrap} scrap.`,
     });
   };
@@ -1020,13 +1029,27 @@ function dockScreen(app: App): ScreenView {
       buy('supplies', 'Buy 1 supplies'),
       buy('supplies', 'Buy 3 supplies', 3),
       buy('parts', 'Buy 1 spare part'),
-      action('dock-sell', `Sell 1 spare part — +${PRICES.sellParts} scrap`, () => act(app, { type: 'SELL', item: 'parts' }), { enabled: !sellP, disabledReason: sellP ?? undefined }),
+      action('dock-sell', `Sell 1 spare part — +${PRICES.sellParts} scrap`, () => act(app, { type: 'SELL', item: 'parts' }), {
+        enabled: !sellP, disabledReason: sellP ?? undefined,
+        confirm: sellP ? undefined : {
+          title: 'Sell 1 spare part?',
+          body: `Spare parts goes from ${s.inventory.parts} to ${s.inventory.parts - 1}. ${balance(PRICES.sellParts)}`,
+          confirmLabel: `Sell for ${PRICES.sellParts} scrap`,
+        },
+      }),
     ], `Fuel ${PRICES.fuel}, supplies ${PRICES.supplies}, spare part ${PRICES.parts} scrap. Sell a part for ${PRICES.sellParts}.`),
     group('dock-hull', `Repair hull (${s.ship.hull}/${s.ship.hullMax})`, hullOptions(missing).map(([qty, label]) => buy('hull', label, qty)), `${PRICES.hull} scrap per hull point.`),
     buy('recruit', `Hire ${recruit.name} (${recruit.role})`, 1, `${recruit.role}; ${skillLine}. Trait: ${TRAITS[recruit.trait].name}: ${TRAITS[recruit.trait].text}`),
     hardwareMenu(app),
   ];
-  if (s.debt) menu.unshift(action('dock-debt', `Pay tow debt (${s.debt} scrap)`, () => act(app, { type: 'PAY_DEBT' }), { enabled: !debtP, disabledReason: debtP ?? undefined }));
+  if (s.debt) menu.unshift(action('dock-debt', `Pay tow debt (${s.debt} scrap)`, () => act(app, { type: 'PAY_DEBT' }), {
+    enabled: !debtP, disabledReason: debtP ?? undefined,
+    confirm: debtP ? undefined : {
+      title: 'Clear the tow debt?',
+      body: `Tow debt goes from ${s.debt} to 0. ${balance(-s.debt)}`,
+      confirmLabel: `Pay ${s.debt} scrap`,
+    },
+  }));
   const context=aapaDockContext(s);
   menu.push(group('dock-more', context?'Ship, crew, records, pause':'Ship, crew, pause', [
     action('enc-ship', 'Ship (repair systems, power)', () => setView(app, 'ship')),
