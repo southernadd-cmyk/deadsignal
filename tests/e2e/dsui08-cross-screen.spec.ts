@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { newGame } from '../../src/engine/game';
 import { wrap } from '../../src/storage/save';
-import { focusedId, seedSettings, twoSwitch } from './helpers';
+import { focusedId, oneSwitch, seedSettings, twoSwitch } from './helpers';
 
 async function inspect(page: Page, name: string) {
   const result = await page.evaluate(() => {
@@ -175,6 +175,34 @@ for (const v of [{width:1440,height:900,textSize:18},{width:1024,height:768,text
   });
 }
 
+
+for (const v of [{width:390,height:844,textSize:18},{width:360,height:740,textSize:26},{width:768,height:1024,textSize:26},{width:836,height:340,textSize:18}]) {
+  test('Screens before play keep every choice on screen '+v.width, async ({page}) => {
+    await page.setViewportSize({width:v.width,height:v.height});
+    await seedSettings(page,{textSize:v.textSize,speechEnabled:false});
+    const errors:string[]=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    await page.goto('./');
+    await twoSwitch(page,'title-new');
+    await expect(page.locator('#layout')).toHaveAttribute('data-screen','launch');
+    await inspect(page,'launch-'+v.width);
+    await twoSwitch(page,'__reader-open');
+    await expect(page.locator('#layout')).toHaveAttribute('data-reader','true');
+    await inspect(page,'launch-reader-'+v.width);
+    expect(errors).toEqual([]);
+  });
+  test('One switch: the scan bar fits, paused too '+v.width, async ({page}) => {
+    await page.setViewportSize({width:v.width,height:v.height});
+    await seedSettings(page,{textSize:v.textSize,speechEnabled:false,inputMode:'one'});
+    await page.goto('./');
+    await oneSwitch(page,'title-new');
+    await expect(page.locator('#layout')).toHaveAttribute('data-screen','launch');
+    await inspect(page,'launch-one-'+v.width);
+    await page.locator('#scanbar .act').filter({hasText:'Pause scanning'}).click();
+    await expect(page.locator('.scan-paused')).toBeVisible();
+    await inspect(page,'launch-paused-'+v.width);
+  });
+}
 
 test('WCAG V02 320px settings and pause retain two-switch access',async({page})=>{
   await page.setViewportSize({width:1280,height:720});

@@ -936,3 +936,33 @@ html:not(.hc) .scene-zone[data-scene-mode='navigation'] .scene-corner-bl {border
 
 /* Use the selected accessibility size in both pagination measurement and visible story pages. */
 .reader-sheet :is(.reader-narrative-line,.reader-text-fragment){font-size:var(--reader-fit-size,1rem);}
+
+/* Screens without a HUD (New expedition, Tutorial: controls, Credits...) stay
+   inside the window. The stacking rule for narrow windows in
+   cockpit-redesign.css let them grow, which put every choice below the screen
+   on a phone. */
+.layout.no-hud:not(.has-3d) {height:100dvh;min-height:0;max-height:100dvh;overflow:hidden}
+.layout.no-hud:not(.has-3d)>.panel {min-height:0;overflow:hidden}
+.layout.no-hud:not(.has-3d)>.main {max-height:100%}
+/* The reading station on a landscape phone: beside its controls, not above
+   them, where no line of text was left room. */
+@media(max-height:560px) and (min-width:600px) {
+  .layout.no-hud:not(.has-3d)[data-reader='true'] {
+    grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)!important;
+    grid-template-rows:minmax(0,1fr)!important;
+    grid-template-areas:'main panel'!important;
+  }
+  .layout.no-hud:not(.has-3d)[data-reader='true']>.main {align-self:stretch;height:100%;max-height:100%}
+  .layout.no-hud:not(.has-3d)[data-reader='true'] .panel .menu {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+/* The scan bar's buttons and notices share its width: at 100% each, the last
+   button ran off the side and the paused notice was squeezed to a sliver. */
+.panel .scanbar .act {flex:1 1 0;min-width:0}
+.panel .scanbar:has(>.scan-paused:not([hidden])) {flex-wrap:wrap;max-height:none;gap:3px 8px}
+.panel .scanbar>.scan-paused {order:-1;flex:1 1 100%;min-width:0;padding:1px 6px;border-width:2px;font-size:1rem;line-height:1.15}
+.panel .scanbar>.mode-line {flex:1 1 0;min-width:0}
+/* New expedition on a phone: room for the difficulty and length before the art. */
+@media(max-width:600px) and (min-height:561px) {
+  .layout[data-screen='launch'][data-reader='false'] .ship-hero {display:none}
+  .layout.no-hud:not(.has-3d)[data-reader='false'] .panel .menu:has(>.act:last-child:nth-child(-n+4)) {grid-template-rows:repeat(2,minmax(0,1fr))!important}
+}
