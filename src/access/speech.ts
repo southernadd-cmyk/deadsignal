@@ -47,6 +47,14 @@ export class SpeechController {
   private generation = 0;
   private activeTicket: SpeechTicket | null = null;
   private speakingNow = false;
+  onSpeakingChange?: () => void;
+
+  // Let the scanner finish updating its own hold and focus first.
+  private setSpeaking(value: boolean): void {
+    if (value === this.speakingNow) return;
+    this.speakingNow = value;
+    queueMicrotask(() => this.onSpeakingChange?.());
+  }
 
   constructor(private opts: () => SpeechOptions) {
     this.nativeAvailable =
@@ -133,7 +141,7 @@ export class SpeechController {
     if (!(force ? this.usable : this.active) || !text.trim()) return null;
     this.cancel();
     const gen = ++this.generation;
-    this.speakingNow = true;
+    this.setSpeaking(true);
     let cancelled = false;
     let inner: SpeechTicket | null = null;
     let watchdog: ReturnType<typeof setTimeout> | null = null;
@@ -142,7 +150,7 @@ export class SpeechController {
     const finish = (result: SpeechResult) => {
       if (watchdog) clearTimeout(watchdog);
       if (gen === this.generation) {
-        this.speakingNow = false;
+        this.setSpeaking(false);
         if (this.activeTicket === ticket) this.activeTicket = null;
         if (result.reason === 'end' || result.reason === 'ended') this.failed = false;
       }
@@ -236,7 +244,7 @@ export class SpeechController {
     this.generation++;
     const active = this.activeTicket;
     this.activeTicket = null;
-    this.speakingNow = false;
+    this.setSpeaking(false);
     active?.cancel();
   }
 }
