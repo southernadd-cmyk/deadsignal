@@ -208,6 +208,7 @@ export class App {
     });
     this.screen = initial;
     this.buildShell();
+    this.speech.onSpeakingChange = () => this.updateScanHint();
     this.legacyLayout = this.els.layout;
     this.stageElement = this.root.querySelector<HTMLElement>('#scene-zone')!;
     this.stage = new PresentationHost(this.stageElement);
@@ -880,6 +881,22 @@ export class App {
     });
   }
 
+  private updateScanHint(): void {
+    const sc = this.scanner;
+    if (sc instanceof KeyboardController) return;
+    const line = this.els.scanbar.querySelector<HTMLElement>('.mode-line');
+    if (!line) return;
+    const waiting = sc.autoScan && !sc.paused && !(sc instanceof HubScanner && sc.parked)
+      && (sc.isHeld('speech') || (this.settings.holdScanForSpeech && this.speech.speaking));
+    if (waiting) {
+      if (line.dataset.normalHint === undefined) line.dataset.normalHint = line.textContent ?? '';
+      line.textContent = 'Scan paused for speech. It resumes automatically.';
+    } else if (line.dataset.normalHint !== undefined) {
+      line.textContent = line.dataset.normalHint;
+      delete line.dataset.normalHint;
+    }
+  }
+
   private paintScanbar(): void {
     const s = this.settings;
     const sc = this.scanner;
@@ -927,6 +944,7 @@ export class App {
         if (hadFocus) queueMicrotask(() => this.scanner.refresh({ prefer: '__pausescan' }));
       }
     }
+    this.updateScanHint();
     const parkStatus=this.els.scanbar.querySelector<HTMLElement>('[data-hub-park-status]');
     if(parkStatus && sc instanceof HubScanner){parkStatus.hidden=!sc.parked;const message=sc.parked?'Parked. Press your switch to start scanning.':'';if(parkStatus.textContent!==message)parkStatus.textContent=message;}
   }
@@ -1085,6 +1103,7 @@ export class App {
     this.els.hint.textContent = message;
     this.els.live.textContent = message;
     this.scanner.hold('speech');
+    this.updateScanHint();
     try {
       if(this.hubIntegrated){
         const ticket=hubHelp(message);
@@ -1097,6 +1116,7 @@ export class App {
       }else await this.speech.speak(message, true);
     } finally {
       this.scanner.release('speech');
+      this.updateScanHint();
     }
   }
 
