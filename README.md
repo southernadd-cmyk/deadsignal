@@ -4,9 +4,10 @@
 
 A single-player, offline-capable, turn-based space survival roguelite for the browser. You captain the salvage ship **Wayfarer** in 2187, after the interstellar relay network collapsed.
 
-The game is designed to be fully playable with **one or two physical switches**: no mouse, no extra keys, no timed reactions.
+The game is designed around **one- or two-switch play**: no mouse, extra keys or timed reactions required for core decisions. Choose routes, balance fuel and supplies, rescue survivors, recruit crew, manage ship systems and resolve tactical encounters at your own pace. Your discoveries and decisions influence the expedition's ending. This is an in-development game.
 
-- Play: https://southernadd-cmyk.github.io/deadsignal/ (GitHub Pages, deployed from `main`)
+- [Play Dead Signal](https://southernadd-cmyk.github.io/deadsignal/) (GitHub Pages, deployed from `main`)
+- Play through the [Switch Game Hub](https://southernadd-cmyk.github.io/switch/) to use the shared accessibility preferences, individual local player saves and four gameplay achievements.
 - Design specification: [docs/DEAD_SIGNAL_BUILD_PLAN.md](docs/DEAD_SIGNAL_BUILD_PLAN.md)
 - Implementation decisions and deviations: [docs/DECISIONS.md](docs/DECISIONS.md)
 
@@ -16,19 +17,25 @@ The [MIT licence](LICENSE) covers this game's own source code only. It does not 
 
 Dead Signal is an unofficial fan game set in **Ad Astra Per Aspera** (AAPA), a shared canon of the [SCP Foundation wiki](https://scp-wiki.wikidot.com/ad-astra-per-aspera-hub). The SCP Foundation, its Extrasolar Activities Division and the AAPA setting are the work of the SCP wiki's authors, licensed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The game's story and dialogue text (`content/dead-signal/`) builds on that canon and is shared under **CC BY-SA 3.0** too. The story bible and editorial notes are in [docs/narrative-editorial/EDITORIAL_REVIEW.md](docs/narrative-editorial/EDITORIAL_REVIEW.md).
 
-## Controls
+## Controls and getting started
+
+1. Choose **Tutorial** to practise controls without overwriting your saved expedition, or create a New expedition. Select a length and difficulty.
+2. At the bridge, review crew and resources, choose a destination, and decide how to deal with each encounter. In combat, review enemy intent and commit a round when ready. Reports, dialogue and the reading station expose long text in pages.
+3. Each committed decision saves your expedition; use Pause to save and leave, then Continue expedition to resume. From the title, Exit game returns to the Hub when embedded.
 
 | Mode | Move | Select |
 |---|---|---|
-| One switch (default) | Automatic scanning (2.0 s per item, adjustable 0.5–8 s) | Space or Enter (or any key you add) |
-| Two switches | Space (Next) | Enter (Select) |
-| Pointer / touch | — | Click or tap any button |
+| One switch (standalone default) | Wait for the automatic highlight (2.0 s per item by default, adjustable 0.5–8 s standalone) | Press your switch to choose |
+| Two switches | Next switch moves the highlight | Select switch chooses |
+| Pointer / touch | — | Click or tap a button |
 
-The first launch scans automatically, and both Space and Enter select. Optional extras: arrow keys move, Escape goes back. Neither is ever required. Settings cover scan speed, first-item pause, repeat-press filter (0–1000 ms), speech, text size (18/22/26 px), high contrast and reduced motion. Settings are stored on this device.
+Standalone settings cover scan speed, first-item pause, repeat-press filter (0–1000 ms), speech, text size (18/22/26 px), high contrast and reduced motion. Settings are stored on this device. In the Hub, key mapping is handled by the Hub's switch calibration settings rather than the game's standalone key bindings.
+
+When embedded, the Hub's scan, voice and display preferences are applied, including supported input filtering, parking, speech wait, highlight colour, larger text, high contrast and reduced motion. The individual profile save contract keeps your expedition and tutorial separate from another local player's progress. These are local browser saves, not online accounts, and clearing browser storage can remove progress. The [Hub accessibility guide](https://github.com/southernadd-cmyk/switch/blob/main/accessibility.md) explains the shared control and save conventions. Browser tests use keyboard-equivalent switch presses; this documentation update does not establish physical-device access or WCAG conformance.
 
 ## Hub accessibility acceptance (DS-A01–A13)
 
-Reviewed [Benny's accessibility guide](https://github.com/NARBEHOUSE/Narbehouse.github.io/blob/main/bennyshub/ACCESSIBILITY.md), blob e879152ad11b56f7c6082027cd94a0e42d5645ab. The controls table above describes standalone play. In a same-origin Hub frame, shared managers supply access preferences: Enter selects in Auto Scan; Space is the brake when enabled. Two-switch mode uses Space/Enter. Separate-origin hosting does not inherit Hub storage.
+Reviewed [Benny's accessibility guide](https://github.com/NARBEHOUSE/Narbehouse.github.io/blob/main/bennyshub/ACCESSIBILITY.md), blob e879152ad11b56f7c6082027cd94a0e42d5645ab. The controls table above describes the player-facing switch roles. In a same-origin Hub frame, shared managers supply access preferences. Auto Scan uses the player's selection switch and, when configured, an optional Pause switch; manual scan uses Next and Select. Separate-origin hosting does not inherit Hub storage.
 
 | Area | Evidence / remaining work |
 | --- | --- |
@@ -42,7 +49,7 @@ Reviewed [Benny's accessibility guide](https://github.com/NARBEHOUSE/Narbehouse.
 | Difficulty | A10–11, PRs #162–163: emergency hull, crew, critical-system, repair and fuel recovery. Full campaign completion still needs testing. |
 | Graphics | A09, PR #161: shared quality resolver and three renderer profiles. Actual live inheritance, resize budget, first-launch readiness and target-device performance need dedicated validation. |
 
-This is a partial acceptance record, not certification. Physical one- and two-switch playthroughs, iOS Switch Control, actual host embedding, and full device-specific checks remain outstanding.
+This is a partial acceptance record, not certification. This milestone record describes the listed acceptance tests, not an exhaustive assessment of the current release. Hardware, audio, host embedding and device-specific checks should be recorded separately.
 
 ## Native keyboard navigation in the Switch Game Hub
 
@@ -56,9 +63,11 @@ Choose Relaxed when launching an expedition. It uses Story difficulty's starting
 
 ## What's playable
 
-The vertical slice: one handcrafted sector (The Drift), 6 jumps from Cinder Station to Relay Kappa-7. It has salvage, a rescue-or-strip dilemma, a signal anomaly, a mandatory raider fight (retreat allowed), a repair dock with trading and recruiting, and a final relay with three endings unlocked by clues. Also: crew stations, XP and level-ups, power management, repairs, autosave after every decision, and a debrief.
+**Short expedition** (roughly 10–15 minutes): one handcrafted sector (The Drift), 6 jumps from Cinder Station to Relay Kappa-7. It has salvage, a rescue-or-strip dilemma, a signal anomaly, a mandatory raider fight (retreat allowed), a repair dock with trading and recruiting, and a final relay with three endings unlocked by clues. Also: crew stations, XP and level-ups, power management, repairs, autosave after every decision, and a debrief.
 
-Full campaign (DS07c): choose **Length → Full campaign** on the launch screen. It has three CONTENT06 sectors: the Drift, the Shattered Relay and the Quiet Beyond. Each sector has 9 nodes: forks, a guaranteed dock, an archive, a guardian (pass under free escort, show a credential, or fight) and an exit. Pool events are drawn without repeats from 118 CONTENT01/03 encounters. Some make skill checks, and the preview states who rolls and the real odds. The campaign ends at LANTERN with Restore, Isolate or Destroy and five ending variants, each previewed before you confirm. Skill-check gear is sold only in campaigns, where it has checks to help with. The full campaign is the default on the launch screen; the short Drift expedition remains selectable.
+**Full campaign** (DS07c; roughly 45–75 minutes, can be resumed): choose **Length → Full campaign** on the launch screen. It has three CONTENT06 sectors: the Drift, the Shattered Relay and the Quiet Beyond. Each sector has 9 nodes: forks, a guaranteed dock, an archive, a guardian (pass under free escort, show a credential, or fight) and an exit. Pool events are drawn without repeats from 118 CONTENT01/03 encounters. Some make skill checks, and the preview states who rolls and the real odds. The campaign ends at LANTERN with Restore, Isolate or Destroy and five ending variants, each previewed before you confirm. Skill-check gear is sold only in campaigns, where it has checks to help with. The full campaign is the default on the launch screen; the short Drift expedition remains selectable.
+
+**The Names We Carry** is an experimental Ad Astra Per Aspera narrative expedition exposed by the standalone developer preview flag `?aapaPreview=1`; it is not the default campaign. It includes an authored mission computer, crew check-ins, logs, and decisions about isolated gateways. The ordinary short and full campaigns remain available.
 
 Crew (DS08, CONTENT02): twelve characters with their own traits. Eight join through campaign rescues, and docks hire Sana (slice) or Rafi (campaign). In sectors 2 and 3, crew at level 2 or higher offer **personal stories**, and pairs who have served together offer **relationship stories** that change trust (−2 to +2). These are optional downtime on the bridge, never during an event or fight. Open them from the bridge notice or from **Crew → Stories**, and choose **Later** to keep your place or **Decline** to drop one for good. Crew also say short lines about what is happening (narrative01 N08 and CONTENT02). Each line appears with the speaker's portrait and is kept in the journal; turn off **Announce crew voice lines** in Settings → Audio to stop them being read out.
 
@@ -98,9 +107,9 @@ DS10-2 replaces the previous overflow-lock approach with a real layout: a 3D sce
 
 A separate test constructs a 44-entry mission report and visits every page at desktop, tablet and enlarged-text phone sizes, verifying the opening and final lines. No save, RNG, switch timing or combat semantics change. See [the redesigned fixed-view acceptance contract](docs/DS10_REDESIGN.md).
 
-## DS10-1: fixed-screen navigation (no scrolling)
+## DS10-1: background — early fixed-screen navigation
 
-The cockpit uses a **single fixed screen** at all supported viewport sizes. There are no scrollable mission-text, menu, status, dialogue or modal panels. A global **Read mission / ship status** switch-scanned control opens a dedicated reading station: choose **Next text page**, **Previous text page**, **Ship resources and condition**, or **Return to game actions**. This temporarily replaces the action deck without adding entries to the six-choice combat menu, preserving **Commit**, **Plan / pause** and the other original key locations.
+The DS10-1 milestone introduced a **fixed-screen approach** at supported viewport sizes; DS10-2 above supersedes the earlier overflow-lock implementation. There are no scrollable mission-text, menu, status, dialogue or modal panels. A global **Read mission / ship status** switch-scanned control opens a dedicated reading station: choose **Next text page**, **Previous text page**, **Ship resources and condition**, or **Return to game actions**. This temporarily replaces the action deck without adding entries to the six-choice combat menu, preserving **Commit**, **Plan / pause** and the other original key locations.
 
 At phone widths and very short/zoomed windows, the default view prioritises **six large readable action buttons**. A switch-accessible **Views / Read** key opens the full 3D scene, mission text, or detailed ship status as separate fixed pages. On tablets the 3D scene and command deck remain visible together, with mission text on demand. Nothing is stacked into a long scrolling page. The phone header keeps Hull/Shield/Oxygen prominent; all Fuel/Supplies/Scrap/Parts/Crew values remain available through **Read ship resources and condition**. Reduced motion, graphics-off and keyboard-emulated one/two-switch input still work. Modal messages use explicit page commands when their content exceeds the visible area; dialogs remain fully keyboard/switch controllable.
 
@@ -120,7 +129,9 @@ Node version is pinned in `.nvmrc`. The build uses a relative base path, so it w
 
 ## Testing honesty
 
-The automated end-to-end tests drive the game with **keyboard events that emulate switches** as well as native Tab/Shift+Tab/Enter/Space navigation in Chromium. They are not physical switch testing. Playthroughs with real one- and two-switch hardware are a separate human release gate (DS10), and no such testing has been done yet.
+The automated end-to-end tests drive the game with **keyboard events that emulate switches** as well as native Tab/Shift+Tab/Enter/Space navigation in Chromium. They are not physical switch testing. Playthroughs with real one- and two-switch hardware are a separate human release gate (DS10). The automated tests do not independently verify the current release on physical devices or the quality of audible speech.
+
+The Hub maintainer reported testing the versions then listed on 23 December 2026 with a Pretorian SimplyWorks Switch Set in Chrome on Windows 11, in both one- and two-switch use. See the [dated Hub hardware report](https://github.com/southernadd-cmyk/switch/blob/main/accessibility.md#evidence-available). This does not certify later versions.
 
 ## Art
 
