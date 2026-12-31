@@ -29,7 +29,6 @@ test.describe('DS09-4 cockpit presentation stays accessible', () => {
     await twoSwitch(page,'__reader-close');
     expect(await page.evaluate(()=>localStorage.getItem('deadsignal.save.expedition.current'))).toBe(before);
     await twoSwitch(page, 'ch-log');
-    await twoSwitch(page, 'confirm-ok');
     await twoSwitch(page, 'enc-continue');
     await expect(page.locator('h1#screen-title')).toHaveText('Bridge');
     await expect(page.locator('#layout.bridge-theatre.has-3d #menu')).toBeVisible();

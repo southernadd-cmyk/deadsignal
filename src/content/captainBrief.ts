@@ -23,7 +23,7 @@ export function captainPriorities(s:GameState):string[]{
  if(down.length)rows.push('Priority: '+down[0].name+' is incapacitated'+(down.length>1?'; '+(down.length-1)+' other crew incapacitated':'')+'. Review treatment in Crew before jumping.');
  if(s.ship.hull<=10)rows.push('Priority: Hull is critical ('+s.ship.hull+' of '+s.ship.hullMax+'). Review repairs.');
  if(s.ship.systems.bridge.integrity===0)rows.push('Priority: The bridge is destroyed. Repair it before jumping.');
- if(strandedState(s)==='tow')rows.push('Priority: No affordable jump. Emergency tow is available in Navigate.');
+ if(strandedState(s)==='tow')rows.push('Priority: No affordable jump. Call the emergency tow from the Bridge or Navigate.');
  const upkeep=ceilCrewUpkeep(s);
  if(s.inventory.supplies<upkeep)rows.push('Priority: Supplies '+s.inventory.supplies+' of '+upkeep+' needed for the next jump. Review supplies before departing.');
  return rows.slice(0,3);

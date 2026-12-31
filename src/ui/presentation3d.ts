@@ -27,6 +27,8 @@ export interface Presentation3D {
 export interface CombatReplayPayload extends CombatReplay {
   key: string;
   seed: number;
+  /** Seed of the live view, so the replay shows the same ships and sky. */
+  sceneSeed?: string;
   round: number;
   enemy: { id: string; name: string };
 }
@@ -43,7 +45,7 @@ export function combatReplayPresentation(data: CombatReplayPayload): Presentatio
   let scene = replayCache.get(data);
   if (!scene) {
     scene = createCombatScene({
-      seed: `${data.seed}:${data.key}:3d16`,
+      seed: data.sceneSeed ?? `${data.seed}:${data.key}:3d16`,
       enemy: { id: data.enemy.id, name: data.enemy.name, archetype: archetypeFor(data.enemy.id) },
       replay: { initial: data.initial, events: data.events },
     });
@@ -54,6 +56,7 @@ export function combatReplayPresentation(data: CombatReplayPayload): Presentatio
 }
 
 const stableSeed = (s: GameState, part: string) => `${s.seed}:${s.sectorId}:${s.nodeId}:${part}`;
+export const combatSceneSeed = (s: GameState) => stableSeed(s, `combat:${s.combat!.encounterKey}`);
 const cast = (s: GameState): NarrativeCast[] => s.crew.map(c => ({ id: c.id, status: c.status }));
 
 /** Do not reveal chart nodes the player has not yet reached or been offered. */
@@ -100,7 +103,7 @@ function combatScene(s: GameState): SceneDescriptor {
     player: { hull: s.ship.hull, hullMax: s.ship.hullMax, shield: s.ship.shield, shieldMax: s.ship.shieldMax, status: 'active' as const },
     enemy: { hull: c.enemy.hull, hullMax: c.enemy.hullMax, shield: c.enemy.shield, shieldMax: c.enemy.shieldMax, status: 'active' as const },
   };
-  return createCombatScene({ seed: stableSeed(s, `combat:${c.encounterKey}`),
+  return createCombatScene({ seed: combatSceneSeed(s),
     enemy: { id: def, archetype, name: c.enemy.name },
     replay: { initial: snapshot, events: [{ kind: 'message', actor: 'player', text: c.intent.name }] },
   });

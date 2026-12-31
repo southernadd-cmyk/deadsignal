@@ -325,7 +325,7 @@ export function endRun(
         ? 'The Wayfarer is lost'
         : cause === 'crew'
           ? 'No one left at the controls'
-          : 'Stranded in the Drift';
+          : 'Stranded without fuel';
   const text =
     outcome === 'victory'
       ? ''

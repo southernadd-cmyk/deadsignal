@@ -3,7 +3,8 @@
  * They teach by pointing at real choices; the player may always choose differently.
  */
 import { cpUsed } from '../../engine/combat';
-import { installedWeapon } from '../../engine/equipment';
+import { fuelStopNeeded } from '../../engine/fuelPlan';
+import { strandedState } from '../../engine/travel';
 import type { GameState } from '../../engine/types';
 
 export function hintFor(s: GameState, screen: string): string | undefined {
@@ -16,19 +17,24 @@ export function hintFor(s: GameState, screen: string): string | undefined {
     if (c.intent.hazard && used === 0)
       return 'This shot starts a fire if it reaches your hull. Brace, Evade or full shields can stop it reaching the hull.';
     if (c.round === 1 && used === 0)
-      return `The enemy shows its next move under "Enemy intent". You get 2 command points (CP) per round. Try Attack → Fire ${installedWeapon(s).name} → its weapons, then Defend → Brace.`;
-    if (used === 1) return 'One command point left. Brace or Evade can soften the incoming hit. "If you commit now" shows exactly what will happen.';
+      return `The "Enemy" line shows its next move. You get 2 command points (CP) per round. Try Attack → its weapons, then Defend → Brace.`;
+    if (used === 1) return 'One command point left. Brace or Evade can soften the incoming hit. "If you commit" shows exactly what will happen.';
     if (used >= 2) return 'Plan full. Choose "Commit round" to carry it out — or Plan → Undo to change your mind. Nothing happens until you commit.';
     if (s.ship.hull < 12) return 'Hull is low. Retreat (Tactics) costs 2 CP and fuel, but saves the ship.';
     return 'Watch the intent: a "Recharge" round is a free chance to repair or attack without being hit.';
   }
+  if (s.phase === 'ended') return undefined;
   if (s.phase === 'encounter' && s.encounter) {
     if (screen === 'game-dock') return 'Spend scrap here. Fuel and supplies keep you moving; hull repairs keep you alive. Crew rest is free at a dock.';
     if (s.encounter.done) return 'Choose "Continue to the bridge" to plan your next jump.';
     if (s.encounter.id === 'derelict_kestrel') return 'Each choice lists its exact cost and risk underneath. Salvage gives scrap to spend at docks.';
     if (s.encounter.id === 'echo_anomaly') return 'Mara is Cautious: asking her first tells you exactly what the risky option will do.';
     if (s.encounter.id === 'relay_kappa') return 'This is the final decision. Clues you collected unlock extra options. Listening first costs nothing.';
-    return 'Choices show their costs. Leaving is always an option.';
+    return 'Each choice shows its cost and risk. Take your time: nothing here is timed.';
+  }
+  if (screen === 'game-bridge' || screen === 'game-nav') {
+    if (strandedState(s) === 'tow') return 'You do not have the fuel for any jump. "Call the emergency tow" is the first choice here.';
+    if (fuelStopNeeded(s)) return 'You do not have the fuel for any jump. "Visit the dock again" is the first choice here: buy fuel there.';
   }
   if (s.ship.fires.length || s.ship.breaches.length)
     return 'Fire or a breach is aboard. Ship → Fires and breaches deals with it for free outside combat. Jumping without doing so costs oxygen and integrity.';

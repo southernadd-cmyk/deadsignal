@@ -130,3 +130,11 @@ html.text-large #layout.combat-theatre #scanbar .act-label{font-size:1rem;line-h
 html.hc .combat-orders .combat-essentials{background:#000;color:#fff;border-color:#ff0}
 @media(max-width:600px){.combat-orders .combat-essentials{font-size:16px}}
 @media(max-height:560px){.combat-orders .combat-essentials{font-size:14px}}
+
+/* Headings are gold on the dark panel. The shared label plate (teal or red) behind
+   gold text left them at about 1:1 contrast. */
+.combat-brief .battlefield h2.h-small{background:none;padding:0;color:var(--combat-amber)}
+/* On very short screens the six orders and the reader button come first; the hint is in the reader. */
+@media(max-height:360px){#layout.combat-theatre .combat-orders #hint:not([hidden]){display:none}}
+/* The forecast lives on the line above the orders, which is never cut off. */
+.combat-brief .battlefield .projection{display:none}

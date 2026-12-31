@@ -141,7 +141,10 @@ function choice(c: Raw, sceneIds: Set<string>, where: string, sceneId: string): 
     const effects = (o.fixed.effects ?? []).map((e: Raw) => effect(e, w));
     if (n.combat) effects.push(n.combat);
     base.requires = guards(requires, [effects]);
-    return { ...base, effects, result: o.fixed.text ?? '', next: n.scene ?? undefined };
+    // Confirmation is for costs, risks and lost chances. A choice that only records a story
+    // note takes nothing away, so it commits on the first press.
+    const free = effects.every((e: Effect) => e.kind === 'flag');
+    return { ...base, confirm: base.confirm && !free, effects, result: o.fixed.text ?? '', next: n.scene ?? undefined };
   }
   if (!o.success || !o.failure || !c.check) bad(w, 'needs fixed, or success + failure + check');
   const ck = c.check;

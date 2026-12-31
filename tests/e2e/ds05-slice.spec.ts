@@ -89,6 +89,8 @@ test.describe('DS05 complete vertical slice', () => {
     for (let round = 0; round < 40; round++) {
       const t = (await h1(page).textContent()) ?? '';
       if (!t.startsWith('Combat')) break;
+      // While last round's orders are offered again, an empty commit is under Plan.
+      if (!(await page.locator('[data-id="c-commit"]').count())) await go('c-plan');
       await go('c-commit');
       if (await page.getByRole('dialog').count()) await go('confirm-ok');
     }
@@ -117,7 +119,6 @@ test.describe('DS05 complete vertical slice', () => {
     await jump(page, 'narrows', c.go);
     await c.go('ch-fight');
     await c.go('c-attack');
-    await c.go('c-fire');
     await c.go('o--kind-fire-target-weapons-');
     await c.go('c-defend');
     await c.go('o--kind-brace-');

@@ -34,7 +34,6 @@ async function load(page: Page, settings: Record<string, unknown> = {}) {
 
 async function oneRound(page: Page) {
   await twoSwitch(page, 'c-attack');
-  await twoSwitch(page, 'c-fire');
   await twoSwitch(page, 'o--kind-fire-target-hull-');
   await twoSwitch(page, 'c-commit');
   await twoSwitch(page, 'confirm-ok');

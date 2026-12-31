@@ -3,8 +3,8 @@ import { publishAchievements } from './hub-achievements';
 import { SECTORS } from '../content/sectors';
 import { actionProblem, newGame, resolve, type NewGameOptions } from '../engine/game';
 import { combatVisualSnapshot } from '../engine/combat';
-import type { CombatReplayPayload } from './presentation3d';
-import type { GameAction, GameState } from '../engine/types';
+import { combatSceneSeed, type CombatReplayPayload } from './presentation3d';
+import type { GameAction, GameState, Order } from '../engine/types';
 import { SaveStore, type SlotKind, wrap } from '../storage/save';
 import type { App } from './app';
 
@@ -14,6 +14,8 @@ export class Session {
   saveFailed = false;
   /** Last committed round's graphics, in memory only: never written to save slots. */
   combatReplay: CombatReplayPayload | null = null;
+  /** Orders of the last committed round, in memory only: a shortcut, never part of a save. */
+  private lastOrders: { fight: string; orders: Order[] } | null = null;
 
   constructor(
     public state: GameState,
@@ -32,6 +34,25 @@ export class Session {
     return actionProblem(this.state, a);
   }
 
+  /** Last round's orders if every one of them could be queued again right now, else null. */
+  repeatableOrders(): Order[] | null {
+    const c = this.state.combat;
+    if (!c || c.queued.length || this.lastOrders?.fight !== c.encounterKey) return null;
+    let s = this.state;
+    for (const order of this.lastOrders.orders) {
+      const res = resolve(s, { type: 'QUEUE', order });
+      if (res.error) return null;
+      s = res.state;
+    }
+    return this.lastOrders.orders;
+  }
+
+  /** Queue last round's orders through the ordinary QUEUE action, one by one. */
+  repeatOrders(): boolean {
+    const orders = this.repeatableOrders();
+    return !!orders && orders.every((order) => this.dispatch({ type: 'QUEUE', order }, { quiet: true }));
+  }
+
   /** Resolve an action atomically, save, then announce. Returns true on success. */
   dispatch(a: GameAction, opts: { quiet?: boolean } = {}): boolean {
     const before = this.state;
@@ -45,11 +66,14 @@ export class Session {
     this.state = res.state;
     this.persist();
     publishAchievements(before, this.state, a);
+    if (a.type === 'COMMIT' && before.combat?.queued.length) {
+      this.lastOrders = { fight: before.combat.encounterKey, orders: structuredClone(before.combat.queued) };
+    }
     // Capture the one committed resolution; never re-run combat to animate it.
     if (a.type === 'COMMIT' && initial && before.combat && this.app.settings.graphicsEnabled) {
       const cues = res.events.flatMap(e => e.kind === 'visual' && e.visual ? [e.visual] : []);
       this.combatReplay = cues.length ? {
-        key: `${before.combat.encounterKey}:${before.combat.round}`, seed: before.seed,
+        key: `${before.combat.encounterKey}:${before.combat.round}`, seed: before.seed, sceneSeed: combatSceneSeed(before),
         round: before.combat.round,
         enemy: { id: before.combat.enemy.defId, name: before.combat.enemy.name },
         initial, events: cues,

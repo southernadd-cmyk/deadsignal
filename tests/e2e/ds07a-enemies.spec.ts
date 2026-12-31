@@ -56,7 +56,6 @@ test.describe('DS07a enemies, switch only', () => {
     await twoSwitch(page, 'c-tactics');
     await twoSwitch(page, 'o--kind-scan-');
     await twoSwitch(page, 'c-attack');
-    await twoSwitch(page, 'c-fire');
     await twoSwitch(page, 'o--kind-fire-target-hull-');
     await twoSwitch(page, 'c-commit');
     await expect(page.locator('h1')).toHaveText('Combat — round 2');

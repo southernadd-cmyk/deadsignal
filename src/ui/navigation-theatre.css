@@ -76,3 +76,6 @@ html.hc .navigation-theatre .navigation-brief .routemap :is(.here,.route-focused
  .navigation-theatre .navigation-legend{font-size:12px}
  .navigation-theatre .navigation-brief .routemap text{font-size:4px}
 }
+
+.navigation-theatre .navigation-brief .tag{background:none;padding:0;color:var(--navigation-amber)}
+.navigation-theatre .navigation-brief .navigation-warning{flex:none;font-weight:700;color:var(--navigation-amber)}
