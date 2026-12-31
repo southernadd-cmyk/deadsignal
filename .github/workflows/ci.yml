@@ -10,9 +10,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test:
+  scope:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 5
+    outputs:
+      scope: ${{ steps.scope.outputs.scope }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,55 +40,62 @@ jobs:
           fi
           echo "scope=$scope" >> "$GITHUB_OUTPUT"
           echo "Validation scope: $scope"
+
+  checks:
+    needs: scope
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
       - name: Typecheck
-        if: steps.scope.outputs.scope != 'layout'
+        if: needs.scope.outputs.scope != 'layout'
         run: npm run typecheck
       - name: Targeted cinematic unit tests
-        if: steps.scope.outputs.scope == 'cinematic'
+        if: needs.scope.outputs.scope == 'cinematic'
         run: npx vitest run tests/unit/characterMontage.test.ts tests/unit/cinematicStills.test.ts tests/unit/storyArt.test.ts
       - name: Unit tests (including AAPA narrative regression)
-        if: steps.scope.outputs.scope == 'full'
+        if: needs.scope.outputs.scope == 'full'
         env:
           STORY_COVERAGE_REPORT: story-coverage-report.json
           STORY_STATE_REPORT: story-state-report.json
         run: npm test
       - name: 3D combat sampling benchmark (CPU only)
-        if: steps.scope.outputs.scope == 'full'
+        if: needs.scope.outputs.scope == 'full'
         run: node scripts/benchmark-combat-3d.mjs
       - name: Build
         run: npx vite build
-        if: steps.scope.outputs.scope == 'layout'
+        if: needs.scope.outputs.scope == 'layout'
       - name: Full build
-        if: steps.scope.outputs.scope != 'layout'
+        if: needs.scope.outputs.scope != 'layout'
         run: npm run build
       - name: Verify keyboard release artifact inventory
-        if: steps.scope.outputs.scope == 'full'
+        if: needs.scope.outputs.scope == 'full'
         run: node scripts/verify-keyboard-release.mjs --built-only
       - uses: actions/cache@v4
         id: chromium-cache
+        if: needs.scope.outputs.scope != 'full'
         with:
           path: ~/.cache/ms-playwright
           key: chromium-ubuntu24-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
       - name: Install Playwright Chromium
-        if: steps.chromium-cache.outputs.cache-hit != 'true'
+        if: needs.scope.outputs.scope != 'full' && steps.chromium-cache.outputs.cache-hit != 'true'
         run: npx playwright install chromium
       - name: Cinematic render verification
-        if: steps.scope.outputs.scope == 'cinematic'
+        if: needs.scope.outputs.scope == 'cinematic'
         run: npx playwright test tests/e2e/cinematic-art.spec.ts --retries=0 --reporter=list,html
       - name: Fast layout and switch-accessibility checks
-        if: steps.scope.outputs.scope == 'layout'
+        if: needs.scope.outputs.scope == 'layout'
         run: npx playwright test tests/e2e/title-layout.spec.ts tests/e2e/aaa-shell.spec.ts tests/e2e/ds09-cockpit-redesign.spec.ts tests/e2e/ds10-no-scroll.spec.ts tests/e2e/dsui08-cross-screen.spec.ts --retries=0 --max-failures=1 --reporter=list,html
-      - name: Full end-to-end regression
-        if: steps.scope.outputs.scope == 'full'
-        run: npm run test:e2e -- --max-failures=1
       - name: Upload narrative coverage inventory
         uses: actions/upload-artifact@v4
-        if: always() && steps.scope.outputs.scope == 'full'
+        if: always() && needs.scope.outputs.scope == 'full'
         with:
           name: aapa-story-coverage
           path: story-coverage-report.json
@@ -94,7 +103,7 @@ jobs:
           if-no-files-found: warn
       - name: Upload persistent narrative state inventory
         uses: actions/upload-artifact@v4
-        if: always() && steps.scope.outputs.scope == 'full'
+        if: always() && needs.scope.outputs.scope == 'full'
         with:
           name: aapa-story-state-inventory
           path: story-state-report.json
@@ -117,3 +126,67 @@ jobs:
             playwright-report
             test-results
           retention-days: 7
+
+  # The full browser suite, split so that its parts run side by side.
+  # Playwright gives every test to exactly one part.
+  browser:
+    needs: scope
+    if: needs.scope.outputs.scope == 'full'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6]
+    name: browser (${{ matrix.part }} of 6)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx vite build
+      - uses: actions/cache@v4
+        id: chromium-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: chromium-ubuntu24-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
+      - name: Install Playwright Chromium
+        if: steps.chromium-cache.outputs.cache-hit != 'true'
+        run: npx playwright install chromium
+      - name: Full end-to-end regression
+        run: npm run test:e2e -- --shard=${{ matrix.part }}/6 --max-failures=1
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'pull_request'
+        with:
+          name: cockpit-visual-review-${{ matrix.part }}
+          path: playwright-report
+          retention-days: 5
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report-${{ matrix.part }}
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7
+
+  # One result for the whole workflow: green only when every part that should run passed.
+  test:
+    needs: [scope, checks, browser]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Every part passed
+        env:
+          SCOPE: ${{ needs.scope.outputs.scope }}
+          SCOPED: ${{ needs.scope.result }}
+          CHECKS: ${{ needs.checks.result }}
+          BROWSER: ${{ needs.browser.result }}
+        run: |
+          echo "scope=$SCOPE ($SCOPED) checks=$CHECKS browser=$BROWSER"
+          [ "$SCOPED" = success ] && [ "$CHECKS" = success ] || exit 1
+          if [ "$SCOPE" = full ]; then [ "$BROWSER" = success ]; else [ "$BROWSER" = skipped ]; fi
