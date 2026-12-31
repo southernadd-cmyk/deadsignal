@@ -111,7 +111,7 @@ export function registerGame(app: App): void {
 function continueRun(app: App, slot: SlotKind): void {
   const res = store.load(slot);
   if (res.state) {
-    session = new Session(res.state, slot, store, app);
+    session = new Session(res.state, slot, store, app, res.retry);
     app.ui.view = 'main';
     for(const k of Object.keys(app.ui))if(k.startsWith('mission:'))delete app.ui[k];
     app.announce('Expedition loaded.');
@@ -1421,6 +1421,31 @@ function downloadText(filename: string, text: string): boolean {
 
 // ------------------------------------------------------------------ debrief
 
+/** Take a lost run up again from a restore point. Nothing is dispatched, so nothing is awarded. */
+function retryRun(app: App, kind: 'fight' | 'dock'): void {
+  const { slot, retry } = session!;
+  session = new Session(structuredClone(retry[kind]!), slot, store, app, kind === 'fight' ? retry : { dock: retry.dock });
+  session.persist();
+  app.ui.view = 'main';
+  for (const k of Object.keys(app.ui)) if (k.startsWith('mission:')) delete app.ui[k];
+  const s = session.state;
+  app.announce(kind === 'fight' ? `The fight with ${s.combat!.enemy.name} starts again.` : `Back at ${SECTORS[s.sectorId].nodes[s.nodeId].name}, as you arrived.`);
+  app.go(playScreen);
+}
+
+function retryActions(app: App): MenuNode[] {
+  const { fight, dock } = session!.retry;
+  if (session!.state.result?.outcome !== 'defeat') return [];
+  return [
+    ...(fight ? [action('db-retry-fight', 'Try this fight again', () => retryRun(app, 'fight'), {
+      description: `${fight.combat!.enemy.name}, round 1. Hull ${fight.ship.hull}/${fight.ship.hullMax}.`,
+    })] : []),
+    ...(dock ? [action('db-retry-dock', 'Return to last dock', () => retryRun(app, 'dock'), {
+      description: `${SECTORS[dock.sectorId].nodes[dock.nodeId].name}. Hull ${dock.ship.hull}/${dock.ship.hullMax}, ${dock.inventory.fuel} fuel, ${dock.inventory.scrap} scrap.`,
+    })] : []),
+  ];
+}
+
 function debriefScreen(app: App): ScreenView {
   const s = session!.state;
   const r = s.result!;
@@ -1429,6 +1454,7 @@ function debriefScreen(app: App): ScreenView {
   const fate = crewFates(s);
   const tut = s.tutorial;
   const aftermath=aapaCombatAftermath(s);
+  const retries = retryActions(app);
   const endingLines=aapaEndingLines(s);
   if(endingLines.length&&!app.ui['mission:ending-report'])return endingTransmissionScreen(app,s,endingLines);
   return {
@@ -1461,17 +1487,19 @@ function debriefScreen(app: App): ScreenView {
         ${s.campaign ? `<dt>Faction standing</dt><dd>Relay Authority ${s.factionStanding.authority}, Free Haulers ${s.factionStanding.haulers}, Choir of Silence ${s.factionStanding.choir}</dd>` : ''}
       </dl>`,
     intro: [r.title+'. '+r.text,...aftermath].join(' '),
-    focus: endingLines.length?'db-ending-read':'db-new',
+    focus: retries[0]?.id ?? (endingLines.length?'db-ending-read':'db-new'),
     menu: [
+      ...retries,
       ...(endingLines.length?[action('db-ending-read','Read ending again',()=>{delete app.ui['mission:ending-report'];delete app.ui['mission:ending-index'];app.go(playScreen);})]:[]),
       ...(aapaJournalAvailable(s)?[action('db-journal','Expedition journal',()=>setView(app,'journal'))]:[]),
       action('db-new', tut ? 'Start a real expedition' : 'New expedition', () => {
-        store.clear(session!.slot);
+        // With a retry on offer the save stays until a new run really replaces it.
+        if (!retries.length || tut) store.clear(session!.slot);
         session = null;
         app.go(launchScreen);
       }),
       action('db-title', 'Return to title', () => {
-        store.clear(session!.slot);
+        if (!retries.length) store.clear(session!.slot);
         session = null;
         app.go(titleScreen);
       }),
