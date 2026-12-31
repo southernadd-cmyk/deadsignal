@@ -217,8 +217,9 @@ describe('sector transition', () => {
 });
 
 describe('guardian gates', () => {
-  const atGate = (seed = 8): GameState => {
+  const atGate = (seed = 8, difficulty: GameState['difficulty'] = 'standard'): GameState => {
     let s = campaign(seed);
+    s.difficulty = difficulty;
     s = settle(s);
     s.nodeId = 'the_drift:archive';
     s.visited.push(s.nodeId);
@@ -227,8 +228,8 @@ describe('guardian gates', () => {
     return run(s, { type: 'JUMP', to: 'the_drift:gate' });
   };
 
-  it('escorted passage is free and needs no clue; credentials need the record', () => {
-    let s = atGate();
+  it('on Story, escorted passage is free and needs no clue; credentials need the record', () => {
+    let s = atGate(8, 'story');
     expect(s.encounter!.id).toBe('c06_s1_gate');
     const cred = visibleChoices(s).find((c) => c.id === 'credential')!;
     expect(choiceProblem(s, cred)).toMatch(/echo map|clue/i);

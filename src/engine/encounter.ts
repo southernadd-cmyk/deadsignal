@@ -11,6 +11,7 @@ import { say, lineText, arrivalNarration } from './narrative';
 import { CAMPAIGN, CAMPAIGN_DOCK } from '../content/campaign';
 import { pickVariant, variantPreview } from './campaign';
 import { activeGear } from './gear';
+import { escortToll } from './threats';
 import { startCombat } from './combat';
 import type { Rng } from './rng';
 import { SYSTEM_NAMES, type Crew, type GameEvent, type GameState } from './types';
@@ -138,6 +139,8 @@ export function visibleChoices(s: GameState): Choice[] {
 
 /** Preview text, upgraded with exact outcome knowledge if a reveal has happened. */
 export function choicePreview(s: GameState, ch: Choice): string {
+  const toll = escortToll(s, ch);
+  if (toll) return toll.preview;
   const rp = ch.revealedPreview;
   if (rp && s.encounter?.revealed.includes(rp.key)) {
     return (s.encounter.rolls[rp.roll] ?? 1) < rp.p ? rp.ifSuccess : rp.ifFailure;
@@ -145,6 +148,11 @@ export function choicePreview(s: GameState, ch: Choice): string {
   const ending = ch.effects.find((e): e is Extract<Effect, { kind: 'ending' }> => e.kind === 'ending');
   if (ending?.variants) return `${ch.preview} ${variantPreview(s, ending.variants)}`;
   return ch.chance?.check ? `${ch.preview} ${checkText(s, ch.chance)}` : ch.preview;
+}
+
+/** Whether to ask first: the choice says so, or this run charges for it. */
+export function choiceNeedsConfirm(s: GameState, ch: Choice): boolean {
+  return !!ch.confirm || !!escortToll(s, ch)?.costs;
 }
 
 export function applyEffect(s: GameState, events: GameEvent[], e: Effect, out: string[], rng: Rng): void {
@@ -304,6 +312,8 @@ export function choose(s: GameState, events: GameEvent[], choiceId: string, rng:
   if (first) s.claimed.push(claim);
   log(s, events, `Choice: ${ch.label}.`);
   for (const e of ch.effects) if (first || e.kind === 'reveal') applyEffect(s, events, e, out, rng);
+  const toll = first ? escortToll(s, ch) : null;
+  if (toll) out.push(toll.pay(events));
   let chanceText = '';
   let next = ch.next;
   let succeeded = !ch.chance;
@@ -329,7 +339,7 @@ export function choose(s: GameState, events: GameEvent[], choiceId: string, rng:
     }
   }
   clampShip(s);
-  const text = [chanceText, ch.result, ...out].filter(Boolean).join(' ');
+  const text = [toll?.line, chanceText, ch.result, ...out].filter(Boolean).join(' ');
   // Reveal-style choices that loop back to the same scene keep the encounter open.
   if (ch.id === 'mara_scan' && enc.revealed.includes('probe')) {
     const v = (enc.rolls.probe ?? 1) < 0.5;

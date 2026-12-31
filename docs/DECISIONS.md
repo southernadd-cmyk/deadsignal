@@ -385,3 +385,26 @@ One defensive tactic won every automated campaign without losing hull. The owner
 | Resource-preserving, fighting every guardian | 100 | 100% | 80% | 100% | 0% |
 
 Seeds are the same before and after. `docs/BALANCE.md` was generated before this change.
+
+## Sector threats on Standard and Hard (2026-12-31)
+
+The owner chose to give each sector one threat that no route avoids. The rules are in `src/engine/threats.ts`; Relaxed and Story keep free escorts, no fatigue and the old text.
+
+- **Sector 1, Drift Warden.** The escort costs 3 supplies, or all of them if there are fewer. With none, it is free. The echo map still passes free.
+- **Sector 2, Quarantine Eye.** The escort's scan does 2 damage to the shield system. If that is already destroyed, it is free. The crew manifest still passes free.
+- **Sector 3, the Cadence.** Crossing into the Quiet Beyond gives everyone 2 fatigue, up to the usual 5. The bridge warns first and names anyone it would leave too tired to use skills. The Last Gate's escort and the source key are free.
+- **Shown first, then asked.** The cost is on the route, on the choice and in a confirmation. A free choice still takes one press.
+- **Never stuck.** No choice is ever unavailable for lack of supplies or shields, and fuel is never taken, so the fuel plan stays true.
+- **Charged once.** An escort is paid when chosen and the Cadence is applied by the crossing itself. There are no dice, and no new save data.
+- **The Cadence line** names Kit and Dax when they are aboard and conscious; otherwise it names two people who are.
+
+| Automated player | Games each | Standard before | Standard after | Hard before | Hard after |
+|---|---|---|---|---|---|
+| Explorer (random choices) | 400 | 52% (206) | 50% (201) | 32% (128) | 31% (124) |
+| Explorer who takes every escort | 100 | 9% | 8% | 6% | 4% |
+| Explorer who shows the record when it has it | 100 | 11% | 11% | 4% | 4% |
+| Defensive, fights every guardian | 100 | 96% | 96% | 93% | 93% |
+| Repair-first, fights every guardian | 100 | 100% | 100% | 96% | 96% |
+| Good player, fights every guardian | 20 | 100% | 100% | 100% | 100% |
+
+Seeds are the same before and after. Players who avoid the guardians mostly lose by running out of fuel, before and after, because they miss the guardians' salvage.
