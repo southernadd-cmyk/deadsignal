@@ -49,10 +49,22 @@ async function loseTheFight(page: Page) {
 /** The debrief's own choices (the last round's animation adds a passing Skip button). */
 const choices = (page: Page) => page.locator('#menu [data-scan]').evaluateAll((all) => all.map((e) => (e as HTMLElement).dataset.id!).filter((id) => id.startsWith('db-')));
 
+/** The extra choices must not push the result off the screen or shuffle the buttons. */
+const resultIsReadable = (page: Page) => page.evaluate(() => {
+  const el = document.querySelector('.ending-title')!, r = el.getBoundingClientRect(), p = el.closest('#screen-body')!.getBoundingClientRect();
+  const left = [...document.querySelectorAll('#menu .act')].map((b) => b.getBoundingClientRect());
+  return r.height > 0 && r.top >= p.top - 1 && r.bottom <= p.bottom + 1 && el.checkVisibility()
+    && left.every((b, i) => i === 0 || (b.top === left[i - 1].top && b.left > left[i - 1].left));
+});
+
 test('two switches: lose, close the game, come back and try the fight again', async ({ page }) => {
+  // The game's own space inside the hub at 1366x768.
+  await page.setViewportSize({ width: 1358, height: 713 });
   const { s, retry } = nearlyLost();
   await open(page, wrap(s, retry));
   await loseTheFight(page);
+  await expect(page.locator('[data-id="replay-skip"]')).toBeVisible();
+  await expect.poll(() => resultIsReadable(page)).toBe(true);
   expect(await choices(page)).toEqual(['db-retry-fight', 'db-retry-dock', 'db-new', 'db-title']);
   await page.reload();
   await twoSwitch(page, 'title-continue');
@@ -95,20 +107,15 @@ test('a defeat saved by the earlier version opens without the retry choices', as
   await expect(page.locator('[data-id="title-continue"]')).toHaveAttribute('aria-disabled', 'true');
 });
 
-for (const v of [{ width: 1366, height: 768, textSize: 18 }, { width: 1024, height: 768, textSize: 18 }, { width: 390, height: 773, textSize: 18 }, { width: 360, height: 669, textSize: 26 }, { width: 732, height: 312, textSize: 18 }]) {
+for (const v of [{ width: 1366, height: 768, textSize: 18 }, { width: 1358, height: 713, textSize: 18 }, { width: 1024, height: 768, textSize: 18 }, { width: 390, height: 773, textSize: 18 }, { width: 360, height: 669, textSize: 26 }, { width: 732, height: 312, textSize: 18 }]) {
   test(`all four choices fit at ${v.width}x${v.height}, text ${v.textSize}`, async ({ page }) => {
     await page.setViewportSize({ width: v.width, height: v.height });
     const { s, retry } = nearlyLost();
     await open(page, wrap(resolve(s, { type: 'COMMIT' }).state, retry), { textSize: v.textSize });
     await twoSwitch(page, 'title-continue');
     await expect(page.locator('#menu .act')).toHaveCount(4);
-    if (v.width > 1150) {
-      // The two extra choices must not push the result off the screen.
-      const seen = await page.locator('.ending-title').evaluate((el) => {
-        const r = el.getBoundingClientRect(), p = el.closest('#screen-body')!.getBoundingClientRect();
-        return r.height > 0 && r.top >= p.top - 1 && r.bottom <= p.bottom + 1 && el.checkVisibility();
-      });
-      expect(seen).toBe(true);
+    if (v.width > 1100) {
+      expect(await resultIsReadable(page)).toBe(true);
     }
     const cut = await page.locator('#menu .act').evaluateAll((all) => all.filter((b) => {
       const r = b.getBoundingClientRect();

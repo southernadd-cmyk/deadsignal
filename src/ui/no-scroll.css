@@ -968,6 +968,8 @@ html:not(.hc) .scene-zone[data-scene-mode='navigation'] .scene-corner-bl {border
 }
 
 /* Retry choices after a defeat stay on one row, so the result text keeps its room. */
-@media(min-width:1151px){
- #layout[data-screen="game-debrief"] #menu:has([data-id^="db-retry"]){grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-columns:none}
+@media(min-width:1101px) and (min-height:561px){
+ #layout[data-screen="game-debrief"][data-reader="false"]:has(#menu>[data-id^="db-retry"]){grid-template-rows:auto minmax(0,1fr) 210px}
+ #layout[data-screen="game-debrief"][data-reader="false"] .panel #menu:has(>[data-id^="db-retry"]){grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr);grid-template:none!important}
+ #layout[data-screen="game-debrief"][data-reader="false"] .panel #menu:has(>[data-id^="db-retry"])>.act:nth-child(n){grid-column:auto!important;grid-row:1!important}
 }
