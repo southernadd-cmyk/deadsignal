@@ -83,7 +83,6 @@ test.describe('DS07b weapons, switch only', () => {
     await expect(page.locator('h1')).toHaveText('Combat — round 1');
     await expect(page.locator('[data-id=c-attack]')).toContainText('Ion Disruptor');
     await twoSwitch(page, 'c-attack');
-    await twoSwitch(page, 'c-fire');
     // Hull only: an ion weapon cannot target systems.
     await expect(page.locator('[data-id=o--kind-fire-target-weapons-]')).toHaveCount(0);
     await twoSwitch(page, 'o--kind-fire-target-hull-');

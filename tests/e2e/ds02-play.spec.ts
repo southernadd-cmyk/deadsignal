@@ -15,7 +15,6 @@ async function fightToTheEnd(page: Page) {
   for (let i = 0; i < 12; i++) {
     if (!(await h1(page).textContent())?.startsWith('Combat')) return;
     await twoSwitch(page, 'c-attack');
-    await twoSwitch(page, 'c-fire');
     const target = (await page.evaluate(() =>
       Array.from(document.querySelectorAll('#menu [data-scan]')).map((e) => (e as HTMLElement).dataset.id!),
     )).find((id) => id.includes('weapons'))!;

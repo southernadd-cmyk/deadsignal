@@ -1,7 +1,7 @@
 import { patrolVoices } from '../../content/battleVoices';
 import {crewExchange} from '../../content/aapaExchanges';
 /** Game screens: launch, bridge, navigation, ship, crew, journal, encounter, pause, debrief. */
-import { type MenuNode, action, group } from '../../access/menu';
+import { type ConfirmSpec, type MenuNode, action, group } from '../../access/menu';
 import { ENCOUNTERS, ENDINGS, type Scene } from '../../content/encounters';
 import { PERKS, TRAITS } from '../../content/crew';
 import { SECTORS, nodeName } from '../../content/sectors';
@@ -18,6 +18,7 @@ import { installedUpgrades, reactorBonus, upgradeAmount, upgradeOf } from '../..
 import { ITEMS, LIMITS, isEnabled, type ConsumableDef, type GearDef, type ItemDef, type ModuleDef, type UpgradeDef, type WeaponDef } from '../../content/equipment';
 import { consumableSummary, targetKind, usableConsumables } from '../../engine/consumables';
 import { GEAR_CONDITIONS, gearOf, gearSummary, gearSuppressed } from '../../engine/gear';
+import { affordableFuel, cannotJump, fuelPlan, fuelStopNeeded } from '../../engine/fuelPlan';
 import { previewJump, strandedState, jumpFuelCost, isDockHere, thrustersProblem } from '../../engine/travel';
 import { type Difficulty, type GameState, type PerkId, type SkillId, type SystemId, POWERED, SKILLS, STATIONS, STATION_ROLE, SYSTEM_IDS, SYSTEM_NAMES } from '../../engine/types';
 import { CREW_DEFS } from '../../content/crew';
@@ -152,7 +153,7 @@ const openingScreen: ScreenFn = (app) => {
     menu: [
       action('opening-next', 'Continue', () => {
         if (i + 1 >= lines.length) finish();
-        else { app.ui.openingIndex = i + 1; app.go(openingScreen); }
+        else { app.ui.openingIndex = i + 1; app.go(openingScreen, { focus: 'opening-next' }); }
       }),
       action('opening-skip', 'Skip opening', finish),
     ],
@@ -227,7 +228,7 @@ export const launchScreen: ScreenFn = (app) => {
           app.announce(`${x.label} selected.`);
           app.go(launchScreen, { focus: 'launch-start' });
         }, { description: x.text }),
-      ), 'Story, Standard or Hard.'),
+      ), 'Relaxed, Story, Standard or Hard.'),
       group('launch-mode', `Length: ${m.label}`, modes.map((x) =>
         action(`launch-m-${x.id}`, `${x.label}${x.id === mode ? ' (selected)' : ''}`, () => {
           app.ui.mode = x.id;
@@ -366,10 +367,26 @@ const backToBridge = (app: App) => action('back-main', 'Back', () => setView(app
 
 // ------------------------------------------------------------------ bridge
 
+const FUEL_AT_DOCK = 'Not enough fuel for any jump. Visit the dock again and buy fuel.';
+
+/** The once-per-run tow, offered on the bridge and wherever a jump is refused for lack of fuel. */
+function towAction(app: App, id: string): MenuNode {
+  return action(id, 'Call the emergency tow', () => act(app, { type: 'TOW' }), {
+    description: `Once per run: +${TOW.fuel} fuel, costs ${TOW.scrap} scrap (owed at the next dock if you are short).`,
+    confirm: { title: 'Call the emergency tow?', body: `This can be done only once per run. You gain ${TOW.fuel} fuel and pay ${TOW.scrap} scrap (any shortfall becomes debt at the next dock).`, confirmLabel: 'Call the tow' },
+  });
+}
+
+function revisitDock(app: App, id: string): MenuNode {
+  const s = session!.state;
+  return action(id, 'Visit the dock again', () => act(app, { type: 'REVISIT_DOCK' }), { description: `Trade and repair at ${SECTORS[s.sectorId].nodes[s.nodeId].name}.` });
+}
+
 function alerts(s: GameState): string[] {
   const out: string[] = [];
   const st = strandedState(s);
   if (st === 'tow') out.push(`Not enough fuel for any jump. Emergency tow available once: +${TOW.fuel} fuel for ${TOW.scrap} scrap.`);
+  else if (fuelStopNeeded(s)) out.push(FUEL_AT_DOCK);
   if (s.ship.hull <= 10) out.push(`Hull critical: ${s.ship.hull}/${s.ship.hullMax}.`);
   if (s.ship.oxygen <= 3) out.push(`Oxygen low: ${s.ship.oxygen}/${s.ship.oxygenMax}.`);
   if (!systemWorking(s, 'life_support')) out.push('Life support is off: oxygen falls by 2 on each arrival.');
@@ -396,9 +413,10 @@ function bridgeScreen(app: App): ScreenView {
   if(s.director){
     menu.unshift(action('br-mission','Mission computer',()=>setView(app,'mission')),action('br-captain-log','Captain’s log',()=>openCaptainLog(app)));
   }
+  const refuel = fuelStopNeeded(s);
+  if (isDockHere(s)) menu.splice(refuel ? 0 : 4, 0, revisitDock(app, 'br-dock'));
   const story = s.director?null:storyNotice(s);
-  if (story) menu.splice(4, 0, action('br-story', story.label, () => openStory(app, story.id), { description: story.text }));
-  if (isDockHere(s)) menu.push(action('br-dock', 'Visit the dock again', () => act(app, { type: 'REVISIT_DOCK' }), { description: `Trade and repair at ${node.name}.` }));
+  if (story) menu.splice(isDockHere(s) ? 5 : 4, 0, action('br-story', story.label, () => openStory(app, story.id), { description: story.text }));
   const nextSector = s.campaign ? CAMPAIGN[s.sectorId].next : null;
   if (nextSector && s.nodeId === CAMPAIGN[s.sectorId].exit) {
     const p = session!.problem({ type: 'NEXT_SECTOR' });
@@ -409,12 +427,8 @@ function bridgeScreen(app: App): ScreenView {
       description: `Cross into ${to.name}. No fuel or supplies: this is not a jump. ${to.goal}`,
     }));
   }
-  if (strandedState(s) === 'tow') {
-    menu.push(action('br-tow', 'Call the emergency tow', () => act(app, { type: 'TOW' }), {
-      description: `Once per run: +${TOW.fuel} fuel, costs ${TOW.scrap} scrap (owed at the next dock if you are short).`,
-      confirm: { title: 'Call the emergency tow?', body: `This can be done only once per run. You gain ${TOW.fuel} fuel and pay ${TOW.scrap} scrap (any shortfall becomes debt at the next dock).`, confirmLabel: 'Call the tow' },
-    }));
-  }
+  // Out of fuel, the way forward is always the first choice.
+  if (strandedState(s) === 'tow') menu.unshift(towAction(app, 'br-tow'));
   const items = usableConsumables(s, 'bridge');
   if (items.length) menu.push(bridgeItemsMenu(app, items));
   menu.push(action('br-pause', 'Pause menu', () => setView(app, 'pause'), { description: 'Settings, save and quit.' }));
@@ -428,7 +442,7 @@ function bridgeScreen(app: App): ScreenView {
       <section class="mfd bridge-objective" aria-label="Objective and location">${goalLine(s)}</section>
       <p class="bridge-condition"><strong>Hull:</strong> ${s.ship.hull}/${s.ship.hullMax} · <strong>Oxygen:</strong> ${s.ship.oxygen}/${s.ship.oxygenMax} · <strong>Fuel:</strong> ${s.inventory.fuel} · <strong>Supplies:</strong> ${s.inventory.supplies}</p>
       <section class="bridge-story" aria-label="Latest story development"><h2>Latest transmission</h2><p>${esc(s.log.at(-1)?.text ?? node.scan)}</p></section>
-      ${al.length ? `<p class="bridge-alert-summary">${al.length} active alert${al.length === 1 ? '' : 's'} — see ship status.</p>` : ''}
+      ${al.length ? `<p class="bridge-alert-summary">${cannotJump(s) ? esc(al[0]) : `${al.length} active alert${al.length === 1 ? '' : 's'} — see ship status.`}</p>` : ''}
       ${s.narrative.includes('departure') && s.visited.length <= 1 ? boxes(s, DEPARTURE) : ''}
       ${al.length ? `<div class="alerts" role="group" aria-label="Alerts"><h2 class="h-small">Alerts</h2><ul>${al.map((a) => `<li>⚠ ${esc(a)}</li>`).join('')}</ul></div>` : ''}
       <div class="viewport">${cutaway(s)}
@@ -438,7 +452,7 @@ function bridgeScreen(app: App): ScreenView {
       </div>`,
     menu,
     intro: captain[0],
-    focus: 'br-nav',
+    focus: strandedState(s) === 'tow' ? 'br-tow' : refuel ? 'br-dock' : 'br-nav',
   };
 }
 
@@ -510,6 +524,7 @@ function navScreen(app: App): ScreenView {
     return { e, t, p, next, problem };
   });
   const course=aapaCourseStatus(s);
+  const rescue: MenuNode[] = strandedState(s) === 'tow' ? [towAction(app, 'nav-tow')] : fuelStopNeeded(s) ? [revisitDock(app, 'nav-dock')] : [];
   const rows = routes
     .map(({ e, t, p, next }) => `<tr><th scope="row">${esc(t.name)}</th><td>${p.fuel} fuel${p.fuel !== e.fuel ? ` (Navigator −1)` : ''}, ${p.supplies} supplies</td><td>${hazardText(e.hazard)}</td><td>${e.reward === 'none' ? 'no salvage expected' : `${e.reward} reward`}</td><td>${esc(e.note)}</td><td>${next.length ? esc(next.join(', ')) : 'Final destination'}</td></tr>`)
     .join('');
@@ -523,13 +538,15 @@ function navScreen(app: App): ScreenView {
       ${goalLine(s)}
       ${course?'<p class="navigation-story">'+esc(course)+'</p>':''}
       <p class="navigation-stock">Fuel: <strong>${s.inventory.fuel}</strong> · Supplies: <strong>${s.inventory.supplies}</strong></p>
+      ${rescue.length ? `<p class="navigation-warning">${esc(alerts(s)[0])}</p>` : ''}
       <p class="navigation-legend">Gold: current position and available routes · Violet: visited stops</p>
       ${routeMap(s)}
       ${routes.length ? `<table class="sys-table"><caption>Routes from ${esc(node.name)}. You have ${s.inventory.fuel} fuel and ${s.inventory.supplies} supplies. Each jump uses 1 supply per 3 living crew (rounded up). What waits at each place is unknown until you arrive.</caption>
       <thead><tr><th scope="col">Destination</th><th scope="col">Cost</th><th scope="col">Danger</th><th scope="col">Estimated reward</th><th scope="col">Sensor note</th><th scope="col">Next hop</th></tr></thead><tbody>${rows}</tbody></table>` : '<p>No routes onward from here.</p>'}`,
     intro: course,
-    focus: routes[0] ? `nav-${routes[0].e.to}` : 'back-main',
+    focus: rescue[0]?.id ?? (routes[0] ? `nav-${routes[0].e.to}` : 'back-main'),
     menu: [
+      ...rescue,
       ...routes.map(({ e, t, p, problem }) =>
         action(`nav-${e.to}`, `Jump to ${t.name}`, () => {
           app.play('select');
@@ -963,45 +980,48 @@ export function hullOptions(missing: number): [number, string][] {
   return out;
 }
 
-/** Campaign docks: how much fuel the rest of this sector (and the start of the next) needs. */
-function fuelPlan(s: GameState): string {
-  if (!s.campaign) return '';
-  const info = CAMPAIGN[s.sectorId];
-  const toExit = shortestFuel(s.sectorId, s.nodeId, info.exit);
-  const nextDock = info.next ? shortestFuel(info.next, CAMPAIGN[info.next].entry, `${info.next}:dock`) : 0;
-  const need = toExit + nextDock;
-  const short = Math.max(0, need - s.inventory.fuel);
-  return `<dt>Fuel plan</dt><dd>${toExit} fuel to leave ${esc(SECTORS[s.sectorId].name)}${info.next ? `, then ${nextDock} to reach the next dock` : ' at the final decision'}: ${need} in all. You have ${s.inventory.fuel}${short ? `; buy ${short} more here to be safe` : ''}.</dd>`;
+/** The full fuel plan for the dock's reading page. */
+function fuelPlanText(s: GameState): string {
+  const p = fuelPlan(s);
+  if (!p) return '';
+  return `<dt>Fuel plan</dt><dd>${p.toExit} fuel to leave ${esc(SECTORS[s.sectorId].name)}${p.toNextDock !== null ? `, then ${p.toNextDock} to reach the next dock` : ' at the final decision'}: ${p.need} in all. You have ${s.inventory.fuel}${p.short ? `; buy ${p.short} more here to be safe` : ''}.</dd>`;
 }
 
-/** Fewest fuel from one node to another within a sector (all campaign edges cost fuel). */
-function shortestFuel(sectorId: string, from: string, to: string): number {
-  const nodes = SECTORS[sectorId].nodes;
-  const best: Record<string, number> = { [from]: 0 };
-  const queue = [from];
-  while (queue.length) {
-    const id = queue.shift()!;
-    for (const e of nodes[id].edges) {
-      const d = best[id] + e.fuel;
-      if (best[e.to] === undefined || d < best[e.to]) {
-        best[e.to] = d;
-        queue.push(e.to);
-      }
-    }
-  }
-  return best[to] ?? 0;
+/** One line on the dock itself: what is aboard and whether it is enough. */
+function dockFuelLine(s: GameState): string {
+  const p = fuelPlan(s);
+  const plan = !p ? '' : ` · Plan needs ${p.need} fuel: ${p.short ? `<strong class="dock-short">${p.short} short</strong>` : 'enough'}`;
+  return `<p class="dock-fuel">Aboard: <strong>${s.inventory.fuel}</strong> fuel, <strong>${s.inventory.supplies}</strong> supplies${plan}</p>`;
+}
+
+/** Ask before undocking short of fuel, but only when it matters: no jump is possible, or
+ * the dock can still sell some of what the plan needs. */
+function undockConfirm(s: GameState): ConfirmSpec | undefined {
+  const p = fuelPlan(s);
+  const stuck = cannotJump(s);
+  const canBuy = affordableFuel(s, p?.short ?? 1);
+  if (!stuck && !(p?.short && canBuy)) return undefined;
+  return {
+    title: 'Undock short of fuel?',
+    body: [
+      stuck ? `You have ${s.inventory.fuel} fuel. That is not enough for any jump from here.` : `You have ${s.inventory.fuel} fuel. The plan needs ${p!.need}: you are ${p!.short} short.`,
+      canBuy ? `You can still buy ${canBuy} here for ${purchaseCost(s, 'fuel', canBuy)} scrap.` : 'You cannot buy more here with the scrap you have.',
+    ].join(' '),
+    confirmLabel: 'Undock anyway',
+    cancelLabel: 'Stay at the dock',
+  };
 }
 
 function dockScreen(app: App): ScreenView {
   const s = session!.state;
   const balance = (delta: number) => `Scrap goes from ${s.inventory.scrap} to ${s.inventory.scrap + delta}.`;
-  const buy = (item: 'fuel' | 'supplies' | 'parts' | 'hull' | 'recruit', label: string, qty = 1, desc = '') => {
+  const buy = (item: 'fuel' | 'supplies' | 'parts' | 'hull' | 'recruit', label: string, qty = 1, desc = '', id = `buy-${item}-${qty}`) => {
     const p = session!.problem({ type: 'BUY', item, qty });
     const total = purchaseCost(s, item, qty);
     const change = item === 'recruit' ? 'A new crew member will join.'
       : item === 'hull' ? `Hull goes from ${s.ship.hull} to ${s.ship.hull + qty}.`
       : `${item === 'parts' ? 'Spare parts go' : item === 'fuel' ? 'Fuel goes' : 'Supplies go'} from ${s.inventory[item]} to ${s.inventory[item] + qty}.`;
-    return action(`buy-${item}-${qty}`, `${label} — ${total} scrap`, () => {
+    return action(id, `${label} — ${total} scrap`, () => {
       if (item !== 'recruit') return act(app, { type: 'BUY', item, qty });
       // Only present a committed hire. Page turns never replay the transaction.
       if (!session!.dispatch({ type: 'BUY', item, qty }, { quiet: true })) return;
@@ -1028,20 +1048,26 @@ function dockScreen(app: App): ScreenView {
   const debtP = session!.problem({ type: 'PAY_DEBT' });
   const recruit = CREW_DEFS[dockRecruit(s)];
   const skillLine = (Object.entries(recruit.skills) as [string, number][]).filter(([, v]) => v >= 2).map(([k, v]) => `${k} ${v}`).join(', ');
+  // One purchase for everything the plan still needs: same units, prices and stock as buying singly.
+  const plan = fuelPlan(s);
+  const planBuy = affordableFuel(s, plan?.short ?? 0);
   const menu: MenuNode[] = [
     group('dock-buy', 'Trade fuel, supplies, parts', [
+      ...(plan && planBuy > 1 ? [buy('fuel', `Buy ${planBuy} fuel ${planBuy === plan.short ? 'for' : 'towards'} the plan`, planBuy, `The plan needs ${plan.need} fuel; you have ${s.inventory.fuel}.`, 'buy-fuel-plan')] : []),
       buy('fuel', 'Buy 1 fuel'),
       buy('supplies', 'Buy 1 supplies'),
       buy('supplies', 'Buy 3 supplies', 3),
-      buy('parts', 'Buy 1 spare part'),
-      action('dock-sell', `Sell 1 spare part — +${PRICES.sellParts} scrap`, () => act(app, { type: 'SELL', item: 'parts' }), {
-        enabled: !sellP, disabledReason: sellP ?? undefined,
-        confirm: sellP ? undefined : {
-          title: 'Sell 1 spare part?',
-          body: `Spare parts go from ${s.inventory.parts} to ${s.inventory.parts - 1}. ${balance(PRICES.sellParts)}`,
-          confirmLabel: `Sell for ${PRICES.sellParts} scrap`,
-        },
-      }),
+      group('dock-parts', 'Spare parts: buy or sell', [
+        buy('parts', 'Buy 1 spare part'),
+        action('dock-sell', `Sell 1 spare part — +${PRICES.sellParts} scrap`, () => act(app, { type: 'SELL', item: 'parts' }), {
+          enabled: !sellP, disabledReason: sellP ?? undefined,
+          confirm: sellP ? undefined : {
+            title: 'Sell 1 spare part?',
+            body: `Spare parts go from ${s.inventory.parts} to ${s.inventory.parts - 1}. ${balance(PRICES.sellParts)}`,
+            confirmLabel: `Sell for ${PRICES.sellParts} scrap`,
+          },
+        }),
+      ], `You have ${s.inventory.parts}. Buy for ${shopPrice(s, 'parts')} scrap, sell for ${PRICES.sellParts}.`),
     ], `Fuel ${PRICES.fuel}, supplies ${PRICES.supplies}, spare part ${PRICES.parts} scrap. Sell a part for ${PRICES.sellParts}.`),
     group('dock-hull', `Repair hull (${s.ship.hull}/${s.ship.hullMax})`, hullOptions(missing).map(([qty, label]) => buy('hull', label, qty)), `${PRICES.hull} scrap per hull point.`),
     buy('recruit', `Hire ${recruit.name} (${recruit.role})`, 1, `${recruit.role}; ${skillLine}. Trait: ${TRAITS[recruit.trait].name}: ${TRAITS[recruit.trait].text}`),
@@ -1063,7 +1089,7 @@ function dockScreen(app: App): ScreenView {
     action('enc-pause', 'Pause menu', () => setView(app, 'pause')),
     ...(context?[action('dock-trade-log','Trade history',()=>openTradeLog(app,'main'),{description:context})]:[]),
   ]));
-  menu.push(action('dock-leave', 'Undock', () => act(app, { type: 'LEAVE' }), { description: 'Return to the bridge. You can dock again before jumping.' }));
+  menu.push(action('dock-leave', 'Undock', () => act(app, { type: 'LEAVE' }), { description: 'Return to the bridge. You can dock again before jumping.', confirm: undockConfirm(s) }));
   const def = encounterDef(s)!;
   return {
     id: 'game-dock',
@@ -1073,7 +1099,7 @@ function dockScreen(app: App): ScreenView {
     menuTitle: 'Dock services',
     ...common(s),
     backdrop: def.backdrop,
-    body: `<section class="dock-summary"><p class="dock-balance">${s.inventory.scrap} scrap available${s.debt ? ` · ${s.debt} owed` : ''}</p><p>Fuel ${shopPrice(s,'fuel')} · Supplies ${shopPrice(s,'supplies')} · Parts ${shopPrice(s,'parts')} scrap</p><p>Hull repairs ${shopPrice(s,'hull')} scrap per point. Crew rest is free.</p></section><div class="encounter-view">
+    body: `<section class="dock-summary"><p class="dock-balance">${s.inventory.scrap} scrap available${s.debt ? ` · ${s.debt} owed` : ''}</p><p>Fuel ${shopPrice(s,'fuel')} · Supplies ${shopPrice(s,'supplies')} · Parts ${shopPrice(s,'parts')} scrap</p>${dockFuelLine(s)}<p>Hull repairs ${shopPrice(s,'hull')} scrap per point. Crew rest is free.</p></section><div class="encounter-view">
       ${img(def.art, def.title, 'scene')}
       ${encounterLines(s, s.encounter!.id, 'shop', 'shop')}
       ${dialogue(s, def.scenes.shop.speaker, def.scenes.shop.text)}
@@ -1082,7 +1108,7 @@ function dockScreen(app: App): ScreenView {
         <dt>Prices</dt><dd>Fuel ${shopPrice(s, 'fuel')}, supplies ${shopPrice(s, 'supplies')}, spare part ${shopPrice(s, 'parts')}, hull ${shopPrice(s, 'hull')} per point, hire ${shopPrice(s, 'recruit')}. Sell a part for ${PRICES.sellParts}.</dd>
         <dt>Hardware</dt><dd>${esc(hardwareLine(s))}</dd>
         <dt>Crew rest</dt><dd>Resting at the dock is free and clears all fatigue (Crew screen).</dd>
-        ${fuelPlan(s)}
+        ${fuelPlanText(s)}
       </dl></section></div>`,
     menu,
   };

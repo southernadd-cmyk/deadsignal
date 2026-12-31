@@ -6,10 +6,10 @@ import { aapaCombatHandoff } from '../../content/aapaDialogue';
 import { SECTORS } from '../../content/sectors';
 import { CP_PER_ROUND, cpUsed, evadeReduction, describeIntent, isAdaptive, orderCost, orderLabel, projectRound, retreatFuelCost, visibleIntents, weaponDamage, weaponProblem } from '../../engine/combat';
 import { consumableSummary, targetKind, usableConsumables } from '../../engine/consumables';
-import { installedModule, installedWeapon, moduleProblem, moduleSummary, moduleUsesLeft, shotAgainst, weaponSummary } from '../../engine/equipment';
+import { installedModule, installedWeapon, moduleProblem, moduleSummary, moduleUsesLeft, shotAgainst } from '../../engine/equipment';
 import type { ModuleDef } from '../../content/equipment';
 import { allHazards, freePower, hazardLabel, maxPowerFor, shieldCap } from '../../engine/core';
-import { type FireTarget, type GameAction, type GameState, type Order, type PoweredSystem, POWERED, SYSTEM_IDS, SYSTEM_NAMES } from '../../engine/types';
+import { type FireTarget, type GameAction, type GameState, type Intent, type Order, type PoweredSystem, POWERED, SYSTEM_IDS, SYSTEM_NAMES } from '../../engine/types';
 import type { App, ScreenView } from '../app';
 import { asset, esc } from '../html';
 import type { Session } from '../session';
@@ -68,9 +68,9 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
   ].filter(Boolean).join(' ');
   const wProblem = weaponProblem(s);
   const attack = group('c-attack', wProblem ? `Attack (${w.name} unavailable)` : `Attack (${w.name} ${dmg} damage)`, [
-    group('c-fire', `Fire ${w.name}`, targets.map(({ t, text }) =>
+    ...targets.map(({ t, text }) =>
       queue({ kind: 'fire', target: t, weapon: w.id }, `Target ${t === 'hull' ? 'the hull' : `enemy ${t}`}`, `${dmg} damage (${parts.join(', ')}): ${shotText}. ${text} ${extras}`),
-    ), `${weaponSummary(w)} Choose a target.`),
+    ),
   ], wProblem ?? `${dmg} damage. Enemy shield ${e.shield}. ${extras}`);
 
   // ---- Defend
@@ -138,7 +138,7 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
     app.setBusy(true);
     try {
       if (act({ type: 'COMMIT' })) {
-        app.resetMenu(null);
+        app.resetMenu(session.repeatableOrders() ? 'c-repeat' : null);
         const nextCue=aapaTacticalCue(session.state);
         if(nextCue)app.announce(nextCue);
       }
@@ -149,14 +149,25 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
     description: c.queued.length ? `Orders: ${c.queued.map((o) => orderLabel(s, o)).join('; ')}.` : 'No orders queued.',
     confirm: left > 0 ? { title: `Commit with ${left} unused command point${left > 1 ? 's' : ''}?`, body: `Unused command points are lost. Enemy will: ${c.intent.name}.`, confirmLabel: 'Commit anyway' } : undefined,
   });
+  // Between rounds nothing is queued, so "Commit" would only skip a turn. If last round's
+  // orders still work, that slot offers them again; skipping stays available under Plan.
+  const again = session.repeatableOrders();
+  const repeat = again && action('c-repeat', 'Repeat last orders', () => {
+    if (session.repeatOrders()) {
+      app.announce(`Queued again: ${again.map((o) => orderLabel(s, o)).join('; ')}. Nothing happens until you commit.`);
+      app.resetMenu('c-commit');
+    }
+  }, { description: `${again.map((o) => orderLabel(s, o)).join('; ')}.` });
   const undoP = session.problem({ type: 'UNDO' });
   const plan = group('c-plan', 'Plan, pause', [
     ...(storyHandoff ? [action('c-repeat-handoff', 'Repeat combat transmission', () => app.announce(storyHandoff))] : []),
+    ...(repeat ? [commit] : [
     action('c-undo', 'Undo last order', () => {
       act({ type: 'UNDO' });
       app.announce('Last order removed.');
     }, { enabled: !undoP, disabledReason: undoP ?? undefined }),
     action('c-clear', 'Clear all orders', () => act({ type: 'CLEAR_ORDERS' }), { enabled: !undoP, disabledReason: undoP ?? undefined }),
+    ]),
     action('c-replay', 'Repeat last round report', () => app.announce(c.lastReport.join(' ') || 'No round resolved yet.')),
     action('c-inspect', tacticalCue?'Tactical briefing':'Inspect enemy', () => {
       if(tacticalCue){
@@ -165,7 +176,7 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
       }else app.announce(`${e.name}. Hull ${e.hull} of ${e.hullMax}, shield ${e.shield}. ${doctrine} Moves: ${moves}. Counterplay: ${def.counterplay}`);
     }, { description: tacticalCue?'Free: current intent, plan, last round and enemy intelligence.':'Hear its doctrine, moves and counterplay. Free.' }),
     action('c-pause', 'Pause menu', () => setView(app, 'pause')),
-  ], 'Undo, clear, report, inspect, pause.');
+  ], repeat ? 'Commit no orders, report, inspect, pause.' : 'Undo, clear, report, inspect, pause.');
 
   const intents = visibleIntents(s);
   const adaptive = isAdaptive(e.defId);
@@ -185,6 +196,9 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
   // Order slots: one per command point; a 2-CP order fills both.
   const slots: string[] = c.queued.map((o, i) => `<li><b>${i + 1}</b> ${esc(orderLabel(s, o))}</li>`);
   for (let i = cpUsed(c); i < CP_PER_ROUND; i++) slots.push(`<li class="empty"><b>${slots.length + 1}</b> Empty: choose an order</li>`);
+  const outcome = proj.state.phase === 'combat' && pe
+    ? `your hull ${sh.hull} → ${proj.state.ship.hull}, enemy hull ${e.hull} → ${pe.hull}${proj.state.ship.oxygen === 0 ? ', oxygen runs out' : ''}`
+    : proj.state.result?.outcome === 'defeat' ? 'the Wayfarer is lost' : 'this round ends the fight';
   const projLine = proj.state.phase === 'combat' && pe
     ? `If you commit: enemy hull <b>${e.hull} → ${pe.hull}</b> · your hull <b>${sh.hull} → ${proj.state.ship.hull}</b>`
     : 'If you commit: this round ends the fight';
@@ -196,7 +210,7 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
     backdrop: 'nebula',
     intro: [storyHandoff,tacticalCue].filter(Boolean).join(' ')||undefined,
     body: `
-      <p class="combat-essential-source"><strong>CP:</strong> ${left} left · <strong>Enemy:</strong> ${esc(c.intent.name)}</p>
+      <p class="combat-essential-source"><strong>CP:</strong> ${left} left · <strong>Enemy:</strong> ${esc(intentBrief(c.intent))} · <strong>If you commit:</strong> ${outcome}</p>
       <section class="combat-contact"><h2>${esc(e.name)}</h2>${storyHandoff ? `<p class="combat-story-handoff">${esc(storyHandoff)}</p>` : ''}${tacticalCue?`<p class="combat-tactical-story">${esc(tacticalCue)}</p>`:''}<p>Enemy hull ${e.hull}/${e.hullMax} · Shield ${e.shield}/${e.shieldMax}</p><p>Wayfarer hull ${sh.hull}/${sh.hullMax} · Shield ${sh.shield}/${shieldCap(s)} · Oxygen ${sh.oxygen}/${sh.oxygenMax}</p></section>
       <div class="battlefield">
         <section class="plan" aria-label="Your plan"><h2 class="h-small">Your plan: ${cpUsed(c)}/${CP_PER_ROUND} command points</h2><ol class="slots">${slots.join('')}</ol></section>
@@ -227,8 +241,15 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
       </div>
       <div class="viewport" style="margin-top:0.6rem">${cutaway(s, c.intent.target)}</div>`,
     focus: left <= 0 ? 'c-commit' : 'c-attack',
-    menu: [attack, defend, ops, tactics, commit, plan],
+    menu: [attack, defend, ops, tactics, repeat ?? commit, plan],
   };
+}
+
+/** The enemy's next move in a few words, for the line that is always on screen. */
+function intentBrief(it: Intent): string {
+  if (it.kind === 'attack') return `${it.name}, ${it.damage} damage at ${SYSTEM_NAMES[it.target ?? 'bridge']}${it.hazard ? `, may start a ${it.hazard === 'fire' ? 'fire' : 'breach'}` : ''}`;
+  if (it.kind === 'recharge') return `${it.name}, +${it.amount} shield, no attack`;
+  return `${it.name}, no attack`;
 }
 
 type QueueFn = (o: Order, label: string, description: string) => MenuNode;

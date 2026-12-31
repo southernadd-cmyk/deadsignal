@@ -276,7 +276,7 @@ function apply(s: GameState, a: Exclude<GameAction,{type:'DIRECTOR_FOLLOWUP'}>, 
       if (s.phase !== 'encounter' || !s.encounter) return 'Nothing to leave.';
       const def = encounterDef(s)!;
       const shop = def.scenes[s.encounter.sceneId].shop;
-      if (!s.encounter.done && !shop) return 'Make a choice first. Every encounter offers a way to leave.';
+      if (!s.encounter.done && !shop) return 'Make a choice first.';
       s.encounter.done = true;
       s.phase = 'bridge';
       log(s, events, shop ? 'You undock from the yard.' : 'Back on the bridge.');

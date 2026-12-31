@@ -178,5 +178,5 @@ export function strandedState(s: GameState): 'ok' | 'tow' | 'stranded' {
 
 export function checkStranded(s: GameState, events: GameEvent[]): void {
   const st = strandedState(s);
-  if (st === 'tow') log(s, events, 'Not enough fuel to jump. An emergency tow is available once per run (Navigate → Emergency tow).', 'warn');
+  if (st === 'tow') log(s, events, 'Not enough fuel to jump. An emergency tow is available once per run (Bridge or Navigate → Call the emergency tow).', 'warn');
 }

@@ -28,6 +28,10 @@ for(const item of ['fuel','supplies','parts','hull','recruit','sell','debt'] as 
   };
   const open=async()=>{
    if(['fuel','supplies','parts','sell'].includes(item))await twoSwitch(page,'dock-buy');
+   if(['parts','sell'].includes(item)){
+    for(let i=0;i<4&&!await page.locator('[data-id="dock-parts"]').count();i++)await twoSwitch(page,'__more');
+    await twoSwitch(page,'dock-parts');
+   }
    if(item==='hull')await twoSwitch(page,'dock-hull');
    await pick();
   };

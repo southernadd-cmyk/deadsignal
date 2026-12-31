@@ -93,3 +93,5 @@ html.hc .bridge-script .bridge-story{background:#000;border-color:#fff}
   gap:0;
  }
 }
+
+.bridge-theatre .bridge-script :is(.tag,.alerts .h-small){background:none;padding:0;color:var(--bridge-amber)}

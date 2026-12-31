@@ -37,8 +37,8 @@ test.describe('DS07c campaign, switch only', () => {
     await oneSwitch(page, 'launch-start');
     await oneSwitch(page, 'opening-skip');
     await expect(page.locator('h1#screen-title')).toHaveText('A Broadcast Without a Sender');
+    // A choice that only makes a note needs no confirmation.
     await oneSwitch(page, 'ch-log');
-    await oneSwitch(page, 'confirm-ok');
     await oneSwitch(page, 'enc-continue');
     await expect(page.locator('h1#screen-title')).toHaveText('Bridge');
     await expect(page.locator('.where')).toContainText('sector 1 of 3');
@@ -71,7 +71,6 @@ test.describe('DS07c campaign, switch only', () => {
     await twoSwitch(page, 'br-next');
     await expect(page.locator('h1#screen-title')).toHaveText('The Empty Shift');
     await twoSwitch(page, 'ch-continue');
-    await twoSwitch(page, 'confirm-ok');
     await twoSwitch(page, 'enc-continue');
     await expect(page.locator('.where')).toContainText('The Shattered Relay (sector 2 of 3)');
     expect(await page.evaluate(() => JSON.parse(localStorage.getItem('deadsignal.save.expedition.current')!).state.inventory.fuel)).toBe(fuel);

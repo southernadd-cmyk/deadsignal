@@ -231,7 +231,6 @@ test.describe('DSQA09 one switch only: complete campaign victory', () => {
       let queued = 0;
       if (await enabled(page, 'c-attack')) {
         await one(page, 'c-attack');
-        await one(page, 'c-fire');
         await one(page, 'o--kind-fire-target-hull-');
         queued++;
       }
