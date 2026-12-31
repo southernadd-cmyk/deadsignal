@@ -8,7 +8,7 @@ import { roundVoice } from '../content/battleVoices';
 import { poweredUpgrade, upgradeOf } from './upgrades';
 import { activeGear, fightFlag, fightFlagUsed, harnessBonus, satchelBonus, sectorFlag, sectorFlagUsed, stationGear } from './gear';
 import { ENEMIES, toIntent } from '../content/enemies';
-import { type AiSnapshot, FRESH_MEMORY, chooseIntent } from './ai';
+import { type AiSnapshot, FRESH_MEMORY, chooseIntent, isHeavy } from './ai';
 import { SECTORS } from '../content/sectors';
 import {
   addHazard,
@@ -48,6 +48,7 @@ import {
   type CombatState,
   type CombatVisualCue,
   type CombatVisualSnapshot,
+  type Difficulty,
   type FireTarget,
   type GameEvent,
   type GameState,
@@ -82,6 +83,23 @@ export function enemyDamage(s: GameState, base: number): number {
   return base;
 }
 
+/**
+ * Piercing shots: which guardians' heavy attacks go through shields on each difficulty, and
+ * the most damage shields still stop. Tuned for Standard with campaign runs (docs/DECISIONS.md).
+ */
+const PIERCING: Record<Difficulty, { guardians: string[]; shieldStops: number } | null> = {
+  relaxed: null,
+  story: null,
+  standard: { guardians: ['quarantine_eye'], shieldStops: 1 },
+  hard: null,
+};
+
+/** The most damage shields stop from this move if it is a piercing shot, else undefined. */
+export function piercingShieldStops(s: GameState, enemyId: string, move: { kind: string; damage?: number; systemDamage?: number }): number | undefined {
+  const rule = PIERCING[s.difficulty];
+  return rule && move.kind === 'attack' && isHeavy(move) && rule.guardians.includes(enemyId) ? rule.shieldStops : undefined;
+}
+
 /** Round-start snapshot for the tactical AI: committed state only, never queued orders. */
 export function aiSnapshot(s: GameState, c: CombatState, round: number, patternIndex: number): AiSnapshot {
   return {
@@ -103,6 +121,8 @@ export function intentFor(s: GameState, c: CombatState, round = c.round, pattern
   const def = ENEMIES[c.enemy.defId];
   const choice = chooseIntent(def, aiSnapshot(s, c, round, patternIndex));
   const it: Intent = { ...toIntent(choice.intent), heavy: choice.heavy, voluntary: choice.voluntary, reason: choice.reason };
+  const stops = piercingShieldStops(s, def.id, choice.intent);
+  if (stops !== undefined) it.shieldStops = stops;
   it.damage = enemyDamage(s, it.damage);
   if (it.kind === 'flee') it.note = `Hull at or below ${def.fleeHullThreshold}. It escapes at the end of this round unless destroyed or its engines are knocked out.`;
   if (it.kind === 'repair' && c.enemy.systems.weapons <= 0) it.note = 'Its weapons are destroyed, so it is repairing them (+1 integrity) instead of attacking.';
@@ -118,7 +138,7 @@ export function isAdaptive(defId: string): boolean {
 export function describeIntent(it: Intent): string {
   switch (it.kind) {
     case 'attack':
-      return `${it.name}: ${it.damage} damage at your ${SYSTEM_NAMES[it.target ?? 'bridge']}. On a hull hit, ${SYSTEM_NAMES[it.target ?? 'bridge']} loses ${it.systemDamage} integrity and its crew takes 1 damage${it.hazard ? `, and it starts a ${it.hazard === 'fire' ? 'fire' : 'hull breach'} there` : ''}. Brace, evade or shields reduce it.`;
+      return `${it.name}: ${it.damage} damage at your ${SYSTEM_NAMES[it.target ?? 'bridge']}. On a hull hit, ${SYSTEM_NAMES[it.target ?? 'bridge']} loses ${it.systemDamage} integrity and its crew takes 1 damage${it.hazard ? `, and it starts a ${it.hazard === 'fire' ? 'fire' : 'hull breach'} there` : ''}. ${it.shieldStops === undefined ? 'Brace, evade or shields reduce it.' : `Pierces shields: they stop only ${it.shieldStops}. Brace and evade both reduce it.`}`;
     case 'recharge':
       return `${it.name}: +${it.amount} enemy shield. No attack this round.`;
     case 'repair':
@@ -750,7 +770,7 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
         dmg -= r;
         notes.push(`evasion −${r}`);
       }
-      const absorbed = Math.min(s.ship.shield, dmg);
+      const absorbed = Math.min(s.ship.shield, dmg, actual.shieldStops ?? Infinity);
       s.ship.shield -= absorbed;
       let hullDmg = dmg - absorbed;
       // Ablative Hull: the first hull damage each fight is reduced, after shields.
@@ -764,6 +784,7 @@ export function commitRound(s: GameState, events: GameEvent[], rng: Rng): string
       }
       let text = `Enemy ${actual.name} hits for ${actual.damage}${notes.length ? ` (${notes.join(', ')} → ${dmg})` : ''}.`;
       if (absorbed) text += ` Shields absorb ${absorbed} (shield ${s.ship.shield}).`;
+      if (actual.shieldStops !== undefined && dmg > absorbed) text += ' The rest pierces them.';
       text += ablText;
       if (hullDmg > 0) {
         s.ship.hull = Math.max(0, s.ship.hull - hullDmg);

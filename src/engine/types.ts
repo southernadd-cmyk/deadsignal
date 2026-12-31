@@ -134,6 +134,8 @@ export interface Intent {
   heavy?: boolean;
   voluntary?: boolean;
   reason?: string;
+  /** A piercing shot: the most damage shields can stop. Absent on ordinary attacks and in older saves. */
+  shieldStops?: number;
 }
 
 export type FireTarget = 'hull' | 'weapons' | 'engines' | 'shields';
