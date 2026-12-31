@@ -157,6 +157,7 @@ test.describe('DS01 cold launch and switch access', () => {
   test('pointer still works', async ({ page }) => {
     await seedSettings(page);
     await page.goto('./');
+    await page.getByRole('button', { name: /Endings, clues and credits/ }).click();
     await page.getByRole('button', { name: /Credits/ }).click();
     await expect(page.locator('h1')).toHaveText('Credits');
   });
