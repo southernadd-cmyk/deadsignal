@@ -65,9 +65,14 @@ test('one switch: the same warning on a loaded save', async ({ page }) => {
   await expect(line(page)).toContainText('PIERCES SHIELDS');
 });
 
-test('Hard is as it was', async ({ page }) => {
+test('Hard has the same warning; Story is as it was', async ({ page }) => {
   await open(page, discharge('hard'));
   await twoSwitch(page, 'title-continue');
-  await expect(line(page)).toContainText('Isolation discharge, 8 damage at Reactor');
+  await expect(line(page)).toContainText('Isolation discharge, 8 damage at Reactor, PIERCES SHIELDS');
+  await expect(line(page)).toContainText('your hull 30 → 23');
+  // The newest seed wins: each open() adds a script that runs after the last one.
+  await open(page, discharge('story'));
+  await twoSwitch(page, 'title-continue');
+  await expect(line(page)).toContainText('Isolation discharge, 6 damage at Reactor');
   await expect(line(page)).not.toContainText('PIERCES');
 });

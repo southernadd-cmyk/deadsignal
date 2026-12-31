@@ -1,4 +1,4 @@
-/** The Quarantine Eye's piercing shot on Standard: warned, forecast exactly, and absent elsewhere. */
+/** The Quarantine Eye's piercing shot on Standard and Hard: warned, forecast exactly, and absent elsewhere. */
 import { describe, expect, it } from 'vitest';
 import { ENEMIES } from '../../src/content/enemies';
 import { describeIntent, projectRound, startCombat } from '../../src/engine/combat';
@@ -47,8 +47,18 @@ describe('piercing shot', () => {
     expect(lost(s, run(s, BRACE, EVADE, COMMIT))).toBeLessThanOrEqual(1);
   });
 
-  it('the warning names it, and the forecast is exactly what happens', () => {
-    const s = discharge();
+  it('Hard has the same shot with its usual +1 damage, and nothing else new', () => {
+    const s = discharge('hard');
+    expect(s.combat!.intent).toMatchObject({ damage: 8, shieldStops: 1 });
+    expect(s.combat!.enemy.hullMax).toBe(ENEMIES.quarantine_eye.hull);
+    expect(lost(s, run(s, COMMIT))).toBe(7);
+    expect(lost(s, run(s, BRACE, COMMIT))).toBe(4);
+    s.combat!.enemy.systems.weapons = 0;
+    expect(lost(s, run(s, COMMIT))).toBe(0);
+  });
+
+  it.each(['standard', 'hard'] as const)('%s: the warning names it, and the forecast is exactly what happens', (difficulty) => {
+    const s = discharge(difficulty);
     expect(describeIntent(s.combat!.intent)).toContain('Pierces shields: they stop only 1.');
     for (const orders of [[], [BRACE], [EVADE], [BRACE, EVADE]]) {
       const planned = run(s, ...orders);
@@ -58,7 +68,7 @@ describe('piercing shot', () => {
       const report = real.combat!.lastReport;
       expect(forecast.lines.slice(0, report.length)).toEqual(report);
     }
-    expect(run(s, COMMIT).combat!.lastReport.join(' ')).toContain('Shields absorb 1 (shield 3). The rest pierces them. Hull takes 6');
+    expect(run(s, COMMIT).combat!.lastReport.join(' ')).toContain('Shields absorb 1 (shield 3). The rest pierces them. Hull takes ' + (s.combat!.intent.damage - 1));
   });
 
   it('only this one move pierces: not the Eye\'s other moves, nor any other enemy', () => {
@@ -74,7 +84,7 @@ describe('piercing shot', () => {
     expect([...seen]).toEqual(['quarantine_eye: Isolation discharge']);
   });
 
-  it.each(['relaxed', 'story', 'hard'] as const)('%s is unchanged: shields stop the discharge as before', (difficulty) => {
+  it.each(['relaxed', 'story'] as const)('%s is unchanged: shields stop the discharge as before', (difficulty) => {
     const s = discharge(difficulty);
     expect(s.combat!.intent).not.toHaveProperty('shieldStops');
     expect(describeIntent(s.combat!.intent)).toContain('Brace, evade or shields reduce it.');

@@ -85,13 +85,13 @@ export function enemyDamage(s: GameState, base: number): number {
 
 /**
  * Piercing shots: which guardians' heavy attacks go through shields on each difficulty, and
- * the most damage shields still stop. Tuned for Standard with campaign runs (docs/DECISIONS.md).
+ * the most damage shields still stop. Tuned on Standard with campaign runs; Hard uses the same shot (docs/DECISIONS.md).
  */
 const PIERCING: Record<Difficulty, { guardians: string[]; shieldStops: number } | null> = {
   relaxed: null,
   story: null,
   standard: { guardians: ['quarantine_eye'], shieldStops: 1 },
-  hard: null,
+  hard: { guardians: ['quarantine_eye'], shieldStops: 1 },
 };
 
 /** The most damage shields stop from this move if it is a piercing shot, else undefined. */

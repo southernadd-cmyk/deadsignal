@@ -264,6 +264,8 @@ function upkeep(s: GameState, policy: PolicyId, atDock: boolean): GameState {
   }
   const frugal = policy === 'resource_preserving';
   const fixAll = policy === 'repair_first' || atDock;
+  // A destroyed bridge blocks every jump; its emergency patch is free, so anyone would use it.
+  if (s.ship.systems.bridge.integrity <= 0) s = act(s, { type: 'REPAIR', system: 'bridge' }) ?? s;
   for (const sys of ['weapons', 'shields', 'engines', 'life_support', 'reactor', 'medbay'] as SystemId[]) {
     const broken = s.ship.systems[sys].integrity <= 0;
     if (s.ship.systems[sys].integrity < 3 && (fixAll || broken || (!frugal && policy !== 'aggressive'))) {
