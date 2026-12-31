@@ -40,6 +40,7 @@ import { aapaDockContext,aapaTradeLog } from '../../content/aapaTrading';
 import { aapaEngineeringSummary,aapaEngineeringReport } from '../../content/aapaEngineering';
 import { aapaCourseStatus, aapaTravelLog } from '../../content/aapaNavigation';
 import { aapaCaptainLog } from '../../content/aapaCaptainLog';
+import { captainBrief } from '../../content/captainBrief';
 import { aapaShipHistoryLines } from '../../content/aapaShipHistory';
 import { aapaCharacterMemoryLines } from '../../content/aapaCharacterMemory';
 import { aapaEarlierDecisionLines } from '../../content/aapaConsequences';
@@ -293,7 +294,7 @@ export const playScreen: ScreenFn = (app) => {
   if (v === 'crew') return withHint(app, crewScreen(app));
   if(v==='crew-briefing'&&s.director)return withHint(app,crewBriefingScreen(app));
   if (v === 'journal') return journalScreen(app);
-  if (v === 'captain-log' && s.director && s.phase==='bridge') return withHint(app,captainLogScreen(app));
+  if (v === 'captain-log' && s.phase==='bridge') return withHint(app,captainLogScreen(app));
   if (v === 'navigation-log' && s.director && s.phase==='bridge') return withHint(app,navigationLogScreen(app));
   if (v === 'stories' && s.phase === 'bridge') return storiesScreen(app);
   if (v === 'story' && s.phase === 'bridge') return storyScreen(app);
@@ -443,7 +444,8 @@ function bridgeScreen(app: App): ScreenView {
 
 // ------------------------------------------------------------------ captain's log (AAPA)
 
-function openCaptainLog(app:App):void{
+function openCaptainLog(app:App,from:'main'|'journal'='main'):void{
+ app.ui['mission:captain-log-return']=from;
  delete app.ui['mission:captain-log'];
  setView(app,'captain-log');
 }
@@ -451,16 +453,19 @@ function openCaptainLog(app:App):void{
 /** A separate, freely readable page keeps the main transmission and its scan
  * choices unchanged. Returning to the mission does not consume its reading position. */
 function captainLogScreen(app:App):ScreenView{
- const s=session!.state,lines=aapaCaptainLog(s),key='mission:captain-log';
+ const s=session!.state,lines=s.director?aapaCaptainLog(s):captainBrief(s),key='mission:captain-log';
  const i=Math.max(0,Math.min(Number(app.ui[key]??0),lines.length-1));
  const move=(n:number)=>{app.ui[key]=n;app.render();app.announce(lines[n]);};
  const menu:MenuNode[]=[];
  if(i<lines.length-1)menu.push(action('captain-next','Next log entry',()=>move(i+1)));
  if(i>0)menu.push(action('captain-previous','Previous log entry',()=>move(i-1)));
  menu.push(action('captain-repeat','Repeat log entry',()=>app.announce(lines[i])));
- menu.push(action('captain-route','Travel history',()=>openNavigationLog(app,'captain-log')));
- menu.push(action('captain-trade','Trade history',()=>openTradeLog(app,'captain-log')));
- menu.push(action('captain-back','Back to mission',()=>setView(app,'main')));
+ if(s.director){
+  menu.push(action('captain-route','Travel history',()=>openNavigationLog(app,'captain-log')));
+  menu.push(action('captain-trade','Trade history',()=>openTradeLog(app,'captain-log')));
+ }
+ const from=app.ui['mission:captain-log-return']==='journal'?'journal':'main';
+ menu.push(action('captain-back',from==='journal'?'Back to journal':'Back to mission',()=>setView(app,from,from==='journal'?'journal-captain-log':undefined)));
  return {id:'game-captain-log',title:'Captain’s log',...common(s),backdrop:'plain',
   body:'<p class="opening-progress">Entry '+(i+1)+' of '+lines.length+'</p><p class="opening-narrative">'+esc(lines[i])+'</p>',
   intro:lines[i],menu,menuTitle:'Captain’s log',focus:menu[0]?.id};
@@ -865,7 +870,7 @@ function journalScreen(app: App): ScreenView {
       <h2 class="h-small">Run</h2>
       <p>Difficulty ${esc(s.difficulty)}. Seed ${s.seed}. Jumps ${s.turn}. Enemies defeated ${s.stats.enemiesDefeated}.</p>
       <section class="logbox"><h2 class="h-small">Full log</h2><ol>${s.log.slice().reverse().map((l) => `<li class="tone-${l.tone}">${esc(l.text)}</li>`).join('')}</ol></section></section>`,
-    menu: [action('back-main', 'Back', () => setView(app, 'main'))],
+    menu: [...(s.phase==='bridge'?[action('journal-captain-log','Captain’s log',()=>openCaptainLog(app,'journal'),{description:'Current objective, urgent priorities and latest recorded event. Free to read.'})]:[]),action('back-main', 'Back', () => setView(app, 'main'))],
   };
 }
 

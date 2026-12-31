@@ -1,6 +1,8 @@
 import {describe,it,expect} from 'vitest';
 import {newGame} from '../src/engine/game';
 import {aapaCaptainLog} from '../src/content/aapaCaptainLog';
+import {AAPA_EPISODES,episodeScene} from '../src/engine/episodeGraph';
+import {captainBrief,captainPriorities} from '../src/content/captainBrief';
 import {wrap,unwrap} from '../src/storage/save';
 import {choose,step,suspendedAt} from './fixtures/aapaResume';
 
@@ -12,6 +14,10 @@ describe('STORY04a read-only captain’s log',()=>{
   expect(aapaCaptainLog(start)).not.toContain('Next planned stop: First gateway approach. Departure has not been authorised.');
   const ready=choose(start,'call.berth.3');
   expect(aapaCaptainLog(ready)).toContain('Next planned stop: First gateway approach. Departure has not been authorised.');
+  const label=episodeScene(AAPA_EPISODES,'call.berth').choices.find(c=>c.id==='call.berth.3')!.label;
+  expect(aapaCaptainLog(ready).find(l=>l.startsWith('Last recorded decision:'))).toContain(label);
+  const missing=structuredClone(ready);missing.storyHistory.events=[];
+  expect(aapaCaptainLog(missing).some(l=>l.startsWith('Last recorded decision:'))).toBe(false);
   const pending=step(ready,{type:'DIRECTOR_DEPART',choiceId:'call.depart.1'});
   expect(aapaCaptainLog(pending)[0]).toContain('Orbital Area-11');
   expect(aapaCaptainLog(pending)).toContain('Departure authorised for First gateway approach. The jump has not been made.');
@@ -51,5 +57,28 @@ describe('STORY04a read-only captain’s log',()=>{
   expect(aapaCaptainLog(legacy)).toEqual([]);
   const s=newGame({seed:42,difficulty:'story',mode:'aapa'});
   for(const phase of ['combat','encounter','ended'] as const)expect(aapaCaptainLog({...s,phase})).toEqual([]);
+ });
+});
+
+describe('Captain’s priorities in the ordinary campaigns',()=>{
+ it('surfaces only real current warnings, caps the list and does not change the expedition',()=>{
+  const s=newGame({seed:42,difficulty:'story',mode:'campaign'});
+  s.phase='bridge';s.encounter!.done=true;
+  expect(captainPriorities(s)).toEqual([]);
+  s.ship.oxygen=2;s.ship.fires=['cargo'];s.crew[0].status='down';s.crew[0].hp=0;
+  s.inventory.supplies=0;
+  const snapshot=structuredClone(s),lines=captainBrief(s);
+  expect(lines[0]).toContain(s.ship.name);
+  expect(lines[1]).toMatch(/^Current objective:/);
+  const priorities=lines.filter(l=>l.startsWith('Priority:'));
+  expect(priorities).toHaveLength(3);
+  expect(priorities[0]).toContain('Oxygen is low (2');
+  expect(priorities[1]).toContain('Fire in Cargo');
+  expect(priorities[2]).toContain(s.crew[0].name+' is incapacitated');
+  expect(s).toEqual(snapshot);
+  s.ship.oxygen=s.ship.oxygenMax;s.ship.fires=[];s.crew[0].status='ok';s.crew[0].hp=4;
+  expect(captainPriorities(s).join(' ')).toContain('Supplies 0 of ');
+  expect(captainPriorities(s).join(' ')).not.toContain('incapacitated');
+  expect(captainBrief({...s,phase:'combat'})).toEqual([]);
  });
 });
