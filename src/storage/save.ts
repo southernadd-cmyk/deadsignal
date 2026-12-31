@@ -6,6 +6,8 @@
 import { freshStoryDispatch } from '../engine/storyDispatch';
 import { freshNarrativeState } from '../engine/storyHistory';
 import { freshEquipment } from '../engine/equipment';
+import type { RestorePoints } from '../engine/retry';
+import { isDockHere } from '../engine/travel';
 import { SCHEMA_VERSION, type GameState } from '../engine/types';
 import { deepValidate } from './validate';
 
@@ -18,6 +20,8 @@ interface Envelope {
   schemaVersion: number;
   savedAt: string;
   state: GameState;
+  /** Optional restore points for a retry after defeat. Absent in older saves. */
+  retry?: RestorePoints;
 }
 
 /**
@@ -139,8 +143,9 @@ export function migrate(s: GameState): GameState {
   return s;
 }
 
-export function wrap(state: GameState): string {
+export function wrap(state: GameState, retry: RestorePoints = {}): string {
   const env: Envelope = { format: 'deadsignal-save', schemaVersion: SCHEMA_VERSION, savedAt: new Date().toISOString(), state };
+  if (retry.fight || retry.dock) env.retry = retry;
   return JSON.stringify(env);
 }
 
@@ -156,10 +161,31 @@ export function unwrap(raw: string): { state: GameState | null; error: string | 
   }
 }
 
+/**
+ * The restore points kept with a save. Each must be a valid state of the same run and of the
+ * right kind; anything else is ignored, so a bad point can never damage the save itself.
+ */
+export function restorePoints(raw: string, state: GameState): RestorePoints {
+  const out: RestorePoints = {};
+  try {
+    const saved = (JSON.parse(raw) as Envelope).retry;
+    for (const kind of ['fight', 'dock'] as const) {
+      const p = saved?.[kind];
+      if (!p || validateState(p)) continue;
+      const s = migrate(p);
+      if (s.runId !== state.runId || s.phase === 'ended') continue;
+      if (kind === 'fight' ? s.phase === 'combat' && s.combat : isDockHere(s)) out[kind] = s;
+    }
+  } catch { /* No usable points: the choices are simply not offered. */ }
+  return out;
+}
+
 export interface LoadResult {
   state: GameState | null;
   /** Set when the current slot was unreadable. */
   corrupt: { raw: string; error: string } | null;
+  /** Where a lost run can be taken up again; empty for older saves. */
+  retry?: RestorePoints;
   /** True if the returned state came from the last-known-good slot. */
   fromBackup: boolean;
 }
@@ -171,14 +197,19 @@ export class SaveStore {
     return !!this.storage;
   }
 
-  save(kind: SlotKind, state: GameState): boolean {
+  save(kind: SlotKind, state: GameState, retry: RestorePoints = {}): boolean {
     if (!this.storage) return false;
     const err = validateState(state);
     if (err) return false;
     try {
       const prev = this.storage.getItem(key(kind, 'current'));
       if (prev && !unwrap(prev).error) this.storage.setItem(key(kind, 'lkg'), prev);
-      this.storage.setItem(key(kind, 'current'), wrap(state));
+      try {
+        this.storage.setItem(key(kind, 'current'), wrap(state, retry));
+      } catch {
+        // Nearly full storage: the run itself matters more than the retry points.
+        this.storage.setItem(key(kind, 'current'), wrap(state));
+      }
       return true;
     } catch {
       return false;
@@ -190,7 +221,7 @@ export class SaveStore {
     const raw = this.storage.getItem(key(kind, 'current'));
     if (!raw) return { state: null, corrupt: null, fromBackup: false };
     const cur = unwrap(raw);
-    if (cur.state) return { state: cur.state, corrupt: null, fromBackup: false };
+    if (cur.state) return { state: cur.state, retry: restorePoints(raw, cur.state), corrupt: null, fromBackup: false };
     return { state: null, corrupt: { raw, error: cur.error ?? 'Unknown problem.' }, fromBackup: false };
   }
 
@@ -201,8 +232,9 @@ export class SaveStore {
 
   /** Restore the backup into the current slot. */
   restoreBackup(kind: SlotKind): GameState | null {
-    const st = this.loadBackup(kind);
-    if (st && this.storage) this.storage.setItem(key(kind, 'current'), wrap(st));
+    const raw = this.storage?.getItem(key(kind, 'lkg'));
+    const st = raw ? unwrap(raw).state : null;
+    if (raw && st && this.storage) this.storage.setItem(key(kind, 'current'), wrap(st, restorePoints(raw, st)));
     return st;
   }
 
@@ -222,7 +254,7 @@ export class SaveStore {
   importRaw(kind: SlotKind, raw: string): string | null {
     const r = unwrap(raw);
     if (r.error || !r.state) return r.error ?? 'Unreadable.';
-    if (!this.save(kind, r.state)) return 'Save could not be written. The imported data was not installed.';
+    if (!this.save(kind, r.state, restorePoints(raw, r.state))) return 'Save could not be written. The imported data was not installed.';
     return null;
   }
 }

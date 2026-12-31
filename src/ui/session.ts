@@ -4,6 +4,7 @@ import { SECTORS } from '../content/sectors';
 import { actionProblem, newGame, resolve, type NewGameOptions } from '../engine/game';
 import { combatVisualSnapshot } from '../engine/combat';
 import { combatSceneSeed, type CombatReplayPayload } from './presentation3d';
+import { nextRestorePoints, type RestorePoints } from '../engine/retry';
 import type { GameAction, GameState, Order } from '../engine/types';
 import { SaveStore, type SlotKind, wrap } from '../storage/save';
 import type { App } from './app';
@@ -22,6 +23,8 @@ export class Session {
     public slot: SlotKind,
     private store: SaveStore,
     private app: App,
+    /** Kept with the save: where this run can be taken up again after a defeat. */
+    public retry: RestorePoints = {},
   ) {}
 
   static start(app: App, store: SaveStore, slot: SlotKind, opts: NewGameOptions): Session {
@@ -64,6 +67,7 @@ export class Session {
       return false;
     }
     this.state = res.state;
+    this.retry = nextRestorePoints(this.retry, before, this.state);
     this.persist();
     publishAchievements(before, this.state, a);
     if (a.type === 'COMMIT' && before.combat?.queued.length) {
@@ -104,12 +108,12 @@ export class Session {
 
   /** Save now. Returns true if the save was written. */
   persist(): boolean {
-    this.saveFailed = !this.store.save(this.slot, this.state);
+    this.saveFailed = !this.store.save(this.slot, this.state, this.retry);
     return !this.saveFailed;
   }
 
   /** The current state as save-file text (for export when storage fails). */
   exportText(): string {
-    return wrap(this.state);
+    return wrap(this.state, this.retry);
   }
 }
