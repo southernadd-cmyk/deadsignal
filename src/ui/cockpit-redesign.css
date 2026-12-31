@@ -603,3 +603,150 @@ html.hc .panel button.act:focus-visible .act-label {color:#000 !important;}
   .scene-overlay span#scene-subtitle {display:none!important;}
   .scene-overlay {top:1.85rem;max-width:45%;}
 }
+
+/* Wayfarer command hardware: one consistent interface vocabulary across the
+   independently composed bridge, navigation, crew, engineering, journal, dock,
+   battle and transmission stations. These are finish/trim changes only: the
+   original theatre compositions, measured text, DOM, readers, and scanner
+   geometry remain authoritative. */
+html:not(.hc) #layout:is(.bridge-theatre,.navigation-theatre,.engineering-theatre,.crew-theatre,.journal-theatre,.combat-theatre,.dock-theatre,.encounter-theatre,.title-theatre){
+  --deck-frame:#243540;
+  --deck-edge:#587785;
+  --deck-glow:#86c5c3;
+  --deck-metal:#14202a;
+  --deck-metal-dark:#080f17;
+  --deck-ivory:#f2eff3;
+  --deck-amber:#ffc780;
+}
+html:not(.hc) #layout:is(.bridge-theatre,.navigation-theatre,.engineering-theatre,.crew-theatre,.journal-theatre,.combat-theatre,.dock-theatre,.encounter-theatre) > :is(.bridge-masthead,.navigation-masthead,.engineering-masthead,.crew-masthead,.journal-masthead,.combat-masthead,.dock-masthead,.theatre-masthead){
+  background:linear-gradient(180deg,#17252e,#0c151e);
+  color:#bfd8df;
+  box-shadow:inset 0 1px #65838d,inset 0 -1px #233e49;
+}
+html:not(.hc) #layout:is(.bridge-theatre,.navigation-theatre,.engineering-theatre,.crew-theatre,.journal-theatre,.combat-theatre,.dock-theatre,.encounter-theatre) > #panel{
+  background:linear-gradient(180deg,#263946 0 2px,#16242f 2px,#0c151d 85%);
+  border-top-color:#708d99;
+  box-shadow:inset 0 1px #b6d5d244,inset 0 -1px #060b10;
+}
+/* Real commands are tactile, recessed keys. The action's existing marker,
+   description and arrow keep their original semantics and scan order. */
+html:not(.hc) #layout:is(.bridge-theatre,.navigation-theatre,.engineering-theatre,.crew-theatre,.journal-theatre,.combat-theatre,.dock-theatre,.encounter-theatre) #menu>.act{
+  background:linear-gradient(180deg,#23333e,#17252e 40%,#101c26);
+  border-color:#66818e;
+  border-radius:1px;
+  box-shadow:inset 0 2px #a7c5ca33,inset 0 -3px #080e16,0 1px #02070d;
+}
+html:not(.hc) #layout:is(.bridge-theatre,.navigation-theatre,.engineering-theatre,.crew-theatre,.journal-theatre,.combat-theatre,.dock-theatre,.encounter-theatre) #menu>.act:not(.is-scan-focus):not(:focus-visible) .act-desc{
+  color:#d0e0e4;
+}
+html:not(.hc) #layout:is(.bridge-theatre,.navigation-theatre,.engineering-theatre,.crew-theatre,.journal-theatre,.combat-theatre,.dock-theatre,.encounter-theatre) #menu>.act.act-system{
+  border-color:#6a8190;
+  background:linear-gradient(180deg,#1b2935,#0c1720);
+}
+html:not(.hc) #layout:is(.bridge-theatre,.navigation-theatre,.engineering-theatre,.crew-theatre,.journal-theatre,.combat-theatre,.dock-theatre,.encounter-theatre) #menu>.act.act-danger{
+  border-color:#c58079;
+  background:linear-gradient(180deg,#513238,#291922);
+}
+html:not(.hc) #layout:is(.bridge-theatre,.navigation-theatre,.engineering-theatre,.crew-theatre,.journal-theatre,.combat-theatre,.dock-theatre,.encounter-theatre,.title-theatre) #scanbar>.act{
+  background:linear-gradient(180deg,#26313a,#131d27);
+  border-radius:1px;
+  border-color:#677f89;
+  box-shadow:inset 0 -2px #060b10;
+}
+html:not(.hc) #layout:is(.bridge-theatre,.navigation-theatre,.engineering-theatre,.crew-theatre,.journal-theatre,.combat-theatre,.dock-theatre,.encounter-theatre,.title-theatre) #panel .act:is(.is-scan-focus,:focus-visible){
+  border-radius:1px;
+  box-shadow:inset 0 0 0 2px #30231b;
+}
+html:not(.hc) #layout:is(.bridge-theatre,.navigation-theatre,.engineering-theatre,.crew-theatre,.journal-theatre,.combat-theatre,.dock-theatre,.encounter-theatre,.title-theatre) #panel .act.is-scan-focus .act-label{
+  text-decoration:underline;
+  text-decoration-thickness:2px;
+  text-underline-offset:3px;
+}
+html:not(.hc) #layout:is(.bridge-theatre,.combat-theatre,.encounter-theatre,.dock-theatre) :is(.bridge-script,.combat-brief,.theatre-script,.dock-brief){
+  background:linear-gradient(135deg,#101d29,#0b141e 80%);
+  border-radius:2px;
+  border-left-color:#7297a6;
+  box-shadow:inset 0 1px #6f929c44,inset -1px 0 #5c7b8550;
+}
+html:not(.hc) #layout.bridge-theatre .bridge-script :is(.bridge-condition,.bridge-story){
+  background:#182a34;border-color:#80b8bd;
+  box-shadow:inset 0 1px #4f768344,inset 0 -1px #203c47;
+}
+html:not(.hc) #layout.bridge-theatre .bridge-script .bridge-story{
+  border-color:var(--deck-amber);
+}
+html:not(.hc) #layout.bridge-theatre .bridge-script .dialogue .portrait{
+  border-radius:2px;box-shadow:0 0 0 1px #7999a0;
+}
+/* The actual map is an instrument chart; no simulated values or extra controls. */
+html:not(.hc) #layout.navigation-theatre>.navigation-brief{
+  background:#091721;
+  box-shadow:inset 0 0 0 1px #51727c;
+}
+html:not(.hc) #layout.navigation-theatre .navigation-brief .routemap{
+  background:
+    linear-gradient(90deg,#5f939d14 1px,transparent 1px),
+    linear-gradient(#5f939d14 1px,transparent 1px),
+    radial-gradient(ellipse at 50% 40%,#20333f,#0a151e 78%);
+  background-size:34px 34px,34px 34px,100% 100%;
+  box-shadow:inset 0 0 0 1px #547781;
+}
+/* The existing containment bounds scale sparse charts aggressively: use
+   appropriately sized labels so early neighbouring locations do not collide.
+   Route names remain fully readable in the real switch menu at every size. */
+#layout.navigation-theatre .navigation-brief .routemap text{
+  font-size:1.85px;
+  stroke-width:.24px;
+}
+#layout.navigation-theatre .navigation-brief .routemap:has(>g:nth-of-type(2):last-child) text{
+  font-size:1.6px;
+}
+#layout.navigation-theatre .navigation-brief .routemap:has(>g:nth-of-type(2):last-child) circle{
+  r:1.25px;
+  stroke-width:.28px;
+}
+#layout.navigation-theatre .navigation-brief .routemap:has(>g:nth-of-type(2):last-child) .here circle{r:1.6px}
+@media(max-width:600px){
+  #layout.navigation-theatre .navigation-brief .routemap text{font-size:2.4px;stroke-width:.3px}
+  #layout.navigation-theatre .navigation-brief .routemap:has(>g:nth-of-type(2):last-child) text{font-size:1.65px}
+}
+/* Desktop command consoles use their entire rail, not a leftover empty column.
+   Keep the existing row/column choice logic for dense and compact screens. */
+@media (min-width:1101px) and (min-height:561px){
+  #layout:is(.bridge-theatre,.navigation-theatre,.engineering-theatre,.crew-theatre,.journal-theatre,.combat-theatre,.dock-theatre,.encounter-theatre) #menu:has(>.act:only-child){grid-template-columns:minmax(0,1fr)}
+  #layout:is(.bridge-theatre,.navigation-theatre,.engineering-theatre,.crew-theatre,.journal-theatre,.combat-theatre,.dock-theatre,.encounter-theatre) #menu:has(>.act:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+  #layout:is(.bridge-theatre,.navigation-theatre,.engineering-theatre,.crew-theatre,.journal-theatre,.combat-theatre,.dock-theatre,.encounter-theatre) #menu:has(>.act:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+  #layout:is(.bridge-theatre,.navigation-theatre,.engineering-theatre,.crew-theatre,.journal-theatre,.combat-theatre,.dock-theatre,.encounter-theatre) #menu:has(>.act:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+  #layout:is(.bridge-theatre,.navigation-theatre,.engineering-theatre,.crew-theatre,.journal-theatre,.combat-theatre,.dock-theatre,.encounter-theatre) #menu:has(>.act:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(forced-colors:active){
+  html:not(.hc) #layout:is(.bridge-theatre,.navigation-theatre,.engineering-theatre,.crew-theatre,.journal-theatre,.combat-theatre,.dock-theatre,.encounter-theatre,.title-theatre) #panel .act.is-scan-focus{
+    outline:3px solid Highlight;outline-offset:-4px;
+  }
+}
+
+@media(min-width:1101px) and (min-height:561px){
+  html:not(.hc) #layout.bridge-theatre .bridge-visual::after{
+    content:"";position:absolute;inset:8px;z-index:2;pointer-events:none;
+    background:
+      linear-gradient(#9bc3cc,#9bc3cc) top left/26px 2px no-repeat,
+      linear-gradient(#9bc3cc,#9bc3cc) top left/2px 26px no-repeat,
+      linear-gradient(#9bc3cc,#9bc3cc) top right/26px 2px no-repeat,
+      linear-gradient(#9bc3cc,#9bc3cc) top right/2px 26px no-repeat,
+      linear-gradient(#9bc3cc,#9bc3cc) bottom left/26px 2px no-repeat,
+      linear-gradient(#9bc3cc,#9bc3cc) bottom left/2px 26px no-repeat,
+      linear-gradient(#9bc3cc,#9bc3cc) bottom right/26px 2px no-repeat,
+      linear-gradient(#9bc3cc,#9bc3cc) bottom right/2px 26px no-repeat;
+    box-shadow:inset 0 0 0 1px #789fba33;
+  }
+  html:not(.hc) #layout:is(.bridge-theatre,.navigation-theatre,.engineering-theatre,.crew-theatre,.journal-theatre,.combat-theatre,.dock-theatre) #menu>.act .act-marker{
+    display:block;width:.55rem;height:.55rem;flex:none;
+    border-color:#08151e;background:#71858f;border-radius:1px;
+  }
+  html:not(.hc) #layout:is(.bridge-theatre,.navigation-theatre,.engineering-theatre,.crew-theatre,.journal-theatre,.combat-theatre,.dock-theatre) #menu>.act:is(.is-scan-focus,:focus-visible) .act-marker{
+    background:#211911;border:0;clip-path:polygon(0 0,100% 50%,0 100%);
+  }
+  html:not(.hc) #layout:is(.bridge-theatre,.navigation-theatre,.engineering-theatre,.crew-theatre,.journal-theatre,.combat-theatre,.dock-theatre) #menu>.act.act-danger:not(.is-scan-focus):not(:focus-visible) .act-marker{
+    background:#ff9d92;
+  }
+}

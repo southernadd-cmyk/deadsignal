@@ -72,6 +72,14 @@ for (const v of [{width:1440,height:900,textSize:18},{width:1024,height:768,text
         expect(bounds!.height).toBeGreaterThan(75);
         await expect(map.locator('.here')).toHaveCount(1);
         await expect(map.locator('.route-focused')).toHaveCount(1);
+        if(v.width >= 1101){
+          // The early two-location chart previously scaled its SVG text until
+          // the two names overlapped. Keep the decorative chart legible.
+          const labels = await map.locator('g[data-route-node] text').evaluateAll(nodes => nodes.map(n=>n.getBoundingClientRect().toJSON()));
+          expect(labels).toHaveLength(2);
+          expect(labels[0].right <= labels[1].left || labels[1].right <= labels[0].left ||
+            labels[0].bottom <= labels[1].top || labels[1].bottom <= labels[0].top).toBe(true);
+        }
       }
       if(screen==='game-ship') {
         await expect(page.locator('#layout')).toHaveClass(/engineering-theatre/);
