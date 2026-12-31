@@ -4,7 +4,7 @@ import { ENEMIES } from '../../content/enemies';
 import { aapaTacticalCue } from '../../content/aapaTactics';
 import { aapaCombatHandoff } from '../../content/aapaDialogue';
 import { SECTORS } from '../../content/sectors';
-import { CP_PER_ROUND, cpUsed, evadeReduction, describeIntent, isAdaptive, orderCost, orderLabel, projectRound, retreatFuelCost, visibleIntents, weaponDamage, weaponProblem } from '../../engine/combat';
+import { CP_PER_ROUND, cpUsed, evadeReduction, describeIntent, isAdaptive, orderCost, orderLabel, piercingShieldStops, projectRound, retreatFuelCost, visibleIntents, weaponDamage, weaponProblem } from '../../engine/combat';
 import { consumableSummary, targetKind, usableConsumables } from '../../engine/consumables';
 import { installedModule, installedWeapon, moduleProblem, moduleSummary, moduleUsesLeft, shotAgainst } from '../../engine/equipment';
 import type { ModuleDef } from '../../content/equipment';
@@ -187,7 +187,7 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
   const doctrine = adaptive
     ? 'Adaptive: at the start of each round it picks the move that suits the situation best, from the moves listed below. The current intent is fixed once shown; later rounds are forecasts.'
     : 'Fixed pattern: it repeats the same sequence of moves, so its future moves can be read exactly.';
-  const moves = def.pattern.map((p) => `${p.name}${p.kind === 'attack' ? ` (${p.damage} at ${SYSTEM_NAMES[p.target!]}${(p.systemDamage ?? 1) > 1 ? `, −${p.systemDamage} integrity` : ''}${p.interruptible === false ? ', cannot be interrupted' : ''})` : ''}`).join('; ');
+  const moves = def.pattern.map((p) => `${p.name}${p.kind === 'attack' ? ` (${p.damage} at ${SYSTEM_NAMES[p.target!]}${(p.systemDamage ?? 1) > 1 ? `, −${p.systemDamage} integrity` : ''}${p.interruptible === false ? ', cannot be interrupted' : ''}${piercingShieldStops(s, def.id, p) === undefined ? '' : ', pierces shields'})` : ''}`).join('; ');
   const sh = s.ship;
   const pe = proj.state.combat?.enemy;
   const pct = (v: number, m: number) => `${m > 0 ? Math.round((Math.max(0, v) / m) * 100) : 0}%`;
@@ -247,7 +247,7 @@ export function combatScreen(app: App, session: Session, act: (a: GameAction) =>
 
 /** The enemy's next move in a few words, for the line that is always on screen. */
 function intentBrief(it: Intent): string {
-  if (it.kind === 'attack') return `${it.name}, ${it.damage} damage at ${SYSTEM_NAMES[it.target ?? 'bridge']}${it.hazard ? `, may start a ${it.hazard === 'fire' ? 'fire' : 'breach'}` : ''}`;
+  if (it.kind === 'attack') return `${it.name}, ${it.damage} damage at ${SYSTEM_NAMES[it.target ?? 'bridge']}${it.hazard ? `, may start a ${it.hazard === 'fire' ? 'fire' : 'breach'}` : ''}${it.shieldStops === undefined ? '' : ', PIERCES SHIELDS'}`;
   if (it.kind === 'recharge') return `${it.name}, +${it.amount} shield, no attack`;
   return `${it.name}, no attack`;
 }

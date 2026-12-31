@@ -179,6 +179,7 @@ function combat(v: unknown): void {
   str(it.note, 'combat.intent.note');
   for (const k of ['heavy', 'voluntary'] as const) if (it[k] !== undefined) bool(it[k], `combat.intent.${k}`);
   if (it.reason !== undefined) str(it.reason, 'combat.intent.reason');
+  if (it.shieldStops !== undefined) int(it.shieldStops, 'combat.intent.shieldStops', 0);
   str(c.encounterKey, 'combat.encounterKey');
   const ai = obj(c.ai, 'combat.ai');
   for (const k of ['lastHeavyRound', 'lastRechargeRound', 'lastRepairRound']) int(ai[k], `combat.ai.${k}`, -999);

@@ -363,3 +363,25 @@ The owner chose to set the game fully in the SCP wiki's *Ad Astra Per Aspera* ca
 - **Pool encounters (follow-up).** All 100 CONTENT01 encounters and 10 follow-ups were rewritten in `docs/content01/encounters-source.txt` and `followups-source.txt` and rebuilt with `build_content.py`, which now reads and writes UTF-8 explicitly and rotates six exit lines instead of repeating one. Only the prose changed; every id, label, effect, requirement and check is identical (verified by diffing the JSON with text fields removed). Generic encounters never name a crew member who might be absent or dead, except the recruitment events about that person. The late signal events (c01_096–100) name LANTERN and the amnestics; earlier ones only foreshadow.
 - **Still to do.** the `n01_n07_epilogue_truth_01` record now fits `restore_verified`. That record was left out under an earlier owner decision, so it still is.
 
+
+## Piercing shot on Standard and Hard (2026-12-31)
+
+One defensive tactic won every automated campaign without losing hull. The owner asked for a gentle version of a piercing shot, tuned so casual players on Standard still win about half, and then for the same shot on Hard.
+
+- **Rule.** On Standard and Hard, shields stop only 1 damage from the Quarantine Eye's Isolation discharge. Brace, evade, damage, target and timing are unchanged. The rule is the `PIERCING` table in `src/engine/combat.ts`, one line per difficulty; Relaxed and Story are `null` and play as before.
+- **Warning.** It is in the intent text (also spoken and logged), the one-line fight summary, the hint and the enemy's move list. The forecast runs the real round, so it is exact.
+- **Why only the Eye.** The Explorer defends in the same way as the Defensive policy, so whatever beats one costs the other. Over 400 Explorer campaigns on Standard, adding the Drift Warden gave 198 wins (just under half), and the Last Gate with the Eye (shields stopping 1 at the Gate and 2 at the Eye) gave 159.
+- **Hard.** The discharge does 8 there, so bracing and evading together usually still lets 1 or 2 through and damages the reactor. The Defensive policy already braces and evades against it, so the warned version plays the same. Both lose only by running out of fuel. Resource-preserving loses every time at the Eye.
+- **Saves.** The limit is stored on the shown intent (`shieldStops`, optional). A save made while the discharge was already showing keeps the ordinary shot it promised.
+- **Balance agent.** It never repaired a destroyed bridge, so it stopped after winning some fights on Hard. It now uses the free emergency patch. This changed no Standard result below.
+
+| Automated player | Games each | Standard before | Standard after | Hard before | Hard after |
+|---|---|---|---|---|---|
+| Explorer (random choices) | 400 | 58% (232) | 52% (206) | 51% (203) | 32% (128) |
+| Defensive (always defends the same way) | 100 | 100% | 96% | 100% | 93% |
+| Defensive, but braces and evades when warned | 100 | 100% | 100% | 100% | 93% |
+| Good player (one round of lookahead, some mistakes) | 20 Standard, 40 Hard | 100% | 100% | 100% | 100% |
+| Repair-first | 100 | 100% | 100% | 96% | 96% |
+| Resource-preserving, fighting every guardian | 100 | 100% | 80% | 100% | 0% |
+
+Seeds are the same before and after. `docs/BALANCE.md` was generated before this change.

@@ -16,6 +16,8 @@ export function hintFor(s: GameState, screen: string): string | undefined {
       return 'Fire or a breach is aboard. Each round fire burns 1 integrity and 1 oxygen; a breach vents 2 oxygen. Ship operations → Fires and breaches puts it out (1 CP, no parts).';
     if (c.intent.hazard && used === 0)
       return 'This shot starts a fire if it reaches your hull. Brace, Evade or full shields can stop it reaching the hull.';
+    if (c.intent.shieldStops !== undefined && used === 0)
+      return `This shot pierces shields: they stop only ${c.intent.shieldStops}. Defend → Brace and Evade both reduce it.`;
     if (c.round === 1 && used === 0)
       return `The "Enemy" line shows its next move. You get 2 command points (CP) per round. Try Attack → its weapons, then Defend → Brace.`;
     if (used === 1) return 'One command point left. Brace or Evade can soften the incoming hit. "If you commit" shows exactly what will happen.';
