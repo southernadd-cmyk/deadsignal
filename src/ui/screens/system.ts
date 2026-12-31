@@ -19,6 +19,8 @@ import {
 import type { App, ScreenFn, ScreenView } from '../app';
 import { asset, esc } from '../html';
 import { createTitleStage } from '../../presentation3d/index.mjs';
+import { recordScreen } from './record';
+import type { GameState } from '../../engine/types';
 import { TITLE_HOOK } from '../../content/narrativeCrew';
 
 /** Hooks the game layer registers so system screens can start/continue runs. */
@@ -27,6 +29,8 @@ export interface GameHooks {
   expeditionSummary?: () => { status: string; location: string; event: string };
   newRun?: (app: App) => void;
   tutorial?: (app: App) => void;
+  /** The saved expedition, read without opening it. */
+  savedRun?: () => GameState | null;
   /** Called by Settings "Back" when settings were opened from inside a game. */
 }
 export const hooks: GameHooks = {};
@@ -193,7 +197,7 @@ export const titleScreen: ScreenFn = (app) => {
         description: 'Recommended for new players. Practise controls and learn to command the Wayfarer without replacing your expedition.',
       }),
       action('title-settings', 'Accessibility and settings', () => app.go(settingsScreen(titleScreen))),
-      action('title-credits', 'Credits', () => app.go(creditsScreen)),
+      action('title-record', 'Endings, clues and credits', () => app.go(recordScreen)),
       ...(app.hubIntegrated ? [action('title-exit-hub','Exit game',()=>window.parent.postMessage({action:'focusBackButton'},'*'),{confirm:{title:'Return to the Hub?',body:'Your saved expedition is kept.',confirmLabel:'Exit game'}})] : []),
     ],
   };

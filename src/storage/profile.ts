@@ -8,17 +8,18 @@ export function profilePrefix(search: string, embedded: boolean, parentOrigin: s
   return 'switch-hub-save-v1:' + id + ':deadsignal:';
 }
 
-/** Scope only the five existing game records; never proxy shared scan/voice storage. */
+/** Scope only Dead Signal's own records; never proxy shared scan/voice storage. */
 export function profileStorage(storage: Storage | undefined, prefix: string | null | undefined): Storage | undefined {
   if (!storage || prefix === null) return undefined;
   if (prefix === undefined) return storage;
   const record = (key: string): string => {
     if (key === 'deadsignal.settings.v1') return 'settings';
+    if (key === 'deadsignal.record.v1') return 'record';
     const match = /^deadsignal\.save\.(expedition|tutorial)\.(current|lkg)$/.exec(key);
     if (!match) throw new Error('Unknown Dead Signal storage key');
     return match[1] + ':' + match[2];
   };
-  const keys = ['deadsignal.settings.v1', 'deadsignal.save.expedition.current', 'deadsignal.save.expedition.lkg',
+  const keys = ['deadsignal.settings.v1', 'deadsignal.record.v1', 'deadsignal.save.expedition.current', 'deadsignal.save.expedition.lkg',
     'deadsignal.save.tutorial.current', 'deadsignal.save.tutorial.lkg'];
   const scoped: Storage = {
     get length() { return keys.filter(k => storage.getItem(prefix + record(k)) !== null).length; },

@@ -973,3 +973,10 @@ html:not(.hc) .scene-zone[data-scene-mode='navigation'] .scene-corner-bl {border
  #layout[data-screen="game-debrief"][data-reader="false"] .panel #menu:has(>[data-id^="db-retry"]){grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr);grid-template:none!important}
  #layout[data-screen="game-debrief"][data-reader="false"] .panel #menu:has(>[data-id^="db-retry"])>.act:nth-child(n){grid-column:auto!important;grid-row:1!important}
 }
+
+/* The endings and clues record: its short lists stand side by side where there is room. */
+.record-summary,.record-news {font-weight:700}
+.record-news {margin:.2rem 0}
+.record-lists {display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:4px 20px}
+.record-lists ul {margin:2px 0;padding-left:1.1rem}
+.record-unknown {color:var(--muted)}
