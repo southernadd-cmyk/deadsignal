@@ -11,7 +11,8 @@ import { TUTORIAL_OPENER, DEPARTURE, TALK_KINDS, TALK_TITLES } from '../../conte
 import { canSay, openingLines, lineText, nextTalk } from '../../engine/narrative';
 import { boxes, defeatLines, encounterLines, epilogue, finaleComment } from '../narrativeView';
 import { allHazards, freePower, maxPowerFor, living, reactorCapacity, powerUsed, shieldCap, systemWorking } from '../../engine/core';
-import { choicePreview, choiceProblem, encounterDef, visibleChoices } from '../../engine/encounter';
+import { CADENCE_FATIGUE, cadenceWarning, edgeNote, isCadenceText, nodeScan } from '../../engine/threats';
+import { choiceNeedsConfirm, choicePreview, choiceProblem, encounterDef, visibleChoices } from '../../engine/encounter';
 import { dockRecruit, PRICES, purchaseCost, shopPrice, stockLeft, TOW } from '../../engine/game';
 import { baseWeaponDamage, cargoUnits, dockStock, installedModule, installedWeapon, moduleSummary, upgradeSummary, upgradeSwapTarget, weaponSummary } from '../../engine/equipment';
 import { installedUpgrades, reactorBonus, upgradeAmount, upgradeOf } from '../../engine/upgrades';
@@ -421,13 +422,14 @@ function bridgeScreen(app: App): ScreenView {
   const story = s.director?null:storyNotice(s);
   if (story) menu.splice(isDockHere(s) ? 5 : 4, 0, action('br-story', story.label, () => openStory(app, story.id), { description: story.text }));
   const nextSector = s.campaign ? CAMPAIGN[s.sectorId].next : null;
+  const cadence = nextSector && s.nodeId === CAMPAIGN[s.sectorId].exit ? cadenceWarning(s) : null;
   if (nextSector && s.nodeId === CAMPAIGN[s.sectorId].exit) {
     const p = session!.problem({ type: 'NEXT_SECTOR' });
     const to = SECTORS[nextSector];
     menu.unshift(action('br-next', `Continue to ${to.name}`, () => act(app, { type: 'NEXT_SECTOR' }), {
       enabled: !p,
       disabledReason: p ?? undefined,
-      description: `Cross into ${to.name}. No fuel or supplies: this is not a jump. ${to.goal}`,
+      description: cadence ? `The Cadence: everyone gains ${CADENCE_FATIGUE} fatigue on arrival. No fuel or supplies: this is not a jump.` : `Cross into ${to.name}. No fuel or supplies: this is not a jump. ${to.goal}`,
     }));
   }
   // Out of fuel, the way forward is always the first choice.
@@ -444,17 +446,18 @@ function bridgeScreen(app: App): ScreenView {
     body: `<div class="bridge-view">
       <section class="mfd bridge-objective" aria-label="Objective and location">${goalLine(s)}</section>
       <p class="bridge-condition"><strong>Hull:</strong> ${s.ship.hull}/${s.ship.hullMax} · <strong>Oxygen:</strong> ${s.ship.oxygen}/${s.ship.oxygenMax} · <strong>Fuel:</strong> ${s.inventory.fuel} · <strong>Supplies:</strong> ${s.inventory.supplies}</p>
-      <section class="bridge-story" aria-label="Latest story development"><h2>Latest transmission</h2><p>${esc(s.log.at(-1)?.text ?? node.scan)}</p></section>
+      <section class="bridge-story" aria-label="Latest story development"><h2>Latest transmission</h2><p>${esc(s.log.at(-1)?.text ?? nodeScan(s, node))}</p></section>
+      ${cadence ? `<p class="bridge-alert-summary">${esc(cadence)}</p>` : ''}
       ${al.length ? `<p class="bridge-alert-summary">${cannotJump(s) ? esc(al[0]) : `${al.length} active alert${al.length === 1 ? '' : 's'} — see ship status.`}</p>` : ''}
       ${s.narrative.includes('departure') && s.visited.length <= 1 ? boxes(s, DEPARTURE) : ''}
       ${al.length ? `<div class="alerts" role="group" aria-label="Alerts"><h2 class="h-small">Alerts</h2><ul>${al.map((a) => `<li>⚠ ${esc(a)}</li>`).join('')}</ul></div>` : ''}
       <div class="viewport">${cutaway(s)}
         <p class="viewport-foot" aria-hidden="true"><span>Reactor ${powerUsed(s)}/${reactorCapacity(s)}</span><span>Crew ${s.crew.filter((c) => c.status === 'ok').length}/${s.crew.filter((c) => c.status !== 'dead').length}</span><span>${allHazards(s).length ? `${allHazards(s).length} hazard${allHazards(s).length > 1 ? 's' : ''}` : 'No hazards'}</span></p></div>
-      <p class="scan"><span class="tag">Sensors</span> ${esc(node.scan)}</p>
+      <p class="scan"><span class="tag">Sensors</span> ${esc(nodeScan(s, node))}</p>
       ${recentLog(s, 5)}
       </div>`,
     menu,
-    intro: captain[0],
+    intro: cadence ?? captain[0],
     focus: strandedState(s) === 'tow' ? 'br-tow' : refuel ? 'br-dock' : 'br-nav',
   };
 }
@@ -529,7 +532,7 @@ function navScreen(app: App): ScreenView {
   const course=aapaCourseStatus(s);
   const rescue: MenuNode[] = strandedState(s) === 'tow' ? [towAction(app, 'nav-tow')] : fuelStopNeeded(s) ? [revisitDock(app, 'nav-dock')] : [];
   const rows = routes
-    .map(({ e, t, p, next }) => `<tr><th scope="row">${esc(t.name)}</th><td>${p.fuel} fuel${p.fuel !== e.fuel ? ` (Navigator −1)` : ''}, ${p.supplies} supplies</td><td>${hazardText(e.hazard)}</td><td>${e.reward === 'none' ? 'no salvage expected' : `${e.reward} reward`}</td><td>${esc(e.note)}</td><td>${next.length ? esc(next.join(', ')) : 'Final destination'}</td></tr>`)
+    .map(({ e, t, p, next }) => `<tr><th scope="row">${esc(t.name)}</th><td>${p.fuel} fuel${p.fuel !== e.fuel ? ` (Navigator −1)` : ''}, ${p.supplies} supplies</td><td>${hazardText(e.hazard)}</td><td>${e.reward === 'none' ? 'no salvage expected' : `${e.reward} reward`}</td><td>${esc(edgeNote(s, e))}</td><td>${next.length ? esc(next.join(', ')) : 'Final destination'}</td></tr>`)
     .join('');
   return {
     id: 'game-nav',
@@ -557,7 +560,7 @@ function navScreen(app: App): ScreenView {
         }, {
           enabled: !problem,
           disabledReason: problem ?? undefined,
-          description: `${p.fuel} fuel, ${p.supplies} supplies, ${hazardText(e.hazard)}. ${e.note} ${t.scan}`,
+          description: `${p.fuel} fuel, ${p.supplies} supplies, ${hazardText(e.hazard)}. ${edgeNote(s, e)} ${nodeScan(s, t)}`,
           confirm: {
             title: `Jump to ${t.name}?`,
             body: `Costs ${p.fuel} fuel (${s.inventory.fuel} → ${s.inventory.fuel - p.fuel}) and ${p.supplies} supplies (${s.inventory.supplies} → ${s.inventory.supplies - p.supplies}). Oxygen ${s.ship.oxygen} → ${p.oxygenAfter} on arrival. ${hazardText(e.hazard)}. ${p.warnings.join(' ')}${p.effects.length ? ` During the jump: ${p.effects.join(' ')}` : ''}`,
@@ -931,7 +934,7 @@ function encounterScreen(app: App): ScreenView {
         enabled: !p,
         disabledReason: p ?? undefined,
         description: preview,
-        confirm: ch.confirm ? { title: `${ch.label}?`, body: preview, confirmLabel: 'Confirm' } : undefined,
+        confirm: choiceNeedsConfirm(s, ch) ? { title: `${ch.label}?`, body: preview, confirmLabel: 'Confirm' } : undefined,
       }));
     }
   }
@@ -959,11 +962,11 @@ function encounterScreen(app: App): ScreenView {
     backdrop: def.backdrop,
     body: `<div class="encounter-view">
       ${img(sceneArt(s, def.art, scene), scene.title ?? def.title, 'scene')}
-      ${enc.resultText ? `<div class="result" role="status"><h2 class="h-small">Result</h2>${paras(enc.resultText)}</div>` : ''}
+      ${enc.resultText ? `<div class="result" role="status"><h2 class="h-small">${isCadenceText(s) ? 'On arrival' : 'Result'}</h2>${paras(enc.resultText)}</div>` : ''}
       ${dialogue(s, scene.speaker, scene.text)}
       ${encounterLines(s, enc.id, enc.sceneId, def.start)}
       ${enc.done ? '' : '<p class="note">Costs and risks are shown on each choice. Looking at the ship, crew or journal costs nothing.</p>'}</div>
-      <section class="encounter-choice-brief arrival-brief"><p>${esc(SECTORS[s.sectorId].nodes[s.nodeId].name)} · ${esc(SECTORS[s.sectorId].nodes[s.nodeId].scan)}</p></section>
+      <section class="encounter-choice-brief arrival-brief"><p>${esc(SECTORS[s.sectorId].nodes[s.nodeId].name)} · ${esc(nodeScan(s, SECTORS[s.sectorId].nodes[s.nodeId]))}</p></section>
       ${enc.done ? '' : '<section class="encounter-choice-brief"><h2>Choice details</h2>'+visibleChoices(s).map(ch=>{const problem=choiceProblem(s,ch);return '<p><strong>'+esc(ch.label)+'</strong>: '+esc(choicePreview(s,ch)+(enc.id===FINALE_ID?finaleComment(s,ch.id):''))+(problem?' Unavailable: '+esc(problem):'')+'</p>';}).join('')+'</section>'}`,
     intro: [def.title,enc.resultText,scene.text].filter(Boolean).join(" "),
     menu,

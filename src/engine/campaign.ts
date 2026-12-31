@@ -9,6 +9,7 @@ import { SECTORS, type SectorNode } from '../content/sectors';
 import { fnv1a } from './ai';
 import { log } from './core';
 import { requirementProblem, startEncounter } from './encounter';
+import { cadenceArrival } from './threats';
 import type { Rng } from './rng';
 import type { GameEvent, GameState } from './types';
 
@@ -110,6 +111,7 @@ export function enterNextSector(s: GameState, events: GameEvent[], rng: Rng): vo
   assignPools(s, next);
   log(s, events, `You leave ${from.name}. ${sec.name}: ${sec.goal}`, 'good');
   startEncounter(s, events, sec.nodes[info.entry].encounter!, rng);
+  cadenceArrival(s, events);
 }
 
 /** The ending variant a finale choice would give now: the first in order whose conditions hold. */

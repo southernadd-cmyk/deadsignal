@@ -5,6 +5,7 @@ import { actionProblem, newGame, resolve, type NewGameOptions } from '../engine/
 import { combatVisualSnapshot } from '../engine/combat';
 import { combatSceneSeed, type CombatReplayPayload } from './presentation3d';
 import { nextRestorePoints, type RestorePoints } from '../engine/retry';
+import { nodeScan } from '../engine/threats';
 import type { GameAction, GameState, Order } from '../engine/types';
 import { SaveStore, type SlotKind, wrap } from '../storage/save';
 import type { App } from './app';
@@ -87,7 +88,7 @@ export class Session {
     const lines = res.events.filter((e) => e.kind === 'log' && (!e.voice || this.app.settings.crewVoice)).map((e) => e.text);
     if ((a.type === 'JUMP' || a.type === 'NEXT_SECTOR') && !this.state.result && (before.nodeId !== this.state.nodeId || before.sectorId !== this.state.sectorId)) {
       const destination = SECTORS[this.state.sectorId].nodes[this.state.nodeId];
-      lines.unshift(`Arriving at ${destination.name}. ${destination.scan}`);
+      lines.unshift(`Arriving at ${destination.name}. ${nodeScan(this.state, destination)}`);
     }
     this.lastReport = lines;
     const sfx = res.events.find((e) => e.kind === 'sfx')?.sfx;
