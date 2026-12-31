@@ -66,7 +66,7 @@ describe('fuel plan', () => {
 });
 
 describe('repeat last orders', () => {
-  const app = { play() {}, announce() {}, settings: { graphicsEnabled: false, crewVoice: false }, sfx: { effect() {} } } as never;
+  const app = { play() {}, announce() {}, records: { note() {} }, settings: { graphicsEnabled: false, crewVoice: false }, sfx: { effect() {} } } as never;
   const store = () => {
     const m = new Map<string, string>();
     return new SaveStore({ getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v), removeItem: (k: string) => void m.delete(k) } as never);

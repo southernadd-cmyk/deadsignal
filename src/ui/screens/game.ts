@@ -2,7 +2,7 @@ import { patrolVoices } from '../../content/battleVoices';
 import {crewExchange} from '../../content/aapaExchanges';
 /** Game screens: launch, bridge, navigation, ship, crew, journal, encounter, pause, debrief. */
 import { type ConfirmSpec, type MenuNode, action, group } from '../../access/menu';
-import { ENCOUNTERS, ENDINGS, type Scene } from '../../content/encounters';
+import { ENCOUNTERS, type Scene } from '../../content/encounters';
 import { PERKS, TRAITS } from '../../content/crew';
 import { SECTORS, nodeName } from '../../content/sectors';
 import { CAMPAIGN, CAMPAIGN_CLUES, ENDING_VARIANTS, FINALE_ID } from '../../content/campaign';
@@ -22,6 +22,7 @@ import { affordableFuel, cannotJump, fuelPlan, fuelStopNeeded } from '../../engi
 import { previewJump, strandedState, jumpFuelCost, isDockHere, thrustersProblem } from '../../engine/travel';
 import { type Difficulty, type GameState, type PerkId, type SkillId, type SystemId, POWERED, SKILLS, STATIONS, STATION_ROLE, SYSTEM_IDS, SYSTEM_NAMES } from '../../engine/types';
 import { CREW_DEFS } from '../../content/crew';
+import { CLUE_NAMES, SHORT_CLUES } from '../../engine/record';
 import { SaveStore, type SlotKind } from '../../storage/save';
 import type { App, ScreenFn, ScreenView } from '../app';
 import { asset, esc, paras } from '../html';
@@ -104,6 +105,7 @@ export function registerGame(app: App): void {
         state.phase === 'encounter' ? 'Encounter at '+node.name : sector.goal,
     };
   };
+  hooks.savedRun = () => store.load('expedition').state;
   hooks.newRun = () => app.go(launchScreen);
   hooks.tutorial = () => startTutorial(app);
 }
@@ -112,6 +114,7 @@ function continueRun(app: App, slot: SlotKind): void {
   const res = store.load(slot);
   if (res.state) {
     session = new Session(res.state, slot, store, app, res.retry);
+    app.records.note(res.state);
     app.ui.view = 'main';
     for(const k of Object.keys(app.ui))if(k.startsWith('mission:'))delete app.ui[k];
     app.announce('Expedition loaded.');
@@ -856,9 +859,7 @@ function journalScreen(app: App): ScreenView {
       })),action('back-main',s.phase==='ended'?'Back to expedition report':'Back',()=>setView(app,'main'))]};
   }
   const clueText: Record<string, string> = {
-    relay_log: 'Relay log (from the Kestrel): relay traffic stopped all at once, as if on command. It holds restart codes.',
-    echo_map: 'Echo map (from the signal echo): the transmission is being re-broadcast by Relay Kappa-7.',
-    crew_manifest: 'Crew manifest (from the Tamsin): a relay technician headed for Kappa-7 and never came back.',
+    ...SHORT_CLUES,
     source_key: 'Source key.',
     ...(s.campaign ? CAMPAIGN_CLUES : {}),
   };
@@ -1455,6 +1456,9 @@ function debriefScreen(app: App): ScreenView {
   const tut = s.tutorial;
   const aftermath=aapaCombatAftermath(s);
   const retries = retryActions(app);
+  const fresh = app.records.newIn(s), found = app.records.counts();
+  const finds = [...(fresh.ending ? ['this ending'] : []), ...(fresh.clues.length ? [`${fresh.clues.length === 1 ? 'clue' : 'clues'} ${fresh.clues.map((id) => CLUE_NAMES[id]).join(', ')}`] : [])];
+  const news = finds.length ? `New to your record: ${finds.join('; ')}.` : '';
   const endingLines=aapaEndingLines(s);
   if(endingLines.length&&!app.ui['mission:ending-report'])return endingTransmissionScreen(app,s,endingLines);
   return {
@@ -1465,10 +1469,11 @@ function debriefScreen(app: App): ScreenView {
     body: `
       ${defeatLines(s)}
       <h2 class="ending-title">${esc(r.title)}</h2>
+      ${news ? `<p class="record-news">${esc(news)}</p>` : ''}
       ${paras(r.text)}
       ${aftermath.map(line=>`<p class="aapa-battle-aftermath">${esc(line)}</p>`).join('')}
       ${s.director?'':epilogue(s)}
-      ${r.ending ? `<p class="note">Ending: ${esc(r.ending)}${r.endingVariantId ? ` (${esc(ENDING_VARIANTS[r.endingVariantId]?.title ?? r.endingVariantId)})` : ''}. Other endings exist: ${Object.keys(ENDINGS).filter((k) => k !== r.ending).join(', ')}. Clues and standing unlock them.</p>` : ''}
+      ${r.ending ? `<p class="note">Ending: ${esc(r.ending)}${r.endingVariantId ? ` (${esc(ENDING_VARIANTS[r.endingVariantId]?.title ?? r.endingVariantId)})` : ''}. Endings found: ${found.endings} of ${found.allEndings}.</p>` : ''}
       <h2 class="h-small">Crew</h2><ul>${fate}</ul>
       ${Object.keys(s.stories).length ? `<h2 class="h-small">Side stories</h2>${storyHistory(s)}` : ''}
       ${Object.values(s.trust).some((v) => v !== 0) ? `<h2 class="h-small">Relationships</h2>${relationships(s)}` : ''}
@@ -1486,7 +1491,7 @@ function debriefScreen(app: App): ScreenView {
         <dt>Clues found</dt><dd>${s.clues.length} of ${s.campaign ? 4 : 3}</dd>
         ${s.campaign ? `<dt>Faction standing</dt><dd>Relay Authority ${s.factionStanding.authority}, Free Haulers ${s.factionStanding.haulers}, Choir of Silence ${s.factionStanding.choir}</dd>` : ''}
       </dl>`,
-    intro: [r.title+'. '+r.text,...aftermath].join(' '),
+    intro: [r.title+'. '+r.text,...aftermath,news].filter(Boolean).join(' '),
     focus: retries[0]?.id ?? (endingLines.length?'db-ending-read':'db-new'),
     menu: [
       ...retries,

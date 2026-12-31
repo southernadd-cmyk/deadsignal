@@ -22,6 +22,7 @@ import { HubScanner, hubAvailable, hubSettings, hubSubscribe, hubUpdate, hubHelp
 import { SpeechController, joinSpoken } from '../access/speech';
 import { type Settings, loadSettings, saveSettings, sanitizeSettings } from '../storage/settings';
 import { browserProfileStorage } from '../storage/profile';
+import { RecordStore } from '../storage/record';
 import { esc } from './html';
 import { syncAaaShell } from './aaa-shell';
 import {createCinematicStillService,stillKey} from '../presentation3d/cinematic-stills';
@@ -80,6 +81,8 @@ interface Modal {
 
 export class App {
   private localSettings: Settings;
+  /** Endings and clues found across all of this player's expeditions. */
+  readonly records: RecordStore;
   private hubDisplay: { highContrast: boolean; largeText: boolean; reducedMotion: boolean; highlight: string } | null = null;
   get settings(): Settings {
     const p = this.hubDisplay;
@@ -171,6 +174,7 @@ export class App {
       document.documentElement.dataset.keyboardNavigation = 'true';
     }
     this.storage = browserProfileStorage(storage, window);
+    this.records = new RecordStore(this.storage);
     const prm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.localSettings = loadSettings(this.storage, prm);
     if(this.hubIntegrated) this.localSettings = {...this.localSettings,...hubSettings()};

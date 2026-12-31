@@ -498,7 +498,7 @@ export function directorEnding(d:DirectorState):CommittedRoute|undefined{
  if(!r)return undefined;
  return r.mode==='restore'?(r.oversight?'restore_independent':'restore_limited'):r.mode==='isolate'?(r.aid?'isolate_cooperative':'isolate_solitary'):'disable';
 }
-function endingText(id:CommittedRoute):string{
+export function endingText(id:CommittedRoute):string{
  switch(id){
  case 'restore_independent':return 'One tested link carries traffic. Independent civilian and technical reviewers hold the test record. Two links remain isolated.';
  case 'restore_limited':return 'One tested link is operational. Further tests and oversight are unresolved.';

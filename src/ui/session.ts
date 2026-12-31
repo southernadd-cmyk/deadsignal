@@ -69,6 +69,7 @@ export class Session {
     this.state = res.state;
     this.retry = nextRestorePoints(this.retry, before, this.state);
     this.persist();
+    this.app.records.note(this.state);
     publishAchievements(before, this.state, a);
     if (a.type === 'COMMIT' && before.combat?.queued.length) {
       this.lastOrders = { fight: before.combat.encounterKey, orders: structuredClone(before.combat.queued) };
