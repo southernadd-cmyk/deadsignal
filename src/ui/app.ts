@@ -1119,7 +1119,7 @@ export class App {
     this.scanner.hold('speech');
     this.updateScanHint();
     try {
-      if(this.hubIntegrated){
+      if(this.hubIntegrated && !this.speech.offlineMode()){
         const ticket=hubHelp(message);
         let timer: ReturnType<typeof setTimeout> | undefined;
         try {
