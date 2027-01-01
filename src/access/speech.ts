@@ -7,7 +7,7 @@
  * scanning can never hang on a stuck bridge or utterance.
  */
 
-import {hubAvailable,hubSpeak,hubCancel} from './hub-scanner';
+import {hubAvailable,hubSpeak,hubCancel,hubDeviceVoice} from './hub-scanner';
 
 export interface SpeechOptions {
   enabled: boolean;
@@ -74,7 +74,28 @@ export class SpeechController {
     return this.opts().enabled && this.usable;
   }
 
+  offlineMode(): boolean {
+    return typeof window !== 'undefined' && (window.navigator.onLine === false || new URLSearchParams(window.location.search).get('hubOffline') === '1');
+  }
+
+  private localVoice(): SpeechSynthesisVoice | null {
+    if (!this.nativeAvailable) return null;
+    try {
+      const locals = window.speechSynthesis.getVoices().filter(v => v.localService === true);
+      const preferred = hubDeviceVoice();
+      return locals.find(v => preferred?.localService === true && v.name === preferred.name && v.lang === preferred.lang)
+        ?? locals.find(v => /^en(?:[-_]|$)/i.test(v.lang)) ?? locals[0] ?? null;
+    } catch { return null; }
+  }
+
+  offlineNotice(): string {
+    if (!this.offlineMode()) return '';
+    return this.failed || !this.localVoice() ? 'Offline speech unavailable. Text remains available.' : 'Offline device voice (may vary).';
+  }
+
   statusText(): string {
+    const offline = this.offlineNotice();
+    if (offline) return offline;
     if (!this.available) return 'Speech is not available in this browser. All information is shown as text.';
     if (this.failed) return 'Speech stopped working in this browser session. All information is shown as text.';
     return this.opts().enabled ? 'Speech is on.' : 'Speech is off.';
@@ -114,7 +135,11 @@ export class SpeechController {
     }
     try {
       const { rate, volume } = this.opts();
+      const offline = this.offlineMode();
+      const local = offline ? this.localVoice() : null;
+      if (offline && !local) { finish({ reason: 'unavailable', started: false }); return ticket; }
       const u = new SpeechSynthesisUtterance(text);
+      if (local) u.voice = local;
       u.rate = rate;
       u.volume = force ? Math.max(.85, volume) : volume;
       let started = false;
@@ -161,7 +186,7 @@ export class SpeechController {
       cancel: () => {
         cancelled = true;
         inner?.cancel();
-        if (hubAvailable()) { try { hubCancel(); } catch { /* already gone */ } }
+        if (!this.offlineMode() && hubAvailable()) { try { hubCancel(); } catch { /* already gone */ } }
         finish({ reason: 'cancelled', started: false });
       },
     };
@@ -176,7 +201,7 @@ export class SpeechController {
     };
 
     void (async () => {
-      if (!hubAvailable()) {
+      if (this.offlineMode() || !hubAvailable()) {
         finish(await runNative());
         return;
       }

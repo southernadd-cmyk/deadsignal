@@ -15,7 +15,7 @@ type ScanPrefs = {autoScan: boolean; scanInterval: number; inputSensitivity: num
 type VoicePrefs = {ttsEnabled: boolean; rate: number; volume: number};
 type HubWindow = Window & {
   NarbeScanManager?: {getSettings(): ScanPrefs; createChoiceScan(options: object): Controller; subscribe(cb: () => void): void; updateSettings(patch: object): void};
-  NarbeVoiceManager?: {getSettings(): VoicePrefs; speak(text: string, opts?: object): Ticket; cancel(): void; onSettingsChange(cb: () => void): void; updateSettings(patch: object): void};
+  NarbeVoiceManager?: {getSettings(): VoicePrefs; getCurrentVoice?(): SpeechSynthesisVoice | null; speak(text: string, opts?: object): Ticket; cancel(): void; onSettingsChange(cb: () => void): void; updateSettings(patch: object): void};
   NarbeCommunicationSpeech?: {help(fallback:()=>Ticket,text:string): Ticket | undefined};
   NarbePlatform?: {settings: {hasHubParent(): boolean}};
 };
@@ -44,6 +44,9 @@ export function hubUpdate(p: Partial<Settings>): void {
   if(p.speechVolume!==undefined)voice.volume=p.speechVolume;
   if(Object.keys(scan).length)hub().NarbeScanManager!.updateSettings(scan);
   if(Object.keys(voice).length)hub().NarbeVoiceManager!.updateSettings(voice);
+}
+export function hubDeviceVoice(): SpeechSynthesisVoice | null {
+  try { return hubAvailable() ? hub().NarbeVoiceManager!.getCurrentVoice?.() ?? null : null; } catch { return null; }
 }
 export function hubSpeak(text: string, force=false): Ticket { return hub().NarbeVoiceManager!.speak(text,{force,completeUtterance:true}); }
 /** The same-origin Hub owns the communication speaker and its worker assets.
