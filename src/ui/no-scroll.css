@@ -980,3 +980,38 @@ html:not(.hc) .scene-zone[data-scene-mode='navigation'] .scene-corner-bl {border
 .record-lists {display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:4px 20px}
 .record-lists ul {margin:2px 0;padding-left:1.1rem}
 .record-unknown {color:var(--muted)}
+
+/* Status is a compact read-only report, not another copy of the HUD grid.
+   Keep full-size paired labels and values, and surface urgent hazards first. */
+.layout[data-reader='true'][data-display='status'] .reader-sheet .status-details {
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 8px;
+}
+.layout[data-reader='true'][data-display='status'] .reader-sheet .status-details :is(.gauge,.counter) {
+  grid-template-rows:auto!important;min-height:0;gap:3px 6px;padding:3px 7px;margin:0;
+}
+.layout[data-reader='true'][data-display='status'] .reader-sheet .reader-hazards {
+  grid-column:1/-1;margin:0;padding:3px 7px;border-left:4px solid var(--amber);
+}
+@media(max-width:600px) {
+  .layout[data-reader='true'][data-display='status'] .reader-sheet .status-details {
+    grid-template-columns:minmax(0,1fr);
+  }
+}
+/* In the desktop status station, the report already contains every HUD value.
+   Give that report the HUD's space as well as a stable two-row scan deck. */
+@media(min-width:1101px) and (min-height:561px) {
+  #layout[data-reader='true'][data-display='status'] {
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:minmax(0,1fr) 260px!important;
+    grid-template-areas:"main" "panel"!important;gap:6px;padding:6px;
+  }
+  #layout[data-reader='true'][data-display='status']>.topbar,
+  #layout[data-reader='true'][data-display='status']>.scene-zone {display:none!important}
+  #layout[data-reader='true'][data-display='status']>.main {display:flex!important;min-height:0;height:100%;max-height:none}
+  #layout[data-reader='true'][data-display='status'] .panel .console-head {display:none}
+  #layout[data-reader='true'][data-display='status'] .panel .menu {
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    grid-template-rows:repeat(2,minmax(64px,1fr))!important;
+  }
+  #layout[data-reader='true'][data-display='status'] .panel .menu .act {min-height:64px}
+}

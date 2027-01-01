@@ -39,7 +39,7 @@ import type { Sfx } from './sfx';
 import { ArtAudio } from './audio';
 import { graphicsQuality } from '../access/graphics';
 import { PresentationHost } from './presentation3d-host';
-import { buildReadingPages, showReadingPage, fitStoryType } from './layout-pages';
+import { buildReadingPages, showReadingPage, fitStoryType, statusReadingHtml } from './layout-pages';
 import type { Presentation3D } from './presentation3d';
 
 export interface ScreenView {
@@ -522,7 +522,7 @@ export class App {
     this.els.layout.classList.toggle('no-hud', !view.status && !presentation);
     this.els.layout.classList.toggle('has-3d', !!presentation);
     const bodyHtml = this.readerActive && this.displayMode === 'log' && this.dockReaderDetail ? this.dockReaderDetail : this.displayMode === 'status' && view.status
-      ? `<section class="status-details" aria-label="Ship status">${view.status}</section>`
+      ? statusReadingHtml(view.status, view.id === 'game-combat')
       : this.readerActive && this.displayMode === 'log' && view.hint
         ? `<p class="reader-hint"><strong>Hint:</strong> ${esc(view.hint)}</p>${view.body}`
         : view.body;
@@ -556,7 +556,7 @@ export class App {
     }
     if(!theatre)this.syncMissionArt(undefined);
     this.els.body.setAttribute('aria-label', this.displayMode === 'status' ? 'Ship resources and condition' : 'Mission text');
-    if (this.readerActive) {
+    if (this.readerActive && this.displayMode !== 'scene') {
       // The reading station is the authoritative paginated, fully navigable
       // text view. Gameplay retains its complete semantic source DOM so live
       // goal/result/plan state remains available even when the 3D scene is
@@ -671,18 +671,18 @@ export class App {
     return [
       action('__reader-previous', 'Previous page', () => this.changeTextPage(-1), {
         enabled: this.displayMode !== 'scene' && this.textPage > 0,
-        disabledReason: 'First page.',
+        disabledReason: this.displayMode === 'scene' ? 'Return to text to turn pages.' : 'First page.',
       }),
-      action('__reader-next', `Next page (${Math.min(this.textPage + 2, this.textPages)}/${this.textPages})`,
+      action('__reader-next', this.displayMode === 'scene' ? 'Next page' : `Next page (${Math.min(this.textPage + 2, this.textPages)}/${this.textPages})`,
         () => this.changeTextPage(1), {
           enabled: this.displayMode !== 'scene' && this.textPage < this.textPages - 1,
-          disabledReason: 'Last page.',
+          disabledReason: this.displayMode === 'scene' ? 'Return to text to turn pages.' : 'Last page.',
         }),
-      story && this.displayMode === 'log'
-        ? action('__reader-repeat', 'Read page aloud', () => this.readStoryPage())
-        : action('__reader-log', story ? 'Story text' : 'Mission text', () => this.changeDisplay('log')),
-      ...(view.status ? [action('__reader-status', 'Ship status', () => this.changeDisplay('status'))] : []),
-      ...(view.presentation3d ? [action('__reader-scene', '3D view', () => this.changeDisplay('scene'))] : []),
+      action('__reader-repeat', 'Read page aloud', () => this.displayMode === 'scene' ? this.changeDisplay('log') : this.readStoryPage(), {
+        description: this.displayMode === 'scene' ? 'Open and read the mission text.' : undefined,
+      }),
+      ...(view.status ? [action('__reader-status', this.displayMode === 'status' ? (story ? 'Story text' : 'Mission text') : 'Ship status', () => this.changeDisplay(this.displayMode === 'status' ? 'log' : 'status'))] : []),
+      ...(view.presentation3d ? [action('__reader-scene', this.displayMode === 'scene' ? (story ? 'Story text' : 'Mission text') : '3D view', () => this.changeDisplay(this.displayMode === 'scene' ? 'log' : 'scene'))] : []),
       action('__reader-close', 'Back to actions', () => this.closeReader()),
     ];
   }
@@ -736,9 +736,18 @@ export class App {
     return !!view && (view.id === 'game-journal' || view.id === 'game-combat' || view.id.startsWith('game-mission-') || view.id === 'game-debrief' || view.id === 'opening' || view.id === 'game-bridge' || view.id.startsWith('game-story-') || view.id === 'crew-talk' || view.id === 'game-captain-log' || view.id === 'game-navigation-log' || view.id === 'game-engineering-report' || view.id === 'game-trade-log' || view.id === 'game-crew-briefing' || view.id === 'game-tactical-briefing' || view.id === 'game-journal-archive' || view.id.startsWith('game-enc-'));
   }
 
+  private readerPageText(): string {
+    const page = this.els.body.querySelector<HTMLElement>('.reader-sheet');
+    if (!page) return '';
+    // Status contains paired labels and values in adjacent elements.
+    return this.displayMode === 'status'
+      ? page.innerText.replace(/\s+/g, ' ').trim()
+      : page.textContent?.trim() ?? '';
+  }
+
   private narrateReaderPage(label: string): void {
-    const text = this.displayMode === 'log' && this.isStoryReader(this.currentView)
-      ? this.els.body.querySelector('.reader-sheet')?.textContent?.trim() : '';
+    const text = this.displayMode === 'status' || this.displayMode === 'log'
+      ? this.readerPageText() : '';
     this.announce(text ? `${label} ${text}` : label);
   }
 
@@ -782,8 +791,7 @@ export class App {
   }
 
   private readStoryPage(): void {
-    const page = this.els.body.querySelector('.reader-sheet');
-    const text = page?.textContent?.trim();
+    const text = this.readerPageText();
     if (text) this.announce(text);
   }
 
