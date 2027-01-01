@@ -104,3 +104,6 @@ html.hc .title-theatre .act:is(.is-scan-focus,:focus-visible){background:#ff0!im
 html.hc .title-theatre .title-navigation{background:transparent}
 html.hc .title-theatre .title-navigation #menu>.act{background:#000!important;border:2px solid #fff}
 html.hc .title-theatre .title-navigation #menu>.act:is(.is-scan-focus,:focus-visible){background:#ff0!important;color:#000!important}
+
+/* Offline narration is a separate readable line, not an overlay or scan stop. */
+#layout.title-theatre .title-story #screen-body>p.offline-speech-note {display:block;color:inherit;overflow-wrap:anywhere}
