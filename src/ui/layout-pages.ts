@@ -1,4 +1,32 @@
 /**
+ * Turn compact HUD data into a reading document. The decorative gauge pips
+ * and nested HUD grid are not words; retaining them can yield many one-line
+ * pages at short or enlarged viewports. Keep each real label/value intact.
+ */
+export function statusReadingHtml(status: string, combat: boolean): string {
+  const template = document.createElement('template');
+  template.innerHTML = status;
+  const report = document.createElement('section');
+  report.className = 'status-details';
+  report.setAttribute('aria-label', 'Ship status');
+  const hazards = Array.from(template.content.querySelectorAll('.st-hz')).map(n => n.textContent?.trim()).filter(Boolean);
+  if (hazards.length) {
+    const alarm = document.createElement('p');
+    alarm.className = 'reader-hazards';
+    alarm.textContent = hazards.join('. ') + '. ' + (combat
+      ? 'Choose Back to actions, then Ship operations and Fires and breaches.'
+      : 'Use Ship, then Fires and breaches, before jumping. Free outside combat.');
+    report.append(alarm);
+  }
+  for (const item of template.content.querySelectorAll('.gauge,.counter')) {
+    const row = item.cloneNode(true) as HTMLElement;
+    for (const decorative of row.querySelectorAll('[aria-hidden="true"]')) decorative.remove();
+    report.append(row);
+  }
+  return report.outerHTML;
+}
+
+/**
  * DS10-2: semantic viewport pagination.
  *
  * A page is a real, bounded DOM document. Never hide the rest of a long

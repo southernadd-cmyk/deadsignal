@@ -26,6 +26,7 @@ import { TITLE_HOOK } from '../../content/narrativeCrew';
 /** Hooks the game layer registers so system screens can start/continue runs. */
 export interface GameHooks {
   continueRun?: () => { enabled: boolean; reason?: string; label?: string; run: () => void };
+  tutorialSummary?: () => string | null;
   expeditionSummary?: () => { status: string; location: string; event: string };
   newRun?: (app: App) => void;
   tutorial?: (app: App) => void;
@@ -165,6 +166,7 @@ let titleStage: ReturnType<typeof createTitleStage> | undefined;
 export const titleScreen: ScreenFn = (app) => {
   const c = hooks.continueRun?.();
   const summary = hooks.expeditionSummary?.();
+  const tutorial = hooks.tutorialSummary?.();
   const cinematic = app.settings.graphicsEnabled && window.innerWidth >= 1101 && window.innerHeight >= 561;
   if (cinematic) titleStage ??= createTitleStage({seed:2187});
   const notYet = 'Not available in this build yet.';
@@ -180,7 +182,7 @@ export const titleScreen: ScreenFn = (app) => {
       <p class="tagline">The universe went quiet. Your ship didn't.</p>
       <p>${esc(TITLE_HOOK)}</p>
       <p>2187. The interstellar relay network has collapsed. Captain the salvage ship <strong>Wayfarer</strong>, follow an impossible transmission, and decide what to do with its source.</p>
-      ${summary ? `<section class="expedition-summary" aria-label="Expedition status"><h2>Expedition status</h2><p>${esc(summary.status)}</p><p>${esc(summary.location)}</p><h2>Current event</h2><p>${esc(summary.event)}</p></section>` : ''}`,
+      ${summary ? `<section class="expedition-summary" aria-label="Expedition status"><h2>Expedition status</h2><p>${esc(summary.status)}</p><p>${esc(summary.location)}</p><h2>Current event</h2><p>${esc(summary.event)}</p>${tutorial ? `<p><strong>Saved tutorial:</strong> ${esc(tutorial)}. Separate from expedition.</p>` : ''}</section>` : ''}`,
     menu: [
       action('title-continue', c?.label ?? 'Continue', () => c?.run(), {
         enabled: !!c?.enabled,
@@ -191,10 +193,10 @@ export const titleScreen: ScreenFn = (app) => {
         disabledReason: notYet,
         description: 'Begin a new voyage.',
       }),
-      action('title-tutorial', 'Tutorial', () => hooks.tutorial?.(app), {
+      action('title-tutorial', tutorial ? 'Resume tutorial' : 'Tutorial', () => hooks.tutorial?.(app), {
         enabled: !!hooks.tutorial,
         disabledReason: notYet,
-        description: 'Recommended for new players. Practise controls and learn to command the Wayfarer without replacing your expedition.',
+        description: tutorial ? `Saved tutorial: ${tutorial}. Resume or restart it separately from your expedition.` : 'Recommended for new players. Practise controls and learn to command the Wayfarer without replacing your expedition.',
       }),
       action('title-settings', 'Accessibility and settings', () => app.go(settingsScreen(titleScreen))),
       action('title-record', 'Endings, clues and credits', () => app.go(recordScreen)),

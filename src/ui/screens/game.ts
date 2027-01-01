@@ -100,11 +100,17 @@ export function registerGame(app: App): void {
     const node = sector.nodes[state.nodeId];
     return {
       status: state.phase === 'ended' ? 'Expedition concluded' : 'Expedition in progress',
-      location: `${node.name} · ${sector.name} · ${state.stats.jumps} jumps`,
+      location: `${node.name} · ${sector.name} · ${state.stats.jumps} jump${state.stats.jumps === 1 ? '' : 's'}`,
       event: state.phase === 'combat' ? 'Hostile contact: '+ (state.combat?.enemy.name ?? 'Unknown') :
         state.phase === 'ended' ? 'Expedition report available' :
         state.phase === 'encounter' ? 'Encounter at '+node.name : sector.goal,
     };
+  };
+  hooks.tutorialSummary = () => {
+    const saved = store.load('tutorial');
+    if (!saved.state) return saved.corrupt ? 'Saved tutorial needs recovery.' : null;
+    const state = saved.state;
+    return `${SECTORS[state.sectorId].nodes[state.nodeId].name} · ${state.stats.jumps} jump${state.stats.jumps === 1 ? '' : 's'}`;
   };
   hooks.savedRun = () => store.load('expedition').state;
   hooks.newRun = () => app.go(launchScreen);
@@ -118,7 +124,7 @@ function continueRun(app: App, slot: SlotKind): void {
     app.records.note(res.state);
     app.ui.view = 'main';
     for(const k of Object.keys(app.ui))if(k.startsWith('mission:'))delete app.ui[k];
-    app.announce('Expedition loaded.');
+    app.announce(slot === 'tutorial' ? 'Tutorial loaded. Your expedition is unchanged.' : 'Expedition loaded.');
     app.ui.openingIndex = 0;
     app.go(!res.state.director && !res.state.tutorial && res.state.stats.jumps === 0 && res.state.visited.length <= 1 && !res.state.narrative.includes('opening') ? openingScreen : playScreen);
     return;
@@ -272,7 +278,7 @@ export const controlsPracticeScreen: ScreenFn = (app) => {
         app.ui.practice = tries + 1;
         app.announce('Good. Any time you change your mind, Back and Cancel are always there.');
       }),
-      action('prac-ready', 'Ready — go to the bridge', () => setView(app, 'main')),
+      action('prac-ready', 'Ready — go to the bridge', () => setView(app, 'main'), { description: 'Continue the tutorial voyage. Its save is separate from your expedition.' }),
       action('prac-title', 'Return to title', () => app.go(titleScreen)),
     ],
   };
@@ -1347,7 +1353,7 @@ function pauseScreen(app: App): ScreenView {
     title: 'Paused',
     ...common(s),
     backdrop: 'plain',
-    body: `<p>The game is saved automatically after every decision. Nothing happens while you are here.</p>
+    body: `<p>Your ${label} is saved automatically after each decision. Nothing happens while you are here.</p>
       <p>${esc(session!.saveFailed ? 'Warning: the last save failed (browser storage unavailable or full). Your progress may not survive closing the page.' : 'Last decision saved.')}</p>`,
     focus: 'pa-resume',
     menu: [
@@ -1358,7 +1364,7 @@ function pauseScreen(app: App): ScreenView {
         app.announce(t);
       }, { description: 'Reads the last result again.' }),
       action('pa-help', 'I Need Help', () => app.callForHelp(), { description: 'Says I need help, please, twice, even when ordinary speech is off.' }),
-      action('pa-quit', 'Save and return to title', () => saveAndQuit(app), { description: `Your ${label} is saved first; choose Continue to return.` }),
+      action('pa-quit', 'Save and return to title', () => saveAndQuit(app), { description: session!.slot === 'tutorial' ? 'Your tutorial is saved separately. Choose Resume tutorial at the title to return.' : 'Your expedition is saved first; choose Continue expedition to return.' }),
       action('pa-abandon', `Abandon this ${label}`, () => {
         store.clear(session!.slot);
         session = null;
@@ -1381,6 +1387,9 @@ function saveAndQuit(app: App): void {
   if (s.persist()) {
     session = null;
     app.go(titleScreen);
+    app.announce(s.slot === 'tutorial'
+      ? 'Tutorial saved. Choose Resume tutorial to return. Continue expedition opens your separate expedition.'
+      : 'Expedition saved. Choose Continue expedition to return.');
     return;
   }
   app.play('blocked');
