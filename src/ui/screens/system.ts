@@ -180,6 +180,7 @@ export const titleScreen: ScreenFn = (app) => {
     body: `
       <div class="title-art" aria-hidden="true"><img class="title-logo" src="${asset('branding/logo.png')}" alt="" onerror="this.remove()"><div class="title-identity">SCP FOUNDATION · AD ASTRA PER ASPERA</div></div>
       <p class="tagline">The universe went quiet. Your ship didn't.</p>
+      ${app.speech.offlineMode() ? `<p class="offline-speech-note">${esc(app.speech.offlineNotice())}</p>` : ''}
       <p>${esc(TITLE_HOOK)}</p>
       <p>2187. The interstellar relay network has collapsed. Captain the salvage ship <strong>Wayfarer</strong>, follow an impossible transmission, and decide what to do with its source.</p>
       ${summary ? `<section class="expedition-summary" aria-label="Expedition status"><h2>Expedition status</h2><p>${esc(summary.status)}</p><p>${esc(summary.location)}</p><h2>Current event</h2><p>${esc(summary.event)}</p>${tutorial ? `<p><strong>Saved tutorial:</strong> ${esc(tutorial)}. Separate from expedition.</p>` : ''}</section>` : ''}`,
