@@ -740,9 +740,12 @@ export class App {
     const page = this.els.body.querySelector<HTMLElement>('.reader-sheet');
     if (!page) return '';
     // Status contains paired labels and values in adjacent elements.
-    return this.displayMode === 'status'
-      ? page.innerText.replace(/\s+/g, ' ').trim()
-      : page.textContent?.trim() ?? '';
+    if (this.displayMode === 'status') {
+      const rows = Array.from(page.querySelectorAll('.reader-hazards,.gauge,.counter,.reader-text-fragment'));
+      // Preserve the original casing, not the HUD's visual uppercase styling.
+      if (rows.length) return rows.map(row => row.textContent?.trim()).filter(Boolean).join(' ');
+    }
+    return page.textContent?.trim() ?? '';
   }
 
   private narrateReaderPage(label: string): void {
