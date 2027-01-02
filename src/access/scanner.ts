@@ -1,3 +1,4 @@
+import { revealConstrainedChoice } from './reveal-choice';
 /**
  * ScanController: the one focus engine used on every screen and dialog.
  *
@@ -202,6 +203,7 @@ export class ScanController {
     if (el.ownerDocument.activeElement !== el) el.focus({ preventScroll: true });
     // Fixed-page DS10 interface: every scannable key is visible in its own
     // menu page. ScrollIntoView would silently shift the whole screen.
+    revealConstrainedChoice(el);
     if (!document.documentElement.classList.contains('no-scroll')) {
       el.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
     }

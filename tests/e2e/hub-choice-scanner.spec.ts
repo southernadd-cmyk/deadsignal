@@ -168,3 +168,33 @@ test('Hub manual Pause becomes Resume in the scan list and Enter resumes',async(
   await page.keyboard.press('Enter');
   await expect(child.locator('[data-id="__pausescan"] .act-label')).toHaveText('Pause scanning');
 });
+
+// CSS viewport equivalent of a short (320 x 256) zoomed Hub host. The
+// embedded game is even shorter. Every actual highlighted essential action
+// must be rendered, and activating it must not require pointer/scroll input.
+for(const auto of [false,true])test('Extreme reflow follows '+(auto?'one':'two')+'-switch settings and pause choices',async({page})=>{
+  await page.setViewportSize({width:1280,height:720});
+  const {state,child}=await fixture(page,'off',false,auto);
+  const choose=async(id:string,check=false)=>{
+    if(auto)await expect.poll(async()=>(await state()).id,{timeout:30000,intervals:[50]}).toBe(id);
+    else for(let i=0;i<40&&(await state()).id!==id;i++){await page.keyboard.press('Space');await page.waitForTimeout(120)}
+    expect((await state()).id).toBe(id);
+    if(check){
+      const visible=await child.locator('button[data-id="'+id+'"]').evaluate(el=>{
+        const r=el.getBoundingClientRect(),p=el.closest('#panel')!.getBoundingClientRect(),t=document.createRange();t.selectNodeContents(el);
+        const lines=Array.from(t.getClientRects()).filter(a=>a.width&&a.height);
+        const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+        return r.top>=p.top-1&&r.bottom<=p.bottom+1&&r.top>=-1&&r.bottom<=innerHeight+1&&r.width>24&&r.height>=64&&!!hit&&(hit===el||el.contains(hit))&&lines.every(a=>a.left>=r.left-1&&a.right<=r.right+1&&a.top>=r.top-1&&a.bottom<=r.bottom+1);
+      });
+      expect(visible,id+' must be fully readable and visible without manual scrolling').toBe(true);
+    }
+    await page.keyboard.press('Enter');await page.waitForTimeout(120);
+  };
+  await choose('title-settings');await choose('set-g-display');
+  await page.setViewportSize({width:320,height:200});
+  await choose('set-text',true);await choose('set-graphicsEnabled',true);await choose('__more',true);await choose('__back',true);await choose('set-back',true);
+  await page.setViewportSize({width:1280,height:720});
+  for(const id of ['title-new','launch-mode','launch-m-slice','launch-start','opening-skip','br-pause'])await choose(id);
+  await page.setViewportSize({width:320,height:200});
+  await choose('pa-quit',true);await expect.poll(state).toMatchObject({screen:'title'});
+});
