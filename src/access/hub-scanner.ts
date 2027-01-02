@@ -1,3 +1,4 @@
+import { revealConstrainedChoice } from './reveal-choice';
 import type { ScanHost, HoldReason } from './scanner';
 import type { Settings } from '../storage/settings';
 
@@ -86,7 +87,7 @@ export class HubScanner {
     this.painting=true;
     try {
       document.querySelectorAll('.is-scan-focus').forEach(el=>{if(el!==item?.el)el.classList.remove('is-scan-focus');});
-      if(item){item.el.classList.add('is-scan-focus');if(document.activeElement!==item.el)item.el.focus({preventScroll:true});}
+      if(item){item.el.classList.add('is-scan-focus');if(document.activeElement!==item.el)item.el.focus({preventScroll:true});revealConstrainedChoice(item.el);}
       else if(document.activeElement instanceof HTMLElement && document.activeElement.matches('[data-scan]'))document.activeElement.blur();
       document.querySelectorAll('.is-hub-braked').forEach(el=>el.classList.remove('is-hub-braked'));
       if(item && this.braked)item.el.classList.add('is-hub-braked');
